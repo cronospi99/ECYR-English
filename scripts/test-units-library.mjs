@@ -49,7 +49,7 @@ async function library(kind) {
   const { items, units } = index(kind);
   const level = 'A2';
   const inUnit = (n) => items.filter((x) => x.level === level && x.unit === n);
-  const first = inUnit(1).find((x) => !x.weak);
+  const first = inUnit(1).find((x) => !x.own);
   const progress = kind === 'reading' ? saved(first.id) : saved(null, first.id);
   for (const [viewport, size] of [
     [desktop, 'desktop'],
@@ -80,7 +80,7 @@ async function library(kind) {
 
     // Filters.
     await page.getByLabel('Grammar point').selectOption('12.0');
-    const filtered = inUnit(12).filter((x) => !x.weak && x.grammar.includes(0)).length;
+    const filtered = inUnit(12).filter((x) => !x.own && x.grammar.includes(0)).length;
     await page.locator('#unit-12 article').first().waitFor();
     ok((await page.locator('section[id^="unit-"]').count()) === 1 && (await page.locator('article').count()) === filtered, `${kind} ${size}: grammar filter (${filtered})`);
     await page.getByLabel('Grammar point').selectOption('');
@@ -105,7 +105,7 @@ async function library(kind) {
     await shot(page, `${kind}-${size}-all`);
 
     // Open one, see its tag and grammar, answer nothing, go back.
-    const pick = inUnit(12).find((x) => !x.weak && x.src === 'library');
+    const pick = inUnit(12).find((x) => !x.own && x.src === 'library');
     await go(page, `/practice/${kind}?lvl=A2&u=12`);
     await page.getByRole('button', { name: `Open ${pick.title}`, exact: true }).click();
     const tag = page.getByRole('link', { name: new RegExp(`Unit 12 ·`) }).first();

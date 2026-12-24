@@ -1,0 +1,1444 @@
+[
+  {
+    "id": "l5-b1-long-car-journey",
+    "title": "Are We There Yet?",
+    "level": "B1",
+    "kind": "conversation",
+    "topic": "Annoying habits on long journeys",
+    "focus": "It-clauses with when",
+    "emoji": "🚗",
+    "unit": 1,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "it really annoys me when somebody eats crisps right next to my ear",
+      "I love it when you sing",
+      "It bothers me when people change the music"
+    ],
+    "speakers": [
+      {
+        "name": "Priya",
+        "voice": "female",
+        "accent": "uk"
+      },
+      {
+        "name": "Owen",
+        "voice": "male",
+        "accent": "au"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Owen, before we set off, can we agree on a few things? It's a six-hour drive."
+      },
+      {
+        "s": 1,
+        "text": "Uh-oh. Is this about last summer?"
+      },
+      {
+        "s": 0,
+        "text": "A bit. You're a great travel partner, but it really annoys me when somebody eats crisps right next to my ear."
+      },
+      {
+        "s": 1,
+        "text": "Fair enough! I'll bring apples."
+      },
+      {
+        "s": 0,
+        "text": "Apples are even louder!"
+      },
+      {
+        "s": 1,
+        "text": "Okay, bananas. My turn now. It bothers me when people change the music in the middle of a song."
+      },
+      {
+        "s": 0,
+        "text": "I only do that when the song's terrible."
+      },
+      {
+        "s": 1,
+        "text": "But it's my playlist, Priya! Skipping songs is my pet peeve."
+      },
+      {
+        "s": 0,
+        "text": "All right, I'll be considerate. What about singing?"
+      },
+      {
+        "s": 1,
+        "text": "I love it when you sing, actually. It keeps me awake while I'm driving."
+      },
+      {
+        "s": 0,
+        "text": "Really? My brother says it drives him crazy."
+      },
+      {
+        "s": 1,
+        "text": "Your brother can't sing at all, so ignore him. Anyway, the thing I can't put up with is silence."
+      },
+      {
+        "s": 0,
+        "text": "Then we'll be fine. It never happens when I'm in the car."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "How long is the journey going to take?",
+        "options": [
+          "About four hours",
+          "About six hours",
+          "About eight hours",
+          "About ten hours"
+        ],
+        "answer": 1,
+        "explain_es": "Priya dice: 'It's a six-hour drive.'"
+      },
+      {
+        "type": "mc",
+        "q": "What bothers Owen?",
+        "options": [
+          "Somebody eating next to his ear",
+          "Somebody singing while he drives",
+          "Somebody cutting off a song halfway",
+          "Somebody talking about last summer"
+        ],
+        "answer": 2,
+        "explain_es": "Owen dice: 'It bothers me when people change the music in the middle of a song.'"
+      },
+      {
+        "type": "tf",
+        "q": "Priya enjoys hearing Owen eat crisps.",
+        "answer": "F",
+        "explain_es": "Priya dice: 'it really annoys me when somebody eats crisps right next to my ear'."
+      },
+      {
+        "type": "tf",
+        "q": "Owen likes Priya's singing.",
+        "answer": "T",
+        "explain_es": "Owen dice: 'I love it when you sing, actually.'"
+      },
+      {
+        "type": "tf",
+        "q": "Priya says the car is usually very quiet when she is in it.",
+        "answer": "F",
+        "explain_es": "Sobre el silencio dice: 'It never happens when I'm in the car.'"
+      },
+      {
+        "type": "gap",
+        "q": "Owen says that singing keeps him _____ while he's driving.",
+        "answer": "awake",
+        "accept": [],
+        "explain_es": "Owen dice: 'It keeps me awake while I'm driving.'"
+      }
+    ],
+    "dictation": [
+      "It keeps me awake while I'm driving.",
+      "Then we'll be fine."
+    ]
+  },
+  {
+    "id": "l5-b1-first-week-at-school",
+    "title": "The Bench Nobody Sits On",
+    "level": "B1",
+    "kind": "conversation",
+    "topic": "Unwritten rules at a new school",
+    "focus": "Noun phrases with relative clauses",
+    "emoji": "🪑",
+    "unit": 5,
+    "grammar": [
+      0
+    ],
+    "ev": [
+      "the bench that's under the big tree",
+      "the students who are in their final year",
+      "One thing that surprised me last year"
+    ],
+    "speakers": [
+      {
+        "name": "Mika",
+        "voice": "female",
+        "accent": "us"
+      },
+      {
+        "name": "Declan",
+        "voice": "male",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Declan, can I ask you something? Why did everyone stare when I sat down at lunch?"
+      },
+      {
+        "s": 1,
+        "text": "Oh no. Where did you sit?"
+      },
+      {
+        "s": 0,
+        "text": "On the bench that's under the big tree. It was completely empty."
+      },
+      {
+        "s": 1,
+        "text": "Right. That bench belongs to the students who are in their final year."
+      },
+      {
+        "s": 0,
+        "text": "Is that a real rule?"
+      },
+      {
+        "s": 1,
+        "text": "It isn't written anywhere, but it's a custom that everybody follows."
+      },
+      {
+        "s": 0,
+        "text": "What else am I supposed to know?"
+      },
+      {
+        "s": 1,
+        "text": "One thing that surprised me last year was the bus. You're expected to thank the driver when you get off."
+      },
+      {
+        "s": 0,
+        "text": "That's nice. I can do that."
+      },
+      {
+        "s": 1,
+        "text": "And in the canteen, the person who finishes last on your table takes all the trays back."
+      },
+      {
+        "s": 0,
+        "text": "So that's why they were all eating so fast!"
+      },
+      {
+        "s": 1,
+        "text": "Exactly. But don't worry. People who are new can get away with mistakes for a week or two."
+      },
+      {
+        "s": 0,
+        "text": "Good. I've got until Friday, then."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Who usually sits on the bench under the tree?",
+        "options": [
+          "Students who are in their last year",
+          "Students who have just arrived",
+          "Teachers who are having lunch",
+          "People who are waiting for the bus"
+        ],
+        "answer": 0,
+        "explain_es": "Declan dice: 'That bench belongs to the students who are in their final year.'"
+      },
+      {
+        "type": "mc",
+        "q": "Who has to take the trays back in the canteen?",
+        "options": [
+          "The newest student at the table",
+          "The student who sits at the end",
+          "The person who is last to finish",
+          "The person who arrived first"
+        ],
+        "answer": 2,
+        "explain_es": "Declan dice: 'the person who finishes last on your table takes all the trays back.'"
+      },
+      {
+        "type": "tf",
+        "q": "The rule about the bench is written on a school notice.",
+        "answer": "F",
+        "explain_es": "Declan dice: 'It isn't written anywhere'."
+      },
+      {
+        "type": "tf",
+        "q": "Students are expected to thank the bus driver.",
+        "answer": "T",
+        "explain_es": "Declan dice: 'You're expected to thank the driver when you get off.'"
+      },
+      {
+        "type": "tf",
+        "q": "Declan thinks that new students are forgiven for mistakes at first.",
+        "answer": "T",
+        "explain_es": "Dice: 'People who are new can get away with mistakes for a week or two.'"
+      },
+      {
+        "type": "gap",
+        "q": "Mika sat on the bench under the big _____.",
+        "answer": "tree",
+        "accept": [],
+        "explain_es": "Mika dice: 'On the bench that's under the big tree.'"
+      }
+    ],
+    "dictation": [
+      "It was completely empty.",
+      "It isn't written anywhere, but it's a custom that everybody follows."
+    ]
+  },
+  {
+    "id": "l5-b1-second-hand-guitar",
+    "title": "A Bargain with a Few Problems",
+    "level": "B1",
+    "kind": "dialogue",
+    "topic": "Buying a used guitar",
+    "focus": "Describing problems with participle adjectives and nouns",
+    "emoji": "🎸",
+    "unit": 6,
+    "grammar": [
+      0
+    ],
+    "ev": [
+      "There's a scratch on the front",
+      "one of the pegs is loose",
+      "the case is torn"
+    ],
+    "speakers": [
+      {
+        "name": "Nadia",
+        "voice": "female",
+        "accent": "au"
+      },
+      {
+        "name": "Mr Flint",
+        "voice": "male",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Excuse me, how much is the red guitar in the window?"
+      },
+      {
+        "s": 1,
+        "text": "That one's sixty pounds. Would you like to try it?"
+      },
+      {
+        "s": 0,
+        "text": "Yes, please. Oh. There's a scratch on the front."
+      },
+      {
+        "s": 1,
+        "text": "There is, but it's only on the surface. It doesn't change the sound."
+      },
+      {
+        "s": 0,
+        "text": "Hmm. I think one of the pegs is loose, too. The top string won't stay in tune."
+      },
+      {
+        "s": 1,
+        "text": "Let me see. You're right. I can tighten that in a minute."
+      },
+      {
+        "s": 0,
+        "text": "And what about the back? Is that a dent?"
+      },
+      {
+        "s": 1,
+        "text": "Just a little one. Somebody probably dropped it."
+      },
+      {
+        "s": 0,
+        "text": "Also, there's a small crack near the bottom."
+      },
+      {
+        "s": 1,
+        "text": "You've got sharp eyes! I hadn't noticed that."
+      },
+      {
+        "s": 0,
+        "text": "Does the guitar come with a case?"
+      },
+      {
+        "s": 1,
+        "text": "It does, although the case is torn and the zip's broken."
+      },
+      {
+        "s": 0,
+        "text": "In that case, would you take forty?"
+      },
+      {
+        "s": 1,
+        "text": "Forty-five, and I'll put on new strings for free."
+      },
+      {
+        "s": 0,
+        "text": "Deal."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Why won't the top string stay in tune?",
+        "options": [
+          "The string itself is broken",
+          "A peg is not tight enough",
+          "The crack goes across the neck",
+          "The front has a deep scratch"
+        ],
+        "answer": 1,
+        "explain_es": "Nadia dice: 'one of the pegs is loose, too. The top string won't stay in tune.'"
+      },
+      {
+        "type": "mc",
+        "q": "How much does Nadia agree to pay?",
+        "options": [
+          "Forty pounds",
+          "Sixty pounds",
+          "Fifty pounds",
+          "Forty-five pounds"
+        ],
+        "answer": 3,
+        "explain_es": "El vendedor propone 'Forty-five' y Nadia responde: 'Deal.'"
+      },
+      {
+        "type": "tf",
+        "q": "Mr Flint says the scratch affects the sound of the guitar.",
+        "answer": "F",
+        "explain_es": "Dice: 'It doesn't change the sound.'"
+      },
+      {
+        "type": "tf",
+        "q": "Mr Flint had already seen the crack before Nadia mentioned it.",
+        "answer": "F",
+        "explain_es": "Dice: 'I hadn't noticed that.'"
+      },
+      {
+        "type": "tf",
+        "q": "The guitar case is damaged.",
+        "answer": "T",
+        "explain_es": "Mr Flint dice: 'the case is torn and the zip's broken.'"
+      },
+      {
+        "type": "gap",
+        "q": "Mr Flint offers to put on new _____ for free.",
+        "answer": "strings",
+        "accept": [],
+        "explain_es": "Dice: 'I'll put on new strings for free.'"
+      }
+    ],
+    "dictation": [
+      "Would you like to try it?",
+      "It doesn't change the sound."
+    ]
+  },
+  {
+    "id": "l5-b1-community-hall-check",
+    "title": "Before the Hall Opens Again",
+    "level": "B1",
+    "kind": "conversation",
+    "topic": "Checking a community hall",
+    "focus": "Need + gerund, need + passive infinitive, keep + gerund",
+    "emoji": "🔧",
+    "unit": 6,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "The front door needs painting",
+      "that window needs to be replaced",
+      "The tap in the kitchen keeps dripping"
+    ],
+    "speakers": [
+      {
+        "name": "Rosa",
+        "voice": "female",
+        "accent": "uk"
+      },
+      {
+        "name": "Ben",
+        "voice": "male",
+        "accent": "us"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Right, Ben, the hall opens again in two weeks. What have we got to do?"
+      },
+      {
+        "s": 1,
+        "text": "Quite a lot, I'm afraid. The front door needs painting, for a start."
+      },
+      {
+        "s": 0,
+        "text": "We can do that ourselves on Saturday. What else?"
+      },
+      {
+        "s": 1,
+        "text": "There's a cracked pane by the stage. I think that window needs to be replaced."
+      },
+      {
+        "s": 0,
+        "text": "We'll have to pay someone for that. And the kitchen?"
+      },
+      {
+        "s": 1,
+        "text": "The tap in the kitchen keeps dripping. I've tightened it twice, but it's no good."
+      },
+      {
+        "s": 0,
+        "text": "Then it needs a new washer. My dad can fix it."
+      },
+      {
+        "s": 1,
+        "text": "Great. Now, the bigger problem. The heater keeps switching itself off."
+      },
+      {
+        "s": 0,
+        "text": "Again? It was repaired in the spring!"
+      },
+      {
+        "s": 1,
+        "text": "I know. It should still be under warranty, though."
+      },
+      {
+        "s": 0,
+        "text": "In that case, I'll phone the company this afternoon. Anything else?"
+      },
+      {
+        "s": 1,
+        "text": "The chairs. Some of the legs are loose, so they all need checking before anyone sits on them."
+      },
+      {
+        "s": 0,
+        "text": "All sixty of them? We're going to need more volunteers."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What will Rosa and Ben do themselves on Saturday?",
+        "options": [
+          "Paint the front door",
+          "Replace the broken window",
+          "Repair the heater",
+          "Buy sixty new chairs"
+        ],
+        "answer": 0,
+        "explain_es": "Ben menciona la puerta y Rosa dice: 'We can do that ourselves on Saturday.'"
+      },
+      {
+        "type": "mc",
+        "q": "What is wrong with the heater?",
+        "options": [
+          "It makes a very loud noise",
+          "It is leaking onto the floor",
+          "It turns off without anyone touching it",
+          "It doesn't turn on at all any more"
+        ],
+        "answer": 2,
+        "explain_es": "Ben dice: 'The heater keeps switching itself off.'"
+      },
+      {
+        "type": "tf",
+        "q": "Ben has already tried to stop the tap from dripping.",
+        "answer": "T",
+        "explain_es": "Ben dice: 'I've tightened it twice'."
+      },
+      {
+        "type": "tf",
+        "q": "The heater has never been repaired before.",
+        "answer": "F",
+        "explain_es": "Rosa dice: 'It was repaired in the spring!'"
+      },
+      {
+        "type": "tf",
+        "q": "Ben says the chairs should be checked before they are used.",
+        "answer": "T",
+        "explain_es": "Dice: 'they all need checking before anyone sits on them.'"
+      },
+      {
+        "type": "gap",
+        "q": "Ben thinks the heater should still be under _____.",
+        "answer": "warranty",
+        "accept": [],
+        "explain_es": "Ben dice: 'It should still be under warranty'."
+      }
+    ],
+    "dictation": [
+      "We can do that ourselves on Saturday.",
+      "I'll phone the company this afternoon."
+    ]
+  },
+  {
+    "id": "l5-b1-new-footbridge-report",
+    "title": "A Bridge for Millbrook",
+    "level": "B1",
+    "kind": "radio-report",
+    "topic": "A new footbridge",
+    "focus": "Infinitive clauses of purpose",
+    "emoji": "🌉",
+    "unit": 7,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "to connect the village with the secondary school",
+      "to protect the fish",
+      "in order to finish before the winter rains"
+    ],
+    "speakers": [
+      {
+        "name": "Reporter",
+        "voice": "female",
+        "accent": "us"
+      },
+      {
+        "name": "Mr Banda",
+        "voice": "male",
+        "accent": "au"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Good morning. I'm in Millbrook, where work is under way on a new footbridge to connect the village with the secondary school. With me is the engineer in charge, Mr Banda."
+      },
+      {
+        "s": 1,
+        "text": "Good morning."
+      },
+      {
+        "s": 0,
+        "text": "Why was the bridge needed?"
+      },
+      {
+        "s": 1,
+        "text": "The old one was washed away by floods last year. Since then, children have had a problem."
+      },
+      {
+        "s": 0,
+        "text": "How have they been getting to school?"
+      },
+      {
+        "s": 1,
+        "text": "One girl told me, 'We had to walk along the main road to get there.' That's an extra forty minutes, and it isn't safe."
+      },
+      {
+        "s": 0,
+        "text": "Has anything slowed the work down?"
+      },
+      {
+        "s": 1,
+        "text": "Yes. We stopped for three weeks to protect the fish, because it was their breeding season."
+      },
+      {
+        "s": 0,
+        "text": "And now?"
+      },
+      {
+        "s": 1,
+        "text": "Now we're working on Saturdays in order to finish before the winter rains."
+      },
+      {
+        "s": 0,
+        "text": "Will the new bridge be any different?"
+      },
+      {
+        "s": 1,
+        "text": "It'll be a metre higher, so as to stay above the water. And it's wide enough to take wheelchairs and bikes."
+      },
+      {
+        "s": 0,
+        "text": "Thank you, and good luck."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Why is a new bridge necessary?",
+        "options": [
+          "The old bridge was too narrow for bikes",
+          "Flood water destroyed the old bridge",
+          "The school has moved to another village",
+          "The main road has been closed to traffic"
+        ],
+        "answer": 1,
+        "explain_es": "Mr Banda dice: 'The old one was washed away by floods last year.'"
+      },
+      {
+        "type": "mc",
+        "q": "Why did the work stop for three weeks?",
+        "options": [
+          "The workers were waiting for metal",
+          "The winter rains arrived very early",
+          "The engineers had to change the plan",
+          "It was the time when fish lay eggs"
+        ],
+        "answer": 3,
+        "explain_es": "Dice: 'We stopped for three weeks to protect the fish, because it was their breeding season.'"
+      },
+      {
+        "type": "tf",
+        "q": "Walking along the main road takes children longer.",
+        "answer": "T",
+        "explain_es": "Dice: 'That's an extra forty minutes'."
+      },
+      {
+        "type": "tf",
+        "q": "The team is now working at weekends to finish sooner.",
+        "answer": "T",
+        "explain_es": "Dice: 'we're working on Saturdays in order to finish before the winter rains.'"
+      },
+      {
+        "type": "tf",
+        "q": "The new bridge will be lower than the old one.",
+        "answer": "F",
+        "explain_es": "Dice: 'It'll be a metre higher'."
+      },
+      {
+        "type": "gap",
+        "q": "The new bridge is wide enough to take wheelchairs and _____.",
+        "answer": "bikes",
+        "accept": [
+          "bicycles"
+        ],
+        "explain_es": "Dice: 'wide enough to take wheelchairs and bikes.'"
+      }
+    ],
+    "dictation": [
+      "Why was the bridge needed?",
+      "Thank you, and good luck."
+    ]
+  },
+  {
+    "id": "l5-b1-remembering-new-words",
+    "title": "How Do You Learn All Those Words?",
+    "level": "B1",
+    "kind": "conversation",
+    "topic": "Methods for learning vocabulary",
+    "focus": "By + gerund to describe how to do things",
+    "emoji": "🧠",
+    "unit": 8,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "by putting little labels on things at home",
+      "by testing myself on the bus",
+      "You learn a word by using it"
+    ],
+    "speakers": [
+      {
+        "name": "Hana",
+        "voice": "female",
+        "accent": "au"
+      },
+      {
+        "name": "Luca",
+        "voice": "male",
+        "accent": "us"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Luca, how did you get such a good mark in the vocabulary test? I studied all night."
+      },
+      {
+        "s": 1,
+        "text": "All night? That's your problem. I did ten minutes a day."
+      },
+      {
+        "s": 0,
+        "text": "Only ten? Doing what?"
+      },
+      {
+        "s": 1,
+        "text": "I started by putting little labels on things at home. Door, mirror, fridge."
+      },
+      {
+        "s": 0,
+        "text": "Didn't your family mind?"
+      },
+      {
+        "s": 1,
+        "text": "My mum wasn't keen on the one on the cat."
+      },
+      {
+        "s": 0,
+        "text": "And words you can't stick on things?"
+      },
+      {
+        "s": 1,
+        "text": "I write them on cards, and I check them by testing myself on the bus."
+      },
+      {
+        "s": 0,
+        "text": "I'd rather not read on the bus. It makes me feel sick."
+      },
+      {
+        "s": 1,
+        "text": "Then try listening. You could do it by recording voice messages for yourself."
+      },
+      {
+        "s": 0,
+        "text": "Is that what you do?"
+      },
+      {
+        "s": 1,
+        "text": "Sometimes. I learnt lots of verbs by playing my messages while I washed up."
+      },
+      {
+        "s": 0,
+        "text": "And does it really work?"
+      },
+      {
+        "s": 1,
+        "text": "It does, as long as you make sentences. You learn a word by using it, not by staring at it."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "How much time did Luca spend studying each day?",
+        "options": [
+          "About an hour",
+          "About ten minutes",
+          "The whole evening",
+          "About half an hour"
+        ],
+        "answer": 1,
+        "explain_es": "Luca dice: 'I did ten minutes a day.'"
+      },
+      {
+        "type": "mc",
+        "q": "How does Luca check the words on his cards?",
+        "options": [
+          "He asks his mum to read them",
+          "He copies them into a notebook",
+          "He quizzes himself while travelling",
+          "He sticks them on the fridge at home"
+        ],
+        "answer": 2,
+        "explain_es": "Dice: 'I check them by testing myself on the bus.'"
+      },
+      {
+        "type": "tf",
+        "q": "Hana studied for a long time the night before the test.",
+        "answer": "T",
+        "explain_es": "Hana dice: 'I studied all night.'"
+      },
+      {
+        "type": "tf",
+        "q": "Luca's mum liked the label on the cat.",
+        "answer": "F",
+        "explain_es": "Dice: 'My mum wasn't keen on the one on the cat.'"
+      },
+      {
+        "type": "tf",
+        "q": "Hana enjoys reading on the bus.",
+        "answer": "F",
+        "explain_es": "Dice: 'I'd rather not read on the bus. It makes me feel sick.'"
+      },
+      {
+        "type": "gap",
+        "q": "Luca says you learn a word by _____ it.",
+        "answer": "using",
+        "accept": [],
+        "explain_es": "Dice: 'You learn a word by using it'."
+      }
+    ],
+    "dictation": [
+      "I did ten minutes a day.",
+      "It does, as long as you make sentences."
+    ]
+  },
+  {
+    "id": "l5-b1-after-the-science-fair",
+    "title": "Packing Up After the Science Fair",
+    "level": "B1",
+    "kind": "conversation",
+    "topic": "Giving opinions after an event",
+    "focus": "Tag questions for opinions",
+    "emoji": "🔬",
+    "unit": 15,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "That went well, didn't it?",
+      "The volcano was a bit of a risk, wasn't it?",
+      "the judges weren't very chatty, were they?"
+    ],
+    "speakers": [
+      {
+        "name": "Zara",
+        "voice": "female",
+        "accent": "uk"
+      },
+      {
+        "name": "Kofi",
+        "voice": "male",
+        "accent": "us"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Well, that's the last table. That went well, didn't it?"
+      },
+      {
+        "s": 1,
+        "text": "Better than I expected. The volcano was a bit of a risk, wasn't it?"
+      },
+      {
+        "s": 0,
+        "text": "Just a bit! There's still foam on the ceiling."
+      },
+      {
+        "s": 1,
+        "text": "The little kids loved it, though."
+      },
+      {
+        "s": 0,
+        "text": "They did. But the judges weren't very chatty, were they?"
+      },
+      {
+        "s": 1,
+        "text": "No. They wrote things down and walked away."
+      },
+      {
+        "s": 0,
+        "text": "I wanted to explain our results, but there wasn't time."
+      },
+      {
+        "s": 1,
+        "text": "Three minutes for each project isn't enough, is it?"
+      },
+      {
+        "s": 0,
+        "text": "Definitely not. It ought to be five at least."
+      },
+      {
+        "s": 1,
+        "text": "We should bring that up with Mr Sato, shouldn't we?"
+      },
+      {
+        "s": 0,
+        "text": "Yes, but not today. He looks exhausted."
+      },
+      {
+        "s": 1,
+        "text": "Good point. You've still got our poster, haven't you?"
+      },
+      {
+        "s": 0,
+        "text": "It's in my bag. Well, half of it is."
+      },
+      {
+        "s": 1,
+        "text": "Let me guess. The volcano?"
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What was Zara unhappy about?",
+        "options": [
+          "The judges gave a very low mark",
+          "The little children were too noisy",
+          "There wasn't enough time to explain",
+          "The poster was not ready in time"
+        ],
+        "answer": 2,
+        "explain_es": "Zara dice: 'I wanted to explain our results, but there wasn't time.'"
+      },
+      {
+        "type": "mc",
+        "q": "When Zara says 'That went well, didn't it?', what is she doing?",
+        "options": [
+          "Asking when the fair will finish",
+          "Giving her view and expecting agreement",
+          "Complaining about how the day went",
+          "Asking Kofi to clean the last table"
+        ],
+        "answer": 1,
+        "explain_es": "La 'tag question' expresa su opinión y pide confirmación."
+      },
+      {
+        "type": "tf",
+        "q": "Kofi thinks the fair was worse than he expected.",
+        "answer": "F",
+        "explain_es": "Kofi dice: 'Better than I expected.'"
+      },
+      {
+        "type": "tf",
+        "q": "The judges talked to Zara and Kofi for a long time.",
+        "answer": "F",
+        "explain_es": "Kofi dice: 'They wrote things down and walked away.'"
+      },
+      {
+        "type": "tf",
+        "q": "Zara prefers to speak to Mr Sato another day.",
+        "answer": "T",
+        "explain_es": "Dice: 'Yes, but not today. He looks exhausted.'"
+      },
+      {
+        "type": "gap",
+        "q": "Zara thinks each project should have at least _____ minutes.",
+        "answer": "five",
+        "accept": [
+          "5"
+        ],
+        "explain_es": "Zara dice: 'It ought to be five at least.'"
+      }
+    ],
+    "dictation": [
+      "Better than I expected.",
+      "They wrote things down and walked away."
+    ]
+  },
+  {
+    "id": "l5-b1-cycling-at-forty",
+    "title": "Two Wheels at Forty",
+    "level": "B1",
+    "kind": "interview",
+    "topic": "Learning to ride a bike as an adult",
+    "focus": "Ability: can, could, be able to, manage to",
+    "emoji": "🚴",
+    "unit": 16,
+    "grammar": [
+      2
+    ],
+    "ev": [
+      "I couldn't ride a bike until last year",
+      "I managed to ride across the car park",
+      "I wasn't able to turn left"
+    ],
+    "speakers": [
+      {
+        "name": "Tom",
+        "voice": "male",
+        "accent": "uk"
+      },
+      {
+        "name": "Meera",
+        "voice": "female",
+        "accent": "au"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Today on Small Victories, I'm talking to Meera, who has just finished her first long bike ride. Meera, is it true you're a new cyclist?"
+      },
+      {
+        "s": 1,
+        "text": "Completely true. I couldn't ride a bike until last year, when I was forty."
+      },
+      {
+        "s": 0,
+        "text": "What made you start?"
+      },
+      {
+        "s": 1,
+        "text": "My children. They could ride before they were six, and I was tired of waving at them."
+      },
+      {
+        "s": 0,
+        "text": "How was the first lesson?"
+      },
+      {
+        "s": 1,
+        "text": "Terrible! I fell off twice. But at the end, I managed to ride across the car park without stopping."
+      },
+      {
+        "s": 0,
+        "text": "That must've felt good."
+      },
+      {
+        "s": 1,
+        "text": "Amazing. Although for a month I wasn't able to turn left."
+      },
+      {
+        "s": 0,
+        "text": "Only left?"
+      },
+      {
+        "s": 1,
+        "text": "Only left. I still don't know why."
+      },
+      {
+        "s": 0,
+        "text": "And now?"
+      },
+      {
+        "s": 1,
+        "text": "Now I can cycle to work, and last Sunday we were able to do thirty kilometres as a family."
+      },
+      {
+        "s": 0,
+        "text": "What's your next goal?"
+      },
+      {
+        "s": 1,
+        "text": "By next summer, I want to be able to ride to the coast. That's ninety kilometres, so we'll see."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Why did Meera decide to learn?",
+        "options": [
+          "She wanted to ride with her children",
+          "She needed a quicker way to get to work",
+          "Her doctor told her to do more exercise",
+          "Tom invited her to talk on his programme"
+        ],
+        "answer": 0,
+        "explain_es": "Meera dice: 'My children... I was tired of waving at them.'"
+      },
+      {
+        "type": "mc",
+        "q": "What was Meera's problem for a month?",
+        "options": [
+          "She couldn't stop the bike",
+          "She couldn't turn to one side",
+          "She couldn't ride up any hills",
+          "She couldn't start without help"
+        ],
+        "answer": 1,
+        "explain_es": "Dice: 'for a month I wasn't able to turn left.'"
+      },
+      {
+        "type": "tf",
+        "q": "Meera learnt to ride a bike as a child.",
+        "answer": "F",
+        "explain_es": "Dice: 'I couldn't ride a bike until last year, when I was forty.'"
+      },
+      {
+        "type": "tf",
+        "q": "At the end of her first lesson, Meera succeeded in riding across the car park.",
+        "answer": "T",
+        "explain_es": "'I managed to ride across the car park without stopping' indica que lo logró."
+      },
+      {
+        "type": "tf",
+        "q": "Meera has already ridden to the coast.",
+        "answer": "F",
+        "explain_es": "Es su meta para el próximo verano: 'By next summer, I want to be able to ride to the coast.'"
+      },
+      {
+        "type": "gap",
+        "q": "Last Sunday the family rode _____ kilometres.",
+        "answer": "thirty",
+        "accept": [
+          "30"
+        ],
+        "explain_es": "Dice: 'we were able to do thirty kilometres as a family.'"
+      }
+    ],
+    "dictation": [
+      "What made you start?",
+      "I fell off twice."
+    ]
+  },
+  {
+    "id": "l5-b2-back-with-parents",
+    "title": "Back in My Old Bedroom",
+    "level": "B2",
+    "kind": "podcast",
+    "topic": "Adults moving back home",
+    "focus": "Pros and cons: the upside of…, the trick to… + gerund",
+    "emoji": "🏠",
+    "unit": 1,
+    "grammar": [
+      3
+    ],
+    "ev": [
+      "The upside of being back is having someone to eat with",
+      "The downside of living with your parents at twenty-seven is explaining where you're going",
+      "The trick to getting along is paying your share"
+    ],
+    "speakers": [
+      {
+        "name": "Dana",
+        "voice": "female",
+        "accent": "us"
+      },
+      {
+        "name": "Femi",
+        "voice": "male",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Femi, you moved back in with your parents in January. How's it going?"
+      },
+      {
+        "s": 1,
+        "text": "Better than I feared. The upside of being back is having someone to eat with. I hadn't realised how lonely my flat was."
+      },
+      {
+        "s": 0,
+        "text": "And saving money, presumably?"
+      },
+      {
+        "s": 1,
+        "text": "That was the whole idea. I'm putting aside about a third of my salary."
+      },
+      {
+        "s": 0,
+        "text": "So what's the catch?"
+      },
+      {
+        "s": 1,
+        "text": "The downside of living with your parents at twenty-seven is explaining where you're going every time you pick up your keys."
+      },
+      {
+        "s": 0,
+        "text": "Do they actually ask?"
+      },
+      {
+        "s": 1,
+        "text": "Mum says she isn't asking, she's just interested."
+      },
+      {
+        "s": 0,
+        "text": "Classic. Have you two fallen out about it?"
+      },
+      {
+        "s": 1,
+        "text": "Once. We patched it up over breakfast. Since then we've had a few ground rules."
+      },
+      {
+        "s": 0,
+        "text": "Such as?"
+      },
+      {
+        "s": 1,
+        "text": "I cook twice a week and I pay for the internet. The trick to getting along is paying your share before anyone asks."
+      },
+      {
+        "s": 0,
+        "text": "What's been the biggest surprise?"
+      },
+      {
+        "s": 1,
+        "text": "Me, to be honest. The hard part about it is not turning into a teenager again. I left a plate under my bed last week."
+      },
+      {
+        "s": 0,
+        "text": "Oh, Femi."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What was Femi's main reason for moving home?",
+        "options": [
+          "He felt lonely in his flat",
+          "He wanted to save some money",
+          "His parents needed his help",
+          "He had lost his job in January"
+        ],
+        "answer": 1,
+        "explain_es": "Dana pregunta por el ahorro y Femi responde: 'That was the whole idea.'"
+      },
+      {
+        "type": "mc",
+        "q": "What does Femi find annoying about living at home?",
+        "options": [
+          "Having to cook for everyone daily",
+          "Having to share the internet",
+          "Having to account for his movements",
+          "Having to eat at fixed times"
+        ],
+        "answer": 2,
+        "explain_es": "Dice: 'explaining where you're going every time you pick up your keys.'"
+      },
+      {
+        "type": "tf",
+        "q": "Femi's situation is worse than he expected.",
+        "answer": "F",
+        "explain_es": "Dice: 'Better than I feared.'"
+      },
+      {
+        "type": "tf",
+        "q": "Femi and his mother resolved their disagreement.",
+        "answer": "T",
+        "explain_es": "Dice: 'We patched it up over breakfast.'"
+      },
+      {
+        "type": "mc",
+        "q": "What can we infer from the story about the plate?",
+        "options": [
+          "Femi has slipped back into some old habits",
+          "Femi's mother refuses to wash up for him",
+          "Femi often has dinner alone in his room",
+          "Femi forgot to cook when it was his turn"
+        ],
+        "answer": 0,
+        "explain_es": "Inferencia: lo cuenta como ejemplo de 'not turning into a teenager again'."
+      },
+      {
+        "type": "gap",
+        "q": "Femi is putting aside about a third of his _____.",
+        "answer": "salary",
+        "explain_es": "Dice: 'I'm putting aside about a third of my salary.'"
+      }
+    ],
+    "dictation": [
+      "I hadn't realised how lonely my flat was.",
+      "The trick to getting along is paying your share before anyone asks."
+    ]
+  },
+  {
+    "id": "l5-b2-describing-the-view",
+    "title": "What Can You See from There?",
+    "level": "B2",
+    "kind": "conversation",
+    "topic": "Describing a new town on a video call",
+    "focus": "Order of modifiers",
+    "emoji": "🌇",
+    "unit": 3,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "a gorgeous little old square",
+      "a huge round stone fountain",
+      "those tall narrow yellow houses"
+    ],
+    "speakers": [
+      {
+        "name": "Alice",
+        "voice": "female",
+        "accent": "uk"
+      },
+      {
+        "name": "Marco",
+        "voice": "male",
+        "accent": "au"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Right, I'm on the balcony. Can you see anything?"
+      },
+      {
+        "s": 1,
+        "text": "Only your chin. Turn the phone round!"
+      },
+      {
+        "s": 0,
+        "text": "Sorry. There. So, just below me there's a gorgeous little old square."
+      },
+      {
+        "s": 1,
+        "text": "Oh, wow. What's that in the middle?"
+      },
+      {
+        "s": 0,
+        "text": "It's a huge round stone fountain. Apparently it's the town's main landmark."
+      },
+      {
+        "s": 1,
+        "text": "Is it always that busy?"
+      },
+      {
+        "s": 0,
+        "text": "Only on market days. On Sundays you can hear the pigeons."
+      },
+      {
+        "s": 1,
+        "text": "And those tall narrow yellow houses on the left?"
+      },
+      {
+        "s": 0,
+        "text": "That's the oldest street. It's steeped in history, my neighbour says, mostly while borrowing sugar."
+      },
+      {
+        "s": 1,
+        "text": "What's behind them? Something's sticking up."
+      },
+      {
+        "s": 0,
+        "text": "Ah. That's an ugly grey concrete tower. We don't talk about it."
+      },
+      {
+        "s": 1,
+        "text": "Ha! So it isn't all quaint."
+      },
+      {
+        "s": 0,
+        "text": "Not quite. New flats are springing up near the station, too."
+      },
+      {
+        "s": 1,
+        "text": "Still, it beats my view. I've got a car park."
+      },
+      {
+        "s": 0,
+        "text": "Then come in May. There's a sofa with your name on it."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What is in the middle of the square?",
+        "options": [
+          "A concrete tower",
+          "A yellow house",
+          "A stone fountain",
+          "A market stall"
+        ],
+        "answer": 2,
+        "explain_es": "Alice dice: 'It's a huge round stone fountain.'"
+      },
+      {
+        "type": "mc",
+        "q": "How does Alice feel about the grey tower?",
+        "options": [
+          "She thinks it spoils the view",
+          "She is proud of how modern it is",
+          "She finds it useful for directions",
+          "She hopes to live in it one day"
+        ],
+        "answer": 0,
+        "explain_es": "Actitud. La llama 'ugly' y añade: 'We don't talk about it.'"
+      },
+      {
+        "type": "tf",
+        "q": "The square is equally busy every day.",
+        "answer": "F",
+        "explain_es": "Alice dice: 'Only on market days.'"
+      },
+      {
+        "type": "tf",
+        "q": "Alice invites Marco to stay with her.",
+        "answer": "T",
+        "explain_es": "Dice: 'Then come in May. There's a sofa with your name on it.'"
+      },
+      {
+        "type": "mc",
+        "q": "What can we infer about Alice's neighbour?",
+        "options": [
+          "The neighbour dislikes the old street",
+          "The neighbour often drops in on Alice",
+          "The neighbour works as a history teacher",
+          "The neighbour has only just arrived"
+        ],
+        "answer": 1,
+        "explain_es": "Inferencia: dice que habla de historia 'mostly while borrowing sugar'."
+      },
+      {
+        "type": "gap",
+        "q": "New flats are springing up near the _____.",
+        "answer": "station",
+        "explain_es": "Alice dice: 'New flats are springing up near the station, too.'"
+      }
+    ],
+    "dictation": [
+      "Apparently it's the town's main landmark.",
+      "New flats are springing up near the station, too."
+    ]
+  }
+]

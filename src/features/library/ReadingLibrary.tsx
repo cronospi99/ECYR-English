@@ -11,7 +11,7 @@ import type { Worksheet } from '@/lib/worksheet';
 import { cn } from '@/lib/cn';
 import { AppIcon } from '@/components/icons';
 import { GENRE_ES } from './labels';
-import { grammarSection, UnitTagLine, type TextTag } from './UnitTag';
+import { grammarSection, prettyQuote, UnitTagLine, type TextTag } from './UnitTag';
 
 export const minutes = (words: number) => Math.max(1, Math.round(words / 130));
 
@@ -131,7 +131,7 @@ export function Reader({ r, tag, onBack, backLabel = 'Library' }: { r: LibReadin
             {grammar && (
               <ul className="text-label-2 mt-2 list-disc space-y-0.5 pl-5 text-[13px]">
                 {tag.ev.map((q) => (
-                  <li key={q}>{q}</li>
+                  <li key={q}>{prettyQuote(q)}</li>
                 ))}
               </ul>
             )}

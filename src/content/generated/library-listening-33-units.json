@@ -1,0 +1,1431 @@
+[
+  {
+    "id": "l4-a1-radio-my-town",
+    "title": "Twenty Years in Bay Street",
+    "level": "A1",
+    "kind": "interview",
+    "topic": "Life changes",
+    "focus": "Past simple, present simple and present perfect",
+    "emoji": "📻",
+    "unit": "A1-16",
+    "grammar": [
+      0
+    ],
+    "speakers": [
+      {
+        "name": "Presenter",
+        "voice": "female",
+        "accent": "au"
+      },
+      {
+        "name": "Mr Haddad",
+        "voice": "male",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Mr Haddad, how long have you lived in Bay Street?"
+      },
+      {
+        "s": 1,
+        "text": "I've lived here for twenty years."
+      },
+      {
+        "s": 0,
+        "text": "What was it like back then?"
+      },
+      {
+        "s": 1,
+        "text": "It was very quiet. There were only two shops."
+      },
+      {
+        "s": 0,
+        "text": "And nowadays?"
+      },
+      {
+        "s": 1,
+        "text": "Now there are cafés everywhere, and lots of young people live here."
+      },
+      {
+        "s": 0,
+        "text": "Has your job changed, too?"
+      },
+      {
+        "s": 1,
+        "text": "Yes, it has. I was a driver, but now I have a small bakery."
+      },
+      {
+        "s": 0,
+        "text": "How did you learn to make bread?"
+      },
+      {
+        "s": 1,
+        "text": "My mother taught me when I was a boy."
+      },
+      {
+        "s": 0,
+        "text": "Do you like your street today?"
+      },
+      {
+        "s": 1,
+        "text": "I love it. It has improved a lot. I hope my grandchildren grow up here."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "How long has Mr Haddad lived in Bay Street?",
+        "options": [
+          "Two years",
+          "Twelve years",
+          "Twenty years",
+          "Thirty years"
+        ],
+        "answer": 2,
+        "explain_es": "Mr Haddad dice: 'I've lived here for twenty years'."
+      },
+      {
+        "type": "mc",
+        "q": "What was Bay Street like before?",
+        "options": [
+          "Quiet, with only two shops",
+          "Busy, with lots of cafés",
+          "Dirty, with no shops",
+          "Noisy, with many young people"
+        ],
+        "answer": 0,
+        "explain_es": "Mr Haddad dice: 'It was very quiet. There were only two shops'."
+      },
+      {
+        "type": "tf",
+        "q": "Mr Haddad works as a driver now.",
+        "answer": "F",
+        "explain_es": "Dice: 'I was a driver, but now I have a small bakery'."
+      },
+      {
+        "type": "gap",
+        "q": "His ____ taught him to make bread.",
+        "answer": "mother",
+        "explain_es": "Mr Haddad dice: 'My mother taught me when I was a boy'."
+      },
+      {
+        "type": "tf",
+        "q": "He thinks the street is better now.",
+        "answer": "T",
+        "explain_es": "Mr Haddad dice: 'It has improved a lot'."
+      },
+      {
+        "type": "mc",
+        "q": "What does he hope?",
+        "options": [
+          "To drive a bus again",
+          "To open a second bakery",
+          "To move to a quiet village",
+          "To see his grandchildren grow up there"
+        ],
+        "answer": 3,
+        "explain_es": "Dice: 'I hope my grandchildren grow up here'."
+      }
+    ],
+    "dictation": [
+      "I've lived here for twenty years.",
+      "It was very quiet."
+    ],
+    "ev": [
+      "how long have you lived in Bay Street?",
+      "There were only two shops.",
+      "I was a driver, but now I have a small bakery."
+    ]
+  },
+  {
+    "id": "l4-a2-lost-and-found-office",
+    "title": "Something in the Staff Room",
+    "level": "A2",
+    "kind": "dialogue",
+    "topic": "School",
+    "focus": "Indefinite pronouns",
+    "emoji": "📦",
+    "unit": "A2-2",
+    "grammar": [
+      2
+    ],
+    "speakers": [
+      {
+        "name": "Ms Okafor",
+        "voice": "female",
+        "accent": "uk"
+      },
+      {
+        "name": "Ravi",
+        "voice": "male",
+        "accent": "au"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Ravi, has anybody opened this big box?"
+      },
+      {
+        "s": 1,
+        "text": "Nobody, as far as I know. What's in it?"
+      },
+      {
+        "s": 0,
+        "text": "Something heavy. Can you give me a hand?"
+      },
+      {
+        "s": 1,
+        "text": "Sure. Oh, look! It's full of things for the school fair."
+      },
+      {
+        "s": 0,
+        "text": "Good. Is there anything to drink from? We've run out of cups."
+      },
+      {
+        "s": 1,
+        "text": "Let me see. There are a few plates, but nothing for drinks."
+      },
+      {
+        "s": 0,
+        "text": "That's a pity. I've looked everywhere in the kitchen."
+      },
+      {
+        "s": 1,
+        "text": "Maybe someone in the sports club has some."
+      },
+      {
+        "s": 0,
+        "text": "Could you ask? Politely, please. They're still upset about the chairs."
+      },
+      {
+        "s": 1,
+        "text": "No problem. How many cups do we need?"
+      },
+      {
+        "s": 0,
+        "text": "Plenty. Everyone gets a free drink, so about two hundred."
+      },
+      {
+        "s": 1,
+        "text": "Right. I'll go somewhere quiet and phone the coach."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What is in the big box?",
+        "options": [
+          "Books for the library",
+          "Things for the school fair",
+          "Cups for the sports club",
+          "Chairs for the staff room"
+        ],
+        "answer": 1,
+        "explain_es": "Ravi dice: 'It's full of things for the school fair'."
+      },
+      {
+        "type": "tf",
+        "q": "Ravi thinks that nobody has opened the box.",
+        "answer": "T",
+        "explain_es": "Ravi responde: 'Nobody, as far as I know'."
+      },
+      {
+        "type": "mc",
+        "q": "What does Ravi find in the box for drinks?",
+        "options": [
+          "Plenty of cups",
+          "A few glasses",
+          "Some bottles",
+          "Nothing at all"
+        ],
+        "answer": 3,
+        "explain_es": "Ravi dice: 'There are a few plates, but nothing for drinks'."
+      },
+      {
+        "type": "tf",
+        "q": "Ms Okafor hasn't checked the kitchen.",
+        "answer": "F",
+        "explain_es": "Ms Okafor dice: 'I've looked everywhere in the kitchen'."
+      },
+      {
+        "type": "mc",
+        "q": "Why does Ravi need to ask politely?",
+        "options": [
+          "The club is still upset about the chairs",
+          "The coach is Ms Okafor's new boss",
+          "The cups were very expensive",
+          "The fair has already started"
+        ],
+        "answer": 0,
+        "explain_es": "Ms Okafor dice: 'They're still upset about the chairs'."
+      },
+      {
+        "type": "gap",
+        "q": "They need about two ____ cups.",
+        "answer": "hundred",
+        "explain_es": "Ms Okafor dice: 'so about two hundred'."
+      }
+    ],
+    "dictation": [
+      "We've run out of cups.",
+      "I've looked everywhere in the kitchen."
+    ],
+    "ev": [
+      "has anybody opened this big box?",
+      "There are a few plates, but nothing for drinks.",
+      "I've looked everywhere in the kitchen."
+    ]
+  },
+  {
+    "id": "l4-a2-two-study-spots",
+    "title": "Not as Quiet as It Looks",
+    "level": "A2",
+    "kind": "dialogue",
+    "topic": "Study life",
+    "focus": "Comparisons with (not) as … as",
+    "emoji": "📚",
+    "unit": "A2-3",
+    "grammar": [
+      2
+    ],
+    "speakers": [
+      {
+        "name": "Lucas",
+        "voice": "male",
+        "accent": "us"
+      },
+      {
+        "name": "Amina",
+        "voice": "female",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "So where shall we study, the library or Moon Café?"
+      },
+      {
+        "s": 1,
+        "text": "The café, maybe? It's got better chairs."
+      },
+      {
+        "s": 0,
+        "text": "True, but it isn't as quiet as the library."
+      },
+      {
+        "s": 1,
+        "text": "The library's so crowded in exam week, though."
+      },
+      {
+        "s": 0,
+        "text": "Not as crowded as the café on Fridays!"
+      },
+      {
+        "s": 1,
+        "text": "OK, good point. And the café's expensive."
+      },
+      {
+        "s": 0,
+        "text": "Is it? I thought the drinks were cheap."
+      },
+      {
+        "s": 1,
+        "text": "They're not as cheap as they were last year."
+      },
+      {
+        "s": 0,
+        "text": "What about the library's study rooms?"
+      },
+      {
+        "s": 1,
+        "text": "They're just as comfortable as the café, and they're free."
+      },
+      {
+        "s": 0,
+        "text": "So what's the drawback?"
+      },
+      {
+        "s": 1,
+        "text": "We can't eat there. And I wish we could!"
+      },
+      {
+        "s": 0,
+        "text": "I can put up with that for two hours."
+      },
+      {
+        "s": 1,
+        "text": "Fine. I'll book a room."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What is better about the café, according to Amina?",
+        "options": [
+          "The drinks",
+          "The opening hours",
+          "The chairs",
+          "The free wifi"
+        ],
+        "answer": 2,
+        "explain_es": "Amina dice: 'It's got better chairs'."
+      },
+      {
+        "type": "tf",
+        "q": "Lucas says the library is quieter than the café.",
+        "answer": "T",
+        "explain_es": "Lucas dice: 'it isn't as quiet as the library'."
+      },
+      {
+        "type": "mc",
+        "q": "What does Amina say about drink prices at the café?",
+        "options": [
+          "They are lower than before",
+          "They are higher than last year",
+          "They are the same as last year",
+          "They are lower on Fridays"
+        ],
+        "answer": 1,
+        "explain_es": "Amina dice: 'They're not as cheap as they were last year'."
+      },
+      {
+        "type": "tf",
+        "q": "Amina thinks the study rooms are less comfortable than the café.",
+        "answer": "F",
+        "explain_es": "Amina dice: 'They're just as comfortable as the café'."
+      },
+      {
+        "type": "gap",
+        "q": "They can't ____ in the study rooms.",
+        "answer": "eat",
+        "explain_es": "Amina dice: 'We can't eat there'."
+      },
+      {
+        "type": "mc",
+        "q": "What do they decide to do?",
+        "options": [
+          "Go to the café on Friday",
+          "Study at Lucas's house",
+          "Wait until after exam week",
+          "Use a study room at the library"
+        ],
+        "answer": 3,
+        "explain_es": "Lucas dice 'I can put up with that' y Amina responde 'I'll book a room'."
+      }
+    ],
+    "dictation": [
+      "They're not as cheap as they were last year.",
+      "I'll book a room."
+    ],
+    "ev": [
+      "it isn't as quiet as the library.",
+      "Not as crowded as the café on Fridays!",
+      "They're not as cheap as they were last year."
+    ]
+  },
+  {
+    "id": "l4-a2-kayak-briefing",
+    "title": "Look After Yourselves",
+    "level": "A2",
+    "kind": "dialogue",
+    "topic": "Outdoor activities",
+    "focus": "Reflexive pronouns and each other",
+    "emoji": "🛶",
+    "unit": "A2-6",
+    "grammar": [
+      2
+    ],
+    "speakers": [
+      {
+        "name": "Instructor",
+        "voice": "female",
+        "accent": "au"
+      },
+      {
+        "name": "Felix",
+        "voice": "male",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Right, everyone. Put your bags away and listen."
+      },
+      {
+        "s": 1,
+        "text": "Sorry, can I ask something? Do we get help with the life jackets?"
+      },
+      {
+        "s": 0,
+        "text": "You put them on yourselves, and then you check each other."
+      },
+      {
+        "s": 1,
+        "text": "OK. And if I can't do mine up?"
+      },
+      {
+        "s": 0,
+        "text": "Don't worry, I'll sort it out myself."
+      },
+      {
+        "s": 1,
+        "text": "Are we alone in the kayaks?"
+      },
+      {
+        "s": 0,
+        "text": "No, two people in each one. You look after each other."
+      },
+      {
+        "s": 1,
+        "text": "My sister wants to go by herself."
+      },
+      {
+        "s": 0,
+        "text": "I'm afraid she can't. She's only twelve."
+      },
+      {
+        "s": 1,
+        "text": "She won't like that. She thinks she can do everything herself."
+      },
+      {
+        "s": 0,
+        "text": "She can enjoy herself with a partner too. Would you mind going with her?"
+      },
+      {
+        "s": 1,
+        "text": "Not at all. We never talk to each other at home, so it'll be a change!"
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Who puts the life jackets on the students?",
+        "options": [
+          "The instructor does it for them",
+          "The students do it themselves",
+          "Felix does it for everyone",
+          "Their parents do it for them"
+        ],
+        "answer": 1,
+        "explain_es": "La instructora dice: 'You put them on yourselves'."
+      },
+      {
+        "type": "tf",
+        "q": "Students have to check one another's life jackets.",
+        "answer": "T",
+        "explain_es": "La instructora dice: 'then you check each other'."
+      },
+      {
+        "type": "mc",
+        "q": "How many people go in each kayak?",
+        "options": [
+          "One",
+          "Three",
+          "Two",
+          "Four"
+        ],
+        "answer": 2,
+        "explain_es": "La instructora dice: 'two people in each one'."
+      },
+      {
+        "type": "gap",
+        "q": "Felix's sister is only ____ years old.",
+        "answer": "twelve",
+        "accept": [
+          "12"
+        ],
+        "explain_es": "La instructora dice: 'She's only twelve'."
+      },
+      {
+        "type": "tf",
+        "q": "Felix's sister is allowed to use a kayak alone.",
+        "answer": "F",
+        "explain_es": "La instructora dice: 'I'm afraid she can't'."
+      },
+      {
+        "type": "mc",
+        "q": "What does Felix agree to do?",
+        "options": [
+          "Go in a kayak with his sister",
+          "Stay on land with the bags",
+          "Teach the group about safety",
+          "Take his sister home early"
+        ],
+        "answer": 0,
+        "explain_es": "A 'Would you mind going with her?' Felix responde 'Not at all'."
+      }
+    ],
+    "dictation": [
+      "Put your bags away and listen.",
+      "You look after each other."
+    ],
+    "ev": [
+      "You put them on yourselves, and then you check each other.",
+      "I'll sort it out myself.",
+      "My sister wants to go by herself."
+    ]
+  },
+  {
+    "id": "l4-a2-treasure-hunt-route",
+    "title": "The Treasure Hunt Route",
+    "level": "A2",
+    "kind": "instructions",
+    "topic": "Directions",
+    "focus": "Prepositions of movement",
+    "emoji": "🧭",
+    "unit": "A2-7",
+    "grammar": [
+      2
+    ],
+    "speakers": [
+      {
+        "name": "Organiser",
+        "voice": "male",
+        "accent": "us"
+      },
+      {
+        "name": "Nadia",
+        "voice": "female",
+        "accent": "au"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Here are your instructions. Start here and walk through the park."
+      },
+      {
+        "s": 1,
+        "text": "Through the park. Got it."
+      },
+      {
+        "s": 0,
+        "text": "Then go over the wooden bridge."
+      },
+      {
+        "s": 1,
+        "text": "Over the bridge. Do we turn there?"
+      },
+      {
+        "s": 0,
+        "text": "Yes. Walk along the river until you see a red boat."
+      },
+      {
+        "s": 1,
+        "text": "And the first clue is on the boat?"
+      },
+      {
+        "s": 0,
+        "text": "No, don't get onto it! The clue is under a bench opposite."
+      },
+      {
+        "s": 1,
+        "text": "OK. What next?"
+      },
+      {
+        "s": 0,
+        "text": "Go up the steps to the old clock tower."
+      },
+      {
+        "s": 1,
+        "text": "Do we go into the tower?"
+      },
+      {
+        "s": 0,
+        "text": "No, go round it. Then come down the hill, past the bakery."
+      },
+      {
+        "s": 1,
+        "text": "What's this small mirror used for?"
+      },
+      {
+        "s": 0,
+        "text": "You'll need it to read the last clue. Make sure you don't break it."
+      },
+      {
+        "s": 1,
+        "text": "It'll come in handy, then. Let's go!"
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Where do the players walk first?",
+        "options": [
+          "Across the river",
+          "Round the tower",
+          "Through the park",
+          "Past the bakery"
+        ],
+        "answer": 2,
+        "explain_es": "El organizador dice: 'walk through the park'."
+      },
+      {
+        "type": "mc",
+        "q": "How long do they walk along the river?",
+        "options": [
+          "Until they see a red boat",
+          "Until they reach the bakery",
+          "Until they find some steps",
+          "Until the clock rings"
+        ],
+        "answer": 0,
+        "explain_es": "Dice: 'Walk along the river until you see a red boat'."
+      },
+      {
+        "type": "tf",
+        "q": "The first clue is on the boat.",
+        "answer": "F",
+        "explain_es": "El organizador dice: 'The clue is under a bench opposite'."
+      },
+      {
+        "type": "tf",
+        "q": "The players shouldn't go inside the clock tower.",
+        "answer": "T",
+        "explain_es": "A 'Do we go into the tower?' responde: 'No, go round it'."
+      },
+      {
+        "type": "gap",
+        "q": "They come down the hill, past the ____.",
+        "answer": "bakery",
+        "explain_es": "Dice: 'come down the hill, past the bakery'."
+      },
+      {
+        "type": "mc",
+        "q": "What is the mirror for?",
+        "options": [
+          "Sending a signal to the team",
+          "Reading the last clue",
+          "Looking behind the bench",
+          "Taking a photo of the tower"
+        ],
+        "answer": 1,
+        "explain_es": "Dice: 'You'll need it to read the last clue'."
+      }
+    ],
+    "dictation": [
+      "Start here and walk through the park.",
+      "Go up the steps to the old clock tower."
+    ],
+    "ev": [
+      "walk through the park.",
+      "go over the wooden bridge.",
+      "Walk along the river until you see a red boat."
+    ]
+  },
+  {
+    "id": "l4-a2-podcast-turning-point",
+    "title": "The Day Everything Changed",
+    "level": "A2",
+    "kind": "interview",
+    "topic": "Life events",
+    "focus": "Relative clauses of time with when",
+    "emoji": "🎙️",
+    "unit": "A2-8",
+    "grammar": [
+      0
+    ],
+    "speakers": [
+      {
+        "name": "Host",
+        "voice": "male",
+        "accent": "uk"
+      },
+      {
+        "name": "Ingrid",
+        "voice": "female",
+        "accent": "us"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Today's guest is Ingrid, a chef from Norway. Ingrid, was there a turning point for you?"
+      },
+      {
+        "s": 1,
+        "text": "Oh, yes. The summer when I was sixteen."
+      },
+      {
+        "s": 0,
+        "text": "What happened?"
+      },
+      {
+        "s": 1,
+        "text": "It was the year when my aunt opened a tiny restaurant."
+      },
+      {
+        "s": 0,
+        "text": "And you helped her?"
+      },
+      {
+        "s": 1,
+        "text": "I washed plates. But there was one evening when the cook didn't come."
+      },
+      {
+        "s": 0,
+        "text": "No way! So you cooked?"
+      },
+      {
+        "s": 1,
+        "text": "I had to! That was the moment when I realised I loved it."
+      },
+      {
+        "s": 0,
+        "text": "Did you leave school then?"
+      },
+      {
+        "s": 1,
+        "text": "No, I waited until I graduated."
+      },
+      {
+        "s": 0,
+        "text": "Was there a time when you wanted to give up?"
+      },
+      {
+        "s": 1,
+        "text": "The winter when we had no customers. Luckily, things got better eventually."
+      },
+      {
+        "s": 0,
+        "text": "Lovely. Thanks, Ingrid."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "How old was Ingrid in the important summer?",
+        "options": [
+          "Thirteen",
+          "Sixteen",
+          "Eighteen",
+          "Twenty"
+        ],
+        "answer": 1,
+        "explain_es": "Ingrid dice: 'The summer when I was sixteen'."
+      },
+      {
+        "type": "mc",
+        "q": "What happened that year?",
+        "options": [
+          "Her school closed for a term",
+          "Ingrid moved away from Norway",
+          "Her aunt opened a restaurant",
+          "Ingrid won a cooking prize"
+        ],
+        "answer": 2,
+        "explain_es": "Ingrid dice: 'the year when my aunt opened a tiny restaurant'."
+      },
+      {
+        "type": "gap",
+        "q": "At first, Ingrid washed ____.",
+        "answer": "plates",
+        "explain_es": "Ingrid dice: 'I washed plates'."
+      },
+      {
+        "type": "mc",
+        "q": "When did Ingrid understand that she loved cooking?",
+        "options": [
+          "When she had to replace the cook",
+          "When she finished at school",
+          "When the customers stopped coming",
+          "When her aunt gave her a present"
+        ],
+        "answer": 0,
+        "explain_es": "El cocinero no llegó, ella cocinó y dice: 'That was the moment when I realised I loved it'."
+      },
+      {
+        "type": "tf",
+        "q": "Ingrid left school before she graduated.",
+        "answer": "F",
+        "explain_es": "Ingrid dice: 'I waited until I graduated'."
+      },
+      {
+        "type": "tf",
+        "q": "There was a winter without any customers.",
+        "answer": "T",
+        "explain_es": "Ingrid dice: 'The winter when we had no customers'."
+      }
+    ],
+    "dictation": [
+      "The summer when I was sixteen.",
+      "I waited until I graduated."
+    ],
+    "ev": [
+      "The summer when I was sixteen.",
+      "It was the year when my aunt opened a tiny restaurant.",
+      "there was one evening when the cook didn't come."
+    ]
+  },
+  {
+    "id": "l4-a2-before-the-concert",
+    "title": "Before the Doors Open",
+    "level": "A2",
+    "kind": "dialogue",
+    "topic": "Music",
+    "focus": "Time clauses with when, after and before",
+    "emoji": "🎤",
+    "unit": "A2-8",
+    "grammar": [
+      1
+    ],
+    "speakers": [
+      {
+        "name": "Manager",
+        "voice": "female",
+        "accent": "us"
+      },
+      {
+        "name": "Kofi",
+        "voice": "male",
+        "accent": "au"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Kofi, it's your first night, so let's check the plan."
+      },
+      {
+        "s": 1,
+        "text": "Great. What do I do when I finish here?"
+      },
+      {
+        "s": 0,
+        "text": "Before the band arrives, put water on the stage."
+      },
+      {
+        "s": 1,
+        "text": "OK. And after they arrive?"
+      },
+      {
+        "s": 0,
+        "text": "When they start the sound check, stand by the back door."
+      },
+      {
+        "s": 1,
+        "text": "Can I get something to eat?"
+      },
+      {
+        "s": 0,
+        "text": "Yes, but eat before the doors open. You won't have time later."
+      },
+      {
+        "s": 1,
+        "text": "What time do they open?"
+      },
+      {
+        "s": 0,
+        "text": "At seven. As soon as people come in, you check their tickets."
+      },
+      {
+        "s": 1,
+        "text": "And when the show begins?"
+      },
+      {
+        "s": 0,
+        "text": "Close the doors and wait until the second song. Then you can let people in if they're late."
+      },
+      {
+        "s": 1,
+        "text": "And after the concert?"
+      },
+      {
+        "s": 0,
+        "text": "After everyone leaves, we tidy up. Meanwhile, the band eats all our biscuits."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What must Kofi do before the band arrives?",
+        "options": [
+          "Check the tickets",
+          "Put water on the stage",
+          "Close the back door",
+          "Tidy up the hall"
+        ],
+        "answer": 1,
+        "explain_es": "La encargada dice: 'Before the band arrives, put water on the stage'."
+      },
+      {
+        "type": "mc",
+        "q": "Where does Kofi stand during the sound check?",
+        "options": [
+          "By the stage",
+          "By the front door",
+          "By the ticket desk",
+          "By the back door"
+        ],
+        "answer": 3,
+        "explain_es": "Dice: 'When they start the sound check, stand by the back door'."
+      },
+      {
+        "type": "tf",
+        "q": "Kofi should eat after the doors open.",
+        "answer": "F",
+        "explain_es": "Dice: 'eat before the doors open'."
+      },
+      {
+        "type": "gap",
+        "q": "The doors open at ____.",
+        "answer": "seven",
+        "accept": [
+          "7"
+        ],
+        "explain_es": "Dice: 'At seven'."
+      },
+      {
+        "type": "mc",
+        "q": "If people are late, when can they go in?",
+        "options": [
+          "From the second song onwards",
+          "Just before the show begins",
+          "Only after the concert ends",
+          "During the sound check"
+        ],
+        "answer": 0,
+        "explain_es": "Dice: 'wait until the second song. Then you can let people in if they're late'."
+      },
+      {
+        "type": "tf",
+        "q": "They tidy up after everyone leaves.",
+        "answer": "T",
+        "explain_es": "Dice: 'After everyone leaves, we tidy up'."
+      }
+    ],
+    "dictation": [
+      "Before the band arrives, put water on the stage.",
+      "After everyone leaves, we tidy up."
+    ],
+    "ev": [
+      "Before the band arrives, put water on the stage.",
+      "When they start the sound check, stand by the back door.",
+      "eat before the doors open."
+    ]
+  },
+  {
+    "id": "l4-a2-why-quit-the-team",
+    "title": "Why Chess?",
+    "level": "A2",
+    "kind": "dialogue",
+    "topic": "Free time",
+    "focus": "Clauses with because; likes and dislikes",
+    "emoji": "♟️",
+    "unit": "A2-10",
+    "grammar": [
+      1
+    ],
+    "speakers": [
+      {
+        "name": "Yuki",
+        "voice": "female",
+        "accent": "au"
+      },
+      {
+        "name": "Marco",
+        "voice": "male",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Marco, is it true? You've left the basketball team?"
+      },
+      {
+        "s": 1,
+        "text": "Yes. I joined the chess club instead."
+      },
+      {
+        "s": 0,
+        "text": "Chess? Why? You're really into sport."
+      },
+      {
+        "s": 1,
+        "text": "I was. But I got fed up because we trained at six in the morning."
+      },
+      {
+        "s": 0,
+        "text": "I can't stand early mornings either. But isn't chess boring?"
+      },
+      {
+        "s": 1,
+        "text": "Not at all. I enjoy it because every game is different."
+      },
+      {
+        "s": 0,
+        "text": "Hmm. I'd be bored because you sit still for so long."
+      },
+      {
+        "s": 1,
+        "text": "That's why I still ride my bike."
+      },
+      {
+        "s": 0,
+        "text": "Is there another reason?"
+      },
+      {
+        "s": 1,
+        "text": "Well... I go on Mondays because Sara goes on Mondays."
+      },
+      {
+        "s": 0,
+        "text": "Ha! I knew it!"
+      },
+      {
+        "s": 1,
+        "text": "Don't laugh. She's good. I lose because I can't concentrate!"
+      },
+      {
+        "s": 0,
+        "text": "You should go on Fridays, then."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Why did Marco get fed up with basketball?",
+        "options": [
+          "The coach was not very kind",
+          "The training was very early",
+          "The team lost every match",
+          "The club was too far away"
+        ],
+        "answer": 1,
+        "explain_es": "Marco dice: 'because we trained at six in the morning'."
+      },
+      {
+        "type": "mc",
+        "q": "Why does Marco enjoy chess?",
+        "options": [
+          "Every game is different",
+          "The games are very short",
+          "He wins most of the time",
+          "It is a kind of exercise"
+        ],
+        "answer": 0,
+        "explain_es": "Marco dice: 'I enjoy it because every game is different'."
+      },
+      {
+        "type": "tf",
+        "q": "Yuki likes getting up early.",
+        "answer": "F",
+        "explain_es": "Yuki dice: 'I can't stand early mornings either'."
+      },
+      {
+        "type": "gap",
+        "q": "Marco still rides his ____.",
+        "answer": "bike",
+        "explain_es": "Marco dice: 'I still ride my bike'."
+      },
+      {
+        "type": "mc",
+        "q": "Why does Marco go to chess on Mondays?",
+        "options": [
+          "The club is closed on Fridays",
+          "Yuki plays on that day",
+          "He has no classes then",
+          "Sara goes on that day"
+        ],
+        "answer": 3,
+        "explain_es": "Marco dice: 'I go on Mondays because Sara goes on Mondays'."
+      },
+      {
+        "type": "tf",
+        "q": "Marco says he loses because he can't concentrate.",
+        "answer": "T",
+        "explain_es": "Marco dice: 'I lose because I can't concentrate!'"
+      }
+    ],
+    "dictation": [
+      "I joined the chess club instead.",
+      "I enjoy it because every game is different."
+    ],
+    "ev": [
+      "I got fed up because we trained at six in the morning.",
+      "I enjoy it because every game is different.",
+      "I'd be bored because you sit still for so long."
+    ]
+  },
+  {
+    "id": "l4-a2-lighthouse-audio-guide",
+    "title": "The Lighthouse at Gull Point",
+    "level": "A2",
+    "kind": "monologue",
+    "topic": "History",
+    "focus": "Passive with by (past simple)",
+    "emoji": "🗼",
+    "unit": "A2-11",
+    "grammar": [
+      0
+    ],
+    "speakers": [
+      {
+        "name": "Audio guide",
+        "voice": "female",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Welcome to Gull Point. Press two if you'd like to hear about the lighthouse."
+      },
+      {
+        "s": 0,
+        "text": "Right, let's start. This tower was built by local fishermen."
+      },
+      {
+        "s": 0,
+        "text": "Before that, many boats were damaged by the rocks."
+      },
+      {
+        "s": 0,
+        "text": "The plan was drawn by a young teacher called Ada Finch. She wasn't an engineer at all!"
+      },
+      {
+        "s": 0,
+        "text": "The stones were carried up the hill by donkeys."
+      },
+      {
+        "s": 0,
+        "text": "Originally, the lamp was lit by one family, the Morrows."
+      },
+      {
+        "s": 0,
+        "text": "Every night, one of them climbed ninety steps to do it."
+      },
+      {
+        "s": 0,
+        "text": "Later, the tower was hit by a terrible storm, and the top was destroyed."
+      },
+      {
+        "s": 0,
+        "text": "It was repaired by volunteers from the village."
+      },
+      {
+        "s": 0,
+        "text": "Today, you can climb to the top yourself. Just hold the rail, please."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Who built the tower?",
+        "options": [
+          "Local fishermen",
+          "A family of engineers",
+          "Soldiers from the city",
+          "Children from the school"
+        ],
+        "answer": 0,
+        "explain_es": "La guía dice: 'This tower was built by local fishermen'."
+      },
+      {
+        "type": "mc",
+        "q": "Who drew the plan?",
+        "options": [
+          "One of the Morrows",
+          "A young teacher",
+          "A famous engineer",
+          "A village volunteer"
+        ],
+        "answer": 1,
+        "explain_es": "Dice: 'The plan was drawn by a young teacher called Ada Finch'."
+      },
+      {
+        "type": "gap",
+        "q": "The stones were carried up the hill by ____.",
+        "answer": "donkeys",
+        "explain_es": "Dice: 'The stones were carried up the hill by donkeys'."
+      },
+      {
+        "type": "tf",
+        "q": "At first, the lamp was lit by one family.",
+        "answer": "T",
+        "explain_es": "Dice: 'Originally, the lamp was lit by one family'."
+      },
+      {
+        "type": "mc",
+        "q": "What destroyed the top of the tower?",
+        "options": [
+          "A fire",
+          "A large boat",
+          "A terrible storm",
+          "Falling rocks"
+        ],
+        "answer": 2,
+        "explain_es": "Dice: 'the tower was hit by a terrible storm, and the top was destroyed'."
+      },
+      {
+        "type": "tf",
+        "q": "Visitors aren't allowed to go to the top today.",
+        "answer": "F",
+        "explain_es": "Dice: 'Today, you can climb to the top yourself'."
+      }
+    ],
+    "dictation": [
+      "This tower was built by local fishermen.",
+      "Just hold the rail, please."
+    ],
+    "ev": [
+      "This tower was built by local fishermen.",
+      "many boats were damaged by the rocks.",
+      "The stones were carried up the hill by donkeys."
+    ]
+  },
+  {
+    "id": "l4-a2-strange-noise-flat",
+    "title": "You Look Exhausted",
+    "level": "A2",
+    "kind": "dialogue",
+    "topic": "Home",
+    "focus": "Present perfect continuous",
+    "emoji": "🔧",
+    "unit": "A2-12",
+    "grammar": [
+      1
+    ],
+    "speakers": [
+      {
+        "name": "Hugo",
+        "voice": "male",
+        "accent": "us"
+      },
+      {
+        "name": "Leila",
+        "voice": "female",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Leila, you look exhausted. What have you been doing?"
+      },
+      {
+        "s": 1,
+        "text": "I've been looking for a noise all morning."
+      },
+      {
+        "s": 0,
+        "text": "A noise? What kind?"
+      },
+      {
+        "s": 1,
+        "text": "A sort of tapping. It's been going on since Sunday."
+      },
+      {
+        "s": 0,
+        "text": "Have you been sleeping OK?"
+      },
+      {
+        "s": 1,
+        "text": "Not really. I've been getting up at three to check."
+      },
+      {
+        "s": 0,
+        "text": "Have you asked the neighbours?"
+      },
+      {
+        "s": 1,
+        "text": "Yes. Mr Ito has been looking into it with me."
+      },
+      {
+        "s": 0,
+        "text": "Any progress?"
+      },
+      {
+        "s": 1,
+        "text": "We've checked the pipes and the windows. Nothing."
+      },
+      {
+        "s": 0,
+        "text": "Wait. Can you hear that? It's coming from the balcony."
+      },
+      {
+        "s": 1,
+        "text": "Oh! It's a bird. It's been building a nest behind my old chair!"
+      },
+      {
+        "s": 0,
+        "text": "Then you'd better leave it there."
+      },
+      {
+        "s": 1,
+        "text": "I suppose so. I'll keep an eye on it."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Why is Leila tired?",
+        "options": [
+          "She has been working at night",
+          "She has been painting the balcony",
+          "She has been searching for a noise",
+          "She has been looking after a baby"
+        ],
+        "answer": 2,
+        "explain_es": "Leila dice: 'I've been looking for a noise all morning'."
+      },
+      {
+        "type": "tf",
+        "q": "The noise started this morning.",
+        "answer": "F",
+        "explain_es": "Leila dice: 'It's been going on since Sunday'."
+      },
+      {
+        "type": "mc",
+        "q": "Who has been helping Leila?",
+        "options": [
+          "Her neighbour Mr Ito",
+          "Her flatmate Hugo",
+          "A man who fixes pipes",
+          "A friend from work"
+        ],
+        "answer": 0,
+        "explain_es": "Leila dice: 'Mr Ito has been looking into it with me'."
+      },
+      {
+        "type": "gap",
+        "q": "They have checked the pipes and the ____.",
+        "answer": "windows",
+        "explain_es": "Leila dice: 'We've checked the pipes and the windows'."
+      },
+      {
+        "type": "mc",
+        "q": "What is making the noise?",
+        "options": [
+          "A broken chair",
+          "A bird",
+          "A water pipe",
+          "A loose window"
+        ],
+        "answer": 1,
+        "explain_es": "Leila dice: 'It's a bird. It's been building a nest behind my old chair!'"
+      },
+      {
+        "type": "tf",
+        "q": "Leila agrees to leave the nest where it is.",
+        "answer": "T",
+        "explain_es": "Hugo le aconseja dejarlo y ella dice: 'I suppose so. I'll keep an eye on it'."
+      }
+    ],
+    "dictation": [
+      "What have you been doing?",
+      "It's been going on since Sunday."
+    ],
+    "ev": [
+      "What have you been doing?",
+      "I've been looking for a noise all morning.",
+      "It's been going on since Sunday."
+    ]
+  }
+]

@@ -1,0 +1,876 @@
+[
+  {
+    "id": "l4-a2-science-museum-visit",
+    "title": "Two Views of the Science Museum",
+    "level": "A2",
+    "kind": "dialogue",
+    "topic": "Culture",
+    "focus": "Participles as adjectives: -ed and -ing",
+    "emoji": "🔭",
+    "unit": "A2-13",
+    "grammar": [
+      0
+    ],
+    "speakers": [
+      {
+        "name": "Tariq",
+        "voice": "male",
+        "accent": "uk"
+      },
+      {
+        "name": "Chloe",
+        "voice": "female",
+        "accent": "au"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "So, what did you think of the Science Museum?"
+      },
+      {
+        "s": 1,
+        "text": "The space room was fascinating! I could've stayed all day."
+      },
+      {
+        "s": 0,
+        "text": "Really? I was a bit disappointed."
+      },
+      {
+        "s": 1,
+        "text": "Disappointed? Why?"
+      },
+      {
+        "s": 0,
+        "text": "The robot was broken. I'd wanted to see it for weeks."
+      },
+      {
+        "s": 1,
+        "text": "Oh, that's annoying. What about the maze of mirrors?"
+      },
+      {
+        "s": 0,
+        "text": "Very confusing. I walked into the same wall three times."
+      },
+      {
+        "s": 1,
+        "text": "I saw you! You didn't look confused. You looked frightened!"
+      },
+      {
+        "s": 0,
+        "text": "I was tired. All those stairs are exhausting."
+      },
+      {
+        "s": 1,
+        "text": "True. But the guide was impressive, wasn't she?"
+      },
+      {
+        "s": 0,
+        "text": "Yes. She never seemed bored, even with our silly questions."
+      },
+      {
+        "s": 1,
+        "text": "So would you go back?"
+      },
+      {
+        "s": 0,
+        "text": "Yes, if they mend the robot. I'm still interested in it!"
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Which part did Chloe enjoy a lot?",
+        "options": [
+          "The robot show",
+          "The space room",
+          "The mirror maze",
+          "The long stairs"
+        ],
+        "answer": 1,
+        "explain_es": "Chloe dice: 'The space room was fascinating!'"
+      },
+      {
+        "type": "mc",
+        "q": "Why was Tariq disappointed?",
+        "options": [
+          "The tickets were expensive",
+          "The museum closed early",
+          "The guide was boring",
+          "The robot was broken"
+        ],
+        "answer": 3,
+        "explain_es": "Tariq dice: 'The robot was broken'."
+      },
+      {
+        "type": "tf",
+        "q": "Tariq thought the maze of mirrors was easy to understand.",
+        "answer": "F",
+        "explain_es": "Tariq dice: 'Very confusing'."
+      },
+      {
+        "type": "gap",
+        "q": "Tariq walked into the same wall ____ times.",
+        "answer": "three",
+        "accept": [
+          "3"
+        ],
+        "explain_es": "Tariq dice: 'I walked into the same wall three times'."
+      },
+      {
+        "type": "mc",
+        "q": "Tariq says the stairs are exhausting. What does he mean?",
+        "options": [
+          "The stairs make people very tired",
+          "The stairs are dangerous to use",
+          "The stairs make people very bored",
+          "The stairs are very hard to find"
+        ],
+        "answer": 0,
+        "explain_es": "'Exhausting' describe algo que cansa mucho; Tariq dice: 'All those stairs are exhausting'."
+      },
+      {
+        "type": "tf",
+        "q": "Chloe and Tariq both think well of the guide.",
+        "answer": "T",
+        "explain_es": "Chloe dice 'the guide was impressive' y Tariq responde 'Yes'."
+      }
+    ],
+    "dictation": [
+      "The space room was fascinating!",
+      "The robot was broken."
+    ],
+    "ev": [
+      "The space room was fascinating!",
+      "I was a bit disappointed.",
+      "All those stairs are exhausting."
+    ]
+  },
+  {
+    "id": "l4-a2-family-photo-wall",
+    "title": "The People on the Wall",
+    "level": "A2",
+    "kind": "dialogue",
+    "topic": "Family",
+    "focus": "Relative pronouns: who, that, which",
+    "emoji": "🖼️",
+    "unit": "A2-13",
+    "grammar": [
+      1
+    ],
+    "speakers": [
+      {
+        "name": "Sanne",
+        "voice": "female",
+        "accent": "us"
+      },
+      {
+        "name": "Emeka",
+        "voice": "male",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "I like your photo wall. Who's the man who's holding a fish?"
+      },
+      {
+        "s": 1,
+        "text": "That's my uncle Chidi. He's the relative who tells the longest stories."
+      },
+      {
+        "s": 0,
+        "text": "And the woman next to him?"
+      },
+      {
+        "s": 1,
+        "text": "The one who's wearing the yellow scarf? That's my aunt."
+      },
+      {
+        "s": 0,
+        "text": "What does she do?"
+      },
+      {
+        "s": 1,
+        "text": "She's in charge of a clinic that looks after animals."
+      },
+      {
+        "s": 0,
+        "text": "Nice. Is this the house which you grew up in?"
+      },
+      {
+        "s": 1,
+        "text": "No, that's my grandma's. It has a door that never closes properly."
+      },
+      {
+        "s": 0,
+        "text": "Ha! And this old bike?"
+      },
+      {
+        "s": 1,
+        "text": "It's the bike that my dad rode to work. It's very reliable."
+      },
+      {
+        "s": 0,
+        "text": "Do you still use it?"
+      },
+      {
+        "s": 1,
+        "text": "No. My sister, who is very annoying, took it last week."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What do we know about uncle Chidi?",
+        "options": [
+          "He works at a clinic",
+          "He lives with Grandma",
+          "He tells very long stories",
+          "He sells fish at a market"
+        ],
+        "answer": 2,
+        "explain_es": "Emeka dice: 'He's the relative who tells the longest stories'."
+      },
+      {
+        "type": "mc",
+        "q": "Who is wearing a yellow scarf?",
+        "options": [
+          "Emeka's aunt",
+          "Emeka's sister",
+          "Emeka's grandma",
+          "Sanne's aunt"
+        ],
+        "answer": 0,
+        "explain_es": "Emeka dice: 'The one who's wearing the yellow scarf? That's my aunt'."
+      },
+      {
+        "type": "tf",
+        "q": "The aunt is in charge of a clinic for animals.",
+        "answer": "T",
+        "explain_es": "Emeka dice: 'She's in charge of a clinic that looks after animals'."
+      },
+      {
+        "type": "tf",
+        "q": "The house in the photo is the one where Emeka grew up.",
+        "answer": "F",
+        "explain_es": "Emeka dice: 'No, that's my grandma's'."
+      },
+      {
+        "type": "mc",
+        "q": "What is the problem with Grandma's house?",
+        "options": [
+          "A window that is broken",
+          "A roof that lets in water",
+          "A stair that makes noise",
+          "A door that doesn't close well"
+        ],
+        "answer": 3,
+        "explain_es": "Emeka dice: 'It has a door that never closes properly'."
+      },
+      {
+        "type": "gap",
+        "q": "Emeka's ____ took the bike last week.",
+        "answer": "sister",
+        "explain_es": "Emeka dice: 'My sister, who is very annoying, took it last week'."
+      }
+    ],
+    "dictation": [
+      "He's the relative who tells the longest stories.",
+      "It's very reliable."
+    ],
+    "ev": [
+      "Who's the man who's holding a fish?",
+      "She's in charge of a clinic that looks after animals.",
+      "Is this the house which you grew up in?"
+    ]
+  },
+  {
+    "id": "l4-a2-lost-ticket-dilemma",
+    "title": "What Would You Do?",
+    "level": "A2",
+    "kind": "dialogue",
+    "topic": "Dilemmas",
+    "focus": "Second conditional",
+    "emoji": "🎟️",
+    "unit": "A2-15",
+    "grammar": [
+      0
+    ],
+    "speakers": [
+      {
+        "name": "Isabel",
+        "voice": "female",
+        "accent": "uk"
+      },
+      {
+        "name": "Dmitri",
+        "voice": "male",
+        "accent": "us"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Here's a question. What would you do if you found a concert ticket?"
+      },
+      {
+        "s": 1,
+        "text": "Easy. If I found one, I'd go to the concert!"
+      },
+      {
+        "s": 0,
+        "text": "Even if it had a name on it?"
+      },
+      {
+        "s": 1,
+        "text": "Oh. No. If there was a name, I'd try to find the person."
+      },
+      {
+        "s": 0,
+        "text": "How would you do that?"
+      },
+      {
+        "s": 1,
+        "text": "I'd ask at the ticket office. What about you?"
+      },
+      {
+        "s": 0,
+        "text": "I'd put a message online."
+      },
+      {
+        "s": 1,
+        "text": "Hmm. If you did that, anyone could say it was theirs."
+      },
+      {
+        "s": 0,
+        "text": "Not if I didn't show the seat number."
+      },
+      {
+        "s": 1,
+        "text": "Clever. And if nobody answered?"
+      },
+      {
+        "s": 0,
+        "text": "Then I'd give it to my brother."
+      },
+      {
+        "s": 1,
+        "text": "Your brother? He hates music!"
+      },
+      {
+        "s": 0,
+        "text": "Exactly. He'd give it straight back to me!"
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What is Dmitri's first answer?",
+        "options": [
+          "He would sell the ticket",
+          "He would go to the concert",
+          "He would call the police",
+          "He would throw it away"
+        ],
+        "answer": 1,
+        "explain_es": "Dmitri dice: 'If I found one, I'd go to the concert!'"
+      },
+      {
+        "type": "mc",
+        "q": "When does Dmitri change his mind?",
+        "options": [
+          "When the ticket is very cheap",
+          "When the concert is far away",
+          "When the band is not very good",
+          "When there is a name on it"
+        ],
+        "answer": 3,
+        "explain_es": "Dmitri dice: 'If there was a name, I'd try to find the person'."
+      },
+      {
+        "type": "tf",
+        "q": "Dmitri has really found a concert ticket.",
+        "answer": "F",
+        "explain_es": "Es una situación imaginaria: 'What would you do if you found a concert ticket?'"
+      },
+      {
+        "type": "mc",
+        "q": "Why does Isabel not want to show the seat number?",
+        "options": [
+          "So other people can't pretend it's theirs",
+          "So her brother can't use the ticket",
+          "So the price of the ticket stays secret",
+          "So the ticket office doesn't get angry"
+        ],
+        "answer": 0,
+        "explain_es": "Dmitri avisa que 'anyone could say it was theirs' e Isabel responde 'Not if I didn't show the seat number'."
+      },
+      {
+        "type": "gap",
+        "q": "Dmitri would ask at the ticket ____.",
+        "answer": "office",
+        "explain_es": "Dmitri dice: 'I'd ask at the ticket office'."
+      },
+      {
+        "type": "tf",
+        "q": "Isabel's brother doesn't like music.",
+        "answer": "T",
+        "explain_es": "Dmitri dice: 'He hates music!'"
+      }
+    ],
+    "dictation": [
+      "I'd ask at the ticket office.",
+      "I'd put a message online."
+    ],
+    "ev": [
+      "What would you do if you found a concert ticket?",
+      "If I found one, I'd go to the concert!",
+      "If there was a name, I'd try to find the person."
+    ]
+  },
+  {
+    "id": "l4-a2-burnt-dinner",
+    "title": "The Great Dinner Disaster",
+    "level": "A2",
+    "kind": "dialogue",
+    "topic": "Food",
+    "focus": "Should have and would have",
+    "emoji": "🔥",
+    "unit": "A2-15",
+    "grammar": [
+      1
+    ],
+    "speakers": [
+      {
+        "name": "Aisha",
+        "voice": "female",
+        "accent": "au"
+      },
+      {
+        "name": "Pedro",
+        "voice": "male",
+        "accent": "us"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Pedro, what's that smell?"
+      },
+      {
+        "s": 1,
+        "text": "That was dinner. It's burnt! I should have set a timer."
+      },
+      {
+        "s": 0,
+        "text": "Oh no! The whole pie?"
+      },
+      {
+        "s": 1,
+        "text": "All of it. I shouldn't have started that video game."
+      },
+      {
+        "s": 0,
+        "text": "You should have asked me to watch the oven."
+      },
+      {
+        "s": 1,
+        "text": "You were on the phone. I didn't want to interrupt."
+      },
+      {
+        "s": 0,
+        "text": "I wouldn't have minded!"
+      },
+      {
+        "s": 1,
+        "text": "Well, in hindsight, I should have made something simple."
+      },
+      {
+        "s": 0,
+        "text": "Soup would have been easier."
+      },
+      {
+        "s": 1,
+        "text": "Our guests arrive in an hour. Who's going to tell them?"
+      },
+      {
+        "s": 0,
+        "text": "Nobody. We'll order noodles instead."
+      },
+      {
+        "s": 1,
+        "text": "Great idea. I would have thought of that... eventually."
+      },
+      {
+        "s": 0,
+        "text": "Sure you would. Now open a window!"
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What happened to the dinner?",
+        "options": [
+          "It fell on the floor",
+          "The guests ate it early",
+          "It burnt in the oven",
+          "Pedro forgot to buy it"
+        ],
+        "answer": 2,
+        "explain_es": "Pedro dice: 'It's burnt!', y Aisha menciona el horno: 'watch the oven'."
+      },
+      {
+        "type": "tf",
+        "q": "Pedro set a timer for the pie.",
+        "answer": "F",
+        "explain_es": "Pedro dice: 'I should have set a timer', así que no lo puso."
+      },
+      {
+        "type": "mc",
+        "q": "What was Pedro doing while the pie was cooking?",
+        "options": [
+          "Playing a video game",
+          "Talking on the phone",
+          "Making some soup",
+          "Cleaning a window"
+        ],
+        "answer": 0,
+        "explain_es": "Pedro dice: 'I shouldn't have started that video game'."
+      },
+      {
+        "type": "tf",
+        "q": "Aisha says that she would have been happy to help.",
+        "answer": "T",
+        "explain_es": "Aisha dice: 'I wouldn't have minded!'"
+      },
+      {
+        "type": "gap",
+        "q": "The guests arrive in an ____.",
+        "answer": "hour",
+        "explain_es": "Pedro dice: 'Our guests arrive in an hour'."
+      },
+      {
+        "type": "mc",
+        "q": "What are they going to do now?",
+        "options": [
+          "Cook a second pie",
+          "Order some noodles",
+          "Make a simple soup",
+          "Call off the dinner"
+        ],
+        "answer": 1,
+        "explain_es": "Aisha dice: 'We'll order noodles instead'."
+      }
+    ],
+    "dictation": [
+      "I should have set a timer.",
+      "We'll order noodles instead."
+    ],
+    "ev": [
+      "I should have set a timer.",
+      "I shouldn't have started that video game.",
+      "You should have asked me to watch the oven."
+    ]
+  },
+  {
+    "id": "l4-a2-what-the-coach-said",
+    "title": "News from the Coach",
+    "level": "A2",
+    "kind": "phone-call",
+    "topic": "Sports",
+    "focus": "Reported speech: statements",
+    "emoji": "🏐",
+    "unit": "A2-16",
+    "grammar": [
+      0
+    ],
+    "speakers": [
+      {
+        "name": "Lina",
+        "voice": "female",
+        "accent": "us"
+      },
+      {
+        "name": "Josh",
+        "voice": "male",
+        "accent": "au"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Josh, you missed training! Are you OK?"
+      },
+      {
+        "s": 1,
+        "text": "Just a cold. What did the coach say?"
+      },
+      {
+        "s": 0,
+        "text": "She said that the final was on Sunday, not Saturday."
+      },
+      {
+        "s": 1,
+        "text": "Sunday? Did she say why?"
+      },
+      {
+        "s": 0,
+        "text": "Yes. She told us the sports hall was busy on Saturday."
+      },
+      {
+        "s": 1,
+        "text": "Anything about the team?"
+      },
+      {
+        "s": 0,
+        "text": "She said she wanted you to play, if you felt better."
+      },
+      {
+        "s": 1,
+        "text": "Brilliant. And the new shirts?"
+      },
+      {
+        "s": 0,
+        "text": "Marta complained that they were too big."
+      },
+      {
+        "s": 1,
+        "text": "Typical. Did the coach mention the bus?"
+      },
+      {
+        "s": 0,
+        "text": "She mentioned that it left at nine."
+      },
+      {
+        "s": 1,
+        "text": "Nine. Got it."
+      },
+      {
+        "s": 0,
+        "text": "Oh, and she admitted that she'd lost our old flag."
+      },
+      {
+        "s": 1,
+        "text": "Not again!"
+      },
+      {
+        "s": 0,
+        "text": "She promised she would find it."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Why did Josh miss training?",
+        "options": [
+          "He missed the bus",
+          "He had a cold",
+          "He had an exam",
+          "He forgot the day"
+        ],
+        "answer": 1,
+        "explain_es": "Josh dice: 'Just a cold'."
+      },
+      {
+        "type": "mc",
+        "q": "When is the final?",
+        "options": [
+          "On Saturday",
+          "On Monday",
+          "On Friday",
+          "On Sunday"
+        ],
+        "answer": 3,
+        "explain_es": "Lina cuenta: 'the final was on Sunday, not Saturday'."
+      },
+      {
+        "type": "tf",
+        "q": "The coach wants Josh to play if he feels better.",
+        "answer": "T",
+        "explain_es": "Lina cuenta: 'She said she wanted you to play, if you felt better'."
+      },
+      {
+        "type": "mc",
+        "q": "What did Marta say about the new shirts?",
+        "options": [
+          "They were too big",
+          "They were too small",
+          "They were very expensive",
+          "They were the wrong colour"
+        ],
+        "answer": 0,
+        "explain_es": "Lina cuenta: 'Marta complained that they were too big'."
+      },
+      {
+        "type": "gap",
+        "q": "The bus leaves at ____.",
+        "answer": "nine",
+        "accept": [
+          "9"
+        ],
+        "explain_es": "Lina cuenta: 'She mentioned that it left at nine'."
+      },
+      {
+        "type": "tf",
+        "q": "The coach said that Marta had lost the old flag.",
+        "answer": "F",
+        "explain_es": "Fue la entrenadora: 'she admitted that she'd lost our old flag'."
+      }
+    ],
+    "dictation": [
+      "What did the coach say?",
+      "She promised she would find it."
+    ],
+    "ev": [
+      "She said that the final was on Sunday, not Saturday.",
+      "She told us the sports hall was busy on Saturday.",
+      "Marta complained that they were too big."
+    ]
+  },
+  {
+    "id": "l4-a2-while-you-were-out",
+    "title": "While You Were Out",
+    "level": "A2",
+    "kind": "dialogue",
+    "topic": "Work",
+    "focus": "Reported speech: requests and commands",
+    "emoji": "🗒️",
+    "unit": "A2-16",
+    "grammar": [
+      1
+    ],
+    "speakers": [
+      {
+        "name": "Mr Tanaka",
+        "voice": "male",
+        "accent": "uk"
+      },
+      {
+        "name": "Bea",
+        "voice": "female",
+        "accent": "us"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Bea, I'm back. Did anyone call the shop?"
+      },
+      {
+        "s": 1,
+        "text": "Yes. Mrs Grant asked you to call her back before five."
+      },
+      {
+        "s": 0,
+        "text": "About the flowers for the wedding?"
+      },
+      {
+        "s": 1,
+        "text": "Yes. She told me not to order any yellow ones."
+      },
+      {
+        "s": 0,
+        "text": "Good thing I haven't. Anything else?"
+      },
+      {
+        "s": 1,
+        "text": "The driver asked me to remind you about the van. It needs petrol."
+      },
+      {
+        "s": 0,
+        "text": "Again? Who else?"
+      },
+      {
+        "s": 1,
+        "text": "Your wife told you to pick up some milk."
+      },
+      {
+        "s": 0,
+        "text": "Right. And did the landlord come?"
+      },
+      {
+        "s": 1,
+        "text": "He did. He told us not to put boxes by the back door."
+      },
+      {
+        "s": 0,
+        "text": "Fine. Did you have lunch?"
+      },
+      {
+        "s": 1,
+        "text": "Not yet. You asked me not to leave the shop empty."
+      },
+      {
+        "s": 0,
+        "text": "So I did! Off you go. I'll look after it."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What did Mrs Grant ask Mr Tanaka to do?",
+        "options": [
+          "Visit her at home",
+          "Send her a message",
+          "Call her before five",
+          "Deliver flowers at five"
+        ],
+        "answer": 2,
+        "explain_es": "Bea cuenta: 'Mrs Grant asked you to call her back before five'."
+      },
+      {
+        "type": "mc",
+        "q": "Which flowers must they not order?",
+        "options": [
+          "Yellow ones",
+          "White ones",
+          "Red ones",
+          "Pink ones"
+        ],
+        "answer": 0,
+        "explain_es": "Bea cuenta: 'She told me not to order any yellow ones'."
+      },
+      {
+        "type": "tf",
+        "q": "Mr Tanaka has already ordered yellow flowers.",
+        "answer": "F",
+        "explain_es": "Mr Tanaka dice: 'Good thing I haven't'."
+      },
+      {
+        "type": "gap",
+        "q": "Mr Tanaka needs to pick up some ____.",
+        "answer": "milk",
+        "explain_es": "Bea cuenta: 'Your wife told you to pick up some milk'."
+      },
+      {
+        "type": "tf",
+        "q": "The landlord doesn't want boxes by the back door.",
+        "answer": "T",
+        "explain_es": "Bea cuenta: 'He told us not to put boxes by the back door'."
+      },
+      {
+        "type": "mc",
+        "q": "Why hasn't Bea had lunch?",
+        "options": [
+          "She forgot to bring her food",
+          "She was out getting petrol",
+          "She was waiting for the landlord",
+          "She had to stay in the shop"
+        ],
+        "answer": 3,
+        "explain_es": "Bea dice: 'You asked me not to leave the shop empty'."
+      }
+    ],
+    "dictation": [
+      "Did anyone call the shop?",
+      "I'll look after it."
+    ],
+    "ev": [
+      "Mrs Grant asked you to call her back before five.",
+      "She told me not to order any yellow ones.",
+      "The driver asked me to remind you about the van."
+    ]
+  }
+]

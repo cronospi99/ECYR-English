@@ -1,0 +1,1426 @@
+[
+  {
+    "id": "l4-a1-bring-a-friend",
+    "title": "Bring Your Cousin!",
+    "level": "A1",
+    "kind": "phone-call",
+    "topic": "Invitations",
+    "focus": "Wh- and yes/no questions; object pronouns",
+    "emoji": "🧺",
+    "unit": "A1-4",
+    "grammar": [
+      0
+    ],
+    "speakers": [
+      {
+        "name": "Amara",
+        "voice": "female",
+        "accent": "uk"
+      },
+      {
+        "name": "Diego",
+        "voice": "male",
+        "accent": "us"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Hi Diego! Are you free on Saturday?"
+      },
+      {
+        "s": 1,
+        "text": "I think so. Why?"
+      },
+      {
+        "s": 0,
+        "text": "It's our family picnic in the park. I'd like to invite you."
+      },
+      {
+        "s": 1,
+        "text": "Great! My cousin Nico is with me this week. Can I bring him?"
+      },
+      {
+        "s": 0,
+        "text": "Of course! I'd like to meet him. What does he like to eat?"
+      },
+      {
+        "s": 1,
+        "text": "He loves fruit. I can buy it for us."
+      },
+      {
+        "s": 0,
+        "text": "Thanks! And your sister? Do you want to ask her?"
+      },
+      {
+        "s": 1,
+        "text": "She works on Saturdays, but I can call her."
+      },
+      {
+        "s": 0,
+        "text": "OK. Can you help me with the chairs?"
+      },
+      {
+        "s": 1,
+        "text": "Sure. Where are they?"
+      },
+      {
+        "s": 0,
+        "text": "They're in my garage. Come and get them at ten."
+      },
+      {
+        "s": 1,
+        "text": "No problem. See you then!"
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Why does Amara call Diego?",
+        "options": [
+          "To ask him for some chairs",
+          "To invite him to a picnic",
+          "To invite him to dinner at home",
+          "To ask about his sister's job"
+        ],
+        "answer": 1,
+        "explain_es": "Amara dice: 'It's our family picnic in the park. I'd like to invite you'."
+      },
+      {
+        "type": "mc",
+        "q": "Diego asks, 'Can I bring him?' Who is 'him'?",
+        "options": [
+          "His father",
+          "His friend from work",
+          "His sister's boss",
+          "His cousin Nico"
+        ],
+        "answer": 3,
+        "explain_es": "Justo antes, Diego dice: 'My cousin Nico is with me this week'."
+      },
+      {
+        "type": "tf",
+        "q": "Diego can buy some fruit.",
+        "answer": "T",
+        "explain_es": "Diego dice: 'I can buy it for us', y 'it' es la fruta."
+      },
+      {
+        "type": "tf",
+        "q": "Diego's sister is free on Saturdays.",
+        "answer": "F",
+        "explain_es": "Diego dice: 'She works on Saturdays'."
+      },
+      {
+        "type": "mc",
+        "q": "What does Amara want help with?",
+        "options": [
+          "The chairs",
+          "The fruit",
+          "The drinks",
+          "The garden"
+        ],
+        "answer": 0,
+        "explain_es": "Amara pregunta: 'Can you help me with the chairs?'"
+      },
+      {
+        "type": "gap",
+        "q": "The chairs are in Amara's ____.",
+        "answer": "garage",
+        "explain_es": "Amara dice: 'They're in my garage'."
+      }
+    ],
+    "dictation": [
+      "I'd like to invite you.",
+      "Can you help me with the chairs?"
+    ],
+    "ev": [
+      "Can I bring him?",
+      "I'd like to meet him. What does he like to eat?",
+      "Do you want to ask her?"
+    ]
+  },
+  {
+    "id": "l4-a1-packing-night",
+    "title": "The Night Before the Flight",
+    "level": "A1",
+    "kind": "dialogue",
+    "topic": "Travel",
+    "focus": "Present perfect with already and yet",
+    "emoji": "🧳",
+    "unit": "A1-10",
+    "grammar": [
+      0
+    ],
+    "speakers": [
+      {
+        "name": "Mum",
+        "voice": "female",
+        "accent": "au"
+      },
+      {
+        "name": "Arjun",
+        "voice": "male",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Arjun, our flight is very early. Have you packed yet?"
+      },
+      {
+        "s": 1,
+        "text": "Almost. I've already packed my clothes."
+      },
+      {
+        "s": 0,
+        "text": "What about your toothbrush?"
+      },
+      {
+        "s": 1,
+        "text": "No, I haven't packed it yet. I need it tonight!"
+      },
+      {
+        "s": 0,
+        "text": "Fair point. Have you finished your school project?"
+      },
+      {
+        "s": 1,
+        "text": "Yes, I've already sent it to my teacher."
+      },
+      {
+        "s": 0,
+        "text": "Great. Has Dad booked a taxi yet?"
+      },
+      {
+        "s": 1,
+        "text": "Yes, he has. It's coming at five."
+      },
+      {
+        "s": 0,
+        "text": "Five? Oh dear. Have you had dinner?"
+      },
+      {
+        "s": 1,
+        "text": "Not yet. Have we run out of bread?"
+      },
+      {
+        "s": 0,
+        "text": "No, but we haven't got much. Make a small sandwich."
+      },
+      {
+        "s": 1,
+        "text": "OK. And then bed!"
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What has Arjun already packed?",
+        "options": [
+          "His toothbrush",
+          "His school books",
+          "His clothes",
+          "His sandwich"
+        ],
+        "answer": 2,
+        "explain_es": "Arjun dice: 'I've already packed my clothes'."
+      },
+      {
+        "type": "mc",
+        "q": "Why is the toothbrush not in his bag?",
+        "options": [
+          "He needs it tonight",
+          "He has lost it",
+          "It is very old",
+          "Mum has got it"
+        ],
+        "answer": 0,
+        "explain_es": "Arjun dice: 'I need it tonight!'"
+      },
+      {
+        "type": "tf",
+        "q": "Arjun has sent his school project to his teacher.",
+        "answer": "T",
+        "explain_es": "Arjun dice: 'I've already sent it to my teacher'."
+      },
+      {
+        "type": "gap",
+        "q": "The taxi is coming at ____.",
+        "answer": "five",
+        "accept": [
+          "5"
+        ],
+        "explain_es": "Arjun dice: 'It's coming at five'."
+      },
+      {
+        "type": "tf",
+        "q": "Arjun has already had dinner.",
+        "answer": "F",
+        "explain_es": "A la pregunta sobre la cena, Arjun responde: 'Not yet'."
+      },
+      {
+        "type": "mc",
+        "q": "What does Mum tell him to make?",
+        "options": [
+          "A big breakfast",
+          "A list of things",
+          "A cup of tea",
+          "A small sandwich"
+        ],
+        "answer": 3,
+        "explain_es": "Mum dice: 'Make a small sandwich'."
+      }
+    ],
+    "dictation": [
+      "Have you packed yet?",
+      "I've already packed my clothes."
+    ],
+    "ev": [
+      "Have you packed yet?",
+      "I've already packed my clothes.",
+      "No, I haven't packed it yet."
+    ]
+  },
+  {
+    "id": "l4-a1-climbing-club",
+    "title": "Have You Ever Climbed?",
+    "level": "A1",
+    "kind": "interview",
+    "topic": "Sports",
+    "focus": "Present perfect vs past simple",
+    "emoji": "🧗",
+    "unit": "A1-10",
+    "grammar": [
+      1
+    ],
+    "speakers": [
+      {
+        "name": "Coach",
+        "voice": "male",
+        "accent": "au"
+      },
+      {
+        "name": "Mei",
+        "voice": "female",
+        "accent": "us"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Welcome to the climbing club, Mei. Have you ever climbed before?"
+      },
+      {
+        "s": 1,
+        "text": "Yes, I have. I climbed a small wall last summer."
+      },
+      {
+        "s": 0,
+        "text": "Nice! Where was that?"
+      },
+      {
+        "s": 1,
+        "text": "At a sports camp in Vietnam. I loved it."
+      },
+      {
+        "s": 0,
+        "text": "Have you ever climbed outside?"
+      },
+      {
+        "s": 1,
+        "text": "No, never. But my brother has. He went to the mountains in May."
+      },
+      {
+        "s": 0,
+        "text": "Good for him. Have you bought climbing shoes?"
+      },
+      {
+        "s": 1,
+        "text": "Not yet. I've just looked at some online."
+      },
+      {
+        "s": 0,
+        "text": "No problem. You can borrow shoes here."
+      },
+      {
+        "s": 1,
+        "text": "Great! How long have you worked here?"
+      },
+      {
+        "s": 0,
+        "text": "Since two thousand and eighteen. I started as a student."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "When did Mei climb a small wall?",
+        "options": [
+          "In May",
+          "Last week",
+          "Last summer",
+          "Last winter"
+        ],
+        "answer": 2,
+        "explain_es": "Mei dice: 'I climbed a small wall last summer'."
+      },
+      {
+        "type": "tf",
+        "q": "Mei has climbed outside.",
+        "answer": "F",
+        "explain_es": "Mei dice: 'No, never'."
+      },
+      {
+        "type": "mc",
+        "q": "Who went to the mountains in May?",
+        "options": [
+          "Mei's coach",
+          "Mei's brother",
+          "Mei's friend",
+          "Mei's father"
+        ],
+        "answer": 1,
+        "explain_es": "Mei dice: 'my brother has. He went to the mountains in May'."
+      },
+      {
+        "type": "gap",
+        "q": "Mei can ____ shoes at the club.",
+        "answer": "borrow",
+        "explain_es": "El entrenador dice: 'You can borrow shoes here'."
+      },
+      {
+        "type": "tf",
+        "q": "Mei hasn't bought climbing shoes.",
+        "answer": "T",
+        "explain_es": "Sobre comprar zapatos, Mei responde: 'Not yet'."
+      },
+      {
+        "type": "mc",
+        "q": "Which is true about the coach?",
+        "options": [
+          "He works there now",
+          "He left the club in May",
+          "He starts work next year",
+          "He is a new member"
+        ],
+        "answer": 0,
+        "explain_es": "A 'How long have you worked here?' responde 'Since two thousand and eighteen', así que todavía trabaja allí."
+      }
+    ],
+    "dictation": [
+      "Have you ever climbed outside?",
+      "I climbed a small wall last summer."
+    ],
+    "ev": [
+      "Have you ever climbed before?",
+      "I climbed a small wall last summer.",
+      "He went to the mountains in May."
+    ]
+  },
+  {
+    "id": "l4-a1-night-market",
+    "title": "At the Night Market",
+    "level": "A1",
+    "kind": "dialogue",
+    "topic": "Food",
+    "focus": "Adverbs before adjectives; and, but, because",
+    "emoji": "🍢",
+    "unit": "A1-11",
+    "grammar": [
+      0
+    ],
+    "speakers": [
+      {
+        "name": "Hana",
+        "voice": "female",
+        "accent": "us"
+      },
+      {
+        "name": "Omar",
+        "voice": "male",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Wow, Omar! This night market is really big."
+      },
+      {
+        "s": 1,
+        "text": "Yes, and it's pretty busy tonight. Are you hungry?"
+      },
+      {
+        "s": 0,
+        "text": "Extremely hungry! What do you recommend?"
+      },
+      {
+        "s": 1,
+        "text": "The noodle stall is very good, but the queue is quite long."
+      },
+      {
+        "s": 0,
+        "text": "Hmm. What about those pancakes?"
+      },
+      {
+        "s": 1,
+        "text": "They're really tasty, though they're a bit sweet."
+      },
+      {
+        "s": 0,
+        "text": "I don't want sweet food now."
+      },
+      {
+        "s": 1,
+        "text": "Then try the corn soup. It's cheap and it's so good."
+      },
+      {
+        "s": 0,
+        "text": "Is it spicy?"
+      },
+      {
+        "s": 1,
+        "text": "A bit, but not very spicy."
+      },
+      {
+        "s": 0,
+        "text": "Perfect, because I'm quite cold."
+      },
+      {
+        "s": 1,
+        "text": "Great. The soup is worth it. Let's go!"
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What is the problem with the noodle stall?",
+        "options": [
+          "The food is very bad",
+          "It is closed tonight",
+          "The food is too sweet",
+          "The queue is quite long"
+        ],
+        "answer": 3,
+        "explain_es": "Omar dice: 'but the queue is quite long'."
+      },
+      {
+        "type": "mc",
+        "q": "What does Omar say about the pancakes?",
+        "options": [
+          "They're tasty but a bit sweet",
+          "They're cheap but a bit cold",
+          "They're big but not very good",
+          "They're new but very expensive"
+        ],
+        "answer": 0,
+        "explain_es": "Omar dice: 'They're really tasty, though they're a bit sweet'."
+      },
+      {
+        "type": "tf",
+        "q": "Hana wants sweet food now.",
+        "answer": "F",
+        "explain_es": "Hana dice: 'I don't want sweet food now'."
+      },
+      {
+        "type": "tf",
+        "q": "The corn soup is cheap.",
+        "answer": "T",
+        "explain_es": "Omar dice: 'It's cheap and it's so good'."
+      },
+      {
+        "type": "mc",
+        "q": "How spicy is the soup?",
+        "options": [
+          "Extremely spicy",
+          "A bit spicy",
+          "Not spicy at all",
+          "Too spicy to eat"
+        ],
+        "answer": 1,
+        "explain_es": "Omar dice: 'A bit, but not very spicy'."
+      },
+      {
+        "type": "gap",
+        "q": "Hana is hungry, and she is also quite ____.",
+        "answer": "cold",
+        "explain_es": "Hana dice: 'because I'm quite cold'."
+      }
+    ],
+    "dictation": [
+      "This night market is really big.",
+      "What do you recommend?"
+    ],
+    "ev": [
+      "This night market is really big.",
+      "The noodle stall is very good, but the queue is quite long.",
+      "They're really tasty, though they're a bit sweet."
+    ]
+  },
+  {
+    "id": "l4-a1-rainy-day-in-town",
+    "title": "A Day in Port Lindo",
+    "level": "A1",
+    "kind": "dialogue",
+    "topic": "Tourism",
+    "focus": "Can and should for recommendations",
+    "emoji": "🗺️",
+    "unit": "A1-11",
+    "grammar": [
+      1
+    ],
+    "speakers": [
+      {
+        "name": "Guide",
+        "voice": "female",
+        "accent": "uk"
+      },
+      {
+        "name": "Jonas",
+        "voice": "male",
+        "accent": "au"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Good morning! Welcome to Port Lindo. Can I help you?"
+      },
+      {
+        "s": 1,
+        "text": "Yes, please. I've got one day here. What should I do?"
+      },
+      {
+        "s": 0,
+        "text": "You should visit the old market. It's really lovely."
+      },
+      {
+        "s": 1,
+        "text": "OK. Can I walk there?"
+      },
+      {
+        "s": 0,
+        "text": "Yes, you can. It's only ten minutes."
+      },
+      {
+        "s": 1,
+        "text": "And in the afternoon?"
+      },
+      {
+        "s": 0,
+        "text": "You can take a boat to Turtle Island. It's extremely beautiful."
+      },
+      {
+        "s": 1,
+        "text": "Should I book a ticket?"
+      },
+      {
+        "s": 0,
+        "text": "Yes, you should, because the boat is quite small."
+      },
+      {
+        "s": 1,
+        "text": "Can I swim there?"
+      },
+      {
+        "s": 0,
+        "text": "You can, but you shouldn't touch the turtles."
+      },
+      {
+        "s": 1,
+        "text": "Of course. What should I take?"
+      },
+      {
+        "s": 0,
+        "text": "Take a hat and some water. It's really hot."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "How much time has Jonas got in Port Lindo?",
+        "options": [
+          "Ten minutes",
+          "One day",
+          "One week",
+          "One month"
+        ],
+        "answer": 1,
+        "explain_es": "Jonas dice: 'I've got one day here'."
+      },
+      {
+        "type": "tf",
+        "q": "Jonas can walk to the old market.",
+        "answer": "T",
+        "explain_es": "La guía responde: 'Yes, you can. It's only ten minutes'."
+      },
+      {
+        "type": "mc",
+        "q": "Why should Jonas book a ticket?",
+        "options": [
+          "The island is very far",
+          "The tickets are free today",
+          "The market is very busy",
+          "The boat is quite small"
+        ],
+        "answer": 3,
+        "explain_es": "La guía dice: 'because the boat is quite small'."
+      },
+      {
+        "type": "mc",
+        "q": "What shouldn't Jonas do on the island?",
+        "options": [
+          "Touch the turtles",
+          "Swim in the sea",
+          "Wear a hat",
+          "Drink water"
+        ],
+        "answer": 0,
+        "explain_es": "La guía dice: 'you shouldn't touch the turtles'."
+      },
+      {
+        "type": "gap",
+        "q": "Jonas should take a ____ and some water.",
+        "answer": "hat",
+        "explain_es": "La guía dice: 'Take a hat and some water'."
+      },
+      {
+        "type": "tf",
+        "q": "It is cold in Port Lindo.",
+        "answer": "F",
+        "explain_es": "La guía dice: 'It's really hot'."
+      }
+    ],
+    "dictation": [
+      "What should I do?",
+      "You should visit the old market."
+    ],
+    "ev": [
+      "You should visit the old market.",
+      "Should I book a ticket?",
+      "You can, but you shouldn't touch the turtles."
+    ]
+  },
+  {
+    "id": "l4-a1-new-lab-partners",
+    "title": "Lab Partners",
+    "level": "A1",
+    "kind": "dialogue",
+    "topic": "School life",
+    "focus": "So am I; neither do I; me too; either",
+    "emoji": "🔬",
+    "unit": "A1-13",
+    "grammar": [
+      0
+    ],
+    "speakers": [
+      {
+        "name": "Priya",
+        "voice": "female",
+        "accent": "au"
+      },
+      {
+        "name": "Mateus",
+        "voice": "male",
+        "accent": "us"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Hi, I'm Priya. I think we're lab partners."
+      },
+      {
+        "s": 1,
+        "text": "Hi, I'm Mateus. I'm a bit nervous."
+      },
+      {
+        "s": 0,
+        "text": "So am I! I'm not very good at chemistry."
+      },
+      {
+        "s": 1,
+        "text": "Neither am I. But I like biology."
+      },
+      {
+        "s": 0,
+        "text": "Me too. I love learning about animals."
+      },
+      {
+        "s": 1,
+        "text": "So do I. I don't like long reports, though."
+      },
+      {
+        "s": 0,
+        "text": "I don't either! I can draw the pictures."
+      },
+      {
+        "s": 1,
+        "text": "Great, because I can't draw."
+      },
+      {
+        "s": 0,
+        "text": "Can you use the microscope?"
+      },
+      {
+        "s": 1,
+        "text": "Yes, I can. I actually enjoy it."
+      },
+      {
+        "s": 0,
+        "text": "In my opinion, we're a good team."
+      },
+      {
+        "s": 1,
+        "text": "I agree!"
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "How does Priya feel at the start?",
+        "options": [
+          "Nervous, like Mateus",
+          "Bored, like Mateus",
+          "Happy, but Mateus is sad",
+          "Calm, but Mateus is angry"
+        ],
+        "answer": 0,
+        "explain_es": "Mateus dice 'I'm a bit nervous' y Priya responde 'So am I!'."
+      },
+      {
+        "type": "mc",
+        "q": "Who is very good at chemistry?",
+        "options": [
+          "Only Priya",
+          "Only Mateus",
+          "Neither of them",
+          "Both of them"
+        ],
+        "answer": 2,
+        "explain_es": "Priya dice 'I'm not very good at chemistry' y Mateus responde 'Neither am I'."
+      },
+      {
+        "type": "tf",
+        "q": "Mateus likes animals too.",
+        "answer": "T",
+        "explain_es": "Priya dice 'I love learning about animals' y Mateus responde 'So do I'."
+      },
+      {
+        "type": "tf",
+        "q": "Priya likes long reports.",
+        "answer": "F",
+        "explain_es": "Priya responde 'I don't either!', es decir, a ella tampoco le gustan."
+      },
+      {
+        "type": "gap",
+        "q": "Priya can ____ the pictures.",
+        "answer": "draw",
+        "explain_es": "Priya dice: 'I can draw the pictures'."
+      },
+      {
+        "type": "mc",
+        "q": "What can Mateus use?",
+        "options": [
+          "A camera",
+          "A microscope",
+          "A computer",
+          "A calculator"
+        ],
+        "answer": 1,
+        "explain_es": "Priya pregunta 'Can you use the microscope?' y él responde 'Yes, I can'."
+      }
+    ],
+    "dictation": [
+      "I'm not very good at chemistry.",
+      "I can draw the pictures."
+    ],
+    "ev": [
+      "So am I! I'm not very good at chemistry.",
+      "Neither am I. But I like biology.",
+      "I don't either! I can draw the pictures."
+    ]
+  },
+  {
+    "id": "l4-a1-island-or-city",
+    "title": "Where Shall We Go?",
+    "level": "A1",
+    "kind": "dialogue",
+    "topic": "Geography",
+    "focus": "Comparatives and superlatives",
+    "emoji": "🏝️",
+    "unit": "A1-14",
+    "grammar": [
+      0
+    ],
+    "speakers": [
+      {
+        "name": "Elena",
+        "voice": "female",
+        "accent": "us"
+      },
+      {
+        "name": "Kwame",
+        "voice": "male",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Kwame, look. There are two places for the school trip."
+      },
+      {
+        "s": 1,
+        "text": "Coral Coast and Green Lake. Which is nearer?"
+      },
+      {
+        "s": 0,
+        "text": "Green Lake is nearer. The coast is much farther away."
+      },
+      {
+        "s": 1,
+        "text": "And which is cheaper?"
+      },
+      {
+        "s": 0,
+        "text": "The lake. It's the cheapest trip on the list."
+      },
+      {
+        "s": 1,
+        "text": "But the coast is more exciting. It's got the biggest beach in the region."
+      },
+      {
+        "s": 0,
+        "text": "True. It's hotter and more humid, too."
+      },
+      {
+        "s": 1,
+        "text": "Is the lake deep?"
+      },
+      {
+        "s": 0,
+        "text": "Very deep. It's the deepest lake in the country."
+      },
+      {
+        "s": 1,
+        "text": "Can we swim in it?"
+      },
+      {
+        "s": 0,
+        "text": "No, the water's too cold."
+      },
+      {
+        "s": 1,
+        "text": "Then the coast is better for me."
+      },
+      {
+        "s": 0,
+        "text": "By far! Let's vote for it."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Which place is farther away?",
+        "options": [
+          "Green Lake",
+          "The school",
+          "Coral Coast",
+          "The city centre"
+        ],
+        "answer": 2,
+        "explain_es": "Elena dice: 'The coast is much farther'."
+      },
+      {
+        "type": "tf",
+        "q": "The lake trip is the cheapest on the list.",
+        "answer": "T",
+        "explain_es": "Elena dice: 'It's the cheapest trip on the list'."
+      },
+      {
+        "type": "mc",
+        "q": "What has Coral Coast got?",
+        "options": [
+          "The deepest lake in the country",
+          "The biggest beach in the region",
+          "The highest mountain in the area",
+          "The longest river in the country"
+        ],
+        "answer": 1,
+        "explain_es": "Kwame dice: 'It's got the biggest beach in the region'."
+      },
+      {
+        "type": "gap",
+        "q": "Green Lake is the ____ lake in the country.",
+        "answer": "deepest",
+        "explain_es": "Elena dice: 'It's the deepest lake in the country'."
+      },
+      {
+        "type": "tf",
+        "q": "Students can swim in the lake.",
+        "answer": "F",
+        "explain_es": "Elena dice: 'No, the water's too cold'."
+      },
+      {
+        "type": "mc",
+        "q": "Which place do they choose?",
+        "options": [
+          "Green Lake",
+          "Both places",
+          "Neither place",
+          "Coral Coast"
+        ],
+        "answer": 3,
+        "explain_es": "Kwame dice 'the coast is better for me' y Elena dice 'Let's vote for it'."
+      }
+    ],
+    "dictation": [
+      "Green Lake is nearer.",
+      "It's the deepest lake in the country."
+    ],
+    "ev": [
+      "Green Lake is nearer. The coast is much farther away.",
+      "It's got the biggest beach in the region.",
+      "It's the deepest lake in the country."
+    ]
+  },
+  {
+    "id": "l4-a1-how-high",
+    "title": "How High Is It?",
+    "level": "A1",
+    "kind": "interview",
+    "topic": "Geography",
+    "focus": "Questions with how about measurements",
+    "emoji": "🏔️",
+    "unit": "A1-14",
+    "grammar": [
+      1
+    ],
+    "speakers": [
+      {
+        "name": "Reporter",
+        "voice": "male",
+        "accent": "us"
+      },
+      {
+        "name": "Ranger",
+        "voice": "female",
+        "accent": "au"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "We're at Mount Kessa. How high is it?"
+      },
+      {
+        "s": 1,
+        "text": "It's three thousand metres high."
+      },
+      {
+        "s": 0,
+        "text": "Wow! How far is it to the top?"
+      },
+      {
+        "s": 1,
+        "text": "About eight kilometres from here."
+      },
+      {
+        "s": 0,
+        "text": "How long does the walk take?"
+      },
+      {
+        "s": 1,
+        "text": "Roughly five hours up and three hours down."
+      },
+      {
+        "s": 0,
+        "text": "And how cold is it up there?"
+      },
+      {
+        "s": 1,
+        "text": "Very cold. At night, it's minus ten."
+      },
+      {
+        "s": 0,
+        "text": "I can see a river. How long is it?"
+      },
+      {
+        "s": 1,
+        "text": "The Silver River is ninety kilometres long."
+      },
+      {
+        "s": 0,
+        "text": "How many people live near it?"
+      },
+      {
+        "s": 1,
+        "text": "Not many. It's a very quiet place."
+      },
+      {
+        "s": 0,
+        "text": "Lovely. But I'm not walking to the top today!"
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "How high is Mount Kessa?",
+        "options": [
+          "Two thousand metres",
+          "Three thousand metres",
+          "Five thousand metres",
+          "Eight thousand metres"
+        ],
+        "answer": 1,
+        "explain_es": "La guardabosques dice: 'It's three thousand metres high'."
+      },
+      {
+        "type": "gap",
+        "q": "The top is about ____ kilometres away.",
+        "answer": "eight",
+        "accept": [
+          "8"
+        ],
+        "explain_es": "La guardabosques dice: 'About eight kilometres from here'."
+      },
+      {
+        "type": "mc",
+        "q": "How long does the walk up take?",
+        "options": [
+          "Three hours",
+          "Eight hours",
+          "Ten hours",
+          "Five hours"
+        ],
+        "answer": 3,
+        "explain_es": "La guardabosques dice: 'Roughly five hours up and three hours down'."
+      },
+      {
+        "type": "mc",
+        "q": "What is ninety kilometres long?",
+        "options": [
+          "The Silver River",
+          "The walk to the top",
+          "The road to the town",
+          "The lake near the mountain"
+        ],
+        "answer": 0,
+        "explain_es": "La guardabosques dice: 'The Silver River is ninety kilometres long'."
+      },
+      {
+        "type": "tf",
+        "q": "Lots of people live near the river.",
+        "answer": "F",
+        "explain_es": "La guardabosques dice: 'Not many'."
+      },
+      {
+        "type": "tf",
+        "q": "It is very cold at the top.",
+        "answer": "T",
+        "explain_es": "A 'how cold is it up there?' responde: 'Very cold'."
+      }
+    ],
+    "dictation": [
+      "How long does the walk take?",
+      "It's three thousand metres high."
+    ],
+    "ev": [
+      "How high is it?",
+      "How far is it to the top?",
+      "How long does the walk take?"
+    ]
+  },
+  {
+    "id": "l4-a1-weekend-plans-gran",
+    "title": "Grandad Has a Plan",
+    "level": "A1",
+    "kind": "phone-call",
+    "topic": "Family",
+    "focus": "Be going to and present continuous for the future",
+    "emoji": "🎣",
+    "unit": "A1-15",
+    "grammar": [
+      0
+    ],
+    "speakers": [
+      {
+        "name": "Grandad",
+        "voice": "male",
+        "accent": "au"
+      },
+      {
+        "name": "Zoe",
+        "voice": "female",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Hello, Zoe! What are you doing this weekend?"
+      },
+      {
+        "s": 1,
+        "text": "On Saturday, I'm playing netball in the morning."
+      },
+      {
+        "s": 0,
+        "text": "And in the afternoon? Are you busy?"
+      },
+      {
+        "s": 1,
+        "text": "No, I'm not. Why?"
+      },
+      {
+        "s": 0,
+        "text": "I'm going to make pizza, and your cousins are coming."
+      },
+      {
+        "s": 1,
+        "text": "Brilliant! What time?"
+      },
+      {
+        "s": 0,
+        "text": "At four. Is your dad going to bring you?"
+      },
+      {
+        "s": 1,
+        "text": "He can't. He's working. I'm going to take the bus."
+      },
+      {
+        "s": 0,
+        "text": "OK. And on Sunday we're going fishing."
+      },
+      {
+        "s": 1,
+        "text": "Sorry, Grandad. I've got a maths lesson on Sunday."
+      },
+      {
+        "s": 0,
+        "text": "On a Sunday?"
+      },
+      {
+        "s": 1,
+        "text": "It's an online class. I'm going to study for a test."
+      },
+      {
+        "s": 0,
+        "text": "Lovely. See you on Saturday!"
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What is Zoe doing on Saturday morning?",
+        "options": [
+          "Making pizza",
+          "Playing netball",
+          "Going fishing",
+          "Studying maths"
+        ],
+        "answer": 1,
+        "explain_es": "Zoe dice: 'I'm playing netball in the morning'."
+      },
+      {
+        "type": "tf",
+        "q": "Zoe's cousins are going to be at Grandad's house.",
+        "answer": "T",
+        "explain_es": "Grandad dice: 'your cousins are coming'."
+      },
+      {
+        "type": "gap",
+        "q": "The pizza afternoon starts at ____.",
+        "answer": "four",
+        "accept": [
+          "4"
+        ],
+        "explain_es": "Grandad dice: 'At four'."
+      },
+      {
+        "type": "mc",
+        "q": "How is Zoe going to get there?",
+        "options": [
+          "In her dad's car",
+          "On her bike",
+          "By taxi",
+          "By bus"
+        ],
+        "answer": 3,
+        "explain_es": "Zoe dice: 'I'm going to take the bus'."
+      },
+      {
+        "type": "mc",
+        "q": "Why can't Zoe go fishing?",
+        "options": [
+          "She has an online maths class",
+          "She has a netball match",
+          "She has to work with Dad",
+          "She has a doctor's appointment"
+        ],
+        "answer": 0,
+        "explain_es": "Zoe dice: 'I've got a maths lesson on Sunday' y 'It's an online class'."
+      },
+      {
+        "type": "tf",
+        "q": "Zoe's dad is free on Saturday afternoon.",
+        "answer": "F",
+        "explain_es": "Zoe dice: 'He can't. He's working'."
+      }
+    ],
+    "dictation": [
+      "What are you doing this weekend?",
+      "I'm going to take the bus."
+    ],
+    "ev": [
+      "I'm going to make pizza, and your cousins are coming.",
+      "I'm going to take the bus.",
+      "on Sunday we're going fishing."
+    ]
+  },
+  {
+    "id": "l4-a1-message-for-lucy",
+    "title": "Can I Leave a Message?",
+    "level": "A1",
+    "kind": "phone-call",
+    "topic": "Messages",
+    "focus": "Tell and say for messages; requests with can and could",
+    "emoji": "📝",
+    "unit": "A1-15",
+    "grammar": [
+      1
+    ],
+    "speakers": [
+      {
+        "name": "Farid",
+        "voice": "male",
+        "accent": "uk"
+      },
+      {
+        "name": "Mrs Cole",
+        "voice": "female",
+        "accent": "us"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Hello, Mrs Cole. It's Farid. Can I speak to Lucy, please?"
+      },
+      {
+        "s": 1,
+        "text": "Sorry, she's busy. She's having a shower."
+      },
+      {
+        "s": 0,
+        "text": "Oh. Could I leave a message?"
+      },
+      {
+        "s": 1,
+        "text": "Of course. Just a moment, I need a pen."
+      },
+      {
+        "s": 0,
+        "text": "Can you tell her the band practice is on Thursday, not Tuesday?"
+      },
+      {
+        "s": 1,
+        "text": "Thursday. OK. What time?"
+      },
+      {
+        "s": 0,
+        "text": "At six. And could you ask her to bring her guitar?"
+      },
+      {
+        "s": 1,
+        "text": "Sure. Anything else?"
+      },
+      {
+        "s": 0,
+        "text": "Yes. Please tell her that Ken says the room is free."
+      },
+      {
+        "s": 1,
+        "text": "Right. Can she call you back?"
+      },
+      {
+        "s": 0,
+        "text": "Yes, but could you say after eight? I'm about to go swimming."
+      },
+      {
+        "s": 1,
+        "text": "No problem. I'll tell her."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Why can't Lucy speak to Farid?",
+        "options": [
+          "She is at band practice",
+          "She is having a shower",
+          "She is at the swimming pool",
+          "She is sleeping in her room"
+        ],
+        "answer": 1,
+        "explain_es": "Mrs Cole dice: 'She's having a shower'."
+      },
+      {
+        "type": "mc",
+        "q": "When is the band practice?",
+        "options": [
+          "On Tuesday",
+          "On Monday",
+          "On Thursday",
+          "On Saturday"
+        ],
+        "answer": 2,
+        "explain_es": "Farid dice: 'the band practice is on Thursday, not Tuesday'."
+      },
+      {
+        "type": "tf",
+        "q": "Lucy needs to bring her guitar.",
+        "answer": "T",
+        "explain_es": "Farid dice: 'could you ask her to bring her guitar?'"
+      },
+      {
+        "type": "mc",
+        "q": "Who says the room is free?",
+        "options": [
+          "Ken",
+          "Farid",
+          "Lucy",
+          "Mrs Cole"
+        ],
+        "answer": 0,
+        "explain_es": "Farid dice: 'Ken says the room is free'."
+      },
+      {
+        "type": "gap",
+        "q": "Lucy can call Farid after ____.",
+        "answer": "eight",
+        "accept": [
+          "8"
+        ],
+        "explain_es": "Farid dice: 'could you say after eight?'"
+      },
+      {
+        "type": "tf",
+        "q": "Farid has just come back from swimming.",
+        "answer": "F",
+        "explain_es": "Farid dice: 'I'm about to go swimming'; todavía no ha ido."
+      }
+    ],
+    "dictation": [
+      "Could I leave a message?",
+      "Can she call you back?"
+    ],
+    "ev": [
+      "Could I leave a message?",
+      "Can you tell her the band practice is on Thursday, not Tuesday?",
+      "could you ask her to bring her guitar?"
+    ]
+  }
+]

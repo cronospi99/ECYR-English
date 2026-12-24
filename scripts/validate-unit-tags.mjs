@@ -6,6 +6,7 @@
  * points that have no reading or no audio yet.
  */
 import fs from 'node:fs';
+import { goldScore } from './lib/gold.mjs';
 import { staleIndexFiles } from './build-practice-index.mjs';
 import { LEVELS, books, loadTexts, inlineTag, readJson, unitOf } from './lib/unit-data.mjs';
 
@@ -14,7 +15,8 @@ const texts = loadTexts();
 const errors = [];
 const ids = new Set();
 const cover = {}; // "A2-12:0" -> { reading, listening }
-let weak = 0;
+let own_ = 0;
+const perLevel = {};
 let inline = 0;
 
 for (const t of texts) {
@@ -35,16 +37,28 @@ for (const t of texts) {
   }
   if (!g.unit.startsWith(`${t.level}-`)) fail(`unit ${g.unit} is not of level ${t.level}`);
   if (t.fileUnit != null && g.unit !== `${t.level}-${t.fileUnit}`) fail(`is written for unit ${t.fileUnit}, tagged ${g.unit}`);
-  if (!Array.isArray(g.grammar) || !g.grammar.length || g.grammar.length > 3) fail('grammar needs 1 to 3 points');
+  // No point of the unit: the text must name its own grammar instead.
+  if (Array.isArray(g.grammar) && !g.grammar.length) {
+    if (!g.own?.trim()) fail('without a unit point it needs its own grammar label (`own`)');
+  } else if (!Array.isArray(g.grammar) || g.grammar.length > 3) fail('grammar needs at most 3 points');
   else if (g.grammar.some((i) => !Number.isInteger(i) || !unit.grammar[i]) || new Set(g.grammar).size !== g.grammar.length) fail(`bad grammar index ${g.grammar}`);
   const ev = g.ev ?? [];
   // A text may carry no evidence of its own; in unit-tags.json there is always at least one quote.
   if ((!own && !ev.length) || ev.length > 3) fail('evidence needs 1 to 3 quotes');
   for (const q of ev) if (!t.chunks.some((c) => c.includes(q))) fail(`quote not in the text: ${q}`);
-  if (g.weak) weak++;
-  for (const i of g.weak ? [] : g.grammar) (cover[`${g.unit}:${i}`] ??= { reading: 0, listening: 0 })[t.kind]++;
+  const level = (perLevel[t.level] ??= { point: 0, own: 0 });
+  level[g.grammar.length ? 'point' : 'own']++;
+  if (!g.grammar.length) own_++;
+  for (const i of g.grammar) (cover[`${g.unit}:${i}`] ??= { reading: 0, listening: 0 })[t.kind]++;
 }
 for (const id of Object.keys(tags)) if (!ids.has(id)) errors.push(`unit-tags.json: ${id} is not a text`);
+
+// The audited sample: what the right main point is for each of those texts.
+const gold = JSON.parse(fs.readFileSync(new URL('./unit-tags-gold.json', import.meta.url), 'utf8'));
+const byId = Object.fromEntries(texts.map((t) => [t.id, inlineTag(t) ?? tags[t.id]]));
+const score = goldScore(gold, (id) => byId[id]);
+console.log(`Audited sample: ${score.pct.toFixed(1)} % of ${score.n} texts with the right main point`);
+if (score.pct < 95) errors.push(`audited sample below 95 %:\n${score.wrong.join('\n')}`);
 
 const gaps = [];
 let points = 0;
@@ -63,6 +77,7 @@ for (const t of texts) {
   const g = inlineTag(t) ?? tags[t.id];
   if (g) (perUnit[g.unit] ??= { reading: 0, listening: 0 })[t.kind]++;
 }
+for (const level of LEVELS) console.log(`${level}: ${perLevel[level].point} texts with a unit point, ${perLevel[level].own} with their own grammar`);
 for (const level of LEVELS) {
   const rows = books[level].units.map((u) => perUnit[`${level}-${u.n}`] ?? { reading: 0, listening: 0 });
   const range = (k) => `${Math.min(...rows.map((r) => r[k]))}-${Math.max(...rows.map((r) => r[k]))}`;
@@ -70,7 +85,7 @@ for (const level of LEVELS) {
   console.log(`${level}: ${total('reading')} readings (${range('reading')} per unit), ${total('listening')} audios (${range('listening')} per unit)`);
 }
 console.log(
-  `${texts.length} texts (${inline} tagged inside the text), ${weak} weak. Points: ${points}; without a reading ${gaps.filter((g) => g.missing.includes('reading')).length}, without an audio ${gaps.filter((g) => g.missing.includes('listening')).length}.`,
+  `${texts.length} texts (${inline} tagged inside the text), ${own_} with their own grammar. Points: ${points}; without a reading ${gaps.filter((g) => g.missing.includes('reading')).length}, without an audio ${gaps.filter((g) => g.missing.includes('listening')).length}.`,
 );
 
 const at = process.argv.indexOf('--gaps');

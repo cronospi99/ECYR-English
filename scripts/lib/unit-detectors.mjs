@@ -3,7 +3,8 @@
  * scripts/classify-units.mjs. Each entry: [regex list, focus regex, flags].
  *  - regex list: what shows the structure in a text ({PP}, {ING}… are macros);
  *  - focus regex: recognises the old free-text `focus` of a library text;
- *  - flags: "r" = rare structure (two clear uses are enough).
+ *  - flags: "r" = rare structure (two clear uses are enough), "c" = the first regex must match;
+ * Evidence is quoted from the matches of the first regex (the core pattern) before the others.
  * The position in each unit's array is the index in units[n].grammar.
  */
 const IRR_PP = 'been|become|begun|bitten|blown|broken|brought|built|burnt|bought|caught|chosen|come|cost|cut|done|drawn|dreamt|drunk|driven|eaten|fallen|fed|felt|fought|found|flown|forgotten|forgiven|frozen|got|gotten|given|gone|grown|hung|had|heard|hidden|hit|held|hurt|kept|known|laid|led|learnt|left|lent|let|lain|lit|lost|made|meant|met|paid|put|read|ridden|rung|risen|run|said|seen|sold|sent|set|shaken|shone|shot|shown|shut|sung|sunk|sat|slept|spoken|spent|spread|stood|stolen|stuck|swept|swum|taken|taught|torn|told|thought|thrown|understood|woken|worn|won|written|sought|bound|dealt|drawn|overcome|undertaken|withdrawn';
@@ -23,12 +24,13 @@ export const MACROS = {
   CMP: `(?:better|worse|bigger|smaller|older|younger|cheaper|easier|harder|faster|slower|taller|shorter|longer|nicer|larger|hotter|colder|newer|warmer|quieter|busier|happier|safer|closer|higher|lower|heavier|lighter|later|earlier|simpler|stronger|fresher|healthier|noisier|friendlier|cleaner|richer|poorer|smarter|brighter|darker|deeper|wider|fewer)`,
 };
 
-const D = (list, focus, flags = '') => ({ list, focus, flags });
+/** `skip`: sentences where the point must not be counted. Flag "c": without a match of the first (core) regex there is no point. */
+const D = (list, focus, flags = '', skip = null) => ({ list, focus, flags, skip });
 
 export const DETECTORS = {
   // ---------------------------------------------------------------- A1 --
   'A1-1': [
-    D([`\\b(?:I am|I'm|you are|you're|he is|he's|she is|she's|it is|it's|we are|we're|they are|they're|my name is|is|are)\\b(?! {ING}\\b)`, `\\b(?:my|your|his|her|our|their) {W}`], /verb to be|possessive|introduc|personal info/i),
+    D([`\\b(?:I am|I'm|you are|you're|he is|he's|she is|she's|we are|we're|they are|they're|my name is|(?:my|your|his|her|our|their) {W} (?:is|are)|{SUBJ} (?:am|is|are))\\b(?! {ING}\\b)`, `\\b(?:my|your|his|her|our|their) {W}`], /verb to be|possessive|introduc|personal info/i),
     D([`(?:^|[.!?"] )(?:where|what|who|how old) (?:is|are|'s|am)\\b[^.!?]{0,60}\\?`, `(?:^|[.!?"] )(?:is|are|am) (?:you|he|she|it|they|this|that|your|there)\\b[^.!?]{0,60}\\?`, `\\b(?:what's|where's|who's)\\b[^.!?]{0,50}\\?`], /where are you from|question forms|^questions/i),
   ],
   'A1-2': [
@@ -50,7 +52,7 @@ export const DETECTORS = {
     D([`\\b(?:a lot of|lots of|nearly all|all (?:the|of|my|our)|many|not many|a few|few|no one|nobody|some of|most (?:of|people))\\b`], /quantifier|quantities/i),
   ],
   'A1-6': [
-    D([`\\b(?:always|usually|often|sometimes|hardly ever|never|normally|rarely)\\b`], /adverbs of frequency|frequency/i),
+    D([`\\b(?:always|usually|(?<!how )often|sometimes|hardly ever|never|normally|rarely)\\b`], /adverbs of frequency|frequency/i),
     D([`\\bhow (?:often|long|well|good|much|many|far|old)\\b[^.!?]*\\?`, `\\b(?:yes|no), (?:{SUBJ}) (?:do|does|am|is|are|can|don't|doesn't|can't|isn't|aren't)\\b`, `\\b(?:once|twice|three times) (?:a|every) (?:day|week|month|year)\\b`], /questions with how|short answers/i),
     D([`\\b(?:can|can't|cannot) (?:not )?(?!I\\b){W}`], /\bcan\b|can't|ability/i),
   ],
@@ -59,7 +61,7 @@ export const DETECTORS = {
     D([`\\b(?:was|were|wasn't|weren't)\\b(?! {ING}\\b| {PP}\\b)`], /past simple of be|was \/ were/i),
   ],
   'A1-8': [
-    D([`\\bthere(?:'s| is| are| isn't| aren't)\\b`, `\\b(?:next to|opposite|behind|in front of|between|near|under|on the (?:left|right|corner)|across from|above|below)\\b`], /there is|there are|prepositions of place|directions|there isn't|rooms/i),
+    D([`\\bthere(?:'s| is| are| isn't| aren't)\\b`, `\\b(?:is|are|'s|am|'m) (?:{ADV})(?:next to|opposite|behind|in front of|between|near|under|on the (?:left|right|corner)|across from|above)\\b`], /there is|there are|prepositions of place|directions|there isn't|rooms/i),
     D([`\\bhow (?:much|many)\\b`, `\\b(?:some|any|a lot of|much|many|a few|a little) {W}`], /how much|some \/ any|countable|quantities|some \/ any/i),
   ],
   'A1-9': [
@@ -97,7 +99,7 @@ export const DETECTORS = {
   ],
   // ---------------------------------------------------------------- A2 --
   'A2-1': [
-    D([`\\b(?!(?:was|were)\\b){PAST}\\b(?<!\\b(?:is|are|'s|be|been|being|have|has|'ve|had) (?:${'\\w+ '})?\\w+)`, `\\b(?:was|were|wasn't|weren't)\\b(?! {ING}\\b)`, `\\bdid(?:n't| not)?\\b`], /past simple|simple past(?!.*(continuous|perfect))/i),
+    D([`\\b(?!(?:was|were|called|named|made|based)\\b){PAST}\\b(?<!\\b(?:is|are|'s|be|been|being|have|has|'ve|had) (?:${'\\w+ '})?\\w+)`, `\\b(?:was|were|wasn't|weren't)\\b(?! {ING}\\b)`, `\\bdid(?:n't| not)?\\b`], /past simple|simple past(?!.*(continuous|perfect))/i),
     D([`\\b(?:used to|use to) {W}`], /used to/i, 'r'),
   ],
   'A2-2': [
@@ -119,7 +121,7 @@ export const DETECTORS = {
     D([`\\b(?:must|mustn't|have to|has to|need to|needs to|should|shouldn't|ought to|don't have to|doesn't have to|had better) {W}`], /must|should|need|obligation/i),
   ],
   'A2-6': [
-    D([`\\b(?:turn|switch|pick|put|take|throw|hand|fill|clean|look|give|bring|hang|wake|try|write|call|set|tidy) (?:it |them |the {W} )?(?:on|off|up|down|out|away|back|in|after)\\b`, `\\b(?:I'll|we'll) {W}`, `\\b(?:sure|no problem|of course)[,!.]`], /two-part|will for decisions|let's|phrasal/i),
+    D([`\\b(?:turn|switch|put|try) (?:it |them |the {W} )?(?:on|off|up|down|out|away|back)\\b`, `\\b(?:pick (?:it|them|the {W}) up|pick up|take off|take (?:it|them) (?:out|off)|take out|throw (?:it |them )?(?:away|out)|hand (?:it |them )?in|fill (?:it |them )?(?:in|out)|clean (?:it |them )?up|look (?:it |them )?up|give (?:it |them )?back|bring (?:it |them )?back|hang (?:it |them )?up|wake (?:me |him |her )?up|write (?:it |them )?down|call (?:me |them |him |her )?back|set (?:it )?up|tidy (?:it |them )?up|look after)\\b`, `\\b(?:I'll|we'll) {W}`, `\\b(?:sure|no problem|of course)[,!.]`], /two-part|will for decisions|let's|phrasal/i),
     D([`\\b(?:can|could|would) you\\b[^.!?]*\\?`, `\\bwould you mind\\b`, `\\b(?:could|can|may) I\\b[^.!?]*\\?`], /polite request|would you mind|requests|would like/i),
     D([`\\b(?:myself|yourself|himself|herself|itself|ourselves|yourselves|themselves|each other|one another)\\b`], /reflexive/i, 'r'),
   ],
@@ -130,7 +132,7 @@ export const DETECTORS = {
   ],
   'A2-8': [
     D([`\\b(?:the (?:day|time|year|month|moment|week|night|summer|season|hour)|a (?:day|time)) (?:when|that)\\b`, `\\b(?:is|was) when\\b`, `\\b(?:new year|birthday|holiday|festival)[^.!?]{0,30}\\bwhen\\b`], /relative clauses of time/i, 'r'),
-    D([`\\b(?:when|after|before|while|as soon as|until) (?:I|you|he|she|it|we|they|the|my|your|a)\\b`], /adverbial clauses|time clauses|sequence|when|after/i),
+    D([`(?<!\\b(?:moment|time|day|year|night|summer|week|month|afternoon|morning|evening) )\\b(?:when|after|before|while|as soon as|until) (?:I|you|he|she|it|we|they|the|my|your|a)\\b`], /adverbial clauses|time clauses|sequence|when|after/i),
   ],
   'A2-9': [
     D([`\\b(?:in the past|used to|nowadays|these days|today|now|in the future|years ago|\\d+ years from now)\\b`, `\\bwill (?:not )?{W}`, `\\b(?:was|were|had)\\b`], /time contrast/i),
@@ -143,7 +145,7 @@ export const DETECTORS = {
   ],
   'A2-11': [
     D([`\\b(?:was|were) (?:{ADV}){PP} (?:{W} ){0,2}by\\b`, `\\b(?:was|were) (?:{ADV}){PP}\\b`], /passive.*(by|simple past)|passive \(present and past/i, 'r'),
-    D([`\\b(?:is|are|isn't|aren't) (?:{ADV}){PP}\\b(?! (?:to see|about))`], /simple present|present and past simple|passive$|passive;/i),
+    D([`\\b(?:is|are|isn't|aren't) (?:{ADV})(?!(?:included|convinced|hurt|interested|tired|excited|worried|bored|surprised|married|closed|open|pleased|scared|supposed|used|called)\\b){PP}\\b(?! (?:to see|about))`], /simple present|present and past simple|passive$|passive;/i),
   ],
   'A2-12': [
     D([`\\b(?:was|were|wasn't|weren't) (?:{ADV}){ING}\\b`, `\\b(?:while|when) (?:I|you|he|she|it|we|they) (?:was|were)\\b`], /past continuous/i),
@@ -155,7 +157,7 @@ export const DETECTORS = {
   ],
   'A2-14': [
     D([`\\b(?:might|may|could be|must be|can't be|probably|maybe|perhaps|definitely|certainly|possibly|I'm sure|sure that)\\b(?! I\\b)`], /certainty|might|probab/i),
-    D([`\\b(?:mustn't|must not|can't|cannot|don't have to|doesn't have to|have to|has to|allowed to|you may|you can|must|is not permitted|are not permitted)\\b`], /obligation|permission|rules|must\b/i),
+    D([`\\b(?:mustn't|must not|can't|cannot|don't have to|doesn't have to|have to|has to|allowed to|you may|must|is not permitted|are not permitted)\\b`], /obligation|permission|rules|must\b/i),
   ],
   'A2-15': [
     D([`\\bif [^.!?,]{0,60}\\b(?:were|had|could|{W}ed|went|got|found|won|knew|did)\\b[^.!?]{0,60}\\b(?:would|'d|wouldn't|might|could)\\b`, `\\b(?:would|'d|wouldn't)\\b[^.!?]{0,60}\\bif (?:I|you|he|she|we|they|it|there) (?:were|had|could|{W}ed|went|got|won|knew|did)\\b`, `\\bwhat would you\\b`], /second conditional|unreal conditional/i, 'r'),
@@ -167,11 +169,11 @@ export const DETECTORS = {
   ],
   // ---------------------------------------------------------------- B1 --
   'B1-1': [
-    D([`\\b(?:{W}) (?:who|which|that) (?!is why){W}`, `\\b(?:the|a|an) {W}(?: {W})? (?:I|you|he|she|we|they) (?:{PAST}|{BASE}|have|'ve)\\b`], /relative (pronoun|clause)/i),
+    D([`\\b(?:the|a|an|this|that|these|those|some|one|any|people|someone|anyone|everyone|a few|two|three) (?!(?:{W} )?(?:fact|idea|news|claim|feeling|thought|problem|truth|point|reason)\\b)(?:{W} )?{W}(?: who| whom| which| that) (?!is why){W}`, `\\b(?:the|a|an) {W}(?: {W})? (?:I|you|he|she|we|they) (?:{PAST}|{BASE}|have|'ve)\\b`], /relative (pronoun|clause)/i),
     D([`\\bit(?:'s| is| was) (?:{W} ){0,2}(?:when|that)\\b`, `\\bwhen (?:I|you|he|she|it|we|they)\\b`], /it-clause|when/i),
   ],
   'B1-2': [
-    D([`(?:^|[.!?] )(?!(?:According|During|Nothing|Something|Everything|Morning|Evening|Looking|Following)\\b){ING}(?: {W}){0,4}? (?:is|are|was|can|takes|makes|helps|means|has)\\b`, `\\b(?:enjoy|avoid|suggest|recommend|miss|finish|consider|mind|without|before|after|by|of|about|instead of) {ING}\\b`], /gerund(?! vs)/i),
+    D([`(?:^|[.!?] )(?!(?:According|During|Nothing|Something|Everything|Morning|Evening|Looking|Following)\\b){ING}(?: {W}){0,8}? (?:is|are|was|can|takes|makes|helps|means|has)\\b`, `\\b(?:enjoy|avoid|suggest|recommend|miss|finish|consider|mind|without|before|after|by|of|about|instead of) {ING}\\b`], /gerund(?! vs)/i),
     D([`\\b(?:(?:{CMP}|more {W}|less|fewer {W}) than|(?:as|so) (?:much|many|{W}) as|the most {W}|not as {W})\\b`], /comparative|superlative|comparing|comparison/i),
     D([`\\b(?:both|either|neither|all of|none of|neither of|either of|both of)\\b`], /both|either/i, 'r'),
   ],
@@ -207,7 +209,7 @@ export const DETECTORS = {
   ],
   'B1-10': [
     D([`\\b(?:will|'ll|won't) (?:{ADV})be {ING}\\b`, `\\b(?:will|'ll|won't) (?:{ADV})have (?:{ADV}){PP}\\b`, `\\b(?:will|'ll|won't) (?!be {ING}\\b|have {PP}\\b){W}`], /future(?!.*passive)|predict|will\b/i),
-    D([`\\b(?:during|since|for (?:\\d+|a|an|two|three|four|five|six|ten|many|several) (?:years?|months?|weeks?|days?|hours?|minutes?)|\\w+ (?:years|months|weeks) ago|from \\d+ to \\d+|in the \\d{4}s|in \\d{4})\\b`], /for and since|since/i),
+    D([`\\b(?:during|since|for (?:\\d+|a|an|two|three|four|five|six|ten|many|several) (?:years?|months?|weeks?|days?|hours?|minutes?)|\\w+ (?:years|months|weeks) ago|from \\d+ to \\d+|in the \\d{4}s|in \\d{4})\\b`], /for and since|since/i, '', /\bwill\b|'ll\b|going to/i),
   ],
   'B1-11': [
     D([`\\b(?:before|after|once|the moment|as soon as|until|by the time) (?:I|you|he|she|it|we|they|the|my|your|a)\\b`], /time clauses|sequenc|as soon as/i),
@@ -230,14 +232,14 @@ export const DETECTORS = {
     D([`, (?:isn't|aren't|wasn't|weren't|don't|doesn't|didn't|can't|couldn't|won't|wouldn't|shouldn't|haven't|hasn't|is|are|was|do|does|did|can|could|will|would|have|has) (?:you|he|she|it|we|they|there|I)\\?`, `, (?:right|no)\\?`], /tag question|opinion/i, 'r'),
   ],
   'B1-16': [
-    D([`\\b{HAVE} (?:{ADV}){PP}\\b`, `\\b(?:since|so far|this (?:year|month)|in (?:the )?(?:first|last) year)\\b`], /present perfect(?!.*(continuous|for and since))|accomplish/i),
+    D([`\\b{HAVE} (?:{ADV})(?!been {ING}){PP}\\b`, `\\b(?:since|so far|this (?:year|month)|in (?:the )?(?:first|last) year)\\b`], /present perfect(?!.*(continuous|for and since))|accomplish/i),
     D([`\\b(?:will|'ll) have (?:{ADV}){PP}\\b`, `\\b(?:would|'d) like to have (?:{ADV}){PP}\\b`, `\\b(?:hope to|by (?:the end of|next|then|\\d{4}))\\b`], /goal|future perfect|future plans/i, 'r'),
-    D([`\\b(?:can't|could|couldn't|(?:am|is|are|was|were|be|been) (?:not )?able to|unable to|manage(?:d|s)? to)\\b`], /ability|manage to/i),
+    D([`(?<!\\b(?:wish|if|so|so that) (?:{SUBJ} )?)\\b(?:can't|could|couldn't|(?:am|is|are|was|were|be|been) (?:not )?able to|unable to|manage(?:d|s)? to)\\b`], /ability|manage to/i),
   ],
   // ---------------------------------------------------------------- B2 --
   'B2-1': [
     D([`\\b(?:enjoy|enjoys|enjoyed|avoid|avoids|mind|finish|finished|keep|keeps|kept|consider|considered|suggest|suggested|miss|admit|admitted|imagine|practise|risk|give up|gave up|can't help|stand|dislike|deny|denied|postpone|end(?:ed)? up|spend (?:\\w+ )?(?:hours|time)) (?:not )?{ING}\\b`], /verbs? followed by|verb patterns|gerund(?! vs)/i),
-    D([`\\b(?:is|was|'s) (?:that|what|how|why|whether|where)\\b`, `\\b(?:the (?:thing|problem|point|truth|reason|fact|idea|question|result|advantage|difficulty)(?: {W})? (?:is|was)) that\\b`], /noun clause/i),
+    D([`(?<![.!?][\"']? |^)\\b(?:is|was|'s) (?:what|how|why|whether|where)\\b`, `(?<![.!?][\"']? |^)\\b(?:is|was|'s) that (?:{SUBJ}|there|the {W}|people|nobody|a {W}|my|our|their|your|his|her) (?:{W})`, `\\b(?:the (?:thing|problem|point|truth|reason|fact|idea|question|result|advantage|difficulty|danger)(?: {W})? (?:is|was)) that\\b`], /noun clause/i),
     D([`\\b(?:get on (?:well )?with|put up with|look(?:ed|ing)? (?:after|up to|forward to|down on)|run(?:ning)? out of|come up with|take after|fall out with|bring up|grow up|turn down|work(?:ed)? out|cut down on|catch up with|drop off|pick up|hang out|end up|split up|find out|give up|carry on|set up|sort out|put off|keep up with|let down|make up)\\b`], /phrasal/i),
     D([`\\b(?:the (?:downside|trick|drawback|upside|advantage|disadvantage|secret|key|best thing|worst thing|great thing|hard part|problem|beauty) (?:of|to|about|with) )`, `\\bone (?:advantage|disadvantage|problem|benefit) (?:of|is)\\b`], /pros and cons|advantages/i, 'r'),
   ],
@@ -248,7 +250,7 @@ export const DETECTORS = {
   'B2-3': [
     D([`, (?:which|who|where|whose) [^,.!?]+[,.]`, `\\b(?:the|a|an) {W}(?: {W})? (?:who|which|that|where|whose) {W}`], /relative clause/i),
     D([`\\b(?:a|an|the|its|some) (?:(?:lovely|beautiful|huge|tiny|little|small|big|old|new|ancient|modern|charming|quiet|narrow|famous|grand|colourful|elegant|enormous|long|wide) ){1,2}(?:(?:old|new|red|white|blue|green|yellow|grey|black|brown|pink|golden|round|square|stone|wooden|glass|brick|iron|marble|Victorian|Italian|French|Spanish|Turkish|Japanese|Portuguese|medieval|colonial) ){1,2}{W}`], /order of (modifiers|adjectives)/i, 'r'),
-    D([`\\b(?:although|even though|though|while|whereas|however|despite|in spite of|on the other hand|nevertheless|yet)\\b`], /contrast|concession|linkers/i),
+    D([`\\b(?:although|even though|though|while(?! {ING}\\b)|whereas|however|despite|in spite of|on the other hand|nevertheless)\\b`, `(?<=^|[,;.!?] )yet\\b`], /contrast|concession|linkers/i),
     D([`\\b[a-z]+-(?:known|looking|made|lined|sized|friendly|minded|hearted|paced|old|fashioned|class|style|free|hour|minute|day|term|priced|famous|built|covered|filled|shaped|rise|century|quality|back|up|time|speed)\\b`], /compound adjective/i, 'r'),
   ],
   'B2-4': [
@@ -257,12 +259,12 @@ export const DETECTORS = {
   ],
   'B2-5': [
     D([`\\b(?:it's|it is|it was|it can be|it isn't) (?:{ADV})(?:(?:a|an) )?(?:{W} ){0,1}{W} (?:for {W} )?to {W}`], /it's \+|infinitive/i),
-    D([`(?:^|[.!?] )(?!(?:According|During|Nothing|Something|Everything|Morning|Evening|Looking|Following)\\b){ING}(?: {W}){0,4}? (?:is|are|was|can|takes|makes|helps|means|has|doesn't|isn't|requires)\\b`], /gerunds as subject/i, 'r'),
-    D([`\\b(?:said|says|told (?:me|him|her|us|them|the {W})|asked (?:me|him|her|us|them)?|explained|replied|added|claimed|admitted|announced|insisted|promised) (?:that |(?:if|whether|what|how|why|to|he|she|they|it|I|we|the)\\b)`], /reported speech|reporting/i),
+    D([`(?:^|[.!?] )(?!(?:According|During|Nothing|Something|Everything|Morning|Evening|Looking|Following)\\b){ING}(?: {W}){0,8}? (?:is|are|was|can|takes|makes|helps|means|has|doesn't|isn't|requires)\\b`], /gerunds as subject/i, 'r'),
+    D([`(?<!\\b(?:is|are|was|were|be|been) )\\b(?:said|says|told (?:me|him|her|us|them|the {W})|asked (?:me|him|her|us|them)?|explained|replied|added|claimed|admitted|announced|insisted|promised) (?:that |(?:if|whether|what|how|why|he|she|they|it|I|we|the)\\b)`, `\\b(?:told|asked) (?:me|him|her|us|them|the {W}) (?:not )?to {W}`], /reported speech|reporting/i),
   ],
   'B2-6': [
     D([`\\b{HAVE} (?:{ADV})(?!been {ING}){PP}\\b`, `\\b(?:yesterday|last (?:week|month|year|night)|ago|in \\d{4})\\b`], /present perfect (vs|and) past|past simple.*present perfect|present perfect(?!.*continuous)/i),
-    D([`\\b{HAVE} (?:{ADV})been (?:{ADV}){ING}\\b`, `\\b{HAVE} (?:{ADV}){PP}\\b`], /present perfect (continuous|and present perfect cont)/i),
+    D([`\\b{HAVE} (?:{ADV})been (?:{ADV}){ING}\\b`, `\\b{HAVE} (?:{ADV}){PP}\\b`], /present perfect (continuous|and present perfect cont)/i, 'c'),
     D([`\\bhad (?:{ADV})(?!(?:better|to|rather)\\b){PP}\\b`, `\\b(?:already|by the time|never before|just|ever since|previously|until then)\\b`], /past perfect(?!.*continuous)/i),
     D([`\\bhad (?:{ADV})been (?:{ADV}){ING}\\b`, `\\b(?:was|were) (?:{ADV}){ING}\\b`], /past perfect continuous|narrative/i),
   ],
@@ -272,12 +274,12 @@ export const DETECTORS = {
     D([`\\b(?:is|are|'s) (?:{ADV})being (?:{ADV}){PP}\\b`, `\\b{HAVE} (?:{ADV})been (?:{ADV}){PP}\\b`, `\\b(?:will|'ll|won't) (?:{ADV})be (?:{ADV}){PP}\\b`], /passive(?!.*(past perfect|reporting))/i),
   ],
   'B2-8': [
-    D([`\\b(?:the|a|an|those|any) {W}(?: {W})? (?:{ING}|{PP}) (?:in|on|by|at|to|from|with|for|the|a|an)\\b`, `\\b(?:people|those|anyone|students|participants|workers|children|adults|volunteers) (?:{ING}|{PP})\\b`], /reduced relative/i, 'r'),
-    D([`, which (?:is|was|means|meant|makes|made|suggests|explains|surprised|sounds|shows|can|may|might|would|has|helps|in turn|seems)\\b`], /sentence.*which|which/i, 'r'),
+    D([`(?<!\\b(?:had|have|has|get|got|getting|having) (?:{W} ){0,3})\\b(?:the|a|an|those|any) (?!(?:be|been|have|has)\\b){W}(?: (?!(?:be|been|being|have|has|had|in|on|by|at|to|from|with|for|of|is|are|was|were|a|an)\\b){W})? (?:{ING}|{PP}) (?:in|on|by|at|to|from|with|for|the|a|an)\\b`, `\\b(?:people|those|anyone|students|participants|workers|children|adults|volunteers) (?:{ING}|{PP})\\b`], /reduced relative/i, 'r'),
+    D([`, which (?:is|was|means|meant|makes|made|suggests|explains|surprised|sounds|shows|would|helps|in turn|seems)\\b`], /sentence.*which|which/i, 'r'),
   ],
   'B2-9': [
     D([`\\b(?:although|even though|whereas|while|whilst|however|apart from|except(?: for)?|despite|in spite of|unlike|on the other hand|on the whole|by contrast|with the exception of|but for|nevertheless)\\b`], /contrast|concession|exception/i),
-    D([`\\b(?:used to (?!it\\b)|(?<!I |you |we |they )would (?:{ADV})(?:always|often|usually|sit|spend|go|play|come|tell|make|get|walk|take|read|bring|sing|stay|wait|cook)\\b)`, `\\b(?:she|he|we|they)'d (?:always|often|usually)\\b`], /used to|past habit/i, 'r'),
+    D([`(?<!\\b(?:get|got|getting|be|been|not|am|is|are|was|were|'m|'re) )\\b(?:used to (?!it\\b)|(?<!I |you |we |they )would (?:{ADV})(?:always|often|usually|sit|spend|go|play|come|tell|make|get|walk|take|read|bring|sing|stay|wait|cook)\\b)`, `\\b(?:she|he|we|they)'d (?:always|often|usually)\\b`], /used to|past habit/i, 'r'),
   ],
   'B2-10': [
     D([`\\b(?:what (?:I|we|you|they) (?:{ADV})(?:{W}ed|need|want|mean|find|found|got|don't|like)\\b|the (?:fact|thing) (?:that|is that)|the way (?:that )?(?:you|they|he|she|the)\\b)`, `\\b(?:someone|people|the {W}) (?:who|that) {W}`], /noun clause|relative clause/i),
@@ -287,13 +289,13 @@ export const DETECTORS = {
     D([`\\b(?:seem|seems|seemed|appear|appears|appeared)(?: to)?\\b`, `\\b(?:I'm afraid|a bit of a|slightly|not quite|I don't suppose)\\b`], /soften|seem|diplomatic|hedg/i),
   ],
   'B2-11': [
-    D([`\\bif [^.!?,]{0,60}\\b(?:were|had(?! {PP})|could|{W}ed|didn't|went|got|found|won|knew|did)\\b[^.!?]{0,60}\\b(?:would|'d|wouldn't|might|could)\\b(?! have)`, `\\b(?:would|'d|wouldn't)\\b(?! have)[^.!?]{0,60}\\bif (?:I|you|he|she|we|they|it|there|the {W}) (?:were|had|could|{W}ed|went|got|knew|did)\\b`, `\\bif I were\\b`], /second conditional|unreal conditional/i, 'r'),
+    D([`\\bif [^.!?,]{0,60}\\b(?:were|had(?! (?:{ADV}){PP})|could|{PAST}(?<!\\bhad)|didn't|did)\\b[^.!?]{0,60}\\b(?:would|'d|wouldn't|might|could)\\b(?! (?:{ADV})have)`, `\\b(?:would|'d|wouldn't)\\b(?! (?:{ADV})have)[^.!?]{0,60}\\bif (?:I|you|he|she|we|they|it|there|the {W}) (?:were|had(?! (?:{ADV}){PP})|could|{PAST}(?<!\\bhad)|did)\\b`, `\\bif I were\\b`], /second conditional|unreal conditional/i, 'r'),
     D([`\\b(?:I|he|she|we|they)(?: really| sometimes)? wish(?:es|ed)?\\b`, `\\bif only\\b`, `\\b(?:I regret|regret {ING}|should have {PP})`], /wish|regret/i, 'r'),
     D([`\\bif (?:so|not)\\b`], /if so|if not/i, 'r'),
   ],
   'B2-12': [
     D([`\\b(?:will|'ll|won't) (?:{ADV})have (?:{ADV})(?:been {ING}|{PP})\\b`, `\\bby (?:the time|then|next|the end|\\d{4})\\b`], /future perfect/i, 'r'),
-    D([`\\bif [^.!?]{0,60}\\bhad(?:n't)? (?:{ADV}){PP}\\b[^.!?]{0,60}\\b(?:would|'d|might|could)(?:n't)? (?!have\\b){W}`, `\\bif (?:I|you|he|she|we|they|it) (?:were|weren't|was|{W}ed)\\b[^.!?]{0,60}\\b(?:would|'d|might|could)(?:n't)? (?:not )?have {PP}\\b`, `\\b(?:would|'d|might)(?:n't)? (?!have\\b){W}[^.!?]{0,50}\\bif [^.!?]{0,30}\\bhad(?:n't)? (?:{ADV}){PP}\\b`], /mixed conditional/i, 'r'),
+    D([`\\bif [^.!?]{0,60}\\bhad(?:n't)? (?:{ADV}){PP}\\b[^.!?,]{0,60}, [^.!?]{0,40}\\b(?:would|'d|might|could)(?:n't)? (?!(?:{ADV})have\\b){W}`, `\\bif (?:I|you|he|she|we|they|it) (?:were|weren't|was|{W}ed)\\b[^.!?]{0,60}\\b(?:would|'d|might|could)(?:n't)? (?:not )?have {PP}\\b`, `\\b(?:would|'d|might)(?:n't)? (?!have\\b){W}[^.!?]{0,50}\\bif [^.!?]{0,30}\\bhad(?:n't)? (?:{ADV}){PP}\\b`], /mixed conditional/i, 'r'),
   ],
   // ---------------------------------------------------------------- C1 --
   'C1-1': [
@@ -302,7 +304,7 @@ export const DETECTORS = {
   ],
   'C1-2': [
     D([`\\b(?:enjoy|avoid|mind|keep|kept|consider|admit|admitted|deny|denied|risk|regret|remember|forget|stop|insist on|end up|be worth|worth|can't help|feel like|look forward to|suggest|imagine) (?:{ADV}){ING}\\b`, `\\b(?:decide|decided|manage|managed|refuse|refused|tend|tends|hope|hoped|agree|agreed|afford|offer|seem|seems|pretend|expect|promise|learn|fail|failed|choose|chose|persuade \\w+|want \\w+|encourage \\w+) to {W}`], /verb (\+|pattern)/i),
-    D([`(?:^|[.!?"] )What (?:{W} ){1,6}?(?:is|was|isn't)\\b`, `\\bwhat (?:I|we|you|they|he|she|really|matters|most)(?: {W}){0,4}? (?:is|was)\\b`], /cleft|the thing is/i, 'r'),
+    D([`(?:^|[.!?"] )What (?:{W} ){1,6}?(?:is|was|isn't)\\b`, `\\bwhat (?:I|we|you|they|he|she|really|matters|most)(?: {W}){0,4}? (?:is|was)\\b`, `\\bwhat(?:'s| is) [^.!?]{2,40}\\bis that\\b`], /cleft|the thing is/i, 'r'),
   ],
   'C1-3': [
     D([`\\b(?:a|an|the) {W}`], /article/i),
@@ -322,11 +324,11 @@ export const DETECTORS = {
     D([`\\b(?:(?:he|she|we|they|I|my \\w+)(?:'d| would) (?:{ADV})(?:always|often|sit|spend|play|sing|go|come|tell|make|hum|practise|get|listen|stay)\\b|(?:he|she|they|it|people) will (?:{ADV})(?:always|often|sit|spend|play|sing|go|keep|insist)\\b)`, `\\b(?:would|will) (?:always|often|sometimes|spend hours|insist on)\\b`], /habit|used to/i, 'r'),
   ],
   'C1-7': [
-    D([`\\b(?:the|a|an) {W}(?: {W})? (?:who|whom|which|that) {W}`, `\\b(?:the|a|an) {W}(?: {W})? (?:I|you|we|they|he|she) (?:{PAST}|{BASE})\\b`, `\\b(?:to|in|of|with|for|by|from) (?:which|whom)\\b`], /relative (pronoun|clause)/i),
+    D([`\\b(?:the|a|an|this|that|these|those|some|one|any|people|someone|anyone|everyone|a few|two|three) (?!(?:{W} )?(?:fact|idea|news|claim|feeling|thought|problem|truth|point|reason)\\b)(?:{W} )?{W}(?: who| whom| which| that) {W}`, `\\b(?:the|a|an) {W}(?: {W})? (?:I|you|we|they|he|she) (?:{PAST}|{BASE})\\b`, `\\b(?:to|in|of|with|for|by|from) (?:which|whom)\\b`], /relative (pronoun|clause)/i),
     D([`\\b(?:as if|as though|the way (?:you|I|we|they|he|she|people|a|the)|just like (?:a|an|the|it|they|she|he)|like (?:I|you|we|they|he|she) )\\b`], /as if|as though|manner/i, 'r'),
   ],
   'C1-8': [
-    D([`\\b(?:give|gives|gave|given|send|sends|sent|offer|offers|offered|sell|sells|sold|lend|lent|show|shows|showed|buy|bought|bring|brought|promise|promised|charge|charged|hand|handed|owe|owed) (?:(?:me|you|him|her|us|them|customers|shoppers|people) (?:a|an|the|some|\\d)|(?:{W} ){1,3}(?:to|for) (?:me|you|him|her|us|them|customers|shoppers|people|anyone|its|their|the)\\b)`], /object/i),
+    D([`\\b(?:give|gives|gave|given|send|sends|sent|offer|offers|offered|sell|sells|sold|lend|lent|show|shows|showed|buy|bought|bring|brought|promise|promised|charge|charged|hand|handed|owe|owed|pay|pays|paid) (?:(?:me|you|him|her|us|them|customers|shoppers|people|retailers|each of us) (?:a|an|the|some|\\d)|(?:{W} ){1,3}(?:to|for) (?:me|you|him|her|us|them|customers|shoppers|people|anyone|its|their|the)\\b)`], /object/i),
     D([`\\b(?:suggest|suggests|suggested|insist|insists|insisted|recommend|recommends|recommended|demand|demands|demanded|propose|proposes|proposed|request|requested|ask|asked|require|requires|required) that (?:{W} ){1,3}?(?:not )?(?:be|{BASE}|receive|reconsider|provide|refund|apologise)\\b`, `\\bit (?:is|was) (?:essential|vital|important|crucial|imperative|necessary|advisable) that\\b`, `\\b(?:if I were|be that as it may|far be it from|come what may|suffice it to say)\\b`], /subjunctive|insist|recommend/i, 'r'),
   ],
   'C1-9': [
@@ -335,8 +337,8 @@ export const DETECTORS = {
     D([`\\b(?:whenever|wherever|when|where) (?:possible|necessary|in doubt|{PP}|{ING}|available|practical|appropriate|present|absent|feasible)\\b`], /reduced clauses after/i, 'r'),
   ],
   'C1-10': [
-    D([`\\b(?:is|are|was|were|be|been|being) (?:{ADV}){PP}\\b(?! (?:to (?:see|know|hear)|about))`], /passive/i),
-    D([`\\b(?:a number of|the number of|a majority of|the majority of|none of|each of|every one of|half of|plenty of|a handful of|one in \\w+|\\d+ per ?cent of|neither of|all of|most of|a great deal of|a large amount of)\\b`], /agreement|quantifier/i),
+    D([`\\b(?:is|are|was|were|be|been|being) (?:{ADV})(?!(?:included|convinced|hurt|interested|tired|excited|worried|bored|surprised|married|closed|open|pleased|scared|supposed|used|called)\\b){PP}\\b(?! (?:to (?:see|know|hear)|about))`], /passive/i),
+    D([`\\b(?:a number of|the number of|a majority of|the majority of|none of|each of|every one of|half of|plenty of|a handful of|one in \\w+|\\d+ per ?cent of|neither of|all of|most of|a great deal of|a large amount of) (?:{W} ){0,3}(?:is|are|was|were|has|have)\\b`], /agreement|quantifier/i),
     D([`\\b(?:get|gets|got|getting) (?:{ADV})(?!(?:used|rid|started|married|dressed)\\b){PP}\\b`, `\\b(?:it|they|he|she) (?:was|were|is|has been|might be|will be|should be|hasn't been)[.,!?]`], /get-passive|short answers/i, 'r'),
   ],
   'C1-11': [
@@ -352,7 +354,7 @@ export const DETECTORS = {
   // ---------------------------------------------------------------- C2 --
   'C2-1': [
     D([`\\b{HAVE} (?:{ADV})been (?:{ADV}){ING}\\b`, `\\bhad (?:{ADV})been (?:{ADV}){ING}\\b`, `\\b(?:will|would) (?:{ADV})have (?:been {ING}|{PP})\\b`, `\\b{HAVE} (?:{ADV}){PP}\\b`], /aspect|perfect and continuous/i),
-    D([`\\b(?:I was (?:just )?(?:wondering|hoping|thinking)|I wondered|I thought I(?:'d| would)|did you want|I wanted to (?:ask|say|check)|we were (?:hoping|wondering))\\b`], /distancing|polite|soften/i, 'r'),
+    D([`\\b(?:I was (?:just )?(?:wondering|hoping|thinking)|I wondered|did you want|I wanted to (?:ask|say|check)|we were (?:hoping|wondering))\\b`], /distancing|polite|soften/i, 'r'),
     D([`\\b(?:am|is|are|'m|'re|'s|was|were|been) (?:{ADV})(?:being (?!{PP}\\b){W}|loving|liking|wanting|thinking|seeing|feeling|having|hearing|believing|needing|understanding|finding|hoping|looking forward)\\b`], /stative/i, 'r'),
   ],
   'C2-2': [
@@ -368,7 +370,7 @@ export const DETECTORS = {
   ],
   'C2-4': [
     D([`\\b(?:the|a|an|this|that|its|their|our|his|her|any) (?:(?:{W}) )?[a-z]{3,}(?:tion|sion|ment|ance|ence|ity|ness|ship|ism|al) of\\b`], /nominali|complex noun|noun phrase/i),
-    D([`\\b(?:the|a|an|those|any) {W}(?: {W})? (?:{ING}|{PP}) (?:in|on|by|at|to|from|with|for|the|a|an)\\b`, `(?:^|[.!?] )(?:Having|Raised|Born|Faced|Armed|Asked|Given|Driven|Seen|Trained|Surrounded|Left|Written|Compared|Spurred) [^.!?]{2,60},`], /participle|reduced relative/i),
+    D([`(?<!\\b(?:had|have|has|get|got|getting|having) (?:{W} ){0,3})\\b(?:the|a|an|those|any) (?!(?:be|been|have|has)\\b){W}(?: (?!(?:be|been|being|have|has|had|in|on|by|at|to|from|with|for|of|is|are|was|were|a|an)\\b){W})? (?:{ING}|{PP}) (?:in|on|by|at|to|from|with|for|the|a|an)\\b`, `(?:^|[.!?] )(?:Having|Raised|Born|Faced|Armed|Asked|Given|Driven|Seen|Trained|Surrounded|Left|Written|Compared|Spurred) [^.!?]{2,60},`], /participle|reduced relative/i),
     D([`\\b(?:remember|forget|regret|stop|try|mean|go on) (?:(?:not )?{ING}|to {BASE})\\b`, `\\b(?:remembered|forgot|regretted|stopped|tried|meant|went on|goes on|means) (?:(?:not )?{ING}|to {BASE})\\b`], /gerund|verb patterns|change of meaning/i, 'r'),
   ],
   'C2-5': [
@@ -382,8 +384,8 @@ export const DETECTORS = {
     D([`\\b(?:but for|otherwise|provided(?: that)?|providing|supposing|were it not for|had it not been for|if it (?:weren't|wasn't|hadn't been) for|on condition that|as long as|unless|assuming)\\b`], /alternatives to if|were it not|provided/i, 'r'),
   ],
   'C2-7': [
-    D([`\\b(?:I|we|they) (?:think|suppose|hope|fear|imagine|believe|expect) (?:so|not)\\b`, `\\b(?:and so (?:do|did|is|was|am|have|can) (?:I|he|she|they|we)|neither (?:do|did|is|was|have|can) (?:I|he|she|they|we)|do(?:es|ing|ne)? so|did so|(?:the|this|that|a|an) (?:{W} )?one(?:s)?\\b(?= [a-z]|[.,])|if so|if not|(?:I|she|he|they) (?:did|do|have|had|might|could|would)(?: not|n't)?[.,;])`], /ellipsis|substitution/i),
-    D([`\\b(?:utterly|absolutely|downright|thoroughly|somewhat|slightly|fairly|rather|quite|faintly|mildly|vaguely|wholly|entirely|positively|decidedly|a touch|a shade) (?!than\\b){W}`], /intensifier|downtoner|gradable/i),
+    D([`\\b(?:I|we|they) (?:think|suppose|hope|fear|imagine|believe|expect) (?:so|not)\\b`, `\\b(?:and so (?:do|did|is|was|am|have|can) (?:I|he|she|they|we)|neither (?:do|did|is|was|have|can) (?:I|he|she|they|we)|do(?:es|ing|ne)? so|did so|(?:the|this|that|a|an) (?:{W} )?one(?:s)?\\b(?= [a-z]|[.,])|if so|if not|(?:I|she|he|they) (?:did|do|have|had|might|could|would|is|am|are|does)(?: not|n't)?[.,;]|Is it\\?|(?:nor|neither) (?:would|do|am|did|is|can) (?:I|we|you)|say(?:ing)? so|of course (?:{SUBJ}) (?:did|do|does|is|are|was))`], /ellipsis|substitution/i),
+    D([`\\b(?:utterly|absolutely|downright|thoroughly|somewhat|slightly|fairly|(?<!'d |would )rather|quite|faintly|mildly|vaguely|wholly|entirely|positively|decidedly|a touch|a shade) (?!than\\b){W}`], /intensifier|downtoner|gradable/i),
     D([`\\b(?:a|an|the) (?:{W}, )?{W} [a-z]+-[a-z]+ {W}`, `\\b[a-z]+-[a-z]+(?:-[a-z]+)+\\b`], /adjective order|compound modifier/i, 'r'),
   ],
   'C2-8': [
@@ -398,7 +400,7 @@ export const DETECTORS = {
     D([`\\b(?:account(?:s|ed)? for|carry(?:ing)? out|carried out|bring(?:s)? about|brought about|give(?:s)? rise to|call(?:s|ed)? for|rule(?:d)? out|set(?:s)? out|stem(?:s|med)? from|result(?:s|ed)? in|consist(?:s)? of|point(?:s|ed)? to|draw(?:s|n)? (?:up|on|upon)|drew (?:up|on)|amount(?:s|ed)? to|adhere(?:s)? to|comply with|refrain from|attribute(?:d)? to|embark(?:ed)? on|enter(?:ed)? into|take(?:n)? (?:up|into account)|put forward|phase(?:d)? out|follow(?:ed)? up)\\b`], /prepositional|phrasal/i),
   ],
   'C2-10': [
-    D([`\\b(?:will|'ll) (?:{ADV})have been (?:{ADV}){ING}\\b`, `\\b(?:is|are|am) (?:{ADV})(?:to {BASE}|to be {PP}|on the verge of|on the brink of|due to (?!the\\b|a\\b){BASE}|set to|about to|poised to)\\b`, `\\b(?:will|'ll) (?:{ADV})be {ING}\\b`], /future/i, 'r'),
+    D([`\\b(?:will|'ll) (?:{ADV})have been (?:{ADV}){ING}\\b`, `(?<!\\b(?:way|error|goal|aim|key|thing|mistake|trick|job|point|answer|step)\\b[^.!?,]{0,30})\\b(?:is|are|am) (?:{ADV})(?:to {BASE}|to be {PP}|on the verge of|on the brink of|due to (?!the\\b|a\\b){BASE}|set to|about to|poised to)\\b`, `\\b(?:will|'ll) (?:{ADV})be {ING}\\b`], /future/i, 'r'),
     D([`\\bthe (?:more|less|{CMP}|longer|older)\\b[^.!?,;]{1,50}, the (?:more|less|{CMP}|better|worse|{W}er)\\b`, `\\b(?:nowhere near|every bit as|by far|far (?:more|less|{CMP})|not nearly as|nothing like as|not so much|just as {W} as|twice as|half as|considerably|marginally|infinitely)\\b`], /comparative|comparison|the more/i, 'r'),
     D([`\\b(?:as the saying goes|as they say|so to speak|once in a blue moon|a blessing in disguise|the tip of the iceberg|time (?:will tell|flies|heals)|better late than never|when all is said and done|at the end of the day|for better or worse|by and large|the writing on the wall|bite the bullet|in the long run|water under the bridge|old habits die hard|every cloud|what goes around|the rest is history|stand the test of time|here to stay|a far cry from|in no uncertain terms|to all intents and purposes|first and foremost|last but not least)\\b`], /proverb|fixed expression|register|idiom/i, 'r'),
   ],

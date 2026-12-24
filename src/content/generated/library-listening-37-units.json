@@ -1,0 +1,1901 @@
+[
+  {
+    "id": "l4-c1-the-voucher-that-went-astray",
+    "title": "The Voucher That Went Astray",
+    "level": "C1",
+    "kind": "customer service call",
+    "topic": "Gift vouchers and marketing emails",
+    "focus": "Placement of direct and indirect objects",
+    "emoji": "🎟️",
+    "unit": 8,
+    "grammar": [
+      0
+    ],
+    "speakers": [
+      {
+        "name": "Tamsin",
+        "voice": "female",
+        "accent": "uk"
+      },
+      {
+        "name": "Mr Osei",
+        "voice": "male",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Good morning, you're through to Harcourt's Home Store. My name's Tamsin. How can I help?"
+      },
+      {
+        "s": 1,
+        "text": "Morning. I'm ringing about a gift voucher. My daughter bought me one for my birthday, and it never arrived."
+      },
+      {
+        "s": 0,
+        "text": "Oh, I'm sorry. Did she buy it online?"
+      },
+      {
+        "s": 1,
+        "text": "She did. She says your website sent her a receipt, but it didn't send me the voucher."
+      },
+      {
+        "s": 0,
+        "text": "Right. Could you give me the order number?"
+      },
+      {
+        "s": 1,
+        "text": "I could give it to you if I had it. She read it to me last night and I wrote it on a newspaper. The newspaper's gone."
+      },
+      {
+        "s": 0,
+        "text": "No problem. I can find it by her email address. Ah, here we are. The system sent it to her instead of you."
+      },
+      {
+        "s": 1,
+        "text": "To her? So she's had my present for a fortnight?"
+      },
+      {
+        "s": 0,
+        "text": "I'm afraid so. It looks as if she hasn't opened it. It's probably sitting with our marketing emails."
+      },
+      {
+        "s": 1,
+        "text": "That'll be it. You send her about three a day."
+      },
+      {
+        "s": 0,
+        "text": "I'll take that as feedback. Now, I can't forward the old one, but I can cancel it and send you a new one."
+      },
+      {
+        "s": 1,
+        "text": "That's kind. Will it be worth the same?"
+      },
+      {
+        "s": 0,
+        "text": "The same, and I'll add five pounds to it for the trouble."
+      },
+      {
+        "s": 1,
+        "text": "Now you're just trying to sell me something."
+      },
+      {
+        "s": 0,
+        "text": "Only a little. It has to be spent in one visit."
+      },
+      {
+        "s": 1,
+        "text": "Hmm. Could you explain that to me? If I spend less, do I lose the rest?"
+      },
+      {
+        "s": 0,
+        "text": "You do, I'm afraid. Actually, let me leave the extra five off the voucher and post you a separate one with no conditions."
+      },
+      {
+        "s": 1,
+        "text": "Much better. My daughter will be furious that I got more than she paid for."
+      },
+      {
+        "s": 0,
+        "text": "Then perhaps don't mention it to her."
+      },
+      {
+        "s": 1,
+        "text": "Oh, I shall mention it to her straight away."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What had happened to the voucher?",
+        "options": [
+          "It had been sent to the daughter by mistake",
+          "It had been posted to an old address",
+          "It had never been paid for properly",
+          "It had expired after a single day"
+        ],
+        "answer": 0,
+        "explain_es": "Detalle. 'The system sent it to her instead of you.'"
+      },
+      {
+        "type": "mc",
+        "q": "What does Mr Osei imply with 'You send her about three a day'?",
+        "options": [
+          "His daughter enjoys receiving the offers",
+          "The voucher was easy to miss among so many emails",
+          "The shop answers customers very quickly",
+          "He would like to receive the emails too"
+        ],
+        "answer": 1,
+        "explain_es": "Implicatura irónica: con tanta publicidad es normal que no lo viera."
+      },
+      {
+        "type": "tf",
+        "q": "Mr Osei can give Tamsin the order number straight away.",
+        "answer": "F",
+        "explain_es": "Detalle. 'I could give it to you if I had it.'"
+      },
+      {
+        "type": "mc",
+        "q": "Why does Tamsin change her plan about the extra five pounds?",
+        "options": [
+          "Her manager refuses to authorise it",
+          "The system cannot add money to vouchers",
+          "Mr Osei says that he does not want it",
+          "The condition attached would be a disadvantage to him"
+        ],
+        "answer": 3,
+        "explain_es": "Si gastaba menos, perdería el resto; por eso envía un vale aparte sin condiciones."
+      },
+      {
+        "type": "mc",
+        "q": "How would you describe the conversation?",
+        "options": [
+          "Tense, with repeated complaints",
+          "Formal, with no personal remarks",
+          "Friendly, with some gentle teasing",
+          "Confused, ending without a solution"
+        ],
+        "answer": 2,
+        "explain_es": "Tono. Bromean y el problema se resuelve."
+      },
+      {
+        "type": "tf",
+        "q": "Mr Osei intends to tell his daughter about the extra money.",
+        "answer": "T",
+        "explain_es": "Detalle. 'I shall mention it to her straight away.'"
+      }
+    ],
+    "dictation": [
+      "The system sent it to her instead of you.",
+      "I could give it to you if I had it."
+    ],
+    "ev": [
+      "She says your website sent her a receipt, but it didn't send me the voucher.",
+      "She read it to me last night",
+      "The system sent it to her instead of you."
+    ]
+  },
+  {
+    "id": "l4-c1-bats-in-the-roof",
+    "title": "Lodgers in the Loft",
+    "level": "C1",
+    "kind": "radio phone-in",
+    "topic": "Living with bats",
+    "focus": "whenever and wherever compared with when and where",
+    "emoji": "🦇",
+    "unit": 9,
+    "grammar": [
+      0
+    ],
+    "speakers": [
+      {
+        "name": "Kirsty",
+        "voice": "female",
+        "accent": "au"
+      },
+      {
+        "name": "Doctor Imre",
+        "voice": "male",
+        "accent": "uk"
+      },
+      {
+        "name": "Ray",
+        "voice": "male",
+        "accent": "au"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "You're listening to Wild Neighbours. With me is Doctor Imre, who studies bats, and on line one we've got Ray. Go ahead, Ray."
+      },
+      {
+        "s": 2,
+        "text": "Hi. I've got bats in my roof. Whenever I sit outside at dusk, out they pour. My wife wants them gone."
+      },
+      {
+        "s": 1,
+        "text": "And what do you want, Ray?"
+      },
+      {
+        "s": 2,
+        "text": "Honestly? I quite like them. I just don't want to be the man who likes them more than his marriage."
+      },
+      {
+        "s": 1,
+        "text": "Very wise. When did you first notice them?"
+      },
+      {
+        "s": 2,
+        "text": "When we had the gutters done, last October."
+      },
+      {
+        "s": 1,
+        "text": "Right. So the first thing is, don't block the gap. In many places it's against the law to disturb a roost, and wherever bats are protected, you need advice first."
+      },
+      {
+        "s": 0,
+        "text": "Even if they're only there part of the year?"
+      },
+      {
+        "s": 1,
+        "text": "Even then. They're loyal. They'll come back to the same spot whenever the weather suits them."
+      },
+      {
+        "s": 2,
+        "text": "Do they damage anything?"
+      },
+      {
+        "s": 1,
+        "text": "Not much. They don't chew wires and they don't build nests. You'll find droppings wherever they roost, but they're dry and crumbly."
+      },
+      {
+        "s": 2,
+        "text": "My wife won't find that as reassuring as you do."
+      },
+      {
+        "s": 1,
+        "text": "Probably not. Tell her each one can eat hundreds of insects in a night, and where there are mosquitoes about, they're on the menu."
+      },
+      {
+        "s": 2,
+        "text": "Now that she might go for. She gets eaten alive."
+      },
+      {
+        "s": 0,
+        "text": "And what if one gets into the house?"
+      },
+      {
+        "s": 1,
+        "text": "Open a window, switch off the light and close the door. Never pick one up with bare hands. Whenever anyone's bitten or scratched, they should see a doctor the same day."
+      },
+      {
+        "s": 2,
+        "text": "Got it. And if she still wants them out?"
+      },
+      {
+        "s": 1,
+        "text": "Then ring your local wildlife service. They'll come when it suits you, and they'll explain what's possible."
+      },
+      {
+        "s": 2,
+        "text": "I'll start with the mosquitoes."
+      },
+      {
+        "s": 0,
+        "text": "Good luck, Ray. Ring us whenever you like and tell us who won."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What is Ray's own feeling about the bats?",
+        "options": [
+          "He is frightened of them",
+          "He is rather fond of them",
+          "He is indifferent to them",
+          "He is annoyed by their noise"
+        ],
+        "answer": 1,
+        "explain_es": "Actitud. 'Honestly? I quite like them.'"
+      },
+      {
+        "type": "mc",
+        "q": "What does Ray mean by 'the man who likes them more than his marriage'?",
+        "options": [
+          "His marriage has already ended because of the bats",
+          "His wife thinks he spends too long outdoors",
+          "He does not want the issue to cause a serious quarrel",
+          "He would prefer the bats to live somewhere else"
+        ],
+        "answer": 2,
+        "explain_es": "Implicatura humorística: no quiere que los murciélagos le cuesten una pelea con su mujer."
+      },
+      {
+        "type": "tf",
+        "q": "Doctor Imre says that bats chew electrical wires.",
+        "answer": "F",
+        "explain_es": "Detalle. 'They don't chew wires.'"
+      },
+      {
+        "type": "mc",
+        "q": "Which argument does Ray think might persuade his wife?",
+        "options": [
+          "The bats are protected by law",
+          "The droppings are dry and crumbly",
+          "The bats stay for part of the year",
+          "The bats may reduce mosquitoes"
+        ],
+        "answer": 3,
+        "explain_es": "'Now that she might go for. She gets eaten alive.'"
+      },
+      {
+        "type": "tf",
+        "q": "Doctor Imre advises seeing a doctor on the same day after a scratch.",
+        "answer": "T",
+        "explain_es": "Detalle. 'they should see a doctor the same day'."
+      },
+      {
+        "type": "mc",
+        "q": "What does 'They'll come back to the same spot whenever the weather suits them' mean?",
+        "options": [
+          "They return each time conditions are right",
+          "They will return on one particular warm day",
+          "They return only in places with mild weather",
+          "They will come back once and then leave"
+        ],
+        "answer": 0,
+        "explain_es": "'Whenever' indica cada vez que se cumpla la condición."
+      }
+    ],
+    "dictation": [
+      "You'll find droppings wherever they roost, but they're dry and crumbly.",
+      "Never pick one up with bare hands."
+    ],
+    "ev": [
+      "Whenever I sit outside at dusk, out they pour.",
+      "When we had the gutters done, last October.",
+      "wherever bats are protected, you need advice first"
+    ]
+  },
+  {
+    "id": "l4-c1-turtle-patrol-briefing",
+    "title": "Night Patrol",
+    "level": "C1",
+    "kind": "volunteer briefing",
+    "topic": "Protecting sea turtle nests",
+    "focus": "Reduced clauses after whenever, wherever, when and where",
+    "emoji": "🐢",
+    "unit": 9,
+    "grammar": [
+      2
+    ],
+    "speakers": [
+      {
+        "name": "Ranger Solís",
+        "voice": "female",
+        "accent": "us"
+      },
+      {
+        "name": "Declan",
+        "voice": "male",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Right, before we go down to the beach, a few rules. You'll have read them, but I'm going to say them anyway."
+      },
+      {
+        "s": 1,
+        "text": "I've read them twice. I'm keen."
+      },
+      {
+        "s": 0,
+        "text": "Good. White lights off. When on the sand, use the red torch only, and point it at your feet."
+      },
+      {
+        "s": 1,
+        "text": "Even if I see a turtle?"
+      },
+      {
+        "s": 0,
+        "text": "Especially then. A female may turn back to the sea if disturbed, and she may not try again that night."
+      },
+      {
+        "s": 1,
+        "text": "Got it. Stay behind her?"
+      },
+      {
+        "s": 0,
+        "text": "Stay behind her and stay low. Wherever possible, leave the nest where she dug it."
+      },
+      {
+        "s": 1,
+        "text": "When would you move it?"
+      },
+      {
+        "s": 0,
+        "text": "Only when necessary, if it's below the tide line. And the eggs have to be moved quickly and very gently."
+      },
+      {
+        "s": 1,
+        "text": "Gloves?"
+      },
+      {
+        "s": 0,
+        "text": "Always. When handling eggs, don't turn them over. Keep them the same way up."
+      },
+      {
+        "s": 1,
+        "text": "I didn't know that. What about poachers?"
+      },
+      {
+        "s": 0,
+        "text": "If you see anyone digging, don't be a hero. Walk away, and when safe, call me on the radio."
+      },
+      {
+        "s": 1,
+        "text": "I was rather hoping to be a bit of a hero."
+      },
+      {
+        "s": 0,
+        "text": "You can be a hero with a notebook. Write down the time, the place and, where visible, the tracks."
+      },
+      {
+        "s": 1,
+        "text": "Heroically."
+      },
+      {
+        "s": 0,
+        "text": "Very. Last one. Whenever in doubt, do nothing and ask. These animals have managed for millions of years without your help."
+      },
+      {
+        "s": 1,
+        "text": "So why do they need it now?"
+      },
+      {
+        "s": 0,
+        "text": "Because of lights, dogs, plastic and people. Mostly people."
+      },
+      {
+        "s": 1,
+        "text": "Point taken. Red torch, pointed at my feet."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Why must volunteers use only a red torch on the sand?",
+        "options": [
+          "White light helps poachers find the nests",
+          "A disturbed female may give up and go back",
+          "Red light makes the eggs easier to see",
+          "White torches use up their batteries faster"
+        ],
+        "answer": 1,
+        "explain_es": "'A female may turn back to the sea if disturbed.'"
+      },
+      {
+        "type": "mc",
+        "q": "In what circumstances would a nest be moved?",
+        "options": [
+          "Whenever a volunteer finds it at night",
+          "When the female has left without covering it",
+          "Only if it lies below the tide line",
+          "If poachers have been seen near the beach"
+        ],
+        "answer": 2,
+        "explain_es": "'Only when necessary, if it's below the tide line.'"
+      },
+      {
+        "type": "tf",
+        "q": "The eggs should be turned over gently when they are moved.",
+        "answer": "F",
+        "explain_es": "Detalle. 'don't turn them over'."
+      },
+      {
+        "type": "mc",
+        "q": "What does the ranger imply with 'You can be a hero with a notebook'?",
+        "options": [
+          "Careful recording is more useful than confronting anyone",
+          "Only volunteers who write well are allowed to patrol",
+          "Declan should write an article about his experience",
+          "Poachers are unlikely to be seen on that beach"
+        ],
+        "answer": 0,
+        "explain_es": "Implicatura. Quiere que observe y anote en vez de enfrentarse."
+      },
+      {
+        "type": "tf",
+        "q": "Declan had read the rules before the briefing.",
+        "answer": "T",
+        "explain_es": "Detalle. 'I've read them twice.'"
+      },
+      {
+        "type": "mc",
+        "q": "How does Declan respond to the warning against heroics?",
+        "options": [
+          "He argues that the ranger is exaggerating",
+          "He agrees solemnly and asks no more",
+          "He decides not to join the patrol",
+          "He jokes about it while accepting the rule"
+        ],
+        "answer": 3,
+        "explain_es": "Tono. Bromea ('Heroically') pero acepta."
+      }
+    ],
+    "dictation": [
+      "When handling eggs, don't turn them over.",
+      "Whenever in doubt, do nothing and ask."
+    ],
+    "ev": [
+      "When on the sand, use the red torch only",
+      "Wherever possible, leave the nest where she dug it.",
+      "When handling eggs, don't turn them over."
+    ]
+  },
+  {
+    "id": "l4-c1-after-the-presentation",
+    "title": "Did You Get Asked?",
+    "level": "C1",
+    "kind": "workplace chat",
+    "topic": "Presenting in a second language",
+    "focus": "The get-passive and passives in short answers",
+    "emoji": "🗣️",
+    "unit": 10,
+    "grammar": [
+      2
+    ],
+    "speakers": [
+      {
+        "name": "Joana",
+        "voice": "female",
+        "accent": "us"
+      },
+      {
+        "name": "Piotr",
+        "voice": "male",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "You're back! How was it? Did you get grilled?"
+      },
+      {
+        "s": 1,
+        "text": "I did. For fifty minutes. I'd prepared for ten."
+      },
+      {
+        "s": 0,
+        "text": "Ouch. Was your pronunciation all right? You were worried about that."
+      },
+      {
+        "s": 1,
+        "text": "Nobody mentioned it. I got stuck on 'thoroughly' twice, couldn't get my tongue round it, and they just waited."
+      },
+      {
+        "s": 0,
+        "text": "And were you asked about the budget?"
+      },
+      {
+        "s": 1,
+        "text": "I was. By the woman from finance, who speaks incredibly fast and uses a lot of slang."
+      },
+      {
+        "s": 0,
+        "text": "Oh, her. I got caught out by her once. Did you follow?"
+      },
+      {
+        "s": 1,
+        "text": "About half. So I asked her to rephrase it, and it turned out the man next to her hadn't understood either. And it's his mother tongue."
+      },
+      {
+        "s": 0,
+        "text": "Ha! So you weren't the only one."
+      },
+      {
+        "s": 1,
+        "text": "Not at all. He got teased about it afterwards."
+      },
+      {
+        "s": 0,
+        "text": "And the joke? Please tell me you cut the joke."
+      },
+      {
+        "s": 1,
+        "text": "I didn't cut the joke."
+      },
+      {
+        "s": 0,
+        "text": "Piotr. Did it get a laugh?"
+      },
+      {
+        "s": 1,
+        "text": "It didn't. It got translated, by me, into total silence. It's a very good joke in Polish."
+      },
+      {
+        "s": 0,
+        "text": "Some things aren't meant to travel. So, has the project been approved?"
+      },
+      {
+        "s": 1,
+        "text": "It hasn't been yet. But it might be. They want one more page on costs."
+      },
+      {
+        "s": 0,
+        "text": "That's practically a yes. Were you pleased with yourself?"
+      },
+      {
+        "s": 1,
+        "text": "Do you know, I was. I got my point across. Not elegantly, but it got across."
+      },
+      {
+        "s": 0,
+        "text": "Then you're getting taken out to lunch."
+      },
+      {
+        "s": 1,
+        "text": "Am I? By whom?"
+      },
+      {
+        "s": 0,
+        "text": "Don't push it."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "How did the question-and-answer session compare with Piotr's preparation?",
+        "options": [
+          "It was far shorter than he had expected",
+          "It lasted much longer than he had prepared for",
+          "It was cancelled because of the budget",
+          "It dealt only with his pronunciation"
+        ],
+        "answer": 1,
+        "explain_es": "Detalle. 'For fifty minutes. I'd prepared for ten.'"
+      },
+      {
+        "type": "mc",
+        "q": "What did Piotr discover after asking the woman to rephrase her question?",
+        "options": [
+          "She had asked it in a different language",
+          "Finance had already refused the budget",
+          "A native speaker had not understood it either",
+          "Joana had warned her about his English"
+        ],
+        "answer": 2,
+        "explain_es": "El hombre de al lado, hablante nativo, tampoco lo entendió."
+      },
+      {
+        "type": "tf",
+        "q": "When Piotr says 'It hasn't been yet', he means the project has not yet been approved.",
+        "answer": "T",
+        "explain_es": "Respuesta corta en pasiva: 'It hasn't been (approved) yet'."
+      },
+      {
+        "type": "mc",
+        "q": "What happened to Piotr's joke?",
+        "options": [
+          "It was removed before the presentation",
+          "It was greeted with polite applause",
+          "It was explained by the man from finance",
+          "It fell completely flat in English"
+        ],
+        "answer": 3,
+        "explain_es": "Lo tradujo y hubo silencio total."
+      },
+      {
+        "type": "mc",
+        "q": "What is Piotr's overall feeling about the presentation?",
+        "options": [
+          "Satisfied, despite some clumsy moments",
+          "Humiliated by the teasing he received",
+          "Certain that the project will be rejected",
+          "Disappointed that nobody asked questions"
+        ],
+        "answer": 0,
+        "explain_es": "Actitud. 'I got my point across. Not elegantly, but it got across.'"
+      },
+      {
+        "type": "tf",
+        "q": "People in the meeting criticised Piotr's pronunciation.",
+        "answer": "F",
+        "explain_es": "Detalle. 'Nobody mentioned it.'"
+      }
+    ],
+    "dictation": [
+      "Some things aren't meant to travel.",
+      "It hasn't been yet. But it might be."
+    ],
+    "ev": [
+      "Did you get grilled?",
+      "And were you asked about the budget?",
+      "I got caught out by her once."
+    ]
+  },
+  {
+    "id": "l4-c2-thatll-be-grandad",
+    "title": "That'll Be Grandad",
+    "level": "C2",
+    "kind": "family conversation",
+    "topic": "Memory and assumption while clearing a house",
+    "focus": "will and would for assumption and characteristic behaviour",
+    "emoji": "🗝️",
+    "unit": 3,
+    "grammar": [
+      2
+    ],
+    "speakers": [
+      {
+        "name": "Bea",
+        "voice": "female",
+        "accent": "uk"
+      },
+      {
+        "name": "Rory",
+        "voice": "male",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "There's a biscuit tin at the back of the airing cupboard. Full of keys."
+      },
+      {
+        "s": 1,
+        "text": "That'll be Grandad. He would keep every key he ever owned."
+      },
+      {
+        "s": 0,
+        "text": "Forty-odd of them. No labels."
+      },
+      {
+        "s": 1,
+        "text": "He wouldn't label things. He said a label was an invitation to burglars."
+      },
+      {
+        "s": 0,
+        "text": "One of these will open the bureau, presumably."
+      },
+      {
+        "s": 1,
+        "text": "It'll be the little brass one."
+      },
+      {
+        "s": 0,
+        "text": "There are nine little brass ones."
+      },
+      {
+        "s": 1,
+        "text": "Ah. Then it'll be the one he couldn't find."
+      },
+      {
+        "s": 0,
+        "text": "Very helpful. What do you think's in there, anyway? Gran always said it was his war savings."
+      },
+      {
+        "s": 1,
+        "text": "She would say that. She liked a mystery. I'd put money on gas bills."
+      },
+      {
+        "s": 0,
+        "text": "You're such a disappointment. I've got a feeling about this bureau."
+      },
+      {
+        "s": 1,
+        "text": "You had a feeling about the loft."
+      },
+      {
+        "s": 0,
+        "text": "And there was something in the loft."
+      },
+      {
+        "s": 1,
+        "text": "A deflated paddling pool, Bea."
+      },
+      {
+        "s": 0,
+        "text": "Fine. Hang on. That noise. Is somebody at the door?"
+      },
+      {
+        "s": 1,
+        "text": "That'll be Mrs Anand from next door. She'll have seen the lights."
+      },
+      {
+        "s": 0,
+        "text": "How can you possibly know that?"
+      },
+      {
+        "s": 1,
+        "text": "Because it's Sunday, it's four o'clock, and she will turn up whenever there's a kettle on."
+      },
+      {
+        "s": 0,
+        "text": "She might know which key it is, though. She used to sit with him."
+      },
+      {
+        "s": 1,
+        "text": "She'll know. She'll also tell us at length about her hip first."
+      },
+      {
+        "s": 0,
+        "text": "Then you're making the tea."
+      },
+      {
+        "s": 1,
+        "text": "I would be, wouldn't I? Every single time."
+      },
+      {
+        "s": 0,
+        "text": "Oh, stop it. Look, here she is, and she's holding something."
+      },
+      {
+        "s": 1,
+        "text": "Don't tell me."
+      },
+      {
+        "s": 0,
+        "text": "A little brass key on a piece of green string."
+      },
+      {
+        "s": 1,
+        "text": "Well. She would."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Why did Grandad not label his keys, according to Rory?",
+        "options": [
+          "He thought it would help thieves",
+          "He could remember every one of them",
+          "He never expected anyone else to use them",
+          "He had lost the tin with the labels"
+        ],
+        "answer": 0,
+        "explain_es": "'A label was an invitation to burglars.'"
+      },
+      {
+        "type": "mc",
+        "q": "What does Rory mean by 'She would say that'?",
+        "options": [
+          "Gran would be willing to repeat it today",
+          "Gran was probably telling the truth",
+          "It was typical of Gran to say such a thing",
+          "Gran had been asked to say it by Grandad"
+        ],
+        "answer": 2,
+        "explain_es": "'Would' describe un comportamiento característico: muy propio de ella."
+      },
+      {
+        "type": "tf",
+        "q": "Rory expects the bureau to contain valuable savings.",
+        "answer": "F",
+        "explain_es": "Detalle. 'I'd put money on gas bills.'"
+      },
+      {
+        "type": "mc",
+        "q": "Why does Rory remind Bea about the loft?",
+        "options": [
+          "To suggest that they search it again",
+          "To suggest that her hunches are not reliable",
+          "To show that the key must be up there",
+          "To ask her to throw away the paddling pool"
+        ],
+        "answer": 1,
+        "explain_es": "Ironía: su último presentimiento acabó en una piscina hinchable desinflada."
+      },
+      {
+        "type": "mc",
+        "q": "How does Rory know who is probably at the door?",
+        "options": [
+          "He has seen her through the window",
+          "She telephoned to say she was coming",
+          "Bea had invited her for tea earlier",
+          "It fits the neighbour's usual habits"
+        ],
+        "answer": 3,
+        "explain_es": "Deduce por costumbre: domingo, las cuatro y la tetera."
+      },
+      {
+        "type": "tf",
+        "q": "Mrs Anand arrives carrying a key.",
+        "answer": "T",
+        "explain_es": "Detalle. 'A little brass key on a piece of green string.'"
+      }
+    ],
+    "dictation": [
+      "That'll be Mrs Anand from next door.",
+      "He would keep every key he ever owned."
+    ],
+    "ev": [
+      "That'll be Grandad.",
+      "He would keep every key he ever owned.",
+      "She'll have seen the lights."
+    ]
+  },
+  {
+    "id": "l4-c2-dare-we-buy-it",
+    "title": "Dare We Buy It?",
+    "level": "C2",
+    "kind": "couple's discussion",
+    "topic": "Bias in a house-buying decision",
+    "focus": "dare, need, had better and be bound to",
+    "emoji": "🏡",
+    "unit": 3,
+    "grammar": [
+      3
+    ],
+    "speakers": [
+      {
+        "name": "Nadia",
+        "voice": "female",
+        "accent": "uk"
+      },
+      {
+        "name": "Marcus",
+        "voice": "male",
+        "accent": "au"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "So. The house. Dare I say I love it?"
+      },
+      {
+        "s": 1,
+        "text": "You may. You said it in the hallway, within earshot of the agent."
+      },
+      {
+        "s": 0,
+        "text": "I didn't."
+      },
+      {
+        "s": 1,
+        "text": "You said, 'Oh, the light.' He's bound to have written that down."
+      },
+      {
+        "s": 0,
+        "text": "Well, the light is lovely. You needn't pretend you didn't notice."
+      },
+      {
+        "s": 1,
+        "text": "I noticed. I also noticed a brown stain on the ceiling upstairs."
+      },
+      {
+        "s": 0,
+        "text": "That'll be old."
+      },
+      {
+        "s": 1,
+        "text": "See, that's what worries me. We'd better ask ourselves whether we're looking at the house or just collecting reasons to buy it."
+      },
+      {
+        "s": 0,
+        "text": "Confirmation bias. You've been reading again."
+      },
+      {
+        "s": 1,
+        "text": "One article. But think. Every time I mentioned a problem, you found it charming."
+      },
+      {
+        "s": 0,
+        "text": "The sloping floor is charming."
+      },
+      {
+        "s": 1,
+        "text": "A marble rolled from one side of the kitchen to the other, Nadia."
+      },
+      {
+        "s": 0,
+        "text": "Fine. So what do we do? We daren't wait too long. Somebody else is bound to make an offer."
+      },
+      {
+        "s": 1,
+        "text": "Says who?"
+      },
+      {
+        "s": 0,
+        "text": "The agent."
+      },
+      {
+        "s": 1,
+        "text": "Who needs us to hurry."
+      },
+      {
+        "s": 0,
+        "text": "All right, that may have clouded my judgement slightly."
+      },
+      {
+        "s": 1,
+        "text": "Here's a suggestion. We get a surveyor. We write down now, today, what would make us walk away."
+      },
+      {
+        "s": 0,
+        "text": "Before we know what he finds?"
+      },
+      {
+        "s": 1,
+        "text": "Exactly. Otherwise we'll move the line to suit whatever he says."
+      },
+      {
+        "s": 0,
+        "text": "You're annoyingly sensible. Subsidence, then. And anything that costs more than the kitchen."
+      },
+      {
+        "s": 1,
+        "text": "And damp?"
+      },
+      {
+        "s": 0,
+        "text": "Need we include damp?"
+      },
+      {
+        "s": 1,
+        "text": "We most certainly must."
+      },
+      {
+        "s": 0,
+        "text": "Then you had better not tell me about the stain again."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What does Marcus suggest Nadia did in the hallway?",
+        "options": [
+          "She criticised the agent openly",
+          "She revealed her enthusiasm to the agent",
+          "She promised to make an offer",
+          "She asked the agent about the ceiling"
+        ],
+        "answer": 1,
+        "explain_es": "Dijo 'Oh, the light' al alcance del oído del agente."
+      },
+      {
+        "type": "mc",
+        "q": "What is Marcus's main concern?",
+        "options": [
+          "The agent has set the price too high",
+          "Another buyer has already made an offer",
+          "They may be looking only for reasons to buy",
+          "A surveyor will take too long to arrange"
+        ],
+        "answer": 2,
+        "explain_es": "'whether we're looking at the house or just collecting reasons to buy it'."
+      },
+      {
+        "type": "tf",
+        "q": "Marcus accepts without question that someone else is about to make an offer.",
+        "answer": "F",
+        "explain_es": "Detalle. Pregunta 'Says who?' y recuerda que el agente quiere que se apresuren."
+      },
+      {
+        "type": "mc",
+        "q": "Why does Marcus want to set their limits before the survey?",
+        "options": [
+          "So that they cannot shift them to fit the results",
+          "So that the surveyor knows what to ignore",
+          "So that the agent will lower the asking price",
+          "So that Nadia can choose a new kitchen"
+        ],
+        "answer": 0,
+        "explain_es": "'Otherwise we'll move the line to suit whatever he says.'"
+      },
+      {
+        "type": "tf",
+        "q": "A marble rolled across the kitchen floor.",
+        "answer": "T",
+        "explain_es": "Detalle. 'A marble rolled from one side of the kitchen to the other.'"
+      },
+      {
+        "type": "mc",
+        "q": "What does Nadia's last remark suggest?",
+        "options": [
+          "She has decided not to buy the house",
+          "She denies that there was a stain",
+          "She wants Marcus to repair the ceiling",
+          "She knows the stain could spoil her enthusiasm"
+        ],
+        "answer": 3,
+        "explain_es": "Implicatura humorística: no quiere que le recuerden algo que amenaza su ilusión."
+      }
+    ],
+    "dictation": [
+      "Somebody else is bound to make an offer.",
+      "You needn't pretend you didn't notice."
+    ],
+    "ev": [
+      "Dare I say I love it?",
+      "He's bound to have written that down.",
+      "You needn't pretend you didn't notice."
+    ]
+  },
+  {
+    "id": "l4-c2-the-long-black-coat",
+    "title": "The Long Black Coat",
+    "level": "C2",
+    "kind": "arts interview",
+    "topic": "Costume design and understatement",
+    "focus": "Adjective order and compound modifiers",
+    "emoji": "🧥",
+    "unit": 7,
+    "grammar": [
+      2
+    ],
+    "speakers": [
+      {
+        "name": "Imogen",
+        "voice": "female",
+        "accent": "uk"
+      },
+      {
+        "name": "Rafael",
+        "voice": "male",
+        "accent": "us"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Rafael Duarte, you designed the costumes for a film that critics have been arguing about, and yet what they all mention is one coat."
+      },
+      {
+        "s": 1,
+        "text": "I know. A long black woollen coat. I made about two hundred other things. There's a scarlet silk ball gown that nearly killed me."
+      },
+      {
+        "s": 0,
+        "text": "The gown gets one line."
+      },
+      {
+        "s": 1,
+        "text": "A short, rather grudging line. The coat stole the show."
+      },
+      {
+        "s": 0,
+        "text": "Why, do you think?"
+      },
+      {
+        "s": 1,
+        "text": "Because it isn't trying. It's an ordinary, slightly shabby, middle-aged man's coat."
+      },
+      {
+        "s": 0,
+        "text": "Was that the brief?"
+      },
+      {
+        "s": 1,
+        "text": "The brief was 'iconic'. I've learned to run away from that word. If you set out to make something iconic, you get a big shiny leather thing with too many buckles."
+      },
+      {
+        "s": 0,
+        "text": "Which we've all seen."
+      },
+      {
+        "s": 1,
+        "text": "It's a hackneyed idea of menace. Our man is frightening precisely because he looks like a tired chemistry teacher."
+      },
+      {
+        "s": 0,
+        "text": "So the understatement was deliberate."
+      },
+      {
+        "s": 1,
+        "text": "The understatement was hard-won. We aged that coat for three weeks. Sandpaper on the cuffs, a small greasy mark near the left pocket."
+      },
+      {
+        "s": 0,
+        "text": "Does anyone see a small greasy mark?"
+      },
+      {
+        "s": 1,
+        "text": "Not consciously. But the actor saw it. He put his hand over it in the second scene, as if he were ashamed. Nobody told him to."
+      },
+      {
+        "s": 0,
+        "text": "One reviewer called your work, and I quote, 'perfectly adequate period-appropriate dressing'."
+      },
+      {
+        "s": 1,
+        "text": "Oh, that one hurt. I'd rather be panned."
+      },
+      {
+        "s": 0,
+        "text": "Really?"
+      },
+      {
+        "s": 1,
+        "text": "A savage two-page attack means someone looked. 'Perfectly adequate' means they were checking their phone."
+      },
+      {
+        "s": 0,
+        "text": "And the coat now? Is it in a glass case?"
+      },
+      {
+        "s": 1,
+        "text": "It's in my own hall cupboard. It turns out to be a very warm, very practical winter coat."
+      },
+      {
+        "s": 0,
+        "text": "You wear it?"
+      },
+      {
+        "s": 1,
+        "text": "On bin day. People cross the road."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What surprises Rafael about the reaction to his work?",
+        "options": [
+          "Critics disliked the scarlet gown",
+          "One plain garment has drawn most attention",
+          "Nobody has mentioned the period detail",
+          "The actor refused to wear the coat"
+        ],
+        "answer": 1,
+        "explain_es": "Hizo unas doscientas cosas y todos hablan de un abrigo."
+      },
+      {
+        "type": "mc",
+        "q": "Why is Rafael wary of the word 'iconic'?",
+        "options": [
+          "Aiming for it tends to produce obvious designs",
+          "Critics use it only to mock designers",
+          "It usually means a much larger budget",
+          "Actors dislike wearing famous costumes"
+        ],
+        "answer": 0,
+        "explain_es": "Si buscas algo 'icónico' sale algo recargado y manido."
+      },
+      {
+        "type": "tf",
+        "q": "Rafael told the actor to cover the mark with his hand.",
+        "answer": "F",
+        "explain_es": "Detalle. 'Nobody told him to.'"
+      },
+      {
+        "type": "mc",
+        "q": "Why would Rafael rather be panned?",
+        "options": [
+          "Harsh reviews sell more cinema tickets",
+          "He enjoys arguing with reviewers in public",
+          "Faint praise suggests nobody really looked",
+          "Attacks are usually shorter than praise"
+        ],
+        "answer": 2,
+        "explain_es": "Actitud. 'Perfectly adequate' indica indiferencia."
+      },
+      {
+        "type": "tf",
+        "q": "Rafael now keeps the coat at home and uses it.",
+        "answer": "T",
+        "explain_es": "Detalle. Está en su armario y lo usa el día de la basura."
+      },
+      {
+        "type": "mc",
+        "q": "What is implied by 'On bin day. People cross the road'?",
+        "options": [
+          "His neighbours want to borrow the coat",
+          "The road outside is unsafe on bin day",
+          "He is now recognised as a film designer",
+          "The coat still makes its wearer look menacing"
+        ],
+        "answer": 3,
+        "explain_es": "Humor: el abrigo sigue dando miedo."
+      }
+    ],
+    "dictation": [
+      "A long black woollen coat.",
+      "It turns out to be a very warm, very practical winter coat."
+    ],
+    "ev": [
+      "A long black woollen coat.",
+      "There's a scarlet silk ball gown that nearly killed me.",
+      "an ordinary, slightly shabby, middle-aged man's coat"
+    ]
+  },
+  {
+    "id": "l4-c2-residents-hold-the-purse",
+    "title": "Who Holds the Purse?",
+    "level": "C2",
+    "kind": "public radio discussion",
+    "topic": "Participatory budgeting",
+    "focus": "whereby, preposition plus which or whom, and of which",
+    "emoji": "🗳️",
+    "unit": 8,
+    "grammar": [
+      3
+    ],
+    "speakers": [
+      {
+        "name": "Helen",
+        "voice": "female",
+        "accent": "au"
+      },
+      {
+        "name": "Councillor Bello",
+        "voice": "male",
+        "accent": "uk"
+      },
+      {
+        "name": "Doctor Ferreira",
+        "voice": "female",
+        "accent": "us"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Our subject is a scheme whereby residents, not officials, decide how part of a town's budget is spent. Councillor Bello, you introduced it."
+      },
+      {
+        "s": 1,
+        "text": "I did. Five per cent of the capital budget, to begin with. Anyone over sixteen may propose a project and vote."
+      },
+      {
+        "s": 0,
+        "text": "Doctor Ferreira, you've studied schemes of this kind. Does it work?"
+      },
+      {
+        "s": 2,
+        "text": "It depends on what you mean. There are towns in which it has shifted money towards neglected districts. There are others in which it became a decoration."
+      },
+      {
+        "s": 0,
+        "text": "A decoration?"
+      },
+      {
+        "s": 2,
+        "text": "A vote on the colour of benches, the result of which is announced with great ceremony, while the decisions that matter are taken elsewhere."
+      },
+      {
+        "s": 1,
+        "text": "I'd dispute that ours is like that. Last year residents chose a night bus over a fountain for which I had campaigned personally."
+      },
+      {
+        "s": 0,
+        "text": "Were you upset?"
+      },
+      {
+        "s": 1,
+        "text": "Bruised. It was a handsome fountain."
+      },
+      {
+        "s": 2,
+        "text": "That's encouraging, actually. My question is who turned up. The people to whom these schemes should matter most are often those with the least spare time."
+      },
+      {
+        "s": 1,
+        "text": "Fair. Our first round drew about nine hundred voters, most of whom lived in the two wealthiest wards."
+      },
+      {
+        "s": 0,
+        "text": "So the disenfranchised stayed that way."
+      },
+      {
+        "s": 1,
+        "text": "In year one. We then took the ballot to bus depots, school gates and a food bank, outside which I spent several instructive afternoons."
+      },
+      {
+        "s": 2,
+        "text": "Instructive how?"
+      },
+      {
+        "s": 1,
+        "text": "One woman asked me by what right I was offering her five per cent of her own money. I had no good answer."
+      },
+      {
+        "s": 2,
+        "text": "She has a point, but I wouldn't dismiss five per cent. It's a foot in the door. Once people have read one budget, they tend to read the rest."
+      },
+      {
+        "s": 0,
+        "text": "Is that a comfort to you, Councillor?"
+      },
+      {
+        "s": 1,
+        "text": "It's a mixed blessing, the second half of which arrives at about eleven at night, by email."
+      },
+      {
+        "s": 2,
+        "text": "Which I'd call democracy working."
+      },
+      {
+        "s": 1,
+        "text": "I'd call it that too. In the morning."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What does Doctor Ferreira mean by saying some schemes became 'a decoration'?",
+        "options": [
+          "They were used to pay for public artworks",
+          "They gave residents control only over trivial matters",
+          "They attracted awards but very few voters",
+          "They made councillors more popular than before"
+        ],
+        "answer": 1,
+        "explain_es": "Se vota el color de los bancos mientras lo importante se decide en otro lado."
+      },
+      {
+        "type": "mc",
+        "q": "Why does Councillor Bello mention the fountain?",
+        "options": [
+          "To argue that residents made a poor choice",
+          "To ask for money to have it repaired",
+          "To show that the vote can overrule his wishes",
+          "To prove that voters prefer attractive projects"
+        ],
+        "answer": 2,
+        "explain_es": "Los vecinos eligieron el autobús frente a su fuente."
+      },
+      {
+        "type": "tf",
+        "q": "Most voters in the first round lived in the wealthiest wards.",
+        "answer": "T",
+        "explain_es": "'most of whom lived in the two wealthiest wards'."
+      },
+      {
+        "type": "mc",
+        "q": "What did the woman at the food bank question?",
+        "options": [
+          "Why the night bus did not serve her street",
+          "Why voting was restricted to people over sixteen",
+          "Why the ballot was held outside a food bank",
+          "Why he was offering her a share of her own money"
+        ],
+        "answer": 3,
+        "explain_es": "Preguntó con qué derecho le ofrecía el cinco por ciento de su propio dinero."
+      },
+      {
+        "type": "tf",
+        "q": "Doctor Ferreira considers five per cent too small to be of any use.",
+        "answer": "F",
+        "explain_es": "Dice: 'I wouldn't dismiss five per cent. It's a foot in the door.'"
+      },
+      {
+        "type": "mc",
+        "q": "What does the Councillor imply by 'In the morning'?",
+        "options": [
+          "He welcomes scrutiny more readily when rested",
+          "He only reads residents' emails before work",
+          "He thinks democracy should follow office hours",
+          "He expects the emails to stop by next day"
+        ],
+        "answer": 0,
+        "explain_es": "Ironía: a las once de la noche le cuesta verlo como democracia."
+      }
+    ],
+    "dictation": [
+      "There are towns in which it has shifted money towards neglected districts.",
+      "It's a foot in the door."
+    ],
+    "ev": [
+      "Our subject is a scheme whereby residents, not officials, decide how part of a town's budget is spent.",
+      "There are towns in which it has shifted money towards neglected districts.",
+      "the result of which is announced with great ceremony"
+    ]
+  },
+  {
+    "id": "l4-c2-draft-four",
+    "title": "Draft Four",
+    "level": "C2",
+    "kind": "editorial meeting",
+    "topic": "Wording a staff health report",
+    "focus": "Prepositional and phrasal verb nuance in formal writing",
+    "emoji": "📝",
+    "unit": 9,
+    "grammar": [
+      2
+    ],
+    "speakers": [
+      {
+        "name": "Doctor Haines",
+        "voice": "female",
+        "accent": "uk"
+      },
+      {
+        "name": "Samir",
+        "voice": "male",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "I've read draft four. It's much clearer. May I be tiresome about some verbs?"
+      },
+      {
+        "s": 1,
+        "text": "You've earned it."
+      },
+      {
+        "s": 0,
+        "text": "Page two. 'Long shifts result in back pain.'"
+      },
+      {
+        "s": 1,
+        "text": "Too strong?"
+      },
+      {
+        "s": 0,
+        "text": "We surveyed people once. We can say long shifts are associated with back pain. We can't say they result in it."
+      },
+      {
+        "s": 1,
+        "text": "What about 'contribute to'?"
+      },
+      {
+        "s": 0,
+        "text": "Softer, but it still claims a cause. Stick with 'associated with'."
+      },
+      {
+        "s": 1,
+        "text": "Right. Then, 'Managers should look into the problem of burnout.'"
+      },
+      {
+        "s": 0,
+        "text": "'Look into' is fine in conversation. In a report I'd normally say 'investigate'. But we've done the investigating. Say 'address'."
+      },
+      {
+        "s": 1,
+        "text": "'Address the factors that give rise to burnout'?"
+      },
+      {
+        "s": 0,
+        "text": "Good. That one we can say, because plenty of other studies back it up. Now, 'sedentary staff account for forty per cent of absences.'"
+      },
+      {
+        "s": 1,
+        "text": "That's correct. I checked."
+      },
+      {
+        "s": 0,
+        "text": "The figure's correct. But 'account for' can be read as 'are to blame for'. Put it as 'forty per cent of absences were recorded among staff in sedentary roles.'"
+      },
+      {
+        "s": 1,
+        "text": "Longer."
+      },
+      {
+        "s": 0,
+        "text": "And harder to misquote on a noticeboard."
+      },
+      {
+        "s": 1,
+        "text": "The director wants us to say the new chairs have brought about a significant improvement."
+      },
+      {
+        "s": 0,
+        "text": "Have they?"
+      },
+      {
+        "s": 1,
+        "text": "They've brought about some very positive comments."
+      },
+      {
+        "s": 0,
+        "text": "Then 'staff responded favourably to the chairs'. We can't rule out that they were simply pleased to be asked."
+      },
+      {
+        "s": 1,
+        "text": "He'll push back."
+      },
+      {
+        "s": 0,
+        "text": "Let him. If we move the goalposts for one finding, nobody will have any reason to trust the others."
+      },
+      {
+        "s": 1,
+        "text": "And the conclusion? I've written 'This all boils down to workload.'"
+      },
+      {
+        "s": 0,
+        "text": "Which I agree with entirely and would delete at once."
+      },
+      {
+        "s": 1,
+        "text": "'The findings point to workload as a central concern'?"
+      },
+      {
+        "s": 0,
+        "text": "There you are. You didn't need me."
+      },
+      {
+        "s": 1,
+        "text": "I'll put that in writing."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Why does Doctor Haines reject 'Long shifts result in back pain'?",
+        "options": [
+          "The phrase is too informal for a report",
+          "One survey cannot establish cause and effect",
+          "Few staff actually mentioned back pain",
+          "The director has asked for a gentler tone"
+        ],
+        "answer": 1,
+        "explain_es": "Con una sola encuesta solo se puede hablar de asociación, no de causa."
+      },
+      {
+        "type": "mc",
+        "q": "What is her concern about 'account for'?",
+        "options": [
+          "It might be taken as blaming those staff",
+          "It gives the wrong percentage of absences",
+          "It is a phrasal verb and therefore informal",
+          "It would make the sentence far too long"
+        ],
+        "answer": 0,
+        "explain_es": "'can be read as are to blame for'."
+      },
+      {
+        "type": "tf",
+        "q": "Samir has evidence that the chairs caused a significant improvement.",
+        "answer": "F",
+        "explain_es": "Solo hubo comentarios positivos."
+      },
+      {
+        "type": "mc",
+        "q": "What does she mean by 'would delete at once'?",
+        "options": [
+          "She believes workload is not really the problem",
+          "She thinks the conclusion should be left out",
+          "She accepts the idea but not the informal wording",
+          "She wants the director to write that part"
+        ],
+        "answer": 2,
+        "explain_es": "Está de acuerdo con la idea, pero 'boils down to' no es registro formal."
+      },
+      {
+        "type": "tf",
+        "q": "Doctor Haines prefers 'address' to 'look into' partly because the problem has already been investigated.",
+        "answer": "T",
+        "explain_es": "Ya se ha investigado ('we've done the investigating'); por eso prefiere 'address' (abordar)."
+      },
+      {
+        "type": "mc",
+        "q": "Why does she refuse to adjust the finding about the chairs for the director?",
+        "options": [
+          "It would delay publication of the report",
+          "It would upset the staff who were surveyed",
+          "It would cost more than the chairs did",
+          "It would damage trust in the other findings"
+        ],
+        "answer": 3,
+        "explain_es": "Si se maquilla un resultado, 'nobody will have any reason to trust the others'."
+      }
+    ],
+    "dictation": [
+      "We can say long shifts are associated with back pain.",
+      "We can't rule out that they were simply pleased to be asked."
+    ],
+    "ev": [
+      "We can't say they result in it.",
+      "'Address the factors that give rise to burnout'?",
+      "'account for' can be read as 'are to blame for'"
+    ]
+  },
+  {
+    "id": "l4-c2-what-goes-in-the-box",
+    "title": "What Goes in the Box",
+    "level": "C2",
+    "kind": "committee conversation",
+    "topic": "Filling a village time capsule",
+    "focus": "Proverbs, fixed expressions and register",
+    "emoji": "📦",
+    "unit": 10,
+    "grammar": [
+      2
+    ],
+    "speakers": [
+      {
+        "name": "Mrs Pennington",
+        "voice": "female",
+        "accent": "uk"
+      },
+      {
+        "name": "Theo",
+        "voice": "male",
+        "accent": "au"
+      },
+      {
+        "name": "Grace",
+        "voice": "female",
+        "accent": "us"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Item one, the time capsule. It's to be opened in fifty years. Suggestions, please, and bear in mind that the box is small."
+      },
+      {
+        "s": 1,
+        "text": "The parish newsletter. All twelve issues."
+      },
+      {
+        "s": 0,
+        "text": "We're trying to interest posterity, Theo, not punish it."
+      },
+      {
+        "s": 2,
+        "text": "What about letters from the school? Children writing to whoever opens it."
+      },
+      {
+        "s": 0,
+        "text": "Now you're talking."
+      },
+      {
+        "s": 1,
+        "text": "And a phone."
+      },
+      {
+        "s": 2,
+        "text": "A phone'll be a brick by then."
+      },
+      {
+        "s": 1,
+        "text": "That's the point. They can have a good laugh."
+      },
+      {
+        "s": 0,
+        "text": "I'd like a photograph of the old mill before it goes."
+      },
+      {
+        "s": 2,
+        "text": "You opposed saving the old mill."
+      },
+      {
+        "s": 0,
+        "text": "I opposed paying for it. Absence makes the heart grow fonder."
+      },
+      {
+        "s": 1,
+        "text": "It hasn't gone yet."
+      },
+      {
+        "s": 0,
+        "text": "Then I'm getting fond early. Strike while the iron is hot."
+      },
+      {
+        "s": 2,
+        "text": "Can we put in something that isn't flattering? The planning row, for instance. Both sides."
+      },
+      {
+        "s": 0,
+        "text": "Must we? Least said, soonest mended."
+      },
+      {
+        "s": 2,
+        "text": "But if it's all maypoles and prize marrows, they'll think we were simpletons. It's rose-tinted glasses in a box."
+      },
+      {
+        "s": 1,
+        "text": "She's got you there."
+      },
+      {
+        "s": 0,
+        "text": "Very well. One page from each side, and no adjectives."
+      },
+      {
+        "s": 1,
+        "text": "No adjectives? Mr Lacey won't be able to write a word."
+      },
+      {
+        "s": 0,
+        "text": "Every cloud."
+      },
+      {
+        "s": 2,
+        "text": "And who'll remember where it's buried?"
+      },
+      {
+        "s": 0,
+        "text": "There'll be a plaque."
+      },
+      {
+        "s": 1,
+        "text": "The last committee buried one in nineteen seventy-four. Anyone seen the plaque?"
+      },
+      {
+        "s": 0,
+        "text": "We don't speak of that."
+      },
+      {
+        "s": 2,
+        "text": "Oh, we have to now. Put it in the minutes."
+      },
+      {
+        "s": 0,
+        "text": "Better late than never, I suppose. Item two: finding the last one."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Why does Mrs Pennington reject the newsletters?",
+        "options": [
+          "They would be too boring for future readers",
+          "They contain details of the planning row",
+          "They have not all been published yet",
+          "They belong to the school library"
+        ],
+        "answer": 0,
+        "explain_es": "'interest posterity, not punish it': aburrirían."
+      },
+      {
+        "type": "mc",
+        "q": "What does Grace point out about the old mill?",
+        "options": [
+          "It has already been demolished",
+          "Mrs Pennington once opposed saving it",
+          "Theo owns the only photograph of it",
+          "The children have written about it"
+        ],
+        "answer": 1,
+        "explain_es": "'You opposed saving the old mill.'"
+      },
+      {
+        "type": "tf",
+        "q": "Grace wants the capsule to show only the village's happiest side.",
+        "answer": "F",
+        "explain_es": "Quiere incluir la disputa urbanística, con ambas partes."
+      },
+      {
+        "type": "mc",
+        "q": "What does Mrs Pennington imply by saying just 'Every cloud'?",
+        "options": [
+          "She expects bad weather when the box is buried",
+          "She is worried that Mr Lacey will be offended",
+          "She would not mind if Mr Lacey wrote nothing",
+          "She thinks the rule about adjectives is mistaken"
+        ],
+        "answer": 2,
+        "explain_es": "Proverbio truncado (every cloud has a silver lining): el silencio de Lacey sería una ventaja."
+      },
+      {
+        "type": "tf",
+        "q": "An earlier time capsule seems to have been lost.",
+        "answer": "T",
+        "explain_es": "Nadie ha visto la placa de la de 1974."
+      },
+      {
+        "type": "mc",
+        "q": "How would you describe the register of the discussion?",
+        "options": [
+          "Strictly formal from beginning to end",
+          "Heated and frequently insulting",
+          "Technical, full of specialist terms",
+          "Meeting formulas mixed with friendly banter"
+        ],
+        "answer": 3,
+        "explain_es": "Mezcla 'Item one' y 'the minutes' con bromas y refranes."
+      }
+    ],
+    "dictation": [
+      "Least said, soonest mended.",
+      "Better late than never, I suppose."
+    ],
+    "ev": [
+      "Strike while the iron is hot.",
+      "Least said, soonest mended.",
+      "It's rose-tinted glasses in a box."
+    ]
+  }
+]

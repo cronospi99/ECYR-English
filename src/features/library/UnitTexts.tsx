@@ -31,7 +31,7 @@ export function UnitTexts({ kind, level, unit }: { kind: PracticeKind; level: Ce
   if (!data) return null;
 
   const also = kind === 'reading' ? (ALSO_IN[`${level}-${unit}`] ?? []) : [];
-  const own = data.items.filter((x) => x.level === level && x.unit === unit).sort((a, b) => Number(a.src === 'library') - Number(b.src === 'library') || Number(!!a.weak) - Number(!!b.weak) || a.grammar[0]! - b.grammar[0]!);
+  const own = data.items.filter((x) => x.level === level && x.unit === unit).sort((a, b) => Number(a.src === 'library') - Number(b.src === 'library') || Number(!!a.own) - Number(!!b.own) || (a.grammar[0] ?? 0) - (b.grammar[0] ?? 0));
   const list = [...own, ...data.items.filter((x) => also.includes(x.id) && !own.includes(x))];
   const Icon = kind === 'reading' ? BookOpen : Headphones;
   const what = kind === 'reading' ? 'readings' : 'listenings';

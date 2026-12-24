@@ -24,8 +24,8 @@ export interface PracticeItem {
   unit: number;
   /** Indices in the unit's grammar list, the main one first. */
   grammar: number[];
-  /** The text shows no grammar point clearly: it sits in the unit for its topic. */
-  weak?: boolean;
+  /** Set when no point of the unit fits: the text's own grammar (the unit is the closest in topic). */
+  own?: string;
   src: 'library' | 'unit';
   file: string;
 }
@@ -45,9 +45,9 @@ export interface PracticeIndex {
 export interface UnitTag {
   unit: string;
   grammar: number[];
+  own?: string;
   /** Literal quotes from the text that show the main point. */
   ev: string[];
-  weak?: boolean;
 }
 
 export type PracticeText = { reading: LibReading; listening: LibTrack };
@@ -85,6 +85,6 @@ export async function loadPracticeText<K extends PracticeKind>(kind: K, item: Pr
   // What the text says about itself wins over unit-tags.json.
   const own = raw.unit != null;
   const ev = own ? (raw.ev ?? []) : ((await loadTags())[item.id]?.ev ?? []);
-  const tag: UnitTag = { unit: unitKey(item), grammar: item.grammar, ev, weak: item.weak };
+  const tag: UnitTag = { unit: unitKey(item), grammar: item.grammar, own: item.own, ev };
   return { text: { level: item.level, questions: [], ...raw } as unknown as PracticeText[K], tag };
 }

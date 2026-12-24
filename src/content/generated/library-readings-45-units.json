@@ -1,0 +1,985 @@
+[
+  {
+    "id": "r8-c2-a-field-guide-to-your-own-certainty",
+    "title": "A Field Guide to Your Own Certainty",
+    "level": "C2",
+    "genre": "ironic essay",
+    "topic": "Confidence, memory and hasty decisions",
+    "emoji": "🧭",
+    "unit": 3,
+    "grammar": [
+      3
+    ],
+    "words": 587,
+    "focus": "dare, need, had better and be bound to",
+    "paragraphs": [
+      "Few creatures are as confident, or as poorly equipped to justify it, as a person who knows exactly where they left the car. I dare say you have met one. I have been one, on the third floor of a multi-storey in Antwerp, striding towards a blue hatchback belonging to a complete stranger while assuring my colleagues that we need not check the ticket. We would have done better to check it. The car was on the fifth floor, and it was silver.",
+      "The interesting thing is not the error. Anyone who parks is bound to mislay a vehicle sooner or later. What deserves a naturalist's attention is the sensation that accompanies the error, which is indistinguishable from the sensation of being right. There is no special flavour that warns you. A false memory does not arrive with a smudge on it. It turns up fully furnished, with lighting and a concrete pillar, and you would no more question it than you would question the floor.",
+      "How, then, is one to tell the two apart? Introspection, I am afraid, need not be consulted, since it was responsible for the trouble in the first place. Rack your brains as hard as you like; the harder you try, the more obligingly they will supply detail. Ask yourself whether you really saw the number three painted on the wall, and within seconds you will have seen it, in yellow, slightly chipped.",
+      "I dare not claim to have a cure, but I can offer a few field marks. Be wary of any certainty that arrived before the question had finished being asked. Be warier still of one that happens to be convenient. If the conclusion you have reached is also the one that saves you a walk up two flights of stairs, something other than your eyes may have had a hand in it. Wishful thinking is rarely so rude as to announce itself. It prefers to pose as a gut feeling.",
+      "Finally, notice how you respond to the friend who says, mildly, that she thought it was higher up. If your first impulse is to explain why she cannot possibly be right, you had better stop walking. Irritation is not proof of error, but it is an excellent place to look for one. We seldom grow heated about things we have actually checked. Nobody has ever raised their voice to defend the proposition that they are holding their own keys.",
+      "The professionals, I am sorry to report, are no better placed. I once watched an eminent barrister, a man who earns his living by demolishing other people's recollections, insist that he had ordered the sea bass. He had ordered the risotto, and had said so loudly, with a joke about rice. Confronted with the waiter's pad, he did not so much as hesitate. The pad, he suggested, was bound to be unreliable, having been written in a hurry. His own account had been composed at leisure, some forty minutes later.",
+      "None of this will prevent you from being wrong. It is not meant to. A mind that checked everything would never leave the house, and one that dared trust nothing would be of little use to its owner or anyone else. The aim is more modest: to hold your certainties a little more loosely than they would like to be held. They are bound to object. They have, after all, been so sure of themselves for so long. Let them sulk. Then look at the ticket and take the lift."
+    ],
+    "glossary": [
+      [
+        "multi-storey",
+        "aparcamiento (parqueadero) de varias plantas"
+      ],
+      [
+        "stride",
+        "andar a zancadas"
+      ],
+      [
+        "mislay",
+        "extraviar"
+      ],
+      [
+        "smudge",
+        "mancha, borrón"
+      ],
+      [
+        "pillar",
+        "columna, pilar"
+      ],
+      [
+        "obligingly",
+        "complacientemente"
+      ],
+      [
+        "chipped",
+        "desconchado"
+      ],
+      [
+        "field mark",
+        "rasgo distintivo para identificar una especie"
+      ],
+      [
+        "heated",
+        "acalorado"
+      ],
+      [
+        "sulk",
+        "enfurruñarse"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "By saying that anyone who parks 'is bound to mislay a vehicle sooner or later', the writer presents this as practically inevitable.",
+        "answer": "T",
+        "explain_es": "Verdadero: 'be bound to' expresa una certeza casi total: tarde o temprano le pasa a cualquiera."
+      },
+      {
+        "type": "tf",
+        "q": "'Introspection need not be consulted' means that looking inward is forbidden.",
+        "answer": "F",
+        "explain_es": "Falso: 'need not' indica que no hace falta, no que esté prohibido."
+      },
+      {
+        "type": "mc",
+        "q": "According to the second paragraph, what makes false memories so troublesome?",
+        "options": [
+          "They feel no different from accurate ones",
+          "They usually concern matters of great weight",
+          "They are vaguer than memories of real events",
+          "They occur only to people who are very confident"
+        ],
+        "answer": 0,
+        "explain_es": "La sensación de un recuerdo falso es 'indistinguishable from the sensation of being right'."
+      },
+      {
+        "type": "mc",
+        "q": "What happens when one tries very hard to verify a memory by introspection?",
+        "options": [
+          "The false details gradually disappear",
+          "The mind refuses to offer any answer",
+          "The mind readily invents further support",
+          "The original sensation is finally recovered"
+        ],
+        "answer": 2,
+        "explain_es": "Cuanto más se esfuerza uno, 'the more obligingly they will supply detail'."
+      },
+      {
+        "type": "mc",
+        "q": "Why does the writer single out certainties that happen to be convenient?",
+        "options": [
+          "They are usually shared by other members of a group",
+          "Desire may have shaped them more than observation",
+          "They tend to be expressed with unusual hesitation",
+          "Acting on them generally requires a greater effort"
+        ],
+        "answer": 1,
+        "explain_es": "Si la conclusión ahorra subir escaleras, quizá la dicta el deseo: 'wishful thinking'."
+      },
+      {
+        "type": "mc",
+        "q": "What is the point of the remark about holding one's own keys?",
+        "options": [
+          "People often lose objects that are in their own hands",
+          "Keys are a common cause of quarrels between friends",
+          "Physical evidence can be as misleading as memory",
+          "Heat in an argument suggests the matter is unverified"
+        ],
+        "answer": 3,
+        "explain_es": "Nadie se altera por lo que ha comprobado; la irritación delata una creencia sin verificar."
+      },
+      {
+        "type": "vocab",
+        "q": "In the third paragraph, to 'rack your brains' means to…",
+        "options": [
+          "rest your mind until the answer appears",
+          "make a great effort to remember something",
+          "doubt whether your memory can be trusted",
+          "invent a story to satisfy a questioner"
+        ],
+        "answer": 1,
+        "explain_es": "'Rack your brains' es devanarse los sesos, esforzarse por recordar."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 4.",
+        "options": [
+          "Why memory can never be improved",
+          "A walk that was worth taking",
+          "Warning signs of a suspect certainty",
+          "The wisdom of the gut feeling"
+        ],
+        "answer": 2,
+        "explain_es": "El párrafo 4 ofrece 'field marks' para reconocer certezas sospechosas."
+      },
+      {
+        "type": "gap",
+        "q": "The writer jokes that a false memory does not arrive with a ____ on it to warn its owner.",
+        "answer": "smudge",
+        "accept": [],
+        "explain_es": "El texto dice: 'A false memory does not arrive with a smudge on it.'"
+      }
+    ],
+    "ev": [
+      "I dare say you have met one.",
+      "we need not check the ticket",
+      "Anyone who parks is bound to mislay a vehicle sooner or later."
+    ]
+  },
+  {
+    "id": "r8-c2-the-valley-that-might-have-been-bare",
+    "title": "The Valley That Might Have Stayed Bare",
+    "level": "C2",
+    "genre": "long-form feature",
+    "topic": "Rewilding a highland valley with beavers",
+    "emoji": "🦫",
+    "unit": 6,
+    "grammar": [
+      0
+    ],
+    "words": 592,
+    "focus": "Mixed and implied conditionals",
+    "paragraphs": [
+      "Stand on the old drovers' bridge at Glen Varrick in June and you will hear the valley before you see it: frogs, warblers and water finding its way through a tangle of fallen willow. Twenty years ago you would have heard sheep and very little else. The river ran straight between bare banks, flooded the village of Inverlorn every second winter and shrank to a warm trickle by August. But for one stubborn landowner and a pair of beavers, it might still be doing so.",
+      "Morag Sinclair inherited the estate in her thirties, along with its debts. A more cautious person would have sold. Instead she took the sheep off the hill, put a high fence round the young trees to keep out deer and applied for a licence to release a keystone species that had not been seen in the glen for some four centuries. Her neighbours were not enthusiastic. Without the grant that arrived in the second year, she admits, she would be running a car park now.",
+      "What the beavers did was not subtle. They dammed the side streams, drowned a perfectly good track and felled an ornamental cherry that had been planted in memory of Sinclair's aunt. 'Had I known they were so fond of cherry,' she says, 'I'd have a rather different relationship with my family.' Behind the dams, however, the water slowed and spread. The ground soaked it up and gave it back gradually through the summer. Peat that had been drying out began to replenish itself and, with luck, to act once more as a carbon sink. Frogs came first, then herons to eat them, then visitors with binoculars, who have since become a problem of their own.",
+      "The effect on Inverlorn has been welcome but should not be exaggerated. Flood peaks are lower, according to the monitoring station below the bridge, yet the winter before last the river still came over the wall. A smaller flood is not the same as no flood. Callum Reid, who farms the bottom land, is unpersuaded. Two of his fields are now wet for much of the year. Had anyone consulted him properly at the start, he says, he would not be spending his evenings writing letters.",
+      "He has a point, and Sinclair, to her credit, concedes it. A scheme that moves water from a village on to a farm has not abolished the cost of flooding; it has handed it to someone. The estate now pays Reid an annual sum, negotiated after some ugly meetings. Otherwise, both agree, the dams would long since have been pulled out at night. The sum is not large, and Reid is careful to call it rent rather than compensation, which would imply that he had agreed to be harmed. Were it ever to stop, he says, the conversation would be a short one.",
+      "It would be easy to present the glen as a model. It is more accurately a single, lucky experiment. A steeper valley, a drier climate or a less obstinate owner, and the story could be quite different. Nor is it pristine: nothing on this island is, and the fences and the payments are as man-made as any sheep farm. Some ecologists call projects of this size a drop in the ocean. Sinclair does not argue. 'If everyone had taken that view,' she says, 'there'd be no ocean.' It is not, strictly, a logical reply. But the evening sun is on the water, a young beaver is hauling a branch across the pool, and it seems churlish to insist."
+    ],
+    "glossary": [
+      [
+        "drover",
+        "arriero, conductor de ganado"
+      ],
+      [
+        "warbler",
+        "curruca, mosquitero (pájaro)"
+      ],
+      [
+        "trickle",
+        "hilo de agua"
+      ],
+      [
+        "grant",
+        "subvención"
+      ],
+      [
+        "fell",
+        "talar, derribar"
+      ],
+      [
+        "peat",
+        "turba"
+      ],
+      [
+        "unpersuaded",
+        "no convencido"
+      ],
+      [
+        "obstinate",
+        "obstinado"
+      ],
+      [
+        "haul",
+        "arrastrar"
+      ],
+      [
+        "churlish",
+        "descortés, mezquino"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "'A more cautious person would have sold' implies that Morag Sinclair did not sell the estate.",
+        "answer": "T",
+        "explain_es": "Verdadero: es un condicional implícito; la condición ('si hubiera sido más prudente') está en el sujeto."
+      },
+      {
+        "type": "tf",
+        "q": "The writer reports that the village of Inverlorn has not been flooded since the dams were built.",
+        "answer": "F",
+        "explain_es": "Falso: 'the winter before last the river still came over the wall'."
+      },
+      {
+        "type": "mc",
+        "q": "What does 'she would be running a car park now' suggest?",
+        "options": [
+          "The grant was essential to the survival of the project",
+          "The grant was originally intended to build a car park",
+          "She now earns most of her income from visitors' cars",
+          "She regrets that the second year's grant ever arrived"
+        ],
+        "answer": 0,
+        "explain_es": "Condicional mixto: sin aquella subvención pasada, hoy se dedicaría a otra cosa."
+      },
+      {
+        "type": "mc",
+        "q": "How did the dams help in the summer months?",
+        "options": [
+          "They carried water quickly away from the hill",
+          "They kept deer away from the young trees",
+          "They let water be stored and released slowly",
+          "They lowered the temperature of the frog pools"
+        ],
+        "answer": 2,
+        "explain_es": "El suelo absorbía el agua y la devolvía gradualmente durante el verano."
+      },
+      {
+        "type": "mc",
+        "q": "What is Callum Reid's main grievance?",
+        "options": [
+          "The beavers have felled a tree of sentimental value",
+          "He was not properly consulted about a change that affects his land",
+          "The estate has refused to offer him any compensation",
+          "The village is now flooded more often than it used to be"
+        ],
+        "answer": 1,
+        "explain_es": "Dice que, si lo hubieran consultado al principio, no estaría escribiendo cartas."
+      },
+      {
+        "type": "mc",
+        "q": "What is the writer's overall view of the project?",
+        "options": [
+          "A proven model that other valleys would do well to copy",
+          "A well-meant scheme that has done more harm than good",
+          "A charming story whose benefits have yet to be shown",
+          "An encouraging but limited success with real costs"
+        ],
+        "answer": 3,
+        "explain_es": "Reconoce beneficios, costes y el carácter particular del experimento."
+      },
+      {
+        "type": "vocab",
+        "q": "In the final paragraph, 'a drop in the ocean' refers to something…",
+        "options": [
+          "that spreads far beyond its point of origin",
+          "too small to make a significant difference",
+          "that disappears under water during floods",
+          "likely to mark a turning point for nature"
+        ],
+        "answer": 1,
+        "explain_es": "Es la expresión equivalente a 'una gota en el océano': una contribución insignificante."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 5.",
+        "options": [
+          "Who should bear the cost",
+          "The night the dams came down",
+          "A village saved from the water",
+          "Why farmers should welcome beavers"
+        ],
+        "answer": 0,
+        "explain_es": "El párrafo trata del traspaso del coste de las inundaciones y de la compensación."
+      },
+      {
+        "type": "gap",
+        "q": "Beavers are described as a ____ species, meaning one whose activity shapes the whole habitat.",
+        "answer": "keystone",
+        "accept": [],
+        "explain_es": "El párrafo 2 habla de 'a keystone species'."
+      }
+    ],
+    "ev": [
+      "But for one stubborn landowner and a pair of beavers, it might still be doing so.",
+      "Without the grant that arrived in the second year, she admits, she would be running a car park now.",
+      "Had anyone consulted him properly at the start, he says, he would not be spending his evenings writing letters."
+    ]
+  },
+  {
+    "id": "r8-c2-lot-forty-seven",
+    "title": "Lot Forty-Seven",
+    "level": "C2",
+    "genre": "satirical short story",
+    "topic": "A catalogue writer and an unremarkable painting",
+    "emoji": "🖼️",
+    "unit": 7,
+    "grammar": [
+      2
+    ],
+    "words": 595,
+    "focus": "Adjective order and compound modifiers",
+    "paragraphs": [
+      "The painting arrived on a wet Monday, wrapped in a faded pink candlewick bedspread, and Lucasta Penn, who had written catalogue entries for the same small auction house for eighteen years, knew at once that she was in trouble. It showed a large brown cow. The cow stood in a field. Behind the field was another field.",
+      "'Early twentieth-century, probably northern,' said Mr Adebayo, the director, in the carefully neutral voice he used for things he had already promised a client. 'The family are hoping for something substantial. They'd like five hundred words.' Lucasta asked whether the family had considered keeping it. They had considered it, said Mr Adebayo, for seventy years. He set the canvas on the long oak table and retreated before she could raise the matter of the artist, who was unknown, or of the cow, which appeared to have five legs.",
+      "Lucasta had a method. When a work was good, she described it. When it was not, she described it in longer words. A muddy sky became a tonally restrained one; a clumsy figure was boldly simplified; anything left unfinished was hauntingly open-ended. Over the years she had called three hundred mediocre landscapes understated, and not one had complained. But five legs were a problem. 'Anatomically adventurous' would not survive contact with a farmer.",
+      "She tried the avant-garde approach first. 'A fiercely uncompromising, proto-modernist meditation on bovine movement,' she typed, and deleted it. She tried heritage: 'a much-loved, quietly dignified rural scene'. It was true that somebody had loved it, or they would not have hung it above a sideboard for seventy years, as the pale oblong on the accompanying photograph of the wallpaper attested. But 'much-loved' was what one said when there was nothing else to say, and the family would know at once that their cow was being damned with faint praise.",
+      "At lunch she took the painting to the window. In the flat grey light she noticed that the fifth leg was not a leg at all. It was thinner than the others, and it ended not in a hoof but in a small brown boot. Somebody was standing behind the cow. Once she had seen him, or her, she could not stop seeing: the boot, the hint of a sleeve, five pink fingertips resting on the animal's broad warm back. The painter had not made a mistake. The painter had hidden a child.",
+      "There are moments in a long and not especially distinguished career when the honest sentence and the profitable one turn out, by sheer good luck, to be the same. Lucasta did not call the work a tour de force, because it was not. The sky was still muddy and the second field was a disgrace. She wrote that it was a modest, unsigned northern farm picture, competently rather than brilliantly painted, in which a small hidden figure rewarded anyone prepared to look for longer than a few seconds. It came to ninety-four words.",
+      "'Is that all?' asked Mr Adebayo. 'I could add that it is derivative,' said Lucasta. He read the entry again, carried the canvas to the window and stood there without speaking while his tea went cold. When at last he turned round, he asked whether the family had ever been told about the boot. Nobody, it seemed, had. The sale was postponed. Lucasta, who had never before caused a sale to be postponed, went back to her desk and discovered that she did not entirely know what to do with her hands. The old pink bedspread went home with a note."
+    ],
+    "glossary": [
+      [
+        "candlewick",
+        "de chenilla (tela de colcha)"
+      ],
+      [
+        "auction house",
+        "casa de subastas"
+      ],
+      [
+        "retreat",
+        "retirarse"
+      ],
+      [
+        "bovine",
+        "bovino"
+      ],
+      [
+        "sideboard",
+        "aparador"
+      ],
+      [
+        "oblong",
+        "rectángulo"
+      ],
+      [
+        "hoof",
+        "pezuña, casco"
+      ],
+      [
+        "sheer",
+        "puro, absoluto"
+      ],
+      [
+        "disgrace",
+        "vergüenza, desastre"
+      ],
+      [
+        "postpone",
+        "aplazar"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "Lucasta realised immediately that the fifth leg belonged to a person.",
+        "answer": "F",
+        "explain_es": "Falso: al principio parecía que la vaca tenía cinco patas; lo descubre a la hora de comer, junto a la ventana."
+      },
+      {
+        "type": "tf",
+        "q": "Lucasta's final entry openly admits that the painting is not brilliantly executed.",
+        "answer": "T",
+        "explain_es": "Verdadero: la describe como 'competently rather than brilliantly painted'."
+      },
+      {
+        "type": "mc",
+        "q": "In 'a faded pink candlewick bedspread', how are the modifiers ordered?",
+        "options": [
+          "Material, colour and then condition",
+          "Colour, material and then condition",
+          "Condition, colour and then material",
+          "Condition, material and then colour"
+        ],
+        "answer": 2,
+        "explain_es": "'Faded' (estado), 'pink' (color), 'candlewick' (material) y luego el sustantivo."
+      },
+      {
+        "type": "mc",
+        "q": "What was Lucasta's usual way of dealing with poor paintings?",
+        "options": [
+          "Refusing to include them in the catalogue",
+          "Dressing up their weaknesses in grander language",
+          "Warning the director that they would not sell",
+          "Limiting her description to a few plain facts"
+        ],
+        "answer": 1,
+        "explain_es": "'When it was not, she described it in longer words.'"
+      },
+      {
+        "type": "mc",
+        "q": "Why does she reject the phrase 'much-loved'?",
+        "options": [
+          "The family would recognise it as an empty compliment",
+          "There was no evidence that anyone had kept the picture",
+          "The phrase had already been used for another lot",
+          "The director disliked references to family history"
+        ],
+        "answer": 0,
+        "explain_es": "Es lo que se dice cuando no hay nada que decir: un elogio tibio que hundiría la obra."
+      },
+      {
+        "type": "mc",
+        "q": "What does the ending suggest about Mr Adebayo?",
+        "options": [
+          "He remains convinced that the entry is far too short",
+          "He intends to sell the picture without telling the family",
+          "He suspects Lucasta of inventing the hidden figure",
+          "He is moved and feels the owners ought to know"
+        ],
+        "answer": 3,
+        "explain_es": "Inferencia: se queda en silencio, pregunta si la familia lo sabía y la venta se aplaza."
+      },
+      {
+        "type": "vocab",
+        "q": "In the story, 'understated' is used to describe work that is…",
+        "options": [
+          "restrained and not showy",
+          "priced far below its worth",
+          "left in an unfinished state",
+          "praised less than it deserves"
+        ],
+        "answer": 0,
+        "explain_es": "'Understated' es discreto, contenido, sin ostentación."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 3.",
+        "options": [
+          "A farmer's complaint",
+          "The art of saying nothing handsomely",
+          "Eighteen years of honest criticism",
+          "How to paint a muddy sky"
+        ],
+        "answer": 1,
+        "explain_es": "El párrafo explica su método para embellecer con palabras lo mediocre."
+      },
+      {
+        "type": "gap",
+        "q": "In the first version of her entry, Lucasta calls the picture a fiercely uncompromising, ____-modernist meditation.",
+        "answer": "proto",
+        "accept": [],
+        "explain_es": "El texto dice 'proto-modernist', un modificador compuesto."
+      }
+    ],
+    "ev": [
+      "wrapped in a faded pink candlewick bedspread",
+      "It showed a large brown cow.",
+      "A fiercely uncompromising, proto-modernist meditation on bovine movement"
+    ]
+  },
+  {
+    "id": "r8-c2-be-that-as-it-may-market",
+    "title": "Be That as It May: In Defence of the Night Market",
+    "level": "C2",
+    "genre": "open letter",
+    "topic": "A community protest against a market closure",
+    "emoji": "🏮",
+    "unit": 8,
+    "grammar": [
+      0
+    ],
+    "words": 588,
+    "focus": "The subjunctive and formulaic expressions",
+    "paragraphs": [
+      "To the Members of the Harbourside District Council,",
+      "I write about the proposal, to be voted on next Thursday, that the Friday night market on Cable Wharf be closed with effect from June. Far be it from me to suggest that councillors have not read their own papers. I have read them too, and it is the contents that trouble me.",
+      "The report recommends that trading cease on grounds of noise, litter and obstruction. It further proposes that stallholders be offered pitches in an indoor hall three miles away, on a weekday afternoon. One need not be an economist to foresee the result. A woman who sells dumplings to people walking home from the ferry cannot sell them to people who are not there. The hall, I am bound to add, has excellent lighting, an accessible toilet and no passers-by whatsoever. It is a fine place to hold a meeting about why a market failed.",
+      "Be that as it may, you will say, residents have complained, and their complaints deserve a hearing. So they do. I live above the wharf myself. I have been kept awake by a saxophonist of great stamina and limited repertoire. If it were up to me, he would be asked, politely, to go home at ten. But it is one thing to require that a market keep reasonable hours and quite another to abolish it. Grant us conditions, inspections and a closing time, and hold us to them.",
+      "What concerns me more is the manner of the thing. The consultation ran for twelve days in August. The notice was pinned to a lamp post, in one language, on a street where at least six are spoken. Seventeen people replied. Were a stallholder to apply for a licence with such casual attention to the rules, the application would be returned by lunchtime. It is essential that those whose livelihoods are at stake be heard before the decision, not informed after it.",
+      "I am told that the vote is a formality, and that the committee has little to do but rubber-stamp what officers advise. I would ask that it not do so. Councillors are elected precisely so that somebody, at some point, may say 'wait'. If waiting is inconvenient, so be it. If the officers are right, three months will not make them less so. If they are wrong, you will be glad of the time, and so, I suspect, will they.",
+      "We are not asking that the market be exempt from scrutiny, or that nothing ever change. We ask that the vote be deferred for three months; that a fresh consultation be held, properly advertised and translated; and that stallholders and residents sit at the same table. Some of us have already begun. Last week the dumpling seller and the man in flat four, who had lodged the loudest complaint, spent an hour arguing about bins. They are meeting again. God forbid that they should agree on everything, but they have agreed on the bins.",
+      "Come what may, we shall be at the meeting. There are some four hundred of us, which is more than replied in August. We will be orderly, though we cannot answer for the saxophonist. If the chair permits, one of us will speak for three minutes. If the chair does not permit it, long live the rules of procedure; we shall submit the three minutes in writing and ask that they be entered in the record.",
+      "Yours faithfully,",
+      "Adaeze Lindqvist, on behalf of the Cable Wharf Neighbours and Traders"
+    ],
+    "glossary": [
+      [
+        "wharf",
+        "muelle"
+      ],
+      [
+        "obstruction",
+        "obstrucción (de la vía)"
+      ],
+      [
+        "pitch",
+        "puesto, espacio de venta"
+      ],
+      [
+        "stamina",
+        "resistencia, aguante"
+      ],
+      [
+        "consultation",
+        "consulta pública"
+      ],
+      [
+        "livelihood",
+        "medio de vida"
+      ],
+      [
+        "at stake",
+        "en juego"
+      ],
+      [
+        "defer",
+        "aplazar"
+      ],
+      [
+        "scrutiny",
+        "escrutinio, examen"
+      ],
+      [
+        "lodge",
+        "presentar (una queja)"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "In 'recommends that trading cease', the form 'cease' is used because it follows a recommendation.",
+        "answer": "T",
+        "explain_es": "Verdadero: es el subjuntivo mandativo, con el verbo en forma base ('cease', no 'ceases')."
+      },
+      {
+        "type": "tf",
+        "q": "The writer asks the council to guarantee that the market will never be altered.",
+        "answer": "F",
+        "explain_es": "Falso: no piden 'that nothing ever change'."
+      },
+      {
+        "type": "mc",
+        "q": "What does the writer mean by 'Be that as it may' in paragraph 4?",
+        "options": [
+          "The report's claims about noise are entirely false",
+          "That may be true, but an objection still has to be faced",
+          "The writer is uncertain whether residents complained",
+          "Whatever the council decides will have to be accepted"
+        ],
+        "answer": 1,
+        "explain_es": "Fórmula concesiva: 'sea como fuere', antes de abordar la réplica sobre las quejas."
+      },
+      {
+        "type": "mc",
+        "q": "What is the writer's chief objection to the consultation?",
+        "options": [
+          "It was held too soon after the complaints were made",
+          "It invited replies only from people living on the wharf",
+          "It was brief, poorly publicised and in a single language",
+          "It asked stallholders to pay in order to take part"
+        ],
+        "answer": 2,
+        "explain_es": "Doce días en agosto, un aviso en una farola y en un solo idioma."
+      },
+      {
+        "type": "mc",
+        "q": "Why does the writer mention the dumpling seller and the man in flat four?",
+        "options": [
+          "To show that dialogue between the two sides is possible",
+          "To prove that the complaints have now been withdrawn",
+          "To suggest that the noise comes mainly from the bins",
+          "To criticise a resident for his unreasonable attitude"
+        ],
+        "answer": 0,
+        "explain_es": "Ya se han reunido y están de acuerdo en algo: el diálogo funciona."
+      },
+      {
+        "type": "mc",
+        "q": "How would you describe the tone of the letter?",
+        "options": [
+          "Bitter and accusing, with no hint of compromise",
+          "Polite but resigned, with little hope of success",
+          "Detached and technical, taking neither side",
+          "Firm and formal, leavened with dry wit"
+        ],
+        "answer": 3,
+        "explain_es": "Usa fórmulas formales y argumentos firmes, con bromas sobre el saxofonista."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 6, to 'rubber-stamp' a recommendation means to…",
+        "options": [
+          "approve it without examining it properly",
+          "reject it on a purely technical ground",
+          "publish it so that residents can read it",
+          "rewrite it in more official language"
+        ],
+        "answer": 0,
+        "explain_es": "'Rubber-stamp' es aprobar de trámite, sin examen real."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for the paragraph that begins 'What concerns me more'.",
+        "options": [
+          "The price of an indoor pitch",
+          "A flawed process",
+          "The case against saxophones",
+          "Seventeen satisfied residents"
+        ],
+        "answer": 1,
+        "explain_es": "El párrafo critica cómo se llevó a cabo la consulta."
+      },
+      {
+        "type": "gap",
+        "q": "Far ____ it from the writer to suggest that councillors have not read their own papers.",
+        "answer": "be",
+        "accept": [],
+        "explain_es": "Expresión formularia: 'Far be it from me to...'."
+      }
+    ],
+    "ev": [
+      "The report recommends that trading cease on grounds of noise, litter and obstruction.",
+      "It is essential that those whose livelihoods are at stake be heard before the decision",
+      "We ask that the vote be deferred for three months"
+    ]
+  },
+  {
+    "id": "r8-c2-monday-was-to-be-different",
+    "title": "Monday Was to Be Different",
+    "level": "C2",
+    "genre": "reflective memoir",
+    "topic": "Burnout and recovery in an ambulance crew",
+    "emoji": "🚑",
+    "unit": 9,
+    "grammar": [
+      0
+    ],
+    "words": 585,
+    "focus": "Future forms in the past",
+    "paragraphs": [
+      "The plan, which I wrote on the back of a fuel receipt somewhere outside Christchurch at four in the morning, was admirably clear. On Monday I was going to sleep for nine hours. I was going to run, eat something green and telephone my sister. I would then, refreshed, become the sort of paramedic I had intended to be when I started. I did not know that it would be fourteen months before I did the fourth of these things without crying. The receipt is still in my wallet. The run has yet to occur.",
+      "I should explain that I was not unhappy, or did not think so. I was efficient. My partner on the night rota, Wiremu, was about to say something on several occasions, he has since told me, and each time I cracked a joke before he could get to it. Burnout is often imagined as a collapse. Mine was more like a dimmer switch. Food became fuel, friends became people I would ring later, and the patients, whom I had once found endlessly interesting, became a list to be got through. I also developed opinions about the correct way to stack the dressings, and defended them with a passion I no longer had for anything else.",
+      "The moment itself was absurdly small. An elderly man, whose only emergency was that he had dropped his hearing aid and felt frightened, asked whether I would stay for a cup of tea. We were not busy. I was going to say yes. What came out was a speech about the proper use of emergency services, delivered at some volume. He apologised. He was to apologise twice more before we reached the door.",
+      "In the ambulance Wiremu did not start the engine. I had been about to tell him to drive when he said that he had filled in the referral form three weeks earlier and had been carrying it in his jacket ever since. He would not send it behind my back. But he would not, he added, go on pretending that nothing was wrong, because the next person might not be a man with a hearing aid.",
+      "I was furious for roughly a week. It was during the second that I sat in a counsellor's waiting room, convinced that I would be declared unfit and never allowed near a stretcher again. I was to learn that this is what almost everyone believes in that chair. In fact I was signed off for two months and then brought back gradually, on day shifts, with someone checking on me who was paid to do so and someone else, Wiremu, who was not.",
+      "I did go back to see the old man. I had rehearsed an apology that was going to be dignified and brief. It was neither. He listened with his hearing aid switched on, which I took to be a compliment, and then he asked whether I would like that tea. He had got in a packet of expensive biscuits, on the off chance, and they had evidently been waiting for some time. This time I said nothing clever. I sat down.",
+      "He died the following winter, peacefully, his daughter wrote. I did not know, that afternoon, that I would not see him again, or that I would still be thinking about him on night shifts years later. I knew only that the tea was very strong, that my radio was off and that for once I was not about to be anywhere else."
+    ],
+    "glossary": [
+      [
+        "receipt",
+        "recibo, comprobante"
+      ],
+      [
+        "rota",
+        "cuadrante de turnos"
+      ],
+      [
+        "dimmer switch",
+        "regulador de intensidad de la luz"
+      ],
+      [
+        "hearing aid",
+        "audífono"
+      ],
+      [
+        "referral",
+        "derivación, remisión a un especialista"
+      ],
+      [
+        "counsellor",
+        "orientador, psicólogo"
+      ],
+      [
+        "unfit",
+        "no apto"
+      ],
+      [
+        "stretcher",
+        "camilla"
+      ],
+      [
+        "sign off",
+        "dar de baja (médica)"
+      ],
+      [
+        "rehearse",
+        "ensayar"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "'I was going to say yes' indicates that the writer did in fact accept the man's invitation at that moment.",
+        "answer": "F",
+        "explain_es": "Falso: es una intención no cumplida; lo que salió fue un sermón."
+      },
+      {
+        "type": "tf",
+        "q": "Wiremu had completed a referral form some time before he mentioned it.",
+        "answer": "T",
+        "explain_es": "Verdadero: lo había rellenado tres semanas antes y lo llevaba en la chaqueta."
+      },
+      {
+        "type": "mc",
+        "q": "What does 'He was to apologise twice more' express?",
+        "options": [
+          "An arrangement the man had made in advance",
+          "An event later in the past, seen with hindsight",
+          "An obligation that the man felt he had to meet",
+          "A prediction the writer made at the time"
+        ],
+        "answer": 1,
+        "explain_es": "'Was to + infinitivo' narra lo que ocurrió después, desde la perspectiva retrospectiva."
+      },
+      {
+        "type": "mc",
+        "q": "Why does the writer compare the experience to a dimmer switch?",
+        "options": [
+          "It happened mainly while working night shifts",
+          "It could be turned off whenever rest was possible",
+          "It was a gradual loss rather than a sudden breakdown",
+          "It made the writer unusually sensitive to bright light"
+        ],
+        "answer": 2,
+        "explain_es": "Contrasta con la idea del colapso: fue un apagarse poco a poco."
+      },
+      {
+        "type": "mc",
+        "q": "What can be inferred about Wiremu?",
+        "options": [
+          "He acted out of both loyalty and concern for patients",
+          "He wished to work with a different partner at night",
+          "He had already reported the writer to their manager",
+          "He thought the old man had wasted the crew's time"
+        ],
+        "answer": 0,
+        "explain_es": "No lo envía a sus espaldas, pero tampoco finge: piensa en su compañero y en el siguiente paciente."
+      },
+      {
+        "type": "mc",
+        "q": "What is the significance of the final sentence?",
+        "options": [
+          "The writer had decided to leave the ambulance service",
+          "The writer regretted ignoring an urgent radio call",
+          "The writer was too tired to think about the next job",
+          "The writer was at last fully present in the moment"
+        ],
+        "answer": 3,
+        "explain_es": "'Not about to be anywhere else': por una vez está plenamente allí."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 2, 'Burnout' refers to…",
+        "options": [
+          "an injury caused by handling fuel",
+          "exhaustion brought on by prolonged stress",
+          "a sudden loss of temper with a colleague",
+          "the boredom of having too little to do"
+        ],
+        "answer": 1,
+        "explain_es": "'Burnout' es agotamiento físico y emocional por estrés prolongado."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 4.",
+        "options": [
+          "A colleague draws the line",
+          "An emergency on the way home",
+          "The form that was sent in secret",
+          "How to talk to frightened patients"
+        ],
+        "answer": 0,
+        "explain_es": "Wiremu decide que no seguirá fingiendo que no pasa nada."
+      },
+      {
+        "type": "gap",
+        "q": "The writer expected to be declared ____ and never allowed to work again.",
+        "answer": "unfit",
+        "accept": [],
+        "explain_es": "El párrafo 5 dice: 'convinced that I would be declared unfit'."
+      }
+    ],
+    "ev": [
+      "On Monday I was going to sleep for nine hours.",
+      "I did not know that it would be fourteen months before I did the fourth of these things without crying.",
+      "He was to apologise twice more before we reached the door."
+    ]
+  },
+  {
+    "id": "r8-c2-last-crossing-speech",
+    "title": "Remarks Before the Last Crossing",
+    "level": "C2",
+    "genre": "speech",
+    "topic": "Farewell to a river ferry",
+    "emoji": "⛴️",
+    "unit": 10,
+    "grammar": [
+      2
+    ],
+    "words": 597,
+    "focus": "Proverbs, fixed expressions and register",
+    "paragraphs": [
+      "Madam Mayor, distinguished guests, and those of you who have merely come for the free sandwiches: good afternoon. I have been asked, as the longest-serving member of the crew, to say a few words before the ferry makes its final crossing. I was given to understand that 'a few' meant three minutes. I have been working on this boat for thirty-six years, and you will forgive me if I take my time. It is not as though there is another one to catch.",
+      "All good things, they tell me, must come to an end. I have never found that a very satisfying proverb, since bad things come to an end too, and nobody holds a ceremony. Still, the bridge is built. It is a handsome bridge. I walked across it last week, before the official opening, and I am sorry to say that it was very pleasant. It will carry in ten minutes what we carried in a day, and it will do so in fog, at midnight and on public holidays. There is no use crying over spilt milk, particularly when the milk can now be delivered to the other bank by lorry.",
+      "It would be easy, on an occasion such as this, to look back through rose-tinted glasses. So let the record show that the engine room smelled of wet dog, that the timetable was a work of fiction and that in the winter of the great flood we stranded a wedding party, including the bride, on the wrong side for five hours. Every cloud has a silver lining: she met the groom's family properly, and called it off. She sends her regards.",
+      "And yet. A crossing takes seven minutes, and for seven minutes there is nothing to be done. You cannot hurry a river. I have watched a surgeon and a pig farmer discuss onions. I have watched two brothers who had not spoken since a funeral discover that the rail is only so long. Familiarity, they say, breeds contempt. In my experience it bred a great many lifts to the dentist. Strangers lent one another umbrellas and, on one occasion, a goat. Nobody planned any of it. There is no section for it in the company's annual report, although there is a very full one on rust.",
+      "I am not so foolish as to suppose that a bridge will put an end to kindness. But kindness, like bread, wants time to rise, and a driver at fifty miles an hour is not in a position to notice that you have been crying. That is not an argument against the bridge. It is merely something we may have to arrange on purpose from now on, having had it for nothing until today.",
+      "They say that you cannot teach an old dog new tricks. I start on Monday at the visitors' centre, so we shall see. My colleague Farah is to captain a river patrol, which proves that it is never too late, and young Ignatius is going to study marine engineering, having learned from our engine precisely what not to do. I shall be explaining to children how a ferry worked, and trying not to take offence at the past tense.",
+      "Time and tide wait for no man, and the Mayor's diary will not wait much longer either. Posterity can make up its own mind about us. I should be content if it remembered that for a hundred and twelve years somebody was here to throw you a rope. Ladies and gentlemen, the gate is closing. Those who are coming had better come now."
+    ],
+    "glossary": [
+      [
+        "crew",
+        "tripulación"
+      ],
+      [
+        "lorry",
+        "camión"
+      ],
+      [
+        "timetable",
+        "horario"
+      ],
+      [
+        "strand",
+        "dejar varado, aislado"
+      ],
+      [
+        "call off",
+        "cancelar"
+      ],
+      [
+        "breed",
+        "engendrar, generar"
+      ],
+      [
+        "rail",
+        "barandilla"
+      ],
+      [
+        "patrol",
+        "patrulla"
+      ],
+      [
+        "tide",
+        "marea"
+      ],
+      [
+        "rope",
+        "cuerda, cabo"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "The speaker finds the proverb about all good things ending entirely satisfactory.",
+        "answer": "F",
+        "explain_es": "Falso: 'I have never found that a very satisfying proverb'."
+      },
+      {
+        "type": "tf",
+        "q": "The speaker uses 'There is no use crying over spilt milk' to suggest that regretting the bridge is pointless.",
+        "answer": "T",
+        "explain_es": "Verdadero: el puente ya está construido; no sirve lamentarse."
+      },
+      {
+        "type": "mc",
+        "q": "What effect does the speaker create by opening with 'Madam Mayor, distinguished guests' and then mentioning free sandwiches?",
+        "options": [
+          "A complaint that the guests have shown no respect",
+          "A comic drop from formal to informal register",
+          "A sincere apology for the quality of the food",
+          "A hint that the ceremony has been badly organised"
+        ],
+        "answer": 1,
+        "explain_es": "Pasa del tratamiento protocolario a una broma coloquial."
+      },
+      {
+        "type": "mc",
+        "q": "Why does the speaker recall the engine room and the stranded wedding party?",
+        "options": [
+          "To avoid presenting the past as better than it was",
+          "To argue that the bridge should have come sooner",
+          "To blame the crew for the failures of the service",
+          "To invite the bride to speak to the audience"
+        ],
+        "answer": 0,
+        "explain_es": "Quiere evitar mirar atrás 'through rose-tinted glasses'."
+      },
+      {
+        "type": "mc",
+        "q": "What does the speaker suggest will be lost with the ferry?",
+        "options": [
+          "The only way of delivering goods to the other bank",
+          "The jobs of everyone who has worked on board",
+          "A regular pause in which people noticed one another",
+          "The town's chance of attracting summer visitors"
+        ],
+        "answer": 2,
+        "explain_es": "Los siete minutos de espera obligaban a fijarse en los demás."
+      },
+      {
+        "type": "mc",
+        "q": "How does the speaker treat the proverb about old dogs and new tricks?",
+        "options": [
+          "He accepts it as the reason for his retirement",
+          "He applies it to the Mayor rather than himself",
+          "He quotes it to discourage his younger colleagues",
+          "He questions it in the light of his own new job"
+        ],
+        "answer": 3,
+        "explain_es": "Empieza un trabajo nuevo el lunes: 'so we shall see'."
+      },
+      {
+        "type": "vocab",
+        "q": "In the speech, 'posterity' means…",
+        "options": [
+          "the people who will live in the future",
+          "the officials currently running the town",
+          "the wealth that a service leaves behind",
+          "the families who used the ferry long ago"
+        ],
+        "answer": 0,
+        "explain_es": "'Posterity' es la posteridad: las generaciones futuras."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 4.",
+        "options": [
+          "The dangers of the river",
+          "What seven idle minutes made possible",
+          "A quarrel on the open water",
+          "Why farmers preferred the ferry"
+        ],
+        "answer": 1,
+        "explain_es": "El párrafo describe los encuentros que propiciaba la travesía."
+      },
+      {
+        "type": "gap",
+        "q": "The speaker insists that one should not look back through rose-____ glasses.",
+        "answer": "tinted",
+        "accept": [
+          "coloured",
+          "colored"
+        ],
+        "explain_es": "La expresión fija es 'through rose-tinted glasses'."
+      }
+    ],
+    "ev": [
+      "All good things, they tell me, must come to an end.",
+      "There is no use crying over spilt milk",
+      "Every cloud has a silver lining"
+    ]
+  }
+]

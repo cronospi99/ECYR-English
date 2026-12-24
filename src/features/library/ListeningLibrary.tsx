@@ -15,7 +15,7 @@ import type { Worksheet } from '@/lib/worksheet';
 import { cn } from '@/lib/cn';
 import { ink } from '@/lib/color';
 import { KIND_ES } from './labels';
-import { grammarSection, UnitTagLine, type TextTag } from './UnitTag';
+import { grammarSection, prettyQuote, UnitTagLine, type TextTag } from './UnitTag';
 
 const SPEAKER_COLORS = ['var(--blue)', 'var(--orange)', 'var(--purple)', 'var(--green)'];
 
@@ -120,7 +120,7 @@ export function TrackPlayer({ t, tag, onBack, backLabel }: { t: LibTrack; tag?: 
               </div>
               <ul className="text-label-2 mt-2 list-disc space-y-0.5 pl-5 text-[13px]">
                 {tag.ev.map((q) => (
-                  <li key={q}>{q}</li>
+                  <li key={q}>{prettyQuote(q)}</li>
                 ))}
               </ul>
             </div>

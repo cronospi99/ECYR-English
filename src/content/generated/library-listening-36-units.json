@@ -1,0 +1,459 @@
+[
+  {
+    "id": "l5-b2-weekend-booking",
+    "title": "A Room in the Hills",
+    "level": "B2",
+    "kind": "dialogue",
+    "topic": "Booking a weekend away",
+    "focus": "Compound adjectives with hyphens",
+    "emoji": "🏡",
+    "unit": 3,
+    "grammar": [
+      3
+    ],
+    "ev": [
+      "a family-run guesthouse",
+      "a three-hundred-year-old farmhouse",
+      "a ten-minute walk"
+    ],
+    "speakers": [
+      {
+        "name": "Mrs Lind",
+        "voice": "female",
+        "accent": "uk"
+      },
+      {
+        "name": "Arjun",
+        "voice": "male",
+        "accent": "us"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Good afternoon, Hillside House. How can I help?"
+      },
+      {
+        "s": 1,
+        "text": "Hi. I'm looking for somewhere quiet for a weekend. Your website says you're a family-run guesthouse?"
+      },
+      {
+        "s": 0,
+        "text": "That's right. My daughter and I look after it. It's a three-hundred-year-old farmhouse."
+      },
+      {
+        "s": 1,
+        "text": "Lovely. How far is it from the village?"
+      },
+      {
+        "s": 0,
+        "text": "About a ten-minute walk, though it's uphill on the way back."
+      },
+      {
+        "s": 1,
+        "text": "Is there anywhere to eat?"
+      },
+      {
+        "s": 0,
+        "text": "There's a well-known bakery that does soup at lunchtime. For dinner, I can cook if you let me know by midday."
+      },
+      {
+        "s": 1,
+        "text": "Great. We'd like a room with a view, if possible."
+      },
+      {
+        "s": 0,
+        "text": "One of our south-facing rooms is free. It looks over the valley."
+      },
+      {
+        "s": 1,
+        "text": "Is anything else free?"
+      },
+      {
+        "s": 0,
+        "text": "There's a bigger one, but it looks onto the yard, and the cockerel is an early riser."
+      },
+      {
+        "s": 1,
+        "text": "South-facing, definitely. Do you have Wi-Fi?"
+      },
+      {
+        "s": 0,
+        "text": "Downstairs, yes. Upstairs the walls are too thick."
+      },
+      {
+        "s": 1,
+        "text": "Honestly, that might be the best part. We're both online far too much at home."
+      },
+      {
+        "s": 0,
+        "text": "Then you'll love it here."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Who runs Hillside House?",
+        "options": [
+          "A husband and wife",
+          "A mother and daughter",
+          "A local village council",
+          "Two brothers who farm"
+        ],
+        "answer": 1,
+        "explain_es": "Mrs Lind dice: 'My daughter and I look after it.'"
+      },
+      {
+        "type": "mc",
+        "q": "How does Arjun feel about having no Wi-Fi upstairs?",
+        "options": [
+          "He is annoyed and asks for a discount",
+          "He is worried about doing his job",
+          "He sees it as a possible advantage",
+          "He doesn't believe what she says"
+        ],
+        "answer": 2,
+        "explain_es": "Actitud. Arjun dice: 'that might be the best part.'"
+      },
+      {
+        "type": "tf",
+        "q": "The walk back from the village is uphill.",
+        "answer": "T",
+        "explain_es": "Mrs Lind dice: 'it's uphill on the way back.'"
+      },
+      {
+        "type": "tf",
+        "q": "Arjun chooses the bigger room.",
+        "answer": "F",
+        "explain_es": "Elige 'South-facing, definitely'; la grande da al patio."
+      },
+      {
+        "type": "mc",
+        "q": "What can we infer about the room that looks onto the yard?",
+        "options": [
+          "Guests there may be woken early",
+          "Guests there get a better signal",
+          "It has been booked for the weekend",
+          "It is more expensive than the other"
+        ],
+        "answer": 0,
+        "explain_es": "Inferencia: 'the cockerel is an early riser' (el gallo madruga)."
+      },
+      {
+        "type": "gap",
+        "q": "For dinner, guests must let Mrs Lind know by _____.",
+        "answer": "midday",
+        "explain_es": "Dice: 'I can cook if you let me know by midday.'"
+      }
+    ],
+    "dictation": [
+      "How far is it from the village?",
+      "One of our south-facing rooms is free."
+    ]
+  },
+  {
+    "id": "l5-b2-band-practice-grumbles",
+    "title": "Trouble in the Band",
+    "level": "B2",
+    "kind": "conversation",
+    "topic": "Complaining about a bandmate",
+    "focus": "Present continuous with always for annoying habits",
+    "emoji": "🥁",
+    "unit": 10,
+    "grammar": [
+      3
+    ],
+    "ev": [
+      "He's always turning up late",
+      "he's forever drumming on the table",
+      "she's constantly changing the words"
+    ],
+    "speakers": [
+      {
+        "name": "Tess",
+        "voice": "female",
+        "accent": "au"
+      },
+      {
+        "name": "Rohan",
+        "voice": "male",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Rohan, have you got a minute? I've got a bone to pick with our drummer."
+      },
+      {
+        "s": 1,
+        "text": "What's Jamie done now?"
+      },
+      {
+        "s": 0,
+        "text": "He's always turning up late. Twenty minutes on Monday, half an hour last week."
+      },
+      {
+        "s": 1,
+        "text": "To be fair, his bus is terrible."
+      },
+      {
+        "s": 0,
+        "text": "Then he could take an earlier one! And once he's here, he's forever drumming on the table while we're trying to talk."
+      },
+      {
+        "s": 1,
+        "text": "Yeah, that one does get to me."
+      },
+      {
+        "s": 0,
+        "text": "And don't get me started on Lola."
+      },
+      {
+        "s": 1,
+        "text": "I thought you liked Lola."
+      },
+      {
+        "s": 0,
+        "text": "I do. She's a brilliant singer. But she's constantly changing the words, so I never know where we are."
+      },
+      {
+        "s": 1,
+        "text": "Have you told either of them?"
+      },
+      {
+        "s": 0,
+        "text": "Not yet. I don't want to make a fuss before the concert."
+      },
+      {
+        "s": 1,
+        "text": "If you wait, you'll end up shouting. Bring it up calmly on Thursday."
+      },
+      {
+        "s": 0,
+        "text": "Will you back me up?"
+      },
+      {
+        "s": 1,
+        "text": "All right. Although, while we're being honest, you're always tuning that guitar when the rest of us are ready."
+      },
+      {
+        "s": 0,
+        "text": "That's completely different!"
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What is Tess's complaint about Lola?",
+        "options": [
+          "She often arrives after the others",
+          "She keeps altering the lyrics",
+          "She sings much too quietly",
+          "She talks while others play"
+        ],
+        "answer": 1,
+        "explain_es": "Tess dice: 'she's constantly changing the words'."
+      },
+      {
+        "type": "mc",
+        "q": "How does Rohan react to the complaint about Jamie's lateness?",
+        "options": [
+          "He offers a possible excuse",
+          "He says he hasn't noticed it",
+          "He wants Jamie to leave the band",
+          "He promises to drive him there"
+        ],
+        "answer": 0,
+        "explain_es": "Actitud. Rohan dice: 'To be fair, his bus is terrible.'"
+      },
+      {
+        "type": "tf",
+        "q": "Tess has already spoken to Jamie about his habits.",
+        "answer": "F",
+        "explain_es": "Rohan pregunta si se lo ha dicho y ella responde: 'Not yet.'"
+      },
+      {
+        "type": "tf",
+        "q": "Rohan advises Tess to raise the matter calmly.",
+        "answer": "T",
+        "explain_es": "Dice: 'Bring it up calmly on Thursday.'"
+      },
+      {
+        "type": "mc",
+        "q": "What can we infer from Tess's last reply?",
+        "options": [
+          "She accepts that she is the worst of all",
+          "She doesn't know how to tune a guitar",
+          "She finds it hard to see her own habits",
+          "She has decided not to go on Thursday"
+        ],
+        "answer": 2,
+        "explain_es": "Inferencia: critica a los demás, pero rechaza la crítica: 'That's completely different!'"
+      },
+      {
+        "type": "gap",
+        "q": "Tess doesn't want to make a fuss before the _____.",
+        "answer": "concert",
+        "explain_es": "Dice: 'I don't want to make a fuss before the concert.'"
+      }
+    ],
+    "dictation": [
+      "What's Jamie done now?",
+      "I don't want to make a fuss before the concert."
+    ]
+  },
+  {
+    "id": "l5-b2-goal-nobody-saw",
+    "title": "The Goal Nobody Saw",
+    "level": "B2",
+    "kind": "meeting",
+    "topic": "Honesty in a school sports team",
+    "focus": "Short conditionals: if so, if not",
+    "emoji": "🥅",
+    "unit": 11,
+    "grammar": [
+      2
+    ],
+    "ev": [
+      "Did the ball really cross the line? If so, we won fairly.",
+      "If not, we're in the final because of a mistake.",
+      "If so, shall I write to them tonight?"
+    ],
+    "speakers": [
+      {
+        "name": "Coach",
+        "voice": "female",
+        "accent": "us"
+      },
+      {
+        "name": "Nico",
+        "voice": "male",
+        "accent": "au"
+      },
+      {
+        "name": "Imani",
+        "voice": "female",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Before training, we need to talk about Saturday. Did the ball really cross the line? If so, we won fairly. If not, we're in the final because of a mistake. Nico, you were closest."
+      },
+      {
+        "s": 1,
+        "text": "It didn't, Coach. It hit the post and came out. I saw it clearly."
+      },
+      {
+        "s": 2,
+        "text": "The referee gave the goal, though. That's her decision, isn't it?"
+      },
+      {
+        "s": 0,
+        "text": "It is. But we know what really happened. How do you feel about that?"
+      },
+      {
+        "s": 2,
+        "text": "Uncomfortable. But we trained all year for this."
+      },
+      {
+        "s": 1,
+        "text": "So did they. Their keeper was in tears."
+      },
+      {
+        "s": 2,
+        "text": "I know. I'm not saying it's right. I'm saying I don't want to lose my place."
+      },
+      {
+        "s": 0,
+        "text": "That's honest. One option is to offer a replay. The league may say no."
+      },
+      {
+        "s": 1,
+        "text": "I'd vote for that. I couldn't enjoy a medal like this."
+      },
+      {
+        "s": 2,
+        "text": "And if we lose the replay?"
+      },
+      {
+        "s": 0,
+        "text": "Then we lose it. Would you both accept that? If so, shall I write to them tonight?"
+      },
+      {
+        "s": 1,
+        "text": "Yes."
+      },
+      {
+        "s": 2,
+        "text": "Ask the whole team first. Do they want a replay? If so, I'm in. If not, we drop it. Either way, it should be everyone's choice."
+      },
+      {
+        "s": 0,
+        "text": "Fair point. We'll vote after training."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "According to Nico, what happened to the ball?",
+        "options": [
+          "It went over the line into the goal",
+          "It was stopped by the other keeper",
+          "It struck the post and bounced back",
+          "It passed just wide of the post"
+        ],
+        "answer": 2,
+        "explain_es": "Nico dice: 'It hit the post and came out.'"
+      },
+      {
+        "type": "mc",
+        "q": "How does Imani feel about offering a replay?",
+        "options": [
+          "Keen, because she wants to play again",
+          "Torn between fairness and the final",
+          "Certain that the referee was right",
+          "Angry with Nico for telling the truth"
+        ],
+        "answer": 1,
+        "explain_es": "Actitud. Dice 'Uncomfortable' y 'I'm not saying it's right... I don't want to lose my place.'"
+      },
+      {
+        "type": "tf",
+        "q": "The referee did not allow the goal.",
+        "answer": "F",
+        "explain_es": "Imani dice: 'The referee gave the goal'."
+      },
+      {
+        "type": "tf",
+        "q": "Imani wants the whole team to take part in the decision.",
+        "answer": "T",
+        "explain_es": "Dice: 'Ask the whole team first... it should be everyone's choice.'"
+      },
+      {
+        "type": "mc",
+        "q": "What can we infer about the replay?",
+        "options": [
+          "It depends on more than the team's wishes",
+          "It has already been agreed by the league",
+          "It will take place before the next training",
+          "It was suggested first by the other team"
+        ],
+        "answer": 0,
+        "explain_es": "Inferencia: la entrenadora dice 'The league may say no.'"
+      },
+      {
+        "type": "gap",
+        "q": "Nico says he couldn't enjoy a _____ like this.",
+        "answer": "medal",
+        "explain_es": "Dice: 'I couldn't enjoy a medal like this.'"
+      }
+    ],
+    "dictation": [
+      "I saw it clearly.",
+      "We'll vote after training."
+    ]
+  }
+]

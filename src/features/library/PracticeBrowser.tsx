@@ -70,15 +70,17 @@ export function PracticeBrowser({ kind }: { kind: PracticeKind }) {
 
   const type = params.get('type') ?? 'all';
   const g = params.get('g') ?? '';
-  const [gUnit, gPoint] = g.split('.').map(Number);
+  // "12.0" is a point of a unit; "own:…" a grammar label that texts carry themselves.
+  const own = g.startsWith('own:') ? g.slice(4) : '';
+  const [gUnit, gPoint] = own ? [] : g.split('.').map(Number);
   const inLevel = data.items.filter((x) => level === 'all' || x.level === level);
   const types = [...new Set(inLevel.map((x) => x.type))];
   const needle = q.trim().toLowerCase();
   const matches = (x: PracticeItem) => {
     const u = data.units[`${x.level}-${x.unit}`];
     if (type !== 'all' && x.type !== type) return false;
-    if (g && level !== 'all' && (x.unit !== gUnit || x.weak || !x.grammar.includes(gPoint!))) return false;
-    return !needle || `${x.title} ${x.topic} unit ${x.unit} ${x.weak ? '' : x.grammar.map((i) => u?.grammar[i]).join(' ')} ${u?.title ?? ''}`.toLowerCase().includes(needle);
+    if (g && level !== 'all' && (own ? x.own !== own : x.unit !== gUnit || !x.grammar.includes(gPoint!))) return false;
+    return !needle || `${x.title} ${x.topic} unit ${x.unit} ${x.own ?? x.grammar.map((i) => u?.grammar[i]).join(' ')} ${u?.title ?? ''}`.toLowerCase().includes(needle);
   };
   const list = inLevel.filter(matches);
   const filtered = type !== 'all' || !!g || !!needle;
@@ -129,6 +131,15 @@ export function PracticeBrowser({ kind }: { kind: PracticeKind }) {
         {level !== 'all' && (
           <select value={g} onChange={(e) => set({ g: e.target.value || null })} aria-label="Grammar point" className="bg-card shadow-card h-10 w-full min-w-0 rounded-[12px] px-3 text-[14px] sm:w-64">
             <option value="">All grammar points</option>
+            {inLevel.some((x) => x.own) && (
+              <optgroup label="More grammar in these texts">
+                {[...new Set(inLevel.map((x) => x.own).filter((x): x is string => !!x))].sort().map((label) => (
+                  <option key={label} value={`own:${label}`}>
+                    {label}
+                  </option>
+                ))}
+              </optgroup>
+            )}
             {Object.entries(data.units)
               .filter(([key]) => key.startsWith(`${level}-`))
               .map(([key, u]) => (
@@ -163,7 +174,7 @@ export function PracticeBrowser({ kind }: { kind: PracticeKind }) {
       ) : view === 'all' || level === 'all' ? (
         <Grid key={`${level}|${type}|${q}`} kind={kind} list={list} units={data.units} done={done} onOpen={show} />
       ) : (
-        <Units kind={kind} level={level} all={inLevel} list={list} units={data.units} done={done} onOpen={show} filtered={filtered} focus={params.get('u')} point={g ? gPoint! : null} />
+        <Units kind={kind} level={level} all={inLevel} list={list} units={data.units} done={done} onOpen={show} filtered={filtered} focus={params.get('u')} point={g && !own ? gPoint! : null} />
       )}
     </div>
   );
@@ -216,9 +227,9 @@ function Units({ kind, level, all, list, units, done, onOpen, filtered, focus, p
         const total = all.filter((x) => x.unit === n);
         const finished = total.filter((x) => done(x.id)).length;
         const open = chosen[`${level}-${n}`] ?? (filtered || (focus ? focus === String(n) : n === pending));
-        // By main grammar point (or the filtered one); texts placed by topic come last.
+        // By main grammar point (or the filtered one); texts with their own grammar come last.
         const groups = [...u.grammar.keys(), -1]
-          .map((i) => ({ i, items: mine.filter((x) => (x.weak ? -1 : (point ?? x.grammar[0])) === i) }))
+          .map((i) => ({ i, items: mine.filter((x) => (x.own ? -1 : (point ?? x.grammar[0])) === i) }))
           .filter((x) => x.items.length);
         return (
           <section key={n} id={`unit-${n}`} className="scroll-mt-20 lg:scroll-mt-4">
@@ -254,7 +265,7 @@ function Units({ kind, level, all, list, units, done, onOpen, filtered, focus, p
                 {groups.map(({ i, items }) => (
                   <div key={i}>
                     <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <h4 className="text-[14px] font-bold">{i < 0 ? 'More on this topic' : u.grammar[i]}</h4>
+                      <h4 className="text-[14px] font-bold">{i < 0 ? `More ${kind} for this topic` : u.grammar[i]}</h4>
                       {kind === 'listening' && u.dialogues[i] && (
                         <Link to={`?tab=dialogues&lvl=${level}&d=${u.dialogues[i]}`} className="text-ink-blue inline-flex items-center gap-1 text-[13px] font-semibold">
                           <MessagesSquare size={14} aria-hidden /> Dialogue and dictation

@@ -1,0 +1,887 @@
+[
+  {
+    "id": "r41-a2-marathon-runner-biography",
+    "title": "The Year Everything Started",
+    "level": "A2",
+    "genre": "biography",
+    "topic": "Turning points",
+    "focus": "Relative clauses of time with when",
+    "emoji": "🏃",
+    "words": 175,
+    "paragraphs": [
+      "Selam is a runner in a story that I wrote for my school project, but it could happen to anyone. I want to tell you about the moments that changed her life.",
+      "The first was the year when she moved to the city. She was ten. In her village, she walked everywhere, but in the city she took the bus. She missed the mornings when she could run to school across the fields.",
+      "The turning point came on a rainy day when her bus didn't arrive. Selam ran the five kilometres to school. A teacher saw her and asked her to join the team.",
+      "There was a period when she wanted to stop. Training was hard, and she was tired. Meanwhile, her friends were having fun. But she didn't give up.",
+      "Eventually, the day arrived when she won her first race. 'That was the moment when I realised I loved it,' she says in my story. Today she teaches young runners, and she still remembers the afternoon when her mum cried at the finish line."
+    ],
+    "glossary": [
+      [
+        "Meanwhile",
+        "mientras tanto"
+      ],
+      [
+        "fields",
+        "campos"
+      ],
+      [
+        "turning point",
+        "momento decisivo"
+      ],
+      [
+        "join",
+        "unirse a"
+      ],
+      [
+        "give up",
+        "rendirse"
+      ],
+      [
+        "finish line",
+        "línea de meta"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Who is Selam?",
+        "options": [
+          "A real runner from the writer's town",
+          "A character in the writer's story",
+          "The writer's running teacher",
+          "A friend from the writer's village"
+        ],
+        "answer": 1,
+        "explain_es": "El texto dice: 'a runner in a story that I wrote for my school project'."
+      },
+      {
+        "type": "mc",
+        "q": "'The year when she moved to the city.' What happened in that year?",
+        "options": [
+          "She went to live in the city",
+          "She won her first race",
+          "She started teaching runners",
+          "She joined the school team"
+        ],
+        "answer": 0,
+        "explain_es": "'The year when...' identifica el año en que se mudó a la ciudad."
+      },
+      {
+        "type": "tf",
+        "q": "In her village, Selam usually took the bus.",
+        "answer": "F",
+        "explain_es": "El texto dice: 'In her village, she walked everywhere'."
+      },
+      {
+        "type": "gap",
+        "q": "Selam ran ____ kilometres to school when the bus didn't arrive.",
+        "answer": "five",
+        "accept": [
+          "5"
+        ],
+        "explain_es": "El texto dice: 'Selam ran the five kilometres to school'."
+      },
+      {
+        "type": "mc",
+        "q": "When did Selam realise she loved running?",
+        "options": [
+          "When she was ten",
+          "When a teacher saw her",
+          "When she won her first race",
+          "When she started to teach"
+        ],
+        "answer": 2,
+        "explain_es": "El texto une 'the day arrived when she won her first race' con 'That was the moment when I realised I loved it'."
+      },
+      {
+        "type": "tf",
+        "q": "Today Selam teaches young runners.",
+        "answer": "T",
+        "explain_es": "El texto dice: 'Today she teaches young runners'."
+      }
+    ],
+    "unit": 8,
+    "grammar": [
+      0
+    ],
+    "ev": [
+      "the year when she moved to the city",
+      "on a rainy day when her bus didn't arrive",
+      "There was a period when she wanted to stop."
+    ]
+  },
+  {
+    "id": "r41-a2-time-capsule-announcement",
+    "title": "Open in Twenty Years",
+    "level": "A2",
+    "genre": "announcement",
+    "topic": "Time capsules",
+    "focus": "Relative clauses of time with when",
+    "emoji": "⏳",
+    "words": 184,
+    "paragraphs": [
+      "Dear students and families of Maple Road School in Cardiff,",
+      "On 3 June we're going to bury a time capsule in the school garden. It will stay there until 2047, the year when our school will be one hundred years old.",
+      "We'd like every class to add something. Think about a moment when you felt proud, or a day when something changed for you. Write about it on one page. You can also add a photo or a small object, but no food and no batteries, please.",
+      "Last week Year 6 chose their items: a bus ticket from the morning when the new library opened, and a programme from the evening when they performed their first play.",
+      "Please give your envelope to your teacher by 25 May. As soon as we have everything, we'll check it and pack it into a metal box. In the meantime, the caretaker is preparing a safe place under the big tree.",
+      "One day, when you're adults, you can come back and open it. We hope you'll remember the afternoon when we closed the lid together!",
+      "The Head Teacher"
+    ],
+    "glossary": [
+      [
+        "bury",
+        "enterrar"
+      ],
+      [
+        "proud",
+        "orgulloso/a"
+      ],
+      [
+        "envelope",
+        "sobre"
+      ],
+      [
+        "caretaker",
+        "conserje, encargado de mantenimiento"
+      ],
+      [
+        "lid",
+        "tapa"
+      ],
+      [
+        "In the meantime",
+        "mientras tanto"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Where is the school going to put the time capsule?",
+        "options": [
+          "In the new library",
+          "In the school garden",
+          "In a classroom",
+          "In the city museum"
+        ],
+        "answer": 1,
+        "explain_es": "El texto dice: 'bury a time capsule in the school garden'."
+      },
+      {
+        "type": "mc",
+        "q": "What is special about the year 2047?",
+        "options": [
+          "The school will move to Cardiff",
+          "The new library will open",
+          "The school will be a hundred years old",
+          "Year 6 students will leave school"
+        ],
+        "answer": 2,
+        "explain_es": "El texto dice: '2047, the year when our school will be one hundred years old'."
+      },
+      {
+        "type": "tf",
+        "q": "Students can put a small sandwich in the capsule.",
+        "answer": "F",
+        "explain_es": "El texto dice: 'no food and no batteries, please'."
+      },
+      {
+        "type": "gap",
+        "q": "Students must give the envelope to their teacher by 25 ____.",
+        "answer": "May",
+        "explain_es": "El texto dice: 'by 25 May'."
+      },
+      {
+        "type": "mc",
+        "q": "'A bus ticket from the morning when the new library opened.' When is the ticket from?",
+        "options": [
+          "The day of the library's opening",
+          "The day the capsule is buried",
+          "The year the school started",
+          "The day the box was closed"
+        ],
+        "answer": 0,
+        "explain_es": "La frase con 'when' indica que el billete es de la mañana de la inauguración de la biblioteca."
+      },
+      {
+        "type": "tf",
+        "q": "The box will be made of metal.",
+        "answer": "T",
+        "explain_es": "El texto dice: 'pack it into a metal box'."
+      }
+    ],
+    "unit": 8,
+    "grammar": [
+      0
+    ],
+    "ev": [
+      "the year when our school will be one hundred years old",
+      "Think about a moment when you felt proud",
+      "from the morning when the new library opened"
+    ]
+  },
+  {
+    "id": "r41-a2-weekend-choices-forum",
+    "title": "The Hobby I Nearly Quit",
+    "level": "A2",
+    "genre": "forum",
+    "topic": "Hobbies and reasons",
+    "focus": "Clauses with because",
+    "emoji": "🎻",
+    "words": 172,
+    "paragraphs": [
+      "TOPIC: Have you ever nearly stopped a hobby? Tell us why you stayed.",
+      "Anika (Pune): I started violin because my grandfather played it. Last year I was fed up with it because I practised the same song every day. I nearly gave up. Then my teacher let me choose a film song, and now I enjoy it again.",
+      "Marek (Kraków): I'm into climbing because it's never boring. I don't love the cold, but I don't mind it because the view at the top is amazing.",
+      "Yusuf (Izmir): I can't stand running because my knees hurt. Because of that, I changed to swimming. I prefer it because I can think quietly in the water. My friends say it looks boring, but they're wrong.",
+      "Grace (Nairobi): I wanted to stop dancing because of my exams. In the end, I stayed because dancing helps me relax. One hour a week is worth it.",
+      "Moderator: Great answers! It seems people don't usually continue because a hobby is easy. They continue because they have a good reason."
+    ],
+    "glossary": [
+      [
+        "fed up with",
+        "harto de"
+      ],
+      [
+        "gave up",
+        "me rendí, lo dejé"
+      ],
+      [
+        "climbing",
+        "escalada"
+      ],
+      [
+        "knees",
+        "rodillas"
+      ],
+      [
+        "relax",
+        "relajarse"
+      ],
+      [
+        "worth it",
+        "vale la pena"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Why did Anika start the violin?",
+        "options": [
+          "Because she liked films",
+          "Because her teacher asked her",
+          "Because her grandfather played it",
+          "Because her friends played it"
+        ],
+        "answer": 2,
+        "explain_es": "Anika escribe: 'I started violin because my grandfather played it'."
+      },
+      {
+        "type": "mc",
+        "q": "Why doesn't Marek mind the cold?",
+        "options": [
+          "Because the view is amazing",
+          "Because climbing is very easy",
+          "Because he wears warm clothes",
+          "Because he loves cold weather"
+        ],
+        "answer": 0,
+        "explain_es": "Marek escribe: 'I don't mind it because the view at the top is amazing'."
+      },
+      {
+        "type": "tf",
+        "q": "Yusuf changed to swimming because his knees hurt when he ran.",
+        "answer": "T",
+        "explain_es": "Yusuf escribe: 'my knees hurt. Because of that, I changed to swimming'."
+      },
+      {
+        "type": "gap",
+        "q": "Grace wanted to stop dancing because of her ____.",
+        "answer": "exams",
+        "accept": [
+          "exam"
+        ],
+        "explain_es": "Grace escribe: 'because of my exams'."
+      },
+      {
+        "type": "mc",
+        "q": "What helped Anika enjoy the violin again?",
+        "options": [
+          "A new violin",
+          "A new teacher",
+          "A long holiday",
+          "Choosing a film song"
+        ],
+        "answer": 3,
+        "explain_es": "Anika escribe: 'my teacher let me choose a film song, and now I enjoy it again'."
+      },
+      {
+        "type": "tf",
+        "q": "Grace stopped dancing in the end.",
+        "answer": "F",
+        "explain_es": "Grace escribe: 'In the end, I stayed'."
+      }
+    ],
+    "unit": 10,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "I started violin because my grandfather played it.",
+      "I don't mind it because the view at the top is amazing.",
+      "I can't stand running because my knees hurt."
+    ]
+  },
+  {
+    "id": "r41-a2-robotics-club-nominations",
+    "title": "Stars of the Robotics Club",
+    "level": "A2",
+    "genre": "newsletter",
+    "topic": "School clubs",
+    "focus": "Relative pronouns who, that and which",
+    "emoji": "🤖",
+    "words": 181,
+    "paragraphs": [
+      "Every June, our robotics club in Santiago thanks the people who make it special. Here are this year's stars.",
+      "Valentina is the member who is always in charge of the batteries. She's extremely reliable: she brings a box that has every size. Without her, our robots would never move.",
+      "Joaquín is the student that fixed our broken camera. The repair was exhausting, and it took three afternoons, but he didn't complain. His work was really impressive.",
+      "Some things weren't perfect. We had a new controller, which was very confusing. The instructions were in a language that nobody could read, so we were confused for a week.",
+      "The person who helped us was Mrs Fuentes, a relative of one member. She is an engineer whose patience seems endless. She showed us a simple trick that solved the problem.",
+      "Our last thank-you goes to Benja. He makes noises that are a bit annoying, but he also tells jokes which keep everybody awake during long meetings. We were disappointed when we lost the city final, and he was the one who made us laugh."
+    ],
+    "glossary": [
+      [
+        "in charge of",
+        "encargada de"
+      ],
+      [
+        "reliable",
+        "de fiar, responsable"
+      ],
+      [
+        "repair",
+        "reparación"
+      ],
+      [
+        "controller",
+        "mando, control"
+      ],
+      [
+        "endless",
+        "infinita"
+      ],
+      [
+        "trick",
+        "truco"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What is Valentina responsible for?",
+        "options": [
+          "The camera",
+          "The controller",
+          "The batteries",
+          "The jokes"
+        ],
+        "answer": 2,
+        "explain_es": "El texto dice: 'always in charge of the batteries'."
+      },
+      {
+        "type": "mc",
+        "q": "'We had a new controller, which was very confusing.' What was confusing?",
+        "options": [
+          "The controller",
+          "The club",
+          "The camera",
+          "The repair"
+        ],
+        "answer": 0,
+        "explain_es": "'which' se refiere a 'a new controller'."
+      },
+      {
+        "type": "tf",
+        "q": "Joaquín fixed the camera in one afternoon.",
+        "answer": "F",
+        "explain_es": "El texto dice: 'it took three afternoons'."
+      },
+      {
+        "type": "gap",
+        "q": "Mrs Fuentes is an ____.",
+        "answer": "engineer",
+        "explain_es": "El texto dice: 'She is an engineer'."
+      },
+      {
+        "type": "mc",
+        "q": "Who made the club laugh after the city final?",
+        "options": [
+          "Joaquín",
+          "Mrs Fuentes",
+          "Valentina",
+          "Benja"
+        ],
+        "answer": 3,
+        "explain_es": "El texto dice sobre Benja: 'he was the one who made us laugh'."
+      },
+      {
+        "type": "tf",
+        "q": "The club lost the city final.",
+        "answer": "T",
+        "explain_es": "El texto dice: 'when we lost the city final'."
+      }
+    ],
+    "unit": 13,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "thanks the people who make it special",
+      "she brings a box that has every size",
+      "We had a new controller, which was very confusing."
+    ]
+  },
+  {
+    "id": "r41-a2-island-thought-experiment",
+    "title": "One Week Without Screens",
+    "level": "A2",
+    "genre": "article",
+    "topic": "Imaginary situations",
+    "focus": "Second conditional",
+    "emoji": "🏝️",
+    "words": 179,
+    "paragraphs": [
+      "Our class in Valletta had a hypothetical question this month: what would you do if all screens stopped working for a week? Here are some answers.",
+      "'If my phone didn't work, I'd visit my friends instead of sending messages,' said Luca. 'It would be strange at first, but I think it would be worth it.'",
+      "Maria was not so sure. 'If I couldn't use the internet, I wouldn't know how to do my homework,' she said. Her classmate Karl had an idea. 'In your shoes, I would go to the library. If you asked the librarian, she would find you the right books.'",
+      "Our teacher asked a harder question. What would happen to a shop if the card machine didn't work? Sara's father has a bakery, so she knew. 'If people had no cash, he would write their names in a notebook,' she said. 'He would trust them.'",
+      "We haven't tried the experiment yet. Some students say they would turn down the chance. Would you? If you tried it, you might learn a useful lesson about your own habits."
+    ],
+    "glossary": [
+      [
+        "hypothetical",
+        "hipotético"
+      ],
+      [
+        "screens",
+        "pantallas"
+      ],
+      [
+        "cash",
+        "efectivo"
+      ],
+      [
+        "trust",
+        "confiar"
+      ],
+      [
+        "turn down",
+        "rechazar"
+      ],
+      [
+        "habits",
+        "hábitos"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What is this article about?",
+        "options": [
+          "A week when screens broke",
+          "An imaginary week without screens",
+          "A new rule about phones",
+          "A trip to a bakery"
+        ],
+        "answer": 1,
+        "explain_es": "El texto dice: 'a hypothetical question' y 'what would you do if...'."
+      },
+      {
+        "type": "mc",
+        "q": "'If my phone didn't work, I'd visit my friends.' What does this tell us about Luca?",
+        "options": [
+          "His phone is working now",
+          "His phone broke last week",
+          "He visited friends yesterday",
+          "He doesn't have a phone"
+        ],
+        "answer": 0,
+        "explain_es": "El segundo condicional describe una situación imaginaria: ahora el teléfono sí funciona."
+      },
+      {
+        "type": "tf",
+        "q": "Karl suggests going to the library.",
+        "answer": "T",
+        "explain_es": "Karl dice: 'In your shoes, I would go to the library'."
+      },
+      {
+        "type": "gap",
+        "q": "Sara's father has a ____.",
+        "answer": "bakery",
+        "explain_es": "El texto dice: 'Sara's father has a bakery'."
+      },
+      {
+        "type": "mc",
+        "q": "If customers had no cash, what would Sara's father do?",
+        "options": [
+          "Close the bakery",
+          "Give the bread away",
+          "Write their names down",
+          "Send them to a bank"
+        ],
+        "answer": 2,
+        "explain_es": "Sara dice: 'he would write their names in a notebook'."
+      },
+      {
+        "type": "tf",
+        "q": "The class has already tried a week without screens.",
+        "answer": "F",
+        "explain_es": "El texto dice: 'We haven't tried the experiment yet'."
+      }
+    ],
+    "unit": 15,
+    "grammar": [
+      0
+    ],
+    "ev": [
+      "If my phone didn't work, I'd visit my friends",
+      "If I couldn't use the internet, I wouldn't know how to do my homework",
+      "If you asked the librarian, she would find you the right books."
+    ]
+  },
+  {
+    "id": "r41-a2-cake-competition-diary",
+    "title": "What I Should Have Done",
+    "level": "A2",
+    "genre": "diary",
+    "topic": "Learning from mistakes",
+    "focus": "Should have and would have",
+    "emoji": "🎂",
+    "words": 176,
+    "paragraphs": [
+      "Saturday night. The baking competition in Dunedin is over, and my cake didn't win. In fact, it didn't even stand up.",
+      "In hindsight, I should have practised the recipe first. Mum warned me on Monday, but I didn't listen. I should have listened to her!",
+      "I also started far too late. I put the cake in the oven at ten, and the competition began at eleven. A sensible person would have started at eight. Then the cake would have cooled down, and the cream wouldn't have melted.",
+      "My brother says I shouldn't have carried it on my bike. He's right, but I don't want to blame the bike. I could have asked Dad for a lift. He would have driven me.",
+      "There is one thing I don't regret: I entered. My friend Ana turned down the chance because she was nervous. I think she would have done really well.",
+      "Lesson for next year: read the whole recipe, start early and ask for help. Otherwise, I'll be eating another flat cake for dinner. It tasted great, though."
+    ],
+    "glossary": [
+      [
+        "In hindsight",
+        "viéndolo en retrospectiva"
+      ],
+      [
+        "warned",
+        "advirtió"
+      ],
+      [
+        "sensible",
+        "sensato"
+      ],
+      [
+        "melted",
+        "derretido"
+      ],
+      [
+        "lift",
+        "aventón, que lo lleven en coche"
+      ],
+      [
+        "flat",
+        "aplastado, plano"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What happened to the writer's cake?",
+        "options": [
+          "It won a small prize",
+          "It didn't stand up",
+          "Ana ate it",
+          "It was never baked"
+        ],
+        "answer": 1,
+        "explain_es": "El texto dice: 'it didn't even stand up'."
+      },
+      {
+        "type": "mc",
+        "q": "'I should have practised the recipe first.' What does this mean?",
+        "options": [
+          "The writer practised it many times",
+          "The writer is going to practise it now",
+          "The writer didn't practise, and regrets it",
+          "The writer didn't need to practise it"
+        ],
+        "answer": 2,
+        "explain_es": "'Should have + participio' expresa arrepentimiento por algo que no se hizo."
+      },
+      {
+        "type": "tf",
+        "q": "The writer went to the competition by car.",
+        "answer": "F",
+        "explain_es": "La llevó en bici: 'I shouldn't have carried it on my bike'."
+      },
+      {
+        "type": "gap",
+        "q": "The competition began at ____.",
+        "answer": "eleven",
+        "accept": [
+          "11",
+          "11:00",
+          "eleven o'clock"
+        ],
+        "explain_es": "El texto dice: 'the competition began at eleven'."
+      },
+      {
+        "type": "mc",
+        "q": "Why didn't Ana enter the competition?",
+        "options": [
+          "She was nervous",
+          "She was ill",
+          "She had no recipe",
+          "She started too late"
+        ],
+        "answer": 0,
+        "explain_es": "El texto dice: 'Ana turned down the chance because she was nervous'."
+      },
+      {
+        "type": "tf",
+        "q": "The writer doesn't regret entering the competition.",
+        "answer": "T",
+        "explain_es": "El texto dice: 'There is one thing I don't regret: I entered'."
+      }
+    ],
+    "unit": 15,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "I should have practised the recipe first.",
+      "A sensible person would have started at eight.",
+      "I shouldn't have carried it on my bike."
+    ]
+  },
+  {
+    "id": "r41-a2-mayor-visit-school-news",
+    "title": "What the Mayor Told Us",
+    "level": "A2",
+    "genre": "news report",
+    "topic": "Local decisions",
+    "focus": "Reported speech: statements",
+    "emoji": "🏛️",
+    "words": 179,
+    "paragraphs": [
+      "On Tuesday, the mayor of our town visited Hillside School to answer questions about the old swimming pool. It has been closed since last summer.",
+      "A Year 8 student, Femi, asked why. The mayor said that the roof was broken. She explained that the repair was very expensive. She also admitted that the town had waited too long.",
+      "Some families had complained about the long bus journey to the next pool. The mayor said she understood. In other words, she didn't disagree with them.",
+      "Then came the good news. She told us that workers would start in March. She promised that the pool would open again before the summer holidays. Our sports teacher pointed out that the changing rooms were old too. The mayor said she didn't know that, and she wrote it down.",
+      "After the visit, Femi mentioned that he was still a bit worried. 'Apparently, the money isn't all there yet,' he said. The head teacher reminded us that the town council had to vote first. She told everyone that she would share the result next month."
+    ],
+    "glossary": [
+      [
+        "mayor",
+        "alcalde, alcaldesa"
+      ],
+      [
+        "roof",
+        "techo"
+      ],
+      [
+        "complained",
+        "se habían quejado"
+      ],
+      [
+        "pointed out",
+        "señaló"
+      ],
+      [
+        "town council",
+        "concejo municipal"
+      ],
+      [
+        "vote",
+        "votar"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Why is the pool closed?",
+        "options": [
+          "The water is too cold",
+          "There are no teachers",
+          "The roof is broken",
+          "The bus doesn't stop there"
+        ],
+        "answer": 2,
+        "explain_es": "El texto dice: 'The mayor said that the roof was broken'."
+      },
+      {
+        "type": "mc",
+        "q": "'She told us that workers would start in March.' What were the mayor's words?",
+        "options": [
+          "\"Workers will start in March.\"",
+          "\"Workers started in March.\"",
+          "\"Workers, start in March!\"",
+          "\"Workers would not start in March.\""
+        ],
+        "answer": 0,
+        "explain_es": "En estilo indirecto 'will' pasa a 'would'."
+      },
+      {
+        "type": "tf",
+        "q": "The mayor already knew that the changing rooms were old.",
+        "answer": "F",
+        "explain_es": "El texto dice: 'The mayor said she didn't know that'."
+      },
+      {
+        "type": "gap",
+        "q": "The mayor promised that the pool would open before the summer ____.",
+        "answer": "holidays",
+        "accept": [
+          "holiday",
+          "vacation"
+        ],
+        "explain_es": "El texto dice: 'before the summer holidays'."
+      },
+      {
+        "type": "mc",
+        "q": "What must happen before the work is certain?",
+        "options": [
+          "Families must pay",
+          "The council must vote",
+          "Femi must write a letter",
+          "The school must move"
+        ],
+        "answer": 1,
+        "explain_es": "El texto dice: 'the town council had to vote first'."
+      },
+      {
+        "type": "tf",
+        "q": "Femi was still a bit worried after the visit.",
+        "answer": "T",
+        "explain_es": "El texto dice: 'Femi mentioned that he was still a bit worried'."
+      }
+    ],
+    "unit": 16,
+    "grammar": [
+      0
+    ],
+    "ev": [
+      "The mayor said that the roof was broken.",
+      "She explained that the repair was very expensive.",
+      "She told us that workers would start in March."
+    ]
+  },
+  {
+    "id": "r41-a2-film-set-extra-blog",
+    "title": "My Day as a Film Extra",
+    "level": "A2",
+    "genre": "blog",
+    "topic": "Unusual experiences",
+    "focus": "Reported speech: requests and commands",
+    "emoji": "🎬",
+    "words": 184,
+    "paragraphs": [
+      "Last Saturday I was an extra in a film that was made in the old streets of Valparaíso. I thought it would be glamorous. It was mostly waiting!",
+      "At seven, a woman with a radio asked us to put our phones away. Then she told us not to look at the camera. 'Not even once,' she insisted.",
+      "A man from the costume team asked me to take off my red jacket and gave me a brown one. I complained that it was too big, but he told me to stop worrying.",
+      "In the first scene, the director asked us to walk slowly past a fruit stall. I was hungry, so I picked up an apple. He shouted at me to put it down: it was made of plastic.",
+      "Later, my mum, who was watching, reminded me to drink some water. An assistant asked her to stand behind the yellow tape. She refused to move at first, but then she apologised.",
+      "At six o'clock, they told us to go home. The director asked me to come back next week. Apparently, I'm very good at walking!"
+    ],
+    "glossary": [
+      [
+        "extra",
+        "figurante, extra"
+      ],
+      [
+        "costume",
+        "vestuario"
+      ],
+      [
+        "stall",
+        "puesto de mercado"
+      ],
+      [
+        "shouted",
+        "gritó"
+      ],
+      [
+        "tape",
+        "cinta"
+      ],
+      [
+        "apologised",
+        "pidió disculpas"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "How did the writer spend most of the day?",
+        "options": [
+          "Waiting",
+          "Running",
+          "Acting with stars",
+          "Filming with a camera"
+        ],
+        "answer": 0,
+        "explain_es": "El texto dice: 'It was mostly waiting!'."
+      },
+      {
+        "type": "mc",
+        "q": "'She told us not to look at the camera.' What did the woman say?",
+        "options": [
+          "\"Did you look at the camera?\"",
+          "\"You can look at the camera.\"",
+          "\"Don't look at the camera.\"",
+          "\"I'm not looking at the camera.\""
+        ],
+        "answer": 2,
+        "explain_es": "'Told us not to + verbo' transmite una orden negativa: 'Don't look'."
+      },
+      {
+        "type": "tf",
+        "q": "The writer wore a red jacket in the scene.",
+        "answer": "F",
+        "explain_es": "Le pidieron quitarse la chaqueta roja y le dieron una marrón."
+      },
+      {
+        "type": "gap",
+        "q": "The apple was made of ____.",
+        "answer": "plastic",
+        "explain_es": "El texto dice: 'it was made of plastic'."
+      },
+      {
+        "type": "mc",
+        "q": "What did the writer's mum remind the writer to do?",
+        "options": [
+          "To go home early",
+          "To drink some water",
+          "To stand behind the tape",
+          "To put away the phone"
+        ],
+        "answer": 1,
+        "explain_es": "El texto dice: 'reminded me to drink some water'."
+      },
+      {
+        "type": "tf",
+        "q": "The director wants the writer to return.",
+        "answer": "T",
+        "explain_es": "El texto dice: 'The director asked me to come back next week'."
+      }
+    ],
+    "unit": 16,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "asked us to put our phones away",
+      "she told us not to look at the camera",
+      "the director asked us to walk slowly past a fruit stall"
+    ]
+  }
+]

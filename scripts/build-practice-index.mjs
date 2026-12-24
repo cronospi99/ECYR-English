@@ -43,7 +43,7 @@ export function buildIndex() {
       ...(x.advisory ? { adult: true } : {}),
       unit: Number(g.unit.split('-')[1]),
       grammar: g.grammar,
-      ...(g.weak ? { weak: true } : {}),
+      ...(g.own ? { own: g.own } : {}),
       src: t.src,
       file: t.file.replace(/\.json$/, ''),
     });

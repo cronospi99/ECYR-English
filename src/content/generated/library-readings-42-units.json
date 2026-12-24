@@ -1,0 +1,1255 @@
+[
+  {
+    "id": "r8-b1-library-building-works",
+    "title": "Noise at the Library: What We're Doing and Why",
+    "level": "B1",
+    "genre": "email",
+    "topic": "Public services",
+    "focus": "Infinitive clauses of purpose",
+    "emoji": "📚",
+    "words": 295,
+    "unit": 7,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "a local company has been hired to carry out repairs",
+      "in order to finish the noisiest jobs before most readers arrive",
+      "a ramp is being built to make the front entrance easier for wheelchair users"
+    ],
+    "paragraphs": [
+      "Dear members,",
+      "As you may have noticed, work at Alvera Town Library is now under way. We are writing to explain what is happening and why, so that nobody gets a surprise on Monday morning.",
+      "The main problem is the roof. Last November, heavy rain came through it and damaged more than two hundred books. To prevent this from happening again, a local company has been hired to carry out repairs. The builders will start at eight o'clock in order to finish the noisiest jobs before most readers arrive.",
+      "As a result of the work, the reading room will be closed until the end of March. We have moved the study tables to the ground floor, next to the children's corner. It is a small space, so please don't leave bags on chairs. If you need a quiet place to study, the music school across the square has kindly offered us a classroom in the afternoons.",
+      "We have also decided to use this time to make other improvements. New windows will be fitted to save energy, and a ramp is being built to make the front entrance easier for wheelchair users. Thanks to a grant from the regional government, none of this will affect your membership fee.",
+      "One more thing: the book return box is still open, so there is no need to keep books at home. Late fees will not be charged during the first two weeks of the work, since we know that some of you may find it difficult to get here.",
+      "We would love to hear your ideas. To send a suggestion, just write it on one of the yellow cards at the front desk. All ideas will be read at our meeting in April.",
+      "Best wishes,",
+      "Marta Silva, Head Librarian"
+    ],
+    "glossary": [
+      [
+        "roof",
+        "techo, tejado"
+      ],
+      [
+        "ground floor",
+        "planta baja (primer piso)"
+      ],
+      [
+        "fitted",
+        "instaladas"
+      ],
+      [
+        "ramp",
+        "rampa"
+      ],
+      [
+        "grant",
+        "subvención"
+      ],
+      [
+        "fee",
+        "cuota"
+      ],
+      [
+        "front desk",
+        "recepción, mostrador"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "Rain damaged some of the library's books last November.",
+        "answer": "T",
+        "explain_es": "El texto dice: 'heavy rain came through it and damaged more than two hundred books'."
+      },
+      {
+        "type": "tf",
+        "q": "Members will have to pay more because of the improvements.",
+        "answer": "F",
+        "explain_es": "El texto dice: 'none of this will affect your membership fee'."
+      },
+      {
+        "type": "mc",
+        "q": "Why will the builders start at eight o'clock?",
+        "options": [
+          "To get the loudest work done early",
+          "To let readers watch them working",
+          "To save money on the electricity",
+          "To avoid the rain in the afternoon"
+        ],
+        "answer": 0,
+        "explain_es": "Empiezan temprano 'in order to finish the noisiest jobs before most readers arrive'."
+      },
+      {
+        "type": "mc",
+        "q": "Where can members find a quiet place to study in the afternoons?",
+        "options": [
+          "In the closed reading room",
+          "Next to the children's corner",
+          "In a classroom at a music school",
+          "At the front desk of the library"
+        ],
+        "answer": 2,
+        "explain_es": "El texto dice: 'the music school across the square has kindly offered us a classroom in the afternoons'."
+      },
+      {
+        "type": "mc",
+        "q": "What is the ramp for?",
+        "options": [
+          "To carry the damaged books away",
+          "To help people in wheelchairs get in",
+          "To keep the rain out of the building",
+          "To give the builders access to the roof"
+        ],
+        "answer": 1,
+        "explain_es": "La frase con infinitivo explica la finalidad: 'to make the front entrance easier for wheelchair users'."
+      },
+      {
+        "type": "gap",
+        "q": "Ideas should be written on one of the ____ cards.",
+        "answer": "yellow",
+        "accept": [],
+        "explain_es": "El texto dice: 'write it on one of the yellow cards at the front desk'."
+      },
+      {
+        "type": "vocab",
+        "q": "If work is 'under way', it…",
+        "options": [
+          "has been cancelled",
+          "is still being planned",
+          "has just been finished",
+          "has started and is going on"
+        ],
+        "answer": 3,
+        "explain_es": "'To be under way' = estar en marcha."
+      }
+    ]
+  },
+  {
+    "id": "r8-b1-turtle-night-walks",
+    "title": "Night Visitors at Tamarind Cove",
+    "level": "B1",
+    "genre": "information leaflet",
+    "topic": "Wildlife protection",
+    "focus": "Infinitive clauses of purpose; cause and result",
+    "emoji": "🐢",
+    "words": 275,
+    "unit": 7,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "will be on the beach every night to protect them",
+      "Volunteers walk along the sand to look for new nests",
+      "in order to keep the group quiet"
+    ],
+    "paragraphs": [
+      "Every summer, sea turtles come out of the water at Tamarind Cove to lay their eggs in the warm sand. For the next three months, a team of local volunteers will be on the beach every night to protect them. If you are visiting, please read this before you go down to the sea.",
+      "Baby turtles usually leave the nest at night and walk towards the brightest thing they can see. In the past, this was the moon shining on the water. Today, it is often a hotel or a car park. As a result of all these lights, many young turtles walk the wrong way and never reach the sea.",
+      "A project to solve the problem is now under way. Hotels near the beach have agreed to switch off their outside lamps after nine o'clock. Volunteers walk along the sand to look for new nests, and they put small fences around them to stop dogs from digging. A university team is also carrying out a study to find out how many eggs hatch.",
+      "You can help, too. Please use a red torch, because white light is more likely to confuse the animals. Stay at least ten metres away from a turtle, and never touch one to take a photo. Take your rubbish home with you, since turtles may mistake plastic bags for food.",
+      "The results so far are encouraging. Last year, thanks to the volunteers, more than three thousand babies reached the water. To join a guided night walk, sign up at the beach café before five in the afternoon. Each walk is limited to twelve people in order to keep the group quiet."
+    ],
+    "glossary": [
+      [
+        "lay their eggs",
+        "poner sus huevos"
+      ],
+      [
+        "nest",
+        "nido"
+      ],
+      [
+        "fences",
+        "cercas, vallas"
+      ],
+      [
+        "hatch",
+        "eclosionar, salir del huevo"
+      ],
+      [
+        "torch",
+        "linterna"
+      ],
+      [
+        "rubbish",
+        "basura"
+      ],
+      [
+        "sign up",
+        "inscribirse"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "Some hotels have promised to turn off their outdoor lights at night.",
+        "answer": "T",
+        "explain_es": "El texto dice: 'Hotels near the beach have agreed to switch off their outside lamps after nine o'clock'."
+      },
+      {
+        "type": "tf",
+        "q": "Visitors may touch a turtle if they only want a photo.",
+        "answer": "F",
+        "explain_es": "El texto dice: 'never touch one to take a photo'."
+      },
+      {
+        "type": "mc",
+        "q": "Why do many baby turtles go the wrong way?",
+        "options": [
+          "The sand on the beach is too warm",
+          "Dogs chase them away from the water",
+          "Lights from buildings confuse them",
+          "The moon no longer shines on the sea"
+        ],
+        "answer": 2,
+        "explain_es": "El texto dice: 'As a result of all these lights, many young turtles walk the wrong way'."
+      },
+      {
+        "type": "mc",
+        "q": "Why do volunteers put fences around the nests?",
+        "options": [
+          "So that dogs can't dig them up",
+          "So that tourists can count the eggs",
+          "So that the babies can't get out",
+          "So that the sand stays warm at night"
+        ],
+        "answer": 0,
+        "explain_es": "La finalidad se expresa con infinitivo: 'to stop dogs from digging'."
+      },
+      {
+        "type": "mc",
+        "q": "What is the university team trying to discover?",
+        "options": [
+          "How long adult turtles usually live",
+          "Which hotels use the most lamps",
+          "Where the turtles go after summer",
+          "How many of the eggs open successfully"
+        ],
+        "answer": 3,
+        "explain_es": "El texto dice que hacen un estudio 'to find out how many eggs hatch'."
+      },
+      {
+        "type": "gap",
+        "q": "Visitors should use a ____ torch.",
+        "answer": "red",
+        "accept": [],
+        "explain_es": "El texto dice: 'Please use a red torch'."
+      },
+      {
+        "type": "vocab",
+        "q": "'To carry out a study' means to…",
+        "options": [
+          "pay for it",
+          "do it",
+          "cancel it",
+          "read it"
+        ],
+        "answer": 1,
+        "explain_es": "'To carry out' = llevar a cabo, realizar."
+      }
+    ]
+  },
+  {
+    "id": "r8-b1-forum-cooking-or-robotics",
+    "title": "Cooking or Robotics? Help Me Choose",
+    "level": "B1",
+    "genre": "online forum",
+    "topic": "Choices and family",
+    "focus": "Would rather and would prefer",
+    "emoji": "🍳",
+    "words": 279,
+    "unit": 8,
+    "grammar": [
+      0
+    ],
+    "ev": [
+      "Honestly, I'd rather learn to cook.",
+      "My parents would prefer me to choose robotics",
+      "He said he'd rather I was happy and busy"
+    ],
+    "paragraphs": [
+      "Nikhil, Monday: I need some advice, please. Our school is starting two new after-school clubs, cooking and robotics, and we can only join one. My parents would prefer me to choose robotics because they think it looks good on a university application. Honestly, I'd rather learn to cook. I'm really keen on food, but I don't want to disappoint them. What would you do?",
+      "Farah: I had the same problem last year with art and maths. My dad wanted me to do extra maths, but I preferred art. In the end, I asked him to sit down and I explained my reasons calmly. He said he'd rather I was happy and busy than bored in a class I hated. Talk to your parents before you decide.",
+      "Kenji: Would you rather cook for fun or as a job one day? That's the question. If it's just for fun, you can learn at home at the weekend and join robotics at school. Robotics is worth trying, and you may enjoy it more than you expect.",
+      "Nikhil: I'd like to be a chef, actually. I haven't told anyone at home yet because my uncle had a restaurant that closed, and Mum still worries about it. I'd prefer not to start an argument.",
+      "Farah: Then show them that you're serious. Offer to cook dinner every Friday for a month, and keep a notebook with your recipes and what they cost. Your mum would probably rather see a plan than hear about a dream. And if the club isn't what you hoped, you can always change after the first term.",
+      "Nikhil: That's a great idea. I'm going to start this Friday with vegetable curry."
+    ],
+    "glossary": [
+      [
+        "after-school clubs",
+        "clubes extraescolares"
+      ],
+      [
+        "application",
+        "solicitud"
+      ],
+      [
+        "disappoint",
+        "decepcionar"
+      ],
+      [
+        "calmly",
+        "con calma"
+      ],
+      [
+        "chef",
+        "cocinero/a profesional"
+      ],
+      [
+        "recipes",
+        "recetas"
+      ],
+      [
+        "term",
+        "trimestre"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "Students at Nikhil's school are allowed to join both new clubs.",
+        "answer": "F",
+        "explain_es": "El texto dice: 'we can only join one'."
+      },
+      {
+        "type": "tf",
+        "q": "Farah chose a subject last year that was different from her dad's idea.",
+        "answer": "T",
+        "explain_es": "Su padre quería matemáticas, pero ella dice: 'I preferred art'."
+      },
+      {
+        "type": "mc",
+        "q": "'My parents would prefer me to choose robotics' means that his parents…",
+        "options": [
+          "have already signed him up for robotics",
+          "want robotics to be his choice",
+          "think that he likes robotics more",
+          "will not let him join any other club"
+        ],
+        "answer": 1,
+        "explain_es": "'Would prefer me to' expresa una preferencia de los padres, no una decisión tomada."
+      },
+      {
+        "type": "mc",
+        "q": "Why hasn't Nikhil told his family that he wants to be a chef?",
+        "options": [
+          "His uncle has asked him to keep it a secret",
+          "He isn't sure that he really likes cooking",
+          "His mum is still worried because of a restaurant",
+          "His dad has already chosen a job for him"
+        ],
+        "answer": 2,
+        "explain_es": "El texto dice: 'my uncle had a restaurant that closed, and Mum still worries about it'."
+      },
+      {
+        "type": "mc",
+        "q": "What does Farah suggest that Nikhil should do?",
+        "options": [
+          "Show his parents that he has a real plan",
+          "Join robotics and forget about cooking",
+          "Wait until next year to talk to his family",
+          "Ask his uncle to speak to his mother"
+        ],
+        "answer": 0,
+        "explain_es": "Farah propone cocinar cada viernes y anotar recetas y costes: 'Then show them that you're serious'."
+      },
+      {
+        "type": "gap",
+        "q": "Nikhil is going to start by cooking a vegetable ____.",
+        "answer": "curry",
+        "accept": [],
+        "explain_es": "El texto dice: 'this Friday with vegetable curry'."
+      },
+      {
+        "type": "vocab",
+        "q": "If you are 'keen on' food, you…",
+        "options": [
+          "are worried about it",
+          "know nothing about it",
+          "are tired of it",
+          "are very interested in it"
+        ],
+        "answer": 3,
+        "explain_es": "'To be keen on' = tener mucho interés en algo."
+      }
+    ]
+  },
+  {
+    "id": "r8-b1-food-waste-challenge",
+    "title": "Four Kilos in the Bin: Our Kitchen Challenge",
+    "level": "B1",
+    "genre": "blog",
+    "topic": "Reducing food waste",
+    "focus": "By + gerund to describe methods",
+    "emoji": "🥕",
+    "words": 271,
+    "unit": 8,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "By shopping with a list, we stopped buying things we already had.",
+      "by looking for green stickers before cooking",
+      "You can rescue tired vegetables by turning them into soup"
+    ],
+    "paragraphs": [
+      "In March, my family decided to find out how much food we threw away. We weighed everything for one week, and the result was shocking: almost four kilos. My mum, who hates wasting money, said we had to cut down on it. Here is how we did it.",
+      "First, we saved a lot simply by planning. Every Sunday evening, we sit at the table and choose five dinners. Then my brother Sam checks the cupboards and writes a short list. By shopping with a list, we stopped buying things we already had. Before that, we once had six jars of tomato sauce!",
+      "Second, we reorganised the fridge. Dad moved the oldest food to the front and put a green sticker on anything that had to be eaten soon. It sounds silly, but by looking for green stickers before cooking, we now use things that we used to forget at the back.",
+      "The third method was my idea. You can rescue tired vegetables by turning them into soup, and brown bananas are perfect for pancakes. I found most of these recipes by asking my grandmother, who never throws anything away.",
+      "Not everything worked. We tried growing our own lettuce, but the snails ate it before we could. And Sam still takes more rice than he can finish, although he is gradually getting better.",
+      "Last week we weighed the bin again: under one kilo. Was it worth it? Definitely. We spend less, we cook together more often and the kitchen smells much better. If you'd like to try, begin by writing down what you throw away for seven days. You may be surprised."
+    ],
+    "glossary": [
+      [
+        "weighed",
+        "pesamos"
+      ],
+      [
+        "cupboards",
+        "armarios de cocina, alacenas"
+      ],
+      [
+        "jars",
+        "frascos"
+      ],
+      [
+        "sticker",
+        "etiqueta adhesiva, pegatina"
+      ],
+      [
+        "rescue",
+        "rescatar, aprovechar"
+      ],
+      [
+        "snails",
+        "caracoles"
+      ],
+      [
+        "bin",
+        "cubo de basura"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "The family chooses its dinners before going shopping.",
+        "answer": "T",
+        "explain_es": "El domingo eligen cinco cenas y después hacen la lista: 'choose five dinners'."
+      },
+      {
+        "type": "tf",
+        "q": "The lettuce that the family grew was delicious.",
+        "answer": "F",
+        "explain_es": "El texto dice: 'the snails ate it before we could'."
+      },
+      {
+        "type": "mc",
+        "q": "How did the family stop buying things they already had?",
+        "options": [
+          "By going to a different shop",
+          "By taking a list to the shop",
+          "By shopping only once a month",
+          "By sending Sam to the shop alone"
+        ],
+        "answer": 1,
+        "explain_es": "El método se expresa con by + gerundio: 'By shopping with a list'."
+      },
+      {
+        "type": "mc",
+        "q": "What does a green sticker show?",
+        "options": [
+          "The food must be used soon",
+          "The food was bought on Sunday",
+          "The food can't be cooked yet",
+          "The food belongs to the grandmother"
+        ],
+        "answer": 0,
+        "explain_es": "Se pone en 'anything that had to be eaten soon'."
+      },
+      {
+        "type": "mc",
+        "q": "How did the writer get most of the new recipes?",
+        "options": [
+          "By searching on the internet",
+          "By watching a cooking programme",
+          "By experimenting with Sam",
+          "By asking an older relative"
+        ],
+        "answer": 3,
+        "explain_es": "El texto dice: 'by asking my grandmother'."
+      },
+      {
+        "type": "gap",
+        "q": "The second time, the family's food waste was under one ____.",
+        "answer": "kilo",
+        "accept": [
+          "kilogram"
+        ],
+        "explain_es": "El texto dice: 'under one kilo'."
+      },
+      {
+        "type": "vocab",
+        "q": "If you 'cut down on' something, you…",
+        "options": [
+          "throw it all away",
+          "buy it in a shop",
+          "reduce the amount of it",
+          "share it with other people"
+        ],
+        "answer": 2,
+        "explain_es": "'To cut down on' = reducir la cantidad de algo."
+      }
+    ]
+  },
+  {
+    "id": "r8-b1-clock-five-minutes-fast",
+    "title": "Why Lindmoor's Clock Is Always Fast",
+    "level": "B1",
+    "genre": "news feature",
+    "topic": "Local history",
+    "focus": "Giving reasons: because, since, because of, due to",
+    "emoji": "🕰️",
+    "words": 273,
+    "unit": 12,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "many workers missed the morning train because of the long walk",
+      "'The reason is that you can't be completely sure,'",
+      "Due to the strong reaction, the plan was dropped."
+    ],
+    "paragraphs": [
+      "Visitors to Lindmoor often stop in the main square, look at the old clock and then check their phones. There is a good reason for their confusion: the town clock is always five minutes fast. It has been like that for more than sixty years, and most local people wouldn't change it.",
+      "According to the town museum, the story began with the railway. The station is at the bottom of a steep hill, and in those days many workers missed the morning train because of the long walk. Mrs Ida Penn, who repaired clocks, suggested a simple solution. She set the clock five minutes ahead so that people would leave home earlier.",
+      "Of course, everyone soon knew the secret. Why didn't they just ignore it? 'The reason is that you can't be completely sure,' laughs Tom Reyes, the man who looks after the clock today. 'Since you see it every morning, you hurry, even when you know it's wrong.'",
+      "Last spring, the council planned to correct the time. Officials said that a public clock is intended for giving accurate information. However, they received over four hundred letters. Shop owners argued that the clock attracts tourists, and pupils wrote that they needed those five minutes for the school bus. Due to the strong reaction, the plan was dropped.",
+      "Instead, a small sign was added under the clock. It says: 'Five minutes fast, for your own good.' The train station closed years ago, so the original purpose has disappeared. Nevertheless, Mr Reyes thinks the habit is worth keeping. 'People come here for the castle,' he says, 'but they remember the clock because of its mistake.'"
+    ],
+    "glossary": [
+      [
+        "square",
+        "plaza"
+      ],
+      [
+        "steep",
+        "empinada"
+      ],
+      [
+        "ahead",
+        "adelantado"
+      ],
+      [
+        "council",
+        "ayuntamiento, municipalidad"
+      ],
+      [
+        "accurate",
+        "exacta"
+      ],
+      [
+        "dropped",
+        "abandonado, descartado"
+      ],
+      [
+        "sign",
+        "letrero"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "The clock was put forward to help people catch the train.",
+        "answer": "T",
+        "explain_es": "Adelantaron el reloj 'so that people would leave home earlier' porque muchos perdían el tren."
+      },
+      {
+        "type": "tf",
+        "q": "The train station in Lindmoor is still open today.",
+        "answer": "F",
+        "explain_es": "El texto dice: 'The train station closed years ago'."
+      },
+      {
+        "type": "mc",
+        "q": "According to Mr Reyes, why do people still hurry when they see the clock?",
+        "options": [
+          "They have forgotten that it is wrong",
+          "Their phones show the same time",
+          "They can't feel certain about the time",
+          "The council asks them to arrive early"
+        ],
+        "answer": 2,
+        "explain_es": "Dice: 'The reason is that you can't be completely sure'."
+      },
+      {
+        "type": "mc",
+        "q": "Why did the council give up its plan?",
+        "options": [
+          "Many people complained in writing",
+          "It was too expensive to repair the clock",
+          "Nobody could find the right tools",
+          "The museum refused to give permission"
+        ],
+        "answer": 0,
+        "explain_es": "'Due to the strong reaction, the plan was dropped': recibieron más de cuatrocientas cartas."
+      },
+      {
+        "type": "mc",
+        "q": "What can we infer about the sign under the clock?",
+        "options": [
+          "It was written by Mrs Ida Penn",
+          "It warns visitors in a friendly way",
+          "It tells people when the next train leaves",
+          "It explains how to repair old clocks"
+        ],
+        "answer": 1,
+        "explain_es": "Inferencia: 'Five minutes fast, for your own good' avisa con humor de que el reloj va adelantado."
+      },
+      {
+        "type": "gap",
+        "q": "The station is at the bottom of a steep ____.",
+        "answer": "hill",
+        "accept": [],
+        "explain_es": "El texto dice: 'at the bottom of a steep hill'."
+      },
+      {
+        "type": "vocab",
+        "q": "The 'purpose' of something is…",
+        "options": [
+          "the place where it was made",
+          "the price that people pay for it",
+          "the time that it takes",
+          "the reason why it exists"
+        ],
+        "answer": 3,
+        "explain_es": "'Purpose' = finalidad, propósito."
+      }
+    ]
+  },
+  {
+    "id": "r8-b1-diary-camping-storm",
+    "title": "The Night Our Tent Went Swimming",
+    "level": "B1",
+    "genre": "diary entry",
+    "topic": "A trip that went wrong",
+    "focus": "Past modals: should have, could have, would have",
+    "emoji": "⛺",
+    "words": 277,
+    "unit": 13,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "I should have read the whole forecast.",
+      "We could have saved power for an emergency."
+    ],
+    "paragraphs": [
+      "Saturday night. I'm writing this in the back of Aunt Rosa's car, wrapped in a blanket that smells of dog. We should be asleep in our tent by the lake. Instead, we're going home, and I want to remember why.",
+      "The first mistake was mine. Diego asked me to check the weather on Thursday, and I only looked at the morning. I should have read the whole forecast. If I had, I would have seen the storm warning for the afternoon. We might have changed the date.",
+      "Then there was the tent. Diego said he had packed everything, so I assumed it was complete. When we opened the bag, there were no pegs. He shouldn't have trusted last year's packing, and I could have counted the pieces with him. When the wind arrived, our tent flew into the lake like a giant orange bird.",
+      "We tried to phone for help, but Diego's phone was wet and mine was at three per cent because I'd been taking photos all day. We could have saved power for an emergency. Luckily, one of Diego's mistakes helped us: he had forgotten to turn off his location sharing, so his mum already knew where we were.",
+      "Aunt Rosa arrived an hour later. I expected a long speech, but she just gave us hot chocolate. 'You made some poor choices,' she said, 'but you stayed together and you kept away from the water. That was sensible.' Then she added that we should have told an adult our exact plan before we left. She's right, I suppose.",
+      "Next time, we're going to make a list. And I'm also going to read the whole forecast."
+    ],
+    "glossary": [
+      [
+        "wrapped",
+        "envuelto/a"
+      ],
+      [
+        "blanket",
+        "manta, cobija"
+      ],
+      [
+        "forecast",
+        "pronóstico del tiempo"
+      ],
+      [
+        "pegs",
+        "estacas (de tienda de campaña)"
+      ],
+      [
+        "location sharing",
+        "ubicación compartida"
+      ],
+      [
+        "speech",
+        "discurso, sermón"
+      ],
+      [
+        "sensible",
+        "sensato"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "The writer checked the weather for the whole day.",
+        "answer": "F",
+        "explain_es": "'I should have read the whole forecast' indica que no lo hizo: solo miró la mañana."
+      },
+      {
+        "type": "tf",
+        "q": "Diego's mum knew where the two friends were.",
+        "answer": "T",
+        "explain_es": "El texto dice: 'so his mum already knew where we were'."
+      },
+      {
+        "type": "mc",
+        "q": "'We could have saved power for an emergency' means that they…",
+        "options": [
+          "saved the battery and then used it",
+          "were not able to charge the phone",
+          "had the chance to save battery but didn't",
+          "had to save battery because of a rule"
+        ],
+        "answer": 2,
+        "explain_es": "'Could have' señala una opción posible que no se aprovechó."
+      },
+      {
+        "type": "mc",
+        "q": "Why did the tent end up in the lake?",
+        "options": [
+          "It could not be fixed to the ground",
+          "Diego put it up too close to the water",
+          "A dog pulled it while they were away",
+          "It was too small to stay in one place"
+        ],
+        "answer": 0,
+        "explain_es": "No tenían estacas: 'there were no pegs', y llegó el viento."
+      },
+      {
+        "type": "mc",
+        "q": "What did Aunt Rosa think the two friends had done well?",
+        "options": [
+          "They had phoned her before the storm",
+          "They had stayed together, away from the lake",
+          "They had told an adult their exact plan",
+          "They had counted all the pieces of the tent"
+        ],
+        "answer": 1,
+        "explain_es": "Dice: 'you stayed together and you kept away from the water. That was sensible.'"
+      },
+      {
+        "type": "gap",
+        "q": "Aunt Rosa gave them hot ____.",
+        "answer": "chocolate",
+        "accept": [],
+        "explain_es": "El texto dice: 'she just gave us hot chocolate'."
+      },
+      {
+        "type": "vocab",
+        "q": "If you 'assume' that something is true, you…",
+        "options": [
+          "prove it with a test",
+          "say that it is false",
+          "ask other people about it",
+          "believe it without checking"
+        ],
+        "answer": 3,
+        "explain_es": "'To assume' = dar por hecho, suponer sin comprobar."
+      }
+    ]
+  },
+  {
+    "id": "r8-b1-museum-visitor-panel",
+    "title": "What Eight Students Would Change at the Harbour Museum",
+    "level": "B1",
+    "genre": "report",
+    "topic": "Improving a museum",
+    "focus": "Passive modals for recommendations",
+    "emoji": "⚓",
+    "words": 280,
+    "unit": 15,
+    "grammar": [
+      0
+    ],
+    "ev": [
+      "Clear arrows should be painted on the floor",
+      "a large map ought to be placed by the entrance",
+      "It has to be repaired soon."
+    ],
+    "paragraphs": [
+      "Last month, the Harbour Museum invited eight secondary students to join a visitor panel. We were asked to spend a Saturday in the building and say honestly what could be improved. These are our main recommendations, in order of priority.",
+      "The most urgent problem is the signs. Three of us got lost on the way to the ship gallery, and one visitor we met had given up. Clear arrows should be painted on the floor, and a large map ought to be placed by the entrance. This is cheap, so it could be done before the summer holidays.",
+      "Second, the labels must be rewritten. Many are very long and full of technical words. We watched visitors read the first line and then walk away. In our opinion, each label should be limited to fifty words, with a longer version available on the museum website. Translations into other languages would help, too, because the port brings many foreign tourists.",
+      "Third, younger visitors need something to do with their hands. The old rope-making table is popular, but it has been broken since January. It has to be repaired soon. A second activity, such as a simple knot challenge, could be added at very little cost.",
+      "We also discussed the café. Some members wanted longer opening hours, while others felt that prices mattered more. Since we couldn't agree, we suggest that this should be looked into with a short survey.",
+      "Finally, it should be borne in mind that we enjoyed our day. The staff were friendly, the lighthouse model is wonderful and the view from the top floor is worth the climb. With a few changes, more people our age might come back."
+    ],
+    "glossary": [
+      [
+        "harbour",
+        "puerto"
+      ],
+      [
+        "signs",
+        "señales, letreros"
+      ],
+      [
+        "gallery",
+        "sala de exposición"
+      ],
+      [
+        "labels",
+        "cartelas, rótulos explicativos"
+      ],
+      [
+        "knot",
+        "nudo"
+      ],
+      [
+        "survey",
+        "encuesta"
+      ],
+      [
+        "lighthouse",
+        "faro"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "The students think that better signs would not cost much.",
+        "answer": "T",
+        "explain_es": "El texto dice: 'This is cheap'."
+      },
+      {
+        "type": "tf",
+        "q": "All the panel members agreed about what was wrong with the café.",
+        "answer": "F",
+        "explain_es": "El texto dice: 'Since we couldn't agree'."
+      },
+      {
+        "type": "mc",
+        "q": "What do the students recommend for the labels?",
+        "options": [
+          "They should be printed in larger letters",
+          "They should be made much shorter",
+          "They should be moved to the website",
+          "They should be read aloud by the staff"
+        ],
+        "answer": 1,
+        "explain_es": "Proponen que cada cartela 'should be limited to fifty words'."
+      },
+      {
+        "type": "mc",
+        "q": "'The rope-making table has to be repaired soon' tells us that the repair is…",
+        "options": [
+          "already finished",
+          "only a possible idea",
+          "something that is necessary",
+          "something that is forbidden"
+        ],
+        "answer": 2,
+        "explain_es": "'Has to be + participio' expresa necesidad."
+      },
+      {
+        "type": "mc",
+        "q": "What can we infer about the students' opinion of the museum?",
+        "options": [
+          "They liked it, although it has some problems",
+          "They found it boring and won't go again",
+          "They think that it is perfect as it is",
+          "They believe that only adults can enjoy it"
+        ],
+        "answer": 0,
+        "explain_es": "Inferencia: proponen cambios, pero dicen 'we enjoyed our day'."
+      },
+      {
+        "type": "gap",
+        "q": "The students suggest a simple ____ challenge as a second activity.",
+        "answer": "knot",
+        "accept": [],
+        "explain_es": "El texto dice: 'such as a simple knot challenge'."
+      },
+      {
+        "type": "vocab",
+        "q": "If a visitor 'gives up', he or she…",
+        "options": [
+          "asks a guide for help",
+          "walks the wrong way",
+          "arrives too late",
+          "stops trying"
+        ],
+        "answer": 3,
+        "explain_es": "'To give up' = rendirse, dejar de intentarlo."
+      }
+    ]
+  },
+  {
+    "id": "r8-b1-chat-magazine-cover",
+    "title": "A Cat on the Cover?",
+    "level": "B1",
+    "genre": "group chat",
+    "topic": "A school magazine",
+    "focus": "Tag questions for opinions",
+    "emoji": "🐈",
+    "words": 277,
+    "unit": 15,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "The photo is more exciting, isn't it?",
+      "the cat is a bit childish for a cover, isn't it?",
+      "That's a real story, isn't it?"
+    ],
+    "paragraphs": [
+      "The editors of Northside School's magazine were chatting online on Tuesday night. The new issue had to be sent to the printer on Friday, and they still didn't have a cover.",
+      "Amara: Right, cover time. We've got two choices: Luis's photo of the football final or Yuki's drawing of the library cat. The photo is more exciting, isn't it?",
+      "Luis: Thanks! But you can't see the faces very well, can you? It was raining and I was too far away.",
+      "Yuki: I like it. Anyway, we had a football cover last term, didn't we?",
+      "Amara: Oh, you're right. I'd forgotten that. Some readers complained that the magazine was all about sport, didn't they?",
+      "Ben: They did. But the cat is a bit childish for a cover, isn't it? Sixth-form students might not pick it up.",
+      "Yuki: It's not just any cat! Biscuit has been in the library for nine years, and the librarian says he's retiring to her house this summer. That's a real story, isn't it?",
+      "Ben: Wait, Biscuit's leaving? Nobody told me that. OK, that changes things. We could put the drawing on the cover and write two pages about him inside.",
+      "Luis: I can take photos of him this week. He doesn't move much, does he? Even I can't get that wrong.",
+      "Amara: Perfect. The football photo can go on the sports page, where it'll still look great. But someone ought to check that the librarian doesn't mind, and that had better be done before Friday. Yuki, you'll ask her, won't you?",
+      "Yuki: First thing tomorrow. I'll take her a copy of the drawing, too. She might want it for her new kitchen wall."
+    ],
+    "glossary": [
+      [
+        "issue",
+        "número (de una revista)"
+      ],
+      [
+        "printer",
+        "imprenta"
+      ],
+      [
+        "cover",
+        "portada"
+      ],
+      [
+        "childish",
+        "infantil"
+      ],
+      [
+        "sixth-form",
+        "de los dos últimos cursos de secundaria"
+      ],
+      [
+        "librarian",
+        "bibliotecario/a"
+      ],
+      [
+        "retiring",
+        "jubilándose"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "Last term's magazine had a sports picture on the cover.",
+        "answer": "T",
+        "explain_es": "Yuki dice: 'we had a football cover last term, didn't we?'"
+      },
+      {
+        "type": "tf",
+        "q": "Luis is sure that his football photo is very clear.",
+        "answer": "F",
+        "explain_es": "Luis reconoce: 'you can't see the faces very well, can you?'"
+      },
+      {
+        "type": "mc",
+        "q": "When Amara says 'The photo is more exciting, isn't it?', she…",
+        "options": [
+          "is asking for information she can't find",
+          "is giving an order to the other editors",
+          "is giving her opinion and checking others agree",
+          "is saying that she doesn't like the photo"
+        ],
+        "answer": 2,
+        "explain_es": "La 'tag question' presenta una opinión y pide confirmación."
+      },
+      {
+        "type": "mc",
+        "q": "Why does Ben change his mind about the cat?",
+        "options": [
+          "He finds out that Biscuit is going away",
+          "He thinks the drawing is better than before",
+          "Sixth-form students ask him to use it",
+          "The football photo is lost by the printer"
+        ],
+        "answer": 0,
+        "explain_es": "Ben dice: 'Wait, Biscuit's leaving? ... that changes things.'"
+      },
+      {
+        "type": "mc",
+        "q": "What will happen to the football photo?",
+        "options": [
+          "It will be deleted from the files",
+          "It will be saved for the next term",
+          "It will be given to the librarian",
+          "It will appear inside the magazine"
+        ],
+        "answer": 3,
+        "explain_es": "Amara dice: 'The football photo can go on the sports page'."
+      },
+      {
+        "type": "gap",
+        "q": "Biscuit has been in the library for ____ years.",
+        "answer": "nine",
+        "accept": [
+          "9"
+        ],
+        "explain_es": "Yuki dice: 'for nine years'."
+      },
+      {
+        "type": "vocab",
+        "q": "'Someone ought to check' means that checking is…",
+        "options": [
+          "impossible",
+          "a good idea",
+          "already done",
+          "not allowed"
+        ],
+        "answer": 1,
+        "explain_es": "'Ought to' expresa recomendación u obligación moral, como 'should'."
+      }
+    ]
+  },
+  {
+    "id": "r8-b2-story-boat-in-garage",
+    "title": "The Boat in the Garage",
+    "level": "B2",
+    "genre": "short story",
+    "topic": "Brothers and reconciliation",
+    "focus": "Phrasal verbs: separable, inseparable and three-part",
+    "emoji": "🛶",
+    "words": 341,
+    "unit": 1,
+    "grammar": [
+      2
+    ],
+    "ev": [
+      "The two brothers had not got on for years",
+      "My father takes after Grandpa",
+      "they had fallen out over the colour of the paint"
+    ],
+    "paragraphs": [
+      "When my grandfather died, he left my father and my uncle Rafi one thing to share: a half-built wooden boat in his garage. Everyone in the family thought this was a terrible joke. The two brothers had not got on for years, and they had more or less drifted apart after an argument that neither of them could clearly remember.",
+      "My father takes after Grandpa: he is patient and quiet, and he reads instructions twice. Rafi, on the other hand, was brought up by the same parents but turned out completely differently. He is loud, generous and incapable of measuring anything. Within an hour of meeting in the garage, they had fallen out over the colour of the paint, although the boat still had no bottom.",
+      "I expected my father to give up. Instead, he turned up again the following Saturday with sandwiches, and Rafi turned up with an electric saw that he had borrowed from a neighbour. I started going too, mainly to watch. They hardly talked at first. Rafi would hold a plank while Dad fixed it, and Dad would pass him a tool before he asked for it.",
+      "Somewhere around the third month, the talking came back. They brought up old holidays, the dog that ate a birthday cake, their mother's dreadful singing. One afternoon Rafi mentioned the argument, and there was a long pause. 'I should have phoned you,' he said. My father went on sanding. 'So should I,' he replied, without looking up. As far as I know, that was the whole conversation. They have never gone over it again.",
+      "We launched the boat in August on a calm lake outside town. It leaked slightly, and Rafi blamed the measurements, which was brave of him. My mother says Grandpa knew exactly what he was doing when he made that will. I'm not so sure. He may simply have run out of time before he could finish the job. Either way, the brothers have already agreed to build another one, and they are arguing about the colour."
+    ],
+    "glossary": [
+      [
+        "half-built",
+        "a medio construir"
+      ],
+      [
+        "saw",
+        "sierra"
+      ],
+      [
+        "plank",
+        "tabla"
+      ],
+      [
+        "sanding",
+        "lijando"
+      ],
+      [
+        "launched",
+        "botamos (echamos al agua)"
+      ],
+      [
+        "leaked",
+        "hacía agua, goteaba"
+      ],
+      [
+        "will",
+        "testamento"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "The narrator's father is similar in character to the grandfather.",
+        "answer": "T",
+        "explain_es": "'My father takes after Grandpa' significa que se parece a él."
+      },
+      {
+        "type": "tf",
+        "q": "The brothers stopped working on the boat after their first argument.",
+        "answer": "F",
+        "explain_es": "El padre volvió: 'he turned up again the following Saturday', y Rafi también."
+      },
+      {
+        "type": "tf",
+        "q": "The brothers have discussed their old argument many times since that afternoon.",
+        "answer": "F",
+        "explain_es": "'They have never gone over it again': no han vuelto a repasarlo."
+      },
+      {
+        "type": "tf",
+        "q": "The boat let in a little water when it was first used.",
+        "answer": "T",
+        "explain_es": "El texto dice: 'It leaked slightly'."
+      },
+      {
+        "type": "mc",
+        "q": "What can we infer from the way the brothers work together at first?",
+        "options": [
+          "They are competing to finish the boat first",
+          "They understand each other better than they admit",
+          "They have agreed on a written plan of work",
+          "They are afraid of making their neighbour angry"
+        ],
+        "answer": 1,
+        "explain_es": "Inferencia: apenas hablan, pero el padre le pasa la herramienta antes de que la pida."
+      },
+      {
+        "type": "mc",
+        "q": "Why does the story end with an argument about the colour?",
+        "options": [
+          "To show that the second boat will never be built",
+          "To suggest that the old quarrel has started again",
+          "To show that they still differ but stay together",
+          "To explain why the first boat leaked in the lake"
+        ],
+        "answer": 2,
+        "explain_es": "Propósito: siguen discutiendo, pero ya han acordado construir otro barco juntos."
+      },
+      {
+        "type": "vocab",
+        "q": "If two people have 'drifted apart', they have…",
+        "options": [
+          "had one very violent fight",
+          "moved to different countries",
+          "decided never to speak again",
+          "slowly become less close"
+        ],
+        "answer": 3,
+        "explain_es": "'To drift apart' = distanciarse poco a poco."
+      }
+    ]
+  },
+  {
+    "id": "r8-b2-three-generations-manila",
+    "title": "Three Generations, One Kettle",
+    "level": "B2",
+    "genre": "magazine article",
+    "topic": "Multigenerational homes",
+    "focus": "Pros and cons: the upside of…, the trick to… + gerund",
+    "emoji": "🫖",
+    "words": 339,
+    "unit": 1,
+    "grammar": [
+      3
+    ],
+    "ev": [
+      "The upside of living with three generations is having help when you need it.",
+      "The downside of sharing such a small space is never being alone.",
+      "The trick to keeping the peace"
+    ],
+    "paragraphs": [
+      "More young families are choosing, or being forced, to share a home with grandparents. I spent a week in a crowded flat in Manila, where the Santos family has lived this way for eight years, to find out what it is really like.",
+      "The upside of living with three generations is having help when you need it. Grace Santos, a nurse who often works nights, leaves for the hospital knowing that someone will give the children breakfast. Her mother, Lola Nena, says the best part of the arrangement is watching her grandsons grow up. The boys, aged nine and twelve, have an even simpler view: there is always somebody to play cards with.",
+      "The downside of sharing such a small space is never being alone. Grace admits that she sometimes eats lunch in her car before driving home. There are disagreements, too. Lola Nena believes in early bedtimes and home-cooked food, while Grace's husband, Paolo, is far more easygoing about both. 'The hard part about being a father in my mother-in-law's kitchen,' he says with a smile, 'is remembering that it is still her kitchen.'",
+      "So how do they manage not to rub each other up the wrong way? The trick to keeping the peace, according to the family, is talking before a problem grows. On the first Sunday of each month they sit down with a pot of ginger tea and anyone can raise a complaint, including the children. Last month the youngest asked for five minutes without being told to wear slippers. The request was discussed seriously and, after some negotiation, partly approved.",
+      "Would they live apart if money allowed? Paolo hesitates. The advantage of having his own place, he says, would be silence, but he suspects he would miss the noise within a week. Grace is more direct. 'The secret of living together is accepting that you won't see eye to eye on everything,' she tells me. 'You only have to agree on what matters.' Behind her, an argument has just broken out about the television."
+    ],
+    "glossary": [
+      [
+        "crowded",
+        "abarrotado, lleno de gente"
+      ],
+      [
+        "arrangement",
+        "acuerdo, forma de organizarse"
+      ],
+      [
+        "mother-in-law",
+        "suegra"
+      ],
+      [
+        "raise a complaint",
+        "plantear una queja"
+      ],
+      [
+        "slippers",
+        "pantuflas, zapatillas de casa"
+      ],
+      [
+        "hesitates",
+        "duda, vacila"
+      ],
+      [
+        "broken out",
+        "estallado (una discusión)"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "Grace can go to work at night because other adults can look after the children.",
+        "answer": "T",
+        "explain_es": "Sabe que 'someone will give the children breakfast'."
+      },
+      {
+        "type": "tf",
+        "q": "Paolo is stricter than Lola Nena about bedtimes.",
+        "answer": "F",
+        "explain_es": "Paolo es 'far more easygoing about both'."
+      },
+      {
+        "type": "tf",
+        "q": "Children are allowed to complain at the monthly meeting.",
+        "answer": "T",
+        "explain_es": "'Anyone can raise a complaint, including the children'."
+      },
+      {
+        "type": "tf",
+        "q": "Grace says that happy families agree about everything.",
+        "answer": "F",
+        "explain_es": "Dice que hay que aceptar que 'you won't see eye to eye on everything'."
+      },
+      {
+        "type": "mc",
+        "q": "Why does Grace sometimes eat lunch in her car?",
+        "options": [
+          "She doesn't like her mother's cooking",
+          "She has no time to eat at the hospital",
+          "She wants a few minutes on her own",
+          "She is avoiding the monthly meeting"
+        ],
+        "answer": 2,
+        "explain_es": "Inferencia: aparece tras 'The downside of sharing such a small space is never being alone'."
+      },
+      {
+        "type": "mc",
+        "q": "What does Paolo suggest when he mentions 'her kitchen'?",
+        "options": [
+          "He has to respect his mother-in-law's rules there",
+          "He wants to move the family to a bigger home",
+          "He is not allowed to enter the room at any time",
+          "He thinks that his wife should cook much more"
+        ],
+        "answer": 0,
+        "explain_es": "Inferencia: 'The hard part about...' es recordar que la cocina sigue siendo de ella."
+      },
+      {
+        "type": "vocab",
+        "q": "'To rub someone up the wrong way' means to…",
+        "options": [
+          "help them with a task",
+          "annoy them without meaning to",
+          "copy the way they behave",
+          "ignore them on purpose"
+        ],
+        "answer": 1,
+        "explain_es": "Es fastidiar o irritar a alguien, a menudo sin querer."
+      }
+    ]
+  }
+]

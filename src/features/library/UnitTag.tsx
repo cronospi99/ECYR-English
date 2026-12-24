@@ -9,23 +9,26 @@ export interface TextTag {
   level: CefrLevel;
   unit: number;
   unitTitle: string;
-  /** Main point first; empty when the text is in the unit for its topic only. */
+  /** Main point first: the unit's points, or the text's own grammar. */
   points: string[];
   /** Quotes from the text that show the main point. */
   ev: string[];
 }
 
-export function textTag(x: { level: CefrLevel; unit: number; grammar: number[]; weak?: boolean }, u: PracticeUnit | undefined, ev: string[] = []): TextTag {
+export function textTag(x: { level: CefrLevel; unit: number; grammar: number[]; own?: string }, u: PracticeUnit | undefined, ev: string[] = []): TextTag {
   return {
     level: x.level,
     unit: x.unit,
     unitTitle: sentenceCase(u?.title ?? ''),
-    points: x.weak ? [] : x.grammar.map((i) => u?.grammar[i]).filter((g): g is string => !!g),
-    ev: x.weak ? [] : ev,
+    points: x.own ? [x.own] : x.grammar.map((i) => u?.grammar[i]).filter((g): g is string => !!g),
+    ev,
   };
 }
 
-export const tagTitle = (t: TextTag) => `Unit ${t.unit} · ${t.points[0] ?? `${t.unitTitle} (topic)`}`;
+export const tagTitle = (t: TextTag) => `Unit ${t.unit} · ${t.points[0] ?? t.unitTitle}`;
+
+/** A quote that starts or stops inside a sentence is shown with "…". */
+export const prettyQuote = (q: string) => `${/^[a-z]/.test(q) ? '…' : ''}${q}${/[.!?…'"”’)]$/.test(q) ? '' : '…'}`;
 
 /** "Unit 12 · Past continuous vs simple past", linking to the unit, with the other points after it. */
 export function UnitTagLine({ tag, onColor, className }: { tag: TextTag; onColor?: boolean; className?: string }) {
@@ -56,7 +59,7 @@ export function grammarSection(tag: TextTag, quotes: boolean) {
       {
         h: `${tag.level} · ${tagTitle(tag)}`,
         ...(tag.points.length > 1 ? { body: `Also: ${tag.points.slice(1).join(' · ')}` } : {}),
-        ...(quotes && tag.ev.length ? { examples: tag.ev } : {}),
+        ...(quotes && tag.ev.length ? { examples: tag.ev.map(prettyQuote) } : {}),
       },
     ],
   };

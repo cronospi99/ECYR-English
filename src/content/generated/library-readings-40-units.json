@@ -1,0 +1,1096 @@
+[
+  {
+    "id": "r40-a1-art-club-profile",
+    "title": "What We Love at Art Club",
+    "level": "A1",
+    "genre": "profile",
+    "topic": "School clubs",
+    "focus": "Like, love, hate + -ing",
+    "emoji": "🎨",
+    "words": 112,
+    "paragraphs": [
+      "Four students meet at Art Club every Tuesday in Auckland. We asked them about their likes and dislikes.",
+      "Aroha loves painting big pictures. She doesn't like cleaning the brushes, but she does it.",
+      "Ben likes making things with clay. 'I hate waiting for it to dry!' he says. Aroha agrees: 'Me too.'",
+      "Samira enjoys drawing animals. She likes working alone because it is quiet. Ben doesn't agree. He loves talking while he works.",
+      "Leo, the new boy, doesn't like drawing. 'Actually, I love taking photos of the others,' he says. 'And I don't mind carrying the boxes.'",
+      "What do they all think? Trying new things is fun. Nobody hates coming on Tuesdays!"
+    ],
+    "glossary": [
+      [
+        "brushes",
+        "pinceles"
+      ],
+      [
+        "clay",
+        "arcilla"
+      ],
+      [
+        "dry",
+        "secarse"
+      ],
+      [
+        "alone",
+        "solo, sin compañía"
+      ],
+      [
+        "carrying",
+        "cargar, llevar"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What doesn't Aroha like?",
+        "options": [
+          "Painting big pictures",
+          "Drawing small animals",
+          "Cleaning the brushes",
+          "Carrying the boxes"
+        ],
+        "answer": 2,
+        "explain_es": "El texto dice: 'She doesn't like cleaning the brushes'."
+      },
+      {
+        "type": "tf",
+        "q": "Ben hates waiting for the clay to dry.",
+        "answer": "T",
+        "explain_es": "Ben dice: 'I hate waiting for it to dry!'."
+      },
+      {
+        "type": "mc",
+        "q": "Who likes working in a quiet place?",
+        "options": [
+          "Samira",
+          "Ben",
+          "Leo",
+          "Aroha"
+        ],
+        "answer": 0,
+        "explain_es": "El texto dice: 'Samira... likes working alone because it is quiet'."
+      },
+      {
+        "type": "gap",
+        "q": "Leo loves taking ____ of the others.",
+        "answer": "photos",
+        "accept": [
+          "pictures"
+        ],
+        "explain_es": "Leo dice: 'I love taking photos of the others'."
+      },
+      {
+        "type": "mc",
+        "q": "Aroha says 'Me too' to Ben. What does she mean?",
+        "options": [
+          "She hates painting.",
+          "She hates waiting too.",
+          "She likes working alone.",
+          "She doesn't like clay."
+        ],
+        "answer": 1,
+        "explain_es": "Aroha responde 'Me too' a 'I hate waiting for it to dry!'."
+      },
+      {
+        "type": "tf",
+        "q": "Leo likes drawing.",
+        "answer": "F",
+        "explain_es": "El texto dice: 'Leo, the new boy, doesn't like drawing'."
+      }
+    ],
+    "unit": 13,
+    "grammar": [
+      2
+    ],
+    "ev": [
+      "Aroha loves painting big pictures.",
+      "She doesn't like cleaning the brushes",
+      "Ben likes making things with clay."
+    ]
+  },
+  {
+    "id": "r40-a1-nile-quiz-game",
+    "title": "Guess the River Quiz",
+    "level": "A1",
+    "genre": "quiz show",
+    "topic": "World geography",
+    "focus": "How + adjective for measurements",
+    "emoji": "🌍",
+    "words": 118,
+    "paragraphs": [
+      "Host: Welcome to World Quiz! Sofie, your topic is geography. Ready?",
+      "Sofie: Yes, I am!",
+      "Host: Question one. How long is the River Nile?",
+      "Sofie: Is it more than six thousand kilometres?",
+      "Host: Right! It's roughly 6,600 kilometres. Question two. How high is Mount Everest?",
+      "Sofie: Almost nine thousand metres!",
+      "Host: Great. Question three. How deep is Lake Baikal, in Russia?",
+      "Sofie: Hmm. Five hundred metres?",
+      "Host: Sorry, no. It's more than 1,600 metres deep. It's the deepest lake in the world.",
+      "Sofie: Wow! How big is it?",
+      "Host: It's very long: more than 600 kilometres. Last question. How many countries does Iceland share a border with?",
+      "Sofie: None! It's an island.",
+      "Host: Correct! Three points for you."
+    ],
+    "glossary": [
+      [
+        "host",
+        "presentador"
+      ],
+      [
+        "roughly",
+        "aproximadamente"
+      ],
+      [
+        "deep",
+        "profundo"
+      ],
+      [
+        "border",
+        "frontera"
+      ],
+      [
+        "island",
+        "isla"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "How long is the River Nile?",
+        "options": [
+          "Roughly 600 km",
+          "Roughly 1,600 km",
+          "Roughly 6,600 km",
+          "Roughly 9,000 km"
+        ],
+        "answer": 2,
+        "explain_es": "El presentador dice: 'It's roughly 6,600 kilometres'."
+      },
+      {
+        "type": "tf",
+        "q": "Mount Everest is almost nine thousand metres high.",
+        "answer": "T",
+        "explain_es": "Sofie responde: 'Almost nine thousand metres!' y el presentador dice 'Great'."
+      },
+      {
+        "type": "mc",
+        "q": "Which question does Sofie get wrong?",
+        "options": [
+          "The one about a lake",
+          "The one about a river",
+          "The one about a mountain",
+          "The one about a border"
+        ],
+        "answer": 0,
+        "explain_es": "A la pregunta sobre Lake Baikal, el presentador dice: 'Sorry, no'."
+      },
+      {
+        "type": "gap",
+        "q": "Lake Baikal is the ____ lake in the world.",
+        "answer": "deepest",
+        "explain_es": "Dice: 'It's the deepest lake in the world'."
+      },
+      {
+        "type": "mc",
+        "q": "The answer about Lake Baikal is 'more than 1,600 metres'. What is the question?",
+        "options": [
+          "How long is it?",
+          "How high is it?",
+          "How many are there?",
+          "How deep is it?"
+        ],
+        "answer": 3,
+        "explain_es": "El texto dice: 'It's more than 1,600 metres deep'."
+      },
+      {
+        "type": "tf",
+        "q": "Lake Baikal is in Iceland.",
+        "answer": "F",
+        "explain_es": "Dice: 'Lake Baikal, in Russia'."
+      }
+    ],
+    "unit": 14,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "How long is the River Nile?",
+      "How high is Mount Everest?",
+      "How deep is Lake Baikal, in Russia?"
+    ]
+  },
+  {
+    "id": "r40-a1-giraffe-zoo-facts",
+    "title": "Meet Tamu the Giraffe",
+    "level": "A1",
+    "genre": "fact file",
+    "topic": "Animals",
+    "focus": "How + adjective for measurements",
+    "emoji": "🦒",
+    "words": 115,
+    "paragraphs": [
+      "Tamu is a young giraffe at a wildlife park in Kenya. Visitors ask a lot of questions about her. Here are the answers.",
+      "How old is she? She is three years old.",
+      "How tall is she? She is about four metres tall. She is much taller than an adult man!",
+      "How heavy is she? She is roughly 700 kilos.",
+      "How long is her tongue? It's about 45 centimetres. She uses it to take leaves from high trees.",
+      "How far can she walk in a day? She can walk many kilometres.",
+      "How fast can she run? Very fast: about 50 kilometres an hour!",
+      "How much does she eat? More than 30 kilos of food every day."
+    ],
+    "glossary": [
+      [
+        "wildlife park",
+        "parque de fauna"
+      ],
+      [
+        "heavy",
+        "pesado"
+      ],
+      [
+        "tongue",
+        "lengua"
+      ],
+      [
+        "leaves",
+        "hojas"
+      ],
+      [
+        "roughly",
+        "aproximadamente"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "How tall is Tamu?",
+        "options": [
+          "About two metres",
+          "About three metres",
+          "About four metres",
+          "About seven metres"
+        ],
+        "answer": 2,
+        "explain_es": "El texto dice: 'She is about four metres tall'."
+      },
+      {
+        "type": "mc",
+        "q": "What does Tamu use her tongue for?",
+        "options": [
+          "To drink water",
+          "To take leaves",
+          "To clean her baby",
+          "To say hello"
+        ],
+        "answer": 1,
+        "explain_es": "El texto dice: 'She uses it to take leaves from high trees'."
+      },
+      {
+        "type": "tf",
+        "q": "Tamu's tongue is about one metre long.",
+        "answer": "F",
+        "explain_es": "El texto dice: 'It's about 45 centimetres'."
+      },
+      {
+        "type": "gap",
+        "q": "Tamu is ____ years old.",
+        "answer": "three",
+        "accept": [
+          "3"
+        ],
+        "explain_es": "El texto dice: 'She is three years old'."
+      },
+      {
+        "type": "mc",
+        "q": "'Roughly 700 kilos' answers which question?",
+        "options": [
+          "How heavy is she?",
+          "How long is her tongue?",
+          "How fast can she run?",
+          "How far can she walk?"
+        ],
+        "answer": 0,
+        "explain_es": "El texto dice: 'How heavy is she? She is roughly 700 kilos'."
+      },
+      {
+        "type": "tf",
+        "q": "Tamu eats more than 30 kilos of food a day.",
+        "answer": "T",
+        "explain_es": "El texto dice: 'More than 30 kilos of food every day'."
+      }
+    ],
+    "unit": 14,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "How tall is she?",
+      "How heavy is she?",
+      "How long is her tongue?"
+    ]
+  },
+  {
+    "id": "r40-a1-band-rehearsal-messages",
+    "title": "Band Practice Messages",
+    "level": "A1",
+    "genre": "message board",
+    "topic": "Music and plans",
+    "focus": "Tell and say; requests with can and could",
+    "emoji": "🎸",
+    "words": 127,
+    "paragraphs": [
+      "THE ROCKETS: MESSAGE BOARD",
+      "Jonas, your mum called. She says she is going to be late today. Could you wait for her inside? (Elif)",
+      "Elif, Mr Santos says the music room is busy on Friday. Can you tell the others? He says we can use it on Saturday at ten. (Jonas)",
+      "Hi all! Kofi left a message. He says he has a dentist appointment on Saturday, but he can come at eleven. Could someone tell Mr Santos? (Ana)",
+      "Ana, I told him. He said, 'No problem.' (Elif)",
+      "Everyone, please bring your music. Could you also pick up the drumsticks from my desk, Kofi? (Mr Santos)",
+      "Sorry, Mr Santos, I'm running late today. Can you ask Ana to get them? (Kofi)",
+      "Sure. Tell Kofi I have them! (Ana)"
+    ],
+    "glossary": [
+      [
+        "appointment",
+        "cita"
+      ],
+      [
+        "busy",
+        "ocupado"
+      ],
+      [
+        "drumsticks",
+        "baquetas"
+      ],
+      [
+        "desk",
+        "escritorio"
+      ],
+      [
+        "running late",
+        "con retraso"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Who is going to be late, according to Elif's first message?",
+        "options": [
+          "Jonas's mum",
+          "Mr Santos",
+          "Jonas",
+          "Ana"
+        ],
+        "answer": 0,
+        "explain_es": "El mensaje dice: 'your mum called. She says she is going to be late today'."
+      },
+      {
+        "type": "tf",
+        "q": "The music room is free on Friday.",
+        "answer": "F",
+        "explain_es": "Dice: 'the music room is busy on Friday'."
+      },
+      {
+        "type": "mc",
+        "q": "When can Kofi come on Saturday?",
+        "options": [
+          "At nine",
+          "At ten",
+          "At twelve",
+          "At eleven"
+        ],
+        "answer": 3,
+        "explain_es": "Ana escribe: 'he can come at eleven'."
+      },
+      {
+        "type": "gap",
+        "q": "Kofi has a ____ appointment on Saturday.",
+        "answer": "dentist",
+        "accept": [
+          "dentist's"
+        ],
+        "explain_es": "Dice: 'he has a dentist appointment on Saturday'."
+      },
+      {
+        "type": "mc",
+        "q": "Who tells Mr Santos about Kofi?",
+        "options": [
+          "Ana",
+          "Elif",
+          "Jonas",
+          "Kofi"
+        ],
+        "answer": 1,
+        "explain_es": "Elif escribe: 'Ana, I told him'."
+      },
+      {
+        "type": "tf",
+        "q": "Ana has the drumsticks.",
+        "answer": "T",
+        "explain_es": "Ana escribe: 'Tell Kofi I have them!'."
+      }
+    ],
+    "unit": 15,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "She says she is going to be late today.",
+      "Can you tell the others?",
+      "He says he has a dentist appointment on Saturday"
+    ]
+  },
+  {
+    "id": "r40-a1-lighthouse-village-memoir",
+    "title": "My Village, Before and Now",
+    "level": "A1",
+    "genre": "memoir",
+    "topic": "Change",
+    "focus": "Past simple, present simple and present perfect",
+    "emoji": "🏘️",
+    "words": 129,
+    "paragraphs": [
+      "I grew up in a small fishing village in Portugal. Back then, there were only two shops and one school. My father caught fish, and my mother sold them at the market. We didn't have a cinema.",
+      "Nowadays, the village is very different. Many tourists visit it every summer. There are five cafés near the beach, and my sister runs one of them. The old school is a library now.",
+      "A lot has changed, but not everything. The sea hasn't changed. The lighthouse still shines every night. I have lived in the city for ten years, but I have never found a better view.",
+      "Last August, I took my children there. They loved it. These days they ask me the same question every week: 'When are we going back?'"
+    ],
+    "glossary": [
+      [
+        "fishing village",
+        "pueblo pesquero"
+      ],
+      [
+        "Back then",
+        "en aquel entonces"
+      ],
+      [
+        "Nowadays",
+        "hoy en día"
+      ],
+      [
+        "lighthouse",
+        "faro"
+      ],
+      [
+        "shines",
+        "brilla, alumbra"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What was in the village when the writer was a child?",
+        "options": [
+          "Five cafés",
+          "Two shops and a school",
+          "A cinema",
+          "A big library"
+        ],
+        "answer": 1,
+        "explain_es": "El texto dice: 'Back then, there were only two shops and one school'."
+      },
+      {
+        "type": "tf",
+        "q": "The writer's sister runs a café.",
+        "answer": "T",
+        "explain_es": "El texto dice: 'my sister runs one of them'."
+      },
+      {
+        "type": "mc",
+        "q": "What is the old school now?",
+        "options": [
+          "A café",
+          "A market",
+          "A library",
+          "A shop"
+        ],
+        "answer": 2,
+        "explain_es": "El texto dice: 'The old school is a library now'."
+      },
+      {
+        "type": "gap",
+        "q": "The writer has lived in the city for ____ years.",
+        "answer": "ten",
+        "accept": [
+          "10"
+        ],
+        "explain_es": "El texto dice: 'I have lived in the city for ten years'."
+      },
+      {
+        "type": "mc",
+        "q": "'I have lived in the city for ten years.' Where does the writer live now?",
+        "options": [
+          "In the city",
+          "In the village",
+          "Near the lighthouse",
+          "Next to the old school"
+        ],
+        "answer": 0,
+        "explain_es": "'I have lived... for ten years' indica que todavía vive en la ciudad."
+      },
+      {
+        "type": "tf",
+        "q": "The writer's children didn't like the village.",
+        "answer": "F",
+        "explain_es": "El texto dice: 'They loved it'."
+      }
+    ],
+    "unit": 16,
+    "grammar": [
+      0
+    ],
+    "ev": [
+      "My father caught fish, and my mother sold them at the market.",
+      "Many tourists visit it every summer.",
+      "A lot has changed, but not everything."
+    ]
+  },
+  {
+    "id": "r40-a1-new-year-goals-post",
+    "title": "My Goals for This Year",
+    "level": "A1",
+    "genre": "blog",
+    "topic": "Goals",
+    "focus": "Verb + infinitive for plans",
+    "emoji": "🎯",
+    "words": 121,
+    "paragraphs": [
+      "Hello! I'm Tariq, I'm thirteen, and I live in Amman. It's January, so I want to tell you about my goals.",
+      "First, I want to improve my English. I've decided to read one short book every month. I'm going to start with a book about space.",
+      "Second, I hope to join the swimming team. I need to practise more, so I plan to swim on Mondays and Fridays.",
+      "Third, I'd like to learn to cook. My uncle has promised to teach me how to make soup. I'm really looking forward to it!",
+      "Last year I wanted to run five kilometres, but I ended up running only two. This year I'm not going to stop. I expect to do it by June!"
+    ],
+    "glossary": [
+      [
+        "goals",
+        "metas"
+      ],
+      [
+        "improve",
+        "mejorar"
+      ],
+      [
+        "join",
+        "unirse a"
+      ],
+      [
+        "team",
+        "equipo"
+      ],
+      [
+        "promised",
+        "ha prometido"
+      ],
+      [
+        "ended up",
+        "terminé, acabé"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "How often does Tariq want to read a book?",
+        "options": [
+          "Every week",
+          "Every Monday",
+          "Every month",
+          "Every year"
+        ],
+        "answer": 2,
+        "explain_es": "El texto dice: 'read one short book every month'."
+      },
+      {
+        "type": "tf",
+        "q": "Tariq is already in the swimming team.",
+        "answer": "F",
+        "explain_es": "El texto dice: 'I hope to join the swimming team'."
+      },
+      {
+        "type": "mc",
+        "q": "Who is going to teach Tariq to cook?",
+        "options": [
+          "His mum",
+          "His teacher",
+          "His brother",
+          "His uncle"
+        ],
+        "answer": 3,
+        "explain_es": "El texto dice: 'My uncle has promised to teach me'."
+      },
+      {
+        "type": "gap",
+        "q": "Tariq plans to swim on Mondays and ____.",
+        "answer": "Fridays",
+        "accept": [
+          "Friday"
+        ],
+        "explain_es": "El texto dice: 'I plan to swim on Mondays and Fridays'."
+      },
+      {
+        "type": "mc",
+        "q": "What happened with Tariq's running last year?",
+        "options": [
+          "He ran only two kilometres",
+          "He ran five kilometres",
+          "He didn't want to run",
+          "He stopped running in June"
+        ],
+        "answer": 0,
+        "explain_es": "El texto dice: 'I wanted to run five kilometres, but I ended up running only two'."
+      },
+      {
+        "type": "tf",
+        "q": "Tariq wants to improve his English.",
+        "answer": "T",
+        "explain_es": "El texto dice: 'I want to improve my English'."
+      }
+    ],
+    "unit": 16,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "I've decided to read one short book every month.",
+      "I hope to join the swimming team.",
+      "I plan to swim on Mondays and Fridays."
+    ]
+  },
+  {
+    "id": "r40-a2-lost-property-office-story",
+    "title": "Whose Is the Blue Box?",
+    "level": "A2",
+    "genre": "short story",
+    "topic": "Lost property",
+    "focus": "Indefinite pronouns",
+    "emoji": "📦",
+    "words": 166,
+    "paragraphs": [
+      "Mrs Ivanova works in the lost property office at a busy station in Sofia. People leave something there almost every hour: umbrellas, gloves, even a violin once.",
+      "One Monday, someone brought in a small blue box. There wasn't a name on it, and nobody knew anything about it. 'Is there anything inside?' asked her young assistant, Petar. 'Something is moving,' he whispered.",
+      "Mrs Ivanova didn't want to open it, but she wondered whether someone's pet was in there. She lifted the lid very slowly. There was nothing alive inside, only an old clock and a couple of letters.",
+      "The letters had an address. Petar looked everywhere on his map and finally found the street. That afternoon he took the box to a tall, thin man, who opened the door and stared.",
+      "'I've looked for this everywhere,' the man said quietly. 'My father made that clock. I thought nobody would ever give it back.' Petar didn't say anything. He just smiled, and the clock went on ticking."
+    ],
+    "glossary": [
+      [
+        "lost property",
+        "objetos perdidos"
+      ],
+      [
+        "whispered",
+        "susurró"
+      ],
+      [
+        "whether",
+        "si (en preguntas indirectas)"
+      ],
+      [
+        "lid",
+        "tapa"
+      ],
+      [
+        "stared",
+        "se quedó mirando"
+      ],
+      [
+        "ticking",
+        "haciendo tictac"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Where does Mrs Ivanova work?",
+        "options": [
+          "At a music school",
+          "At a station",
+          "At a post office",
+          "At a clock shop"
+        ],
+        "answer": 1,
+        "explain_es": "El texto dice: 'works in the lost property office at a busy station'."
+      },
+      {
+        "type": "mc",
+        "q": "'Nobody knew anything about it.' What does this mean?",
+        "options": [
+          "Only one person knew about the box",
+          "Some people knew a few things",
+          "No person had any information",
+          "Petar had all the information"
+        ],
+        "answer": 2,
+        "explain_es": "'Nobody... anything' significa que ninguna persona sabía nada de la caja."
+      },
+      {
+        "type": "tf",
+        "q": "There was an animal in the box.",
+        "answer": "F",
+        "explain_es": "El texto dice: 'There was nothing alive inside'."
+      },
+      {
+        "type": "gap",
+        "q": "Inside the box there was an old clock and a couple of ____.",
+        "answer": "letters",
+        "explain_es": "El texto dice: 'only an old clock and a couple of letters'."
+      },
+      {
+        "type": "mc",
+        "q": "How did Petar know where to take the box?",
+        "options": [
+          "The man phoned the office",
+          "Mrs Ivanova knew the man",
+          "A passenger told him the way",
+          "The letters had an address"
+        ],
+        "answer": 3,
+        "explain_es": "El texto dice: 'The letters had an address'."
+      },
+      {
+        "type": "tf",
+        "q": "The man's father made the clock.",
+        "answer": "T",
+        "explain_es": "El hombre dice: 'My father made that clock'."
+      }
+    ],
+    "unit": 2,
+    "grammar": [
+      2
+    ],
+    "ev": [
+      "People leave something there almost every hour",
+      "nobody knew anything about it",
+      "There was nothing alive inside"
+    ]
+  },
+  {
+    "id": "r40-a2-two-libraries-study-column",
+    "title": "Where Should You Study?",
+    "level": "A2",
+    "genre": "column",
+    "topic": "Study places",
+    "focus": "Comparisons with (not) as ... as",
+    "emoji": "📖",
+    "words": 174,
+    "paragraphs": [
+      "Students in Wellington often ask me where to study. I tried two places for a week each, and here is what I found.",
+      "The City Library is as quiet as a sleeping cat in the mornings. After school, however, it gets crowded, and it isn't as calm as it looks in the photos. The chairs are comfortable, but there aren't as many sockets as I expected. If your laptop is old, that is a real drawback.",
+      "The Harbour Café is not as silent as the library. The coffee machine makes a lot of noise, and you have to put up with loud music at lunch time. On the other hand, the Wi-Fi is just as good, and there's much more space on the tables. It isn't as cheap either: one hot chocolate costs five dollars.",
+      "My advice? For exams, choose the library and arrive early. For group work, the café is just as useful and much more fun. I just wish it stayed open as late as the library does. It closes at six!"
+    ],
+    "glossary": [
+      [
+        "crowded",
+        "lleno de gente"
+      ],
+      [
+        "sockets",
+        "enchufes, tomacorrientes"
+      ],
+      [
+        "drawback",
+        "inconveniente"
+      ],
+      [
+        "put up with",
+        "aguantar, soportar"
+      ],
+      [
+        "space",
+        "espacio"
+      ],
+      [
+        "wish",
+        "ojalá, desear"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "When does the City Library get crowded?",
+        "options": [
+          "In the mornings",
+          "At lunch time",
+          "After school",
+          "Late at night"
+        ],
+        "answer": 2,
+        "explain_es": "El texto dice: 'After school, however, it gets crowded'."
+      },
+      {
+        "type": "mc",
+        "q": "'The Wi-Fi is just as good.' What does this mean?",
+        "options": [
+          "Both places have equally good Wi-Fi",
+          "The café Wi-Fi is better than the library's",
+          "The café Wi-Fi is worse than the library's",
+          "The library doesn't have any Wi-Fi"
+        ],
+        "answer": 0,
+        "explain_es": "'Just as good' significa que es igual de bueno que el de la biblioteca."
+      },
+      {
+        "type": "tf",
+        "q": "The library has more sockets than the writer expected.",
+        "answer": "F",
+        "explain_es": "El texto dice: 'there aren't as many sockets as I expected'."
+      },
+      {
+        "type": "gap",
+        "q": "One hot chocolate costs ____ dollars at the café.",
+        "answer": "five",
+        "accept": [
+          "5"
+        ],
+        "explain_es": "El texto dice: 'one hot chocolate costs five dollars'."
+      },
+      {
+        "type": "mc",
+        "q": "What does the writer advise for exams?",
+        "options": [
+          "Study at the café at lunch",
+          "Choose the library and arrive early",
+          "Work in a group after six",
+          "Take a laptop to the café"
+        ],
+        "answer": 1,
+        "explain_es": "El texto dice: 'For exams, choose the library and arrive early'."
+      },
+      {
+        "type": "tf",
+        "q": "The café closes earlier than the library.",
+        "answer": "T",
+        "explain_es": "El texto dice: 'I just wish it stayed open as late as the library does. It closes at six!'."
+      }
+    ],
+    "unit": 3,
+    "grammar": [
+      2
+    ],
+    "ev": [
+      "The City Library is as quiet as a sleeping cat in the mornings.",
+      "it isn't as calm as it looks in the photos",
+      "there aren't as many sockets as I expected"
+    ]
+  },
+  {
+    "id": "r40-a2-house-sitting-requests-email",
+    "title": "Looking After Our House",
+    "level": "A2",
+    "genre": "email",
+    "topic": "Favours",
+    "focus": "Two-part verbs; will for responding to requests",
+    "emoji": "🏡",
+    "words": 166,
+    "paragraphs": [
+      "Dear Amina,",
+      "Thank you for saying yes! We're leaving on Friday, and I know you'll look after the house well. I have a few favours to ask. Would you mind helping me with them?",
+      "Could you pick up the post every morning? Please turn off the heating at night and turn on the porch light before you go to bed. The cat will ask for food right away when you come in. Don't believe him: he only eats twice a day.",
+      "Also, the man from the water company is coming on Tuesday. Could you fill in his form and hand it in at the office on Green Street? I'm afraid it must be done by Wednesday.",
+      "If anything breaks, don't try to sort it out yourself. Call my brother Ivan. He'll get back to you very quickly.",
+      "With many thanks,",
+      "Elena",
+      "Amina's reply: 'No problem! I'll pick up the post, I'll turn off the heating and I'll look after your hungry cat. Have a great trip!'"
+    ],
+    "glossary": [
+      [
+        "heating",
+        "calefacción"
+      ],
+      [
+        "porch",
+        "porche, entrada"
+      ],
+      [
+        "hand it in",
+        "entregarlo"
+      ],
+      [
+        "sort it out",
+        "arreglarlo, resolverlo"
+      ],
+      [
+        "get back to",
+        "responder, devolver la llamada"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What must Amina do at night?",
+        "options": [
+          "Turn off the heating",
+          "Turn off the porch light",
+          "Pick up the post",
+          "Call Elena's brother"
+        ],
+        "answer": 0,
+        "explain_es": "El texto dice: 'Please turn off the heating at night'."
+      },
+      {
+        "type": "tf",
+        "q": "The cat eats every time somebody comes in.",
+        "answer": "F",
+        "explain_es": "El texto dice: 'he only eats twice a day'."
+      },
+      {
+        "type": "mc",
+        "q": "Where does Amina need to take the form?",
+        "options": [
+          "To the library",
+          "To Ivan's house",
+          "To an office",
+          "To the post box"
+        ],
+        "answer": 2,
+        "explain_es": "El texto dice: 'hand it in at the office on Green Street'."
+      },
+      {
+        "type": "gap",
+        "q": "The form must be done by ____.",
+        "answer": "Wednesday",
+        "explain_es": "El texto dice: 'it must be done by Wednesday'."
+      },
+      {
+        "type": "mc",
+        "q": "Amina writes 'No problem! I'll pick up the post.' What is she doing?",
+        "options": [
+          "Saying no to a favour",
+          "Agreeing to a request",
+          "Asking Elena for help",
+          "Talking about last week"
+        ],
+        "answer": 1,
+        "explain_es": "'No problem! I'll...' acepta la petición de Elena."
+      },
+      {
+        "type": "tf",
+        "q": "If something breaks, Amina should call Ivan.",
+        "answer": "T",
+        "explain_es": "El texto dice: 'Call my brother Ivan'."
+      }
+    ],
+    "unit": 6,
+    "grammar": [
+      0
+    ],
+    "ev": [
+      "Could you pick up the post every morning?",
+      "Please turn off the heating at night",
+      "Could you fill in his form and hand it in at the office on Green Street?"
+    ]
+  },
+  {
+    "id": "r40-a2-twins-tent-podcast",
+    "title": "How We Survived the Camping Trip",
+    "level": "A2",
+    "genre": "podcast transcript",
+    "topic": "Teamwork",
+    "focus": "Reflexive pronouns and each other",
+    "emoji": "⛺",
+    "words": 170,
+    "paragraphs": [
+      "Welcome back to Teen Talk. I'm Jade, and today my twin brother Kai and I are telling you about our first camping trip in Canada.",
+      "Kai: We wanted to do everything ourselves, so Dad stayed at home. I packed the food myself.",
+      "Jade: And you forgot the matches! I had to blame myself too, because I didn't check the list.",
+      "Kai: When it started to rain, we looked at each other and laughed. Then we tried to put up the tent. It took an hour.",
+      "Jade: The poles kept falling down by themselves! We helped each other, and finally it stood up.",
+      "Kai: That night, a fox came. Jade hid herself in her sleeping bag. I told myself not to panic.",
+      "Jade: You weren't very brave yourself. You screamed!",
+      "Kai: True. In the end, we talked to each other for hours, and the fox went away by itself.",
+      "Jade: So, listeners, what did we learn? Look after yourselves, pack matches and be kind to each other. See you next week!"
+    ],
+    "glossary": [
+      [
+        "twin",
+        "gemelo, mellizo"
+      ],
+      [
+        "matches",
+        "fósforos, cerillas"
+      ],
+      [
+        "poles",
+        "varillas, postes"
+      ],
+      [
+        "sleeping bag",
+        "saco de dormir"
+      ],
+      [
+        "screamed",
+        "gritaste"
+      ],
+      [
+        "brave",
+        "valiente"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Who packed the food?",
+        "options": [
+          "Dad",
+          "Jade",
+          "Kai",
+          "Kai and Jade together"
+        ],
+        "answer": 2,
+        "explain_es": "Kai dice: 'I packed the food myself'."
+      },
+      {
+        "type": "mc",
+        "q": "Jade says, 'We helped each other.' What does she mean?",
+        "options": [
+          "Each twin helped the other one",
+          "Each twin worked alone",
+          "Dad helped both of them",
+          "Jade helped only herself"
+        ],
+        "answer": 0,
+        "explain_es": "'Each other' indica ayuda mutua entre los dos."
+      },
+      {
+        "type": "tf",
+        "q": "Dad went camping with the twins.",
+        "answer": "F",
+        "explain_es": "Kai dice: 'Dad stayed at home'."
+      },
+      {
+        "type": "gap",
+        "q": "Putting up the tent took an ____.",
+        "answer": "hour",
+        "explain_es": "Kai dice: 'It took an hour'."
+      },
+      {
+        "type": "mc",
+        "q": "What animal came at night?",
+        "options": [
+          "A bear",
+          "A fox",
+          "A deer",
+          "A dog"
+        ],
+        "answer": 1,
+        "explain_es": "Kai dice: 'That night, a fox came'."
+      },
+      {
+        "type": "tf",
+        "q": "Jade blamed herself because she didn't check the list.",
+        "answer": "T",
+        "explain_es": "Jade dice: 'I had to blame myself too, because I didn't check the list'."
+      }
+    ],
+    "unit": 6,
+    "grammar": [
+      2
+    ],
+    "ev": [
+      "We wanted to do everything ourselves",
+      "we looked at each other and laughed",
+      "Jade hid herself in her sleeping bag."
+    ]
+  }
+]

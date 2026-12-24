@@ -1,0 +1,965 @@
+[
+  {
+    "id": "r8-b2-box-behind-the-wall",
+    "title": "The Box That Wasn't There",
+    "level": "B2",
+    "genre": "school magazine story",
+    "topic": "A school mystery",
+    "focus": "Past modals of obligation: had to, should have, was supposed to",
+    "emoji": "🧱",
+    "words": 350,
+    "unit": 2,
+    "grammar": [
+      0
+    ],
+    "ev": [
+      "they were supposed to find a metal box",
+      "We didn't have to do it",
+      "I should have kept quiet until I knew more."
+    ],
+    "paragraphs": [
+      "When the builders opened the wall of our old school gym last spring, they were supposed to find a metal box. According to the school records, students had sealed a time capsule behind that wall twenty-five years earlier. The instructions said that it had to be opened this year and that the box was twenty bricks from the door. The builders removed every brick they were asked to remove. The box was not there.",
+      "Theories spread quickly. Some people blamed the painters who had worked there one summer, and others suspected a former caretaker, Mr Hadley. The evidence against him was entirely circumstantial: he had a key, and he collected old objects. I'm ashamed to say that I repeated the story myself. I should have kept quiet until I knew more.",
+      "Our history teacher, Ms Bello, gave us the job of finding out the truth. We didn't have to do it, since it wasn't part of any course, but five of us couldn't resist. We had to read dusty registers, interview retired staff and compare old photographs. For three weeks we found nothing useful.",
+      "The clue that finally shed light on the mystery was a photograph of sports day. Behind the runners, you can see the gym with two doors. Today it has only one. The second door was blocked up during repairs, so everyone had been counting bricks from the wrong place.",
+      "The builders made a new opening on the other side, and there it was. Inside were letters, a cassette, a bus ticket and a list of predictions, most of them hilariously wrong.",
+      "I took a copy of the photograph to Mr Hadley and apologised. He laughed and said I needn't have come all that way. 'Somebody should have written down which door they meant,' he added. Then he showed me his collection, which turned out to be mostly bottle tops. In hindsight, the real culprit was our habit of jumping to conclusions. We've now buried a new box, and this time we had to draw a very careful map before anyone was allowed to close the hole."
+    ],
+    "glossary": [
+      [
+        "sealed",
+        "habían sellado"
+      ],
+      [
+        "brick",
+        "ladrillo"
+      ],
+      [
+        "caretaker",
+        "conserje, cuidador"
+      ],
+      [
+        "registers",
+        "libros de registro"
+      ],
+      [
+        "blocked up",
+        "tapiada"
+      ],
+      [
+        "hilariously",
+        "de forma graciosísima"
+      ],
+      [
+        "bottle tops",
+        "chapas, tapas de botella"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "The time capsule was meant to be opened this year.",
+        "answer": "T",
+        "explain_es": "'The instructions said that it had to be opened this year'."
+      },
+      {
+        "type": "tf",
+        "q": "Investigating the mystery was a compulsory part of a history course.",
+        "answer": "F",
+        "explain_es": "'We didn't have to do it, since it wasn't part of any course'."
+      },
+      {
+        "type": "tf",
+        "q": "The writer now regrets repeating the story about Mr Hadley.",
+        "answer": "T",
+        "explain_es": "'I'm ashamed to say... I should have kept quiet until I knew more'."
+      },
+      {
+        "type": "tf",
+        "q": "Mr Hadley's collection included the missing box.",
+        "answer": "F",
+        "explain_es": "Su colección eran sobre todo chapas ('bottle tops'); la caja estaba detrás de la pared."
+      },
+      {
+        "type": "mc",
+        "q": "Why did the builders fail to find the box at first?",
+        "options": [
+          "A former caretaker had moved it to his house",
+          "The bricks had been counted from the wrong door",
+          "The painters had thrown it away one summer",
+          "The school records described another building"
+        ],
+        "answer": 1,
+        "explain_es": "Había dos puertas y una se tapió: 'everyone had been counting bricks from the wrong place'."
+      },
+      {
+        "type": "mc",
+        "q": "What does Mr Hadley suggest by saying 'Somebody should have written down which door they meant'?",
+        "options": [
+          "He had warned the students about this years ago",
+          "He thinks the writer ought to have visited sooner",
+          "The confusion came from unclear instructions",
+          "He expects the school to pay him for his trouble"
+        ],
+        "answer": 2,
+        "explain_es": "Inferencia: 'should have' critica que las instrucciones no precisaran la puerta."
+      },
+      {
+        "type": "vocab",
+        "q": "Evidence that is 'circumstantial'…",
+        "options": [
+          "has been checked by several experts",
+          "proves clearly that someone is guilty",
+          "was found at the exact time of the event",
+          "suggests something but does not prove it"
+        ],
+        "answer": 3,
+        "explain_es": "Que tenga una llave y coleccione objetos sugiere, pero no demuestra, que se llevara la caja."
+      }
+    ]
+  },
+  {
+    "id": "r8-b2-porto-verrel-old-quarter",
+    "title": "Up the Steps Behind the Fish Market",
+    "level": "B2",
+    "genre": "travel article",
+    "topic": "A walk through an old quarter",
+    "focus": "Order of modifiers",
+    "emoji": "🐟",
+    "words": 344,
+    "unit": 3,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "a charming little triangular square",
+      "a tall, thin, white stone tower",
+      "lovely old green wooden shutters"
+    ],
+    "paragraphs": [
+      "Most visitors to Porto Verrel spend an hour on the harbour, buy an ice cream and get back on the coach. That is a pity, because the most rewarding part of town is a ten-minute climb away, in a tangle of lanes that guidebooks barely mention.",
+      "Start at the fish market and take the steps behind the last stall. At the top you'll find a charming little triangular square, shaded by an enormous old fig tree. On one side stands the landmark that locals call the Widow's Finger: a tall, thin, white stone tower. Its original purpose is disputed, but the view from the top is not. You can see the whole sprawling town.",
+      "From the square, follow Rope Street downhill. The houses here are steeped in history, and many still have their lovely old green wooden shutters. Look out for number seventeen, where a retired sailor has turned his front room into a tiny museum. There is no ticket, just a battered round tin box for coins. Ask him about the enormous brown leather trunk. The story takes a while, but it is well worth missing your coach for.",
+      "Lunch should be at Dona Celeste's, a stone's throw from the museum. Don't expect a menu. You sit at a long wooden table with strangers, and she brings whatever came in that morning, usually grilled sardines on beautiful big blue Moroccan plates.",
+      "If you still have energy, finish at the old boatyard. New cafés and workshops have sprung up there since an ugly modern concrete car park was knocked down three years ago. On Thursday evenings there is live music, and the place is vibrant without being crowded. In summer, bring a light jacket, because the sea wind arrives suddenly.",
+      "Will it stay this quiet? I doubt it. Two hotels are already planned, and some residents are worried. Others, including Celeste, say that a few more customers would be welcome, as long as they climb the steps on foot, buy something local and remember that these picturesque narrow lanes are, above all, somebody's home."
+    ],
+    "glossary": [
+      [
+        "coach",
+        "autocar, autobús turístico"
+      ],
+      [
+        "tangle",
+        "maraña, laberinto"
+      ],
+      [
+        "stall",
+        "puesto (de mercado)"
+      ],
+      [
+        "shutters",
+        "contraventanas, postigos"
+      ],
+      [
+        "trunk",
+        "baúl"
+      ],
+      [
+        "boatyard",
+        "astillero"
+      ],
+      [
+        "knocked down",
+        "demolido"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "Guidebooks say very little about the lanes above the harbour.",
+        "answer": "T",
+        "explain_es": "'A tangle of lanes that guidebooks barely mention'."
+      },
+      {
+        "type": "tf",
+        "q": "Everyone agrees about why the tower was originally built.",
+        "answer": "F",
+        "explain_es": "'Its original purpose is disputed'."
+      },
+      {
+        "type": "tf",
+        "q": "At Dona Celeste's, customers choose their dishes from a list.",
+        "answer": "F",
+        "explain_es": "'Don't expect a menu... she brings whatever came in that morning'."
+      },
+      {
+        "type": "tf",
+        "q": "The boatyard area has gained new businesses in recent years.",
+        "answer": "T",
+        "explain_es": "'New cafés and workshops have sprung up there'."
+      },
+      {
+        "type": "mc",
+        "q": "In 'a tall, thin, white stone tower', what does the word just before 'tower' tell us?",
+        "options": [
+          "Its colour",
+          "Its shape",
+          "What it is made of",
+          "Where it comes from"
+        ],
+        "answer": 2,
+        "explain_es": "En el orden de modificadores, el material ('stone') va justo antes del sustantivo."
+      },
+      {
+        "type": "mc",
+        "q": "What is the writer's attitude to more tourists coming to the quarter?",
+        "options": [
+          "It could be acceptable if visitors behave with respect",
+          "It would be a disaster that nobody in town wants",
+          "It is the only way to save the old houses",
+          "It is unlikely because the steps are too steep"
+        ],
+        "answer": 0,
+        "explain_es": "Inferencia: recoge que más clientes serían bienvenidos 'as long as' respeten el barrio."
+      },
+      {
+        "type": "vocab",
+        "q": "A place that is 'a stone's throw from' another is…",
+        "options": [
+          "difficult to reach from it",
+          "very close to it",
+          "built in the same style",
+          "much older than it"
+        ],
+        "answer": 1,
+        "explain_es": "'A stone's throw from' = a tiro de piedra, muy cerca."
+      }
+    ]
+  },
+  {
+    "id": "r8-b2-quiet-people-speak",
+    "title": "In Defence of the Slow Answer",
+    "level": "B2",
+    "genre": "personal essay",
+    "topic": "Quiet and outspoken people",
+    "focus": "Gerunds as subjects",
+    "emoji": "🤫",
+    "words": 346,
+    "unit": 5,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "Speaking first is often mistaken for knowing most.",
+      "Being candid is a gift",
+      "Sending the questions before a meeting gives slower thinkers a chance to prepare."
+    ],
+    "paragraphs": [
+      "'You're so quiet.' I heard that sentence throughout my school years, usually from adults who meant it as a criticism. Being reserved was apparently a problem that needed fixing. It took me a long time to realise that quiet people communicate perfectly well. They simply do it at a different speed.",
+      "Speaking first is often mistaken for knowing most. In group work, the outspoken student gets straight to the point, or at least to a point, while others are still thinking. Waiting for a gap in the conversation can take ten minutes, and by then the topic has changed. Talking over someone may look like enthusiasm to the person doing it. To the person underneath, it feels like a door closing.",
+      "None of this means that loud people are the villains. Being candid is a gift, and I envy friends who can say 'I disagree' without rehearsing it first. Beating around the bush, which I do far too often, wastes everyone's time and can leave people guessing. My best friend once said that reading between my lines was a full-time job.",
+      "What helps? Sending the questions before a meeting gives slower thinkers a chance to prepare. Asking each person in turn works well in small groups, provided that passing is allowed. Writing ideas on cards is another simple method, because a card cannot be interrupted.",
+      "Quiet people have work to do as well. Staying silent and then complaining about the decision is not fair. Saying 'Give me a moment, I'm still thinking' is enough to keep your place in the discussion. I've also learnt that being tactful doesn't require sugar-coating everything until nobody can find the message.",
+      "I am still not the first to speak, and I no longer want to be. Last week, after listening for most of a long meeting about our end-of-year show, I made one suggestion. It was the one we chose. I won't pretend that this always happens. Often my idea is ordinary, or someone has had it already. But being heard once is far more satisfying than talking all afternoon."
+    ],
+    "glossary": [
+      [
+        "gap",
+        "hueco, pausa"
+      ],
+      [
+        "villains",
+        "los malos"
+      ],
+      [
+        "envy",
+        "envidio"
+      ],
+      [
+        "rehearsing",
+        "ensayar"
+      ],
+      [
+        "in turn",
+        "por turnos"
+      ],
+      [
+        "provided that",
+        "siempre que"
+      ],
+      [
+        "pretend",
+        "fingir"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "Some adults criticised the writer for not saying much at school.",
+        "answer": "T",
+        "explain_es": "Los adultos decían 'You're so quiet' como crítica."
+      },
+      {
+        "type": "tf",
+        "q": "The writer believes that outspoken people are to blame for every problem.",
+        "answer": "F",
+        "explain_es": "'None of this means that loud people are the villains'."
+      },
+      {
+        "type": "tf",
+        "q": "The writer sometimes fails to say things directly.",
+        "answer": "T",
+        "explain_es": "'Beating around the bush, which I do far too often'."
+      },
+      {
+        "type": "tf",
+        "q": "The writer's suggestions are usually chosen by the group.",
+        "answer": "F",
+        "explain_es": "'I won't pretend that this always happens. Often my idea is ordinary'."
+      },
+      {
+        "type": "mc",
+        "q": "Why does the writer recommend writing ideas on cards?",
+        "options": [
+          "Cards help people to remember the meeting",
+          "No one can cut a written idea off halfway",
+          "Cards let the leader know who wrote what",
+          "Writing is faster than speaking in a group"
+        ],
+        "answer": 1,
+        "explain_es": "'A card cannot be interrupted'."
+      },
+      {
+        "type": "mc",
+        "q": "What responsibility do quiet people have, according to the writer?",
+        "options": [
+          "To speak before the outspoken students do",
+          "To agree with whatever the group decides",
+          "To let others know they want to take part",
+          "To stop colleagues from talking too much"
+        ],
+        "answer": 2,
+        "explain_es": "Deben decir 'Give me a moment, I'm still thinking' y no callar para luego quejarse."
+      },
+      {
+        "type": "vocab",
+        "q": "'To beat around the bush' means to…",
+        "options": [
+          "give your opinion too strongly",
+          "repeat what someone else said",
+          "end a conversation very suddenly",
+          "avoid saying something directly"
+        ],
+        "answer": 3,
+        "explain_es": "Es andarse con rodeos."
+      }
+    ]
+  },
+  {
+    "id": "r8-b2-letter-fitness-bands",
+    "title": "Who Needs to Know How I Sleep?",
+    "level": "B2",
+    "genre": "letter to the editor",
+    "topic": "Technology and privacy at school",
+    "focus": "Negative questions for opinions",
+    "emoji": "⌚",
+    "words": 329,
+    "unit": 7,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "isn't it strange that nobody has asked us what we think?",
+      "Wouldn't a daily score on your wrist make that worse?",
+      "don't you think there are simpler ways to get us moving?"
+    ],
+    "paragraphs": [
+      "Dear Editor,",
+      "I read with interest your article about the plan to give every student in our year a fitness band. The school says it will encourage us to move more, and I'm sure the intention is good. But isn't it strange that nobody has asked us what we think?",
+      "According to the article, the bands are due to be rolled out after the holidays. They will record our steps, our heart rate and how long we sleep. Doesn't that seem a lot of information for a project about exercise? I can understand counting steps at school. I can't see why anyone needs to know that I was awake at one o'clock in the morning.",
+      "Data privacy is the part that worries me most. The company that makes the bands says the figures are anonymous, but each band is linked to a student number. Who will be able to see them? How long will they be kept? Shouldn't families get clear answers before, rather than after, the bands arrive? We are often told to think about our digital footprint. Surely the same advice applies to a school.",
+      "There is another problem. Some students already find it hard to stop checking numbers on a screen. Wouldn't a daily score on your wrist make that worse? A friend of mine deleted a running app because she felt guilty whenever she missed a day. Exercise is supposed to help us feel good, not give us one more thing to fail at.",
+      "I'm not against technology, and I'm certainly not against sport. Still, don't you think there are simpler ways to get us moving? The school could open the gym at lunchtime, add a walking club or let us choose activities we actually enjoy. If the bands do go ahead, students should be able to opt out without having to explain why, and nobody should lose marks for it. Isn't that the least we can expect?",
+      "Yours faithfully,",
+      "Mei Lin Osei, Year Eleven"
+    ],
+    "glossary": [
+      [
+        "fitness band",
+        "pulsera de actividad"
+      ],
+      [
+        "heart rate",
+        "frecuencia cardíaca"
+      ],
+      [
+        "figures",
+        "cifras, datos"
+      ],
+      [
+        "wrist",
+        "muñeca"
+      ],
+      [
+        "guilty",
+        "culpable"
+      ],
+      [
+        "go ahead",
+        "seguir adelante"
+      ],
+      [
+        "marks",
+        "puntos, calificación"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "The writer thinks that the school has bad intentions.",
+        "answer": "F",
+        "explain_es": "'I'm sure the intention is good'."
+      },
+      {
+        "type": "tf",
+        "q": "The bands would collect information about students' sleep.",
+        "answer": "T",
+        "explain_es": "Registrarán 'our steps, our heart rate and how long we sleep'."
+      },
+      {
+        "type": "tf",
+        "q": "The writer's friend stopped using an app that made her feel bad.",
+        "answer": "T",
+        "explain_es": "Borró la aplicación 'because she felt guilty whenever she missed a day'."
+      },
+      {
+        "type": "tf",
+        "q": "The writer wants all sports projects at school to be cancelled.",
+        "answer": "F",
+        "explain_es": "'I'm certainly not against sport' y propone alternativas."
+      },
+      {
+        "type": "mc",
+        "q": "When the writer asks 'Doesn't that seem a lot of information?', what is the writer doing?",
+        "options": [
+          "Asking the editor to check a figure",
+          "Suggesting that it is too much information",
+          "Admitting that the plan is hard to understand",
+          "Praising how much the bands are able to do"
+        ],
+        "answer": 1,
+        "explain_es": "La pregunta negativa expresa una opinión e invita a estar de acuerdo."
+      },
+      {
+        "type": "mc",
+        "q": "Why does the writer mention 'digital footprint'?",
+        "options": [
+          "To explain how the bands count each step",
+          "To show that students don't care about data",
+          "To argue that schools should be careful with data too",
+          "To complain that there are too many computer lessons"
+        ],
+        "answer": 2,
+        "explain_es": "'Surely the same advice applies to a school'."
+      },
+      {
+        "type": "vocab",
+        "q": "If you can 'opt out' of something, you can…",
+        "options": [
+          "choose not to take part in it",
+          "pay someone to do it for you",
+          "change the rules that control it",
+          "try it before other people do"
+        ],
+        "answer": 0,
+        "explain_es": "'To opt out' = darse de baja o elegir no participar."
+      }
+    ]
+  },
+  {
+    "id": "r8-b2-complaint-guesthouse",
+    "title": "The Lake View We Never Saw",
+    "level": "B2",
+    "genre": "complaint email",
+    "topic": "A disappointing stay",
+    "focus": "Omitting relative pronouns",
+    "emoji": "🛎️",
+    "words": 346,
+    "unit": 10,
+    "grammar": [
+      2
+    ],
+    "ev": [
+      "the stay my family had at Lakeside Guesthouse",
+      "The room we booked was described as a quiet family room",
+      "the young man I spoke to at reception"
+    ],
+    "paragraphs": [
+      "Dear Mrs Varga,",
+      "I am writing about the stay my family had at Lakeside Guesthouse from the third to the sixth of August. I wouldn't normally make a fuss, but the experience we had was so different from the one we expected that I feel you should know about it.",
+      "The room we booked was described as a quiet family room with a view of the lake. The one we were given faced the car park, and the only water we could see was in a large puddle. When I mentioned this to the young man I spoke to at reception, he was very polite and said that the lake rooms were being painted. Nobody had told us.",
+      "We could have put up with that. However, the shower in our bathroom was faulty and produced only cold water for two of the three mornings. A repair that was promised for Tuesday never happened. The last straw was the noise we heard on the final night, when a private party continued in the dining room until after one.",
+      "I should say that not everything was disappointing. The breakfast you serve is excellent, and the woman who cooks it went out of her way to make something for my daughter, who can't eat eggs. Please thank her for us.",
+      "Nevertheless, the amount we paid was for a service we did not receive. I attach the confirmation you sent me, which clearly mentions the lake view, together with two photographs I took from our window. I would ask you to refund the difference between a standard room and a lake room for all three nights. I would also welcome any goodwill gesture you consider appropriate for the problems with the shower.",
+      "I am sure that the service you aim to provide is much better than this, and I look forward to hearing from you within two weeks. If we cannot agree, I will have to take the matter up with the booking website we used, although I would much rather settle it directly with you.",
+      "Yours sincerely,",
+      "Daniel Mensah"
+    ],
+    "glossary": [
+      [
+        "guesthouse",
+        "casa de huéspedes, hostal"
+      ],
+      [
+        "puddle",
+        "charco"
+      ],
+      [
+        "went out of her way",
+        "se tomó muchas molestias"
+      ],
+      [
+        "attach",
+        "adjunto"
+      ],
+      [
+        "appropriate",
+        "apropiado"
+      ],
+      [
+        "aim to",
+        "aspiran a, se proponen"
+      ],
+      [
+        "settle",
+        "resolver"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "The family's room looked out over the car park.",
+        "answer": "T",
+        "explain_es": "'The one we were given faced the car park'."
+      },
+      {
+        "type": "tf",
+        "q": "The shower was repaired on Tuesday.",
+        "answer": "F",
+        "explain_es": "'A repair that was promised for Tuesday never happened'."
+      },
+      {
+        "type": "tf",
+        "q": "The writer has some praise for the guesthouse.",
+        "answer": "T",
+        "explain_es": "Dice que el desayuno es excelente y agradece a la cocinera."
+      },
+      {
+        "type": "tf",
+        "q": "The writer has already complained to the booking website.",
+        "answer": "F",
+        "explain_es": "Solo lo hará 'If we cannot agree'."
+      },
+      {
+        "type": "mc",
+        "q": "In which of these phrases must we keep the word 'that'?",
+        "options": [
+          "'the room that we booked'",
+          "'the noise that we heard'",
+          "'a repair that was promised'",
+          "'the confirmation that you sent me'"
+        ],
+        "answer": 2,
+        "explain_es": "En 'a repair that was promised', 'that' es el sujeto de 'was promised' y no puede omitirse. En las demás es el objeto; por eso el correo dice 'the room we booked'."
+      },
+      {
+        "type": "mc",
+        "q": "What does the writer ask Mrs Varga to do?",
+        "options": [
+          "Return part of what the family paid",
+          "Offer the family another stay in August",
+          "Return the whole amount for the three nights",
+          "Give the family a lake room free of charge"
+        ],
+        "answer": 0,
+        "explain_es": "Pide 'refund the difference between a standard room and a lake room'."
+      },
+      {
+        "type": "vocab",
+        "q": "'The last straw' is…",
+        "options": [
+          "the only problem that could be solved",
+          "the final problem that makes you lose patience",
+          "the smallest problem of all the ones you had",
+          "the problem that happened before the others"
+        ],
+        "answer": 1,
+        "explain_es": "Es la gota que colma el vaso."
+      }
+    ]
+  },
+  {
+    "id": "r8-b2-quiet-carriage-regulars",
+    "title": "Notes from the Quiet Carriage",
+    "level": "B2",
+    "genre": "blog",
+    "topic": "Annoying habits on public transport",
+    "focus": "Present continuous with always",
+    "emoji": "🚆",
+    "words": 338,
+    "unit": 10,
+    "grammar": [
+      3
+    ],
+    "ev": [
+      "He is always talking on his phone in the quiet carriage",
+      "is forever putting her enormous rucksack on the only free seat",
+      "you're always tapping your pen"
+    ],
+    "paragraphs": [
+      "I spend nearly three hours a day on the train, which has given me plenty of time to study my fellow passengers. Most of them are perfectly pleasant. Then there are the regulars, the people whose habits I now know better than my own timetable.",
+      "Take the man in the grey scarf. He is always talking on his phone in the quiet carriage, and never quietly. His phone is always ringing before we've even left the station. Thanks to him, I know that his boss is unreasonable and that his cousin still owes him money. Last Monday the conductor pointed at the sign, and he nodded warmly and carried on.",
+      "Opposite him, on most mornings, sits a student who is forever putting her enormous rucksack on the only free seat. She isn't rude; if you ask, she moves it at once and apologises. But you do have to ask, every single time, and there is something about asking that makes you feel like the difficult one.",
+      "My least favourite is the crisp enthusiast. He is constantly opening a new packet just as the carriage goes silent, and he eats each one slowly, as if he were judging a competition. I have tried staring. I have tried sighing loudly. Nothing works.",
+      "So why don't I say something? Partly because I hate making a fuss, and partly because I've decided that putting up with small annoyances is the price of public transport. Or I had decided that, until last week, when a woman I see every day leaned across the aisle. 'Excuse me,' she said to me, very kindly. 'Did you know you're always tapping your pen?'",
+      "I didn't. Apparently I do it from the first station to the last, and she had been at the end of her tether since about April. I apologised, put the pen away and spent the rest of the journey very still. I've been much more forgiving of the scarf and the rucksack ever since, although I admit that the crisps remain a problem."
+    ],
+    "glossary": [
+      [
+        "carriage",
+        "vagón"
+      ],
+      [
+        "conductor",
+        "revisor"
+      ],
+      [
+        "rucksack",
+        "mochila"
+      ],
+      [
+        "crisp",
+        "papa frita de bolsa"
+      ],
+      [
+        "sighing",
+        "suspirar"
+      ],
+      [
+        "aisle",
+        "pasillo"
+      ],
+      [
+        "forgiving",
+        "tolerante, comprensivo"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "The writer thinks that most passengers are annoying.",
+        "answer": "F",
+        "explain_es": "'Most of them are perfectly pleasant'."
+      },
+      {
+        "type": "tf",
+        "q": "The student moves her bag when somebody asks her to.",
+        "answer": "T",
+        "explain_es": "'If you ask, she moves it at once and apologises'."
+      },
+      {
+        "type": "tf",
+        "q": "The man in the scarf stopped his call after the conductor's warning.",
+        "answer": "F",
+        "explain_es": "'He nodded warmly and carried on'."
+      },
+      {
+        "type": "tf",
+        "q": "The writer was not aware of the pen-tapping habit.",
+        "answer": "T",
+        "explain_es": "'Did you know...?' - 'I didn't'."
+      },
+      {
+        "type": "mc",
+        "q": "'He is always talking on his phone' suggests that the writer…",
+        "options": [
+          "is watching him make a call at this exact moment",
+          "is irritated because he does it far too often",
+          "thinks that he has a very interesting job",
+          "knows that he has promised to stop doing it"
+        ],
+        "answer": 1,
+        "explain_es": "'Always' + presente continuo expresa un hábito molesto."
+      },
+      {
+        "type": "mc",
+        "q": "How does the woman's question change the writer?",
+        "options": [
+          "The writer decides to travel on a later train",
+          "The writer starts to complain to other people",
+          "The writer becomes more tolerant of others",
+          "The writer stops noticing anybody on the train"
+        ],
+        "answer": 2,
+        "explain_es": "'I've been much more forgiving... ever since'."
+      },
+      {
+        "type": "vocab",
+        "q": "Someone who is 'at the end of their tether'…",
+        "options": [
+          "has no patience left",
+          "has reached their stop",
+          "is about to fall asleep",
+          "has run out of money"
+        ],
+        "answer": 0,
+        "explain_es": "Es estar harto, no aguantar más."
+      }
+    ]
+  },
+  {
+    "id": "r8-b2-email-bicycle-repair",
+    "title": "Something Seems to Be Wrong with My Bike",
+    "level": "B2",
+    "genre": "email exchange",
+    "topic": "A repair that went wrong",
+    "focus": "Softening a complaint with seem and appear",
+    "emoji": "🚲",
+    "words": 319,
+    "unit": 10,
+    "grammar": [
+      4
+    ],
+    "ev": [
+      "there seems to be a problem with it",
+      "the gears appear to have been adjusted",
+      "The rear light also seems to be missing."
+    ],
+    "paragraphs": [
+      "Dear Mr Haddad,",
+      "I collected my blue city bike from your shop on Saturday, and I'm afraid there seems to be a problem with it. I wasn't sure whether to write, as your staff have always been helpful, but I would be grateful if you could look into it.",
+      "I had asked for new brake pads and a general check. The brakes now work beautifully. However, the gears appear to have been adjusted in a way that makes the chain slip whenever I change down. This happened twice on the hill near my house, and on the second occasion I nearly fell off. The rear light also seems to be missing. It was definitely there when I left the bike with you, since I had replaced the batteries that morning.",
+      "There also appears to be a small mistake on the bill. I was charged for two inner tubes, although as far as I know neither tyre was punctured. Perhaps another customer's items were added to my account by accident.",
+      "I don't want to make a fuss, and I realise that Saturdays are extremely busy for you. Still, I use the bike every day to get to college, so I can't really manage without it. Would it be possible to bring it in on Wednesday afternoon and have the gears checked while I wait? I would also appreciate a refund for the inner tubes if they turn out not to have been fitted, and any news about the light.",
+      "Thank you for your time. I look forward to your reply.",
+      "Kind regards,",
+      "Lina Sato",
+      "Reply, sent the same afternoon:",
+      "Dear Ms Sato,",
+      "Thank you for letting us know so politely. It seems that two job cards were mixed up on Saturday, which would explain the bill. We found your light on the workbench this morning. Please come in on Wednesday, and we'll check the gears free of charge.",
+      "Karim Haddad"
+    ],
+    "glossary": [
+      [
+        "brake pads",
+        "pastillas de freno"
+      ],
+      [
+        "gears",
+        "marchas, cambios"
+      ],
+      [
+        "slip",
+        "salirse, resbalar"
+      ],
+      [
+        "inner tubes",
+        "cámaras (de la rueda)"
+      ],
+      [
+        "punctured",
+        "pinchada"
+      ],
+      [
+        "job cards",
+        "fichas de trabajo"
+      ],
+      [
+        "workbench",
+        "banco de trabajo"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "Lina is happy with the way the brakes work now.",
+        "answer": "T",
+        "explain_es": "'The brakes now work beautifully'."
+      },
+      {
+        "type": "tf",
+        "q": "Lina knows that both tyres were punctured.",
+        "answer": "F",
+        "explain_es": "'As far as I know neither tyre was punctured'."
+      },
+      {
+        "type": "tf",
+        "q": "The rear light was still in the shop after Saturday.",
+        "answer": "T",
+        "explain_es": "La tienda responde: 'We found your light on the workbench this morning'."
+      },
+      {
+        "type": "tf",
+        "q": "The shop wants Lina to pay for the new check.",
+        "answer": "F",
+        "explain_es": "'We'll check the gears free of charge'."
+      },
+      {
+        "type": "mc",
+        "q": "Why does Lina write 'there seems to be a problem' instead of 'you have damaged my bike'?",
+        "options": [
+          "She is not sure that the bike is really hers",
+          "She wants to complain without sounding aggressive",
+          "She has not yet tried riding the bike outside",
+          "She thinks that the problem is probably her fault"
+        ],
+        "answer": 1,
+        "explain_es": "'Seem' suaviza la queja y la presenta como una observación."
+      },
+      {
+        "type": "mc",
+        "q": "What can we infer about the two inner tubes on the bill?",
+        "options": [
+          "They were probably meant for another customer's job",
+          "They were fitted because Lina's tyres were very old",
+          "They were a free gift from the shop to regular clients",
+          "They were ordered by Lina but have not yet arrived"
+        ],
+        "answer": 0,
+        "explain_es": "Inferencia: 'two job cards were mixed up', lo que explicaría la factura."
+      },
+      {
+        "type": "vocab",
+        "q": "If you 'look into' a problem, you…",
+        "options": [
+          "pretend that it isn't there",
+          "pass it on to another person",
+          "complain about it in public",
+          "try to find out more about it"
+        ],
+        "answer": 3,
+        "explain_es": "'To look into' = investigar, examinar."
+      }
+    ]
+  },
+  {
+    "id": "r8-b2-would-you-say-something",
+    "title": "Where Would You Draw the Line?",
+    "level": "B2",
+    "genre": "student leaflet",
+    "topic": "Everyday moral dilemmas",
+    "focus": "Short conditionals: if so, if not",
+    "emoji": "⚖️",
+    "words": 351,
+    "unit": 11,
+    "grammar": [
+      2
+    ],
+    "ev": [
+      "If so, would you speak to that person first or go straight to the teacher?",
+      "If not, are you happy to put your name on the work?",
+      "If so, does your answer change?"
+    ],
+    "paragraphs": [
+      "Most of us like to think that we have a strong moral compass. We would stand up for a friend, tell the truth and refuse to copy somebody's work. Real dilemmas, however, are rarely so tidy. Here are three situations that students at our college described to us. Read each one and answer honestly.",
+      "Situation one. Your group has to hand in a project tomorrow, and you discover that one member has copied two paragraphs from a website. Do you say something? If so, would you speak to that person first or go straight to the teacher? If not, are you happy to put your name on the work?",
+      "Situation two. A shop assistant gives you much more change than you should have received. The shop belongs to a large chain, and nobody has noticed. Some people feel no scruples at all about keeping it. Before you join them, consider that the assistant may have to pay the difference. Is that possible where you live? If so, does your answer change?",
+      "Situation three. Your closest friend asks you to say that she was with you on Friday evening. She wasn't. She says it is only to avoid an argument at home. Would you have qualms about it? Most students we asked said they would agree once, but they drew the line at repeating the story. One wrote: 'I'd ask where she really was. If she was safe, I might help. If not, I'd tell an adult, even if she never forgave me.'",
+      "There is no score at the end. The point is to notice which details made you hesitate. Did it matter who would be hurt, or whether you might be caught? A principled person is not somebody who never has second thoughts. It is somebody who takes them seriously.",
+      "Would you like to discuss your answers? If so, come to the student lounge on Thursday at lunchtime, where a teacher will lead an informal conversation. If not, you can still leave a comment in the box by the door. Comments are anonymous, and we will publish a selection next month."
+    ],
+    "glossary": [
+      [
+        "tidy",
+        "ordenadas, sencillas"
+      ],
+      [
+        "hand in",
+        "entregar"
+      ],
+      [
+        "change",
+        "cambio, vuelto"
+      ],
+      [
+        "chain",
+        "cadena (de tiendas)"
+      ],
+      [
+        "score",
+        "puntuación"
+      ],
+      [
+        "hesitate",
+        "dudar"
+      ],
+      [
+        "lounge",
+        "sala de estar, sala común"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "The three situations are based on what students reported.",
+        "answer": "T",
+        "explain_es": "'Three situations that students at our college described to us'."
+      },
+      {
+        "type": "tf",
+        "q": "In the second situation, the shop assistant has already noticed the mistake.",
+        "answer": "F",
+        "explain_es": "'Nobody has noticed'."
+      },
+      {
+        "type": "tf",
+        "q": "Readers receive points for their answers.",
+        "answer": "F",
+        "explain_es": "'There is no score at the end'."
+      },
+      {
+        "type": "tf",
+        "q": "Students can give an opinion without attending the Thursday conversation.",
+        "answer": "T",
+        "explain_es": "'If not, you can still leave a comment in the box by the door'."
+      },
+      {
+        "type": "mc",
+        "q": "In the student's comment, what does 'If not' mean?",
+        "options": [
+          "If her friend did not ask for help",
+          "If her friend had not been safe",
+          "If the story was not repeated",
+          "If the parents did not argue"
+        ],
+        "answer": 1,
+        "explain_es": "'If not' remite a la condición anterior: 'If she was safe'."
+      },
+      {
+        "type": "mc",
+        "q": "According to the leaflet, what makes a person principled?",
+        "options": [
+          "Being certain of the right answer at once",
+          "Following the same rule in every situation",
+          "Giving proper attention to their own doubts",
+          "Caring about whether they will be caught"
+        ],
+        "answer": 2,
+        "explain_es": "'It is somebody who takes them seriously': 'them' se refiere a 'second thoughts', es decir, a sus dudas."
+      },
+      {
+        "type": "vocab",
+        "q": "If you 'have qualms about' something, you…",
+        "options": [
+          "feel very excited about it",
+          "have done it many times",
+          "know a great deal about it",
+          "feel unsure that it is right"
+        ],
+        "answer": 3,
+        "explain_es": "'To have qualms' = tener reparos o escrúpulos."
+      }
+    ]
+  }
+]

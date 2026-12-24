@@ -1,0 +1,1246 @@
+[
+  {
+    "id": "r7-c1-the-ladder-and-the-long-silence",
+    "title": "The Ladder and the Long Silence",
+    "level": "C1",
+    "genre": "personal essay",
+    "topic": "Falling out and making up with a neighbour",
+    "emoji": "🪜",
+    "unit": 1,
+    "grammar": [
+      1
+    ],
+    "words": 506,
+    "focus": "Gerund and infinitive constructions",
+    "paragraphs": [
+      "When I moved to Wellington, the last thing I expected was to make a friend over a fence. Howard, my neighbour, was a retired surveyor of seventy who came across as someone who disapproved of most things, including me. We struck up a friendship only because a storm knocked down the palings between our gardens and neither of us could avoid talking. To my surprise, we hit it off. He liked arguing, I liked being argued with, and for three years we spent Sunday afternoons failing to see eye to eye on almost everything.",
+      "Then came the ladder. I remember lending it to him one morning in April. He remembers returning it that same evening. It was not in my shed, and I made the mistake of saying so in the tone of a person who has already reached a verdict. Howard said that he begged to differ. I said that he could differ as much as he liked. Within a week we had stopped saying good morning.",
+      "What astonishes me now is how much effort it took to stay angry. I would delay putting out the bins until I heard his door close. I avoided using the front gate. I once stood behind a hydrangea for eight minutes rather than risk meeting him, which is not a sentence I ever expected to write. All the while I meant to go round, and somehow meaning to do it felt almost as virtuous as doing it.",
+      "In the end it was a smaller thing that moved me. In August I stopped to tie my shoe outside his house and noticed that his lemon tree had not been picked. Fruit lay rotting on the path. Howard never wasted a lemon. I tried ringing the bell, got no answer, and then tried to see through the side window, which is the sort of behaviour I would normally report to the police.",
+      "He was, it turned out, in hospital with a new hip. His daughter told me on the phone that he had mentioned me twice, once to complain and once to ask whether anyone was watering his seedlings. I offered to do it before she had finished the question.",
+      "When he came home, we did not discuss the ladder. He asked me to move a chair, then to move it back, and then he informed me that I had been overwatering everything. I have rarely been so pleased to be criticised. Burying the hatchet, I discovered, does not require anyone to admit being wrong. It requires somebody to go on turning up.",
+      "I found the ladder in October, behind my own garage, where I had evidently left it after clearing the gutters. I considered not telling him. I regret to say that I considered it for quite some time. When I finally confessed, Howard looked at me over his glasses and said that he had never doubted it for a moment, and that he would not forget to remind me of it every Sunday until one of us died."
+    ],
+    "glossary": [
+      [
+        "surveyor",
+        "topógrafo, agrimensor"
+      ],
+      [
+        "palings",
+        "estacas, tablas de una cerca"
+      ],
+      [
+        "verdict",
+        "veredicto"
+      ],
+      [
+        "bin",
+        "cubo de basura (caneca, bote)"
+      ],
+      [
+        "hydrangea",
+        "hortensia"
+      ],
+      [
+        "virtuous",
+        "virtuoso, digno de mérito"
+      ],
+      [
+        "seedling",
+        "plantón, plántula"
+      ],
+      [
+        "gutter",
+        "canaleta (del tejado)"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "Howard and the writer disagreed about most things even while they were good friends.",
+        "answer": "T",
+        "explain_es": "Verdadero: durante tres años pasaron los domingos 'failing to see eye to eye on almost everything'."
+      },
+      {
+        "type": "tf",
+        "q": "When the writer says 'I remember lending it to him', he means that he must not forget to lend it.",
+        "answer": "F",
+        "explain_es": "Falso: 'remember + -ing' recuerda algo que ya ocurrió. 'Remember to lend' sería acordarse de hacerlo."
+      },
+      {
+        "type": "mc",
+        "q": "What does 'I stopped to tie my shoe outside his house' tell us?",
+        "options": [
+          "He gave up tying his shoe when he reached the house",
+          "He halted outside the house in order to tie his shoe",
+          "He no longer tied his shoes outside other houses",
+          "He tied his shoe again and again beside the house"
+        ],
+        "answer": 1,
+        "explain_es": "'Stop to do' expresa finalidad: se detuvo para atarse el zapato. 'Stop doing' significaría dejar de hacerlo."
+      },
+      {
+        "type": "mc",
+        "q": "What first made the writer suspect that something was wrong?",
+        "options": [
+          "Howard's daughter telephoned to ask for help",
+          "Howard did not answer when the doorbell rang",
+          "Howard's seedlings had not been watered",
+          "Howard's lemons had been left on the ground"
+        ],
+        "answer": 3,
+        "explain_es": "Lo primero que nota es que no habían recogido los limones: 'Howard never wasted a lemon'. El timbre viene después."
+      },
+      {
+        "type": "mc",
+        "q": "Why was the writer pleased to be told he had been overwatering?",
+        "options": [
+          "It showed that Howard was treating him as before",
+          "It proved that the seedlings had survived",
+          "It meant that Howard had forgotten the ladder",
+          "It was the first praise Howard had ever given"
+        ],
+        "answer": 0,
+        "explain_es": "Inferencia: la crítica indica que la relación ha vuelto a la normalidad, aunque nadie pida perdón."
+      },
+      {
+        "type": "mc",
+        "q": "How would you describe the tone of the last paragraph?",
+        "options": [
+          "Resentful beneath the surface, despite polite words",
+          "Grave and sorrowful, with little hope of friendship",
+          "Wry and affectionate, with a touch of embarrassment",
+          "Defensive, with a hint that Howard was to blame"
+        ],
+        "answer": 2,
+        "explain_es": "El autor confiesa con vergüenza y humor, y la respuesta de Howard es una broma cariñosa."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 1, 'came across as' means…",
+        "options": [
+          "happened to meet",
+          "gave the impression of being",
+          "managed to explain himself to",
+          "was descended from"
+        ],
+        "answer": 1,
+        "explain_es": "'To come across as' es dar la impresión de ser algo."
+      }
+    ],
+    "ev": [
+      "I remember lending it to him one morning in April.",
+      "I would delay putting out the bins until I heard his door close.",
+      "In August I stopped to tie my shoe outside his house"
+    ]
+  },
+  {
+    "id": "r7-c1-frankly-the-finale-owes-us-nothing",
+    "title": "Frankly, the Finale Owes Us Nothing",
+    "level": "C1",
+    "genre": "television newsletter",
+    "topic": "Audience anger at a series finale",
+    "emoji": "📺",
+    "unit": 5,
+    "grammar": [
+      0
+    ],
+    "words": 498,
+    "focus": "Sentence adverbs",
+    "paragraphs": [
+      "Predictably, the internet is furious. The final episode of Lantern Bay, a gripping drama about a harbour town with an implausible number of secrets, went out on Sunday night, and by Monday morning some forty thousand people had signed a petition asking for it to be made again. I have, regrettably, read a fair sample of their comments so that you do not have to.",
+      "Admittedly, the complaints are not all foolish. The last series was hit and miss. One subplot, involving a forged will and a lighthouse keeper's twin, was apparently abandoned halfway through, and nobody has explained where the twin went. Personally, I suspect the actor got a better job. If you build a mystery over five years, you have presumably made some sort of promise to the people solving it.",
+      "The loudest objection, however, concerns the ending itself. There is no confession, no arrest and, crucially, no name. The detective simply closes her notebook, buys a bag of chips and walks along the front while the credits roll. Viewers had spent months constructing theories. Understandably, they wanted to know which one had won.",
+      "I would argue that this is precisely the point. Lantern Bay was never really about who pushed the harbourmaster off the pier. It was about a town that would rather not know. To deliver a neat solution in the last ten minutes would have been to betray everything the first forty hours had carefully established. Ironically, the fans who most admired the programme's refusal to behave like other crime dramas are now demanding that it behave like one.",
+      "Clearly, part of the problem is the way we watch now. When an audience binge-watches, it experiences a story as one long rush towards an answer. Those of us who followed it weekly had time to notice that the answers kept mattering less. Unfortunately, a week is a long time to wait, and few people bother any more. The rest simply wait for the box set and then complain that it went by too quickly.",
+      "There is also the matter of the petition. Seriously? The writers are not a kitchen that has sent out the wrong order. A critically acclaimed series is not improved by a vote, and one rewritten to please its angriest viewers would surely please nobody at all. Fortunately, the broadcaster has said nothing, which in this industry is the nearest thing to a firm no.",
+      "Am I entirely satisfied? Honestly, no. I wanted more of the detective's mother, the only character who ever said what she meant. And the final shot goes on so long that I briefly assumed my screen had frozen. Even so, I have thought about that walk along the front every day since, which is more than I can say for the last six blockbusters I saw. Arguably, an ending that leaves you irritated on Sunday and still curious on Friday has done its job. Naturally, you are free to disagree. Forty thousand people already have."
+    ],
+    "glossary": [
+      [
+        "implausible",
+        "inverosímil"
+      ],
+      [
+        "petition",
+        "petición firmada"
+      ],
+      [
+        "forged",
+        "falsificado"
+      ],
+      [
+        "credits",
+        "créditos (de un programa)"
+      ],
+      [
+        "pier",
+        "muelle, espigón"
+      ],
+      [
+        "neat",
+        "pulcro, redondo, sin cabos sueltos"
+      ],
+      [
+        "broadcaster",
+        "cadena, emisora"
+      ],
+      [
+        "frozen",
+        "congelado, bloqueado"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "By writing 'Admittedly', the writer accepts that some of the complaints have a point.",
+        "answer": "T",
+        "explain_es": "Verdadero: 'Admittedly' concede algo: 'the complaints are not all foolish'."
+      },
+      {
+        "type": "tf",
+        "q": "The writer knows for certain why the twin disappeared from the story.",
+        "answer": "F",
+        "explain_es": "Falso: 'Personally, I suspect' marca una opinión, no un hecho; además, 'nobody has explained where the twin went'."
+      },
+      {
+        "type": "mc",
+        "q": "What happens at the end of the final episode?",
+        "options": [
+          "The detective arrests the harbourmaster",
+          "The detective confesses to the crime herself",
+          "The detective leaves without naming anyone",
+          "The detective announces the winning theory"
+        ],
+        "answer": 2,
+        "explain_es": "No hay confesión, arresto ni nombre: cierra su cuaderno y se va caminando."
+      },
+      {
+        "type": "mc",
+        "q": "What irony does the writer point out about some fans?",
+        "options": [
+          "They now want the show to follow the rules they praised it for breaking",
+          "They signed a petition although they had never watched the programme",
+          "They complain about the ending although they guessed it correctly",
+          "They prefer other crime dramas but continue to watch only this one"
+        ],
+        "answer": 0,
+        "explain_es": "Admiraban que no actuara como otras series policiales y ahora le exigen que lo haga."
+      },
+      {
+        "type": "mc",
+        "q": "What does 'Fortunately' suggest about the broadcaster's silence?",
+        "options": [
+          "The writer had hoped for a new version",
+          "The writer is glad the episode will probably stay as it is",
+          "The writer thinks the broadcaster has not noticed the petition",
+          "The writer expects an announcement within days"
+        ],
+        "answer": 1,
+        "explain_es": "El adverbio revela su actitud: se alegra, porque el silencio equivale casi a un 'no' firme."
+      },
+      {
+        "type": "mc",
+        "q": "Why does the writer mention 'the last six blockbusters I saw'?",
+        "options": [
+          "To recommend films as an alternative to television",
+          "To complain that cinema tickets cost too much",
+          "To admit that he falls asleep during long films",
+          "To stress how memorable the ending has proved"
+        ],
+        "answer": 3,
+        "explain_es": "Comparación: ha pensado en ese final cada día, a diferencia de esas películas."
+      },
+      {
+        "type": "vocab",
+        "q": "In 'The last series was hit and miss', 'hit and miss' means…",
+        "options": [
+          "full of violent scenes",
+          "cancelled and then revived",
+          "good in some parts and poor in others",
+          "popular with critics but not the public"
+        ],
+        "answer": 2,
+        "explain_es": "'To be hit and miss' es ser irregular: unas partes funcionan y otras no."
+      }
+    ],
+    "ev": [
+      "Predictably, the internet is furious.",
+      "Admittedly, the complaints are not all foolish.",
+      "Ironically, the fans who most admired the programme's refusal to behave like other crime dramas are now demanding that it behave like one."
+    ]
+  },
+  {
+    "id": "r7-c1-i-did-like-the-giant-squid",
+    "title": "I Did Like the Giant Squid",
+    "level": "C1",
+    "genre": "email",
+    "topic": "Defending a film choice to a film club",
+    "emoji": "🦑",
+    "unit": 5,
+    "grammar": [
+      2
+    ],
+    "words": 463,
+    "focus": "Emphasis with do, does and did",
+    "paragraphs": [
+      "Dear fellow members of the Tuesday Film Club,",
+      "I have now received eleven messages about last week's screening, one of them in capital letters, and I feel that I owe you a reply. I chose Tentacle Harbour. I do not deny it. I did also warn you, in the August newsletter, that my turn was coming and that I was in the mood for something with a submarine.",
+      "Let me begin with what I concede. The dialogue is dreadful. The scientist does explain the plot to her own husband, who was there when it happened. The plot twist is visible from roughly the opening titles, so I will not apologise to Bernard for giving it away in the car park. And the squid, when it finally appears, does look as though it has been assembled from garden hose.",
+      "However, several of you wrote that nobody enjoyed it. That is simply not so. I did see people leaning forward. Mrs Adeyemi did grab my arm when the lights went out on the research station. Gustavo, who describes the film in his message as an insult to the intelligence, did stay for the whole of it, although his bus left halfway through and he has since told me that he walked home.",
+      "My real point is this. For two years we have watched critically acclaimed films about silent farmers and disappointing inheritances, and I have admired most of them. I really did love the one about the beekeeper. But we do tend to talk about those films in the same careful voices, taking turns, agreeing that the photography was extraordinary. Last Tuesday we argued for an hour and ten minutes. Two people who had never spoken to each other discovered that they share strong feelings about the behaviour of large cephalopods. We did not finish until the caretaker switched off the heating.",
+      "A blockbuster asks you to suspend disbelief, and some of us are out of practice. It is not a shameful thing to be asked. I suspect that a film can be badly made and still do something that a well-made one does not, which is to get a room of cautious people shouting at a screen. Some of you have forgotten how enjoyable it is to be wrong about something that does not matter in the slightest.",
+      "I am not suggesting that we make a habit of it. Winston's proposal for next month, a three-hour documentary about the history of the postage stamp, does sound rigorous, and I will attend. I shall even bring biscuits. All I ask is that when my turn comes round again in the spring, you do give the sequel a chance.",
+      "There is, I am afraid, a sequel. I did check.",
+      "With warm regards and no regrets,",
+      "Priscilla"
+    ],
+    "glossary": [
+      [
+        "screening",
+        "proyección, pase"
+      ],
+      [
+        "concede",
+        "admitir, reconocer"
+      ],
+      [
+        "garden hose",
+        "manguera de jardín"
+      ],
+      [
+        "inheritance",
+        "herencia"
+      ],
+      [
+        "cephalopod",
+        "cefalópodo"
+      ],
+      [
+        "caretaker",
+        "conserje, encargado"
+      ],
+      [
+        "rigorous",
+        "riguroso"
+      ],
+      [
+        "sequel",
+        "secuela, continuación"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "Priscilla insists that the club members were given no notice of the kind of film she might choose.",
+        "answer": "F",
+        "explain_es": "Falso: 'I did also warn you, in the August newsletter'. El 'did' enfático subraya que sí avisó."
+      },
+      {
+        "type": "tf",
+        "q": "Priscilla admits that the squid looks unconvincing.",
+        "answer": "T",
+        "explain_es": "Verdadero: 'does look as though it has been assembled from garden hose'."
+      },
+      {
+        "type": "mc",
+        "q": "Why does she write 'I really did love the one about the beekeeper'?",
+        "options": [
+          "To suggest that she has since changed her mind about it",
+          "To head off the idea that she dislikes serious films",
+          "To propose that the club should watch it a second time",
+          "To admit that she had only pretended to enjoy it"
+        ],
+        "answer": 1,
+        "explain_es": "El 'did' enfático contradice una posible suposición: que no le gustan las películas serias."
+      },
+      {
+        "type": "mc",
+        "q": "What can we infer about Gustavo?",
+        "options": [
+          "He was more absorbed than he is willing to admit",
+          "He left early in order to catch his bus home",
+          "He sent the message written in capital letters",
+          "He had seen the film before and disliked it"
+        ],
+        "answer": 0,
+        "explain_es": "Inferencia: perdió el autobús por quedarse hasta el final, aunque llama a la película un insulto."
+      },
+      {
+        "type": "mc",
+        "q": "What is Priscilla's main argument in favour of her choice?",
+        "options": [
+          "Its photography was as good as that of acclaimed films",
+          "Its plot was harder to predict than members claimed",
+          "It made the members debate with unusual energy",
+          "It cost the club much less than the usual titles"
+        ],
+        "answer": 2,
+        "explain_es": "Discutieron más de una hora y personas que nunca habían hablado encontraron algo en común."
+      },
+      {
+        "type": "mc",
+        "q": "What is the effect of the line 'I did check'?",
+        "options": [
+          "It shows that she doubts the sequel really exists",
+          "It apologises in advance for wasting their time",
+          "It warns them that the sequel has had poor reviews",
+          "It playfully signals that she means to choose it"
+        ],
+        "answer": 3,
+        "explain_es": "Humor: ya ha comprobado que hay secuela porque piensa proponerla."
+      },
+      {
+        "type": "vocab",
+        "q": "In this email, 'to suspend disbelief' means to…",
+        "options": [
+          "postpone judging a film until the following week",
+          "accept the unlikely in order to enjoy a story",
+          "refuse to believe what a character is saying",
+          "stop a screening because it is unconvincing"
+        ],
+        "answer": 1,
+        "explain_es": "'Suspend disbelief' es aceptar lo inverosímil para disfrutar de la historia."
+      }
+    ],
+    "ev": [
+      "I did also warn you, in the August newsletter",
+      "Mrs Adeyemi did grab my arm when the lights went out on the research station.",
+      "But we do tend to talk about those films in the same careful voices"
+    ]
+  },
+  {
+    "id": "r7-c1-the-tuner-of-cerro-alegre",
+    "title": "The Man Who Tuned the Hill",
+    "level": "C1",
+    "genre": "memoir",
+    "topic": "A piano tuner in Valparaíso",
+    "emoji": "🎹",
+    "unit": 6,
+    "grammar": [
+      1
+    ],
+    "words": 488,
+    "focus": "will and would for habits",
+    "paragraphs": [
+      "My great-uncle Evaristo tuned pianos in Valparaíso for forty-four years, mostly on the steep hills where the houses lean against one another and a piano, once it has gone in, never comes out again. In the summers of my childhood I was lent to him as a bag carrier. I was nine, completely uninterested in music and, by general agreement, tone-deaf. He did not care for me much either, at first.",
+      "He would set off at eight. He would not take the lifts that haul people up the hillsides, on the grounds that stairs were free, and so I would climb behind him with the leather case banging against my knees. At each door he would remove his hat, ask after someone's health and accept a cup of tea that he had no intention of drinking. Then he would lift the lid of the piano and stand looking inside for a long minute without touching anything, as a doctor might look at a patient who has been exaggerating.",
+      "He had opinions about songs. Anything catchy was suspect. When a tune from the radio took over the whole city for a month and then faded into obscurity, he would go on humming it, wrongly and on purpose, to annoy my aunt. Yet if a client asked him to play something afterwards, he would never refuse, and he would choose whatever that person's mother had liked. I only worked this out much later. He kept it all in a notebook, the dead relatives and their waltzes.",
+      "He was not an easy man. Strangers still tell me how charming he was, but at home he would correct the way you closed a drawer. My aunt used to say that he would rather be right than fed. When he was in a temper he would polish his tuning fork, and we all knew to go outside. He once refused payment from a widow and then quarrelled with her for a quarter of an hour about whether he had.",
+      "My father, who is a dentist and therefore practical, cannot understand why I became a sound engineer. 'You'll sit for hours listening to one note,' he says, in the voice he keeps for telling people about their molars. It is true that I will. I will play the same four seconds of a recording thirty times while the singer drinks cold coffee and regrets hiring me.",
+      "Evaristo's case is in my studio now. Most of the tools are useless to me, and I have no idea what two of them are for. But on difficult days I take out the notebook. The entries are very short. 'Señora Ibáñez, flat in the middle, husband likes the old harbour song.' There are some eight hundred of them. I doubt that any piece of work I produce will stand the test of time as well as that list, which was never intended to be read by anyone."
+    ],
+    "glossary": [
+      [
+        "steep",
+        "empinado"
+      ],
+      [
+        "haul",
+        "arrastrar, subir con esfuerzo"
+      ],
+      [
+        "lid",
+        "tapa"
+      ],
+      [
+        "hum",
+        "tararear"
+      ],
+      [
+        "waltz",
+        "vals"
+      ],
+      [
+        "temper",
+        "mal genio"
+      ],
+      [
+        "tuning fork",
+        "diapasón"
+      ],
+      [
+        "flat",
+        "desafinado por debajo del tono (bemol)"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "The sentence 'He would set off at eight' describes something Evaristo did regularly in the past.",
+        "answer": "T",
+        "explain_es": "Verdadero: aquí 'would' expresa un hábito pasado, no un condicional."
+      },
+      {
+        "type": "tf",
+        "q": "Evaristo usually travelled up the hills by lift in order to save his strength.",
+        "answer": "F",
+        "explain_es": "Falso: 'He would not take the lifts' porque las escaleras eran gratis."
+      },
+      {
+        "type": "mc",
+        "q": "What did the writer understand only years later?",
+        "options": [
+          "That his great-uncle secretly enjoyed catchy songs",
+          "That the tunes he played were chosen to comfort each client",
+          "That his aunt had written most of the notebook herself",
+          "That the clients paid extra to hear him play"
+        ],
+        "answer": 1,
+        "explain_es": "Tocaba lo que le gustaba a la madre de cada persona y lo anotaba."
+      },
+      {
+        "type": "mc",
+        "q": "What does 'It is true that I will' mean in paragraph 5?",
+        "options": [
+          "The writer promises to do so in the future",
+          "The writer refuses to change his father's mind",
+          "The writer admits that this is typical of him",
+          "The writer predicts that he will lose his job"
+        ],
+        "answer": 2,
+        "explain_es": "'Will' describe un comportamiento característico: admite que es típico de él."
+      },
+      {
+        "type": "mc",
+        "q": "How does the writer present his great-uncle?",
+        "options": [
+          "As a difficult man who showed care in quiet ways",
+          "As a gentle man who was unfairly criticised at home",
+          "As a gifted performer who resented tuning pianos",
+          "As a practical man with little interest in people"
+        ],
+        "answer": 0,
+        "explain_es": "Era difícil en casa, pero recordaba las canciones de los muertos de cada familia."
+      },
+      {
+        "type": "mc",
+        "q": "Why does the writer value the notebook so highly?",
+        "options": [
+          "It explains what the unfamiliar tools are for",
+          "It contains songs that have never been recorded",
+          "It proves that his father was wrong about him",
+          "It reflects work done with no thought of recognition"
+        ],
+        "answer": 3,
+        "explain_es": "La lista nunca se escribió para ser leída y aun así perdura."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 3, 'faded into obscurity' means…",
+        "options": [
+          "became quieter and more sombre",
+          "was banned from the radio",
+          "was gradually forgotten",
+          "was rewritten by another singer"
+        ],
+        "answer": 2,
+        "explain_es": "'Fade into obscurity' es caer en el olvido."
+      }
+    ],
+    "ev": [
+      "He would set off at eight.",
+      "Then he would lift the lid of the piano and stand looking inside for a long minute without touching anything",
+      "When he was in a temper he would polish his tuning fork"
+    ]
+  },
+  {
+    "id": "r7-c1-living-with-a-future-legend",
+    "title": "Living With a Future Legend",
+    "level": "C1",
+    "genre": "humorous column",
+    "topic": "A flatmate who dreams of pop stardom",
+    "emoji": "🎸",
+    "unit": 6,
+    "grammar": [
+      1
+    ],
+    "words": 490,
+    "focus": "will and would for habits",
+    "paragraphs": [
+      "My flatmate Barnaby is going to be extremely famous. He has told me so, and he has asked me to keep a record for the documentary. This is my first instalment.",
+      "Barnaby writes songs at night. He will not write them at any other time. Somewhere around one in the morning he will find a chord he likes, and he will play it until the chord gives up. He will then knock on my door to ask whether it sounds derivative. It does. It sounds like a very popular song from the year we were born, and when I point this out he will look at me with real pity and explain that the other song sounds like his.",
+      "In fairness, he is not tone-deaf. He can sing, which is the worst part, because it means that there is no honest way to make him stop. What he cannot do is finish. He will write a marvellous first verse, hum vaguely where the chorus ought to be and then announce that lyrics are a prison.",
+      "He also has views on integrity. In the spring a company that makes frozen peas offered him a respectable fee for thirty seconds of music. Every evening that week Barnaby would pace the kitchen, asking the kettle whether an artist could sell out before anyone had bought him. He would draft refusals and read them aloud. Then the rent fell due, and the peas now have a jingle. He maintains that it is ironic.",
+      "The jingle, unfortunately, is excellent. Children sing it on buses. My own mother rang me to sing it down the telephone, and when I told her who had written it she asked whether he was single. He has asked me, with dignity, to stop humming it in the kitchen. I have not managed it, and neither has he.",
+      "You would expect this to have pleased him. It has not. An artist, it turns out, can go viral for entirely the wrong thing, and Barnaby is now tormented by the possibility of being remembered as a one-hit wonder whose one hit was about vegetables. He will sit in the dark with a bag of them on his knee. I do not ask why.",
+      "I should not mock. Last winter, when my job ended and I was not sleeping either, he would come in with two mugs and play something quiet without asking what was wrong. He would never mention it the next day. None of those tunes was ever written down, and I doubt that he could reproduce them. One of them struck a chord that I have been trying to hum ever since.",
+      "So for the documentary, let the record show that he leaves wet towels on chairs, that he will borrow your charger and deny its existence, and that he is, on the right night, very good indeed. He would like it noted that he has started a second verse."
+    ],
+    "glossary": [
+      [
+        "instalment",
+        "entrega (de una serie)"
+      ],
+      [
+        "chord",
+        "acorde"
+      ],
+      [
+        "chorus",
+        "estribillo"
+      ],
+      [
+        "fee",
+        "honorarios, pago"
+      ],
+      [
+        "kettle",
+        "hervidor, tetera eléctrica"
+      ],
+      [
+        "jingle",
+        "melodía publicitaria"
+      ],
+      [
+        "tormented",
+        "atormentado"
+      ],
+      [
+        "charger",
+        "cargador"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "The writer uses 'He will not write them at any other time' to describe a fixed habit of Barnaby's.",
+        "answer": "T",
+        "explain_es": "Verdadero: 'will' o 'will not' describe aquí conducta característica en el presente, no un plan futuro."
+      },
+      {
+        "type": "tf",
+        "q": "Barnaby turned down the offer from the frozen pea company.",
+        "answer": "F",
+        "explain_es": "Falso: redactaba negativas, pero venció el alquiler y ahora hay un jingle."
+      },
+      {
+        "type": "mc",
+        "q": "According to the writer, what is Barnaby's main weakness as a songwriter?",
+        "options": [
+          "He is unable to sing in tune",
+          "He rarely completes what he starts",
+          "He refuses to work late at night",
+          "He copies other people's words"
+        ],
+        "answer": 1,
+        "explain_es": "'What he cannot do is finish.'"
+      },
+      {
+        "type": "mc",
+        "q": "Why is Barnaby unhappy about the success of the jingle?",
+        "options": [
+          "He was paid far less than he had been promised",
+          "He believes someone else is claiming to have written it",
+          "He is afraid it will be all he is known for",
+          "He thinks children are singing it incorrectly"
+        ],
+        "answer": 2,
+        "explain_es": "Teme ser recordado como un artista de un solo éxito, y sobre verduras."
+      },
+      {
+        "type": "mc",
+        "q": "What does 'he would come in with two mugs' show about Barnaby?",
+        "options": [
+          "He regularly kept the writer company when times were hard",
+          "He would have helped if the writer had asked him to",
+          "He wanted an audience for songs he was recording",
+          "He once visited the writer to apologise for the noise"
+        ],
+        "answer": 0,
+        "explain_es": "'Would' indica un hábito pasado: lo acompañaba repetidamente sin preguntar."
+      },
+      {
+        "type": "mc",
+        "q": "What is the overall attitude of the writer towards Barnaby?",
+        "options": [
+          "Amused by him but secretly envious of his success",
+          "Patient with him but close to moving out",
+          "Loyal to him but doubtful of his talent",
+          "Exasperated by him but genuinely fond of him"
+        ],
+        "answer": 3,
+        "explain_es": "Se burla de sus manías, pero reconoce su talento y su lealtad."
+      },
+      {
+        "type": "vocab",
+        "q": "In the column, 'to sell out' means to…",
+        "options": [
+          "have no tickets left for a concert",
+          "give up artistic principles for money",
+          "sell every copy of a new recording",
+          "reveal a friend's private secret"
+        ],
+        "answer": 1,
+        "explain_es": "Aquí 'sell out' es venderse: traicionar los principios artísticos por dinero."
+      }
+    ],
+    "ev": [
+      "He will not write them at any other time.",
+      "He will write a marvellous first verse",
+      "Barnaby would pace the kitchen"
+    ]
+  },
+  {
+    "id": "r7-c1-the-free-blender-that-cost-me",
+    "title": "The Free Blender That Cost Me a Fortune",
+    "level": "C1",
+    "genre": "consumer blog",
+    "topic": "Free gifts and hidden subscriptions",
+    "emoji": "🎁",
+    "unit": 8,
+    "grammar": [
+      0
+    ],
+    "words": 494,
+    "focus": "Placement of direct and indirect objects",
+    "paragraphs": [
+      "I am not a person who makes impulse buys. I compare prices, I read the small print and I once returned a kettle for being misleading. So when a kitchen company in Melbourne offered me a free blender, I congratulated myself on seeing through it, and then I filled in the form.",
+      "The advertisement was very good. It did not try to sell me anything. A cheerful woman simply said that the firm was sending a blender to two hundred lucky households, and that all she needed from us was a small delivery charge. 'We'd love to give you one,' she said, looking directly at me. I was, I now realise, the precise target audience: thirty-four, newly interested in soup and in possession of a little disposable income.",
+      "The blender arrived. It was not a bad blender. Three weeks later, however, the company charged my card forty-nine dollars for something called the Flavour Circle. By accepting the gift, I had apparently agreed to receive a box of spice mixtures every month. I wrote to them and asked them to show me the agreement. They showed it to me. It was on the fourth screen, in pale grey.",
+      "What followed was an education. I rang the number. A man explained the policy to me twice. He could not cancel the subscription himself, but he could offer me a discount. I did not want a discount. He offered it to my partner, who had wandered into the room, and she accepted it before I could stop her.",
+      "I then tried writing. I sent the customer team a long and, I felt, devastating email. They sent me a voucher. I described the whole affair to my neighbour, who works in marketing. She listened with professional admiration and then lent me a book about persuasion, which I have not given back to her.",
+      "According to the book, the free item does two things. First, it creates a small debt: someone has given you a present, and it feels rude to refuse them the next favour. Secondly, it gets the company your card details, which is the part that matters. The blender is not the product. The product is your reluctance to make a phone call.",
+      "Consumerism is often described as wanting too much. In my case it was closer to wanting something for nothing, which is a different weakness and a less dignified one. The free blender has so far cost me a hundred and forty-seven dollars, not counting the delivery charge. I have also spent several evenings being angry, and those, as far as I know, cannot be refunded.",
+      "I did eventually cancel. The trick is to put it in writing, quote the date of the first charge and ask them to confirm it to you by email. They confirmed it within a day. They also wished me well and sent my partner a recipe for chutney. She is, I regret to report, completely sold on it."
+    ],
+    "glossary": [
+      [
+        "small print",
+        "letra pequeña"
+      ],
+      [
+        "misleading",
+        "engañoso"
+      ],
+      [
+        "delivery charge",
+        "gastos de envío"
+      ],
+      [
+        "subscription",
+        "suscripción"
+      ],
+      [
+        "devastating",
+        "demoledor"
+      ],
+      [
+        "voucher",
+        "vale, cupón"
+      ],
+      [
+        "reluctance",
+        "reticencia, pocas ganas"
+      ],
+      [
+        "dignified",
+        "digno"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "In the sentence 'They showed it to me', 'it' refers to the agreement.",
+        "answer": "T",
+        "explain_es": "Verdadero: el objeto directo pronominal 'it' va antes de 'to me' y se refiere a 'the agreement'."
+      },
+      {
+        "type": "tf",
+        "q": "The writer returned the book to the neighbour after reading it.",
+        "answer": "F",
+        "explain_es": "Falso: 'which I have not given back to her'."
+      },
+      {
+        "type": "mc",
+        "q": "Who accepted the discount offered over the telephone?",
+        "options": [
+          "The writer, after some hesitation",
+          "The writer's partner",
+          "The neighbour who works in marketing",
+          "Nobody, because it was withdrawn"
+        ],
+        "answer": 1,
+        "explain_es": "'He offered it to my partner... and she accepted it.'"
+      },
+      {
+        "type": "mc",
+        "q": "According to the book, what is the most important effect of the free item?",
+        "options": [
+          "It persuades customers that the brand makes good products",
+          "It creates brand loyalty that lasts for many years",
+          "It encourages customers to recommend it to neighbours",
+          "It puts the customer's payment details in the firm's hands"
+        ],
+        "answer": 3,
+        "explain_es": "El libro dice que así la empresa obtiene los datos de la tarjeta, 'the part that matters'."
+      },
+      {
+        "type": "mc",
+        "q": "What does the writer mean by 'The product is your reluctance to make a phone call'?",
+        "options": [
+          "The firm profits because people put off cancelling",
+          "The firm earns money from expensive phone lines",
+          "Customers prefer ordering by phone to ordering online",
+          "Staff are reluctant to answer customers' complaints"
+        ],
+        "answer": 0,
+        "explain_es": "Inferencia: el negocio vive de que la gente no se moleste en cancelar."
+      },
+      {
+        "type": "mc",
+        "q": "Which best describes the writer's attitude to himself?",
+        "options": [
+          "He insists that no careful person could have avoided the trap",
+          "He blames his partner for almost everything that happened",
+          "He laughs at having been less clever than he believed",
+          "He is too ashamed to treat the matter with any humour"
+        ],
+        "answer": 2,
+        "explain_es": "Se presenta como comprador cauto y luego se ríe de haber caído."
+      },
+      {
+        "type": "vocab",
+        "q": "When the writer says his partner is 'completely sold on it', he means that she…",
+        "options": [
+          "has been cheated out of her money",
+          "has passed the recipe to someone else",
+          "is thoroughly convinced that it is good",
+          "has agreed to pay for it every month"
+        ],
+        "answer": 2,
+        "explain_es": "'To be sold on something' es estar totalmente convencido de ello."
+      }
+    ],
+    "ev": [
+      "'We'd love to give you one,' she said",
+      "They showed it to me.",
+      "A man explained the policy to me twice."
+    ]
+  },
+  {
+    "id": "r7-c1-sharing-the-river-with-otters",
+    "title": "Sharing the River With Otters: A Residents' Guide",
+    "level": "C1",
+    "genre": "information leaflet",
+    "topic": "Living alongside urban otters",
+    "emoji": "🦦",
+    "unit": 9,
+    "grammar": [
+      0
+    ],
+    "words": 494,
+    "focus": "whenever and wherever compared with when and where",
+    "paragraphs": [
+      "## Welcome back, neighbours",
+      "Five years ago this stretch of river was a concrete drain where nothing much lived. Since the banks were replanted, the water has cleared, the fish have returned and, last spring, a family of otters followed them. They are delightful. They are also wild animals with sharp teeth and no interest in our property rights. This leaflet is meant to help you enjoy them without anyone coming to grief. Several of you have already sent us photographs, most of them slightly blurred.",
+      "## Where you are likely to meet them",
+      "The family sleeps in the reeds below the footbridge, where the bank is too steep for dogs. They do not stay there. Otters go wherever the fish are, and that includes ornamental ponds. If your garden backs onto the water and you keep carp, assume that they know. Some residents have been surprised to find that a fence which stops a fox will not stop an otter. Wherever there is a gap wider than a fist, a young one can squeeze through.",
+      "## When to be careful",
+      "In March, when the pups first leave the den, the adults are at their most protective. Give them at least ten metres. Whenever you see an otter stand upright and stare at you, it is not posing for a photograph. It is deciding about you. Step back slowly and do not turn your flash on. Cyclists should ring early and slow down wherever the path narrows.",
+      "## Dogs, food and good intentions",
+      "Please keep dogs on a lead whenever you walk between the footbridge and the weir. A dog that chases a pup may be met by five adults, and the dog will not win. Never offer food. It is tempting, especially when they look up at you, but an animal that learns to expect snacks will come looking for them where children play. In towns elsewhere, this is usually the point at which residents stop finding otters charming and start demanding that they be removed.",
+      "## A word to pond owners",
+      "We understand that losing fish you have raised for years is upsetting. Netting rarely works. A low electric wire or a solid cover at night usually does. The residents' association has a small fund to offset part of the cost; apply whenever you like, as there is no closing date. Please do not set traps. Otters are protected, and there are heavy penalties for harming them.",
+      "## Why it is worth the trouble",
+      "A river that can support a top predator is a healthy one. Biodiversity is not only something that happens in distant forests; it can happen where you park your car. Our ecosystem is still fragile, and one dry summer or careless chemical spill could undo much of the progress. If you see oil on the water, or an injured animal, ring the number on the sign by the bridge. Someone will answer whenever you call, though after midnight that someone may sound less enthusiastic."
+    ],
+    "glossary": [
+      [
+        "drain",
+        "desagüe, canal de drenaje"
+      ],
+      [
+        "reeds",
+        "juncos, cañas"
+      ],
+      [
+        "pup",
+        "cría (de nutria, perro)"
+      ],
+      [
+        "den",
+        "madriguera"
+      ],
+      [
+        "lead",
+        "correa (de perro)"
+      ],
+      [
+        "weir",
+        "presa pequeña, azud"
+      ],
+      [
+        "netting",
+        "red, malla"
+      ],
+      [
+        "spill",
+        "vertido, derrame"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "'Whenever you see an otter stand upright' refers to one particular occasion in March.",
+        "answer": "F",
+        "explain_es": "Falso: 'whenever' significa cada vez que ocurra, no una ocasión concreta ('when' en marzo sí sitúa un momento)."
+      },
+      {
+        "type": "tf",
+        "q": "According to the leaflet, a fence that keeps out foxes may still let otters in.",
+        "answer": "T",
+        "explain_es": "Verdadero: 'a fence which stops a fox will not stop an otter'."
+      },
+      {
+        "type": "mc",
+        "q": "What does 'Otters go wherever the fish are' mean?",
+        "options": [
+          "Otters will turn up in any place where there are fish",
+          "Otters stay in the one place where fish are plentiful",
+          "Otters go fishing only at certain times of the year",
+          "Otters avoid places where people keep fish"
+        ],
+        "answer": 0,
+        "explain_es": "'Wherever' abarca cualquier lugar, incluidos los estanques ornamentales."
+      },
+      {
+        "type": "mc",
+        "q": "Why should residents never feed the otters?",
+        "options": [
+          "Human food may make the pups seriously ill",
+          "They may start approaching places where children play",
+          "It is likely to attract foxes to the riverbank",
+          "The association could lose its protection fund"
+        ],
+        "answer": 1,
+        "explain_es": "Aprenderían a esperar comida y la buscarían donde juegan los niños."
+      },
+      {
+        "type": "mc",
+        "q": "What can be inferred about some other towns?",
+        "options": [
+          "Their rivers were never polluted to begin with",
+          "They have banned dogs from all riverside paths",
+          "Residents there turned against otters that had lost their fear",
+          "Pond owners there are paid in full for any fish they lose"
+        ],
+        "answer": 2,
+        "explain_es": "Inferencia: cuando las nutrias se acostumbran a la gente, los vecinos piden que las retiren."
+      },
+      {
+        "type": "mc",
+        "q": "Which solution does the leaflet recommend to pond owners?",
+        "options": [
+          "Netting stretched tightly across the water",
+          "Humane traps checked every morning",
+          "A taller fence of the kind used for foxes",
+          "A solid night-time cover or a low electric wire"
+        ],
+        "answer": 3,
+        "explain_es": "'A low electric wire or a solid cover at night usually does.'"
+      },
+      {
+        "type": "vocab",
+        "q": "In 'without anyone coming to grief', 'coming to grief' means…",
+        "options": [
+          "feeling sorry for the animals",
+          "suffering harm or trouble",
+          "attending a sad occasion",
+          "making a formal complaint"
+        ],
+        "answer": 1,
+        "explain_es": "'Come to grief' es sufrir un daño o acabar mal."
+      }
+    ],
+    "ev": [
+      "Otters go wherever the fish are",
+      "In March, when the pups first leave the den, the adults are at their most protective.",
+      "Whenever you see an otter stand upright and stare at you"
+    ]
+  },
+  {
+    "id": "r7-c1-forum-mistakes-that-taught-me",
+    "title": "Forum: The Mistake That Finally Taught Me",
+    "level": "C1",
+    "genre": "online forum",
+    "topic": "Embarrassing moments in learning a language",
+    "emoji": "💬",
+    "unit": 10,
+    "grammar": [
+      2
+    ],
+    "words": 482,
+    "focus": "The get-passive and passives in short answers",
+    "paragraphs": [
+      "## Thread opened by Yusra, Amman",
+      "Our evening class has been asked to interview people about how they learned to get their point across in another language. So, strangers of the internet: did you ever get laughed at, and did it help? Please be honest. I got corrected by a six-year-old last week and I am still recovering.",
+      "## Reply from Matteo, Turin",
+      "Was I laughed at? I was, repeatedly. I moved to Lisbon believing that Italian, spoken slowly and with confidence, was basically Portuguese. It is not. I got sent to the wrong floor, the wrong office and once the wrong building. Nobody was unkind. The man at the bakery simply repeated my order back to me properly, every morning, until I could say it. Did that help? Enormously. I never got taught the word for 'loaf'. I got worn down by it. Last year he retired, and I ordered the wrong cake on purpose, for old times' sake.",
+      "## Reply from Anh Thu, Da Nang",
+      "I learned English mostly from films, so I was fluent in a kind of English that nobody should use at work. In my first meeting with a client I described a delay as 'a total nightmare, mate'. Was I fired? No, I wasn't, but I got taken aside very gently by my manager. She explained that slang is not wrong, only particular. The client, it turned out, had been delighted. My manager had not. We have both laughed about it since, quietly.",
+      "## Reply from Kofi, Kumasi",
+      "I want to disagree a little with the cheerful tone here. My mother tongue is Twi, and at my first school we got punished for speaking it in class. So when people say that being laughed at is good for you, I ask: laughed at by whom? A friend who teases you is one thing. A teacher who makes the room laugh is another. Were we motivated by it? We weren't. We got very quiet.",
+      "## Reply from Yusra",
+      "Kofi, thank you. That needed saying, and it has been noted for the interview. Have your feelings about English been affected by it? You can skip the question.",
+      "## Reply from Kofi",
+      "They have been, yes, though not for ever. The damage got repaired by a lodger from Manchester who mangled every Twi word I taught him and thought it was hilarious. Once I had watched an adult enjoy being bad at something, I could bear to be bad at things myself.",
+      "## Reply from Ingrid, Bergen",
+      "Mine is short. I told a dinner party in Edinburgh that I was very exciting to be there. Was I teased? I still am. It has been eleven years, and the hosts have since become my closest friends. Every invitation includes the hope that I will be exciting. My hosts introduce me that way to strangers. Some things get lost in translation; this one, unfortunately, got found and kept."
+    ],
+    "glossary": [
+      [
+        "recovering",
+        "reponiéndose"
+      ],
+      [
+        "loaf",
+        "hogaza, barra de pan"
+      ],
+      [
+        "worn down",
+        "vencido por insistencia, desgastado"
+      ],
+      [
+        "taken aside",
+        "llevado aparte (para hablar)"
+      ],
+      [
+        "tease",
+        "tomar el pelo, fastidiar en broma"
+      ],
+      [
+        "lodger",
+        "inquilino de una habitación"
+      ],
+      [
+        "mangle",
+        "destrozar (palabras)"
+      ],
+      [
+        "hilarious",
+        "divertidísimo"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "When Anh Thu writes 'No, I wasn't', she means that she was not fired.",
+        "answer": "T",
+        "explain_es": "Verdadero: la respuesta corta pasiva 'No, I wasn't' sustituye a 'I wasn't fired'."
+      },
+      {
+        "type": "tf",
+        "q": "Kofi's reply 'We weren't' means that the pupils were not punished.",
+        "answer": "F",
+        "explain_es": "Falso: 'We weren't' responde a 'Were we motivated by it?': no se sintieron motivados."
+      },
+      {
+        "type": "mc",
+        "q": "What does Ingrid mean by 'I still am'?",
+        "options": [
+          "She is still very excited to visit Edinburgh",
+          "She is still being teased about what she said",
+          "She is still learning to use that adjective",
+          "She is still a close friend of her hosts"
+        ],
+        "answer": 1,
+        "explain_es": "'I still am' es una respuesta corta en pasiva: equivale a 'I am still being teased'."
+      },
+      {
+        "type": "mc",
+        "q": "How did Matteo learn to order correctly?",
+        "options": [
+          "A baker kept repeating the order in correct Portuguese",
+          "A teacher made him memorise the name of each loaf",
+          "A colleague translated the order into Italian for him",
+          "A customer laughed until he changed his pronunciation"
+        ],
+        "answer": 0,
+        "explain_es": "El panadero le devolvía el pedido bien dicho cada mañana."
+      },
+      {
+        "type": "mc",
+        "q": "What distinction does Kofi draw?",
+        "options": [
+          "Between learning at school and learning from films",
+          "Between slang and the language used at work",
+          "Between being mocked by a friend and by someone in authority",
+          "Between children's mistakes and the mistakes of adults"
+        ],
+        "answer": 2,
+        "explain_es": "Un amigo que bromea no es lo mismo que un profesor que hace reír a la clase."
+      },
+      {
+        "type": "mc",
+        "q": "What helped Kofi to recover his confidence?",
+        "options": [
+          "Moving to Manchester to continue his studies",
+          "Receiving an apology from his former school",
+          "Teaching Twi to a class of adult beginners",
+          "Seeing a grown-up enjoy making mistakes"
+        ],
+        "answer": 3,
+        "explain_es": "Vio a un adulto disfrutar de hacerlo mal y pudo tolerar sus propios errores."
+      },
+      {
+        "type": "vocab",
+        "q": "In Anh Thu's reply, to be 'fluent in' a language means to…",
+        "options": [
+          "speak it with no accent at all",
+          "speak it easily and without hesitation",
+          "understand it but never speak it",
+          "know all of its formal grammar"
+        ],
+        "answer": 1,
+        "explain_es": "'Fluent' es hablar con soltura, no sin acento ni sin errores."
+      }
+    ],
+    "ev": [
+      "did you ever get laughed at, and did it help?",
+      "Was I laughed at? I was, repeatedly.",
+      "Was I fired? No, I wasn't, but I got taken aside very gently by my manager."
+    ]
+  },
+  {
+    "id": "r7-c1-to-our-investors-about-the-soup",
+    "title": "To Our Investors, About the Soup",
+    "level": "C1",
+    "genre": "business letter",
+    "topic": "A start-up founder reports a difficult year",
+    "emoji": "🥣",
+    "unit": 12,
+    "grammar": [
+      0
+    ],
+    "words": 490,
+    "focus": "Inversion in conditionals",
+    "paragraphs": [
+      "Dear investors,",
+      "You were promised an honest account of our first year, and here it is. Had I written this letter in March, it would have been much shorter and considerably more cheerful. Our soup delivery service in Leeds had four hundred subscribers, a waiting list and a delivery bicycle with our name on it. We expected to break even by summer.",
+      "We did not. Revenue grew, but costs grew faster, and by August we were firmly in the red. I could blame the price of vegetables, and part of the blame belongs there. The larger share is mine. Had I carried out proper due diligence on our second kitchen, I would have discovered that the drains were unfit for purpose. Instead I discovered it on the morning of our biggest order, standing in two inches of water.",
+      "The second error was subtler. Customers told us that they loved having a choice, so we offered twelve soups a week. Had we watched what they did rather than listening to what they said, we would have noticed that nine in ten ordered the same three. The other nine soups were cooked, chilled and, far too often, thrown away. It was an expensive way to learn that people enjoy variety mainly in theory.",
+      "We have therefore scaled back. There are now four soups, one kitchen and a team of four, myself included. This was painful. Two good people left in September, and I will not describe that as streamlining. Were I able to give them their jobs back tomorrow, I would. The three who stayed agreed to a month of shorter hours, which I had no right to expect and have not forgotten.",
+      "The news since then is modest but real. In November the business covered its costs for the first time. It was by eleven pounds, and we celebrated as if it had been eleven thousand. A chain of three cafés has asked to stock us, and we are negotiating terms. Should the deal go through, it would add roughly a fifth to our monthly sales. Should it fall through, we can still survive on subscriptions, though without much room for surprises.",
+      "I am asking you for one thing: a further six months before any discussion of closing. I am not asking for more money. Were we to need it, you would hear from me early, with figures, and not on a Friday evening. Had it not been for your patience in August, there would be nothing to report at all.",
+      "Some of you have suggested that we think outside the box and move into salads, smoothies or meal kits. I am grateful for the ideas and intend to ignore them for now. We have only just learned how to sell soup.",
+      "Should you wish to see the accounts in detail, the kitchen is open on Thursdays. There is a spare apron, and the drains are excellent.",
+      "Yours sincerely,",
+      "Delphine Okoro"
+    ],
+    "glossary": [
+      [
+        "subscriber",
+        "suscriptor"
+      ],
+      [
+        "unfit for purpose",
+        "inservible para su función"
+      ],
+      [
+        "chilled",
+        "refrigerado"
+      ],
+      [
+        "streamlining",
+        "racionalización (de plantilla o procesos)"
+      ],
+      [
+        "stock",
+        "vender, tener en existencias"
+      ],
+      [
+        "terms",
+        "condiciones"
+      ],
+      [
+        "apron",
+        "delantal"
+      ],
+      [
+        "spare",
+        "de sobra, extra"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "'Had I carried out proper due diligence' means that the writer did not check the second kitchen properly.",
+        "answer": "T",
+        "explain_es": "Verdadero: la inversión 'Had I...' es un condicional irreal del pasado: no lo hizo."
+      },
+      {
+        "type": "tf",
+        "q": "The writer is asking the investors to provide additional money now.",
+        "answer": "F",
+        "explain_es": "Falso: 'I am not asking for more money'."
+      },
+      {
+        "type": "mc",
+        "q": "What does 'Should the deal go through' express?",
+        "options": [
+          "Advice that the deal ought to be accepted",
+          "A possibility that has not yet been decided",
+          "A regret that the deal was never completed",
+          "An obligation that the cafés must now meet"
+        ],
+        "answer": 1,
+        "explain_es": "'Should + sujeto' equivale a 'if it happens to': una posibilidad futura abierta."
+      },
+      {
+        "type": "mc",
+        "q": "What was the problem with offering twelve soups?",
+        "options": [
+          "Customers complained that the choice was confusing",
+          "The second kitchen was too small to cook them all",
+          "Most were rarely ordered and much food was wasted",
+          "The delivery bicycle could not carry the variety"
+        ],
+        "answer": 2,
+        "explain_es": "Nueve de cada diez pedían las mismas tres; el resto se tiraba."
+      },
+      {
+        "type": "mc",
+        "q": "Why does the writer refuse to call the September departures 'streamlining'?",
+        "options": [
+          "She will not disguise a painful loss with business jargon",
+          "The two people in question left entirely by choice",
+          "The team has in fact grown larger since that month",
+          "The investors have told her not to use that word"
+        ],
+        "answer": 0,
+        "explain_es": "Actitud: no quiere suavizar con jerga la pérdida de dos buenas personas."
+      },
+      {
+        "type": "mc",
+        "q": "What is the overall tone of the letter?",
+        "options": [
+          "Apologetic, but evasive about who was to blame",
+          "Upbeat and confident, with no sense of risk",
+          "Formal and detached, with no personal feeling",
+          "Candid and measured, with some dry humour"
+        ],
+        "answer": 3,
+        "explain_es": "Reconoce errores, informa con prudencia y bromea sobre los desagües."
+      },
+      {
+        "type": "vocab",
+        "q": "In the letter, 'in the red' means…",
+        "options": [
+          "making very large profits",
+          "spending more than is earned",
+          "under investigation for fraud",
+          "waiting for a bank loan"
+        ],
+        "answer": 1,
+        "explain_es": "'In the red' es estar en números rojos, con pérdidas."
+      }
+    ],
+    "ev": [
+      "Had I written this letter in March, it would have been much shorter and considerably more cheerful.",
+      "Were I able to give them their jobs back tomorrow, I would.",
+      "Should the deal go through, it would add roughly a fifth to our monthly sales."
+    ]
+  }
+]

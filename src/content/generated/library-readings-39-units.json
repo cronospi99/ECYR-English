@@ -1,0 +1,1093 @@
+[
+  {
+    "id": "r39-a1-new-pen-friend-chat",
+    "title": "Are You the New Girl?",
+    "level": "A1",
+    "genre": "chat",
+    "topic": "Meeting people",
+    "focus": "Wh- and yes/no questions with to be",
+    "emoji": "💬",
+    "words": 111,
+    "paragraphs": [
+      "Kenji: Hi! Are you the new student in Class 6B?",
+      "Amara: Yes, I am. My name is Amara. What's your name?",
+      "Kenji: I'm Kenji. My nickname is Ken. Where are you from, Amara?",
+      "Amara: I'm from Ghana. Are you from here?",
+      "Kenji: No, I'm not. I'm from Japan, but my house is here in Leeds now. How old are you?",
+      "Amara: I'm eleven. Is our teacher nice?",
+      "Kenji: Yes, she is. She's really nice. Her name is Mrs Kaur.",
+      "Amara: Good! Who is your best friend in the class?",
+      "Kenji: Lucas. He's funny. He's also my neighbour. Are you free at lunch?",
+      "Amara: Yes, I am. See you at the door!"
+    ],
+    "glossary": [
+      [
+        "nickname",
+        "apodo"
+      ],
+      [
+        "funny",
+        "gracioso"
+      ],
+      [
+        "neighbour",
+        "vecino"
+      ],
+      [
+        "free",
+        "libre"
+      ],
+      [
+        "lunch",
+        "almuerzo"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Where is Amara from?",
+        "options": [
+          "Japan",
+          "Ghana",
+          "Leeds",
+          "India"
+        ],
+        "answer": 1,
+        "explain_es": "Amara dice: 'I'm from Ghana'."
+      },
+      {
+        "type": "tf",
+        "q": "Kenji is from Leeds.",
+        "answer": "F",
+        "explain_es": "Kenji dice: 'I'm from Japan, but my house is here in Leeds now'."
+      },
+      {
+        "type": "mc",
+        "q": "Amara asks, 'Is our teacher nice?' What is Kenji's answer?",
+        "options": [
+          "No, she isn't.",
+          "Yes, he is.",
+          "Yes, she is.",
+          "No, I'm not."
+        ],
+        "answer": 2,
+        "explain_es": "Kenji dice: 'Yes, she is. She's really nice'."
+      },
+      {
+        "type": "gap",
+        "q": "Kenji's nickname is ____.",
+        "answer": "Ken",
+        "explain_es": "Kenji dice: 'My nickname is Ken'."
+      },
+      {
+        "type": "tf",
+        "q": "Amara is eleven.",
+        "answer": "T",
+        "explain_es": "Amara dice: 'I'm eleven'."
+      },
+      {
+        "type": "mc",
+        "q": "Who is Lucas?",
+        "options": [
+          "Kenji's brother",
+          "Amara's cousin",
+          "The class teacher",
+          "Kenji's best friend"
+        ],
+        "answer": 3,
+        "explain_es": "Amara pregunta 'Who is your best friend in the class?' y Kenji responde: 'Lucas'."
+      }
+    ],
+    "unit": 1,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "Are you the new student in Class 6B?",
+      "Where are you from, Amara?",
+      "Is our teacher nice?"
+    ]
+  },
+  {
+    "id": "r39-a1-neighbour-picnic-email",
+    "title": "Picnic on Sunday?",
+    "level": "A1",
+    "genre": "email",
+    "topic": "Invitations",
+    "focus": "Wh- and yes/no questions; object pronouns",
+    "emoji": "🧺",
+    "words": 108,
+    "paragraphs": [
+      "Hi Farah,",
+      "How are you? Our family picnic is in Hill Park on Sunday, and we want to invite you. Do you want to come with us?",
+      "My cousin Diego is here this week. Do you know him? He's very friendly, and everybody likes him. My mum makes great lemon cake. She always makes it for picnics!",
+      "What do you like to eat? Please tell me. Dad can buy it on Saturday. You don't need to pay, because everything is free for our guests.",
+      "Where can we meet? My house is near yours, so we can walk there together at eleven. Can you call me tonight?",
+      "Love,",
+      "Mei"
+    ],
+    "glossary": [
+      [
+        "invite",
+        "invitar"
+      ],
+      [
+        "cousin",
+        "primo"
+      ],
+      [
+        "guests",
+        "invitados"
+      ],
+      [
+        "meet",
+        "encontrarse, reunirse"
+      ],
+      [
+        "together",
+        "juntos"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Why does Mei write to Farah?",
+        "options": [
+          "To invite her to a picnic",
+          "To ask for a cake recipe",
+          "To say goodbye to her",
+          "To invite her to a birthday"
+        ],
+        "answer": 0,
+        "explain_es": "El texto dice: 'we want to invite you'."
+      },
+      {
+        "type": "tf",
+        "q": "Diego is Mei's brother.",
+        "answer": "F",
+        "explain_es": "El texto dice: 'My cousin Diego is here this week'."
+      },
+      {
+        "type": "mc",
+        "q": "'My mum makes great lemon cake. She always makes it for picnics!' What is 'it'?",
+        "options": [
+          "The picnic",
+          "The park",
+          "The lemon cake",
+          "The house"
+        ],
+        "answer": 2,
+        "explain_es": "'it' sustituye a 'great lemon cake', en la frase anterior."
+      },
+      {
+        "type": "gap",
+        "q": "Mei and Farah can walk to the park together at ____.",
+        "answer": "eleven",
+        "accept": [
+          "11",
+          "11:00",
+          "eleven o'clock"
+        ],
+        "explain_es": "El texto dice: 'we can walk there together at eleven'."
+      },
+      {
+        "type": "tf",
+        "q": "Farah doesn't need to pay for the food.",
+        "answer": "T",
+        "explain_es": "El texto dice: 'You don't need to pay'."
+      },
+      {
+        "type": "mc",
+        "q": "Who can buy Farah's food on Saturday?",
+        "options": [
+          "Mei's mum",
+          "Mei's dad",
+          "Diego",
+          "Farah"
+        ],
+        "answer": 1,
+        "explain_es": "El texto dice: 'Dad can buy it on Saturday'."
+      }
+    ],
+    "unit": 4,
+    "grammar": [
+      0
+    ],
+    "ev": [
+      "Do you want to come with us?",
+      "Do you know him?",
+      "She always makes it for picnics!"
+    ]
+  },
+  {
+    "id": "r39-a1-juice-bar-story",
+    "title": "Would You Like a Juice?",
+    "level": "A1",
+    "genre": "short story",
+    "topic": "Food and drink",
+    "focus": "Questions and offers with would",
+    "emoji": "🥤",
+    "words": 116,
+    "paragraphs": [
+      "It is a hot day in Mombasa. Juma works at his aunt's juice bar, and today is his first day.",
+      "An old man sits down. 'Good afternoon,' says Juma. 'Would you like a drink?' 'Yes, please,' says the man. 'Would you like mango or pineapple?' 'Mango, please.'",
+      "Then a girl comes with her little brother. 'Would you like to order?' asks Juma. 'We only have one coin,' says the girl. 'One juice, please.'",
+      "Juma looks at his aunt. She smiles. Juma takes two glasses. 'Would your brother like one too? It's free today.' The girl is very happy.",
+      "'You're a good helper,' says his aunt. 'Would you like to work here again tomorrow?' 'Yes, I would!'"
+    ],
+    "glossary": [
+      [
+        "aunt",
+        "tía"
+      ],
+      [
+        "pineapple",
+        "piña"
+      ],
+      [
+        "order",
+        "pedir (comida o bebida)"
+      ],
+      [
+        "coin",
+        "moneda"
+      ],
+      [
+        "helper",
+        "ayudante"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Where does Juma work today?",
+        "options": [
+          "At a school",
+          "At a juice bar",
+          "At a fruit farm",
+          "At a cake shop"
+        ],
+        "answer": 1,
+        "explain_es": "El texto dice: 'Juma works at his aunt's juice bar'."
+      },
+      {
+        "type": "mc",
+        "q": "Which juice does the old man want?",
+        "options": [
+          "Pineapple",
+          "Orange",
+          "Lemon",
+          "Mango"
+        ],
+        "answer": 3,
+        "explain_es": "El hombre responde: 'Mango, please'."
+      },
+      {
+        "type": "tf",
+        "q": "The girl has a lot of money.",
+        "answer": "F",
+        "explain_es": "La niña dice: 'We only have one coin'."
+      },
+      {
+        "type": "gap",
+        "q": "The second juice is ____ today.",
+        "answer": "free",
+        "explain_es": "Juma dice: 'It's free today'."
+      },
+      {
+        "type": "mc",
+        "q": "The aunt asks, 'Would you like to work here again tomorrow?' What does Juma want?",
+        "options": [
+          "To stop working now",
+          "To go home early",
+          "To work there again",
+          "To drink a juice"
+        ],
+        "answer": 2,
+        "explain_es": "Juma responde: 'Yes, I would!'."
+      },
+      {
+        "type": "tf",
+        "q": "Today is Juma's first day at the juice bar.",
+        "answer": "T",
+        "explain_es": "El texto dice: 'today is his first day'."
+      }
+    ],
+    "unit": 4,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "Would you like a drink?",
+      "Would you like mango or pineapple?",
+      "Would you like to order?"
+    ]
+  },
+  {
+    "id": "r39-a1-theatre-pickup-forum",
+    "title": "Find Your Helper at the Festival",
+    "level": "A1",
+    "genre": "notice",
+    "topic": "School festival",
+    "focus": "Participle phrases to identify people",
+    "emoji": "🎪",
+    "words": 116,
+    "paragraphs": [
+      "WELCOME TO THE SUMMER FESTIVAL! Do you need help? Look for our helpers.",
+      "The tall woman wearing a green hat is Mrs Novak. She sells the tickets at the front gate.",
+      "The man standing next to the stage is Mr Haddad. He has a short black beard and glasses. Ask him about the music.",
+      "Do you want food? Find the girl carrying a big basket. That's Priya. She has long curly hair, and she sells sandwiches.",
+      "Are you lost? Go to the boy sitting under the red umbrella. His name is Tom. He is short, with straight blond hair. He has a map of the school.",
+      "The woman holding a white box is our nurse, Rosa."
+    ],
+    "glossary": [
+      [
+        "helpers",
+        "ayudantes"
+      ],
+      [
+        "stage",
+        "escenario, tarima"
+      ],
+      [
+        "beard",
+        "barba"
+      ],
+      [
+        "basket",
+        "canasta, cesta"
+      ],
+      [
+        "lost",
+        "perdido"
+      ],
+      [
+        "holding",
+        "sosteniendo"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Who sells the tickets?",
+        "options": [
+          "The woman holding a box",
+          "The girl carrying a basket",
+          "The woman wearing a green hat",
+          "The man standing by the stage"
+        ],
+        "answer": 2,
+        "explain_es": "El texto dice: 'The tall woman wearing a green hat is Mrs Novak. She sells the tickets'."
+      },
+      {
+        "type": "tf",
+        "q": "Mr Haddad has a long beard.",
+        "answer": "F",
+        "explain_es": "El texto dice: 'He has a short black beard'."
+      },
+      {
+        "type": "mc",
+        "q": "You want a sandwich. Who do you look for?",
+        "options": [
+          "The girl carrying a big basket",
+          "The boy sitting under the umbrella",
+          "The woman wearing a green hat",
+          "The man standing next to the stage"
+        ],
+        "answer": 0,
+        "explain_es": "El texto dice: 'Find the girl carrying a big basket... she sells sandwiches'."
+      },
+      {
+        "type": "gap",
+        "q": "Tom is sitting under the red ____.",
+        "answer": "umbrella",
+        "explain_es": "El texto dice: 'the boy sitting under the red umbrella'."
+      },
+      {
+        "type": "tf",
+        "q": "Tom has a map of the school.",
+        "answer": "T",
+        "explain_es": "El texto dice: 'He has a map of the school'."
+      },
+      {
+        "type": "mc",
+        "q": "What is Rosa's job at the festival?",
+        "options": [
+          "Singer",
+          "Teacher",
+          "Cook",
+          "Nurse"
+        ],
+        "answer": 3,
+        "explain_es": "El texto dice: 'our nurse, Rosa'."
+      }
+    ],
+    "unit": 9,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "The tall woman wearing a green hat is Mrs Novak.",
+      "The man standing next to the stage is Mr Haddad.",
+      "Find the girl carrying a big basket."
+    ]
+  },
+  {
+    "id": "r39-a1-station-uncle-message",
+    "title": "Who Is Meeting Me at the Station?",
+    "level": "A1",
+    "genre": "message",
+    "topic": "Family and travel",
+    "focus": "Describing people with participle phrases",
+    "emoji": "🚉",
+    "words": 125,
+    "paragraphs": [
+      "Hi Lina! Your train arrives at four o'clock. I can't come to the station because I'm at work, but your Uncle Karim is meeting you.",
+      "You don't know him, so here's some help. He is a middle-aged man, quite tall and well-built. He has short grey hair and a big moustache. He looks like your grandpa!",
+      "Look for a man wearing a yellow jacket. There are many yellow jackets at that station, so look for the man holding a sign with your name on it. My friend Elena is going too. She's the slim woman standing next to him. She has curly red hair.",
+      "Don't go with the man selling taxi rides at the door. Wait for your uncle near the big clock.",
+      "Love,",
+      "Mum"
+    ],
+    "glossary": [
+      [
+        "uncle",
+        "tío"
+      ],
+      [
+        "middle-aged",
+        "de mediana edad"
+      ],
+      [
+        "moustache",
+        "bigote"
+      ],
+      [
+        "jacket",
+        "chaqueta"
+      ],
+      [
+        "sign",
+        "letrero, cartel"
+      ],
+      [
+        "slim",
+        "delgado"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Why can't Mum go to the station?",
+        "options": [
+          "She is ill",
+          "She is at work",
+          "She has no car",
+          "She is on a train"
+        ],
+        "answer": 1,
+        "explain_es": "El texto dice: 'I can't come to the station because I'm at work'."
+      },
+      {
+        "type": "mc",
+        "q": "Who does Uncle Karim look like?",
+        "options": [
+          "Lina's grandpa",
+          "Lina's mum",
+          "Elena",
+          "Lina"
+        ],
+        "answer": 0,
+        "explain_es": "El texto dice: 'He looks like your grandpa!'."
+      },
+      {
+        "type": "tf",
+        "q": "Elena has straight black hair.",
+        "answer": "F",
+        "explain_es": "El texto dice: 'She has curly red hair'."
+      },
+      {
+        "type": "gap",
+        "q": "Uncle Karim has a sign with Lina's ____.",
+        "answer": "name",
+        "explain_es": "El texto dice: 'the man holding a sign with your name'."
+      },
+      {
+        "type": "mc",
+        "q": "Which man is Uncle Karim?",
+        "options": [
+          "The man selling taxi rides",
+          "The man standing by the door",
+          "The man holding a sign",
+          "The man driving a yellow taxi"
+        ],
+        "answer": 2,
+        "explain_es": "El texto dice: 'look for the man holding a sign with your name'."
+      },
+      {
+        "type": "tf",
+        "q": "Lina needs to wait near the big clock.",
+        "answer": "T",
+        "explain_es": "El texto dice: 'Wait for your uncle near the big clock'."
+      }
+    ],
+    "unit": 9,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "Look for a man wearing a yellow jacket.",
+      "look for the man holding a sign with your name",
+      "She's the slim woman standing next to him."
+    ]
+  },
+  {
+    "id": "r39-a1-science-fair-diary",
+    "title": "Our Science Fair Diary",
+    "level": "A1",
+    "genre": "diary",
+    "topic": "School projects",
+    "focus": "Present perfect vs past simple",
+    "emoji": "🔬",
+    "words": 126,
+    "paragraphs": [
+      "Wednesday, 8 p.m. The science fair is on Friday! Minh and I have a long list.",
+      "We have already chosen our topic: plants and light. We chose it two weeks ago. We have also bought new labels for the pots. Minh bought them on Monday.",
+      "Have we finished the poster? Not yet. I started it yesterday, but I ran out of green paint. I have just asked Dad to get more.",
+      "The plants are fine so far. We put one in a dark cupboard last week, and it has turned yellow. The plant by the window has grown five centimetres!",
+      "I have never spoken in front of the whole school. Minh did it last year, and he says it isn't so bad. I hope he's right."
+    ],
+    "glossary": [
+      [
+        "fair",
+        "feria"
+      ],
+      [
+        "pots",
+        "macetas"
+      ],
+      [
+        "paint",
+        "pintura"
+      ],
+      [
+        "cupboard",
+        "armario"
+      ],
+      [
+        "grown",
+        "crecido"
+      ],
+      [
+        "labels",
+        "etiquetas"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "When did Minh buy the new labels?",
+        "options": [
+          "Yesterday",
+          "Two weeks ago",
+          "Last year",
+          "On Monday"
+        ],
+        "answer": 3,
+        "explain_es": "El texto dice: 'Minh bought them on Monday'."
+      },
+      {
+        "type": "tf",
+        "q": "The poster is ready.",
+        "answer": "F",
+        "explain_es": "El texto dice: 'Have we finished the poster? Not yet'."
+      },
+      {
+        "type": "mc",
+        "q": "Why does the writer need more paint?",
+        "options": [
+          "The paint is too old",
+          "There is no green paint left",
+          "Minh has taken the paint",
+          "Dad doesn't like the colour"
+        ],
+        "answer": 1,
+        "explain_es": "El texto dice: 'I ran out of green paint'."
+      },
+      {
+        "type": "gap",
+        "q": "The plant by the window has grown ____ centimetres.",
+        "answer": "five",
+        "accept": [
+          "5"
+        ],
+        "explain_es": "El texto dice: 'has grown five centimetres'."
+      },
+      {
+        "type": "mc",
+        "q": "Who has spoken in front of the whole school before?",
+        "options": [
+          "Minh",
+          "The writer",
+          "Dad",
+          "Nobody"
+        ],
+        "answer": 0,
+        "explain_es": "El texto dice: 'I have never spoken...' y 'Minh did it last year'."
+      },
+      {
+        "type": "tf",
+        "q": "The plant in the cupboard has turned yellow.",
+        "answer": "T",
+        "explain_es": "El texto dice: 'it has turned yellow'."
+      }
+    ],
+    "unit": 10,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "We have already chosen our topic: plants and light.",
+      "We chose it two weeks ago.",
+      "The plant by the window has grown five centimetres!"
+    ]
+  },
+  {
+    "id": "r39-a1-young-traveller-interview",
+    "title": "Have You Ever Slept on a Boat?",
+    "level": "A1",
+    "genre": "interview",
+    "topic": "Travel experiences",
+    "focus": "Present perfect vs past simple",
+    "emoji": "⛵",
+    "words": 122,
+    "paragraphs": [
+      "Our school magazine talks to Ingrid, a twelve-year-old from Norway. Her family loves the sea.",
+      "Have you ever slept on a boat?",
+      "Yes, many times! I first did it when I was five. I didn't sleep at all that night.",
+      "Have you visited other countries by boat?",
+      "We've been to Denmark and Sweden. Last summer we sailed to Scotland. It took three days.",
+      "Have you ever seen a whale?",
+      "No, never. I've seen dolphins, though. I saw ten of them near Scotland.",
+      "What haven't you done yet?",
+      "I haven't sailed alone yet. I've just finished a course for young sailors, but Mum says I'm too young.",
+      "Have you packed for this summer?",
+      "Not yet, but I've already found my old blue hat!"
+    ],
+    "glossary": [
+      [
+        "boat",
+        "barco, bote"
+      ],
+      [
+        "sailed",
+        "navegamos"
+      ],
+      [
+        "whale",
+        "ballena"
+      ],
+      [
+        "alone",
+        "solo, sin compañía"
+      ],
+      [
+        "sailors",
+        "marineros, navegantes"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "How old was Ingrid when she first slept on a boat?",
+        "options": [
+          "Three",
+          "Twelve",
+          "Five",
+          "Ten"
+        ],
+        "answer": 2,
+        "explain_es": "Dice: 'I first did it when I was five'."
+      },
+      {
+        "type": "tf",
+        "q": "Ingrid has seen a whale.",
+        "answer": "F",
+        "explain_es": "A 'Have you ever seen a whale?' responde: 'No, never'."
+      },
+      {
+        "type": "mc",
+        "q": "Where did the family sail last summer?",
+        "options": [
+          "To Scotland",
+          "To Denmark",
+          "To Sweden",
+          "To Iceland"
+        ],
+        "answer": 0,
+        "explain_es": "Dice: 'Last summer we sailed to Scotland'."
+      },
+      {
+        "type": "gap",
+        "q": "The trip to Scotland took ____ days.",
+        "answer": "three",
+        "accept": [
+          "3"
+        ],
+        "explain_es": "Dice: 'It took three days'."
+      },
+      {
+        "type": "mc",
+        "q": "What hasn't Ingrid done yet?",
+        "options": [
+          "Seen dolphins",
+          "Sailed alone",
+          "Finished a course",
+          "Visited Denmark"
+        ],
+        "answer": 1,
+        "explain_es": "Dice: 'I haven't sailed alone yet'."
+      },
+      {
+        "type": "tf",
+        "q": "Ingrid has found her blue hat.",
+        "answer": "T",
+        "explain_es": "Dice: 'I've already found my old blue hat'."
+      }
+    ],
+    "unit": 10,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "Last summer we sailed to Scotland.",
+      "I saw ten of them near Scotland.",
+      "I haven't sailed alone yet."
+    ]
+  },
+  {
+    "id": "r39-a1-rainy-camp-leaflet",
+    "title": "Stuck Indoors? Read This!",
+    "level": "A1",
+    "genre": "leaflet",
+    "topic": "Summer camp",
+    "focus": "Recommendations with infinitives",
+    "emoji": "🌧️",
+    "words": 124,
+    "paragraphs": [
+      "Is it raining at camp today? Don't be sad. There is a lot to do indoors, in the Green House.",
+      "It's a good idea to start in the games room. You can borrow a board game there, but it's important to put all the pieces back.",
+      "Do you like art? The best thing to do is to visit Table 3. Our helper Ana can show you how to make paper animals.",
+      "If you are tired, the library is a nice place to rest. It's better to take off your wet shoes first.",
+      "For a snack, we suggest the kitchen at four o'clock. It's a good idea to arrive early, because the banana bread goes fast!",
+      "Remember: it isn't safe to run on wet floors."
+    ],
+    "glossary": [
+      [
+        "indoors",
+        "bajo techo, dentro"
+      ],
+      [
+        "board game",
+        "juego de mesa"
+      ],
+      [
+        "pieces",
+        "fichas, piezas"
+      ],
+      [
+        "rest",
+        "descansar"
+      ],
+      [
+        "snack",
+        "refrigerio, merienda"
+      ],
+      [
+        "floors",
+        "pisos, suelos"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Who is this leaflet for?",
+        "options": [
+          "Teachers looking for a job",
+          "Children at a camp",
+          "Parents buying games",
+          "Cooks in a kitchen"
+        ],
+        "answer": 1,
+        "explain_es": "El texto dice: 'Is it raining at camp today?' y habla de actividades para el campamento."
+      },
+      {
+        "type": "mc",
+        "q": "It's important to put the pieces back. What must you do?",
+        "options": [
+          "Keep the game all week",
+          "Buy a new board game",
+          "Take the pieces home",
+          "Return all the pieces"
+        ],
+        "answer": 3,
+        "explain_es": "El texto dice: 'it's important to put all the pieces back'."
+      },
+      {
+        "type": "tf",
+        "q": "Ana shows children how to make paper animals.",
+        "answer": "T",
+        "explain_es": "El texto dice: 'Ana can show you how to make paper animals'."
+      },
+      {
+        "type": "gap",
+        "q": "The library is a nice place to ____ if you are tired.",
+        "answer": "rest",
+        "explain_es": "El texto dice: 'the library is a nice place to rest'."
+      },
+      {
+        "type": "mc",
+        "q": "Why is it a good idea to arrive early at the kitchen?",
+        "options": [
+          "The banana bread goes fast",
+          "The kitchen closes at four",
+          "The floors are wet later",
+          "Ana leaves at four o'clock"
+        ],
+        "answer": 0,
+        "explain_es": "El texto dice: 'because the banana bread goes fast'."
+      },
+      {
+        "type": "tf",
+        "q": "You should keep your wet shoes on in the library.",
+        "answer": "F",
+        "explain_es": "El texto dice: 'It's better to take off your wet shoes first'."
+      }
+    ],
+    "unit": 12,
+    "grammar": [
+      0
+    ],
+    "ev": [
+      "It's a good idea to start in the games room.",
+      "The best thing to do is to visit Table 3.",
+      "It's better to take off your wet shoes first."
+    ]
+  },
+  {
+    "id": "r39-a1-gift-forum",
+    "title": "A Present for My Grandad",
+    "level": "A1",
+    "genre": "forum",
+    "topic": "Presents",
+    "focus": "Recommendations with infinitives",
+    "emoji": "🎁",
+    "words": 137,
+    "paragraphs": [
+      "Posted by Ravi: Hi! My grandad is seventy on Saturday. I want to give him a present, but I don't have much money. Any ideas?",
+      "Reply from Chloe: Happy birthday to him! It's a nice idea to make a photo book. The best thing to do is to ask your family for old pictures.",
+      "Reply from Omar: How about cooking his favourite food? It's important to ask an adult to help you with the oven.",
+      "Reply from Yuki: My advice is to spend time with him. On her birthday, my grandma likes to go for a walk with me instead of opening presents. Maybe it's a good idea to ask him what he wants!",
+      "Ravi: Thanks, everyone! Grandad loves old photos, so I want to make the photo book. I can borrow some pictures from my aunt."
+    ],
+    "glossary": [
+      [
+        "grandad",
+        "abuelo"
+      ],
+      [
+        "present",
+        "regalo"
+      ],
+      [
+        "oven",
+        "horno"
+      ],
+      [
+        "advice",
+        "consejo"
+      ],
+      [
+        "instead of",
+        "en vez de"
+      ],
+      [
+        "borrow",
+        "pedir prestado"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What is Ravi's problem?",
+        "options": [
+          "He doesn't know the date",
+          "His grandad is ill",
+          "He doesn't have much money",
+          "He can't find his aunt"
+        ],
+        "answer": 2,
+        "explain_es": "Dice: 'I don't have much money'."
+      },
+      {
+        "type": "tf",
+        "q": "Grandad's birthday is on Saturday.",
+        "answer": "T",
+        "explain_es": "Dice: 'My grandad is seventy on Saturday'."
+      },
+      {
+        "type": "mc",
+        "q": "What does Chloe say is the best thing to do?",
+        "options": [
+          "Ask the family for old pictures",
+          "Buy a new camera for Grandad",
+          "Cook a meal with an adult",
+          "Go for a long walk with him"
+        ],
+        "answer": 0,
+        "explain_es": "Chloe escribe: 'The best thing to do is to ask your family for old pictures'."
+      },
+      {
+        "type": "gap",
+        "q": "Omar says it's important to ask an adult to help with the ____.",
+        "answer": "oven",
+        "explain_es": "Omar escribe: 'help you with the oven'."
+      },
+      {
+        "type": "mc",
+        "q": "Which present does Ravi choose?",
+        "options": [
+          "A walk",
+          "A dinner",
+          "A camera",
+          "A photo book"
+        ],
+        "answer": 3,
+        "explain_es": "Dice: 'I want to make the photo book'."
+      },
+      {
+        "type": "tf",
+        "q": "Yuki thinks Ravi needs an expensive present.",
+        "answer": "F",
+        "explain_es": "Yuki aconseja: 'My advice is to spend time with him'."
+      }
+    ],
+    "unit": 12,
+    "grammar": [
+      0
+    ],
+    "ev": [
+      "It's a nice idea to make a photo book.",
+      "The best thing to do is to ask your family for old pictures.",
+      "It's important to ask an adult to help you with the oven."
+    ]
+  },
+  {
+    "id": "r39-a1-train-carriage-story",
+    "title": "The Quiet Carriage",
+    "level": "A1",
+    "genre": "short story",
+    "topic": "Polite requests",
+    "focus": "Requests with would",
+    "emoji": "🚆",
+    "words": 134,
+    "paragraphs": [
+      "Sara is on a long train journey from Rome to Milan. She is in the quiet carriage. She wants to read her book, but the people near her are noisy.",
+      "A boy is playing a loud game on his phone. 'Excuse me,' says Sara. 'Would you mind using headphones?' 'Of course not,' he says. 'Sorry!'",
+      "Then a woman puts a big bag in front of Sara's seat. 'Would you move your bag, please?' asks Sara. 'No problem,' says the woman.",
+      "It's very hot now. An old man asks Sara, 'Would you open the window?' 'Actually, I don't think it opens,' says Sara. 'Would you like some water?' 'Yes, please.'",
+      "At last, everything is quiet. Sara opens her book. Then the boy says, 'Would you tell me the name of that book? It looks good!'"
+    ],
+    "glossary": [
+      [
+        "carriage",
+        "vagón"
+      ],
+      [
+        "noisy",
+        "ruidoso"
+      ],
+      [
+        "headphones",
+        "audífonos, auriculares"
+      ],
+      [
+        "seat",
+        "asiento, puesto"
+      ],
+      [
+        "actually",
+        "en realidad"
+      ],
+      [
+        "At last",
+        "por fin"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What does Sara want to do on the train?",
+        "options": [
+          "Play a game",
+          "Sleep",
+          "Read her book",
+          "Call a friend"
+        ],
+        "answer": 2,
+        "explain_es": "El texto dice: 'She wants to read her book'."
+      },
+      {
+        "type": "mc",
+        "q": "'Would you mind using headphones?' 'Of course not.' What does the boy mean?",
+        "options": [
+          "He is happy to use them",
+          "He doesn't want to use them",
+          "He has no headphones",
+          "He didn't hear Sara"
+        ],
+        "answer": 0,
+        "explain_es": "'Would you mind...?' pregunta si le molesta; 'Of course not' significa que no le molesta y lo hará."
+      },
+      {
+        "type": "tf",
+        "q": "The woman moves her bag.",
+        "answer": "T",
+        "explain_es": "Ella responde 'No problem' a 'Would you move your bag, please?'."
+      },
+      {
+        "type": "gap",
+        "q": "Sara thinks the ____ doesn't open.",
+        "answer": "window",
+        "explain_es": "Sara dice sobre la ventana: 'I don't think it opens'."
+      },
+      {
+        "type": "mc",
+        "q": "What does Sara offer the old man?",
+        "options": [
+          "A seat",
+          "Some water",
+          "A book",
+          "Headphones"
+        ],
+        "answer": 1,
+        "explain_es": "Sara pregunta: 'Would you like some water?'."
+      },
+      {
+        "type": "tf",
+        "q": "The boy thinks Sara's book looks boring.",
+        "answer": "F",
+        "explain_es": "El niño dice: 'It looks good!'."
+      }
+    ],
+    "unit": 13,
+    "grammar": [
+      1
+    ],
+    "ev": [
+      "Would you mind using headphones?",
+      "Would you move your bag, please?",
+      "Would you open the window?"
+    ]
+  }
+]
