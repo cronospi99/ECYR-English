@@ -33,6 +33,7 @@
 @keyframes imp-scanBeam{from{top:4px}to{top:156px}}
 @keyframes imp-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes imp-spin{to{transform:rotate(360deg)}}
+@keyframes imp-notif{0%{transform:translateY(-90px) rotate(-3deg)}100%{transform:translateY(105vh) rotate(4deg)}}
 @keyframes imp-popIn{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}
 @keyframes imp-flyOut{0%{transform:translate(-60vw,0) rotate(0)}100%{transform:translate(60vw,0) rotate(720deg)}}
 
@@ -95,6 +96,11 @@
   .imp .stack-sm{grid-template-columns:minmax(0,1fr)!important}
   .imp .pad-sm{padding-left:16px!important;padding-right:16px!important}
 }
+
+/* projector lobby: who is in, where, and what we practise */
+.imp .lobby{display:grid;grid-template-columns:minmax(300px,0.85fr) minmax(400px,1.2fr) minmax(360px,1fr);gap:24px;align-items:start}
+@media (max-width:1080px){.imp .lobby{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.imp .lobby>:last-child{grid-column:1/-1}}
+@media (max-width:720px){.imp .lobby{grid-template-columns:minmax(0,1fr)}}
 
 /* phone in landscape: put long screens side by side instead of shrinking them */
 .imp .cust{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
