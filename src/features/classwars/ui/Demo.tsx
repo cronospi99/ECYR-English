@@ -84,14 +84,14 @@ export function DemoScreen() {
 
   if (run && pair) {
     const { client, host } = pair;
-    if (client.phase === 'playing') return (
-      <div className="relative h-full w-full">
-        {watch ? <GameView key="w" host={host} onExit={() => setRun(0)} /> : <GameView key="p" client={client} onExit={() => setRun(0)} />}
-        <button type="button" onClick={() => setWatch(!watch)} className="absolute left-1/2 z-40 hidden -translate-x-1/2 items-center gap-2 rounded-full bg-[#141a3f]/85 px-4 py-2 text-[13px] font-extrabold text-white shadow-lg hover:bg-[#141a3f] lg:flex" style={{ bottom: watch ? 14 : 118 }}>
+    if (client.phase === 'playing') {
+      const swap = (
+        <button type="button" onClick={() => setWatch(!watch)} className="absolute left-1/2 z-20 hidden -translate-x-1/2 items-center gap-2 rounded-full bg-[#141a3f]/85 px-4 py-2 text-[13px] font-extrabold text-white shadow-lg hover:bg-[#141a3f] lg:flex" style={{ bottom: watch || client.game === 'climb' ? 14 : 118 }}>
           {watch ? <><Swords size={16} /> {t('Back to playing', 'Volver a jugar')}</> : <><Eye size={16} /> {t('See the projector', 'Ver el proyector')}</>}
         </button>
-      </div>
-    );
+      );
+      return watch ? <GameView key="w" host={host} onExit={() => setRun(0)} extra={swap} /> : <GameView key="p" client={client} onExit={() => setRun(0)} extra={swap} />;
+    }
     if (client.phase === 'ended') return <Podium game={client.game} winnerTeam={client.winnerTeam} results={client.results} myIdx={client.myIdx} report={host.report} source={host.cfg.source} saved={t('Demo: card points are not saved.', 'Demo: los puntos de carta no se guardan.')} onAgain={() => setRun((r) => r + 1)} againLabel={t('Play again', 'Jugar otra vez')} onExit={() => setRun(0)} exitLabel={t('Menu', 'Menú')} />;
     return <div className="grid h-full place-items-center"><Loading text={t('Getting the field ready…', 'Preparando el campo…')} /></div>;
   }

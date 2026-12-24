@@ -1,7 +1,7 @@
 /* Class Wars — the in-game screen: canvas + HUD + controls (keyboard/mouse and touch),
    announcements, KO card, quiz and shop. Used by players (ClientSession) and, in spectator
    mode, by the projector (HostSession). */
-import { memo, useCallback, useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { BookOpen, Loader2, LogOut, Map as MapIcon, Music, Pause, Play, Square, Users, Volume2, VolumeX, Crosshair, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
@@ -78,7 +78,7 @@ function dayText(k: Moment, game: Game, place: boolean): string {
   }
 }
 
-export const GameView = memo(function GameView({ client, host, onExit, code, goal }: { client?: ClientSession; host?: HostSession; onExit: () => void; code?: string; goal?: number }) {
+export const GameView = memo(function GameView({ client, host, onExit, code, goal, extra }: { client?: ClientSession; host?: HostSession; onExit: () => void; code?: string; goal?: number; /** something of the page itself, shown while no panel covers the field */ extra?: ReactNode }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const miniRef = useRef<HTMLCanvasElement>(null);
   const rRef = useRef<Renderer | null>(null);
@@ -438,7 +438,7 @@ export const GameView = memo(function GameView({ client, host, onExit, code, goa
         <div className="pointer-events-none absolute top-[max(10px,env(safe-area-inset-top))] left-3 flex flex-col gap-1.5">
           <div className="flex items-center gap-1.5">
           <motion.div key={me.dia} initial={{ scale: 1.18 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 600, damping: 15 }} className="flex w-max items-center gap-2 rounded-2xl border-2 border-white/15 bg-[#141a3f]/85 py-1.5 pr-4 pl-2.5 shadow-lg">
-            <ScoreIcon game={game} size={26} />
+            {climb ? <GameIcon k="flag" size={26} /> : <ScoreIcon game={game} size={26} />}
             <span className="text-[24px] leading-none font-black tabular-nums">{num(me.dia)}{climb && <span className="text-[15px]"> m</span>}</span>
             {goal ? <span className="text-[13px] font-bold text-white/55">/ {goal}</span> : null}
           </motion.div>
@@ -657,6 +657,7 @@ export const GameView = memo(function GameView({ client, host, onExit, code, goa
       {client?.exam && <ExamOverlay q={client.exam.q} o={client.exam.o} a={client.exam.a} until={client.exam.until} ms={client.exam.until - client.exam.from} choice={client.exam.choice} result={client.exam.result} onPick={(i) => client.examAnswer(i)} />}
       {spectator && host?.exam && <ExamOverlay q={host.exam.q.q} o={host.exam.q.o} a={host.exam.q.a} until={host.exam.until} ms={host.exam.ms} choice={-1} answered={[host.exam.answers.size, host.sim!.players.filter((p) => p.connected).length]} result={host.exam.result} />}
 
+      {!quiz && !client?.exam && extra}
       {client && quiz && <QuizOverlay client={client} tab={quiz} setTab={(t) => setQuiz(t)} onClose={closeQuiz} />}
 
       {client && client.net === 'open' && !hud?.paused && hud && !client.exam && performance.now() - client.lastSnapLocal > 4000 && (

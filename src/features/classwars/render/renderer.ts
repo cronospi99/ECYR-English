@@ -348,7 +348,7 @@ export class Renderer {
     const m = open ? 260 : kb ? 0 : 60; // the knockback stage shows some sky around it
     if (hw * 2 < MW + m * 2) this.cam.x = clamp(this.cam.x, hw - m, MW - hw + m);
     else this.cam.x = MW / 2;
-    if (hh * 2 < MH + m * 2) this.cam.y = clamp(this.cam.y, hh - m, MH - hh + (open ? 40 : this.map?.tower ? 170 : this.map?.tiles ? 90 : m));
+    if (hh * 2 < MH + m * 2) this.cam.y = clamp(this.cam.y, hh - m, MH - hh + (open ? 40 : this.map?.tower ? (hh > hw ? 170 : 72) : this.map?.tiles ? (hh > hw ? 90 : 64) : m));
     else this.cam.y = MH / 2;
   }
 

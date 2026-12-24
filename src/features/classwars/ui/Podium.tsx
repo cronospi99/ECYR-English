@@ -93,7 +93,7 @@ export function Podium({ game = 'arena', winnerTeam = -1, results, myIdx = -1, s
         <div className="mx-auto mt-0 max-w-[820px] overflow-hidden rounded-2xl border-2 border-white/10 bg-[#1b2257]">
           <div className="grid grid-cols-[26px_1fr_52px_34px_34px_34px] items-center gap-1 border-b border-white/10 px-3 py-2 text-[12px] font-extrabold tracking-wide text-white/55 uppercase sm:grid-cols-[40px_1fr_90px_60px_60px_60px_60px_90px]">
             <span>#</span><span>{t('Player', 'Jugador')}</span><span className="flex items-center gap-1"><ScoreIcon game={game} size={14} /></span>
-            <span title={t('Correct answers', 'Respuestas correctas')}><CheckCircle2 size={15} /></span><span title="KOs"><Swords size={15} /></span><span title={t('Boxes', 'Cajas')}><Package size={15} /></span>
+            <span title={t('Correct answers', 'Respuestas correctas')}><CheckCircle2 size={15} /></span><span title="KOs" className={cn(game === 'climb' && 'invisible')}><Swords size={15} /></span><span title={t('Boxes', 'Cajas')}><Package size={15} /></span>
             <span className="hidden sm:block" title={t('Best streak', 'Mejor racha')}><Flame size={15} /></span><span className="hidden sm:block">{t('Points', 'Puntos')}</span>
           </div>
           {results.map((r, i) => (
@@ -103,7 +103,7 @@ export function Podium({ game = 'arena', winnerTeam = -1, results, myIdx = -1, s
               <span className="flex min-w-0 items-center gap-2"><span className="h-6 w-6 shrink-0 overflow-hidden rounded-full border-2 border-white/30 bg-[#2b377d]"><Toon ci={r.char} size={32} className="-mt-0.5 -ml-1" /></span><span className="truncate">{r.name}</span>{r.bot && <span className="rounded bg-white/10 px-1 text-[10px]">BOT</span>}</span>
               <span className="tabular-nums text-[#7ef0ff]">{r.dia}</span>
               <span className="tabular-nums">{r.correct}</span>
-              <span className="tabular-nums">{r.kos}</span>
+              <span className={cn('tabular-nums', game === 'climb' && 'invisible')}>{r.kos}</span>
               <span className="tabular-nums">{r.boxes}</span>
               <span className="hidden tabular-nums sm:block">{r.streak}</span>
               <span className="hidden text-[#ffd23f] sm:block">{r.bot ? '—' : `+${r.points}`}</span>

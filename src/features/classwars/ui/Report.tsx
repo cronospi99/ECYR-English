@@ -80,7 +80,7 @@ function ReportPanel({ report, source, onClose }: { report: Report; source: stri
             <section>
               <div className="mb-4 flex items-center gap-4 rounded-2xl bg-white/6 p-4">
                 <div className="text-[44px] leading-none font-black tabular-nums" style={{ color: tone(report.pct) }}>{report.pct} %</div>
-                <div className="flex-1"><div className="text-[15px] font-extrabold">{t('right answers in the group', 'de acierto del grupo')}</div><div className="mb-1.5 text-[13px] font-semibold text-white/60">{t(`${report.answers} answers from ${report.players.length} students`, `${report.answers} respuestas de ${report.players.length} estudiantes`)}</div><Bar pct={report.pct} /></div>
+                <div className="flex-1"><div className="text-[15px] font-extrabold">{t('right answers in the group', 'de acierto del grupo')}</div><div className="mb-1.5 text-[13px] font-semibold text-white/60">{t(`${report.answers} answers from ${report.players.length} student${report.players.length === 1 ? '' : 's'}`, `${report.answers} respuestas de ${report.players.length} estudiantes`)}</div><Bar pct={report.pct} /></div>
               </div>
               <h3 className="mb-2 text-[17px] font-black">{t('What to review', 'Para repasar')}</h3>
               {missed.length === 0 ? <p className="rounded-2xl bg-white/6 p-4 text-[15px] font-bold text-white/75">{t('No question was missed. The group is ready for something harder!', 'No fallaron ninguna pregunta. ¡El grupo ya puede con algo más difícil!')}</p> : <ol className="flex flex-col gap-2">{shown.map((q, i) => <Question key={q.q} q={q} i={i} />)}</ol>}

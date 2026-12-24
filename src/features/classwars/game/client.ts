@@ -437,13 +437,15 @@ export class ClientSession implements RenderSource {
   /** The quiz screen calls this when a question appears (to tell reading from guessing). */
   showing(q: ServedQ) { if (this.shownQ !== q) { this.shownQ = q; this.shownAt = performance.now(); } }
 
+  /** What the moment going on multiplies a right answer by (recess, final bell). */
+  times() { return this.vis.day && this.vis.day.from <= performance.now() ? dayGain({ ...this.vis.day, at: 0, ms: 0 }, this.me.x, this.me.y) : 1; }
+
   answer(q: ServedQ, choice: number): { ok: boolean; gain: number } {
     const now = performance.now();
     if (this.review && now < this.review.until) return { ok: false, gain: 0 };
     const ok = choice === q.a;
     const row = this.myRow();
-    const day = this.vis.day && this.vis.day.from <= now ? { ...this.vis.day, at: 0, ms: 0 } : null;
-    const gain = ok ? answerGain(this.ups, this.streak, !!(row && row[7] & FLAG.genius), this.per) * dayGain(day, this.me.x, this.me.y) : 0;
+    const gain = ok ? answerGain(this.ups, this.streak, !!(row && row[7] & FLAG.genius), this.per) * this.times() : 0;
     this.relay.send({ k: 'ans', q: q.id, c: q.order ? q.order[choice] : choice }, 'host');
     this.queue = this.queue.filter((x) => x !== q);
     if (ok) { this.streak++; this.misses = 0; this.review = null; }
