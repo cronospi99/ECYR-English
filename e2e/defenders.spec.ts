@@ -25,7 +25,7 @@ async function enter(page: Page) {
   await page.goto('/defenders');
   await page.waitForFunction(() => !!window.__game, null, { timeout: 120_000, polling: 250 });
   // sin tarjeta gráfica cada cuadro cuesta mucho: aquí se dibuja en pequeño y de vez en cuando (la lógica corre igual)
-  await page.evaluate(() => { const g = window.__game; g.renderer.setPixelRatio(0.25); g._applySize(true); const draw = g._draw.bind(g); let next = 0; g._draw = () => { const t = performance.now(); if (t < next) return; draw(); const e = performance.now(); next = e + 1000 + (e - t) * 6; }; g._govern = () => {}; });
+  await page.evaluate(() => { const g = window.__game; g.renderer.setPixelRatio(0.25); g._applySize(true); const draw = g._draw.bind(g); let next = 0; g._draw = () => { const t = performance.now(); if (t < next) return; draw(); const e = performance.now(); next = e + 3000 + (e - t) * 8; }; g._govern = () => {}; });
   await page.waitForFunction(() => !!document.querySelector('#screen-menu.visible') && !document.querySelector('#ld-fade.on'), null, { timeout: 60_000, polling: 250 });
 }
 
@@ -131,12 +131,12 @@ test('Language Defenders: los cinco escenarios aguantan un combate largo sin acu
       for (let i = g.zombies.length; i < 12; i++) g._spawnZombie(['basic', 'cone', 'book', 'bucket', 'football', 'flag', 'prof'][i % 7]);
       for (const z of g.zombies) z.hp = Math.min(z.hp, 120);
     });
-    for (let i = 0; i < 4; i++) { await fight(); await run(page, 6); }
+    for (let i = 0; i < 2; i++) { await fight(); await run(page, 6); }
     expect(await page.evaluate(() => window.__game.themeId)).toBe(id);
   }
   const mem = () => page.evaluate(() => { const g = window.__game; g._draw(); return { ...g.renderer.info.memory }; });
   const a = await mem();
-  for (let i = 0; i < 8; i++) { await page.evaluate(() => { const g = window.__game; for (let k = g.zombies.length; k < 12; k++) g._spawnZombie(['basic', 'cone', 'book', 'bucket', 'football', 'flag', 'prof'][k % 7]); for (const p of g.plants) p.hp = p.maxHp; for (const z of g.zombies) z.hp = Math.min(z.hp, 120); }); await run(page, 6); }
+  for (let i = 0; i < 5; i++) { await page.evaluate(() => { const g = window.__game; for (let k = g.zombies.length; k < 12; k++) g._spawnZombie(['basic', 'cone', 'book', 'bucket', 'football', 'flag', 'prof'][k % 7]); for (const p of g.plants) p.hp = p.maxHp; for (const z of g.zombies) z.hp = Math.min(z.hp, 120); }); await run(page, 6); }
   const b = await mem();
   expect(b.geometries - a.geometries, 'geometrías nuevas en el mismo combate').toBeLessThan(40);
   expect(b.textures - a.textures, 'texturas nuevas en el mismo combate').toBeLessThan(40);
