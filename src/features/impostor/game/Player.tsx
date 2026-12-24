@@ -6,7 +6,7 @@ import { COLORS, EXTRAS, FACES, HATS, LABELS, LingoBadge, randomLook } from "./C
 import { dist } from "./map";
 import { mapOf } from "./maps";
 import { PROTOCOL } from "./types";
-import { PlayView, type Fx, type Mine, type Other } from "./World";
+import { PlayView, newKeep, type Fx, type Keep, type Mine, type Other } from "./World";
 import { missionLabel } from "./labels";
 import { forgetSeen, loadPack, splitRef } from "./units";
 import { readJob } from "./jobs";
@@ -67,6 +67,7 @@ export function Player({ code, onExit, demo = false, onJoined }: { code: string;
   const mine = useRef<Mine>({ x: 0, y: 0, dir: 1, m: false });
   /* rooms I walked through since the last meeting: my alibi */
   const route = useRef<string[]>([]);
+  const keep = useRef<Keep>(newKeep(-1));
   const profile = useRef({ name, look, teacher, card, uid: demo ? undefined : uid });
   profile.current = { name, look, teacher, card, uid: demo ? undefined : uid };
   const lang: Lang = pub?.settings.lang || (load<string>("impostor.lang.v2", "es") === "en" ? "en" : "es");
@@ -165,6 +166,7 @@ export function Player({ code, onExit, demo = false, onJoined }: { code: string;
   /* the role card is on screen for a few seconds: paint the map and fetch the questions meanwhile */
   const mapId = pub?.settings.map;
   useEffect(() => {
+    if (pub?.phase === "eject") route.current = [];
     if (!pub || (pub.phase !== "reveal" && pub.phase !== "lobby")) return;
     if (pub.phase === "reveal") forgetSeen();
     route.current = [];
@@ -230,7 +232,7 @@ export function Player({ code, onExit, demo = false, onJoined }: { code: string;
 
       {pub && pub.phase === "play" ? (
         <PlayView key={pub.round} T={T} lang={lang} me={id} pub={pub} secret={secret} relay={relay} others={others} mine={mine} send={send}
-          alive={!!meP?.alive} emotes={emotes} ventFx={ventFx} shake={shake} route={route} />
+          alive={!!meP?.alive} emotes={emotes} ventFx={ventFx} shake={shake} route={route} keep={keep} />
       ) : (
       <Fit>
       {!pub || pub.phase === "lobby" ? (

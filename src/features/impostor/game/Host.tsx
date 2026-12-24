@@ -26,8 +26,10 @@ function restore(): { code: string; hostId: string; state: HostState } {
     if (raw) {
       const v = JSON.parse(raw);
       if (v && v.code && v.state) {
-        /* merge defaults so a session saved by an older version still works */
+        /* merge defaults so a session saved by an older version still works; its game belongs to another map */
+        const old = !v.state.settings?.map;
         v.state = { ...E.createState(v.code), ...v.state, settings: { ...defaultSettings, ...v.state.settings } };
+        if (old) { E.backToLobby(v.state); v.state.settings.killCooldown = 0; }
         return v;
       }
     }

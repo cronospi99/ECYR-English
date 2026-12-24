@@ -27,29 +27,35 @@ type Ref<T> = React.MutableRefObject<T>;
 interface Props {
   T: GStrings; lang: Lang; me: string; pub: PublicState & { at: number }; secret: (Secret & { at: number }) | null;
   relay: Ref<Relay | null>; others: Ref<Record<string, Other>>; mine: Ref<Mine>; send: (m: ToHost) => void; alive: boolean;
-  emotes: Ref<Record<string, { e: string; at: number }>>; ventFx: Ref<Fx[]>; shake: Ref<number>; route: Ref<string[]>;
+  emotes: Ref<Record<string, { e: string; at: number }>>; ventFx: Ref<Fx[]>; shake: Ref<number>; route: Ref<string[]>; keep: Ref<Keep>;
 }
 
+/* what must survive a meeting (this view closes while people talk and vote) */
+export interface Keep { round: number; done: string[]; books: number[]; carry: Carry | null; track: string | null; list: boolean }
+export const newKeep = (round: number): Keep => ({ round, done: [], books: [], carry: null, track: null, list: true });
 /* errand in your hands: where it goes, since when, and wrong rooms tried */
 type Carry = { station: string; room: string; at: number; miss: number };
 
 export function PlayView(props: Props) {
-  const { T, lang, me, pub, secret, relay, others, mine, send, alive, emotes, ventFx, shake, route } = props;
+  const { T, lang, me, pub, secret, relay, others, mine, send, alive, emotes, ventFx, shake, route, keep } = props;
   const es = lang === "es";
   const map = mapOf(pub.settings.map), spec = map.spec;
+  if (keep.current.round !== pub.round) keep.current = newKeep(pub.round);
+  const K0 = keep.current;
   const [, setTick] = useState(0);
   const [panel, setPanel] = useState<Station | null>(null);
   const [tool, setTool] = useState<"" | "fuse" | "wifi" | "map" | "board" | "errand">("");
-  const [showList, setShowList] = useState(true);
+  const [showList, setShowList] = useState(K0.list);
   const [showEmotes, setShowEmotes] = useState(false);
   const [sab, setSab] = useState<"" | "menu" | "doors">("");
-  const [done, setDone] = useState<string[]>([]);
+  const [done, setDone] = useState<string[]>(K0.done);
   const [holding, setHolding] = useState<string | null>(null);
-  const [foundBooks, setFoundBooks] = useState<number[]>([]);
+  const [foundBooks, setFoundBooks] = useState<number[]>(K0.books);
   const [note, setNote] = useState<{ text: string; c: string } | null>(null);
   const [bathBanner, setBathBanner] = useState(pub.bathLocked);
-  const [track, setTrack] = useState<string | null>(null);
-  const [carry, setCarry] = useState<Carry | null>(null);
+  const [track, setTrack] = useState<string | null>(K0.track);
+  const [carry, setCarry] = useState<Carry | null>(K0.carry);
+  keep.current = { round: pub.round, done, books: foundBooks, carry, track, list: showList };
   const [roomFlash, setRoomFlash] = useState<{ en: string; es: string; accent: string } | null>(null);
   const [size, setSize] = useState({ w: window.innerWidth, h: window.innerHeight });
   const cvRef = useRef<HTMLCanvasElement>(null);
@@ -65,6 +71,8 @@ export function PlayView(props: Props) {
   useEffect(() => () => { if (noteTimer.current) clearTimeout(noteTimer.current); }, []);
 
   const p = mine.current;
+  /* a phone that comes back in the middle of a game (page reloaded) has no place yet */
+  if (!p.x && !p.y) Object.assign(p, map.spawn(Math.max(0, pub.players.findIndex((x) => x.id === me)), pub.players.length));
   const ghost = !alive;
   const imp = secret?.role === "impostor";
   const kind = pub.sabotage?.kind;
