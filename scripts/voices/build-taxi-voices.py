@@ -280,11 +280,11 @@ class Synth:
         x = trim(self.say(persona, phon, .95, phonemes=True))
         return fade(reshape_f0(x, base, contour, stretch), .02)
 
-    def spoken(self, persona: str, text: str, emotion: str, intensity: int) -> np.ndarray:
+    def spoken(self, persona: str, text: str, emotion: str, intensity: int, rate: float = 1.0) -> np.ndarray:
         cfg = PERSONAS[persona]
         speed, semis, *_ = EMOTIONS[emotion]
         k = INTENSITY[intensity]
-        speed = cfg["speed"] * (1 + (speed - 1) * k)
+        speed = cfg["speed"] * (1 + (speed - 1) * k) * rate
         semitones = cfg["pitch"] + semis * k
         x = self.say(persona, text, speed)
         if abs(semitones) > .05:
@@ -292,7 +292,8 @@ class Synth:
                                  f"formant={cfg['formant']}:pitchq=quality")
         return trim(x)
 
-    def line(self, line: dict) -> np.ndarray:
+    def line(self, line: dict, take: dict | None = None) -> np.ndarray:
+        take = take or {}
         persona, emotion, intensity = line["persona"], line["emotion"], line["intensity"]
         kind, rest = split_interjection(line)
         parts = []
@@ -302,7 +303,10 @@ class Synth:
         if rest:
             if parts:
                 parts.append(np.zeros(int(.07 * SR)))
-            s = self.spoken(persona, tidy(rest), emotion, intensity)
+            text = take.get("say") or tidy(rest)  # "say": hand-picked respelling
+            if "punct" in take:
+                text = text.replace("!", take["punct"])
+            s = self.spoken(persona, text, emotion, intensity, take.get("speed", 1.0))
             parts.append(s / max(1e-9, np.max(np.abs(s))) * .7)
         x = np.concatenate(parts)
         if PERSONAS[persona]["tremor"]:
@@ -332,13 +336,16 @@ def cached(cache: Path, key: dict, make) -> np.ndarray:
     return x
 
 
-def clip_for(synth_of, cache: Path, persona: str, line: dict | None, nv: str | None = None) -> np.ndarray:
+def clip_for(synth_of, cache: Path, persona: str, line: dict | None, nv: str | None = None,
+             take: dict | None = None) -> np.ndarray:
     key = dict(v=ENGINE_VERSION, persona=persona, cfg=PERSONAS[persona], emo=EMOTIONS,
                inter=[i[:5] for i in INTERJECTIONS])
     if nv:
         return cached(cache, {**key, "nv": nv}, lambda: synth_of().nonverbal(persona, nv))
     key["line"] = [line["text"], line.get("say"), line["emotion"], line["intensity"]]
-    return cached(cache, key, lambda: synth_of().line(line))
+    if take:
+        key["take"] = take
+    return cached(cache, key, lambda: synth_of().line(line, take))
 
 
 # --------------------------------------------------------------------- check
@@ -359,21 +366,26 @@ def word_errors(expected: list[str], heard: list[str]) -> int:
     return row[-1]
 
 
-def check(asr_dir: Path, lines: list[dict], clips: dict[str, np.ndarray], report: Path) -> None:
-    """Offline speech recognition (Whisper base.en) over every finished clip."""
-    import sherpa_onnx
-    rec = sherpa_onnx.OfflineRecognizer.from_whisper(
-        encoder=str(asr_dir / "base.en-encoder.onnx"), decoder=str(asr_dir / "base.en-decoder.onnx"),
-        tokens=str(asr_dir / "base.en-tokens.txt"), num_threads=THREADS)
-    rows = []
-    for line in lines:
-        if line["id"] not in clips:
-            continue
-        x = clips[line["id"]]
-        stream = rec.create_stream()
+# Other readings tried when a take fails a check: same voice and treatment,
+# only the speed and the exclamation marks change.
+TAKES = [{"speed": .92}, {"speed": 1.08}, {"speed": .84}, {"punct": "."}, {"punct": ".", "speed": .9},
+         {"punct": ",", "speed": .95}, {"speed": 1.16}]
+
+
+class Checker:
+    """Offline speech recognition (Whisper base.en) plus signal checks."""
+
+    def __init__(self, asr_dir: Path):
+        import sherpa_onnx
+        self.rec = sherpa_onnx.OfflineRecognizer.from_whisper(
+            encoder=str(asr_dir / "base.en-encoder.onnx"), decoder=str(asr_dir / "base.en-decoder.onnx"),
+            tokens=str(asr_dir / "base.en-tokens.txt"), num_threads=THREADS)
+
+    def __call__(self, line: dict, x: np.ndarray) -> dict:
+        stream = self.rec.create_stream()
         audio = np.concatenate([np.zeros(SR // 4), x, np.zeros(SR // 2)])
         stream.accept_waveform(16000, resample_poly(audio, 2, 3).astype(np.float32))
-        rec.decode_stream(stream)
+        self.rec.decode_stream(stream)
         heard = stream.result.text.strip()
         kind, rest = split_interjection(line)
         expected, got = words(tidy(rest)), words(heard)
@@ -388,16 +400,36 @@ def check(asr_dir: Path, lines: list[dict], clips: dict[str, np.ndarray], report
             longest = max(longest, run)
         f0 = pyworld.harvest(x.astype(np.float64), SR, f0_floor=60, f0_ceil=700, frame_period=10)[0]
         f0 = f0[f0 > 0]
-        rows.append(dict(id=line["id"], persona=line["persona"], text=line["text"], heard=heard,
-                         wer=round(errors / max(1, len(expected)), 2), seconds=round(len(x) / SR, 2),
-                         lufs=round(float(lufs(x)), 1), peak_db=round(float(20 * np.log10(np.abs(x).max())), 1),
-                         longest_silence=longest / 100,
-                         f0=round(float(np.median(f0))) if len(f0) else 0))
-    report.write_text(json.dumps(rows, indent=1), encoding="utf-8")
-    bad = [r for r in rows if r["wer"] > .2]
-    print(f"check: {len(rows)} lines, {sum(r['wer'] == 0 for r in rows)} heard exactly, {len(bad)} doubtful")
-    for r in bad:
-        print(f"  {r['id']} ({r['wer']}): {r['text']!r} -> {r['heard']!r}")
+        level = float(lufs(x))
+        target = EMOTIONS[line["emotion"]][2] + (line["intensity"] - 2) * .7
+        flags = []
+        if errors / max(1, len(expected)) > .2:
+            flags.append("asr")
+        if np.abs(x).max() > .98:
+            flags.append("clipping")
+        if longest / 100 > .45:
+            flags.append("silence")
+        if abs(level - target) > 1.5:
+            flags.append("loudness")
+        return dict(id=line["id"], persona=line["persona"], text=line["text"], heard=heard,
+                    wer=round(errors / max(1, len(expected)), 2), flags=flags, seconds=round(len(x) / SR, 2),
+                    lufs=round(level, 1), target=round(target, 1),
+                    peak_db=round(float(20 * np.log10(np.abs(x).max())), 1), longest_silence=longest / 100,
+                    f0=round(float(np.median(f0))) if len(f0) else 0)
+
+
+def best_take(checker: Checker, line: dict, render, take: dict | None):
+    """-> (take, clip, report): the current take, or the first one that passes."""
+    x = render(take)
+    best = (take, x, checker(line, x))
+    for other in TAKES:
+        if not best[2]["flags"]:
+            break
+        x = render(other)
+        report = checker(line, x)
+        if (len(report["flags"]), report["wer"]) < (len(best[2]["flags"]), best[2]["wer"]):
+            best = (other, x, report)
+    return best
 
 
 # --------------------------------------------------------------------- output
@@ -424,14 +456,17 @@ def sprite(clips: list[tuple[str, np.ndarray]]):
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--models", type=Path, required=True, help="folder with kokoro-v1.0.onnx and voices-v1.0.bin")
-    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--out", type=Path, default=REPO / "scripts/da-world-overlay/public/voices")
     ap.add_argument("--cache", type=Path, default=Path.home() / ".cache/taxi-voices")
     ap.add_argument("--lines", type=Path, default=LINES_TS)
     ap.add_argument("--persona", action="append", choices=list(PERSONAS), help="only these personas")
     ap.add_argument("--max-persona-kb", type=int, default=350)
     ap.add_argument("--max-total-kb", type=int, default=2048)
     ap.add_argument("--check", type=Path, metavar="ASR_DIR",
-                    help="folder with the sherpa-onnx whisper base.en model; writes qa.json")
+                    help="folder with the sherpa-onnx whisper base.en model; re-takes failing lines")
+    ap.add_argument("--qa", type=Path, help="report of --check (default: <out>/qa.json)")
+    ap.add_argument("--takes", type=Path, default=Path(__file__).with_name("takes.json"),
+                    help="re-takes chosen by --check, so later builds repeat them")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     args.cache.mkdir(parents=True, exist_ok=True)
@@ -447,13 +482,30 @@ def main() -> None:
             engine.append(Synth(args.models))
         return engine[0]
 
-    sprites, spoken = {}, {}
+    takes = json.loads(args.takes.read_text()) if args.takes.exists() else {}
+    checker = Checker(args.check) if args.check else None
+    sprites, reports = {}, []
     for persona in args.persona or PERSONAS:
-        clips = [(line["id"], clip_for(synth_of, args.cache, persona, line))
-                 for line in lines if line["persona"] == persona]
-        clips += [(f"{PERSONAS[persona]['prefix']}-nv-{n}", clip_for(synth_of, args.cache, persona, None, n))
+        clips = []
+        for line in (l for l in lines if l["persona"] == persona):
+            def render(take, line=line):
+                return clip_for(synth_of, args.cache, persona, line, take=take)
+            # A stored take only stands while the words it was chosen for do.
+            words_now = f"{line['text']}|{line.get('say', '')}|{line['emotion']}|{line['intensity']}"
+            stored = takes.get(line["id"])
+            take = stored["take"] if stored and stored["for"] == words_now else None
+            if checker:
+                take, x, report = best_take(checker, line, render, take)
+                reports.append({**report, "take": take})
+                if take:
+                    takes[line["id"]] = {"for": words_now, "take": take}
+                else:
+                    takes.pop(line["id"], None)
+            else:
+                x = render(take)
+            clips.append((line["id"], x))
+        clips += [(f"{persona}-nv-{n}", clip_for(synth_of, args.cache, persona, None, n))
                   for n in NONVERBALS]
-        spoken.update(clips)
         sprites[persona] = sprite(clips)
         print(f"{persona}: {len(clips)} clips, {len(sprites[persona][0]) / SR:.1f} s", flush=True)
 
@@ -474,8 +526,15 @@ def main() -> None:
               + (" (OVER BUDGET)" if size > args.max_persona_kb * 1024 else ""))
     (args.out / "voices.json").write_text(json.dumps(manifest, separators=(",", ":")), encoding="utf-8")
     print(f"total {total / 1024:.0f} KB, voices.json written")
-    if args.check:
-        check(args.check, lines, spoken, args.out / "qa.json")
+    if checker:
+        args.takes.write_text(json.dumps(takes, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        (args.out.parent if args.qa is None else args.qa.parent).mkdir(parents=True, exist_ok=True)
+        (args.qa or args.out / "qa.json").write_text(json.dumps(reports, indent=1), encoding="utf-8")
+        bad = [r for r in reports if r["flags"]]
+        print(f"check: {len(reports)} lines, {sum(r['wer'] == 0 for r in reports)} heard exactly, "
+              f"{sum('take' in r and bool(r['take']) for r in reports)} re-taken, {len(bad)} still doubtful")
+        for r in bad:
+            print(f"  {r['id']} {r['flags']} (wer {r['wer']}): {r['text']!r} -> {r['heard']!r}")
 
 
 if __name__ == "__main__":

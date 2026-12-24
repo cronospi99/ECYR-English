@@ -8,7 +8,7 @@ por persona (`driver`, `elegant`, `eager`, `business`, `tourist`, `grandpa`) y `
 ```
 
 Cada clip es `[inicio, duración]` en segundos, con margen para el retardo del decodificador MP3.
-Además de las frases, cada persona tiene sonidos sin palabras: `<prefijo>-nv-{scream,woohoo,laugh,gasp,sigh}`.
+Además de las frases, cada persona tiene sonidos sin palabras: `<persona>-nv-{scream,woohoo,laugh,gasp,sigh}`.
 
 ## Preparación
 
@@ -28,15 +28,21 @@ done
 
 ```bash
 nice ~/voces/venv/bin/python scripts/voices/build-taxi-voices.py \
-  --models ~/voces/models --out ~/voces/out
+  --models ~/voces/models --check ~/voces/asr/sherpa-onnx-whisper-base.en --qa ~/voces/qa.json
 ```
+
+La salida por defecto es `scripts/da-world-overlay/public/voices/`: el importador la copia a
+`public/modules/da-world/voices/` y el juego la carga con `${import.meta.env.BASE_URL}voices/`.
+`--persona` solo sirve para tandas de prueba (con `--out` aparte): `voices.json` lleva lo generado.
 
 Usa 2 hilos. Los clips se guardan en `~/.cache/taxi-voices` (`--cache`): solo se regenera lo que
 cambia de texto, emoción o configuración de voz. Si cambias el procesado, sube `ENGINE_VERSION`.
 
-Control de calidad opcional (`--check`, escribe `qa.json`): `pip install sherpa-onnx` y descomprime
+Control de calidad (`--check`): `pip install sherpa-onnx` y descomprime
 `sherpa-onnx-whisper-base.en.tar.bz2` desde
-<https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models>.
+<https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models>. Si una frase no se entiende, satura,
+tiene un silencio raro o un volumen fuera de rango, se repite con otra velocidad o puntuación; la toma
+elegida queda en `takes.json`, de modo que sin `--check` sale lo mismo.
 
 ## Licencias
 

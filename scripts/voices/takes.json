@@ -1,0 +1,65 @@
+{
+ "biz-tip-1": {
+  "for": "Here's a little extra. Great job.||happy|2",
+  "take": {
+   "speed": 0.92
+  }
+ },
+ "drv-dodge-1": {
+  "for": "Ha! Dodged it!||happy|2",
+  "take": {
+   "speed": 0.84
+  }
+ },
+ "egr-crash-1": {
+  "for": "Ouch! What happened?||surprised|2",
+  "take": {
+   "speed": 0.92
+  }
+ },
+ "egr-land-1": {
+  "for": "Boom! What a landing!||happy|2",
+  "take": {
+   "speed": 1.08
+  }
+ },
+ "egr-offRoad-1": {
+  "for": "Off-road! It's so bumpy!||excited|2",
+  "take": {
+   "say": "Off road! It's so bumpy!"
+  }
+ },
+ "elg-arriveOk-1": {
+  "for": "Right on time. Thank you.||happy|1",
+  "take": {
+   "speed": 0.92
+  }
+ },
+ "elg-bigAir-1": {
+  "for": "Good heavens, what a view!||excited|3",
+  "take": {
+   "speed": 0.92
+  }
+ },
+ "elg-jump-3": {
+  "for": "Oh, what fun!||excited|2",
+  "take": {
+   "punct": ".",
+   "say": "Oh! What fun!",
+   "speed": 0.9
+  }
+ },
+ "elg-setOff-1": {
+  "for": "Whenever you're ready, driver.||neutral|1",
+  "take": {
+   "speed": 1.08
+  }
+ },
+ "elg-timeLow-1": {
+  "for": "We're cutting it rather fine.||neutral|2",
+  "take": {
+   "punct": ",",
+   "speed": 0.95
+  }
+ }
+}
