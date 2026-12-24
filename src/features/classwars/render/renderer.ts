@@ -42,6 +42,8 @@ export class Renderer {
   canvas: HTMLCanvasElement;
   g: CanvasRenderingContext2D;
   w = 0; h = 0; dpr = 1;
+  /** Thumb controls cover the bottom of the screen: the ground is shown above them. */
+  private touch = false;
   quality = 2;
   maxQuality = 2;
   baseZoom = 1;
@@ -97,6 +99,7 @@ export class Renderer {
     const r = this.canvas.getBoundingClientRect();
     this.w = Math.max(1, r.width);
     this.h = Math.max(1, r.height);
+    this.touch = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 700;
     this.dpr = Math.min(window.devicePixelRatio || 1, QUAL[this.quality].dpr);
     this.canvas.width = Math.round(this.w * this.dpr);
     this.canvas.height = Math.round(this.h * this.dpr);
@@ -348,7 +351,7 @@ export class Renderer {
     const m = open ? 260 : kb ? 0 : 60; // the knockback stage shows some sky around it
     if (hw * 2 < MW + m * 2) this.cam.x = clamp(this.cam.x, hw - m, MW - hw + m);
     else this.cam.x = MW / 2;
-    if (hh * 2 < MH + m * 2) this.cam.y = clamp(this.cam.y, hh - m, MH - hh + (open ? 40 : this.map?.tower ? (hh > hw ? 170 : 72) : this.map?.tiles ? (hh > hw ? 90 : 64) : m));
+    if (hh * 2 < MH + m * 2) this.cam.y = clamp(this.cam.y, hh - m, MH - hh + (open ? 40 : this.map?.tower ? (this.touch ? 170 : 72) : this.map?.tiles ? (this.touch ? 90 : 64) : m));
     else this.cam.y = MH / 2;
   }
 
