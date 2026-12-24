@@ -63,7 +63,7 @@ for (const lv of U.COURSE_LEVELS) {
   ok(pack.length === U.UNIT_INDEX[lv].length && pack.length >= 10, `${lv}: units missing from the pack`);
   for (const u of pack) {
     const ref = U.refOf(lv, u.n);
-    for (const f of formats) {
+    for (const f of formats) for (let draw = 0; draw < 6; draw++) {
       const c = U.makeChallenge(ref, f);
       ok(c && c.rounds.length, `${ref}: no challenge for ${f}`);
       for (const r of c?.rounds || []) {

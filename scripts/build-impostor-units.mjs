@@ -64,7 +64,7 @@ function pack(lv) {
       }
       const def = clean(x.def).replace(/\.$/, '');
       return [bare, def.length > 110 ? def.slice(0, def.lastIndexOf(' ', 107)) + '…' : def, gap];
-    }).filter((x) => x[0].length <= 26 && !/[/(…]/.test(x[0]) && x[1]);
+    }).filter((x) => x[0].length <= 26 && !/[/(…]/.test(x[0]) && x[1]).filter((x, i, a) => a.findIndex((y) => y[0].toLowerCase() === x[0].toLowerCase()) === i);
     const q = (u.test || []).map((x) => [clean(x.q), x.options.map(clean), x.answer, clean(x.explain)]).filter((x) => x[0].length <= 150 && x[1].length >= 3 && x[1].length <= 4 && x[1].every((o) => o.length <= 70) && x[2] >= 0 && x[2] < x[1].length);
     return { n: u.n, t: clean(u.title), th: clean(u.theme), g: u.grammar.map((g) => clean(g.name)), v, s, f, d, q };
   });
