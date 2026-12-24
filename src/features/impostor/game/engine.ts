@@ -43,7 +43,9 @@ export function killPause(s: HostState): number {
   if (st.killCooldown > 0) return st.killCooldown * 1000;
   const imps = s.players.filter((p) => p.role === "impostor").length || addictCount(st, s.players.length);
   const perAddict = (s.players.length - imps) / Math.max(1, imps);
-  return Math.round(30 * Math.max(0.85, Math.min(1.8, 8 / Math.max(1, perAddict)))) * 1000;
+  /* in the airport everybody is one hall away: two addicts together would clear it too fast */
+  const near = st.map === "airport" && imps > 1 ? 1.35 : 1;
+  return Math.round(30 * near * Math.max(0.85, Math.min(1.8, 8 / Math.max(1, perAddict)))) * 1000;
 }
 const mapFor = (s: HostState) => mapOf(s.settings.map);
 /* doors that are shut right now, for the map's walls */

@@ -312,7 +312,7 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
               <div style={{ font: "400 20px 'Archivo Black',sans-serif", color: "#f5c518", marginBottom: 14 }}><AppIcon name="gear" /> {T.settings}</div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: 18 }}>
                 <Setting label={T.impostors} opts={[[1, "1"], [2, "2"], [3, "3"]]} cur={s.settings.impostors} onPick={(v) => setSetting("impostors", v)}
-                  note={s.players.length >= 4 ? fill(T.suggested, { n: String(s.players.length), k: String(s.players.length < 12 ? 1 : s.players.length < 18 ? 2 : 3) }) : undefined} />
+                  note={s.players.length >= 4 ? fill(T.suggested, { n: String(s.players.length), k: String(s.players.length < 15 ? 1 : s.players.length < 18 ? 2 : 3) }) : undefined} />
                 <Setting label={T.tasks} opts={[[3, "3"], [4, "4"], [5, "5"], [6, "6"]]} cur={s.settings.tasksPerPlayer} onPick={(v) => setSetting("tasksPerPlayer", v)} />
                 <Setting label={T.language} opts={[["en", "English"], ["es", "Español"]]} cur={s.settings.lang} onPick={(v) => setSetting("lang", v)} />
               </div>
@@ -364,7 +364,7 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
                 {s.meeting.reason !== "teacher" && <>{T.by} <b>{name(s.meeting.caller)}</b></>}
                 {s.meeting.victim && <> · {T.victim}: <b style={{ color: "#f0947a" }}>{name(s.meeting.victim)}</b></>}
                 {s.meeting.room && s.meeting.victim && <> · {T.foundIn}: <b style={{ color: "#f5c518" }}>{map.place(s.meeting.room).en}</b></>}
-                {s.meeting.stage === "talk" && <> · {s.meeting.ready.length}/{s.players.filter((p) => p.alive && p.connected).length} {T.readyCount}</>}
+                {s.meeting.stage === "talk" && <>{s.meeting.reason !== "teacher" && " · "}{s.meeting.ready.length}/{s.players.filter((p) => p.alive && p.connected).length} {T.readyCount}</>}
               </div>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
