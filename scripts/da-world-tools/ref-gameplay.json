@@ -1,0 +1,106 @@
+{
+ "taxi": {
+  "road": {
+   "n": 205590,
+   "hash": "29fd1862"
+  },
+  "height": {
+   "n": 139300,
+   "hash": "38241c00"
+  },
+  "ramp": {
+   "n": 720,
+   "hash": "f417723a"
+  },
+  "solids": {
+   "n": 200,
+   "hash": "27296b89"
+  },
+  "places": {
+   "n": 167,
+   "hash": "a66005cb"
+  },
+  "lights": {
+   "n": 35,
+   "hash": "fd12f509"
+  },
+  "nodes": {
+   "n": 380,
+   "hash": "a0d80355"
+  },
+  "walks": {
+   "n": 397,
+   "hash": "daf387b2"
+  },
+  "passengers": {
+   "n": 6,
+   "hash": "24961323"
+  },
+  "drive": {
+   "hash": "c16c3ac2",
+   "hits": 25,
+   "end": [
+    -31.283,
+    -25.217,
+    1.573
+   ],
+   "events": {
+    "nearMiss": 12,
+    "crash": 27,
+    "drift": 9,
+    "dodge": 17,
+    "boost": 5,
+    "dash": 3,
+    "jump": 2,
+    "land": 3,
+    "brake": 2
+   }
+  },
+  "fares": {
+   "hash": "10503da7",
+   "hits": 8,
+   "picks": 6,
+   "drops": 6,
+   "where": "950bc902",
+   "events": {
+    "nearMiss": 67,
+    "crash": 68,
+    "drift": 26,
+    "dodge": 40,
+    "boost": 5,
+    "dash": 27,
+    "jump": 13,
+    "land": 37,
+    "brake": 21,
+    "pickup": 6,
+    "relief": 8,
+    "arriveFast": 6,
+    "wrongWay": 5,
+    "redLight": 2
+   }
+  },
+  "traffic": {
+   "n": 99,
+   "hash": "87bd3049"
+  }
+ },
+ "walk": {
+  "solids": {
+   "n": 8464,
+   "free": 5926,
+   "hash": "36d88552"
+  },
+  "walk": {
+   "hash": "877d4569",
+   "end": [
+    33.002,
+    2.559
+   ]
+  },
+  "citizens": {
+   "n": 32,
+   "hash": "73257251"
+  },
+  "trees": 0
+ }
+}

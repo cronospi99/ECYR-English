@@ -81,6 +81,8 @@ export class Pedestrians {
   private readonly cand: number[] = [];
   private readonly candW: number[] = [];
   private readonly offFail: (() => void) | null = null;
+  /** One more character of the crowd has arrived (the taxi builds its shaders ahead). */
+  onBody: (() => void) | null = null;
   /** A walker has just leapt out of the way (or waved): the taxi's people react (reactions.ts). */
   onDodge: ((x: number, z: number) => void) | null = null;
 
@@ -108,7 +110,7 @@ export class Pedestrians {
       this.crowd = new Crowd(count, { near: tier.near, nearDist: tier.nearDist, farDist: tier.farDist, layer: TRAFFIC_LAYER });
       this.group.add(this.crowd.group);
       this.offFail = onRocketboxFail(() => this.useBoxes());
-      this.crowd.load(CROWD.slice(0, tier.bodies)).catch((e) => { console.warn('[Taxi Rush] crowd:', e); this.useBoxes(); });
+      this.crowd.load(CROWD.slice(0, tier.bodies), () => this.onBody?.()).catch((e) => { console.warn('[Taxi Rush] crowd:', e); this.useBoxes(); });
     } else this.useBoxes();
   }
 

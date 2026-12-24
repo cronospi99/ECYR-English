@@ -122,11 +122,11 @@ const CAR_SCALE = 0.63;
 
 /** Lamp materials shared by every vehicle: swapped, never re-created. */
 const LAMP = {
-  amberOn: new MeshBasicMaterial({ color: '#ffb020', toneMapped: false }),
+  amberOn: new MeshBasicMaterial({ color: '#ffb020' }),
   amberOff: new MeshBasicMaterial({ color: '#6b5320' }),
-  redOn: new MeshBasicMaterial({ color: '#ff3b2f', toneMapped: false }),
+  redOn: new MeshBasicMaterial({ color: '#ff3b2f' }),
   redOff: new MeshBasicMaterial({ color: '#6e211c' }),
-  blueOn: new MeshBasicMaterial({ color: '#3f7bff', toneMapped: false }),
+  blueOn: new MeshBasicMaterial({ color: '#3f7bff' }),
   blueOff: new MeshBasicMaterial({ color: '#1e2f6b' }),
 };
 
@@ -279,9 +279,9 @@ export class Traffic {
 
     /* ---- traffic lights ---- */
     this.lampMats = {
-      r: new MeshBasicMaterial({ color: '#ff4d4d', toneMapped: false }),
-      y: new MeshBasicMaterial({ color: '#ffc633', toneMapped: false }),
-      g: new MeshBasicMaterial({ color: '#3fdc73', toneMapped: false }),
+      r: new MeshBasicMaterial({ color: '#ff4d4d' }),
+      y: new MeshBasicMaterial({ color: '#ffc633' }),
+      g: new MeshBasicMaterial({ color: '#3fdc73' }),
     };
     const poles: BufferGeometry[] = [];
     const heads: BufferGeometry[] = [];

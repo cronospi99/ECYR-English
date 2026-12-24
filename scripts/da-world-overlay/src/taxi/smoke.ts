@@ -5,6 +5,7 @@
  * fast when it scrapes something.
  */
 import * as THREE from 'three';
+import { graded, GRADED_END } from '../core/grade';
 
 const MAX = 220;
 const GREY: [number, number, number] = [1, 1, 1];
@@ -32,7 +33,7 @@ export class Smoke {
     const m = new THREE.ShaderMaterial({
       transparent: true,
       depthWrite: false,
-      uniforms: { uScale: { value: 600 } },
+      uniforms: graded({ uScale: { value: 600 } }),
       vertexShader: /* glsl */ `
         attribute float size; attribute float alpha; attribute vec3 color;
         uniform float uScale;
@@ -51,6 +52,7 @@ export class Smoke {
           float a = smoothstep(1.0, 0.2, r) * vA;
           if (a < 0.01) discard;
           gl_FragColor = vec4(vC, a);
+          ${GRADED_END}
         }`,
     });
     this.points = new THREE.Points(g, m);

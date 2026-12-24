@@ -12,6 +12,7 @@
  * Nothing here allocates per frame; everything is hidden (and skipped by the renderer) when idle.
  */
 import * as THREE from 'three';
+import { graded, GRADED_END } from '../core/grade';
 
 const LINES = 44;
 
@@ -61,7 +62,7 @@ export class ArcadeFx {
     cone.rotateX(-Math.PI / 2); // tip towards -z (behind the cab)
     this.flameMat = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
-      uniforms: { uTime: { value: 0 }, uLevel: { value: 0 } },
+      uniforms: graded({ uTime: { value: 0 }, uLevel: { value: 0 } }),
       vertexShader: /* glsl */ `
         uniform float uTime; uniform float uLevel;
         varying float vT; varying vec3 vN; varying vec3 vV;
@@ -85,6 +86,7 @@ export class ArcadeFx {
           vec3 c = mix(core, tip, smoothstep(0.1, 0.7, vT));
           float a = rim * (1.0 - vT) * (1.0 - vT) * uLevel;
           gl_FragColor = vec4(c * 1.6, a); // additive: the blend multiplies by a
+          ${GRADED_END}
         }`,
     });
     for (const side of [-1, 1]) {
@@ -100,7 +102,7 @@ export class ArcadeFx {
     const quad = new THREE.PlaneGeometry(1, 1);
     this.lineMat = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      uniforms: { uLevel: { value: 0 } },
+      uniforms: graded({ uLevel: { value: 0 } }),
       vertexShader: /* glsl */ `
         varying vec2 vUv;
         void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0); }`,
@@ -109,6 +111,7 @@ export class ArcadeFx {
         void main() {
           float a = smoothstep(0.0, 0.5, vUv.y) * (1.0 - smoothstep(0.45, 1.0, vUv.y)) * (1.0 - abs(vUv.x - 0.5) * 2.0);
           gl_FragColor = vec4(vec3(1.0, 0.97, 0.9), a * uLevel * 0.55);
+          ${GRADED_END}
         }`,
     });
     this.lines = new THREE.InstancedMesh(quad, this.lineMat, LINES);
@@ -122,7 +125,7 @@ export class ArcadeFx {
     ringG.rotateX(-Math.PI / 2);
     this.ringMat = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      uniforms: { uT: { value: 1 }, uPower: { value: 1 } },
+      uniforms: graded({ uT: { value: 1 }, uPower: { value: 1 } }),
       vertexShader: /* glsl */ `
         varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
       fragmentShader: /* glsl */ `
@@ -132,6 +135,7 @@ export class ArcadeFx {
           float band = smoothstep(0.6, 0.85, r) * (1.0 - smoothstep(0.88, 1.0, r));
           float a = band * (1.0 - uT) * (1.0 - uT) * uPower;
           gl_FragColor = vec4(vec3(1.0, 0.92, 0.7), a);
+          ${GRADED_END}
         }`,
     });
     this.ring = new THREE.Mesh(ringG, this.ringMat);
@@ -145,7 +149,7 @@ export class ArcadeFx {
     this.poolMat = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
       polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
-      uniforms: { uNight: { value: 0 } },
+      uniforms: graded({ uNight: { value: 0 } }),
       vertexShader: /* glsl */ `
         varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
       fragmentShader: /* glsl */ `
@@ -160,7 +164,13 @@ export class ArcadeFx {
         void main() {
           float b = max(beam(vUv, 0.38), beam(vUv, 0.62)) + beam(vUv, 0.5) * 0.35;
           float a = b * uNight * 0.42;
-          gl_FragColor = vec4(vec3(1.0, 0.93, 0.78), a);
+          gl_FragColor = vec4(vec3(1.0, 0.9, 0.68), a);
+          ${GRADED_END}
+          #ifdef TONE_MAPPING
+            // straight to the canvas the light is added to a display value, not to light: a faint
+            // beam on dark tarmac needs more of it to look the same
+            gl_FragColor.a = pow(gl_FragColor.a, 0.6);
+          #endif
         }`,
     });
     this.pool = new THREE.Mesh(poolG, this.poolMat);

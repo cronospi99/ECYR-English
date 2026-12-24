@@ -309,7 +309,7 @@ export class RbPerson {
       turn(b.get('R_Clavicle'), FWD, -A.hunch * 0.16);
     }
     // the head keeps level and looks where the eyes go; a nod or a shake on top
-    let yaw = this.lookYaw, down = this.lookPitch + A.nod + this.talk * 0.05 * Math.sin(t * 5.1);
+    let yaw = this.lookYaw, down = this.lookPitch - (this.seated ? (this.driving ? 0.2 : 0.08) : 0) + A.nod + this.talk * 0.05 * Math.sin(t * 5.1);
     if (this.nodT > 0) { const w = Math.sin((1 - this.nodT) * Math.PI * 4) * Math.min(1, this.nodT * 3); if (this.nodKind === 'agree') down += w * 0.2; else yaw += w * 0.34; }
     const level = -pitch * 0.75 + this.swayZ * 0.12;
     const neck = b.get('Neck'), head = b.get('Head');
@@ -502,7 +502,7 @@ export class RbPerson {
       d.position.set(0, y0, midZ);
       return d;
     };
-    const brow = h.top * 0.62;
+    const brow = h.top * 0.68;
     switch (kind) {
       case 'cap': {
         const m = cloth(o.shirt ?? '#d43c2f'), dark = cloth('#22262e');

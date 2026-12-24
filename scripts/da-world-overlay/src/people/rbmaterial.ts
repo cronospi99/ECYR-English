@@ -93,7 +93,7 @@ export function dyed(src: THREE.MeshStandardMaterial, hairCards: boolean, dye: D
           c = mix( c, rbTop * shade, cloth * up * rbOn.x );
           c = mix( c, rbBottom * shade, cloth * ( 1.0 - up ) * rbOn.y );
           float eyes = head * step( vMapUv.x, 0.64 ) * step( 0.36, vMapUv.y );
-          float lit = smoothstep( 0.22, 0.5, l / rbRef.x );
+          float lit = smoothstep( 0.1, 0.27, l / rbRef.x ); // (lips and lids are skin: only hair is darker than this)
           float bare = ( head * ( 1.0 - eyes ) + body * ( 1.0 - cloth ) ) * lit;
           c = mix( c, c * rbSkin, bare * rbOn.w );
           float scalp = head * ( 1.0 - eyes ) * ( 1.0 - lit ) * step( vMapUv.y, 0.32 );

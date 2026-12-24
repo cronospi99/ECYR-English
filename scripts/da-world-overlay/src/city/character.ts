@@ -165,6 +165,9 @@ export class Character {
   private readonly colors: CharacterColors;
   /** The Rocketbox reference this person holds. */
   private held: { id: string; lite: boolean } | null = null;
+  private coming: { id: string; lite: boolean } | null = null;
+  /** Near enough to talk to (streamed people only): the full model, with a face that moves. */
+  private close = false;
   private wanted = true;
   private disposed = false;
   private drives = false;
@@ -188,19 +191,29 @@ export class Character {
   onReady(fn: () => void): void { if (this.ready) fn(); else this.readyFns.push(fn); }
 
   private fetchBody(): void {
-    if (this.held || this.disposed) return;
-    const pick = bodyFor(this.colors), lite = rocketboxLite() || this.opts.detail === 'lite';
-    this.held = { id: pick.id, lite };
+    if (this.disposed) return;
+    const pick = bodyFor(this.colors);
+    // somebody who comes and goes with the distance is the light model until a conversation away
+    const lite = rocketboxLite() || this.opts.detail === 'lite' || (!!this.opts.stream && !this.close);
+    if (this.held && this.held.id === pick.id && this.held.lite === lite) return;
+    if (this.coming) return;
+    const want = (this.coming = { id: pick.id, lite });
     acquirePerson(pick.id, lite).then((tpl) => {
-      if (this.disposed || !this.wanted || this.person || this.held?.id !== pick.id) return;
+      this.coming = null;
+      if (this.disposed || !this.wanted) { releasePerson(want.id, want.lite); return; }
+      const old = this.person;
       const p = (this.person = new RbPerson(tpl, { dye: pick.dye, outfit: this.colors.outfit, shirt: this.colors.shirt, shadows: this.opts.shadows }));
+      if (this.held) releasePerson(this.held.id, this.held.lite);
+      this.held = want;
+      old?.dispose();
       p.driving = this.drives;
       p.grip = this.gripPose;
       p.setSeated(this.seated, this.seatPose);
       this.group.add(p.root);
       p.update(1 / 60, 0);
       for (const fn of this.readyFns.splice(0)) fn();
-    }, () => { this.held = null; });
+      if (this.opts.stream) this.fetchBody(); // they came closer (or went away) meanwhile
+    }, () => { this.coming = null; });
   }
 
   private dropBody(): void {
@@ -218,7 +231,8 @@ export class Character {
     if (!rocketboxOK()) return;
     if (!this.wanted && distance < near) { this.wanted = true; this.fetchBody(); }
     else if (this.wanted && distance > far) { this.wanted = false; this.dropBody(); }
-    this.person?.setLod(distance < 9 ? 0 : 1);
+    const close = distance < (this.close ? 9 : 6.5);
+    if (close !== this.close) { this.close = close; if (this.wanted) this.fetchBody(); }
   }
 
   /** No Rocketbox: the older realistic bodies, or the procedural rig until (or unless) they come. */

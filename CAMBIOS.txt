@@ -32,6 +32,14 @@ Sin pasos en Supabase.
     una lectura y un audio.
   • Taxi Rush: grabadas las voces del conductor y los cinco pasajeros.
     Todavía no suenan en el juego.
+  • Da World y Taxi Rush, Fase 1 de rendimiento: el juego elige la calidad
+    según lo que puede hacer el equipo, con una medición corta al empezar,
+    y se puede cambiar a mano en el menú o con ?q=low|medium|high|ultra.
+    En calidad baja y media dibuja directo a la pantalla, sin efectos
+    encima. De noche hay menos resplandor y se lee mejor.
+  • Medidor de rendimiento: abrir /modules/da-world/taxi.html?perf=1 o
+    /modules/da-world/index.html?perf=1, tocar "Run test (60 s)" y luego
+    "Copy JSON". No incluye datos personales.
 
 
 ======================================================================

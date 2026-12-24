@@ -174,7 +174,12 @@ export class Mesher {
   }
 
   /** A solid box in one cell, vertex-coloured (props, steel, trunks). */
+  /** Where every lit lamp stands (x, y, z, radius of its glow), for the night's halos. */
+  static lamps: number[] = [];
+  private glow(x: number, y: number, z: number, r: number): void { const v = this.lift([x, y, z]); Mesher.lamps.push(v[0], v[1], v[2], r); }
+
   box(x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, col: RGB, cell: CellName = 'solid', bottom = false): void {
+    if (cell === 'lamp' && x1 - x0 < 1.2 && z1 - z0 < 1.2) this.glow((x0 + x1) / 2, (y0 + y1) / 2 - 0.05, (z0 + z1) / 2, 2.7);
     const uv = cellUV(cell);
     const one = (): UV => uv;
     this.wall('+z', x0, x1, z0, z1, y0, y1, 1, one, col);
@@ -223,6 +228,7 @@ export class Mesher {
 
   /** A faceted ball: two rings of triangles between a point at the bottom and one at the top. */
   blob(cx: number, cy: number, cz: number, rx: number, ry: number, segs: number, col: RGB, cell: CellName = 'solid'): void {
+    if (cell === 'lamp') this.glow(cx, cy, cz, 2.2);
     const uv = cellUV(cell);
     const mid: [number, number] = [(uv[0] + uv[2]) / 2, (uv[1] + uv[3]) / 2];
     const ring = (y: number, r: number, i: number): V3 => {

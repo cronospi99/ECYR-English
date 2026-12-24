@@ -1,8 +1,9 @@
 import "../styles.css";
 
 import { Engine } from "../core/engine";
-import { detectTaxiQuality, isIOS, QUALITY } from "../core/quality";
-import { loadCarPack } from "../city/carpack";
+import { chooseQuality } from "../core/gpu";
+import { QUALITY } from "../core/quality";
+import { setPlainCars, loadCarPack } from "../city/carpack";
 import { setRealHumans } from "../city/humans";
 import { enableRocketbox } from "../people/rocketbox";
 import { setCityDetail } from "./textures";
@@ -39,11 +40,14 @@ const setProgress = (fraction: number): void => {
 async function boot(): Promise<void> {
   // class mode over the platform's WebSocket relay instead of PeerJS / WebRTC
   useRelayTransport(true);
-  const quality = detectTaxiQuality();
+  const perf = new URLSearchParams(location.search).has("perf") ? import("../core/perf") : null;
+  if (perf) (await perf).trackMemory(); // (before the first texture)
+  const { tier: quality } = await chooseQuality();
   setTextureAnisotropy(QUALITY[quality].anisotropy);
   setSurfaceAnisotropy(QUALITY[quality].anisotropy);
   if (quality !== "low") loadSurfaces();
   setCityDetail(quality);
+  setPlainCars(quality === "low");
   // Realistic people (driver + passengers): skinned man/woman bodies streamed in the
   // background. Until they land — and on the lowest tier — Character keeps the boxes.
   // Dec 2026: the people are Microsoft Rocketbox characters (people/rocketbox.ts), shared with
@@ -53,8 +57,6 @@ async function boot(): Promise<void> {
   const engine = new Engine(container!, quality);
   (window as unknown as Record<string, unknown>).__engine = engine;
   enableRocketbox(engine.renderer, quality === "low" ? "plain" : "full");
-  // iOS safe mode: no MSAA on the half-float composer target (WebKit drops or breaks it).
-  if (isIOS()) engine.post.setSamples(0);
   // A lost GPU context (iOS does this to background tabs): stop drawing until it is back;
   // three.js re-uploads every geometry and texture on the first frame after restoration.
   engine.canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); engine.stop(); }, false);
@@ -219,6 +221,10 @@ async function boot(): Promise<void> {
     if (taxi?.active) taxi.update(dt, elapsed);
   });
   engine.start();
+  if (perf) {
+    const { startPerf } = await perf, { testDrive } = await import("./testdrive");
+    startPerf(engine, "Taxi Rush", testDrive(taxi, dayNight));
+  }
 
   // Arrived by scanning somebody's QR code: ask only who this is.
   const scanned = codeInUrl();

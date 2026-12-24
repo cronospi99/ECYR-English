@@ -30,6 +30,7 @@ const W = CELL_PX * COLS, H = CELL_PX * ROWS;
  *   2 high:   the same with a sharper atlas (256 px cells: the lettering on doors reads).
  */
 let detail = 0;
+export const cityDetail = (): number => detail;
 export function setCityDetail(quality: string): void {
   detail = quality === 'low' ? 0 : quality === 'medium' ? 1 : 2;
   for (const m of [material, ground]) if (m) m.needsUpdate = true;
@@ -309,7 +310,7 @@ const ROOMS = /* glsl */ `
       if ( shop > 0.5 ) {
         // shelves of coloured goods
         float row = h.y / 0.52; vec2 id = vec2( floor( h.x / 0.21 ), floor( row ) );
-        vec3 goods = 0.45 + 0.4 * cos( vec3( 0.0, 2.1, 4.2 ) + dot( id, vec2( 2.4, 5.1 ) ) + h1 * 6.0 );
+        vec3 goods = 0.34 + 0.34 * cos( vec3( 0.0, 2.1, 4.2 ) + dot( id, vec2( 2.4, 5.1 ) ) + h1 * 6.0 );
         float in1 = step( 0.12, fract( row ) ) * step( fract( row ), 0.72 ) * step( 0.1, fract( h.x / 0.21 ) ) * step( h.y, 2.6 );
         col = mix( wall * 0.45, goods, in1 );
       } else {
@@ -389,7 +390,7 @@ export function cityMaterial(): MeshStandardMaterial {
     if (detail > 0) {
       shader.fragmentShader = shader.fragmentShader
         // glass is glass whatever colour the building is painted
-        .replace('#include <color_fragment>', '#include <color_fragment>\n        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.20, 0.27, 0.32), dwGlass);\n        txMeasure();')
+        .replace('#include <color_fragment>', '#include <color_fragment>\n        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.13, 0.19, 0.24), dwGlass);\n        txMeasure();')
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         if (dwGlass > 0.5) {
           float k = 1.0 - smoothstep(34.0, 62.0, length(vViewPosition));
@@ -397,7 +398,7 @@ export function cityMaterial(): MeshStandardMaterial {
             float shop; vec3 room = txRoom(shop);
             float night = clamp(emissive.r, 0.0, 1.0);
             // by day the rooms are dimmer than the street; by night only the lit ones show
-            totalEmissiveRadiance = mix(totalEmissiveRadiance, totalEmissiveRadiance * (0.25 + room * 1.7) + room * (1.0 - night) * mix(0.16, 0.34, shop), k);
+            totalEmissiveRadiance = mix(totalEmissiveRadiance, totalEmissiveRadiance * (0.25 + room * 1.7) + room * (1.0 - night) * mix(0.15, 0.24, shop), k);
           }
         }`);
     }

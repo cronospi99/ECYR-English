@@ -15,6 +15,10 @@ import type { Engine } from '../core/engine';
 import type { Environment } from '../world/environment';
 import type { DayNight } from '../city/daynight';
 import { setNightGlow } from '../city/palette';
+import { ungraded } from '../core/grade';
+import { Halos } from '../world/halos';
+import { readStored, rememberQuality, type QualityName } from '../core/quality';
+import { autoTier } from '../core/gpu';
 import { Character, type CharacterColors } from '../city/character';
 import { extListeners, type Session } from '../net/session';
 import { onPage, postToPage, type LiveGo, type LiveInit } from './live';
@@ -189,7 +193,7 @@ export class TaxiMode {
   /** The chase camera's smoothed street height. */
   private camGround = 0;
   private ranRed = new Set<number>();
-  private preview: { renderer: THREE.WebGLRenderer; scene: THREE.Scene; cam: THREE.PerspectiveCamera; model: TaxiModel; raf: number; disc: THREE.Object3D } | null = null;
+  private preview: { renderer: THREE.WebGLRenderer; scene: THREE.Scene; cam: THREE.PerspectiveCamera; model: TaxiModel; raf: number; disc: THREE.Object3D; free(): void } | null = null;
   /** The preview drives (title screen) instead of turning on its stand (garage). */
   private previewDrive = false;
   private remotes = new Map<string, Remote>();
@@ -262,7 +266,7 @@ export class TaxiMode {
     // tilted back towards the chase camera, so it reads as an arrow and not as a bar
     arrowMesh.rotation.x = -0.75;
     // ECYR fix: at 1.35 it hid the whole road ahead (and the traffic on it) from the chase camera
-    arrowMesh.scale.setScalar(0.95);
+    arrowMesh.scale.setScalar(0.72);
     this.arrow.add(arrowMesh);
     this.arrow.visible = false;
 
@@ -443,6 +447,7 @@ export class TaxiMode {
         ${this.custOpen ? `<div class="tx-cust"><div class="tx-card">
           <h2>Customize</h2><button class="tx-cust-x" data-cust="0" aria-label="Close">✕</button>
           <div class="tx-row"><span class="tx-lbl">Fare clock (free ride)</span>${(['relaxed', 'normal', 'crazy'] as const).map((p) => chip('pace', p, p === this.settings.pace, p === 'relaxed' ? '🐢 Relaxed' : p === 'normal' ? '🚕 Normal' : '🔥 Crazy')).join('')}</div>
+          <div class="tx-row"><span class="tx-lbl">Graphics</span>${(['auto', 'low', 'medium', 'high', 'ultra'] as const).map((v) => chip('gfx', v, v === (readStored() ?? 'auto'), v === 'auto' ? `Auto (${autoTier()})` : v)).join('')}</div>
           <div class="tx-row"><span class="tx-lbl">Cab</span>${(['classic', 'sport'] as const).map((v) => chip('body', v, v === (this.look.body ?? 'classic'), v === 'classic' ? '🚕 Classic' : '🏎️ Sport')).join('')}</div>
           <div class="tx-row"><span class="tx-lbl">Livery</span>${(['checker', 'stripe', 'flames', 'none'] as const).map((v) => chip('stripe', v, v === this.look.stripe, v)).join('')}</div>
           <div class="tx-row"><span class="tx-lbl">Rims</span>${(['chrome', 'black', 'gold'] as const).map((v) => chip('rims', v, v === this.look.rims, v)).join('')}</div>
@@ -468,6 +473,11 @@ export class TaxiMode {
       if (d.cust !== undefined) this.custOpen = d.cust === '1';
       else if (d.shift !== undefined) { const id = Number(d.shift); if (id === 0 || shiftOpen(id)) this.settings.shift = id; else { this.callout('WIN A STAR ON THE SHIFT BEFORE', '#ff8a3d'); return; } }
       else if (d.goal) this.settings.goal = Number(d.goal);
+      else if (d.gfx) {
+        // most of a tier is decided while the city is built: start again with the new one
+        rememberQuality(d.gfx === 'auto' ? null : d.gfx as QualityName); saveLook(this.look);
+        const u = new URL(location.href); u.searchParams.delete('q'); location.replace(u.href); return;
+      }
       else if (d.pace) this.settings.pace = d.pace as Settings['pace'];
       else if (d.paint) this.look.color = d.paint;
       else if (d.body) this.look.body = d.body as TaxiLook['body'];
@@ -529,7 +539,9 @@ export class TaxiMode {
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#3b4660' }));
     floor.position.y = -2;
     env.add(sky, sunBall, floor);
-    scene.environment = pm.fromScene(env, 0.02).texture;
+    const around = pm.fromScene(env, 0.02);
+    scene.environment = around.texture;
+    for (const m of [sky, sunBall, floor]) { m.geometry.dispose(); m.material.dispose(); }
     const sun = new THREE.DirectionalLight('#fff2dc', 2.4); sun.position.set(3, 6, 4); sun.castShadow = true;
     scene.add(sun, new THREE.HemisphereLight('#dff0ff', '#3a4a6b', 0.5));
     const disc = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 0.12, 48), new THREE.MeshStandardMaterial({ color: '#232b3e', roughness: 0.4, metalness: 0.4 }));
@@ -537,7 +549,7 @@ export class TaxiMode {
     scene.add(disc);
     const cam = new THREE.PerspectiveCamera(32, w / h, 0.1, 50);
     cam.position.set(2.9, 1.35, 3.6); cam.lookAt(0, 0.38, 0);
-    const p = { renderer, scene, cam, model: new TaxiModel(this.look), raf: 0, disc };
+    const p = { renderer, scene, cam, model: new TaxiModel(this.look), raf: 0, disc, free: () => { around.dispose(); pm.dispose(); sun.dispose(); } };
     scene.add(p.model.group);
     let t = 0, last = 0;
     // a turntable needs no more than ~30 frames a second (half the GPU time of the old loop)
@@ -552,7 +564,7 @@ export class TaxiMode {
       p.model.group.rotation.y = this.previewDrive ? 0.62 + Math.sin(t * 0.6) * 0.12 : 0.6 + t;
       p.model.group.position.y = this.previewDrive ? Math.abs(Math.sin(t * 9)) * 0.012 : 0;
       p.model.animate(this.previewDrive ? 15 : 0, this.previewDrive ? Math.sin(t * 0.6) * -0.4 : 0, step, false, 0);
-      renderer.render(scene, cam);
+      ungraded(() => renderer.render(scene, cam)); // (the city's grade is not the garage's)
     };
     p.raf = requestAnimationFrame(loop);
     this.preview = p;
@@ -584,7 +596,7 @@ export class TaxiMode {
       m.geometry.dispose();
       for (const mt of Array.isArray(m.material) ? m.material : [m.material]) mt.dispose();
     });
-    (this.preview.scene.environment as THREE.Texture | null)?.dispose();
+    this.preview.free();
     this.preview.renderer.dispose();
     this.preview.renderer.forceContextLoss();
     this.preview.renderer.domElement.remove();
@@ -594,6 +606,31 @@ export class TaxiMode {
   /* ================================================================ *
    * Start / stop                                                      *
    * ================================================================ */
+
+  /**
+   * `?perf=1`, "Run test": the cab on a fixed route and nobody at the wheel — no player, no fares,
+   * no questions, no crashes — so the same minute is drawn on every machine (taxi/testdrive.ts).
+   */
+  rail: ((dt: number, car: CarBody) => void) | null = null;
+
+  startTest(rail: (dt: number, car: CarBody) => void): void {
+    this.closePreview();
+    if (this.active) this.leaveShift();
+    this.testSettings ??= { ...this.settings };
+    this.settings = { goal: 20, pace: 'normal', shift: 0 };
+    this.rail = rail;
+    this.governor.reset(); this.governor.off = true;
+    this.start();
+  }
+  endTest(): void {
+    if (!this.rail) return;
+    this.rail = null; this.governor.off = false; this.shiftOver = true;
+    if (this.testSettings) { this.settings = this.testSettings; this.testSettings = null; }
+    this.openSetup();
+  }
+  private testSettings: Settings | null = null;
+  /** The city, once it is built and running. */
+  get testWorld(): TaxiWorld | null { return this.active && this.street ? this.world : null; }
 
   start(): void {
     this.audio.unlock();
@@ -614,6 +651,7 @@ export class TaxiMode {
     this.walkers = new Pedestrians(this.world.walks, CROWD_TIERS[this.deps.engine.quality.name] ?? CROWD_TIERS.medium, this.deps.engine.camera);
     this.walkers.onDodge = (x, z) => { this.reactions.emit('dodge', { side: this.sideOf(x, z) }); };
     scene.add(this.walkers.group);
+    this.walkers.onBody = () => { if (this.walkers) void this.deps.engine.precompile(this.walkers.group); };
     this.tram = new Tram();
     scene.add(this.tram.group);
     void loadCarPack().then(() => {
@@ -626,6 +664,7 @@ export class TaxiMode {
       this.deps.engine.scene.add(this.street.group);
       this.street.setVisible(this.active);
       this.street.clearArea(TAXI_START.x, TAXI_START.z, 22);
+      void this.deps.engine.precompile(this.street.group);
     });
   }
 
@@ -650,6 +689,9 @@ export class TaxiMode {
     this.skids.clear();
     if (this.model) { scene.remove(this.model.group); this.model.dispose(); }
     this.model = new TaxiModel(this.look);
+    if (this.look.body === 'sport') this.signHalo.points.position.set(0, 1.3, -0.12); else this.signHalo.points.position.set(0, 1.7, -1.3);
+    this.signHalo.points.updateMatrix();
+    this.model.group.add(this.signHalo.points);
     this.reactions.reset();
     this.reactions.attach(this.model);
     this.clearLeavers();
@@ -676,11 +718,11 @@ export class TaxiMode {
     this.buildHud();
     this.audio.start();
     // 3-2-1-GO: the city is drawn and the traffic rolls, the cab waits
-    this.countdown = 3.2; this.lastCount = -1;
+    this.countdown = this.rail ? 0 : 3.2; this.lastCount = -1;
     this.callout(this.shift ? `SHIFT ${this.shift.id} · ${this.shift.name.toUpperCase()}` : this.liveG ? 'DRIVE! EARN THE MOST $' : `DELIVER ${this.settings.goal}!`, '#7fd8ff');
     if (this.liveG) this.liveBegin(this.liveG);
     if (this.isAuthority()) this.topUpPassengers();
-    bridge()?.start({ mode: sess.connected || this.liveG ? 'class' : 'solo', meta: { gameMode: 'taxi', passengers: this.settings.goal, pace: this.settings.pace, shift: this.shift?.id ?? 0 } });
+    if (!this.rail) bridge()?.start({ mode: sess.connected || this.liveG ? 'class' : 'solo', meta: { gameMode: 'taxi', passengers: this.settings.goal, pace: this.settings.pace, shift: this.shift?.id ?? 0 } });
     this.camPos.set(this.car.x - Math.sin(this.car.yaw) * 9, 5, this.car.z - Math.cos(this.car.yaw) * 9);
     this.camLook.set(this.car.x, 1, this.car.z);
     // ECYR perf: draw only as far as the haze reaches (it is opaque past ~160 m), keep the sky dome
@@ -690,6 +732,9 @@ export class TaxiMode {
     this.deps.environment.setDomeScale(0.5);
     this.deps.environment.setProbeCadence(6, 140);
     this.governor.restart();
+    // every shader of the city, the traffic and the smoke before the countdown is over
+    if (!this.smoke.points.parent) { scene.add(this.smoke.points); this.smoke.setViewportHeight(window.innerHeight); }
+    void this.deps.engine.precompile();
   }
 
   /**
@@ -697,7 +742,7 @@ export class TaxiMode {
    * the cab, the markers, the sound and the screen effects all stop.
    */
   private leaveShift(): void {
-    if (this.active && !this.shiftOver) this.finishReport(false);
+    if (this.active && !this.shiftOver && !this.rail) this.finishReport(false);
     this.active = false;
     this.paused = false; this.holds = 0; this.countdown = 0;
     this.audio.stop();
@@ -738,7 +783,7 @@ export class TaxiMode {
   }
 
   private retroGrade(on: boolean): void {
-    const u = this.deps.engine.post.grade.uniforms as Record<string, { value: unknown }>;
+    const u = this.deps.engine.post.grade.uniforms;
     if (on) {
       if (this.savedGrade) return; // already saved (a second shift in a row): keep the original
       this.savedGrade = { s: u.uSaturation.value as number, c: u.uContrast.value as number, w: u.uWarmth.value as number };
@@ -1844,14 +1889,16 @@ export class TaxiMode {
     environment.apply(sky);
     engine.post.setMood(sky.night);
     setNightGlow(sky.night);
+    this.world.setNight(sky.night);
+    this.signHalo.setNight(this.look.roof === 'none' ? 0 : sky.night);
     // the grade: an arcade's clean blues and saturated paint under a warm sun, with the shadows
     // open enough to see into (Dec 2026: it used to turn every sunlit wall and street to sand)
-    const u = engine.post.grade.uniforms as Record<string, { value: number }>;
+    const u = engine.post.grade.uniforms;
     // (by night it cools and calms down, so the neon reads instead of a tea-coloured haze)
     const nt = Math.max(0, Math.min(1, sky.night));
-    u.uSaturation.value = 1.17 - 0.05 * nt; u.uContrast.value = 1.06 + 0.12 * nt; u.uWarmth.value = 0.012 - 0.06 * nt;
+    u.uSaturation.value = 1.2 - 0.08 * nt; u.uContrast.value = 1.11 + 0.07 * nt; u.uWarmth.value = 0.012 - 0.06 * nt;
     u.uVignette.value = 0.2 + 0.12 * nt;
-    (engine.post.grade.uniforms.uGain.value as THREE.Color).lerp(DAY_GAIN, 1 - nt);
+    u.uGain.value.lerp(DAY_GAIN, 1 - nt);
 
     // 3-2-1-GO: the city runs, the cab waits
     if (!this.paused && this.countdown > 0) {
@@ -1877,6 +1924,7 @@ export class TaxiMode {
         if (this.clock <= 0) { this.clock = 0; if (!this.goalTimer) { this.callout('TIME UP!', '#ff5a3d'); this.results(false, 'TIME UP'); } }
       }
       const { hit } = car.update(dt, inp, this.world);
+      if (this.rail) this.rail(dt, car);
       const ev = car.events;
       if (hit && this.chaosSp > 5) this.reactions.emit('crash', { what: 'wall', speed: this.chaosSp });
       if (hit) { this.audio.play('crash'); if (this.carrying && this.destKnown && Math.abs(car.speed) > 6) this.react('crash'); }
@@ -1900,8 +1948,7 @@ export class TaxiMode {
       }
       if (this.deps.traffic && !this.deps.traffic.cars) for (const p of this.deps.traffic.carPositions()) if (car.push(p.x, p.z, 1.9) && Math.hypot(car.vx, car.vz) > 6) this.audio.play('crash');
       this.updateAmbient(dt);
-      this.trafficChaos(dt);
-      this.tramCrash();
+      if (!this.rail) { this.trafficChaos(dt); this.tramCrash(); }
       // what the people in the cab make of the driving itself
       if (car.drifting && !this.wasDrifting) this.reactions.emit('drift', { seconds: 0 });
       this.wasDrifting = car.drifting;
@@ -1936,8 +1983,8 @@ export class TaxiMode {
           if (md < this.bestRoute) this.bestRoute = md;
           else if (md > this.bestRoute + 34 && Math.abs(car.speed) > 6) { this.bestRoute = md; this.reactions.emit('wrongWay', { metres: md }); this.react('wrongTurn'); }
         }
-      } else if (!this.carrying && !this.shiftOver) this.tryPickup();
-      this.checkLights();
+      } else if (!this.carrying && !this.shiftOver && !this.rail) this.tryPickup();
+      if (!this.rail) this.checkLights();
       this.sendCar();
     } else {
       this.updateAmbient(0);
@@ -2057,11 +2104,14 @@ export class TaxiMode {
   private wasDrifting = false;
   private wasBoosting = false;
   private wasBraking = false;
+  /** The roof sign's own glow by night (it used to be the bloom's). */
+  private readonly signHalo = new Halos([0, 0, 0, 3.2], '#ffc83a', 0.85);
   private readonly idleInput: DriveInput = { throttle: 0, brake: 0, steer: 0, handbrake: false, boost: false };
   private lastCount = -1;
 
   private input(): DriveInput {
     if (this.paused) return { throttle: 0, brake: 0, steer: 0, handbrake: false, boost: false };
+    if (this.rail) return { throttle: 1, brake: 0, steer: 0, handbrake: false, boost: false };
     const k = this.keys, t = this.touch;
     const up = k.has('w') || k.has('arrowup') || t.gas;
     const down = k.has('s') || k.has('arrowdown') || t.brake;

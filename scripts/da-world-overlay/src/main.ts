@@ -3,7 +3,8 @@ import "./styles.css";
 
 import { Engine } from "./core/engine";
 import { Input, isTyping } from "./core/input";
-import { detectQuality, rememberQuality, QUALITY } from "./core/quality";
+import { chooseQuality } from "./core/gpu";
+import { rememberQuality, QUALITY } from "./core/quality";
 import { setRealHumans } from "./city/humans";
 import { enableRocketbox } from "./people/rocketbox";
 import { loadCarPack } from "./city/carpack";
@@ -116,7 +117,9 @@ async function boot(): Promise<void> {
   // The graphics settings are chosen before anything is built, because two of
   // them — the anisotropy on the ground textures and the size of the sun's
   // shadow map — are baked into things the city makes at construction time.
-  const quality = detectQuality();
+  const perf = new URLSearchParams(location.search).has("perf") ? import("./core/perf") : null;
+  if (perf) (await perf).trackMemory(); // (before the first texture)
+  const { tier: quality } = await chooseQuality();
   setTextureAnisotropy(QUALITY[quality].anisotropy);
   // ECYR rebuild: realistic people, fetched in the background; until they land
   // (and always on the lowest tier) everybody is the procedural person.
@@ -638,6 +641,9 @@ async function boot(): Promise<void> {
 
   // ECYR rebuild: Taxi Rush takes over the frame while a shift is on.
   let taxi: TaxiMode | null = null;
+  /** `?perf=1`: the test walk passes many doors; none of them counts as visited. */
+  let measuring = false;
+
   engine.onUpdate((dt, elapsed) => {
     input.update();
     if (taxi?.active) {
@@ -671,7 +677,7 @@ async function boot(): Promise<void> {
     if (!paused) net.move(player.position.x, player.position.z, player.body.facing);
     city.update(elapsed, hintTarget());
 
-    if (!paused) {
+    if (!paused && !measuring) {
       state.playtime += dt;
 
       // Walking past a door quietly ticks the place off. No card, no name in
@@ -1116,13 +1122,13 @@ async function boot(): Promise<void> {
       character.toggle(true);
       syncInput();
     },
-    onQuality: (name) => {
+    onQuality: (name, auto) => {
       engine.setQuality(name);
       environment.setShadowQuality(QUALITY[name].shadowMap, QUALITY[name].shadowRadius);
       environment.setReflections(QUALITY[name].reflections);
       setSurfaceAnisotropy(QUALITY[name].anisotropy);
       setTextureAnisotropy(QUALITY[name].anisotropy);
-      rememberQuality(name);
+      rememberQuality(auto ? null : name);
     },
     onTeacher: () => teacher.toggle(true),
     onTaxi: () => taxi?.openSetup(),
@@ -1383,6 +1389,17 @@ async function boot(): Promise<void> {
     },
     stats: () => ({ ...engine.renderer.info.render }),
   };
+  if (perf) {
+    const { startPerf } = await perf, { testWalk } = await import("./game/testwalk");
+    const w = (window as unknown as { __world: { goTo(x: number, z: number, f: number): void; setHour(h: number): void } }).__world;
+    startPerf(engine, "Da World", testWalk({
+      play: () => { measuring = true; menu.hide(); syncInput(); },
+      rest: () => { measuring = false; dayNight.setHours(state.clock); menu.show(); syncInput(); },
+      goTo: w.goTo, setHour: w.setHour,
+      // (the camera follows by itself, as in play)
+      place: (x, z, facing) => { player.body.position.x = x; player.body.position.z = z; player.body.facing = facing; player.body.velocity.set(Math.sin(facing) * 0.05, 0, Math.cos(facing) * 0.05); rig.resetBehind(facing); },
+    }));
+  }
 
   // The first frame is rendered by now, so the splash can go. The world then
   // fades up out of paper white, matching the original intro transition.

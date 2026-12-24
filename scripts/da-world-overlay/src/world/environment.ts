@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { graded, GRADED_END } from "../core/grade";
 import { sunState } from "../core/post";
 import { interiorUniforms } from "../city/pbr";
 import { PALETTE } from "../city/palette";
@@ -36,6 +37,11 @@ export interface Environment {
   /** Resize the sun's shadow map when the quality tier changes. */
   setShadowQuality(size: number, radius: number): void;
   /**
+   * Dec 2026: stop drawing the sun's shadows, and draw them again. The lights keep their shape, so
+   * no material is compiled anew (switching `castShadow` off recompiles the whole city in play).
+   */
+  pauseShadows(paused: boolean): void;
+  /**
    * ECYR rebuild: live reflections. 0 keeps the painted sky dome; otherwise the
    * cube face size of a probe that photographs the city around the player.
    */
@@ -57,7 +63,7 @@ function createSky(): THREE.Mesh {
     side: THREE.BackSide,
     depthWrite: false,
     fog: false,
-    uniforms: {
+    uniforms: graded({
       uColorHorizon: { value: new THREE.Color("#caf0fe") },
       uColorHorizonOverlay: { value: new THREE.Color("#d8eeff") },
       uColorSky: { value: new THREE.Color("#248fd5") },
@@ -68,12 +74,14 @@ function createSky(): THREE.Mesh {
       /** ECYR rebuild: a real sun in the sky — the disc, its halo and its glints. */
       uSunDir: { value: new THREE.Vector3(-0.55, 1, 0.42).normalize() },
       uSunColor: { value: new THREE.Color(0, 0, 0) },
-    },
+    }),
     vertexShader: /* glsl */ `
       varying vec3 vDirection;
       void main() {
         vDirection = normalize( position );
-        gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+        // on the far plane, and drawn after everything solid: only the sky one can see is painted
+        gl_Position = ( projectionMatrix * modelViewMatrix * vec4( position, 1.0 ) ).xyww;
+        gl_Position.z *= 0.999999;
       }
     `,
     fragmentShader: /* glsl */ `
@@ -139,9 +147,14 @@ function createSky(): THREE.Mesh {
         float corona = pow( max( cosA, 0.0 ), 900.0 );
         float haze = pow( max( cosA, 0.0 ), 12.0 );
         float above = smoothstep( -0.05, 0.02, h );
-        color += uSunColor * above * ( disc * 9.0 * ( 1.0 - clouds * 0.7 ) + corona * 0.7 + haze * 0.018 );
+        // (Dec 2026: the flare round it used to be a lens effect of the last pass)
+        float flare = pow( max( cosA, 0.0 ), 160.0 );
+        color += uSunColor * above * ( disc * 9.0 * ( 1.0 - clouds * 0.7 ) + corona * 0.9 + flare * 0.16 + haze * 0.018 );
 
         gl_FragColor = vec4( color, 1.0 );
+        ${GRADED_END}
+        // a step of dither: eight bits are not enough for a clean gradient
+        gl_FragColor.rgb += ( hash( gl_FragCoord.xy ) - 0.5 ) / 255.0;
       }
     `,
   });
@@ -149,7 +162,7 @@ function createSky(): THREE.Mesh {
   const sky = new THREE.Mesh(geometry, material);
   sky.name = "sky";
   sky.frustumCulled = false;
-  sky.renderOrder = -1000;
+  sky.renderOrder = 1000;
   return sky;
 }
 
@@ -197,32 +210,37 @@ function createStars(): THREE.Points {
  * ------------------------------------------------------------------ */
 
 /**
- * Pre-filter a miniature sky and ground into an environment map.
+ * Pre-filter a miniature street into an environment map.
  *
- * One call at boot, and every surface in the city gets soft directional
- * ambient for free — blue from above, green bounce from below. Without it the
- * Kenney palette reads as flat vinyl; with it the same triangles have a
- * direction to their shading before the sun has said anything.
+ * One call at boot, and every surface in the city gets soft directional ambient for free, and
+ * chrome and glass something to show. Dec 2026: it is what low and medium keep for good (the live
+ * probe is for the stronger tiers), so it is a small painted street now — a sky that pales
+ * towards the horizon, a warm sun, blocks of buildings against it and a grey ground — instead of
+ * a blue bowl on a lawn, which turned every wall in the shade green.
  */
 function buildEnvironmentMap(renderer: THREE.WebGLRenderer, scene: THREE.Scene): void {
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  pmrem.compileEquirectangularShader();
-  const envScene = new THREE.Scene();
-  const dome = new THREE.Mesh(
-    new THREE.SphereGeometry(40, 16, 10),
-    new THREE.MeshBasicMaterial({ color: "#9ec8ea", side: THREE.BackSide }),
-  );
-  envScene.add(dome);
-  const floor = new THREE.Mesh(
-    new THREE.PlaneGeometry(200, 200).rotateX(-Math.PI / 2),
-    new THREE.MeshBasicMaterial({ color: PALETTE.grass }),
-  );
-  floor.position.y = -4;
-  envScene.add(floor);
-  scene.environment = pmrem.fromScene(envScene, 0.04, 1, 100).texture;
+  const pmrem = new THREE.PMREMGenerator(renderer), envScene = new THREE.Scene(), junk: { dispose(): void }[] = [];
+  const dome = new THREE.SphereGeometry(40, 32, 24), p = dome.attributes.position, col = new Float32Array(p.count * 3);
+  const c = new THREE.Color(), zenith = new THREE.Color("#5d9fdc"), pale = new THREE.Color("#cfdfe8"), ground = new THREE.Color("#7f7a72"), sun = new THREE.Vector3(-0.5, 0.62, 0.42).normalize(), v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i).normalize();
+    if (v.y < -0.02) c.copy(ground).multiplyScalar(0.85); else c.copy(pale).lerp(zenith, Math.min(1, Math.pow(Math.max(0, v.y), 0.6) * 1.15));
+    const s = Math.pow(Math.max(0, v.dot(sun)), 24);
+    col[i * 3] = c.r + s * 2.6; col[i * 3 + 1] = c.g + s * 2.2; col[i * 3 + 2] = c.b + s * 1.5;
+  }
+  dome.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  const sky = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide });
+  envScene.add(new THREE.Mesh(dome, sky)); junk.push(dome, sky);
+  // the street's two sides, in the greys and sands of the city
+  const box = new THREE.BoxGeometry(1, 1, 1); junk.push(box);
+  const walls = ["#8d8478", "#6e7883", "#a08e76", "#59626d", "#94897c", "#7a6f66"].map((h) => { const m = new THREE.MeshBasicMaterial({ color: h }); junk.push(m); return m; });
+  for (let i = 0; i < 14; i++) {
+    const a = (i / 14) * Math.PI * 2 + 0.2, h = 7 + ((i * 7) % 5) * 2.6, m = new THREE.Mesh(box, walls[i % walls.length]);
+    m.position.set(Math.cos(a) * 24, h / 2 - 1, Math.sin(a) * 24); m.scale.set(8, h, 8); m.rotation.y = -a; envScene.add(m);
+  }
+  scene.environment = pmrem.fromScene(envScene, 0.015, 1, 100).texture;
   scene.environmentIntensity = 0.5;
-  dome.geometry.dispose();
-  floor.geometry.dispose();
+  for (const j of junk) j.dispose();
   pmrem.dispose();
 }
 
@@ -232,6 +250,8 @@ function buildEnvironmentMap(renderer: THREE.WebGLRenderer, scene: THREE.Scene):
 
 /** Half-width of the sun's shadow box. Big enough for a block and its towers. */
 const SHADOW_EXTENT = 44;
+/** How dark the sun's shadows are: they sit over the ambient light, they do not replace it. */
+const SHADOW_DEPTH = 0.82;
 
 export function createEnvironment(
   scene: THREE.Scene,
@@ -280,7 +300,7 @@ export function createEnvironment(
   // an edge and a shadow with a staircase.
   // Shadows sit *over* the ambient rather than replacing it, so they stay
   // coloured and never crush to black.
-  sun.shadow.intensity = 0.82;
+  sun.shadow.intensity = SHADOW_DEPTH;
   scene.add(sun, sun.target);
 
   buildEnvironmentMap(renderer, scene);
@@ -291,6 +311,7 @@ export function createEnvironment(
   const lawnDay = new THREE.Color(PALETTE.grassDark);
   const lawnNight = new THREE.Color("#2c3a3a");
   const cloudWarm = new THREE.Color("#fff0d4");
+  const nightBounce = new THREE.Color("#b8803f"), nightSky = new THREE.Color("#8f8078");
   const fog = scene.fog as THREE.Fog;
   const sunDirection = new THREE.Vector3(-0.55, 1, 0.42);
   const snapRight = new THREE.Vector3(), snapUp = new THREE.Vector3(), snapAt = new THREE.Vector3();
@@ -317,6 +338,9 @@ export function createEnvironment(
   let face = -1;
   const captureFace = () => {
     if (!probeCam || !probeTarget || !probePmrem || face < 0) return;
+    // Dec 2026: no sun map yet (the first frame, or the governor has just resized it): a probe
+    // drawn now has every lit surface refused by the driver (a depth sampler with no depth map)
+    if (renderer.shadowMap.enabled && sun.castShadow && !sun.shadow.map) return;
     const cam = probeCam.children[face] as THREE.PerspectiveCamera;
     const prev = renderer.getRenderTarget();
     const autoShadows = renderer.shadowMap.autoUpdate;
@@ -373,6 +397,12 @@ export function createEnvironment(
       probeAt.set(1e9, 0, 0);
     },
 
+    pauseShadows(paused: boolean) {
+      if (paused === !sun.shadow.autoUpdate) return;
+      sun.shadow.autoUpdate = !paused;
+      sun.shadow.intensity = paused ? 0 : SHADOW_DEPTH;
+    },
+
     setShadowQuality(size: number, radius: number) {
       sun.castShadow = size > 0;
       if (size > 0) sun.shadow.mapSize.set(size, size);
@@ -381,6 +411,7 @@ export function createEnvironment(
       // takes to have the next frame build one at the new size.
       sun.shadow.map?.dispose();
       sun.shadow.map = null;
+      sun.shadow.needsUpdate = true; // (once more even if they are paused: the shaders need a map to read)
     },
 
     apply(s: SkySample) {
@@ -410,7 +441,9 @@ export function createEnvironment(
 
       hemi.color.copy(s.hemiSky);
       hemi.groundColor.copy(s.hemiGround);
+      // without the probe nobody photographs the lit windows: their warmth comes off the ground
       hemi.intensity = s.hemiIntensity;
+      if (!probeSize && s.night > 0) { hemi.groundColor.lerp(nightBounce, s.night * 0.8); hemi.color.lerp(nightSky, s.night * 0.55); hemi.intensity *= 1 + 0.45 * s.night; }
       ambient.intensity = s.ambient;
       scene.environmentIntensity = s.envIntensity;
 

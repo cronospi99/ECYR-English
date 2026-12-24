@@ -49,8 +49,9 @@ import {
 import { GROUND, emitBuilding, type Kind, type Lot, type Zone } from './buildings';
 import { emitIcon, iconFor, planLot, signHeight } from './icons';
 import { furnishBlock } from './furniture';
-import { GROUND_LAYER as GL, cityMaterial, groundMaterial, lensMaterial } from './textures';
+import { GROUND_LAYER as GL, cityDetail, cityMaterial, groundMaterial, lensMaterial } from './textures';
 import { ARC, BAND, COAST, CURB as COAST_CURB, Plants, SPOT, WATER_Y, coastDrivable, coastPoint, coastS, coastU, seaTime, type CoastPt } from './coast';
+import { Halos } from '../world/halos';
 import { buildCoast, COAST_PLACES, CORNER_FOUNTAIN } from './coastBuild';
 import type { SkySample } from '../city/daynight';
 import { Color as TColor, Mesh as TMesh, type Object3D } from 'three';
@@ -207,9 +208,13 @@ function signAtlas(names: Sign[], streets: string[]): { tex: CanvasTexture; rows
   const total = names.length + streets.length + 1;
   const rows = Math.max(1, Math.ceil(total / ATLAS_COLS));
   const cv = document.createElement('canvas');
-  cv.width = SIGN_W * ATLAS_COLS;
-  cv.height = SIGN_H * rows;
+  // the lowest tier draws at one pixel per point: three quarters of the size reads the same
+  // there and takes half the memory (this is the biggest picture in the city)
+  const k = cityDetail() ? 1 : 0.72;
+  cv.width = Math.round(SIGN_W * ATLAS_COLS * k);
+  cv.height = Math.round(SIGN_H * rows * k);
   const c = cv.getContext('2d')!;
+  c.scale(cv.width / (SIGN_W * ATLAS_COLS), cv.height / (SIGN_H * rows));
   names.forEach((n, i) => {
     const x = (i % ATLAS_COLS) * SIGN_W, y = Math.floor(i / ATLAS_COLS) * SIGN_H;
     c.fillStyle = `hsl(${n.hue},70%,22%)`;
@@ -295,7 +300,7 @@ function shapeSign(cell: number, rows: number, second: boolean, poly: [number, n
 
 const SKY = {
   top: new TColor('#3f9bff'), bottom: new TColor('#bfe4ff'), fog: new TColor('#d3e6f2'), sun: new TColor('#fff0dc'),
-  hemiSky: new TColor('#bfe4ff'), hemiGround: new TColor('#b9b0a2'),
+  hemiSky: new TColor('#d3e1ea'), hemiGround: new TColor('#b9b0a2'),
 };
 void TMesh; void WATER_Y; void COAST_CURB;
 
@@ -757,8 +762,16 @@ export class TaxiWorld {
 
   private build(): void {
     setLand(hillAt);
+    Mesher.lamps = [];
     try { this.buildAll(); } finally { setLand(null); }
+    this.halos = new Halos(Mesher.lamps);
+    Mesher.lamps = [];
+    this.group.add(this.halos.points);
   }
+
+  private halos: Halos | null = null;
+  /** 0 day .. 1 night: the glow round the lamps. */
+  setNight(night: number): void { this.halos?.setNight(night); }
 
   private buildAll(): void {
     const rand = mulberry32(2026);

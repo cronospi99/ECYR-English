@@ -87,6 +87,8 @@ import {
   zoneSignTexture,
 } from './signage';
 import { mulberry32 } from '../core/rng';
+import { Halos } from '../world/halos';
+import { picture } from '../core/grade';
 
 /** Ground level of pavements; roads sit at y = 0. */
 export const CURB = 0.16;
@@ -336,9 +338,13 @@ function lampPoolTexture(): CanvasTexture {
  */
 class Lamplight {
   private mesh: Mesh | null = null;
+  private halos: Halos | null = null;
 
   build(parent: Group, spots: { x: number; z: number; r: number }[]): void {
     if (!spots.length) return;
+    // Dec 2026: the glow round each lamp head, which used to be the bloom's doing
+    this.halos = new Halos(spots.flatMap((s) => [s.x, CURB + LAMP_SCALE * 0.6 - 0.05, s.z, 2.2]));
+    parent.add(this.halos.points);
     const geos = spots.map((s) => quad(s.r * 2, s.r * 2, s.x, s.z, CURB + 0.07));
     const merged = mergeGeometries(geos, false);
     geos.forEach((g) => g.dispose());
@@ -361,9 +367,10 @@ class Lamplight {
   }
 
   setNight(night: number): void {
+    this.halos?.setNight(night);
     if (!this.mesh) return;
     const opacity = Math.max(0, night - 0.15) / 0.85;
-    (this.mesh.material as MeshBasicMaterial).opacity = opacity * 0.42;
+    (this.mesh.material as MeshBasicMaterial).opacity = opacity * (picture.direct ? 0.85 : 0.42);
     this.mesh.visible = opacity > 0.02;
   }
 }
@@ -631,7 +638,7 @@ function buildStreetBlades(parent: Group): void {
   const bladeMat = (name: string, avenue: boolean): MeshBasicMaterial => {
     let m = blades.get(name);
     if (!m) {
-      m = new MeshBasicMaterial({ map: streetBladeTexture(name, avenue), toneMapped: false });
+      m = new MeshBasicMaterial({ map: streetBladeTexture(name, avenue) });
       blades.set(name, m);
     }
     return m;

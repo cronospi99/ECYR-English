@@ -917,8 +917,19 @@ const maps = files.filter((f) => f.endsWith('.map'));
 if (maps.length) throw new Error(`${TAG} source maps in the output: ${maps.join(', ')}`);
 for (const f of files.filter((p) => /\.(js|css|html)$/.test(p))) {
   const s = readFileSync(f, 'utf8');
-  const bad = s.match(/["'(]\/(assets|models|src)\//);
+  // One exception, on purpose: the platform's shared Rocketbox people (public/models/rocketbox),
+  // which every 3D game loads from the same place instead of carrying its own 26 MB copy.
+  const bad = s.replaceAll('"/models/rocketbox/"', '""').match(/["'(`]\/(assets|models|src)\//);
   if (bad) throw new Error(`${TAG} ${relative(dist, f)} references the site root: ${bad[0]}`);
+}
+{
+  // …and those shared files must really be there, for every person the overlay can ask for.
+  const src = readFileSync(join(platform, 'scripts/da-world-overlay/src/people/rocketbox.ts'), 'utf8');
+  const ids = [...src.matchAll(/\{ id: '([a-z0-9-]+)', g: '[fm]'/g)].map((m) => m[1]);
+  const need = [...ids.flatMap((id) => [`models/rocketbox/${id}.glb`, `models/rocketbox/${id}.lite.glb`]), 'models/rocketbox/animations.glb', 'vendor/basis/basis_transcoder.js', 'vendor/basis/basis_transcoder.wasm'];
+  const gone = need.filter((f) => !existsSync(join(platform, 'public', f)));
+  if (!ids.length || gone.length) throw new Error(`${TAG} shared Rocketbox files missing in public/: ${gone.join(', ') || 'no people found in rocketbox.ts'}`);
+  console.log(`  ✓ shared people: ${ids.length} Rocketbox bodies found in public/models/rocketbox`);
 }
 const bundle = readFileSync(join(dist, moduleTag[1].slice(BASE.length)), 'utf8');
 for (const needle of [`${BASE}models/`, 'ecyr-card', 'ECYRBridge', 'da-world:save:v1']) {

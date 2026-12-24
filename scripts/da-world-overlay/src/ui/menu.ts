@@ -1,6 +1,7 @@
 import { missionsFor } from "../game/missions";
 import { MODES, type GameMode, type GameModeId } from "../game/modes";
-import { QUALITY, type QualityName } from "../core/quality";
+import { autoTier } from "../core/gpu";
+import { QUALITY, readStored, type QualityName } from "../core/quality";
 import { slotMissions, type GameState } from "../game/state";
 import { el } from "./dom";
 
@@ -18,7 +19,8 @@ import { el } from "./dom";
 
 export interface MenuHandlers {
   onStart(mode: GameMode): void;
-  onQuality(name: QualityName): void;
+  /** `auto`: the player gave the choice back to the machine. */
+  onQuality(name: QualityName, auto: boolean): void;
   onTeacher(): void;
   /** Open the character customiser. */
   onCharacter(): void;
@@ -55,6 +57,7 @@ export class Menu {
   private readonly counts = new Map<GameModeId, HTMLElement>();
   private readonly qualityButton: HTMLButtonElement;
   private quality: QualityName;
+  private auto = readStored() === null;
 
   constructor(
     parent: HTMLElement,
@@ -154,13 +157,16 @@ export class Menu {
 
   private cycleQuality(): void {
     const names = Object.keys(QUALITY) as QualityName[];
-    this.quality = names[(names.indexOf(this.quality) + 1) % names.length];
-    this.handlers.onQuality(this.quality);
+    // Auto, Low, Medium, High, Ultra, and round again
+    const next = this.auto ? 0 : names.indexOf(this.quality) + 1;
+    this.auto = next >= names.length;
+    this.quality = this.auto ? autoTier() : names[next];
+    this.handlers.onQuality(this.quality, this.auto);
     this.refresh();
   }
 
   private refresh(): void {
-    this.qualityButton.textContent = "⚙️ Gráficos: " + QUALITY_ES[this.quality];
+    this.qualityButton.textContent = "⚙️ Gráficos: " + (this.auto ? `Automático (${QUALITY_ES[this.quality]})` : QUALITY_ES[this.quality]);
     for (const [id, node] of this.counts) {
       const missions = missionsFor(MODES[id]);
       const done = new Set(slotMissions(id) ?? []);

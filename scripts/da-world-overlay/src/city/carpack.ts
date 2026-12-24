@@ -52,6 +52,13 @@ export function loadCarPack(): Promise<void> {
   return loading;
 }
 
+/**
+ * The lowest tier does without the wheels' roughness pictures (one per car, 1.3 MB of video
+ * memory each, for a glint nobody sees at that resolution). Say so before the pack loads.
+ */
+let plainWheels = false;
+export function setPlainCars(on: boolean): void { plainWheels = on; }
+
 /** Light-and-shade copy of a paint texture: the colour comes from the instance. */
 function greyPaint(tex: THREE.Texture | null): THREE.Texture | null {
   const img = tex?.image as (CanvasImageSource & { width: number; height: number }) | undefined;
@@ -156,7 +163,7 @@ function extract(scene: THREE.Object3D): void {
           mat = p;
         } else if (role === 'wheels') {
           let t = tyre.get(src);
-          if (!t) { t = src.clone(); t.envMapIntensity = 1; tyre.set(src, t); }
+          if (!t) { t = src.clone(); t.envMapIntensity = 1; if (plainWheels) { t.roughnessMap = null; t.metalnessMap = null; t.normalMap = null; t.roughness = 0.6; t.metalness = 0.15; } tyre.set(src, t); }
           mat = t;
         } else {
           const l = src.clone(); l.emissive = new THREE.Color('#fff2d0'); l.emissiveMap = src.map; l.emissiveIntensity = 0.25;
