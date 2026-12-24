@@ -1,6 +1,7 @@
-{"categories":[
+{
+"categories":[
 {"id":"concession","en":"Concession","es":"Concesión","emoji":"🤝","color":"#D97706","use_es":"Para admitir algo que es cierto y aun así mantener tu idea.","tip_es":"'Despite' y 'notwithstanding' van con sustantivo o -ing; 'much as' y 'even though' con sujeto y verbo. Si la concesión va primero, pon coma.","items":[
-{"w":"Even so","es":"Aun así","ex":"The ticket was expensive. Even so, the show sold out.","pos":"start","register":"neutral","level":"B2","note_es":"Entre dos oraciones, con coma. No es 'even though'."},
+{"w":"Even so","es":"Aun así","ex":"The ticket was expensive. Even so, the show sold out.","pos":"start","register":"neutral","level":"B2","note_es":"Tras punto o punto y coma, y seguido de coma. No es 'even though' (aunque)."},
 {"w":"All the same","es":"De todos modos / aun así","ex":"I know he apologised; all the same, I'm still a bit hurt.","pos":"both","register":"neutral","level":"C1","note_es":"'It's all the same to me' significa otra cosa: me da igual."},
 {"w":"That said","es":"Dicho esto","ex":"The phone is excellent. That said, the battery could be better.","pos":"start","register":"neutral","level":"C1","note_es":"Con coma. Introduce una reserva sobre lo anterior."},
 {"w":"Having said that","es":"Habiendo dicho eso","ex":"I love city life. Having said that, I need quiet weekends.","pos":"start","register":"neutral","level":"C1","note_es":"Con coma. Más común al hablar."},
@@ -10,18 +11,17 @@
 {"w":"Notwithstanding","es":"No obstante / pese a","ex":"Notwithstanding the protests, the council approved the new road.","pos":"both","register":"formal","level":"C2","note_es":"+ sustantivo. Muy formal."},
 {"w":"Regardless of","es":"Independientemente de","ex":"Everyone can join the club, regardless of age or experience.","pos":"both","register":"neutral","level":"B2","note_es":"+ sustantivo o -ing. Siempre con 'of' ante sustantivo."},
 {"w":"Irrespective of","es":"Sin importar","ex":"Irrespective of the result, we are proud of our players.","pos":"both","register":"formal","level":"C2","note_es":"+ sustantivo. Versión formal de 'regardless of'."},
-{"w":"No matter how","es":"Por más que","ex":"No matter how hard I try, I can't whistle.","pos":"both","register":"neutral","level":"B2","note_es":"+ adjetivo o adverbio + sujeto y verbo en presente."},
+{"w":"No matter how","es":"Por más que","ex":"No matter how hard I try, I can't whistle.","pos":"both","register":"neutral","level":"B2","note_es":"+ adjetivo o adverbio + sujeto y verbo. Si hablas del futuro, usa presente, no 'will'."},
 {"w":"However hard","es":"Por mucho que","ex":"However hard he pushed, the old door would not open.","pos":"both","register":"neutral","level":"C1","note_es":"'However' + adjetivo o adverbio no lleva coma detrás."},
-{"w":"Whatever","es":"Sea lo que sea","ex":"Whatever you decide, your family will stand by you.","pos":"both","register":"neutral","level":"B2","note_es":"+ sujeto y verbo en presente, no futuro."},
+{"w":"Whatever","es":"Sea lo que sea","ex":"Whatever you decide, your family will stand by you.","pos":"both","register":"neutral","level":"B2","note_es":"+ sujeto y verbo. Si hablas del futuro, usa presente, no 'will'."},
 {"w":"Admittedly","es":"Hay que reconocer que","ex":"Admittedly, I didn't read the whole report before commenting.","pos":"start","register":"formal","level":"C1","note_es":"Con coma. Reconoce un punto débil."},
-{"w":"For all","es":"A pesar de todo","ex":"For all his money, he never seemed very happy.","pos":"start","register":"neutral","level":"C2","note_es":"+ sustantivo. Equivale a 'despite'."}
+{"w":"For all","es":"A pesar de / con todo","ex":"For all his money, he never seemed very happy.","pos":"start","register":"neutral","level":"C2","note_es":"+ sustantivo. Equivale a 'despite'."}
 ]},
 {"id":"purpose","en":"Purpose","es":"Finalidad","emoji":"🎯","color":"#0891B2","use_es":"Para explicar con qué objetivo se hace algo.","tip_es":"'To', 'in order to' y 'so as not to' van con infinitivo; 'with a view to' con -ing. Error típico: 'for to learn' o 'for learn'.","items":[
 {"w":"To","es":"Para","ex":"I went to the chemist's to buy some plasters.","pos":"mid","register":"neutral","level":"A1","note_es":"+ infinitivo. Nunca 'for to buy'."},
 {"w":"In order not to","es":"Para no","ex":"We spoke quietly in order not to wake the baby.","pos":"mid","register":"formal","level":"B2","note_es":"+ infinitivo. No se dice 'for not wake'."},
 {"w":"So as not to","es":"Para no","ex":"He left early so as not to miss the last ferry.","pos":"mid","register":"neutral","level":"C1","note_es":"+ infinitivo sin 'to' adicional."},
-{"w":"So that he can","es":"Para que él pueda","ex":"Dad is saving so that he can visit Kenya next year.","pos":"mid","register":"neutral","level":"B1","note_es":"'So that' + sujeto + can/will/could/would."},
-{"w":"In case of","es":"Por si hay / en caso de","ex":"Keep a torch by the bed in case of power cuts.","pos":"mid","register":"neutral","level":"B1","note_es":"+ sustantivo. Ante oración se usa 'in case' sin 'of'."},
+{"w":"In the hope of","es":"Con la esperanza de","ex":"We waited outside in the hope of meeting the band.","pos":"mid","register":"neutral","level":"B2","note_es":"+ -ing o sustantivo. Con oración: 'in the hope that' + sujeto y verbo."},
 {"w":"With a view to","es":"Con miras a","ex":"They bought the barn with a view to converting it.","pos":"mid","register":"formal","level":"C2","note_es":"+ -ing (aquí 'to' es preposición). Error: 'with a view to convert'."},
 {"w":"In an effort to","es":"En un intento de","ex":"The school changed the menu in an effort to reduce waste.","pos":"both","register":"formal","level":"C1","note_es":"+ infinitivo."},
 {"w":"For the sake of","es":"Por el bien de","ex":"She gave up sugar for the sake of her health.","pos":"mid","register":"neutral","level":"C1","note_es":"+ sustantivo o -ing."},
@@ -34,7 +34,7 @@
 {"w":"Only","es":"Solo que / pero","ex":"I would call her, only my phone has no credit.","pos":"mid","register":"informal","level":"B2","note_es":"Como conector significa 'pero'; va entre dos oraciones."},
 {"w":"Other than","es":"Aparte de / que no sea","ex":"I know nothing about him other than his name.","pos":"mid","register":"neutral","level":"B2","note_es":"Suele ir en frases negativas."},
 {"w":"Excluding","es":"Sin incluir","ex":"The holiday costs six hundred pounds, excluding flights.","pos":"mid","register":"formal","level":"B2","note_es":"+ sustantivo. Lo contrario: 'including'."},
-{"w":"Aside from","es":"Aparte de","ex":"Aside from a few typos, your report is excellent.","pos":"both","register":"neutral","level":"C1","note_es":"+ sustantivo o -ing."},
+{"w":"Aside from","es":"Aparte de","ex":"Aside from a few typos, your report is excellent.","pos":"both","register":"neutral","level":"C1","note_es":"+ sustantivo o -ing. En británico es más habitual 'apart from'."},
 {"w":"Bar","es":"Salvo","ex":"All the shops were shut, bar the bakery on the corner.","pos":"mid","register":"neutral","level":"C2","note_es":"+ sustantivo. Común en inglés británico: 'bar none' = sin excepción."},
 {"w":"Save for","es":"A excepción de","ex":"The stadium was empty save for a lone cleaner.","pos":"mid","register":"formal","level":"C2","note_es":"+ sustantivo. Literario."},
 {"w":"With the exception of","es":"Con la excepción de","ex":"With the exception of Omar, everyone passed the driving test.","pos":"both","register":"formal","level":"C1","note_es":"+ sustantivo o -ing."},
@@ -54,12 +54,12 @@
 {"w":"Not just…but","es":"No solo… sino","ex":"Volunteering helps not just the community but your own confidence.","pos":"mid","register":"neutral","level":"B2","note_es":"Las dos partes deben ser del mismo tipo."},
 {"w":"No sooner…than","es":"Apenas… cuando","ex":"No sooner had we left than the storm began.","pos":"start","register":"formal","level":"C1","note_es":"Inversión con past perfect. Error: 'no sooner... when'."},
 {"w":"Hardly…when","es":"Apenas… cuando","ex":"Hardly had I closed my eyes when the alarm rang.","pos":"start","register":"formal","level":"C1","note_es":"Inversión con past perfect. Se usa 'when', no 'than'."},
-{"w":"Scarcely…before","es":"Apenas… antes de que","ex":"Scarcely had the shop opened before customers filled it.","pos":"start","register":"formal","level":"C2","note_es":"Inversión con past perfect."},
+{"w":"Scarcely…before","es":"Apenas… cuando","ex":"Scarcely had the shop opened before customers filled it.","pos":"start","register":"formal","level":"C2","note_es":"Inversión con past perfect. También admite 'when'."},
 {"w":"Not so much…as","es":"No tanto… como","ex":"It was not so much a lecture as a friendly chat.","pos":"mid","register":"formal","level":"C2","note_es":"Corrige una descripción. No uses 'but' en la segunda parte."},
 {"w":"Just as…so","es":"Así como… así","ex":"Just as plants need water, so minds need challenges.","pos":"start","register":"formal","level":"C2","note_es":"La segunda parte puede llevar inversión: 'so too do...'."}
 ]},
 {"id":"opinion","en":"Opinion & attitude","es":"Opinión y actitud","emoji":"💭","color":"#EC4899","use_es":"Para presentar tu punto de vista y mostrar cómo te sientes ante algo.","tip_es":"Al inicio llevan coma cuando son frases como 'in my view'. No mezcles: 'according to me' no se dice.","items":[
-{"w":"I think","es":"Creo que","ex":"I think this blue jacket suits you better.","pos":"start","register":"neutral","level":"A1","note_es":"Para negar: 'I don't think it is', no 'I think it isn't'."},
+{"w":"I think","es":"Creo que","ex":"I think this blue jacket suits you better.","pos":"start","register":"neutral","level":"A1","note_es":"Para negar es más natural 'I don't think it is' que 'I think it isn't'."},
 {"w":"In my opinion","es":"En mi opinión","ex":"In my opinion, school should start an hour later.","pos":"start","register":"neutral","level":"A2","note_es":"No digas 'on my opinion' ni 'in my opinion I think'."},
 {"w":"For me","es":"Para mí","ex":"For me, the best part of the trip was the food.","pos":"start","register":"informal","level":"A2","note_es":"Con coma. Oral."},
 {"w":"Personally","es":"Personalmente","ex":"Some love camping; personally, I prefer a warm bed.","pos":"start","register":"neutral","level":"B1","note_es":"Con coma. Marca que es solo tu gusto."},
@@ -105,4 +105,5 @@
 {"w":"More often than not","es":"Las más de las veces","ex":"More often than not, the simplest answer is correct.","pos":"both","register":"neutral","level":"C2","note_es":"Significa más de la mitad de las veces."},
 {"w":"As a general rule","es":"Como norma general","ex":"As a general rule, eggs should be kept somewhere cool.","pos":"start","register":"formal","level":"C1","note_es":"Con coma. Propio de consejos e instrucciones."}
 ]}
-]}
+]
+}

@@ -219,14 +219,14 @@ export const PLACE: Record<string, Scene> = {
   underneath: () => (
     <>
       <Floor />
-      <Spot x={76} y={102} rx={24} />
-      <Cat x={76} y={101} s={0.9} />
-      {/* Caja volcada y levantada por un lado, justo encima. */}
-      <g transform="rotate(-16 122 102)">
-        <rect x={48} y={46} width={74} height={24} fill={SIDE} stroke={LINE} strokeWidth={2} />
-        <path d="M48 70 H122" stroke={KEY} strokeWidth={4} />
+      <Spot x={90} y={102} rx={22} />
+      {/* Caja volcada, levantada con un palo: cubre al gato sin tocarlo. */}
+      <path d="M118 102 V41" stroke={LINE} strokeWidth={4} />
+      <g transform="rotate(-32 20 102)">
+        <rect x={20} y={78} width={116} height={24} fill={SIDE} stroke={LINE} strokeWidth={2} />
+        <path d="M20 102 H136" stroke={KEY} strokeWidth={4} />
       </g>
-      <rect x={118} y={76} width={6} height={26} fill={DEEP} stroke={LINE} strokeWidth={1.5} />
+      <Cat x={90} y={101} s={0.9} />
     </>
   ),
   'at-the-top-of': () => (

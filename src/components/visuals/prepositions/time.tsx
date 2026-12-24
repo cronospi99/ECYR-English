@@ -162,12 +162,12 @@ export const TIME: Record<string, Scene> = {
     <>
       <Line />
       <Flag x={118} y={84} h={56} />
-      <path d="M22 70 V62 H114 V70" fill="none" stroke={KEY} strokeWidth={2} strokeDasharray="5 4" />
+      <path d="M22 98 V106 H114 V98" fill="none" stroke={KEY} strokeWidth={2} strokeDasharray="5 4" />
       {/* Hecho una sola vez, en algún momento antes de la fecha límite. */}
-      <circle cx={78} cy={38} r={14} fill={SOFT} stroke={KEY} strokeWidth={2} />
-      <Check x={78} y={38} />
+      <circle cx={78} cy={30} r={14} fill={SOFT} stroke={KEY} strokeWidth={2} />
+      <Check x={78} y={30} />
+      <Cat x={78} y={78} s={0.9} />
       <Dot x={78} />
-      <Cat x={40} y={112} s={0.7} />
     </>
   ),
   since: (p) => (
@@ -253,11 +253,13 @@ export const TIME: Record<string, Scene> = {
   'ahead-of': () => (
     <>
       <Line />
-      <path d="M58 40 V96" stroke={LINE} strokeWidth={2.5} strokeDasharray="5 4" />
-      <circle cx={58} cy={30} r={11} fill={FACE} stroke={LINE} strokeWidth={2} />
-      <path d="M58 24 v6 h5" fill="none" stroke={LINE} strokeWidth={2} />
-      <Cat x={120} y={76} />
-      <Arrow d="M62 102 H112" tip={[118, 102]} a={0} />
+      {/* La marca con reloj es la hora prevista: el gato ya terminó antes. */}
+      <path d="M112 40 V108" stroke={LINE} strokeWidth={2.5} strokeDasharray="5 4" />
+      <circle cx={112} cy={30} r={11} fill={FACE} stroke={LINE} strokeWidth={2} />
+      <path d="M112 24 v6 h5" fill="none" stroke={LINE} strokeWidth={2} />
+      <Check x={46} y={32} />
+      <Cat x={46} y={76} />
+      <Arrow d="M108 102 H54" tip={[47, 102]} a={180} />
     </>
   ),
 };

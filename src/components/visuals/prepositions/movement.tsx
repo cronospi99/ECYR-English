@@ -73,11 +73,13 @@ export const MOVEMENT: Record<string, Scene> = {
   across: (p) => (
     <>
       <path d="M56 24 H104 L118 112 H42 Z" fill={SIDE} stroke={LINE} strokeWidth={2} />
-      <path d="M80 30 V44 M80 92 V108" stroke={LINE} strokeWidth={3} />
-      <path d="M50 66 H110 M48 82 H112" stroke={FACE} strokeWidth={6} strokeDasharray="9 7" />
-      <path d="M8 74 H49 M111 74 H152" stroke={LINE} strokeWidth={1.5} />
-      <Arrow d="M20 96 H134" tip={[141, 96]} a={0} />
-      <Mover play={p} path="M22 70 H138" at={[80, 70]} />
+      <path d="M80 30 V44 M80 104 V108" stroke={LINE} strokeWidth={3} />
+      {[53, 65, 77, 89, 101].map((x) => (
+        <rect key={x} x={x} y={74} width={6} height={24} fill={FACE} />
+      ))}
+      <path d="M8 74 H47 M113 74 H152" stroke={LINE} strokeWidth={1.5} />
+      <Arrow d="M14 86 H140" tip={[147, 86]} a={0} />
+      <Mover play={p} path="M22 74 H138" at={[80, 74]} />
     </>
   ),
   along: (p) => (

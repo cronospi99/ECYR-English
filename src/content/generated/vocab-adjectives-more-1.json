@@ -1,7 +1,8 @@
-{"categories":[
+{
+"categories":[
 {"id":"personality","items":[
 {"w":"conscientious","es":"concienzudo/a","emoji":"📋","ex":"A conscientious nurse, she checks every dose twice.","level":"C1","comp":"more conscientious / most conscientious"},
-{"w":"gullible","es":"crédulo/a","emoji":"🎣","ex":"He's so gullible that he believed the moon story.","level":"C1","comp":"more gullible / most gullible"},
+{"w":"gullible","es":"crédulo/a","emoji":"🎣","ex":"He's so gullible that he believed the moon was made of cheese.","level":"C1","comp":"more gullible / most gullible"},
 {"w":"shrewd","es":"astuto/a, sagaz","emoji":"🦊","ex":"A shrewd businesswoman, she bought the land before prices soared.","level":"C2","comp":"shrewder / shrewdest"},
 {"w":"aloof","es":"distante","emoji":"🧊","opp":"friendly","ex":"He seemed aloof at the party, standing alone and ignoring everyone.","level":"C2","comp":"more aloof / most aloof"},
 {"w":"gregarious","es":"muy sociable","emoji":"🎉","ex":"Gregarious by nature, Kofi hates spending an evening alone.","level":"C2","comp":"more gregarious / most gregarious"},
@@ -12,7 +13,7 @@
 {"w":"level-headed","es":"sensato/a, centrado/a","emoji":"⚖️","ex":"We need someone level-headed who won't panic in a crisis.","level":"C2","comp":"more level-headed / most level-headed"}
 ]},
 {"id":"feelings","items":[
-{"w":"apprehensive","es":"aprensivo/a, inquieto/a","emoji":"😟","ex":"I felt apprehensive before the operation, fearing something might go wrong.","level":"C1","comp":"more apprehensive / most apprehensive"},
+{"w":"apprehensive","es":"inquieto/a, temeroso/a","emoji":"😟","ex":"I felt apprehensive before the operation, fearing something might go wrong.","level":"C1","comp":"more apprehensive / most apprehensive"},
 {"w":"elated","es":"eufórico/a","emoji":"🥳","ex":"She was elated when the university offered her a scholarship.","level":"C2","comp":"more elated / most elated"},
 {"w":"exasperated","es":"exasperado/a","emoji":"😤","ex":"Exasperated by the third delay, passengers began shouting.","level":"C2","comp":"more exasperated / most exasperated"},
 {"w":"despondent","es":"abatido/a","emoji":"😞","opp":"hopeful","ex":"After many rejections, he grew despondent and stopped applying.","level":"C2","comp":"more despondent / most despondent"},
@@ -35,7 +36,7 @@
 {"w":"underrated","es":"infravalorado/a","emoji":"💎","opp":"overrated","ex":"It's an underrated film that deserves a much bigger audience.","level":"C1","comp":"more underrated / most underrated"},
 {"w":"overrated","es":"sobrevalorado/a","emoji":"🎈","opp":"underrated","ex":"That restaurant is overrated; the food doesn't justify the fuss.","level":"C1","comp":"more overrated / most overrated"},
 {"w":"lacklustre","es":"deslucido/a, sin brillo","emoji":"😶","ex":"The team gave a lacklustre performance and barely tried.","level":"C2","comp":"more lacklustre / most lacklustre"},
-{"w":"exquisite","es":"exquisito/a","emoji":"🦋","ex":"The bride's dress had exquisite lace, sewn entirely by hand.","level":"C2","comp":"more exquisite / most exquisite"},
+{"w":"exquisite","es":"de una belleza delicada, primoroso/a","emoji":"🦋","ex":"The bride's dress had exquisite lace, sewn entirely by hand.","level":"C2","comp":"more exquisite / most exquisite"},
 {"w":"abysmal","es":"pésimo/a","emoji":"👎","opp":"superb","ex":"The service was abysmal: two hours for a cold sandwich.","level":"C2"}
 ]},
 {"id":"work-skills","items":[
@@ -49,7 +50,7 @@
 {"id":"appearance","items":[
 {"w":"dishevelled","es":"desaliñado/a","emoji":"🌀","ex":"He arrived dishevelled, with messy hair and a crumpled shirt.","level":"C2","comp":"more dishevelled / most dishevelled"},
 {"w":"lanky","es":"larguirucho/a","emoji":"🦒","ex":"A lanky teenager, all long arms and legs, opened the door.","level":"C2","comp":"lankier / lankiest"},
-{"w":"gaunt","es":"demacrado/a","emoji":"🦴","ex":"After months of illness, his face looked gaunt and hollow-cheeked.","level":"C2","comp":"gaunter / gauntest"}
+{"w":"gaunt","es":"demacrado/a","emoji":"🦴","ex":"After months of illness, he looked gaunt and hollow-cheeked.","level":"C2","comp":"gaunter / gauntest"}
 ]},
 {"id":"weather","items":[
 {"w":"blustery","es":"ventoso/a a ráfagas","emoji":"🌬️","ex":"It was so blustery that my umbrella blew inside out.","level":"C1","comp":"more blustery / most blustery"},
@@ -92,7 +93,7 @@
 {"w":"record-breaking","es":"que bate récords","emoji":"🏅","ex":"The record-breaking swimmer finished two seconds faster than anyone before.","level":"B2"},
 {"w":"eye-catching","es":"llamativo/a","emoji":"👀","ex":"The shop needs an eye-catching poster that people will notice.","level":"C1","comp":"more eye-catching / most eye-catching"},
 {"w":"thought-provoking","es":"que hace reflexionar","emoji":"💭","ex":"It was a thought-provoking documentary; we debated it for hours.","level":"C1","comp":"more thought-provoking / most thought-provoking"},
-{"w":"heart-breaking","es":"desgarrador/a","emoji":"💔","ex":"The heart-breaking news of his death left us in tears.","level":"C1","comp":"more heart-breaking / most heart-breaking"},
+{"w":"heartbreaking","es":"desgarrador/a","emoji":"💔","ex":"The heartbreaking news of his death left us in tears.","level":"C1","comp":"more heartbreaking / most heartbreaking"},
 {"w":"nerve-racking","es":"que crispa los nervios","emoji":"😬","ex":"Waiting for exam results is utterly nerve-racking.","level":"C1","comp":"more nerve-racking / most nerve-racking"},
 {"w":"long-winded","es":"prolijo/a, interminable (al hablar)","emoji":"🌬️","opp":"concise","ex":"His long-winded explanation took an hour instead of five minutes.","level":"C2","comp":"more long-winded / most long-winded"},
 {"w":"far-fetched","es":"inverosímil","emoji":"🛸","opp":"plausible","ex":"The plot is so far-fetched that nobody could believe it.","level":"C2","comp":"more far-fetched / most far-fetched"},
@@ -103,4 +104,5 @@
 {"w":"two-faced","es":"falso/a, hipócrita","emoji":"🎭","ex":"She's two-faced: nice to you, then nasty behind your back.","level":"C1","comp":"more two-faced / most two-faced"},
 {"w":"high-tech","es":"de alta tecnología","emoji":"🤖","ex":"The high-tech kitchen has a fridge that orders its own milk.","level":"B2","comp":"more high-tech / most high-tech"}
 ]}
-]}
+]
+}

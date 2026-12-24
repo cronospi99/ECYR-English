@@ -1,4 +1,5 @@
-{"verbs":[
+{
+"verbs":[
 {"en":"delight","past":"delighted","part":"delighted","es":"encantar / deleitar","emoji":"😄","type":"regular","sound":"id"},
 {"en":"thrill","past":"thrilled","part":"thrilled","es":"emocionar / entusiasmar","emoji":"🎢","type":"regular","sound":"d"},
 {"en":"enchant","past":"enchanted","part":"enchanted","es":"hechizar / cautivar","emoji":"✨","type":"regular","sound":"id"},
@@ -17,7 +18,7 @@
 {"en":"resent","past":"resented","part":"resented","es":"molestarse por / guardar rencor","emoji":"😒","type":"regular","sound":"id"},
 {"en":"yearn","past":"yearned","part":"yearned","es":"anhelar","emoji":"🌠","type":"regular","sound":"d"},
 {"en":"empathise","past":"empathised","part":"empathised","es":"empatizar","emoji":"💞","type":"regular","sound":"d"},
-{"en":"sympathise","past":"sympathised","part":"sympathised","es":"compadecer / comprender","emoji":"🤝","type":"regular","sound":"d"},
+{"en":"sympathise","past":"sympathised","part":"sympathised","es":"compadecerse de / apoyar (una causa)","emoji":"🤝","type":"regular","sound":"d"},
 {"en":"pity","past":"pitied","part":"pitied","es":"compadecer","emoji":"🥲","type":"regular","sound":"d"},
 {"en":"bond","past":"bonded","part":"bonded","es":"crear un vínculo","emoji":"🔗","type":"regular","sound":"id"},
 {"en":"befriend","past":"befriended","part":"befriended","es":"hacerse amigo de","emoji":"🧑‍🤝‍🧑","type":"regular","sound":"id"},
@@ -28,7 +29,7 @@
 {"en":"sneer","past":"sneered","part":"sneered","es":"decir con desprecio / mirar con desdén","emoji":"🙄","type":"regular","sound":"d"},
 {"en":"humiliate","past":"humiliated","part":"humiliated","es":"humillar","emoji":"😳","type":"regular","sound":"id"},
 {"en":"enrage","past":"enraged","part":"enraged","es":"enfurecer","emoji":"😡","type":"regular","sound":"d"},
-{"en":"baffle","past":"baffled","part":"baffled","es":"desconcertar","emoji":"🤯","type":"regular","sound":"d"},
+{"en":"baffle","past":"baffled","part":"baffled","es":"dejar perplejo","emoji":"🤯","type":"regular","sound":"d"},
 {"en":"puzzle","past":"puzzled","part":"puzzled","es":"desconcertar / dar vueltas a","emoji":"🧩","type":"regular","sound":"d"},
 {"en":"stun","past":"stunned","part":"stunned","es":"dejar atónito / aturdir","emoji":"😲","type":"regular","sound":"d"},
 {"en":"startle","past":"startled","part":"startled","es":"sobresaltar","emoji":"🫢","type":"regular","sound":"d"},
@@ -99,7 +100,8 @@
 {"en":"shortlist","past":"shortlisted","part":"shortlisted","es":"preseleccionar","emoji":"📝","type":"regular","sound":"id"},
 {"en":"overhaul","past":"overhauled","part":"overhauled","es":"revisar a fondo / reformar","emoji":"🔧","type":"regular","sound":"d"},
 {"en":"certify","past":"certified","part":"certified","es":"certificar","emoji":"📜","type":"regular","sound":"d"}
-],"examples":{
+],
+"examples":{
 "delight":{"base":"These magic tricks never fail to delight young children.","past":"The news of her recovery delighted the whole family.","part":"We were delighted by the welcome we received in Kenya."},
 "thrill":{"base":"A good adventure story will thrill readers of any age.","past":"The acrobats thrilled the crowd with a triple somersault.","part":"I am thrilled that you can come to the wedding."},
 "enchant":{"base":"The old town is sure to enchant first-time visitors.","past":"Her storytelling enchanted the children for an hour.","part":"We were enchanted by the lanterns floating on the river."},
@@ -122,7 +124,7 @@
 "pity":{"base":"I pity the people who have to work outside today.","past":"Passers-by pitied the thin dog and gave it food.","part":"He does not want to be pitied, only treated fairly."},
 "bond":{"base":"Team sports help new students bond quickly.","past":"The two nurses bonded over long night shifts.","part":"The lamb has bonded with its new mother."},
 "befriend":{"base":"Try to befriend the new girl; she seems lonely.","past":"A local family befriended us during our stay in Peru.","part":"The shy boy was befriended by an older pupil."},
-"socialise":{"base":"I am usually too tired to socialise on weeknights.","past":"The delegates socialised over coffee between sessions.","part":"Puppies that have socialised early tend to be calmer."},
+"socialise":{"base":"I am usually too tired to socialise on weeknights.","past":"The delegates socialised over coffee between sessions.","part":"I have hardly socialised since I started this job."},
 "mingle":{"base":"Don't stand in the corner; go and mingle with the guests.","past":"The actor mingled with fans after the show.","part":"The smell of spices has mingled with the sea air."},
 "flatter":{"base":"Salespeople sometimes flatter customers to close a deal.","past":"The painter flattered the duke by making him look taller.","part":"I am flattered that you asked for my advice."},
 "mock":{"base":"It is unkind to mock someone's accent.","past":"Some critics mocked the design when it first appeared.","part":"The new logo has been mocked all over the internet."},
@@ -130,7 +132,7 @@
 "humiliate":{"base":"A good coach would never humiliate a player in public.","past":"The heavy defeat humiliated the reigning champions.","part":"He felt humiliated when the whole office laughed."},
 "enrage":{"base":"Unfair fines are sure to enrage local drivers.","past":"The referee's decision enraged the home supporters.","part":"Residents are enraged by the plan to close the park."},
 "baffle":{"base":"These tax forms baffle even experienced accountants.","past":"The sudden disappearance baffled detectives for months.","part":"Scientists have been baffled by the strange signal."},
-"puzzle":{"base":"Her silence began to puzzle her closest friends.","past":"The riddle puzzled everyone except the youngest child.","part":"I have puzzled over this equation all afternoon."},
+"puzzle":{"base":"Her silence began to puzzle her closest friends.","past":"The riddle puzzled everyone except the youngest child.","part":"Experts have puzzled over this inscription for centuries."},
 "stun":{"base":"Some fish can stun their prey with electricity.","past":"The minister's resignation stunned the whole country.","part":"We were stunned by the size of the waterfall."},
 "startle":{"base":"Walk slowly so that you don't startle the horses.","past":"A car alarm startled me just as I was dozing.","part":"The birds have been startled by the gunshot."},
 "dismay":{"base":"The decision to cancel the festival will dismay traders.","past":"The poor results dismayed both pupils and teachers.","part":"Many fans were dismayed to hear the band had split."},
@@ -154,7 +156,7 @@
 "vent":{"base":"Writing in a diary lets you vent your frustration.","past":"He vented his anger by going for a long run.","part":"She has vented her concerns to the head teacher."},
 "rebuke":{"base":"Managers should not rebuke staff in front of clients.","past":"The judge rebuked the lawyer for interrupting.","part":"The company has been rebuked for misleading adverts."},
 "reprimand":{"base":"The school may reprimand pupils who arrive late repeatedly.","past":"The captain reprimanded the sailor for leaving his post.","part":"Two officers were reprimanded after the inquiry."},
-"condemn":{"base":"World leaders were quick to condemn the violence.","past":"The court condemned the smuggler to eight years in prison.","part":"The old building has been condemned as unsafe."},
+"condemn":{"base":"World leaders were quick to condemn the violence.","past":"Newspapers condemned the minister's cruel remarks.","part":"The old building has been condemned as unsafe."},
 "denounce":{"base":"Campaigners plan to denounce the new law at the rally.","past":"The newspaper denounced the scheme as a fraud.","part":"Such cruelty has been denounced by every party."},
 "commend":{"base":"I must commend you for your honesty.","past":"The mayor commended the boy for his quick thinking.","part":"The rescue team was commended for its bravery."},
 "urge":{"base":"Doctors urge people to drink plenty of water in summer.","past":"Her tutor urged her to apply for the scholarship.","part":"Drivers are urged to avoid the coast road tonight."},
@@ -178,7 +180,7 @@
 "diversify":{"base":"Farmers may diversify by offering rooms to tourists.","past":"The bakery diversified and started selling lunches.","part":"Our economy has diversified away from coal."},
 "subsidise":{"base":"Some cities subsidise bus fares for students.","past":"The government subsidised solar panels for households.","part":"School meals are subsidised in this region."},
 "sponsor":{"base":"A local garage has agreed to sponsor our team.","past":"The charity sponsored her training as a midwife.","part":"The exhibition is sponsored by a shipping company."},
-"dispatch":{"base":"We dispatch all online orders within two working days.","past":"The station dispatched two fire engines to the scene.","part":"Your parcel has been dispatched and should arrive Friday."},
+"dispatch":{"base":"We dispatch all online orders within two working days.","past":"The station dispatched two fire engines to the scene.","part":"Your parcel has been dispatched and should arrive on Friday."},
 "invoice":{"base":"We will invoice you at the end of the month.","past":"The electrician invoiced us for three hours' work.","part":"Has the client been invoiced for the extra materials?"},
 "bill":{"base":"The garage will bill the insurance company directly.","past":"The hotel billed us twice for the same room.","part":"You have been billed for calls you did not make."},
 "reimburse":{"base":"The firm will reimburse your travel expenses.","past":"The organisers reimbursed fans for the cancelled concert.","part":"I have not been reimbursed for those train tickets yet."},
@@ -195,9 +197,10 @@
 "revamp":{"base":"We plan to revamp the website before the new term.","past":"The museum revamped its displays to attract families.","part":"The menu has been completely revamped."},
 "expedite":{"base":"Paying an extra fee may expedite your visa application.","past":"The manager expedited the order for a regular customer.","part":"Repairs have been expedited because of the cold weather."},
 "optimise":{"base":"We must optimise the route to save fuel.","past":"The team optimised the app so that it loads faster.","part":"The page has been optimised for mobile phones."},
-"standardise":{"base":"It makes sense to standardise the forms across all offices.","past":"Railways helped to standardise the time across Britain.","part":"The marking system has been standardised this year."},
+"standardise":{"base":"It makes sense to standardise the forms across all offices.","past":"The railways standardised time across Britain.","part":"The marking system has been standardised this year."},
 "troubleshoot":{"base":"Technicians can often troubleshoot the problem over the phone.","past":"She troubleshot the network until the printers worked again.","part":"We have troubleshot most of the faults in the new system."},
 "shortlist":{"base":"The panel will shortlist five candidates for interview.","past":"Judges shortlisted her novel for a major prize.","part":"Three architects have been shortlisted for the project."},
 "overhaul":{"base":"Mechanics overhaul the aircraft engines at regular intervals.","past":"The ministry overhauled the entire examination system.","part":"The boiler has been overhauled and works perfectly."},
 "certify":{"base":"A doctor must certify that you are fit to dive.","past":"The inspector certified the lift as safe to use.","part":"This coffee is certified as organic."}
-}}
+}
+}

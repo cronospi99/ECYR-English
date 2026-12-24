@@ -1,4 +1,5 @@
-{"types":[
+{
+"types":[
 {"id":"manner","items":[
 {"w":"calmly","es":"con calma","ex":"The pilot spoke calmly, so nobody on the plane panicked.","level":"B1","from":"calm","expr":false},
 {"w":"bravely","es":"con valentía","ex":"The boy bravely jumped into the river to save the dog.","level":"B1","from":"brave","expr":false},
@@ -22,7 +23,8 @@
 {"w":"in a friendly way","es":"de manera amistosa","ex":"The shopkeeper smiled and greeted us in a friendly way.","level":"B1","from":"friendly","expr":true},
 {"w":"by heart","es":"de memoria","ex":"Actors have to learn all their lines by heart.","level":"B1","expr":true},
 {"w":"on purpose","es":"a propósito","ex":"It wasn't an accident; he broke the toy on purpose.","level":"B1","expr":true},
-{"w":"at random","es":"al azar","ex":"Ten names were chosen at random from the list.","level":"C1","expr":true}
+{"w":"at random","es":"al azar","ex":"Ten names were chosen at random from the list.","level":"C1","expr":true},
+{"w":"in the process","es":"de paso / al hacerlo","ex":"He fixed the tap but flooded the kitchen in the process.","level":"C1","expr":true}
 ]},
 {"id":"frequency","items":[
 {"w":"twice a day","es":"dos veces al día","ex":"Brush your teeth twice a day, morning and night.","level":"A1","expr":true},
@@ -31,13 +33,14 @@
 {"w":"periodically","es":"periódicamente","ex":"The software periodically saves your work, roughly every ten minutes.","level":"C1","from":"periodic","expr":false},
 {"w":"sporadically","es":"esporádicamente","ex":"It rained only sporadically, a few drops here and there.","level":"C2","from":"sporadic","expr":false},
 {"w":"invariably","es":"invariablemente","ex":"He invariably arrives late; I can't remember a single exception.","level":"C2","from":"invariable","expr":false},
-{"w":"habitually","es":"habitualmente, por costumbre","ex":"People who habitually skip breakfast often feel tired mid-morning.","level":"C1","from":"habitual","expr":false}]},
+{"w":"habitually","es":"habitualmente, por costumbre","ex":"People who habitually skip breakfast often feel tired mid-morning.","level":"C1","from":"habitual","expr":false}
+]},
 {"id":"time","items":[
 {"w":"this morning","es":"esta mañana","ex":"I had eggs for breakfast this morning.","level":"A1","expr":true},
 {"w":"at the moment","es":"en este momento","ex":"She can't come to the phone at the moment; she's cooking.","level":"A2","expr":true},
 {"w":"in advance","es":"con antelación","ex":"Book your tickets in advance, because they sell out quickly.","level":"B1","expr":true},
 {"w":"on time","es":"puntualmente","ex":"The train left on time, at exactly eight fifteen.","level":"A2","expr":true},
-{"w":"in time","es":"a tiempo (con margen)","ex":"We arrived just in time to see the opening goal.","level":"B1","expr":true},
+{"w":"in time","es":"a tiempo (antes de que sea tarde)","ex":"We arrived just in time to see the opening goal.","level":"B1","expr":true},
 {"w":"shortly","es":"en breve","ex":"Please take your seats; the show will begin shortly.","level":"B2","from":"short","expr":false},
 {"w":"momentarily","es":"por un momento","ex":"The screen went momentarily black, then came back at once.","level":"C2","from":"momentary","expr":false},
 {"w":"hitherto","es":"hasta ahora, hasta entonces","ex":"Scientists discovered a hitherto unknown species of frog.","level":"C2","expr":false},
@@ -61,7 +64,7 @@
 {"w":"wide","es":"del todo (abrir); muy abierto","ex":"The dentist asked me to open my mouth wide.","level":"B2","from":"wide","expr":false}
 ]},
 {"id":"degree","items":[
-{"w":"highly unlikely","es":"muy poco probable","ex":"It's highly unlikely to snow here in July.","level":"B2","from":"high","expr":true},
+{"w":"vastly","es":"enormemente, con mucho","ex":"The new version is vastly better than the old one.","level":"C1","from":"vast","expr":false},
 {"w":"considerably","es":"considerablemente","ex":"Rents have risen considerably, by almost half since 2019.","level":"B2","from":"considerable","expr":false},
 {"w":"significantly","es":"de forma significativa","ex":"The new filter significantly reduces pollution, by forty per cent.","level":"B2","from":"significant","expr":false},
 {"w":"marginally","es":"apenas un poco","ex":"This phone is only marginally faster; you won't notice it.","level":"C1","from":"marginal","expr":false},
@@ -84,7 +87,7 @@
 {"w":"unmistakably","es":"inconfundiblemente","ex":"The voice on the radio was unmistakably my uncle's.","level":"C2","from":"unmistakable","expr":false},
 {"w":"ostensibly","es":"aparentemente, en teoría","ex":"He went ostensibly to study, but really to surf.","level":"C2","from":"ostensible","expr":false},
 {"w":"in all likelihood","es":"con toda probabilidad","ex":"In all likelihood, the flight will be delayed by the fog.","level":"C2","expr":true},
-{"w":"as likely as not","es":"muy posiblemente","ex":"As likely as not, she has simply forgotten about it.","level":"C2","expr":true},
+{"w":"as likely as not","es":"lo más probable es que, seguramente","ex":"As likely as not, she has simply forgotten about it.","level":"C2","expr":true},
 {"w":"assuredly","es":"sin duda alguna","ex":"Such talent will most assuredly be rewarded one day.","level":"C2","from":"assured","expr":false},
 {"w":"by all accounts","es":"según dicen todos","ex":"By all accounts, the new bakery is superb.","level":"C2","expr":true}
 ]},
@@ -110,21 +113,21 @@
 {"w":"expressly","es":"expresamente","ex":"The rules expressly forbid phones, so switch yours off.","level":"C2","from":"express","expr":false},
 {"w":"first and foremost","es":"ante todo","ex":"She is first and foremost a teacher, and only then a writer.","level":"C1","expr":true},
 {"w":"above all else","es":"por encima de todo","ex":"Above all else, a good nurse needs patience.","level":"C1","expr":true},
-{"w":"not least because","es":"sobre todo porque","ex":"I love the job, not least because it is near home.","level":"C2","expr":true}
+{"w":"not least","es":"sobre todo, en especial","ex":"I love the job, not least because it is near home.","level":"C2","expr":true}
 ]},
 {"id":"conjunctive","items":[
 {"w":"additionally","es":"además","ex":"The course is free; additionally, lunch is included.","level":"B2","from":"additional","expr":false},
 {"w":"alternatively","es":"como alternativa","ex":"You can pay online; alternatively, visit any branch.","level":"B2","from":"alternative","expr":false},
-{"w":"correspondingly","es":"en la misma medida","ex":"Demand doubled and prices rose correspondingly.","level":"C2","from":"corresponding","expr":false},
+{"w":"correspondingly","es":"en la misma medida","ex":"Demand has doubled; correspondingly, prices have risen.","level":"C2","from":"corresponding","expr":false},
 {"w":"equally","es":"igualmente","ex":"Exercise matters. Equally, we must not forget sleep.","level":"C1","from":"equal","expr":false},
-{"w":"regardless","es":"a pesar de todo","ex":"His knee hurt badly, but he carried on regardless.","level":"C1","expr":false},
-{"w":"in the process","es":"de paso / al hacerlo","ex":"He fixed the tap but flooded the kitchen in the process.","level":"C1","expr":true},
-{"w":"lastly","es":"por último","ex":"Mix the flour, add the eggs and, lastly, pour in milk.","level":"B1","from":"last","expr":false}]},
+{"w":"regardless","es":"a pesar de todo","ex":"The forecast was awful. Regardless, we set off at dawn.","level":"C1","expr":false},
+{"w":"lastly","es":"por último","ex":"Mix the flour, add the eggs and, lastly, pour in the milk.","level":"B1","from":"last","expr":false}
+]},
 {"id":"manner","items":[
 {"w":"closely","es":"atentamente / de cerca (≠ close: cerca)","ex":"Watch closely and you'll see how the trick is done.","level":"B2","from":"close","expr":false},
 {"w":"freely","es":"libremente (≠ free: gratis)","ex":"In a democracy, citizens can speak freely without fear.","level":"B2","from":"free","expr":false},
 {"w":"free","es":"gratis (≠ freely: libremente)","ex":"Children under five travel free on all city buses.","level":"B1","from":"free","expr":false},
-{"w":"flatly","es":"rotundamente (≠ flat: en plano)","ex":"She flatly refused to lend him another penny.","level":"C2","from":"flat","expr":false},
+{"w":"flatly","es":"rotundamente (≠ flat: tumbado, en horizontal)","ex":"She flatly refused to lend him another penny.","level":"C2","from":"flat","expr":false},
 {"w":"unawares","es":"desprevenido","ex":"The sudden question caught me completely unawares.","level":"C2","expr":false}
 ]},
 {"id":"place","items":[
@@ -151,4 +154,5 @@
 {"id":"focusing","items":[
 {"w":"nothing but","es":"nada más que","ex":"For a week we ate nothing but rice and beans.","level":"C1","expr":true}
 ]}
-]}
+]
+}

@@ -1,4 +1,5 @@
-{"categories":[
+{
+"categories":[
 {"id":"travel-transport","en":"Travel and transport idioms","es":"Modismos de viajes y transporte","emoji":"🧭","color":"#2f8fa3","tip_es":"Barcos, caminos y trenes sirven para hablar de proyectos y de la vida: avanzar, perder oportunidades, desviarse.","items":[
 {"w":"hit the road","def":"start a journey","es":"ponerse en camino","lit_es":"golpear la carretera","ex":"It's a long drive, so let's hit the road before eight.","emoji":"🚗🛣️","level":"B1","register":"informal"},
 {"w":"travel light","def":"travel with very little luggage","es":"viajar ligero de equipaje","lit_es":"viajar ligero","ex":"I always travel light, with just one small rucksack.","emoji":"🎒🪶","level":"B1","register":"neutral"},
@@ -22,7 +23,7 @@
 {"w":"burn your bridges","def":"do something that makes going back impossible","es":"quemar las naves","lit_es":"quemar tus puentes","ex":"Leave politely, because you don't want to burn your bridges.","emoji":"🔥🌉","level":"C1","register":"neutral"},
 {"w":"cross that bridge when you come to it","def":"deal with a problem only when it happens","es":"ya veremos cuando llegue el momento","lit_es":"cruzar ese puente cuando llegues a él","ex":"Don't worry about visas now; cross that bridge when you come to it.","emoji":"🌉⏭️","level":"C1","register":"neutral"},
 {"w":"full steam ahead","def":"with as much energy and speed as possible","es":"a toda máquina","lit_es":"todo el vapor adelante","ex":"The funding has arrived, so it's full steam ahead.","emoji":"🚂💨","level":"C2","register":"informal"},
-{"w":"plain sailing","def":"easy, with no problems","es":"coser y cantar","lit_es":"navegación sencilla","ex":"After the first week, the course was plain sailing.","emoji":"⛵😎","level":"C2","register":"neutral"},
+{"w":"plain sailing","def":"easy, with no problems","es":"coser y cantar","lit_es":"navegación sencilla","ex":"After the first week, the course was plain sailing.","emoji":"⛵😎","level":"C2","register":"neutral","variety":"UK","note_es":"En EE. UU. se dice smooth sailing."},
 {"w":"itchy feet","def":"a strong wish to travel or move on","es":"ganas de cambiar de aires","lit_es":"pies que pican","ex":"After two years in one town, I get itchy feet.","emoji":"🦶✈️","level":"C2","register":"informal"},
 {"w":"one-way street","def":"a relationship where only one side makes an effort","es":"algo que solo va en una dirección","lit_es":"calle de un solo sentido","ex":"Respect in a classroom shouldn't be a one-way street.","emoji":"⬆️🛣️","level":"C2","register":"neutral"}
 ]},
@@ -103,8 +104,9 @@
 {"w":"rise to the occasion","def":"succeed in a difficult situation","es":"estar a la altura","lit_es":"elevarse a la ocasión","ex":"When our captain was injured, Sara had to rise to the occasion.","emoji":"📈🦸","level":"C2","register":"neutral"},
 {"w":"leave no stone unturned","def":"try every possible way","es":"remover cielo y tierra","lit_es":"no dejar piedra sin voltear","ex":"The police promised to leave no stone unturned.","emoji":"🪨🔍","level":"C2","register":"neutral"},
 {"w":"hit a brick wall","def":"be unable to make any more progress","es":"toparse con un muro","lit_es":"chocar con un muro de ladrillo","ex":"Researchers often hit a brick wall before they find an answer.","emoji":"🧱💥","level":"B2","register":"informal"},
-{"w":"jump through hoops","def":"do many difficult things to get something","es":"pasar por el aro, superar mil trámites","lit_es":"saltar a través de aros","ex":"We had to jump through hoops to get the visa.","emoji":"⭕🤸","level":"C2","register":"informal","note_es":"No equivale exactamente a pasar por el aro (ceder)."},
+{"w":"jump through hoops","def":"do many difficult things to get something","es":"superar mil trabas o trámites","lit_es":"saltar a través de aros","ex":"We had to jump through hoops to get the visa.","emoji":"⭕🤸","level":"C2","register":"informal","note_es":"No equivale a pasar por el aro (ceder, someterse)."},
 {"w":"work your fingers to the bone","def":"work extremely hard","es":"dejarse la piel","lit_es":"trabajar tus dedos hasta el hueso","ex":"Why work your fingers to the bone for so little pay?","emoji":"🖐️🦴","level":"C2","register":"informal"},
 {"w":"from strength to strength","def":"becoming more and more successful","es":"cada vez mejor, viento en popa","lit_es":"de fuerza en fuerza","ex":"Since 2020, the bakery has gone from strength to strength.","emoji":"💪💪📈","level":"C2","register":"neutral"}
 ]}
-]}
+]
+}

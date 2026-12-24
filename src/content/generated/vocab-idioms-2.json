@@ -1,4 +1,5 @@
-{"categories":[
+{
+"categories":[
 {"id":"time","en":"Time idioms","es":"Modismos sobre el tiempo","emoji":"⏰","color":"#5b8def","tip_es":"Ojo: in time = a tiempo para algo; on time = puntual, a la hora prevista.","items":[
 {"w":"just in time","def":"at the last possible moment, not too late","es":"justo a tiempo","lit_es":"justo en tiempo","ex":"We reached the station just in time to catch the train.","emoji":"🏃🚆","level":"A2","register":"neutral"},
 {"w":"once in a while","def":"sometimes, but not often","es":"de vez en cuando","lit_es":"una vez en un rato","ex":"I cook for my flatmates once in a while.","emoji":"🔁🍳","level":"A2","register":"neutral"},
@@ -38,7 +39,7 @@
 {"w":"snowed under","def":"having too much work","es":"hasta arriba de trabajo","lit_es":"sepultado bajo la nieve","ex":"Sorry I haven't replied; I'm completely snowed under.","emoji":"❄️📚","level":"B2","register":"informal"},
 {"w":"have your head in the clouds","def":"not pay attention to reality","es":"estar en las nubes","lit_es":"tener tu cabeza en las nubes","ex":"You can't have your head in the clouds while driving.","emoji":"☁️🙂","level":"B2","register":"informal"},
 {"w":"every cloud has a silver lining","def":"every bad situation has a good side","es":"no hay mal que por bien no venga","lit_es":"toda nube tiene un forro plateado","ex":"I lost my job but found a better one: every cloud has a silver lining.","emoji":"☁️✨","level":"B2","register":"neutral"},
-{"w":"a drop in the ocean","def":"a very small amount compared with what is needed","es":"una gota en el océano","lit_es":"una gota en el océano","ex":"Our donation is a drop in the ocean, but it helps.","emoji":"💧🌊","level":"B2","register":"neutral"},
+{"w":"a drop in the ocean","def":"a very small amount compared with what is needed","es":"una gota en el océano","lit_es":"una gota en el océano","ex":"Our donation is a drop in the ocean, but it helps.","emoji":"💧🌊","level":"B2","register":"neutral","variety":"UK","note_es":"En EE. UU. se dice a drop in the bucket."},
 {"w":"turn over a new leaf","def":"start behaving better","es":"hacer borrón y cuenta nueva, enmendarse","lit_es":"dar la vuelta a una hoja nueva","ex":"In January I decided to turn over a new leaf and study.","emoji":"🍃🔄","level":"C1","register":"neutral"},
 {"w":"make a mountain out of a molehill","def":"treat a small problem as a big one","es":"hacer una montaña de un grano de arena","lit_es":"hacer una montaña de una topera","ex":"It's one tiny stain, so don't make a mountain out of a molehill.","emoji":"🕳️➡️⛰️","level":"C1","register":"neutral"},
 {"w":"the calm before the storm","def":"a quiet time before trouble or great activity","es":"la calma antes de la tormenta","lit_es":"la calma antes de la tormenta","ex":"The shop is empty now, but it's the calm before the storm.","emoji":"😌⛈️","level":"B2","register":"neutral"},
@@ -50,7 +51,7 @@
 {"w":"nip it in the bud","def":"stop a problem before it grows","es":"cortarlo de raíz","lit_es":"pellizcarlo en el capullo","ex":"If gossip starts, the manager should nip it in the bud.","emoji":"🌱✂️","level":"C1","register":"neutral"},
 {"w":"get wind of","def":"hear about something secret","es":"enterarse de, olerse","lit_es":"coger viento de","ex":"If the neighbours get wind of the party, they'll complain.","emoji":"🌬️👂","level":"C2","register":"informal"},
 {"w":"a storm in a teacup","def":"a lot of anger about something unimportant","es":"una tormenta en un vaso de agua","lit_es":"una tormenta en una taza de té","ex":"The row about the new logo was a storm in a teacup.","emoji":"⛈️☕","level":"C2","register":"neutral","variety":"UK","note_es":"En EE. UU. se dice a tempest in a teapot."},
-{"w":"right as rain","def":"completely healthy again","es":"como nuevo","lit_es":"bien como la lluvia","ex":"Have some soup and sleep, and you'll be right as rain.","emoji":"🌧️💪","level":"C2","register":"informal","variety":"UK"},
+{"w":"right as rain","def":"completely healthy again","es":"como nuevo","lit_es":"bien como la lluvia","ex":"Have some soup and sleep, and you'll be right as rain.","emoji":"🌧️💪","level":"C2","register":"informal"},
 {"w":"set in stone","def":"fixed and impossible to change","es":"escrito en piedra, inamovible","lit_es":"fijado en piedra","ex":"The timetable isn't set in stone, so suggest any changes.","emoji":"🪨✍️","level":"C1","register":"neutral"}
 ]},
 {"id":"work-business","en":"Work and business idioms","es":"Modismos del trabajo y los negocios","emoji":"💼","color":"#7a6ad8","tip_es":"Muchos suenan a jerga de oficina: úsalos en reuniones y correos informales, no en textos muy formales.","items":[
@@ -62,7 +63,7 @@
 {"w":"dead-end job","def":"a job with no chance of progress","es":"trabajo sin futuro","lit_es":"trabajo de callejón sin salida","ex":"He left a dead-end job to study nursing.","emoji":"🚧💼","level":"B2","register":"informal"},
 {"w":"up and running","def":"working properly","es":"en funcionamiento","lit_es":"levantado y corriendo","ex":"The new website should be up and running by Friday.","emoji":"💻✅","level":"B2","register":"neutral"},
 {"w":"win-win situation","def":"a situation that is good for everyone","es":"situación en la que todos ganan","lit_es":"situación ganar-ganar","ex":"Free training is a win-win situation for staff and company.","emoji":"🏆🤝🏆","level":"B2","register":"neutral"},
-{"w":"get down to business","def":"start the serious work","es":"ir al grano, ponerse manos a la obra","lit_es":"bajar al negocio","ex":"Coffee is finished, so let's get down to business.","emoji":"☕➡️📊","level":"B2","register":"informal"},
+{"w":"get down to business","def":"start the serious work","es":"ir al grano, ponerse manos a la obra","lit_es":"bajar al negocio","ex":"Everyone is here, so let's get down to business.","emoji":"☕➡️📊","level":"B2","register":"informal"},
 {"w":"burn the midnight oil","def":"work or study late at night","es":"quemarse las pestañas hasta tarde","lit_es":"quemar el aceite de medianoche","ex":"Architects often burn the midnight oil before a deadline.","emoji":"🕯️🌙","level":"C1","register":"neutral"},
 {"w":"a foot in the door","def":"a first chance to enter a company or field","es":"una primera oportunidad para entrar","lit_es":"un pie en la puerta","ex":"An internship can give you a foot in the door.","emoji":"🦶🚪","level":"B2","register":"informal"},
 {"w":"cut corners","def":"do something badly to save time or money","es":"hacer chapuzas para ahorrar","lit_es":"cortar esquinas","ex":"Builders who cut corners can put lives in danger.","emoji":"✂️📐","level":"C1","register":"neutral"},
@@ -107,4 +108,5 @@
 {"w":"wrapped around her little finger","def":"willing to do anything she wants","es":"comiendo de su mano","lit_es":"enrollado alrededor de su dedo meñique","ex":"That toddler has her grandfather wrapped around her little finger.","emoji":"🤙🎀","level":"C2","register":"informal","note_es":"El posesivo cambia según la persona (my, his, her)."},
 {"w":"thick as thieves","def":"very close and sharing secrets","es":"uña y carne","lit_es":"espesos como ladrones","ex":"Those two are as thick as thieves and whisper all day.","emoji":"🦹🤫🦹","level":"C2","register":"informal"}
 ]}
-]}
+]
+}

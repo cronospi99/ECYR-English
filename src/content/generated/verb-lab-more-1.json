@@ -1,4 +1,5 @@
-{"verbs":[
+{
+"verbs":[
 {"en":"marinate","past":"marinated","part":"marinated","es":"marinar","emoji":"🍗","type":"regular","sound":"id"},
 {"en":"knead","past":"kneaded","part":"kneaded","es":"amasar","emoji":"🍞","type":"regular","sound":"id"},
 {"en":"sift","past":"sifted","part":"sifted","es":"tamizar / cribar","emoji":"🌾","type":"regular","sound":"id"},
@@ -39,8 +40,8 @@
 {"en":"gulp","past":"gulped","part":"gulped","es":"tragar de golpe","emoji":"🥤","type":"regular","sound":"t"},
 {"en":"slurp","past":"slurped","part":"slurped","es":"sorber haciendo ruido","emoji":"🍜","type":"regular","sound":"t"},
 {"en":"savour","past":"savoured","part":"savoured","es":"saborear","emoji":"😋","type":"regular","sound":"d"},
-{"en":"digest","past":"digested","part":"digested","es":"digerir / asimilar","emoji":"🫃","type":"regular","sound":"id"},
-{"en":"crave","past":"craved","part":"craved","es":"antojarse / ansiar","emoji":"🍫","type":"regular","sound":"d"},
+{"en":"digest","past":"digested","part":"digested","es":"digerir / asimilar","emoji":"🍽️","type":"regular","sound":"id"},
+{"en":"crave","past":"craved","part":"craved","es":"ansiar / tener antojo de","emoji":"🍫","type":"regular","sound":"d"},
 {"en":"quench","past":"quenched","part":"quenched","es":"saciar (la sed) / apagar","emoji":"💦","type":"regular","sound":"t"},
 {"en":"sterilise","past":"sterilised","part":"sterilised","es":"esterilizar","emoji":"🍼","type":"regular","sound":"d"},
 {"en":"disinfect","past":"disinfected","part":"disinfected","es":"desinfectar","emoji":"🧽","type":"regular","sound":"id"},
@@ -99,9 +100,10 @@
 {"en":"inhabit","past":"inhabited","part":"inhabited","es":"habitar","emoji":"🏘️","type":"regular","sound":"id"},
 {"en":"reside","past":"resided","part":"resided","es":"residir","emoji":"🏡","type":"regular","sound":"id"},
 {"en":"vacate","past":"vacated","part":"vacated","es":"desalojar / dejar libre","emoji":"🚪","type":"regular","sound":"id"}
-],"examples":{
+],
+"examples":{
 "marinate":{"base":"You should marinate the chicken overnight for a stronger flavour.","past":"We marinated the fish in lime juice before grilling it.","part":"The ribs have marinated in the fridge since breakfast."},
-"knead":{"base":"You need to knead the dough for at least ten minutes.","past":"The baker kneaded the bread dough until it felt smooth.","part":"Once you have kneaded it, leave the mixture to rise."},
+"knead":{"base":"You need to knead the dough for at least ten minutes.","past":"The baker kneaded the bread dough until it felt smooth.","part":"Once you have kneaded the dough, leave it to rise."},
 "sift":{"base":"Always sift the flour so the cake stays light and airy.","past":"She sifted icing sugar over the warm mince pies.","part":"The flour has been sifted, so there are no lumps."},
 "sauté":{"base":"First, sauté the mushrooms in butter for five minutes.","past":"He sautéed some spinach with garlic as a side dish.","part":"Once you have sautéed the onions, add the stock."},
 "braise":{"base":"It is better to braise tough cuts of meat slowly.","past":"Grandma braised the beef in red wine all afternoon.","part":"The cabbage is braised with apples until it turns soft."},
@@ -165,7 +167,7 @@
 "hammer":{"base":"Hold the nail steady while I hammer it in.","past":"The neighbours hammered all morning and woke the baby.","part":"The metal is hammered into thin sheets by hand."},
 "screw":{"base":"Don't forget to screw the lid on tightly.","past":"He screwed the mirror to the bathroom wall.","part":"The shelf has not been screwed into place properly."},
 "unscrew":{"base":"You must unscrew the cover to change the battery.","past":"The electrician unscrewed the old light fitting.","part":"I have unscrewed the cap, but nothing comes out."},
-"bolt":{"base":"Remember to bolt the back door before going to bed.","past":"The frightened horse bolted across the open field.","part":"The benches are bolted to the floor for safety."},
+"bolt":{"base":"Remember to bolt the back door before going to bed.","past":"The frightened horse bolted across the open field.","part":"Someone has bolted the gate from the inside."},
 "tile":{"base":"We are going to tile the kitchen wall next weekend.","past":"A friend of mine tiled our bathroom in a day.","part":"The hallway is tiled in black and white squares."},
 "wallpaper":{"base":"It is harder to wallpaper a room than to paint it.","past":"The previous owners wallpapered even the ceiling.","part":"We have wallpapered one wall with a leaf pattern."},
 "insulate":{"base":"It pays to insulate the roof before winter comes.","past":"Builders insulated the walls with thick layers of wool.","part":"Our house is well insulated, so heating bills are low."},
@@ -193,11 +195,12 @@
 "unzip":{"base":"Unzip the side pocket and you'll find the tickets.","past":"The customs officer unzipped my rucksack.","part":"I have unzipped the folder, so open the photos."},
 "untangle":{"base":"It took ages to untangle the Christmas lights.","past":"The sailor untangled the fishing line with great patience.","part":"Have you untangled your earphones yet?"},
 "unfold":{"base":"Unfold the map carefully because it is very old.","past":"The guest unfolded her napkin and placed it on her lap.","part":"The chairs have been unfolded and set out in rows."},
-"sharpen":{"base":"Remember to sharpen your pencils before the drawing class.","past":"The chef sharpened his knives before starting work.","part":"Regular debates have sharpened her arguing skills."},
+"sharpen":{"base":"Remember to sharpen your pencils before the drawing class.","past":"The chef sharpened his knives before starting work.","part":"Regular practice has sharpened her debating skills."},
 "soften":{"base":"Leave the butter out so it can soften a little.","past":"His voice softened when he spoke to the child.","part":"The leather has softened after months of wear."},
 "curdle":{"base":"The sauce may curdle if you boil it too quickly.","past":"The milk curdled when I poured lemon juice into it.","part":"I think the cream has curdled; it smells sour."},
 "recharge":{"base":"I need to recharge my phone before we leave.","past":"A quiet weekend in the hills recharged our batteries.","part":"The electric bus is recharged at the depot every night."},
 "inhabit":{"base":"Very few animals can inhabit such a dry desert.","past":"Fishing families inhabited these cottages for generations.","part":"The island has been inhabited for thousands of years."},
 "reside":{"base":"Foreign students who reside here must register with the police.","past":"The poet resided in this village until her death.","part":"My uncle has resided in Canada for two decades."},
 "vacate":{"base":"Guests must vacate their rooms by eleven o'clock.","past":"The tenants vacated the flat at the end of June.","part":"The office has been vacated and is now for rent."}
-}}
+}
+}

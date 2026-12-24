@@ -1,7 +1,8 @@
-{"categories":[
+{
+"categories":[
 {"id":"health","en":"Health","es":"Salud","emoji":"🩺","color":"#EF4444","tip_es":"'Ill' casi nunca va delante del sustantivo: se dice 'a sick child', pero 'the child is ill'.","items":[
 {"w":"ill","es":"enfermo/a","emoji":"🤒","opp":"well","ex":"Sam is ill in bed with a high temperature.","level":"A2"},
-{"w":"sore","es":"dolorido/a, irritado/a","emoji":"🤕","ex":"I shouted all match, and now I've got a sore throat.","level":"B1","comp":"sorer / sorest"},
+{"w":"sore","es":"dolorido/a, irritado/a","emoji":"🤕","ex":"I shouted all through the match, and now I've got a sore throat.","level":"B1","comp":"sorer / sorest"},
 {"w":"dizzy","es":"mareado/a","emoji":"💫","ex":"I stood up too fast and felt dizzy for a moment.","level":"B1","comp":"dizzier / dizziest"},
 {"w":"feverish","es":"con fiebre","emoji":"🌡️","ex":"His forehead is hot and he feels feverish.","level":"B2","comp":"more feverish / most feverish"},
 {"w":"injured","es":"lesionado/a, herido/a","emoji":"🩹","ex":"The injured player was carried off with a broken leg.","level":"B1"},
@@ -22,9 +23,9 @@
 {"w":"under the weather","es":"indispuesto/a","emoji":"🌧️","ex":"I'm a bit under the weather, so I'll skip football.","level":"C1"}
 ]},
 {"id":"money","en":"Money","es":"Dinero","emoji":"💷","color":"#16A34A","tip_es":"'Economic' trata de la economía; 'economical' es que ahorra dinero.","items":[
-{"w":"rich","es":"rico/a","emoji":"🤑","opp":"broke","ex":"He's so rich that he owns three houses and a yacht.","level":"A1","comp":"richer / richest"},
+{"w":"rich","es":"rico/a","emoji":"🤑","opp":"poor","ex":"He's so rich that he owns three houses and a yacht.","level":"A1","comp":"richer / richest"},
 {"w":"free of charge","es":"gratuito/a","emoji":"🆓","ex":"Entry to the museum is free of charge; you pay nothing.","level":"B1"},
-{"w":"broke","es":"sin un céntimo","emoji":"🕳️","opp":"rich","ex":"I can't go out tonight; I'm completely broke until payday.","level":"B2"},
+{"w":"broke","es":"sin un céntimo","emoji":"🕳️","ex":"I can't go out tonight; I'm completely broke until payday.","level":"B2"},
 {"w":"economical","es":"económico/a (que ahorra)","emoji":"⛽","ex":"This small car is very economical and uses little petrol.","level":"B2","comp":"more economical / most economical"},
 {"w":"economic","es":"económico/a (de la economía)","emoji":"📈","ex":"The government's economic policy aims to reduce inflation.","level":"B2"},
 {"w":"valuable","es":"valioso/a","emoji":"💍","opp":"worthless","ex":"Lock the door; that painting is extremely valuable.","level":"B1","comp":"more valuable / most valuable"},
@@ -34,28 +35,28 @@
 {"w":"stingy","es":"rácano/a, tacaño/a","emoji":"🤏","opp":"generous","ex":"He's too stingy to buy anyone a coffee, despite earning a fortune.","level":"C1","comp":"stingier / stingiest"},
 {"w":"affluent","es":"acomodado/a","emoji":"🏡","ex":"They live in an affluent suburb full of large houses.","level":"C2","comp":"more affluent / most affluent"},
 {"w":"destitute","es":"en la indigencia","emoji":"🥣","ex":"The war left thousands destitute, with no food or shelter.","level":"C2"},
-{"w":"lucrative","es":"lucrativo/a","emoji":"💰","ex":"Selling phone cases proved lucrative, earning him thousands monthly.","level":"C1","comp":"more lucrative / most lucrative"},
+{"w":"lucrative","es":"lucrativo/a","emoji":"💰","ex":"Selling phone cases proved lucrative, earning him thousands a month.","level":"C1","comp":"more lucrative / most lucrative"},
 {"w":"exorbitant","es":"desorbitado/a","emoji":"🚀","ex":"Ten pounds for a bottle of water is an exorbitant price.","level":"C2","comp":"more exorbitant / most exorbitant"},
 {"w":"in debt","es":"endeudado/a","emoji":"💳","ex":"After overusing her credit card, she was badly in debt.","level":"B2"},
 {"w":"bankrupt","es":"en quiebra","emoji":"📉","ex":"The airline went bankrupt and could not pay its staff.","level":"C1"},
 {"w":"solvent","es":"solvente","emoji":"🏦","opp":"bankrupt","ex":"The club sold two players just to remain solvent.","level":"C2"},
 {"w":"cash-strapped","es":"corto/a de fondos","emoji":"🪙","ex":"The cash-strapped council could not afford to repair the roads.","level":"C2"},
 {"w":"cost-effective","es":"rentable, eficaz en costes","emoji":"🧮","ex":"Insulating the roof is cost-effective: it soon pays for itself.","level":"C1","comp":"more cost-effective / most cost-effective"},
-{"w":"financial","es":"financiero/a, económico/a","emoji":"🧾","ex":"The bank offers free financial advice about loans and savings.","level":"B2"}
+{"w":"financial","es":"financiero/a","emoji":"🧾","ex":"The bank offers free financial advice about loans and savings.","level":"B2"}
 ]},
 {"id":"environment","en":"Environment","es":"Medioambiente","emoji":"🌿","color":"#15803D","tip_es":"Con el prefijo eco- y el sufijo -friendly se forman muchos: eco-friendly, ocean-friendly.","items":[
 {"w":"artificial","es":"artificial","emoji":"🧪","opp":"natural","ex":"The grass on the pitch is artificial, so it never grows.","level":"B1","comp":"more artificial / most artificial"},
 {"w":"natural","es":"natural","emoji":"🏞️","opp":"artificial","ex":"Wind and sunlight are natural sources of energy.","level":"A2","comp":"more natural / most natural"},
 {"w":"wild","es":"salvaje, silvestre","emoji":"🦌","ex":"We saw wild elephants, not ones kept in a zoo.","level":"A2","comp":"wilder / wildest"},
 {"w":"eco-friendly","es":"respetuoso/a con el medioambiente","emoji":"🌎","ex":"We switched to an eco-friendly detergent that doesn't harm rivers.","level":"B1","comp":"more eco-friendly / most eco-friendly"},
-{"w":"endangered","es":"en peligro de extinción","emoji":"🐼","ex":"The mountain gorilla is an endangered species with few left.","level":"B2"},
+{"w":"endangered","es":"en peligro de extinción","emoji":"🐼","ex":"The mountain gorilla is endangered: only about a thousand are left.","level":"B2"},
 {"w":"extinct","es":"extinto/a","emoji":"🦤","ex":"The dodo has been extinct for over three hundred years.","level":"B2"},
 {"w":"renewable","es":"renovable","emoji":"☀️","opp":"non-renewable","ex":"Solar power is renewable because the sun won't run out.","level":"B2"},
 {"w":"non-renewable","es":"no renovable","emoji":"🛢️","opp":"renewable","ex":"Coal is non-renewable: once burnt, it cannot be replaced.","level":"B2"},
 {"w":"toxic","es":"tóxico/a","emoji":"☠️","ex":"The factory dumped toxic chemicals that killed all the fish.","level":"B2","comp":"more toxic / most toxic"},
 {"w":"harmful","es":"perjudicial","emoji":"⚠️","opp":"harmless","ex":"Plastic waste is extremely harmful to turtles and seabirds.","level":"B1","comp":"more harmful / most harmful"},
 {"w":"harmless","es":"inofensivo/a","emoji":"🐞","opp":"harmful","ex":"Don't kill that spider; it's completely harmless.","level":"B1","comp":"more harmless / most harmless"},
-{"w":"barren","es":"árido/a, estéril","emoji":"🏜️","opp":"fertile","ex":"Nothing grows on the barren land around the old mine.","level":"C2","comp":"more barren / most barren"},
+{"w":"barren","es":"yermo/a, estéril","emoji":"🏜️","opp":"fertile","ex":"Nothing grows on the barren land around the old mine.","level":"C2","comp":"more barren / most barren"},
 {"w":"fertile","es":"fértil","emoji":"🌾","opp":"barren","ex":"The fertile soil near the river produces excellent crops.","level":"C1","comp":"more fertile / most fertile"},
 {"w":"pristine","es":"prístino/a, intacto/a","emoji":"🏔️","ex":"The island's pristine beaches have never seen a single hotel.","level":"C2"},
 {"w":"arid","es":"árido/a, muy seco/a","emoji":"🌵","ex":"Few plants survive in such an arid climate with no rain.","level":"C2","comp":"more arid / most arid"},
@@ -87,4 +88,5 @@
 {"w":"stagnant","es":"estancado/a","emoji":"🐌","ex":"Sales have been stagnant, neither rising nor falling, for years.","level":"C2"},
 {"w":"buoyant","es":"boyante, al alza","emoji":"🎈","ex":"The housing market remains buoyant, with prices still climbing.","level":"C2","comp":"more buoyant / most buoyant"}
 ]}
-]}
+]
+}

@@ -1,4 +1,5 @@
-{"categories":[
+{
+"categories":[
 {"id":"topic","en":"Introducing & changing topic","es":"Introducir o cambiar de tema","emoji":"🧭","color":"#2563EB","use_es":"Para presentar un asunto, volver a él o pasar a otro.","tip_es":"'Regarding', 'as for' y 'with regard to' van con sustantivo o -ing y llevan coma antes de la oración principal.","items":[
 {"w":"What about","es":"¿Y qué tal…? / ¿Y…?","ex":"I've packed the food. What about the drinks?","pos":"start","register":"informal","level":"A1","note_es":"+ sustantivo o -ing: 'What about going out?'."},
 {"w":"Now","es":"Bueno, a ver","ex":"Now, open your books at page twelve, please.","pos":"start","register":"neutral","level":"A2","note_es":"Con coma, marca el paso a otra cosa."},
@@ -15,7 +16,7 @@
 {"w":"To change the subject","es":"Cambiando de tema","ex":"To change the subject, how is your new puppy?","pos":"start","register":"neutral","level":"B2","note_es":"Con coma."},
 {"w":"To get back to","es":"Volviendo a","ex":"To get back to my question, who paid the bill?","pos":"start","register":"neutral","level":"C1","note_es":"+ sustantivo."}
 ]},
-{"id":"sources","en":"Sources & data","es":"Referirse a fuentes y datos","emoji":"📊","color":"#0D9488","use_es":"Para atribuir información a personas, estudios o gráficos.","tip_es":"'According to' se usa para otros, no para ti. 'As' + verbo ('as the chart shows') no lleva 'it'.","items":[
+{"id":"sources","en":"Sources & data","es":"Referirse a fuentes y datos","emoji":"📊","color":"#0D9488","use_es":"Para atribuir información a personas, estudios o gráficos.","tip_es":"'According to' se usa para otros, no para ti. Se dice 'as the chart shows', sin 'it' al final.","items":[
 {"w":"According to","es":"Según","ex":"According to the weather forecast, it will snow tonight.","pos":"both","register":"neutral","level":"B1","note_es":"+ fuente. Error: 'according to me' o 'according with'."},
 {"w":"As you can see","es":"Como puedes ver","ex":"As you can see from the graph, prices have doubled.","pos":"both","register":"neutral","level":"B1","note_es":"No 'as you can see it'."},
 {"w":"Based on","es":"Basándose en","ex":"Based on last year's figures, we expect more visitors.","pos":"both","register":"neutral","level":"B2","note_es":"+ sustantivo. 'On the basis of' es más formal."},
@@ -36,7 +37,7 @@
 {"w":"I'm not so sure","es":"No estoy tan seguro","ex":"I'm not so sure; the last plan failed badly.","pos":"start","register":"neutral","level":"B1","note_es":"Desacuerdo suave."},
 {"w":"I see your point","es":"Entiendo lo que dices","ex":"I see your point, but I still prefer the train.","pos":"start","register":"neutral","level":"B2","note_es":"Suele ir seguido de 'but'."},
 {"w":"Fair enough","es":"Me parece justo / vale","ex":"\"I'm too tired to go.\" \"Fair enough, we'll go tomorrow.\"","pos":"start","register":"informal","level":"C1","note_es":"Acepta la razón del otro, aunque no la compartas del todo."},
-{"w":"Absolutely not","es":"De ninguna manera","ex":"\"Can I drive your car?\" \"Absolutely not, you haven't passed.\"","pos":"start","register":"neutral","level":"B1","note_es":"Negativa rotunda; puede sonar brusca."},
+{"w":"Absolutely not","es":"De ninguna manera","ex":"\"Can I drive your car?\" \"Absolutely not! You haven't passed your test.\"","pos":"start","register":"neutral","level":"B1","note_es":"Negativa rotunda; puede sonar brusca."},
 {"w":"I couldn't agree more","es":"Totalmente de acuerdo","ex":"I couldn't agree more: public libraries are priceless.","pos":"start","register":"neutral","level":"C1","note_es":"Significa acuerdo máximo, aunque tenga negación."},
 {"w":"You've got a point","es":"Ahí tienes razón","ex":"You've got a point; the bus would be cheaper.","pos":"start","register":"informal","level":"B2","note_es":"Admite que un argumento es válido."},
 {"w":"I'm afraid I disagree","es":"Lamento no estar de acuerdo","ex":"I'm afraid I disagree; the evidence points the other way.","pos":"start","register":"formal","level":"B2","note_es":"'I'm afraid' suaviza; no expresa miedo."},
@@ -55,7 +56,7 @@
 {"w":"Without warning","es":"Sin previo aviso","ex":"Without warning, the horse stopped and refused to move.","pos":"both","register":"neutral","level":"B2","note_es":"No 'without a warning' en la expresión fija."},
 {"w":"To make matters worse","es":"Para colmo","ex":"We were lost. To make matters worse, it was getting dark.","pos":"start","register":"neutral","level":"C1","note_es":"Con coma."},
 {"w":"As it turned out","es":"Resultó que","ex":"As it turned out, the thief was a hungry squirrel.","pos":"start","register":"neutral","level":"C1","note_es":"Revela algo que no se sabía."},
-{"w":"Out of the blue","es":"De la nada / sin esperarlo","ex":"My old friend phoned me out of the blue last week.","pos":"mid","register":"informal","level":"C1","note_es":"Para sorpresas totales."},
+{"w":"At that moment","es":"En ese momento","ex":"At that moment, the door opened and a stranger walked in.","pos":"both","register":"neutral","level":"B1","note_es":"En relatos en pasado. Para el presente: 'at the moment'."},
 {"w":"Before long","es":"Al poco tiempo","ex":"Before long, the whole village knew the secret.","pos":"start","register":"neutral","level":"B2","note_es":"= soon. No confundir con 'long before' (mucho antes)."},
 {"w":"Little did I know","es":"Poco me imaginaba","ex":"Little did I know that he would become my husband.","pos":"start","register":"neutral","level":"C2","note_es":"Inversión: 'did I know'. Anticipa un giro."},
 {"w":"No sooner said than done","es":"Dicho y hecho","ex":"Grandma asked for help, and it was no sooner said than done.","pos":"mid","register":"neutral","level":"C2","note_es":"Expresión fija."}
@@ -89,7 +90,7 @@
 {"w":"Further to","es":"En relación con / como continuación de","ex":"Further to our phone call, here are the prices.","pos":"start","register":"formal","level":"C1","note_es":"+ sustantivo. Retoma un contacto previo."},
 {"w":"With reference to","es":"Con referencia a","ex":"With reference to your advertisement, I wish to apply.","pos":"start","register":"formal","level":"C1","note_es":"+ sustantivo."},
 {"w":"I would be grateful if","es":"Le agradecería que","ex":"I would be grateful if you could send me a brochure.","pos":"start","register":"formal","level":"B2","note_es":"+ sujeto + could/would."},
-{"w":"Should you require","es":"Si usted necesitara","ex":"Should you require further details, please do not hesitate to ask.","pos":"start","register":"formal","level":"C2","note_es":"Inversión de 'if you should require'. + sustantivo o infinitivo."},
+{"w":"Should you require","es":"Si usted necesitara","ex":"Should you require further details, please do not hesitate to ask.","pos":"start","register":"formal","level":"C2","note_es":"Inversión de 'if you should require'. + sustantivo, no infinitivo."},
 {"w":"At your earliest convenience","es":"Tan pronto como le sea posible","ex":"Please return the signed form at your earliest convenience.","pos":"mid","register":"formal","level":"C2","note_es":"Forma cortés de pedir rapidez."},
 {"w":"Just a quick note to","es":"Solo unas líneas para","ex":"Just a quick note to say thanks for dinner.","pos":"start","register":"informal","level":"B2","note_es":"+ infinitivo."},
 {"w":"Yours sincerely","es":"Atentamente","ex":"I hope to meet you soon. Yours sincerely, Ana Ruiz","pos":"start","register":"formal","level":"B1","note_es":"Cuando conoces el nombre del destinatario."},
@@ -106,9 +107,10 @@
 {"w":"On balance","es":"Sopesándolo todo","ex":"On balance, the advantages outweigh the drawbacks.","pos":"start","register":"formal","level":"C1","note_es":"Tras comparar pros y contras."},
 {"w":"In closing","es":"Para finalizar","ex":"In closing, I wish every graduate the best of luck.","pos":"start","register":"formal","level":"C1","note_es":"Propio de discursos."},
 {"w":"All things considered","es":"Considerándolo todo","ex":"All things considered, the festival was a great success.","pos":"both","register":"neutral","level":"C1","note_es":"No 'all things considering'."},
-{"w":"The bottom line is","es":"Lo esencial es","ex":"The bottom line is that we cannot afford it.","pos":"start","register":"informal","level":"C1","note_es":"+ (that) + sujeto y verbo."},
+{"w":"The bottom line is","es":"Lo esencial es","ex":"The bottom line is that healthy staff do better work.","pos":"start","register":"informal","level":"C1","note_es":"+ (that) + sujeto y verbo."},
 {"w":"I'll leave you with","es":"Les dejo con","ex":"I'll leave you with one simple idea: small changes matter.","pos":"start","register":"neutral","level":"C1","note_es":"+ sustantivo. Cierre eficaz de una presentación."},
 {"w":"It is evident from the above that","es":"De lo anterior se desprende que","ex":"It is evident from the above that reform is needed.","pos":"start","register":"formal","level":"C2","note_es":"Solo en textos académicos o informes."},
 {"w":"In the light of the above","es":"A la luz de lo anterior","ex":"In the light of the above, we recommend delaying the project.","pos":"start","register":"formal","level":"C2","note_es":"Introduce la recomendación final."}
 ]}
-]}
+]
+}

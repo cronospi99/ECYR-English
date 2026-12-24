@@ -1,21 +1,22 @@
-{"categories":[
+{
+"categories":[
 {"id":"addition","items":[
 {"w":"Plus","es":"Además / y encima","ex":"The flat is big and bright, plus it's near my office.","pos":"mid","register":"informal","level":"A2","note_es":"Informal y oral. Entre dos oraciones lleva coma delante; evítalo en textos académicos."},
 {"w":"On top of that","es":"Y encima / además","ex":"I missed the bus. On top of that, it started to rain.","pos":"start","register":"informal","level":"B1","note_es":"Muy usado para sumar problemas. Con sustantivo: 'on top of' + sustantivo/-ing."},
 {"w":"Apart from","es":"Además de / aparte de","ex":"Apart from teaching maths, Mr Okafor also coaches the football team.","pos":"both","register":"neutral","level":"B1","note_es":"+ sustantivo o -ing. También puede significar 'excepto', según el contexto."},
-{"w":"Not to mention","es":"Por no hablar de","ex":"The trip was exhausting, not to mention the cost of the flights.","pos":"mid","register":"neutral","level":"C1","note_es":"Coma delante. + sustantivo o -ing, nunca una oración con sujeto y verbo."},
-{"w":"What is more","es":"Es más / y lo que es más","ex":"The scheme saves money. What is more, it creates local jobs.","pos":"start","register":"formal","level":"C1","note_es":"Versión completa y formal de 'what's more'. Lleva coma."},
+{"w":"Not to mention","es":"Por no hablar de","ex":"The trip was exhausting, not to mention the cost of the flights.","pos":"mid","register":"neutral","level":"C1","note_es":"Coma delante. + sustantivo, adjetivo o -ing. Ante una oración: 'not to mention (the fact) that'."},
+{"w":"Together with","es":"Junto con","ex":"The head teacher, together with two parents, organised the school trip.","pos":"mid","register":"neutral","level":"B2","note_es":"+ sustantivo. Entre comas, el verbo concuerda con el primer sujeto."},
 {"w":"Coupled with","es":"Unido a / sumado a","ex":"High rents, coupled with low wages, are forcing young people to leave.","pos":"mid","register":"formal","level":"C2","note_es":"+ sustantivo. Entre comas, el verbo concuerda solo con el primer sujeto."}
 ]},
 {"id":"compare","items":[
-{"w":"Like this","es":"Así / de esta manera","ex":"Hold the racket like this, with your thumb along the handle.","pos":"mid","register":"neutral","level":"A1","note_es":"No digas 'like that way'; basta 'like this' o 'this way'."},
-{"w":"Different from","es":"Diferente de","ex":"Life in Tokyo is very different from life in my village.","pos":"mid","register":"neutral","level":"A2","note_es":"+ sustantivo o -ing. Error típico: 'different of'."},
+{"w":"As if","es":"Como si","ex":"She talks to her plants as if they could hear her.","pos":"mid","register":"neutral","level":"B2","note_es":"+ sujeto y verbo. El pasado indica que no es real."},
+{"w":"Different from","es":"Diferente de","ex":"Life in Tokyo is very different from life in my village.","pos":"mid","register":"neutral","level":"A2","note_es":"+ sustantivo o -ing. En británico también 'different to'. Error típico: 'different of'."},
 {"w":"By comparison","es":"En comparación","ex":"London is huge. By comparison, my home town feels tiny.","pos":"start","register":"neutral","level":"B2","note_es":"Va con coma y sin 'to'. Con 'to': 'compared to'."},
 {"w":"Much like","es":"Igual que / muy parecido a","ex":"Much like her mother, Priya cannot resist a good argument.","pos":"both","register":"neutral","level":"C1","note_es":"+ sustantivo o pronombre, no una oración."},
 {"w":"In much the same way","es":"De forma muy parecida","ex":"Children learn music in much the same way as they learn languages.","pos":"both","register":"formal","level":"C1","note_es":"Antes de oración se añade 'as': 'in much the same way as we do'."},
 {"w":"By the same token","es":"Por la misma razón / del mismo modo","ex":"Staff deserve respect; by the same token, they should respect customers.","pos":"both","register":"formal","level":"C2","note_es":"Aplica la misma lógica a otro caso. Va tras punto o punto y coma."},
 {"w":"Akin to","es":"Similar a / parecido a","ex":"For many fans, missing the final was akin to missing a wedding.","pos":"mid","register":"formal","level":"C2","note_es":"+ sustantivo o -ing. Suele ir después de 'be'."},
-{"w":"On a par with","es":"A la par de / al nivel de","ex":"The food at this café is on a par with any restaurant.","pos":"mid","register":"neutral","level":"C2","note_es":"+ sustantivo. No confundir con 'par for the course' (lo normal)."}
+{"w":"On a par with","es":"A la par de / al nivel de","ex":"This small café is on a par with the best restaurants in town.","pos":"mid","register":"neutral","level":"C2","note_es":"+ sustantivo. No confundir con 'par for the course' (lo normal)."}
 ]},
 {"id":"contrast","items":[
 {"w":"Though","es":"Aunque / sin embargo","ex":"The exam was long. I enjoyed it, though.","pos":"both","register":"neutral","level":"B1","note_es":"Al final de la oración significa 'sin embargo' y es muy oral. 'Although' no puede ir al final."},
@@ -24,7 +25,7 @@
 {"w":"Then again","es":"Aunque, pensándolo bien","ex":"I might take the job. Then again, the commute is awful.","pos":"start","register":"informal","level":"C1","note_es":"Introduce una duda sobre lo que acabas de decir."},
 {"w":"Conversely","es":"A la inversa","ex":"Hot air rises; conversely, cold air sinks towards the floor.","pos":"start","register":"formal","level":"C1","note_es":"Para la relación opuesta o invertida. Lleva coma detrás."},
 {"w":"Whilst","es":"Mientras que / aunque","ex":"Whilst we value your opinion, we cannot change the policy.","pos":"both","register":"formal","level":"C1","note_es":"Variante británica y formal de 'while'. + sujeto y verbo."},
-{"w":"Whereby","es":"Mediante el cual / por el que","ex":"They agreed a system whereby each neighbour waters the garden weekly.","pos":"mid","register":"formal","level":"C2","note_es":"= 'by which'. Describe cómo funciona un acuerdo o sistema."},
+{"w":"As opposed to","es":"A diferencia de / en vez de","ex":"This course lasts two years, as opposed to three at other colleges.","pos":"mid","register":"neutral","level":"C1","note_es":"+ sustantivo o -ing. Contrapone dos opciones o datos."},
 {"w":"Be that as it may","es":"Sea como fuere","ex":"He was very tired. Be that as it may, he was rude.","pos":"start","register":"formal","level":"C2","note_es":"Expresión fija: acepta el argumento, pero mantiene la objeción. Con coma."}
 ]},
 {"id":"emphasis","items":[
@@ -32,7 +33,8 @@
 {"w":"Let alone","es":"Y mucho menos","ex":"I can't boil an egg, let alone cook dinner for ten.","pos":"mid","register":"neutral","level":"C1","note_es":"Va después de una negación. + la misma forma verbal que la anterior."},
 {"w":"If anything","es":"Más bien / en todo caso","ex":"The test wasn't easier this year; if anything, it was harder.","pos":"start","register":"neutral","level":"C1","note_es":"Corrige lo anterior afirmando que la verdad es la contraria."},
 {"w":"All the more","es":"Tanto más / con más razón","ex":"He had no training, which makes his victory all the more impressive.","pos":"mid","register":"neutral","level":"C1","note_es":"+ adjetivo. Suele ir con 'make' o seguido de 'because'."},
-{"w":"Not least","es":"En especial / sin ir más lejos","ex":"Many people objected, not least the families living next door.","pos":"mid","register":"formal","level":"C2","note_es":"Destaca un ejemplo importante; no significa 'por último'."}
+{"w":"Not least","es":"En especial / sin ir más lejos","ex":"Many people objected, not least the families living next door.","pos":"mid","register":"formal","level":"C2","note_es":"Destaca un ejemplo importante; no significa 'por último'."},
+{"w":"Particularly when","es":"Sobre todo cuando","ex":"Cycling can be dangerous, particularly when the roads are icy.","pos":"mid","register":"neutral","level":"B2","note_es":"+ sujeto y verbo."}
 ]},
 {"id":"conclusion","items":[
 {"w":"In the final analysis","es":"A fin de cuentas","ex":"In the final analysis, the decision belongs to the voters.","pos":"start","register":"formal","level":"C2","note_es":"Lleva coma. Propio de ensayos y discursos."},
@@ -41,21 +43,20 @@
 ]},
 {"id":"example","items":[
 {"w":"Say","es":"Digamos / por ejemplo","ex":"Meet me early, say seven o'clock, before the shops open.","pos":"mid","register":"informal","level":"B2","note_es":"Entre comas, introduce una cifra o ejemplo aproximado."},
-{"w":"Particularly when","es":"Sobre todo cuando","ex":"Cycling can be dangerous, particularly when the roads are icy.","pos":"mid","register":"neutral","level":"B2","note_es":"+ sujeto y verbo."},
 {"w":"By way of example","es":"A modo de ejemplo","ex":"By way of example, consider how Denmark produces its wind energy.","pos":"start","register":"formal","level":"C2","note_es":"Con coma. Propio de textos académicos."},
-{"w":"Among others","es":"Entre otros","ex":"The festival invited poets from Ghana, Chile and Japan, among others.","pos":"mid","register":"neutral","level":"B2","note_es":"Va al final de la lista. Para personas también 'among other people'."}
+{"w":"Among others","es":"Entre otros","ex":"The festival invited poets from Ghana, Chile and Japan, among others.","pos":"mid","register":"neutral","level":"B2","note_es":"Va al final de la lista. Para cosas, también 'among other things'."}
 ]},
 {"id":"condition","items":[
 {"w":"Providing","es":"Siempre que","ex":"You can borrow my bike providing you bring it back tonight.","pos":"both","register":"neutral","level":"B2","note_es":"+ sujeto y verbo en presente, sin 'will'."},
 {"w":"Assuming","es":"Suponiendo que","ex":"Assuming the train is on time, we'll be home by six.","pos":"both","register":"neutral","level":"C1","note_es":"+ (that) + sujeto y verbo."},
 {"w":"Supposing","es":"Y si / supongamos que","ex":"Supposing you lost your passport abroad, what would you do?","pos":"start","register":"neutral","level":"C1","note_es":"+ sujeto y verbo; con pasado si es hipotético."},
 {"w":"Whether you like it or not","es":"Te guste o no","ex":"Whether you like it or not, the homework is due on Friday.","pos":"both","register":"informal","level":"B2","note_es":"Puede sonar brusco; úsalo con cuidado."},
-{"w":"As soon as possible","es":"Lo antes posible","ex":"If you feel worse, please see a doctor as soon as possible.","pos":"mid","register":"neutral","level":"A2","note_es":"Abreviado 'ASAP' en mensajes informales."},
 {"w":"Failing that","es":"Si eso no es posible","ex":"Try to email her today; failing that, phone her tomorrow morning.","pos":"start","register":"neutral","level":"C2","note_es":"Presenta un plan B. Lleva coma detrás."},
 {"w":"In the event of","es":"En caso de","ex":"In the event of fire, leave the building by the nearest exit.","pos":"both","register":"formal","level":"C1","note_es":"+ sustantivo. Con oración: 'in the event that' + sujeto y verbo."},
 {"w":"Should","es":"En caso de que","ex":"Should you have any questions, please contact our office.","pos":"start","register":"formal","level":"C1","note_es":"Inversión: 'Should you...' = 'If you...'. El verbo va en forma base."},
 {"w":"Were it not for","es":"De no ser por","ex":"Were it not for the volunteers, the library would have closed.","pos":"start","register":"formal","level":"C2","note_es":"+ sustantivo. Inversión formal de 'if it were not for'."},
-{"w":"So long as","es":"Con tal de que","ex":"I don't mind where we eat, so long as they serve rice.","pos":"mid","register":"informal","level":"B2","note_es":"+ presente, sin 'will'."}
+{"w":"So long as","es":"Con tal de que","ex":"I don't mind where we eat, so long as they serve rice.","pos":"mid","register":"informal","level":"B2","note_es":"+ presente, sin 'will'."},
+{"w":"In case of","es":"Por si hay / en caso de","ex":"Keep a torch by the bed in case of power cuts.","pos":"mid","register":"neutral","level":"B1","note_es":"+ sustantivo. Ante oración se usa 'in case' sin 'of'."}
 ]},
 {"id":"sequence","items":[
 {"w":"At first","es":"Al principio","ex":"At first I hated swimming, but now I love it.","pos":"start","register":"neutral","level":"A2","note_es":"Contrasta con lo que pasa después. No confundir con 'first' (en primer lugar)."},
@@ -74,19 +75,19 @@
 {"w":"On account of","es":"A causa de","ex":"The match was cancelled on account of the heavy snow.","pos":"mid","register":"formal","level":"C1","note_es":"+ sustantivo, no una oración."},
 {"w":"Inasmuch as","es":"En la medida en que / puesto que","ex":"He is responsible inasmuch as he signed the contract himself.","pos":"mid","register":"formal","level":"C2","note_es":"+ sujeto y verbo. Muy formal."},
 {"w":"In that","es":"En el sentido de que","ex":"The job is ideal in that I can work from home.","pos":"mid","register":"formal","level":"C2","note_es":"+ sujeto y verbo. Precisa en qué sentido algo es verdad."},
-{"w":"Out of","es":"Por (motivo)","ex":"I opened the mysterious box out of pure curiosity.","pos":"mid","register":"neutral","level":"B2","note_es":"+ sustantivo de sentimiento: out of fear, out of habit."}
+{"w":"Out of","es":"Por (motivo)","ex":"I opened the mysterious box out of pure curiosity.","pos":"mid","register":"neutral","level":"B2","note_es":"+ sustantivo de sentimiento: out of fear, out of habit."},
+{"w":"As a result of","es":"Como resultado de","ex":"Thousands lost their homes as a result of the floods.","pos":"both","register":"neutral","level":"B2","note_es":"+ sustantivo o -ing: introduce la causa. 'As a result' (sin 'of') introduce la consecuencia."}
 ]},
 {"id":"clarification","items":[
 {"w":"What I'm trying to say is","es":"Lo que intento decir es","ex":"What I'm trying to say is that we need more time.","pos":"start","register":"neutral","level":"B2","note_es":"+ (that) + sujeto y verbo."},
 {"w":"Just to be clear","es":"Para que quede claro","ex":"Just to be clear, are we meeting inside or outside?","pos":"start","register":"neutral","level":"B2","note_es":"Con coma. Sirve para confirmar antes de actuar."},
-{"w":"By which I mean","es":"Con lo cual quiero decir","ex":"He is careful with money, by which I mean extremely mean.","pos":"mid","register":"neutral","level":"C2","note_es":"Coma delante. Precisa o reinterpreta una palabra."}
+{"w":"By which I mean","es":"Con lo cual quiero decir","ex":"He is careful with money, by which I mean he never spends any.","pos":"mid","register":"neutral","level":"C2","note_es":"Coma delante. Precisa o reinterpreta una palabra."}
 ]},
 {"id":"result","items":[
 {"w":"Because of this","es":"Debido a esto","ex":"The bridge is closed. Because of this, traffic is terrible today.","pos":"start","register":"neutral","level":"B1","note_es":"Apunta a la idea anterior. Lleva coma."},
-{"w":"As a result of","es":"Como resultado de","ex":"Thousands lost their homes as a result of the floods.","pos":"both","register":"neutral","level":"B2","note_es":"+ sustantivo o -ing. Sin 'of' se usa como conector entre oraciones."},
 {"w":"So much so that","es":"Tanto es así que","ex":"She loved Lisbon, so much so that she moved there.","pos":"mid","register":"neutral","level":"C1","note_es":"+ sujeto y verbo. Coma delante."},
 {"w":"Thereby","es":"De ese modo","ex":"The factory installed solar panels, thereby cutting its energy bills.","pos":"mid","register":"formal","level":"C2","note_es":"+ -ing. No va seguido de sujeto y verbo."},
-{"w":"With the result that","es":"Con el resultado de que","ex":"Two flights were cancelled, with the result that hundreds slept there.","pos":"mid","register":"formal","level":"C1","note_es":"+ sujeto y verbo."},
+{"w":"With the result that","es":"Con el resultado de que","ex":"Two flights were cancelled, with the result that hundreds slept at the airport.","pos":"mid","register":"formal","level":"C1","note_es":"+ sujeto y verbo."},
 {"w":"For this very reason","es":"Precisamente por esto","ex":"Children copy adults; for this very reason, we must behave well.","pos":"start","register":"formal","level":"C1","note_es":"'Very' da énfasis. Tras punto o punto y coma."}
 ]},
 {"id":"time","items":[
@@ -95,9 +96,10 @@
 {"w":"Just then","es":"Justo entonces","ex":"I was about to give up; just then, the phone rang.","pos":"both","register":"neutral","level":"B1","note_es":"Se usa en relatos en pasado. No confundir con 'just now' (hace un momento)."},
 {"w":"In the meantime","es":"Mientras tanto","ex":"Dinner will be ready at eight; in the meantime, have some bread.","pos":"start","register":"neutral","level":"B2","note_es":"Con coma. No va seguido de 'that'."},
 {"w":"The moment","es":"En cuanto","ex":"I'll text you the moment the results are published.","pos":"mid","register":"neutral","level":"B2","note_es":"+ sujeto y verbo en presente, sin 'will'."},
-{"w":"Every time","es":"Cada vez que","ex":"Every time I visit my aunt, she bakes a cake.","pos":"both","register":"neutral","level":"A2","note_es":"+ sujeto y verbo, sin 'that'."},
+{"w":"Every time","es":"Cada vez que","ex":"Every time I visit my aunt, she bakes a cake.","pos":"both","register":"neutral","level":"A2","note_es":"+ sujeto y verbo, normalmente sin 'that'."},
 {"w":"From then on","es":"Desde entonces","ex":"He broke his leg in May; from then on, he drove carefully.","pos":"both","register":"neutral","level":"B2","note_es":"Se usa en narraciones en pasado."},
-{"w":"Up until then","es":"Hasta ese momento","ex":"Up until then, she had never travelled outside Peru.","pos":"both","register":"neutral","level":"C1","note_es":"Suele ir con past perfect."}
+{"w":"Up until then","es":"Hasta ese momento","ex":"Up until then, she had never travelled outside Peru.","pos":"both","register":"neutral","level":"C1","note_es":"Suele ir con past perfect."},
+{"w":"As soon as possible","es":"Lo antes posible","ex":"If you feel worse, please see a doctor as soon as possible.","pos":"mid","register":"neutral","level":"A2","note_es":"Abreviado 'ASAP' en mensajes informales."}
 ]},
 {"id":"restatement","items":[
 {"w":"Basically","es":"Básicamente / o sea","ex":"Basically, we have no money left until Friday.","pos":"start","register":"informal","level":"B1","note_es":"Muy oral; no abuses en textos escritos."},
@@ -110,4 +112,5 @@
 {"w":"Would rather","es":"Preferiría","ex":"I would rather walk than wait for the next bus.","pos":"mid","register":"neutral","level":"B1","note_es":"+ infinitivo sin 'to': 'I'd rather go'."},
 {"w":"Failing which","es":"De lo contrario","ex":"Payment must arrive by Monday, failing which the booking will be cancelled.","pos":"mid","register":"formal","level":"C2","note_es":"Lenguaje legal o administrativo. Coma delante."}
 ]}
-]}
+]
+}
