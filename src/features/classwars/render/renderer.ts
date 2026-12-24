@@ -147,7 +147,10 @@ export class Renderer {
     const vx0 = this.cam.x - this.w / 2 / z - 40, vy0 = this.cam.y - this.h / 2 / z - 40;
     const vx1 = this.cam.x + this.w / 2 / z + 40, vy1 = this.cam.y + this.h / 2 / z + 40;
     const S = this.S;
-    if (this.stage) { this.stage.draw(g, S, vx0, vx1, vy0, vy1, this.clock); this.stage.paint(g, src.vis, vx0, vx1, vy0, vy1); }
+    if (this.stage) { this.stage.draw(g, S, vx0, vx1, vy0, vy1, this.clock); this.stage.paint(g, src.vis, vx0, vx1, vy0, vy1);
+      // Splash Recess: the ground goes on under the level (room for the buttons on screen)
+      if (src.map.tiles && vy1 > src.map.h) { g.fillStyle = '#cdc7e4'; g.fillRect(vx0, src.map.h - 1, vx1 - vx0, 260); g.fillStyle = '#1b2350'; g.fillRect(vx0, src.map.h - 1, vx1 - vx0, 4); }
+    }
     else this.drawGround(vx0, vy0, vx1, vy1, S);
     if (this.paintLayer) {
       this.paintLayer.sync(src.vis);
@@ -345,7 +348,7 @@ export class Renderer {
     const m = open ? 260 : kb ? 0 : 60; // the knockback stage shows some sky around it
     if (hw * 2 < MW + m * 2) this.cam.x = clamp(this.cam.x, hw - m, MW - hw + m);
     else this.cam.x = MW / 2;
-    if (hh * 2 < MH + m * 2) this.cam.y = clamp(this.cam.y, hh - m, MH - hh + (open ? 40 : this.map?.tower ? 170 : m));
+    if (hh * 2 < MH + m * 2) this.cam.y = clamp(this.cam.y, hh - m, MH - hh + (open ? 40 : this.map?.tower ? 170 : this.map?.tiles ? 90 : m));
     else this.cam.y = MH / 2;
   }
 
