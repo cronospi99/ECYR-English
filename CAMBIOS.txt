@@ -8,6 +8,86 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — CLASS WARS: ESCENARIOS DE ACADEMIA Y MAPAS SEGÚN EL GRUPO
+======================================================================
+
+Sin pasos en Supabase.
+
+  • Los tres modos ahora pasan en una academia de idiomas: recepción,
+    salones con sillas de brazo rojo, murales, sala de lectura, cine y
+    terraza, dibujados a mano para el juego e inspirados en las sedes de
+    Smart. Siguen los portales, los árboles y las cajas.
+  • No se usa ninguna foto, ninguna persona real ni el logo.
+  • El mapa crece con el grupo: 6 personas ya no se pierden en un mapa
+    hecho para 40, y 40 ya no van apretadas.
+  • Sky Detention: nadie aparece sobre el vacío.
+
+
+======================================================================
+DICIEMBRE 2026 — CLASS WARS: REGLAS JUSTAS Y ENERGÍA QUE SE GANA RESPONDIENDO
+======================================================================
+
+Sin pasos en Supabase.
+
+  • Energía: solo se gana respondiendo bien. Cada acierto da 1.500 y el
+    docente lo cambia al crear la partida (de 500 a 5.000). Cada paso
+    gasta 10 y los disparos gastan más, así que correr sin parar agota un
+    acierto en unos 20 segundos.
+  • Llaves: cada caja sorpresa pide una llave. Se empieza con 3 y cada
+    acierto da 2 (máximo 8). Ninguna caja suma ni quita más de 150
+    diamantes (la mejora «Diamantes por caja» sube ese tope).
+  • Adivinar ya no conviene: al fallar se ve la respuesta correcta 3
+    segundos (7 si se tocó sin leer o van tres fallos seguidos) y la
+    pregunta vuelve a salir más tarde con las opciones en otro orden.
+  • Carrera: cada acierto suma 50 diamantes y las cajas y los noqueos solo
+    cubren la mitad de la meta. Nadie gana sin responder.
+  • Knockback ahora se llama Sky Detention: 100 puntos por cada rival que
+    sacas y 50 por cada acierto. Que te saquen no quita puntos. Sus cajas
+    dan herramientas, no diamantes.
+  • Color Clash ahora se llama Splash Recess: si los equipos quedan
+    empatados hay 30 segundos extra; si siguen igual, gana el que tenga
+    más respuestas correctas, y si no, se anuncia empate.
+  • Arreglado: un empate se anunciaba como victoria; quien se reconectaba
+    mientras respondía perdía el escudo; un celular bloqueado se quedaba
+    quieto en el aire al recibir un golpe.
+  • Prueba nueva con partidas simuladas: npm run test:classwars.
+
+
+DICIEMBRE 2026 — IMPOSTOR (VIDEOJUEGO): MAPAS NUEVOS Y MISIONES POR UNIDAD
+======================================================================
+
+Sin pasos en Supabase. El modo clásico no cambia y el relay tampoco.
+
+  • Tres mapas para elegir en la sala: el campus (23 lugares al aire libre
+    y en edificios, con jardín de setos y un canal con puentes), el
+    aeropuerto (16 lugares y bandas transportadoras que te llevan) y la
+    academia de siempre, un 30 % más amplia.
+  • El docente elige nivel (A1 a C2) y las unidades que quiere practicar.
+    Las misiones salen de esas lecciones: arreglar el error, armar la
+    frase, decidir si está bien, ordenar un diálogo, unir significados,
+    completar, deletrear, escuchar y la prueba de la unidad. También puede
+    mezclarlas con las misiones generales, que siguen todas.
+  • Entregas: se recoge un objeto y una pista en inglés dice a qué sala
+    llevarlo, sin nombrarla.
+  • Al final, «Para repasar en clase» muestra qué lecciones costaron más
+    en el primer intento.
+  • Juego: camino de puntos hasta la misión que sigues, plano que se toca,
+    palanca que acompaña el dedo, tablero de asistencia, lluvia de
+    notificaciones y cierre de salas para el adicto al celular, reuniones
+    que dicen dónde apareció el cuerpo, tu recorrido como coartada y
+    «Listo para votar». Quien entra en el primer minuto y medio juega.
+  • Rendimiento: el celular dibuja en un solo lienzo con el mapa ya
+    pintado por partes, y baja la calidad solo si el teléfono es lento.
+  • Arreglos: si alguien se desconecta, la clase igual puede ganar por
+    misiones; si gana la alarma, la pantalla final lo dice; las preguntas
+    ya no se repiten dentro de una misión; la pausa entre eliminaciones
+    se ajusta al número de jugadores.
+  • Las preguntas de unidad se generan del contenido de los libros con
+    npm run impostor:units (no cambia el contenido). Prueba nueva:
+    npm run test:impostor.
+
+
+======================================================================
 DICIEMBRE 2026 — TUTORIALES: RITMO MÁS ÁGIL Y AVA MÁS DINÁMICA
 ======================================================================
 

@@ -4,12 +4,13 @@
    10 Hz snapshot. */
 import {
   BASE_SPEED, BOX_COOLDOWN_MS, BURROW_COOLDOWN, COMBAT_LOCK_MS, FLAG, FX_FLAG, HEAL_ON_CORRECT, KO_LOSS, MAX_HP, MAX_SHIELD,
-  KB_SPEED, PAINT_CELL, PAINT_R, PLAYER_R, SHIELD_REGEN, SHIELD_REGEN_DELAY, SPAWN_INVULN_MS, SPLAT_R, START_ENERGY, STEP_COST, TICK_MS,
+  KB_SPEED, PAINT_CELL, PAINT_R, PLAYER_R, SHIELD_REGEN, SHIELD_REGEN_DELAY, SPAWN_INVULN_MS, SPLAT_R, START_ENERGY, TICK_MS,
+  ANSWER_ENERGY, BOX_CAP, KB_ANSWER, KB_LAUNCH, KEYS_MAX, KEYS_PER_ANSWER, KEYS_START, OVERTIME_MS, RACE_ANSWER, RACE_LOOT, stepCost, wrongPause,
   BOT_LEVELS, MAX_EXTRA_JUMPS, PED_MS, TILE, aimToByte, respawnMs, sideView, type Fx, type Game,
 } from './constants';
-import { BLASTER, BOX_EFFECTS, CHAR_IDS, DIA_OUTCOMES, INF, PIXEL, PIXEL_PJ, PJ, blasterTier, POWERS, UPGRADES, WEAPONS, answerGain, energyMul, freshUps, upValue, upsToArr, type UpKey, type Ups } from './defs';
+import { BLASTER, BOX_EFFECTS, CHAR_IDS, DIA_OUTCOMES, INF, PIXEL, PIXEL_PJ, PJ, blasterTier, POWERS, UPGRADES, WEAPONS, answerGain, energyMul, freshUps, scaled, upCost, upValue, upsToArr, type UpKey, type Ups } from './defs';
 import { freeSpot, generateMap, hitsWall, moveCircle, paintCols, paintMask, paintRows, resolve, type GameMap } from './map';
-import { kbStep, newBody, outOfStage, standOn, type Body } from './kb';
+import { kbStep, newBody, onGround, outOfStage, standOn, type Body } from './kb';
 
 export type Ev = (string | number)[];
 
@@ -55,6 +56,12 @@ export interface SimPlayer {
   jumps: number;
   /** The weapon a box gadget returns to; knockback: pixel blaster tier (0–4) and reload end (0 = not reloading). */
   main: number; lvl: number; reloadAt: number;
+  /** Keys for mystery boxes; Race: diamonds that did not come from answers. */
+  keys: number; loot: number; keyHintAt: number;
+  /** Questions: when the current one came up, wrong answers in a row, no answers accepted until. */
+  qAt: number; misses: number; ansLock: number;
+  /** Side view: a phone that went quiet in mid-air keeps falling here until it reports again. */
+  ghost: Body | null; ghostAt: number; pedUntil: number;
   /* bot brain scratch */
   brain?: Record<string, number>;
 }
@@ -67,6 +74,10 @@ interface Strike { x: number; y: number; r: number; at: number; dmg: number; kb:
 
 export interface SimSettings {
   durationMs: number; goal: number; portals?: number; startEnergy?: number;
+  /** Energy a correct answer gives (before upgrades). */
+  answerEnergy?: number;
+  /** Map size step (mapSize). */
+  size?: number;
   game?: Game;
   /** Color Clash: number of teams (2–4). */
   teams?: number;
@@ -76,6 +87,9 @@ export interface SimSettings {
 
 /** Color Clash team bases: one portal per team, in opposite corners. */
 const TEAM_BASE = [0, 5, 2, 3];
+
+/** How long a launched phone has to confirm the launch before the host flies it. */
+const GHOST_WAIT = 350;
 
 export class Sim {
   map: GameMap;
@@ -103,12 +117,17 @@ export class Sim {
   private paintDirty = new Map<number, number>();
   private teamsSent = '';
   winnerTeam = -1;
+  /** The clock was extended because the leading teams were level. */
+  overtime = false;
+  /** Energy per correct answer in this match. */
+  per: number;
 
   constructor(seed: number, settings: SimSettings) {
     this.game = settings.game ?? 'arena';
     this.teams = this.game === 'paint' ? Math.max(2, Math.min(4, settings.teams ?? 2)) : 0;
-    this.map = generateMap(seed, settings.portals, this.game);
+    this.map = generateMap(seed, settings.portals, this.game, settings.size);
     this.settings = settings;
+    this.per = settings.answerEnergy ?? ANSWER_ENERGY;
     if (this.game === 'paint') {
       this.paintable = paintMask(this.map);
       this.paint = new Uint8Array(this.paintable.length);
@@ -141,6 +160,7 @@ export class Sim {
     const b = team >= 0 ? this.base(team) : this.map.burrows[idx % this.map.burrows.length];
     const p: SimPlayer = {
       idx, ...o, connected: true, team, pct: 0, body: null, jumpQ: false, downQ: false, lastHitAt: -1e9, jumps: 0, main: 0, lvl: 0, reloadAt: 0,
+      keys: KEYS_START, loot: 0, keyHintAt: -1e9, qAt: 0, misses: 0, ansLock: 0, ghost: null, ghostAt: 0, pedUntil: 0,
       x: b.x, y: b.y + 60, px: b.x, py: b.y + 60, wvx: 0, wvy: 0, vx: 0, vy: 0, tx: b.x, ty: b.y + 60, hasT: false, lastAcceptT: 0,
       mx: 0, my: 0, aim: Math.PI / 2, ad: 200,
       hp: MAX_HP, sh: MAX_SHIELD, dia: 0, en: this.settings.startEnergy ?? START_ENERGY, alive: true, respawnAt: 0,
@@ -248,7 +268,7 @@ export class Sim {
       // Walking spends energy (knockback and jumps do not).
       const walked = Math.hypot(nx - p.x, ny - p.y);
       if (walked > 0.2) {
-        this.spend(p, walked * STEP_COST);
+        this.spend(p, walked * stepCost(false));
         if (p.en <= 0) { nx = p.x; ny = p.y; } // ran dry: this step does not happen (the phone was pinned here)
       }
       if (Math.abs(p.vx) + Math.abs(p.vy) > 1) {
@@ -292,13 +312,15 @@ export class Sim {
         if (g.lock === p.idx && now < g.lockUntil) continue;
         const d2 = (g.x - p.x) ** 2 + (g.y - p.y) ** 2;
         if (d2 < (magnet ? 230 * 230 : 40 * 40)) {
-          p.dia += g.v;
           this.gems.delete(g.id);
-          this.ev(['gc', g.id, p.idx, g.v]);
+          this.ev(['gc', g.id, p.idx, this.addLoot(p, g.v)]);
         }
       }
       for (const b of this.boxes.values()) {
-        if (now >= b.readyAt && (b.x - p.x) ** 2 + (b.y - p.y) ** 2 < 42 * 42) this.openBox(p, b);
+        if (now >= b.readyAt && (b.x - p.x) ** 2 + (b.y - p.y) ** 2 < 42 * 42) {
+          if (p.keys > 0) this.openBox(p, b);
+          else if (now > p.keyHintAt) { p.keyHintAt = now + 2500; this.ev(['nk', p.idx]); }
+        }
       }
     }
 
@@ -326,8 +348,44 @@ export class Sim {
       const w = this.players.find((p) => p.dia >= this.settings.goal);
       if (w) { this.winner = w.idx; this.ended = true; }
     }
-    if (now >= this.settings.durationMs) this.ended = true;
-    if (this.ended && this.teams) this.winnerTeam = this.teamCells.indexOf(Math.max(...this.teamCells));
+    if (now >= this.settings.durationMs) this.timeUp();
+    if (this.ended && this.teams) this.winnerTeam = this.leadingTeam();
+  }
+
+  /** The clock ran out: level teams get one overtime, otherwise the match is over. */
+  private timeUp() {
+    if (this.teams && !this.overtime) {
+      const top = Math.max(...this.teamCells);
+      if (this.teamCells.filter((c) => c === top).length > 1) {
+        this.overtime = true;
+        this.settings.durationMs += OVERTIME_MS;
+        this.ev(['ot', OVERTIME_MS], true);
+        return;
+      }
+    }
+    this.ended = true;
+  }
+
+  /** The winning team: most cells, then most correct answers; −1 = a real draw. */
+  leadingTeam() {
+    const right = this.teamCells.map((_, t) => this.players.reduce((s, p) => s + (p.team === t ? p.correct : 0), 0));
+    const order = this.teamCells.map((_, t) => t).sort((a, b) => this.teamCells[b] - this.teamCells[a] || right[b] - right[a]);
+    const [a, b] = order;
+    return b !== undefined && this.teamCells[a] === this.teamCells[b] && right[a] === right[b] ? -1 : a;
+  }
+
+  /** Diamonds from boxes, gems and knock-outs. In a Race they only cover part of the goal. */
+  addLoot(p: SimPlayer, v: number) {
+    if (this.settings.goal > 0) {
+      v = Math.max(0, Math.min(v, Math.floor(this.settings.goal * RACE_LOOT) - p.loot));
+      p.loot += v;
+    }
+    p.dia += v;
+    return v;
+  }
+  loseDia(p: SimPlayer, v: number) {
+    p.dia -= v;
+    p.loot = Math.max(0, p.loot - v);
   }
 
   /** Knockback movement: phones report their own physics, bots run it here. Off the stage = out. */
@@ -340,10 +398,18 @@ export class Sim {
       b.airMax = 1 + p.jumps;
       kbStep(this.map, b, Math.max(-1, Math.min(1, p.mx)), jump, down, mul, dt);
       p.x = b.x; p.y = b.y;
-    } else if (p.hasT) { p.x = p.tx; p.y = p.ty; }
+    } else {
+      // A phone that was launched, or that went quiet in mid-air, and does not report back (locked
+      // screen, lost signal): the host keeps its body falling until the phone answers again.
+      if (!p.ghost && p.hasT && this.now > p.pedUntil && this.now - p.lastAcceptT > 1500 && !onGround(this.map, p.x, p.y)) { p.ghost = newBody(p.x, p.y); p.ghostAt = 0; }
+      if (p.ghost && this.now >= p.ghostAt) {
+        kbStep(this.map, p.ghost, 0, false, false, 1, dt);
+        p.x = p.tx = p.ghost.x; p.y = p.ty = p.ghost.y;
+      } else if (p.hasT) { p.x = p.tx; p.y = p.ty; }
+    }
     // walking spends energy (flying from a hit does not)
     const walked = Math.min(Math.abs(p.x - ox), KB_SPEED * mul * dt * 1.2);
-    if (walked > 0.2) this.spend(p, walked * STEP_COST);
+    if (walked > 0.2 && !p.ghost) this.spend(p, walked * stepCost(true));
     if (this.game === 'kb' ? outOfStage(this.map, p.x, p.y) : p.y > this.map.h + 200 || p.y < -400) {
       const by = this.now - p.lastHitAt < 7000 ? this.players[p.lastHitBy] : undefined;
       this.ko(p, by);
@@ -632,6 +698,11 @@ export class Sim {
     if (kbx || kby) {
       if (q.body) { q.body.vx += kbx; q.body.vy = Math.min(q.body.vy, 0) + kby; q.body.ground = false; }
       else if (!this.side) { q.vx += kbx; q.vy += kby; }
+      else {
+        q.ghost ??= newBody(q.x, q.y);
+        q.ghost.vx += kbx; q.ghost.vy = Math.min(q.ghost.vy, 0) + kby;
+        q.ghostAt = this.now + GHOST_WAIT;
+      }
       q.fv++;
       this.ev(['kb', q.idx, Math.round(kbx), Math.round(kby), q.fv], true);
     }
@@ -657,16 +728,14 @@ export class Sim {
     q.pendingShot = false;
     if (q.weapon !== q.main || q.main === PIXEL) { q.weapon = q.main; q.ammo = q.main === PIXEL ? blasterTier(q.lvl).mag : INF; q.weaponUntil = 0; q.reloadAt = 0; }
     const keep = upValue('ins', q.ups.ins) / 100;
-    // Color Clash: diamonds are your paint points, a KO does not take them.
-    const lost = this.paint ? 0 : Math.floor(q.dia * KO_LOSS * (1 - keep));
-    q.dia -= lost;
+    // Side-view modes: your number is what you painted or whom you launched, a KO does not take it.
+    const lost = this.side ? 0 : Math.floor(q.dia * KO_LOSS * (1 - keep));
+    if (lost) this.loseDia(q, lost);
+    q.ghost = null;
     if (killer && killer !== q) killer.kos++;
     this.ev(['ko', q.idx, killer ? killer.idx : -1, lost], true);
-    if (lost > 0) {
-      // Knockback: whoever launched you takes them (+ a bonus); on the lawn they spill as gems.
-      if (this.game === 'kb') { if (killer && killer !== q) { killer.dia += lost + 25; this.ev(['gc', 0, killer.idx, lost + 25]); } }
-      else this.burstGems(q.x, q.y, lost, q.idx, 900);
-    } else if (this.game === 'kb' && killer && killer !== q) { killer.dia += 25; this.ev(['gc', 0, killer.idx, 25]); }
+    if (lost > 0) this.burstGems(q.x, q.y, lost, q.idx, 900); // they spill as gems anyone can grab
+    if (this.game === 'kb' && killer && killer !== q) { killer.dia += KB_LAUNCH; this.ev(['gc', 0, killer.idx, KB_LAUNCH]); }
   }
 
   respawn(p: SimPlayer) {
@@ -686,6 +755,8 @@ export class Sim {
     if (p.body) { p.body.x = p.x; p.body.y = p.y; p.body.vx = p.body.vy = 0; if (kind === 'spawn' && this.game === 'kb') standOn(p.body, PED_MS / 1000); }
     p.vx = p.vy = 0;
     p.tx = p.x; p.ty = p.y; p.hasT = false;
+    p.ghost = null;
+    if (kind === 'spawn') p.pedUntil = this.now + PED_MS + 500;
     p.fv++;
     this.ev(['tp', p.idx, Math.round(p.x), Math.round(p.y), p.fv, kind, Math.round(fx), Math.round(fy), extra], true);
   }
@@ -723,7 +794,7 @@ export class Sim {
   setupBoxes(count: number) {
     const spots = [...this.boxes.values()];
     if (this.game === 'kb') count = Math.min(count, Math.round(this.map.plats.length * 2.5));
-    if (this.map.tiles) count = Math.min(count, 18);
+    if (this.map.tiles) count = Math.min(count, [10, 14, 18, 24][this.map.size] ?? 18);
     for (let tries = 0; this.boxes.size < count && tries < count * 40; tries++) {
       const [x, y] = this.side ? this.ledgeSpot() : freeSpot(this.map, this.rand, 110);
       const gap = tries < count * 25 ? 190 : 120;
@@ -752,6 +823,7 @@ export class Sim {
   openBox(p: SimPlayer, b: Box) {
     b.readyAt = this.now + BOX_COOLDOWN_MS;
     p.boxes++;
+    p.keys--;
     if (this.paint) {
       // Color Clash: every box is a paint bomb, and half of them also hold an item.
       // …and a spring: one more jump in the air (stacks)
@@ -761,14 +833,16 @@ export class Sim {
       this.boxItem(p, b, -1, n);
       return;
     }
-    // 1) Diamonds: every box adds, multiplies or cuts them.
+    if (this.game === 'kb') { this.boxItem(p, b, -2, 0); return; } // Knockback: boxes are tools, points come from launches
+    // 1) Diamonds: every box adds, multiplies or cuts them, up to BOX_CAP.
     const oi = this.pick(DIA_OUTCOMES);
     const o = DIA_OUTCOMES[oi];
     let dia: number;
-    if (o.kind === 'add') dia = Math.round(o.v * upValue('box', p.ups.box));
-    else if (o.kind === 'mul') dia = Math.round(p.dia * (o.v - 1));
-    else dia = -Math.floor(p.dia * (o.v / 100) * (1 - upValue('ins', p.ups.ins) / 100));
-    p.dia += dia;
+    const more = upValue('box', p.ups.box); // the "Box Diamonds" upgrade also raises the cap
+    if (o.kind === 'add') dia = Math.round(o.v * more);
+    else if (o.kind === 'mul') dia = Math.min(Math.round(BOX_CAP * more), Math.round(p.dia * (o.v - 1)));
+    else dia = -Math.min(BOX_CAP, Math.floor(p.dia * (o.v / 100) * (1 - upValue('ins', p.ups.ins) / 100)));
+    if (dia >= 0) dia = this.addLoot(p, dia); else this.loseDia(p, -dia);
     if (dia < 0) {
       // what you lose spills out as gems anyone can grab (you can pick them back after 1.5 s)
       this.burstGems(p.x, p.y, -dia, p.idx, 1500);
@@ -777,11 +851,12 @@ export class Sim {
     this.boxItem(p, b, oi, dia);
   }
 
-  /** Half of the boxes also hold an item; then tell everyone what came out. */
+  /** Half of the boxes also hold an item (all of them in Knockback); then tell everyone what came out. */
   private boxItem(p: SimPlayer, b: Box, oi: number, dia: number) {
     let ei = -1, param = 0;
-    if (this.rand() < 0.5) {
-      do ei = this.pick(BOX_EFFECTS); while (this.game === 'kb' && BOX_EFFECTS[ei].id === 'gadget'); // knockback: one weapon only
+    if (this.game === 'kb' || this.rand() < 0.5) {
+      // Knockback has one weapon only; and there are no loose diamonds to attract in the side-view modes
+      do ei = this.pick(BOX_EFFECTS); while ((this.game === 'kb' && BOX_EFFECTS[ei].id === 'gadget') || (this.side && BOX_EFFECTS[ei].id === 'magnet'));
       switch (BOX_EFFECTS[ei].id) {
         case 'gadget': {
           const options = [1, 2, 3, 4, 5, 6].filter((w) => w !== p.weapon);
@@ -803,8 +878,8 @@ export class Sim {
           this.ev(['cs', p.idx, param]);
           break;
         }
-        case 'healer': this.give(p, 'regen', 15000); break;
-        case 'shield': p.sh = MAX_SHIELD + 50; break;
+        case 'healer': if (this.game === 'kb') p.pct = Math.max(0, p.pct - 60); else this.give(p, 'regen', 15000); break;
+        case 'shield': if (this.game === 'kb') this.give(p, 'barrier', 6000); else p.sh = MAX_SHIELD + 50; break;
         case 'speed': this.give(p, 'speed', 12000); break;
         case 'magnet': this.give(p, 'magnet', 15000); break;
         case 'happy': this.give(p, 'genius', 30000); break;
@@ -1028,10 +1103,19 @@ export class Sim {
   }
 
   /* ------------------------------------------------------- answers + shop */
-  answer(p: SimPlayer, correct: boolean) {
+  /** An answer. False = not taken: the player is still reading the correction of the last one. */
+  answer(p: SimPlayer, correct: boolean): boolean {
+    const now = this.now;
+    if (now < p.ansLock) return false;
+    const took = now - p.qAt + 250; // network slack in the player's favour
     if (correct) {
-      const gain = answerGain(p.ups, p.streak, this.has(p, 'genius'));
+      const gain = answerGain(p.ups, p.streak, this.has(p, 'genius'), this.per);
       p.en += gain;
+      p.misses = 0;
+      p.qAt = now + 700;
+      p.keys = Math.min(KEYS_MAX, p.keys + KEYS_PER_ANSWER);
+      if (this.settings.goal > 0) p.dia += RACE_ANSWER;
+      else if (this.game === 'kb') p.dia += KB_ANSWER;
       p.streak++;
       p.bestStreak = Math.max(p.bestStreak, p.streak);
       p.correct++;
@@ -1040,18 +1124,23 @@ export class Sim {
     } else {
       p.streak = 0;
       p.wrong++;
+      const pause = wrongPause(took, ++p.misses);
+      p.ansLock = now + pause - 700;
+      p.qAt = now + pause;
       this.ev(['an', p.idx, 0, 0]);
     }
+    return true;
   }
 
   /** Knockback: upgrade the pixel blaster to its next tier with energy (refills the magazine). */
   upgradeBlaster(p: SimPlayer): boolean {
     const next = BLASTER[p.lvl + 1];
-    if (this.game !== 'kb' || !next || !p.alive || p.en < next.cost) return false;
-    p.en -= next.cost;
+    const cost = next ? scaled(next.cost, this.per) : 0;
+    if (this.game !== 'kb' || !next || !p.alive || p.en < cost) return false;
+    p.en -= cost;
     p.lvl++;
     this.setWeapon(p, PIXEL, true);
-    this.ev(['wb', p.idx, p.lvl, next.cost]);
+    this.ev(['wb', p.idx, p.lvl, cost]);
     return true;
   }
 
@@ -1060,7 +1149,7 @@ export class Sim {
     if (!u) return false;
     const next = p.ups[k] + 1;
     if (next >= u.values.length) return false;
-    const cost = u.costs[next];
+    const cost = upCost(k, next, this.per);
     if (p.en < cost) return false;
     p.en -= cost;
     const oldMax = this.maxHp(p);
@@ -1073,6 +1162,7 @@ export class Sim {
   setQuiz(p: SimPlayer, on: boolean) {
     if (p.inQuiz === on) return;
     p.inQuiz = on;
+    if (on) p.qAt = Math.max(this.now, p.ansLock);
     if (on) { p.attackHeld = false; p.pendingShot = false; p.hasT = false; p.mx = p.my = 0; }
   }
 
@@ -1081,7 +1171,7 @@ export class Sim {
   snapshot() {
     const p = this.players.map((q) => [
       q.idx, Math.round(q.x), Math.round(q.y), aimToByte(q.aim), Math.ceil(q.hp), Math.ceil(q.sh), q.dia, this.flags(q),
-      this.lookChar(q), q.weapon, q.ammo, this.maxHp(q), q.borrowed, q.bCharges, Math.ceil(q.en), q.team, Math.round(q.pct), q.jumps, q.lvl,
+      this.lookChar(q), q.weapon, q.ammo, this.maxHp(q), q.borrowed, q.bCharges, Math.ceil(q.en), q.team, Math.round(q.pct), q.jumps, q.lvl, q.keys,
     ]);
     return { t: Math.round(this.now), p, r: Math.round(this.remainingMs) };
   }

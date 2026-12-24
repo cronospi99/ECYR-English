@@ -3,7 +3,7 @@
 import { BOX_COOLDOWN_MS, FLAG, PED_MS, TEAM_COLORS, TEAM_DARK, TILE, WORLD_H, WORLD_W, clamp, lerp, sideView } from '../game/constants';
 import { onGround } from '../game/kb';
 import { PaintLayer, Stage, pedestal } from './stage';
-import { BLASTER, CHAR_IDS, DIA_OUTCOMES, PIXEL, POWERS, UPGRADES, WEAPONS, PJ_LOOK, blasterTier, isPixelPj, outcomeColor, outcomeLabel } from '../game/defs';
+import { BLASTER, BOX_EFFECTS, CHAR_IDS, DIA_OUTCOMES, PIXEL, POWERS, UPGRADES, WEAPONS, PJ_LOOK, blasterTier, isPixelPj, outcomeColor, outcomeLabel } from '../game/defs';
 import { num, t as tr, tx, type Tx } from '../i18n';
 import type { IconKey } from '../game/icons';
 import { inBush, PROP_INFO, type GameMap, type Prop } from '../game/map';
@@ -189,8 +189,8 @@ export class Renderer {
     type D = { y: number; k: 0 | 1 | 2; p?: Prop; b?: { x: number; y: number; born: number; id: number; readyAt: number }; r?: RP };
     const list: D[] = [];
     for (const p of this.tall) {
-      if (p.x < vx0 - 80 || p.x > vx1 + 80 || p.y < vy0 - 20 || p.y > vy1 + 180) continue;
-      list.push({ y: p.y, k: 0, p });
+      if (p.x < vx0 - 170 || p.x > vx1 + 170 || p.y < vy0 - 20 || p.y > vy1 + 180) continue;
+      list.push({ y: p.k === 'facade' ? -1e6 : p.y, k: 0, p });
     }
     for (const b of vis.boxes.values()) if (b.x > vx0 && b.x < vx1 && b.y > vy0 && b.y < vy1 + 80) list.push({ y: b.y, k: 1, b });
     for (const p of players) {
@@ -343,8 +343,8 @@ export class Renderer {
     gr.setScale(S);
     this.chunkBudget = 8;
     const g = this.g;
-    for (let cy = Math.max(0, Math.floor(y0 / CHUNK)); cy <= Math.min(Math.floor(WORLD_H / CHUNK), Math.floor(y1 / CHUNK)); cy++)
-      for (let cx = Math.max(0, Math.floor(x0 / CHUNK)); cx <= Math.min(Math.floor(WORLD_W / CHUNK), Math.floor(x1 / CHUNK)); cx++) {
+    for (let cy = Math.max(0, Math.floor(y0 / CHUNK)); cy <= Math.min(Math.ceil(this.map!.h / CHUNK) - 1, Math.floor(y1 / CHUNK)); cy++)
+      for (let cx = Math.max(0, Math.floor(x0 / CHUNK)); cx <= Math.min(Math.ceil(this.map!.w / CHUNK) - 1, Math.floor(x1 / CHUNK)); cx++) {
         const has = gr.has(cx, cy);
         if (!has && this.chunkBudget-- <= 0) { g.fillStyle = cx % 2 ? '#4fcd4c' : '#45c043'; g.fillRect(cx * CHUNK, cy * CHUNK, CHUNK + 1, CHUNK + 1); continue; }
         g.drawImage(gr.get(cx, cy), cx * CHUNK, cy * CHUNK, CHUNK + 0.6, CHUNK + 0.6);
@@ -911,6 +911,15 @@ export class Renderer {
         }
         case 'box': {
           const mine = !!me && f.idx === me.idx;
+          if (f.out === -2) {
+            // Sky Detention: a tool, no diamonds
+            const e = BOX_EFFECTS[f.eff];
+            this.burst(f.x, f.y - 30, 22, [e?.color ?? '#ffd23f', '#ffffff', '#ffd23f'], P_CONF, 320, 1.0, 10, 380);
+            this.ring(f.x, f.y, 90, e?.color ?? '#ffd23f', 0.45);
+            if (e) this.popup(-1, f.x, f.y - 74, tx(e.title), e.color, 20, 1300, e.ic);
+            if (mine) sfx.box();
+            break;
+          }
           if (f.out < 0) {
             // Color Clash paint bomb
             const col = TEAM_COLORS[byIdx.get(f.idx)?.team ?? 0] ?? '#ffd23f';
@@ -929,7 +938,7 @@ export class Renderer {
           if (f.dia) this.popup(f.idx, 0, 0, `${f.dia > 0 ? '+' : '−'}${num(Math.abs(f.dia))}`, f.dia > 0 ? '#7ef0ff' : '#ff5b5b', mine ? 24 : 17, 1300, 'gem');
           if (mine) {
             if (o.kind === 'cut') { sfx.trap(); this.shake(0.5); }
-            else { sfx.box(); if (f.dia > 0) sfx.gem(Math.min(12, Math.round(Math.sqrt(f.dia)))); if (o.kind === 'mul' || o.v >= 500) this.shake(0.35); }
+            else { sfx.box(); if (f.dia > 0) sfx.gem(Math.min(12, Math.round(Math.sqrt(f.dia)))); if (o.kind === 'mul' || o.v >= 100) this.shake(0.35); }
           } else if (near(f.x, f.y)) sfx.box();
           break;
         }
@@ -968,6 +977,11 @@ export class Renderer {
             this.popup(f.idx, 0, 0, `+${f.gain}`, '#ffe14d', p.me ? 22 : 17, 1200, 'bolt');
             if (Math.random() < 0.6) this.burst(p.x, p.y - 60, 5, ['#ffe14d', '#ffffff'], P_SPARK, 120, 0.5, 5);
           }
+          break;
+        }
+        case 'nokey': {
+          const p = byIdx.get(f.idx);
+          if (p?.me) { this.popup(f.idx, 0, 0, tr('No keys: answer to get more', 'Sin llaves: responde para ganar más'), '#ffd23f', 19, 1500, 'key'); sfx.trap(); }
           break;
         }
         case 'tired': {
@@ -1079,6 +1093,7 @@ export class Renderer {
       if (map.tiles) { bg.fillStyle = '#ffd3d9'; bg.fillRect(0, 0, W, H); }
       for (const pl of map.plats) { bg.fillStyle = map.tiles ? '#ffffff' : pl.thin ? '#ef5a6f' : '#4cc24a'; bg.fillRect(pl.x * sx, pl.y * sy, Math.max(2, pl.w * sx), Math.max(2, pl.h * sy)); }
       for (const p of map.paths) { bg.beginPath(); p.pts.forEach(([x, y], i) => (i ? bg.lineTo(x * sx, y * sy) : bg.moveTo(x * sx, y * sy))); bg.lineWidth = Math.max(2, p.w * sx); bg.strokeStyle = '#e3bb82'; bg.lineCap = 'round'; bg.stroke(); }
+      for (const r of map.rooms) { bg.fillStyle = r.k === 'cinema' ? '#3b3438' : r.k === 'library' ? '#dcb489' : '#e9e4de'; bg.fillRect(r.x * sx, r.y * sy, r.w * sx, r.h * sy); bg.strokeStyle = '#e63a2e'; bg.lineWidth = 1.6; bg.strokeRect(r.x * sx, r.y * sy, r.w * sx, r.h * sy); }
       for (const pd of map.ponds) { bg.beginPath(); bg.ellipse(pd.x * sx, pd.y * sy, pd.rx * sx, pd.ry * sy, 0, 0, 7); bg.fillStyle = '#3db3e8'; bg.fill(); }
       for (const p of map.props) if (p.k === 'tree' || p.k === 'pine') { bg.beginPath(); bg.arc(p.x * sx, p.y * sy, Math.max(1.5, 30 * sx), 0, 7); bg.fillStyle = '#2b7a32'; bg.fill(); }
       if (map.kind !== 'kb') for (const bu of map.burrows) { bg.beginPath(); bg.arc(bu.x * sx, bu.y * sy, Math.max(3, 40 * sx), 0, 7); bg.fillStyle = '#9a5cff'; bg.fill(); bg.lineWidth = 1.5; bg.strokeStyle = '#ffffff'; bg.stroke(); }

@@ -11,6 +11,7 @@ import { TeacherToon, type ToonPart } from '@/features/cards/TeacherToon';
 import { TEACHERS } from '@/features/cards/teachers';
 import { CHAR_SCALE } from '../game/constants';
 import type { PropKind } from '../game/map';
+import * as A from '@/features/smartart/pieces';
 
 export const INK = '#1d2a1f';
 
@@ -149,6 +150,27 @@ export function paintIcon(g: G, k: IconKey) {
     g.stroke(path);
   }
 }
+/** Words on the academy's red walls (short things teachers say). */
+const WALL_WORDS = ['SPEAK UP!', 'HELLO!', 'YOU CAN!', "LET'S TALK", 'DREAM BIG', 'WELL DONE', 'READ ON', 'ASK ME', 'MOVIE TIME'];
+const SCREEN_WORDS = ['HELLO!', 'UNIT 1', 'LISTEN', 'WHY NOT?', 'GOOD JOB', 'ACTION!', 'TRY IT', 'QUIZ!'];
+/** Academy pieces as sprites: bounding box around the feet [x, y, w, h], then the drawing. */
+const ACADEMY: Partial<Record<PropKind, { box: [number, number, number, number]; draw: (g: G, v: number) => void }>> = {
+  wallWord: { box: [-128, -152, 268, 168], draw: (g, v) => A.wallWord(g, 236, 130, WALL_WORDS[v % WALL_WORDS.length], v + 1) },
+  wallMural: { box: [-128, -152, 268, 168], draw: (g, v) => A.wallMural(g, 236, 130, v) },
+  wallPlain: { box: [-68, -152, 148, 168], draw: (g, v) => A.wallPlain(g, 116, 130, v + 2) },
+  wallGlass: { box: [-128, -152, 268, 168], draw: (g) => A.wallGlass(g, 236, 130) },
+  wallDoor: { box: [-68, -152, 148, 168], draw: (g, v) => A.wallDoor(g, 116, 130, String(101 + (v % 5))) },
+  facade: { box: [-166, -118, 332, 122], draw: (g, v) => A.facade(g, 322, 112, v % 4 === 1 ? 'ENGLISH' : v % 4 === 3 ? 'WELCOME' : '', v) },
+  booths: { box: [-128, -102, 264, 122], draw: (g, v) => A.booths(g, 3, v + 1) },
+  armchair: { box: [-54, -82, 108, 98], draw: (g, v) => A.armchair(g, v ? -1 : 1) },
+  sofa: { box: [-96, -64, 196, 80], draw: (g) => A.sofa(g, 3) },
+  screen: { box: [-84, -152, 168, 168], draw: (g, v) => A.screen(g, SCREEN_WORDS[v % SCREEN_WORDS.length], v) },
+  poufs: { box: [-80, -92, 164, 116], draw: (g) => A.poufs(g) },
+  pouf: { box: [-32, -50, 66, 62], draw: (g, v) => A.pouf(g, (v % 3) as 0 | 1 | 2) },
+  counter: { box: [-100, -114, 206, 130], draw: (g) => A.counter(g) },
+  planter: { box: [-44, -130, 90, 144], draw: (g) => A.planter(g) },
+  shelf: { box: [-70, -94, 146, 110], draw: (g, v) => A.shelf(g, 120, v + 1) },
+};
 const LEAF = ['#3f9a3a', '#4aa83f', '#3a8f45'];
 const LEAF_HI = ['#63c457', '#72cf5a', '#5cbf63'];
 
@@ -156,6 +178,12 @@ export function propSprite(k: PropKind, v: number, sc: number, s: number): Sprit
   const key = `${k}:${v}:${sc.toFixed(2)}@${s}`;
   const hit = propCache.get(key);
   if (hit) return hit;
+  const art = ACADEMY[k];
+  if (art) {
+    const a = bake(...art.box, s, (g) => art.draw(g, v));
+    propCache.set(key, a);
+    return a;
+  }
   let sp: Sprite;
   const z = sc;
   switch (k) {
@@ -248,16 +276,16 @@ export function propSprite(k: PropKind, v: number, sc: number, s: number): Sprit
       });
       break;
     case 'fenceH':
-      sp = bake(-40, -44, 80, 52, s, (g) => {
-        rr(g, -36, -32, 72, 8, 3); g.fillStyle = '#f2ead9'; g.fill(); stroke(g, 3);
-        rr(g, -36, -18, 72, 8, 3); g.fill(); stroke(g, 3);
-        for (const x of [-30, 22]) { rr(g, x, -40, 9, 42, 3); g.fillStyle = '#ffffff'; g.fill(); stroke(g, 3); }
+      sp = bake(-42, -52, 84, 60, s, (g) => {
+        rr(g, -36, -36, 72, 9, 3); g.fillStyle = '#e63a2e'; g.fill(); stroke(g, 3); rr(g, -36, -20, 72, 7, 3); g.fillStyle = '#c12d24'; g.fill(); stroke(g, 3);
+        g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(-32, -34, 64, 2.5);
+        for (const x of [-31, 22]) { rr(g, x, -46, 9, 48, 3); g.fillStyle = '#2a2729'; g.fill(); stroke(g, 3); g.fillStyle = 'rgba(255,255,255,0.18)'; g.fillRect(x + 2, -42, 2, 38); }
       });
       break;
     case 'fenceV':
       sp = bake(-14, -82, 28, 124, s, (g) => {
-        rr(g, -4, -70, 8, 104, 3); g.fillStyle = '#f2ead9'; g.fill(); stroke(g, 3);
-        for (const y of [-34, 34]) { rr(g, -6, y - 40, 12, 44, 3); g.fillStyle = '#ffffff'; g.fill(); stroke(g, 3); }
+        rr(g, -5, -70, 10, 104, 3); g.fillStyle = '#e63a2e'; g.fill(); stroke(g, 3); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(-3, -66, 2.5, 96);
+        for (const y of [-34, 34]) { rr(g, -6, y - 42, 12, 46, 3); g.fillStyle = '#2a2729'; g.fill(); stroke(g, 3); }
       });
       break;
     case 'stump':

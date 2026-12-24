@@ -21,6 +21,8 @@ export type Fxq =
   | { t: 'ko'; idx: number; killer: number; lost: number }
   | { t: 'box'; idx: number; x: number; y: number; eff: number; param: number; dia: number; out: number }
   | { t: 'tired'; idx: number }
+  | { t: 'nokey'; idx: number }
+  | { t: 'overtime'; ms: number }
   | { t: 'gem'; idx: number; v: number; x: number; y: number }
   | { t: 'boom'; x: number; y: number; r: number; kind: string }
   | { t: 'hit'; x: number; y: number; kind: number }
@@ -175,6 +177,8 @@ export class VisualWorld {
           break;
         }
         case 'ne': this.fx.push({ t: 'tired', idx: n(1) }); break;
+        case 'nk': if (n(1) === this.myIdx) this.fx.push({ t: 'nokey', idx: n(1) }); break;
+        case 'ot': this.fx.push({ t: 'overtime', ms: n(1) }); this.pushFeed(t('Level! 30 seconds of overtime', '¡Empate! 30 segundos más'), '#ffd60a'); break;
         case 'zn': this.zones.push({ id: n(1), kind: n(2), x: n(3), y: n(4), r: n(5), born: now, until: now + n(6), owner: n(7) }); break;
         case 'st': { const s = this.st(n(1)); s.statusAt = now; s.status = e[2] as string; this.fx.push({ t: 'status', idx: n(1), s: e[2] as string }); break; }
         case 'rv': break;

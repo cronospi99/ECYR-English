@@ -7,15 +7,16 @@ import { RANK_AT, rankOf } from '@/features/cards/api';
 import { cn } from '@/lib/cn';
 import type { Result } from '../game/host';
 import { sfx } from '../render/audio';
-import { Btn, Diamond, GameIcon, Toon } from './kit';
+import { Btn, GameIcon, Toon } from './kit';
 import { t, tx } from '../i18n';
-import { TEAM_COLORS, TEAM_NAMES } from '../game/constants';
+import { TEAM_COLORS, TEAM_NAMES, type Game } from '../game/constants';
+import { ScoreIcon } from './GameView';
 
 const RANK_ES = { bronze: 'Bronce', silver: 'Plata', gold: 'Oro', diamond: 'Diamante' } as const;
 const RANK_EN = { bronze: 'Bronze', silver: 'Silver', gold: 'Gold', diamond: 'Diamond' } as const;
 
-export function Podium({ results, myIdx = -1, saved, onAgain, onExit, againLabel = t('New game', 'Nueva partida'), exitLabel = t('Leave', 'Salir') }: {
-  results: Result[]; myIdx?: number; saved?: string; onAgain?: () => void; onExit: () => void; againLabel?: string; exitLabel?: string;
+export function Podium({ game = 'arena', winnerTeam = -1, results, myIdx = -1, saved, onAgain, onExit, againLabel = t('New game', 'Nueva partida'), exitLabel = t('Leave', 'Salir') }: {
+  game?: Game; winnerTeam?: number; results: Result[]; myIdx?: number; saved?: string; onAgain?: () => void; onExit: () => void; againLabel?: string; exitLabel?: string;
 }) {
   const conf = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -57,9 +58,12 @@ export function Podium({ results, myIdx = -1, saved, onAgain, onExit, againLabel
         <motion.h1 initial={{ y: -30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="cw-title text-center text-[34px] sm:text-[46px]">
           <GameIcon k="trophy" size={44} className="-mt-2 mr-2" />{t('Game over!', '¡Fin de la partida!')}
         </motion.h1>
-        {(results[0]?.team ?? -1) >= 0 && (
-          <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.3, type: 'spring' }} className="mx-auto mt-2 w-max rounded-full px-6 py-2 text-[22px] font-black text-white shadow-[0_6px_0_rgba(0,0,0,.25)]" style={{ background: TEAM_COLORS[results[0].team] }}>
-            <GameIcon k="splat" size={26} className="-mt-1 mr-2" />{t(`Team ${tx(TEAM_NAMES[results[0].team])} wins!`, `¡Gana el equipo ${tx(TEAM_NAMES[results[0].team])}!`)}
+        {(results[0]?.team ?? -1) >= 0 && winnerTeam < 0 && (
+          <div className="mx-auto mt-2 w-max rounded-full bg-white/15 px-6 py-2 text-[22px] font-black text-white">{t('It is a draw!', '¡Empate!')}</div>
+        )}
+        {winnerTeam >= 0 && (
+          <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.3, type: 'spring' }} className="mx-auto mt-2 w-max rounded-full px-6 py-2 text-[22px] font-black text-white shadow-[0_6px_0_rgba(0,0,0,.25)]" style={{ background: TEAM_COLORS[winnerTeam] }}>
+            <GameIcon k="splat" size={26} className="-mt-1 mr-2" />{t(`Team ${tx(TEAM_NAMES[winnerTeam])} wins!`, `¡Gana el equipo ${tx(TEAM_NAMES[winnerTeam])}!`)}
           </motion.div>
         )}
         {mine && (
@@ -76,7 +80,7 @@ export function Podium({ results, myIdx = -1, saved, onAgain, onExit, againLabel
                 {place === 1 && <Crown className="mb-1 text-[#ffd23f] drop-shadow" size={34} fill="#ffd23f" />}
                 <div className={cn(place === 1 && 'cw-bob')}><Toon ci={r.char} size={place === 1 ? 110 : 88} live={place === 1} /></div>
                 <div className="mt-1 max-w-full truncate px-1 text-center text-[15px] font-black sm:text-[17px]">{r.name}</div>
-                <div className="flex items-center gap-1 text-[15px] font-extrabold text-[#7ef0ff]">{r.dia} <Diamond size={16} /></div>
+                <div className="flex items-center gap-1 text-[15px] font-extrabold text-[#7ef0ff]">{r.dia} <ScoreIcon game={game} size={16} /></div>
                 <div className="mt-1 flex w-full flex-col items-center justify-start rounded-t-2xl border-[3px] border-b-0 border-black/20 pt-2" style={{ height: heights[i], background: `linear-gradient(180deg, ${col}, ${col}aa)` }}>
                   <span className="cw-title text-[40px] text-[#1b2350]/80">{place}</span>
                 </div>
@@ -87,7 +91,7 @@ export function Podium({ results, myIdx = -1, saved, onAgain, onExit, againLabel
         {/* table */}
         <div className="mx-auto mt-0 max-w-[820px] overflow-hidden rounded-2xl border-2 border-white/10 bg-[#1b2257]">
           <div className="grid grid-cols-[26px_1fr_52px_34px_34px_34px] items-center gap-1 border-b border-white/10 px-3 py-2 text-[12px] font-extrabold tracking-wide text-white/55 uppercase sm:grid-cols-[40px_1fr_90px_60px_60px_60px_60px_90px]">
-            <span>#</span><span>{t('Player', 'Jugador')}</span><span className="flex items-center gap-1"><Diamond size={13} /></span>
+            <span>#</span><span>{t('Player', 'Jugador')}</span><span className="flex items-center gap-1"><ScoreIcon game={game} size={14} /></span>
             <span title={t('Correct answers', 'Respuestas correctas')}><CheckCircle2 size={15} /></span><span title="KOs"><Swords size={15} /></span><span title={t('Boxes', 'Cajas')}><Package size={15} /></span>
             <span className="hidden sm:block" title={t('Best streak', 'Mejor racha')}><Flame size={15} /></span><span className="hidden sm:block">{t('Points', 'Puntos')}</span>
           </div>

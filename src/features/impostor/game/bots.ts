@@ -3,68 +3,15 @@
    actions — so the host's rules treat it exactly like a student. */
 import { Relay } from "@/lib/relay";
 import type { FromHost, PosMsg, PublicState, Secret, ToHost, Look } from "./types";
-import { ALARM_PANELS, FUSE, RANGE, SPEED, WORLD, dist, ghostMove, moveWithin, spawnPoint, stations, walkable } from "./map";
+import { PROTOCOL } from "./types";
+import { RANGE, SPEED, VISION, dist, type GameMap, type Pt } from "./map";
+import { mapOf } from "./maps";
+import { closedDoors } from "./engine";
+import { readJob } from "./jobs";
 import { pick, randInt } from "../shared/random";
-import { rooms } from "./map";
 
-type P = { x: number; y: number };
-
-/* ---- grid pathfinding (BFS on a 20-unit grid) ---- */
-const CELL = 20;
-const GW = Math.ceil(WORLD.w / CELL), GH = Math.ceil(WORLD.h / CELL);
-function cellOf(p: P) { return { cx: Math.round(p.x / CELL), cy: Math.round(p.y / CELL) }; }
-function free(cx: number, cy: number) { return cx >= 0 && cy >= 0 && cx < GW && cy < GH && walkable(cx * CELL, cy * CELL); }
-function nearestFree(p: P) {
-  const { cx, cy } = cellOf(p);
-  for (let r = 0; r < 8; r++) for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) {
-    if (Math.max(Math.abs(dx), Math.abs(dy)) === r && free(cx + dx, cy + dy)) return { cx: cx + dx, cy: cy + dy };
-  }
-  return null;
-}
-export function findPath(from: P, to: P): P[] {
-  const a = nearestFree(from), b = nearestFree(to);
-  if (!a || !b) return [to];
-  const prev = new Int32Array(GW * GH).fill(-1);
-  const start = a.cy * GW + a.cx, goal = b.cy * GW + b.cx;
-  prev[start] = start;
-  const q = [start];
-  for (let qi = 0; qi < q.length; qi++) {
-    const c = q[qi];
-    if (c === goal) break;
-    const cx = c % GW, cy = (c - cx) / GW;
-    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) {
-      const nx = cx + dx, ny = cy + dy, n = ny * GW + nx;
-      if (nx < 0 || ny < 0 || nx >= GW || ny >= GH || prev[n] !== -1) continue;
-      if (!free(nx, ny) || (dx && dy && (!free(cx + dx, cy) || !free(cx, cy + dy)))) continue;
-      prev[n] = c;
-      q.push(n);
-    }
-  }
-  if (prev[goal] === -1) return [to];
-  const out: P[] = [];
-  for (let c = goal; c !== start; c = prev[c]) out.push({ x: (c % GW) * CELL, y: Math.floor(c / GW) * CELL });
-  out.reverse();
-  /* drop a waypoint only when the straight line to the one after it stays on walkable floor */
-  const clear = (a: P, b: P) => {
-    const n = Math.ceil(dist(a, b) / 8);
-    for (let i = 1; i < n; i++) if (!walkable(a.x + ((b.x - a.x) * i) / n, a.y + ((b.y - a.y) * i) / n)) return false;
-    return true;
-  };
-  const smooth: P[] = [];
-  let cur: P = from;
-  let i = 0;
-  while (i < out.length) {
-    let j = i;
-    while (j + 1 < out.length && j - i < 6 && clear(cur, out[j + 1])) j++;
-    smooth.push(out[j]);
-    cur = out[j];
-    i = j + 1;
-  }
-  return smooth.length ? smooth : [to];
-}
-
-const PHRASES_P = ["I suspect {p}.", "{p} is acting sus!", "Where were you, {p}?", "{p} was with me.", "I saw {p} near the body.", "{p} is safe.", "{p} was on their phone!"];
-const PHRASES = ["I didn't see anything.", "Let's skip this vote.", "Who called the meeting?", "I was in the {r}."];
+/* how long a bot takes per mission, in ms: about what a student needs (simulations change it) */
+export const PACE = { mission: [14000, 26000] as [number, number] };
 
 export class Bot {
   private relay: Relay;
@@ -72,7 +19,8 @@ export class Bot {
   private pub: (PublicState & { at: number }) | null = null;
   private secret: (Secret & { at: number }) | null = null;
   private others: Record<string, { x: number; y: number; v?: string }> = {};
-  path: P[] = [];
+  private map: GameMap = mapOf(undefined);
+  path: Pt[] = [];
   goal: { kind: string; x: number; y: number; ref?: string } | null = null;
   waitUntil = 0;
   private lastSend = 0;
@@ -85,11 +33,16 @@ export class Bot {
   private sabotageKey = "";
   private lastSabotageTry = 0;
   private reported = new Set<string>();
+  /* memory between meetings: where I was, who I saw where, who looks guilty (0–1) */
+  private wasIn = "";
+  private seenAt: Record<string, { room: string; at: number }> = {};
+  private suspicion: Record<string, number> = {};
+  private killKey = "";
+  private huntSince = 0;
+  private carrying: string | null = null;
 
   constructor(code: string, public id: string, public name: string, public look: Look) {
     this.relay = new Relay(code, id, "player");
-    const start = spawnPoint(randInt(8), 8);
-    this.pos.x = start.x; this.pos.y = start.y;
     this.relay.on((env) => {
       if (env.f === "_sys") {
         if (env.d?.type === "peer-join" && env.d.role === "host") this.hello();
@@ -107,7 +60,7 @@ export class Bot {
     this.timer = setInterval(() => this.tick(), 66);
   }
 
-  private hello() { this.send({ k: "hello", name: this.name, look: this.look }); }
+  private hello() { this.send({ k: "hello", name: this.name, look: this.look, v: PROTOCOL }); }
   private send(m: ToHost) { this.relay.send(m, "host"); }
   private later(ms: number, fn: () => void) { this.timeouts.push(setTimeout(fn, ms)); }
 
@@ -118,114 +71,173 @@ export class Bot {
   }
 
   private me() { return this.pub?.players.find((p) => p.id === this.id); }
+  private sees(p: Pt, range = VISION.crew) { return dist(this.pos, p) < range && this.map.lineOfSight(this.pos, p); }
 
   private onState(s: PublicState & { at: number }) {
+    const fresh = !this.pub || this.pub.round !== s.round;
     this.pub = s;
+    this.map = mapOf(s.settings.map);
+    this.map.setClosed(s.phase === "play" ? closedDoors(s.settings, s.bathLocked, s.doors?.room) : []);
+    if (fresh) { this.suspicion = {}; this.seenAt = {}; this.reported.clear(); this.carrying = null; this.wasIn = ""; }
+    /* did I see it happen? */
+    const lk = s.lastKill;
+    if (lk && this.killKey !== `${s.round}${lk.victim}`) {
+      this.killKey = `${s.round}${lk.victim}`;
+      if (this.me()?.alive && this.sees(lk)) {
+        const near = s.players.filter((p) => p.alive && p.id !== this.id && this.others[p.id] && !this.others[p.id].v).map((p) => ({ id: p.id, d: dist(this.others[p.id], lk) })).sort((a, b) => a.d - b.d)[0];
+        if (near && near.d < 200) this.suspicion[near.id] = 1;
+      }
+    }
     const m = s.meeting;
     const key = m ? `${s.round}:${m.caller}:${m.stage}:${m.victim || ""}` : "";
     if (key === this.stageKey) return;
     this.stageKey = key;
     if (this.holding) { this.send({ k: "hold", panel: this.holding, on: false }); this.holding = null; }
     if (!m || !this.me()?.alive) return;
-    const others = s.players.filter((p) => p.alive && p.id !== this.id);
+    const imp = this.secret?.role === "impostor";
+    const others = s.players.filter((p) => p.alive && p.id !== this.id && !(imp && this.secret!.partners.includes(p.id)));
     if (m.stage === "talk") {
-      /* one or two lines of discussion each */
-      const lines = Math.random() < 0.85 ? 1 + randInt(2) : 0;
-      for (let n = 0; n < lines; n++) {
-        this.later(2500 + n * 6000 + randInt(6000), () => {
-          const tpl = Math.random() < 0.6 && others.length ? pick(PHRASES_P).replace("{p}", pick(others).name) : pick(PHRASES).replace("{r}", pick(rooms).en);
-          this.send({ k: "chat", text: tpl });
-        });
-      }
+      /* whoever was last seen where the body was looks bad */
+      if (m.room && !imp) Object.entries(this.seenAt).forEach(([id, v]) => { if (v.room === m.room && Date.now() - v.at < 30000) this.suspicion[id] = Math.max(this.suspicion[id] || 0, 0.45); });
+      const top = this.suspect(others);
+      const lines: string[] = [];
+      const place = this.wasIn || this.map.spec.hall.en;
+      if (top && top.v > 0.9) lines.push(`I saw ${top.p.name} near the body.`);
+      else if (top) lines.push(pick([`I suspect ${top.p.name}.`, `Where were you, ${top.p.name}?`]));
+      if (Math.random() < 0.7) lines.push(`I was in the ${place}.`);
+      if (imp && others.length && Math.random() < 0.5) lines.push(pick([`${pick(others).name} is acting sus!`, "I didn't see anything."]));
+      else if (!top && Math.random() < 0.4) lines.push(pick(["I didn't see anything.", "Let's skip this vote."]));
+      lines.forEach((text, n) => this.later(2500 + n * 5000 + randInt(5000), () => this.send({ k: "chat", text })));
+      this.later(9000 + randInt(9000), () => this.send({ k: "ready" }));
     }
     if (m.stage === "vote") {
       this.later(2000 + randInt(7000), () => {
-        const imp = this.secret?.role === "impostor";
-        const pool = others.filter((p) => !imp || !this.secret!.partners.includes(p.id));
-        const target = Math.random() < 0.25 || !pool.length ? "skip" : pick(pool).id;
+        /* listen to the others: an accusation counts a little, two count more */
+        const heard = this.pub?.meeting?.chat || [];
+        others.forEach((p) => {
+          const n = new Set(heard.filter((c) => c.id !== this.id && c.text.includes(p.name) && /saw .* near|suspect|sus|phone/.test(c.text)).map((c) => c.id)).size;
+          if (n && !imp) this.suspicion[p.id] = Math.min(1, (this.suspicion[p.id] || 0) + n * 0.18);
+        });
+        const top = this.suspect(others);
+        let target = "skip";
+        if (top && Math.random() < 0.35 + top.v * 0.6) target = top.p.id;
+        else if (others.length && Math.random() < 0.2) target = pick(others).id;
         this.send({ k: "vote", target });
       });
     }
+  }
+  private suspect(others: PublicState["players"]) {
+    const imp = this.secret?.role === "impostor";
+    /* the phone addict points at somebody, not at nobody */
+    if (imp) return others.length && Math.random() < 0.5 ? { p: pick(others), v: 0.5 } : null;
+    const best = others.map((p) => ({ p, v: this.suspicion[p.id] || 0 })).sort((a, b) => b.v - a.v)[0];
+    return best && best.v > 0.15 ? best : null;
   }
 
   private setGoal(kind: string, x: number, y: number, ref?: string) {
     if (this.goal && this.goal.kind === kind && this.goal.ref === ref && dist(this.goal, { x, y }) < 40) return;
     this.goal = { kind, x, y, ref };
     this.waitUntil = 0;
-    const ghost = !this.me()?.alive;
-    this.path = ghost ? [{ x, y }] : findPath(this.pos, { x, y });
+    this.route();
+  }
+  private route() {
+    const g = this.goal;
+    if (!g) return;
+    this.path = !this.me()?.alive ? [{ x: g.x, y: g.y }] : this.map.path(this.pos, g) || [];
+    /* the way is shut: do something else for now */
+    if (!this.path.length && dist(this.pos, g) > 90) { this.goal = null; this.waitUntil = Date.now() + 1500; }
   }
 
   private tick() {
     const now = Date.now();
-    const s = this.pub, me = this.me();
+    const s = this.pub, me = this.me(), map = this.map, spec = map.spec;
     if (!s || s.phase !== "play" || !me || !this.secret) { this.pos.m = false; return; }
     const alive = me.alive;
     const imp = this.secret.role === "impostor";
     const sab = s.sabotage;
-    if (!sab && this.goal && (this.goal.kind === "fuse" || this.goal.kind === "panel")) { this.goal = null; this.path = []; }
+    if (alive) {
+      const here = map.placeAt(this.pos.x, this.pos.y);
+      if (here.id !== "hall") this.wasIn = here.en;
+      if (now % 5 === 0) Object.entries(this.others).forEach(([id, o]) => { if (!o.v && this.sees(o)) this.seenAt[id] = { room: map.placeAt(o.x, o.y).id, at: now }; });
+    }
+    if (!sab && this.goal && (this.goal.kind === "fuse" || this.goal.kind === "panel" || this.goal.kind === "router")) { this.goal = null; this.path = []; }
 
     /* 1. sabotage repairs (crew) */
     if (alive && !imp && sab) {
       const sk = sab.kind + s.round + Math.floor((s.at - sab.msLeft) / 1000);
-      if (sk !== this.sabotageKey) { this.sabotageKey = sk; this.fixer = Math.random() < 0.65; }
-      if (sab.kind === "lights" && this.fixer) {
-        this.setGoal("fuse", FUSE.x, FUSE.y + 20);
-        if (dist(this.pos, FUSE) < RANGE.fix - 20) this.send({ k: "fixLights" });
+      if (sk !== this.sabotageKey) { this.sabotageKey = sk; this.fixer = Math.random() < (sab.kind === "alarm" ? 0.75 : 0.5); }
+      if ((sab.kind === "lights" || sab.kind === "wifi") && this.fixer) {
+        const at = sab.kind === "lights" ? spec.fuse : spec.router;
+        this.setGoal(sab.kind === "lights" ? "fuse" : "router", at.x, at.y + 20);
+        if (dist(this.pos, at) < RANGE.fix - 20) this.send({ k: sab.kind === "lights" ? "fixLights" : "fixWifi" });
       }
       if (sab.kind === "alarm" && this.fixer) {
-        const pn = ALARM_PANELS.slice().sort((a, b) => dist(this.pos, a) - dist(this.pos, b))[sab.held.length === 1 && !this.holding ? (sab.held[0] === ALARM_PANELS[0].id ? 1 : 0) : 0];
-        const panel = sab.held.length === 1 && !this.holding ? ALARM_PANELS.find((x) => !sab.held.includes(x.id))! : pn;
+        const free = spec.panels.filter((x) => !sab.held.includes(x.id));
+        const panel = this.holding ? spec.panels.find((x) => x.id === this.holding)! : (free.length ? free : spec.panels).slice().sort((a, b) => dist(this.pos, a) - dist(this.pos, b))[0];
         this.setGoal("panel", panel.x, panel.y + 30, panel.id);
         if (dist(this.pos, panel) < RANGE.fix - 20 && this.holding !== panel.id) { this.holding = panel.id; this.send({ k: "hold", panel: panel.id, on: true }); }
       }
     } else if (this.holding && !sab) this.holding = null;
 
-    /* 2. crew report bodies they bump into */
+    /* 2. crew report bodies they see */
     if (alive && !imp && !this.holding) {
-      const body = s.bodies.find((b) => dist(this.pos, b) < 260 && !this.reported.has(b.id));
+      const body = s.bodies.find((b) => !this.reported.has(b.id) && this.sees(b, sab?.kind === "lights" ? 200 : 420));
       if (body) {
         this.setGoal("body", body.x, body.y, body.id);
         if (dist(this.pos, body) < RANGE.report - 30) { this.reported.add(body.id); this.send({ k: "report", body: body.id }); }
       }
     }
 
-    /* 3. impostors hunt (and sometimes sabotage) */
+    /* 3. impostors hunt when nobody is looking (and sometimes sabotage) */
     if (alive && imp) {
-      const killReady = this.secret.killMsLeft - (now - this.secret.at) <= 0;
-      if (s.settings.sabotage && !sab && this.secret.sabotageMsLeft - (now - this.secret.at) <= 0 && now - this.lastSabotageTry > 9000) {
+      const since = now - this.secret.at, killReady = this.secret.killMsLeft - since <= 0;
+      if (s.settings.sabotage && now - this.lastSabotageTry > 9000) {
         this.lastSabotageTry = now;
-        if (Math.random() < 0.35) this.send({ k: "sabotage", kind: Math.random() < 0.6 ? "lights" : "alarm" });
+        if (!sab && this.secret.sabotageMsLeft - since <= 0 && Math.random() < 0.3) this.send({ k: "sabotage", kind: pick(["lights", "lights", "alarm", "wifi"] as const) });
+        else if (this.secret.doorsMsLeft - since <= 0 && Math.random() < 0.15) this.send({ k: "doors", room: pick(map.rooms).id });
       }
-      if (killReady) {
-        const prey = s.players
+      if (!killReady) this.huntSince = 0;
+      else {
+        if (!this.huntSince) this.huntSince = now;
+        const near = s.players
           .filter((p) => p.alive && p.id !== this.id && !this.secret!.partners.includes(p.id) && this.others[p.id] && !this.others[p.id].v)
           .map((p) => ({ p, d: dist(this.pos, this.others[p.id]) }))
-          .sort((a, b) => a.d - b.d)[0];
-        if (prey && prey.d < RANGE.kill - 20) { this.send({ k: "kill", target: prey.p.id }); this.goal = null; this.path = []; }
-        else if (prey && prey.d < 700) { const o = this.others[prey.p.id]; this.setGoal("hunt", o.x, o.y, prey.p.id + Math.floor(now / 1200)); }
+          .sort((a, b) => a.d - b.d);
+        const prey = near[0];
+        /* patience runs out little by little */
+        const witnesses = near.slice(1).filter((x) => this.sees(this.others[x.p.id], 420)).length;
+        const bold = (now - this.huntSince) / 90000;
+        if (prey && prey.d < RANGE.kill - 20 && (!witnesses || Math.random() < bold * 0.02)) { this.send({ k: "kill", target: prey.p.id }); this.goal = null; this.path = []; }
+        else if (prey && prey.d < 800 && witnesses < 2) { const o = this.others[prey.p.id]; this.setGoal("hunt", o.x, o.y, prey.p.id + Math.floor(now / 1200)); }
       }
     }
 
     /* 4. otherwise: missions (impostors fake them) */
-    if (!this.goal || (this.goal.kind === "task" && now >= this.waitUntil && this.path.length === 0 && this.waitUntil > 0)) {
-      if (this.goal?.kind === "task" && this.waitUntil > 0) {
-        if (!imp) this.send({ k: "task", station: this.goal.ref! });
+    if (!this.goal || ((this.goal.kind === "task" || this.goal.kind === "deliver") && now >= this.waitUntil && this.path.length === 0 && this.waitUntil > 0)) {
+      if (now < this.waitUntil) { this.pos.m = false; this.maybeSend(now); return; }
+      if (this.goal && this.waitUntil > 0) {
+        const job = readJob(this.secret.jobs?.[this.goal.ref!]);
+        if (this.goal.kind === "task" && job?.kind === "errand") this.carrying = this.goal.ref!;
+        else { if (!imp) this.send({ k: "task", station: this.goal.ref! }); this.carrying = null; }
         this.goal = null;
         this.waitUntil = 0;
       }
       const left = this.secret.tasks.filter((t) => !this.secret!.done.includes(t));
-      const st = imp ? pick(stations) : stations.find((x) => x.id === (left[0] || ""));
-      if (st) this.setGoal("task", st.x, st.y + 30, st.id);
-      else this.setGoal("wander", pick(stations).x, pick(stations).y + 30, "w" + now);
+      const st = imp ? pick(map.stations) : map.station(this.carrying || left[0] || "");
+      const drop = this.carrying ? readJob(this.secret.jobs?.[this.carrying]) : null;
+      if (drop) { const q = map.dropPoint(drop.ref); this.setGoal("deliver", q.x, q.y, this.carrying!); }
+      else if (st) this.setGoal("task", st.x, st.y + 30, st.id);
+      else { const q = pick(map.stations); this.setGoal("wander", q.x, q.y + 30, "w" + now); }
     }
 
     /* walk */
     if (now < this.waitUntil) { this.pos.m = false; this.maybeSend(now); return; }
     const next = this.path[0];
     if (!next) {
-      if (this.goal && (this.goal.kind === "task") && this.waitUntil === 0) this.waitUntil = now + 2500 + randInt(3500);
-      else if (this.goal && this.goal.kind !== "task" && this.goal.kind !== "panel" && this.goal.kind !== "fuse") this.goal = null;
+      if (this.goal && (this.goal.kind === "task" || this.goal.kind === "deliver") && this.waitUntil === 0) {
+        const [a, b] = PACE.mission, quick = this.goal.kind === "deliver" || readJob(this.secret.jobs?.[this.goal.ref!])?.kind === "errand";
+        this.waitUntil = now + (quick ? 4000 : a + randInt(b - a));
+      } else if (this.goal && !["task", "deliver", "panel", "fuse", "router"].includes(this.goal.kind)) this.goal = null;
       this.pos.m = false;
       this.maybeSend(now);
       return;
@@ -234,7 +246,7 @@ export class Bot {
     const dx = next.x - this.pos.x, dy = next.y - this.pos.y, d = Math.hypot(dx, dy);
     if (d < step + 2) { this.path.shift(); }
     const mx = (dx / (d || 1)) * Math.min(step, d), my = (dy / (d || 1)) * Math.min(step, d);
-    const r = alive ? moveWithin(this.pos.x, this.pos.y, mx, my) : ghostMove(this.pos.x, this.pos.y, mx, my);
+    const r = alive ? map.move(this.pos.x, this.pos.y, mx, my) : map.ghostMove(this.pos.x, this.pos.y, mx, my);
     const moved = Math.hypot(r.x - this.pos.x, r.y - this.pos.y);
     this.pos.m = moved > 0.5;
     if (Math.abs(mx) > 0.5) this.pos.dir = mx > 0 ? 1 : -1;
@@ -244,9 +256,9 @@ export class Bot {
     else if (now - this.stuckSince > 700 && this.goal) {
       /* wiggle free, then re-plan */
       const a = Math.random() * Math.PI * 2;
-      const r2 = moveWithin(this.pos.x, this.pos.y, Math.cos(a) * 14, Math.sin(a) * 14);
+      const r2 = map.move(this.pos.x, this.pos.y, Math.cos(a) * 14, Math.sin(a) * 14);
       this.pos.x = r2.x; this.pos.y = r2.y;
-      this.path = findPath(this.pos, this.goal);
+      this.route();
       this.stuckSince = 0;
     }
     this.maybeSend(now);

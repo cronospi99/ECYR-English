@@ -11,7 +11,7 @@ import { FLAG, TEAM_COLORS, TEAM_NAMES, respawnMs, type Game } from '../game/con
 
 /** On-screen messages (box cards, kill feed) never stay longer than this. */
 const MSG_MS = 3500;
-import { BOX_EFFECTS, CHAR_IDS, DIA_OUTCOMES, INF, POWERS, WEAPONS, blasterTier, outcomeColor, outcomeLabel } from '../game/defs';
+import { BOX_EFFECTS, type BoxEffect, CHAR_IDS, DIA_OUTCOMES, INF, POWERS, WEAPONS, blasterTier, outcomeColor, outcomeLabel } from '../game/defs';
 import { num, t, tx } from '../i18n';
 import { hostSource, type HostSession } from '../game/host';
 import type { Fxq } from '../game/vis';
@@ -37,6 +37,25 @@ interface Hud {
   teams: number[];
 }
 interface Announce { id: number; ic: IconKey; title: string; desc: string; color: string }
+
+/** What the item of a mystery box does. */
+function boxItemText(id: BoxEffect, param: number): string {
+  switch (id) {
+    case 'gadget': { const w = WEAPONS[param]; return `${tx(w.name)}: ${tx(w.desc)}`; }
+    case 'power': { const tc = TEACHERS[param]; return t(`${tx(POWERS[tc.id].name)} (${tc.name}) · 3 uses`, `${tx(POWERS[tc.id].name)} de ${tc.name} · 3 usos`); }
+    case 'costume': return t(`You are ${TEACHERS[param].name} for 40 s… with their power!`, `¡Eres ${TEACHERS[param].name} 40 s… con su poder!`);
+    case 'healer': return t('You heal every second!', '¡Te curas cada segundo!');
+    case 'shield': return t('Full shield +50 extra.', 'Escudo al máximo y +50 extra.');
+    case 'speed': return t('You run much faster!', '¡Corres muchísimo más rápido!');
+    case 'magnet': return t('You pull in nearby diamonds.', 'Atraes los diamantes cercanos.');
+    case 'happy': return t('Answers give double energy for 30 s.', 'Tus respuestas dan el doble de energía 30 s.');
+  }
+}
+
+/** The unit of a player's number: diamonds, painted blocks or launches. */
+export function ScoreIcon({ game, size }: { game: Game; size: number }) {
+  return game === 'paint' ? <GameIcon k="brush" size={size} /> : game === 'kb' ? <GameIcon k="launch" size={size} /> : <Diamond size={size} />;
+}
 
 export const GameView = memo(function GameView({ client, host, onExit, code, goal }: { client?: ClientSession; host?: HostSession; onExit: () => void; code?: string; goal?: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -136,7 +155,19 @@ export const GameView = memo(function GameView({ client, host, onExit, code, goa
 
   const onFx = (f: Fxq, me: RP | null) => {
     if (!client || !me) return;
-    if (f.t === 'box' && f.idx === me.idx && f.out < 0) {
+    if (f.t === 'overtime') {
+      const id = ++annId.current;
+      setAnn({ id, ic: 'clock', title: t('Overtime!', '¡Tiempo extra!'), desc: t('The teams are level: 30 more seconds to break the tie.', 'Los equipos van empatados: 30 segundos más para desempatar.'), color: '#ffd23f' });
+      setTimeout(() => setAnn((a) => (a?.id === id ? null : a)), MSG_MS);
+    } else if (f.t === 'box' && f.idx === me.idx && f.out === -2) {
+      const e = BOX_EFFECTS[f.eff];
+      if (!e) return;
+      const id = ++annId.current;
+      const tool = e.id === 'healer' ? t('Your % drops by 60: harder to launch.', 'Tu % baja 60: es más difícil lanzarte.')
+        : e.id === 'shield' ? t('Nothing can hit you for 6 s.', 'Nada te golpea durante 6 s.') : boxItemText(e.id, f.param);
+      setAnn({ id, ic: e.ic, title: tx(e.title), desc: tool, color: e.color });
+      setTimeout(() => setAnn((a) => (a?.id === id ? null : a)), MSG_MS - 500);
+    } else if (f.t === 'box' && f.idx === me.idx && f.out < 0) {
       const e = BOX_EFFECTS[f.eff];
       const id = ++annId.current;
       setAnn({ id, ic: e?.ic ?? 'bomb', title: t('Paint bomb!', '¡Bomba de pintura!'), desc: t(`+${num(f.dia)} blocks for your team · +1 jump in the air`, `+${num(f.dia)} bloques para tu equipo · +1 salto en el aire`) + (e ? ` · ${tx(e.title)}` : ''), color: TEAM_COLORS[me.team] ?? '#ffd23f' });
@@ -148,20 +179,8 @@ export const GameView = memo(function GameView({ client, host, onExit, code, goa
       const gain = f.dia > 0 ? `+${num(f.dia)}` : f.dia < 0 ? `−${num(-f.dia)}` : '0';
       let desc = o.kind === 'cut' ? t(`You lost ${gain.slice(1)} diamonds — grab them back!`, `Perdiste ${gain.slice(1)} diamantes: ¡recógelos!`)
         : o.kind === 'mul' ? t(`Your diamonds ×${o.v}: ${gain}`, `Tus diamantes ×${o.v}: ${gain}`) : t(`${gain} diamonds`, `${gain} diamantes`);
-      if (e) {
-        let item = '';
-        switch (e.id) {
-          case 'gadget': { const w = WEAPONS[f.param]; item = `${tx(w.name)}: ${tx(w.desc)}`; break; }
-          case 'power': { const tc = TEACHERS[f.param]; item = t(`${tx(POWERS[tc.id].name)} (${tc.name}) · 3 uses`, `${tx(POWERS[tc.id].name)} de ${tc.name} · 3 usos`); break; }
-          case 'costume': item = t(`You are ${TEACHERS[f.param].name} for 40 s… with their power!`, `¡Eres ${TEACHERS[f.param].name} 40 s… con su poder!`); break;
-          case 'healer': item = t('You heal every second!', '¡Te curas cada segundo!'); break;
-          case 'shield': item = t('Full shield +50 extra.', 'Escudo al máximo y +50 extra.'); break;
-          case 'speed': item = t('You run much faster!', '¡Corres muchísimo más rápido!'); break;
-          case 'magnet': item = t('You pull in nearby diamonds.', 'Atraes los diamantes cercanos.'); break;
-          case 'happy': item = t('Answers give double energy for 30 s.', 'Tus respuestas dan el doble de energía 30 s.'); break;
-        }
-        desc = `${desc} · ${tx(e.title)}: ${item}`;
-      }
+      if (goal && f.dia === 0 && o.kind !== 'cut') desc = t('Boxes already gave you half the goal: the rest comes from answers.', 'Las cajas ya te dieron media meta: el resto sale de responder.');
+      if (e) desc = `${desc} · ${tx(e.title)}: ${boxItemText(e.id, f.param)}`;
       const id = ++annId.current;
       setAnn({ id, ic: e?.ic ?? (o.kind === 'cut' ? 'bomb' : o.kind === 'mul' ? 'chest' : 'gem'), title: `${outcomeLabel(o)} ${o.kind === 'add' ? t('DIAMONDS', 'DIAMANTES') : ''}`.trim(), desc, color: e?.color ?? outcomeColor(o) });
       setTimeout(() => setAnn((a) => (a?.id === id ? null : a)), MSG_MS - 500);
@@ -353,6 +372,7 @@ export const GameView = memo(function GameView({ client, host, onExit, code, goa
   const intro = showIntro && performance.now() - startAt < 2600;
   const remaining = hud?.remaining ?? 0;
   const lowTime = remaining < 30000;
+  const barMax = client ? Math.max(client.startEnergy, client.per) : 1;
 
   return (
     <div className="cw-noselect relative h-full w-full overflow-hidden bg-[#2f8a3a]" onContextMenu={(e) => e.preventDefault()}>
@@ -370,12 +390,17 @@ export const GameView = memo(function GameView({ client, host, onExit, code, goa
       {/* top-left: diamonds + bars */}
       {client && me && (
         <div className="pointer-events-none absolute top-[max(10px,env(safe-area-inset-top))] left-3 flex flex-col gap-1.5">
+          <div className="flex items-center gap-1.5">
           <motion.div key={me.dia} initial={{ scale: 1.18 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 600, damping: 15 }} className="flex w-max items-center gap-2 rounded-2xl border-2 border-white/15 bg-[#141a3f]/85 py-1.5 pr-4 pl-2.5 shadow-lg">
-            {paint ? <GameIcon k="brush" size={26} /> : <Diamond size={26} />}
+            <ScoreIcon game={game} size={26} />
             <span className="text-[24px] leading-none font-black tabular-nums">{me.dia}</span>
             {goal ? <span className="text-[13px] font-bold text-white/55">/ {goal}</span> : null}
           </motion.div>
-          {!kb && <><Energy value={me.en} max={client.startEnergy} tired={!!(me.flags & FLAG.tired)} /><Bar value={me.hp} max={me.maxHp} color="#34d058" /><Bar value={me.sh} max={100} color="#2f8cff" /></>}
+          <motion.div key={`k${me.keys}`} initial={{ scale: 1.2 }} animate={{ scale: 1 }} title={t('Keys: each box takes one', 'Llaves: cada caja pide una')} className={cn('flex items-center gap-1 rounded-2xl border-2 bg-[#141a3f]/85 py-1.5 pr-3 pl-2 shadow-lg', me.keys ? 'border-white/15' : 'border-[#ff9f0a]')}>
+            <GameIcon k="key" size={24} /><span className={cn('text-[20px] leading-none font-black tabular-nums', !me.keys && 'text-[#ffb547]')}>{me.keys}</span>
+          </motion.div>
+          </div>
+          {!kb && <><Energy value={me.en} max={barMax} tired={!!(me.flags & FLAG.tired)} /><Bar value={me.hp} max={me.maxHp} color="#34d058" /><Bar value={me.sh} max={100} color="#2f8cff" /></>}
           {paint && me.team >= 0 && <div className="w-max rounded-full px-3 py-0.5 text-[13px] font-black text-white shadow" style={{ background: TEAM_COLORS[me.team] }}>{t('Team', 'Equipo')} {tx(TEAM_NAMES[me.team])}</div>}
         </div>
       )}
@@ -394,7 +419,7 @@ export const GameView = memo(function GameView({ client, host, onExit, code, goa
       ) : null}
 
       {/* running low: a reminder to answer (before you run dry) */}
-      {client && me && alive && !quiz && !(me.flags & FLAG.tired) && me.en < client.startEnergy * 0.25 && (
+      {client && me && alive && !quiz && !(me.flags & FLAG.tired) && me.en < client.per * 0.25 && (
         <motion.button type="button" initial={{ x: 60, opacity: 0 }} animate={{ x: 0, opacity: 1 }} onClick={() => openQuiz('q')}
           className="absolute top-[38%] right-3 z-20 flex w-[min(78vw,280px)] items-start gap-2.5 rounded-2xl border-2 border-[#ff9f0a] bg-white px-3.5 py-3 text-left text-[#1b2350] shadow-[0_8px_0_rgba(0,0,0,.25)]">
           <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#ff7a1a] text-[17px] font-black text-white">!</span>
@@ -435,7 +460,7 @@ export const GameView = memo(function GameView({ client, host, onExit, code, goa
                 <span className={cn('w-5 text-center', i === 0 ? 'text-[#ffd23f]' : i === 1 ? 'text-[#d8e1ea]' : i === 2 ? 'text-[#e8a066]' : 'text-white/55')}>{i + 1}</span>
                 <span className="h-3 w-3 shrink-0 rounded-full border border-black/40" style={{ background: b.team >= 0 ? TEAM_COLORS[b.team] : TEACHERS[b.char]?.look.top }} />
                 <span className="min-w-0 flex-1 truncate">{b.name}</span>
-                <span className="flex items-center gap-1 tabular-nums">{b.dia}{paint ? <GameIcon k="brush" size={13} /> : <Diamond size={13} />}</span>
+                <span className="flex items-center gap-1 tabular-nums">{b.dia}<ScoreIcon game={game} size={13} /></span>
               </div>
             ))}
           </div>
@@ -470,7 +495,7 @@ export const GameView = memo(function GameView({ client, host, onExit, code, goa
       {/* bottom-left: answer questions */}
       {client && !quiz && (alive || !kb) && (
         <div className={cn('absolute left-3 flex flex-col gap-2', mobile ? (kb ? 'top-[70px]' : 'top-[186px]') : 'bottom-[max(14px,env(safe-area-inset-bottom))]')}>
-          {kb && me && <KbStatus en={me.en} max={client.startEnergy} tired={!!(me.flags & FLAG.tired)} weapon={tx(weapon.name)} lvl={me.lvl} small={mobile} />}
+          {kb && me && <KbStatus en={me.en} max={barMax} tired={!!(me.flags & FLAG.tired)} weapon={tx(weapon.name)} lvl={me.lvl} small={mobile} />}
           <Btn tone="blue" big={!mobile} className={cn(mobile && 'h-12 px-4 text-[15px]')} onClick={() => openQuiz('q')} disabled={!alive}>
             <BookOpen size={mobile ? 18 : 22} /> {mobile ? t('Questions', 'Preguntas') : t('Answer questions', 'Responder preguntas')} {!mobile && <kbd className="rounded-md bg-black/25 px-1.5 text-[12px]">Q</kbd>}
           </Btn>
@@ -589,7 +614,7 @@ export const GameView = memo(function GameView({ client, host, onExit, code, goa
       )}
       {client && me && hud && !mobile && !quiz && performance.now() - startAt < 30000 && (
         <div className="pointer-events-none absolute bottom-[max(14px,env(safe-area-inset-bottom))] right-3 max-w-[calc(50%-150px)] text-right text-[11.5px] leading-snug font-semibold text-white/70 drop-shadow">
-          {kb ? t('A/D move (walk off an edge to go down) · W or Space jump, twice in the air · click to shoot', 'A/D moverse (para bajar, sal por el borde) · W o Espacio saltar, dos veces en el aire · clic disparar') : side ? t('A/D move · W or Space jump (twice in the air) · S drop down · aim with the mouse · click to shoot', 'A/D moverse · W o Espacio saltar (dos veces en el aire) · S bajar · apunta con el mouse · clic disparar') : t('WASD move · aim with the mouse · click to shoot · right click to walk', 'WASD moverse · apunta con el mouse · clic disparar · clic derecho caminar')}<br />{kb ? t('E power · Q questions · B upgrade your blaster · the higher their %, the farther they fly!', 'E poder · Q preguntas · B mejorar el bláster · ¡cuanto más % tengan, más lejos vuelan!') : paint ? t('E power · Q questions · stand on blocks to paint them your colour! Boxes give extra jumps.', 'E poder · Q preguntas · ¡párate en los bloques para pintarlos! Las cajas dan saltos extra.') : t('E power · R borrowed power · Q questions · B upgrades', 'E poder · R poder prestado · Q preguntas · B mejoras')}<br /><span className="text-[#ffe14d]">{t('Every step and shot costs energy · answer to recharge', 'Cada paso y disparo gasta energía · responde para recargar')}</span>
+          {kb ? t('A/D move (walk off an edge to go down) · W or Space jump, twice in the air · click to shoot', 'A/D moverse (para bajar, sal por el borde) · W o Espacio saltar, dos veces en el aire · clic disparar') : side ? t('A/D move · W or Space jump (twice in the air) · S drop down · aim with the mouse · click to shoot', 'A/D moverse · W o Espacio saltar (dos veces en el aire) · S bajar · apunta con el mouse · clic disparar') : t('WASD move · aim with the mouse · click to shoot · right click to walk', 'WASD moverse · apunta con el mouse · clic disparar · clic derecho caminar')}<br />{kb ? t('E power · Q questions · B upgrade your blaster · the higher their %, the farther they fly!', 'E poder · Q preguntas · B mejorar el bláster · ¡cuanto más % tengan, más lejos vuelan!') : paint ? t('E power · Q questions · stand on blocks to paint them your colour! Boxes give extra jumps.', 'E poder · Q preguntas · ¡párate en los bloques para pintarlos! Las cajas dan saltos extra.') : t('E power · R borrowed power · Q questions · B upgrades', 'E poder · R poder prestado · Q preguntas · B mejoras')}<br /><span className="text-[#ffe14d]">{t('Every step and shot costs energy · answer to recharge and get box keys', 'Cada paso y disparo gasta energía · responde para recargar y ganar llaves')}</span>
         </div>
       )}
     </div>

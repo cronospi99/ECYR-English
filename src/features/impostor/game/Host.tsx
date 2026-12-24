@@ -4,13 +4,15 @@ import { qrDataUrl } from "./qr";
 import { awardGamePoints, type Award } from "@/features/cards/api";
 import * as E from "./engine";
 import { Relay, makeCode, makeId, type NetStatus } from "@/lib/relay";
-import { defaultSettings, type FromHost, type HostState, type Pos, type PosMsg, type PublicPlayer, type Settings, type ToHost } from "./types";
+import { PROTOCOL, defaultSettings, type FromHost, type HostState, type Pos, type PosMsg, type PublicPlayer, type Settings, type ToHost } from "./types";
 import { Header } from "../shared/Header";
 import { Fit } from "../shared/Fit";
 import { g } from "./i18n";
-import { LingoBadge, Lingo, useClock } from "./Character";
-import { MapDefs, MapDynamic, MapStatic, Watchman } from "./MapView";
-import { ALARM_PANELS, FUSE, WORLD, rooms, stations } from "./map";
+import { LingoBadge } from "./Character";
+import { mapOf, placeName } from "./maps";
+import { fill } from "./labels";
+import { HostMap, LessonPicker, MapPicker } from "./Lobby";
+import { loadPack, lessonName, splitRef, unitInfo } from "./units";
 import { ChatFeed, MeetingSplash, SoundToggle } from "./ui";
 import { sfx, startSiren, stopSiren, unlockAudio } from "./sfx";
 import { Hatch } from "../classic/ClassicGame";
@@ -24,8 +26,10 @@ function restore(): { code: string; hostId: string; state: HostState } {
     if (raw) {
       const v = JSON.parse(raw);
       if (v && v.code && v.state) {
-        /* merge defaults so a session saved by an older version still works */
+        /* merge defaults so a session saved by an older version still works; its game belongs to another map */
+        const old = !v.state.settings?.map;
         v.state = { ...E.createState(v.code), ...v.state, settings: { ...defaultSettings, ...v.state.settings } };
+        if (old) { E.backToLobby(v.state); v.state.settings.killCooldown = 0; }
         return v;
       }
     }
@@ -56,10 +60,20 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
     outs.forEach((o) => relay.current?.send(o.msg, o.to));
   }, []);
 
+  /* the relay takes 30 messages per second from each screen: when a whole class acts at once
+     (votes, missions) the changes are grouped, at most ten public states per second */
+  const sent = useRef({ at: 0, phase: "", timer: 0 });
   const broadcast = useCallback((st: HostState) => {
-    const msg: FromHost = { k: "state", s: E.publicState(st, Date.now()) };
-    relay.current?.send(msg);
+    const o = sent.current, now = Date.now(), wait = o.at + 100 - now;
+    if (wait > 0 && o.phase === st.phase) {
+      if (!o.timer) o.timer = window.setTimeout(() => { o.timer = 0; broadcast(ref.current); }, wait);
+      return;
+    }
+    if (o.timer) { window.clearTimeout(o.timer); o.timer = 0; }
+    o.at = now; o.phase = st.phase;
+    relay.current?.send({ k: "state", s: E.publicState(st, now) } satisfies FromHost);
   }, []);
+  useEffect(() => { const o = sent.current; return () => { window.clearTimeout(o.timer); o.timer = 0; }; }, []);
 
   /* run a rule on a copy of the state, then publish */
   const apply = useCallback((fn: (d: HostState, now: number) => E.Out[] | void) => {
@@ -93,7 +107,9 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
       apply((d, now) => {
         switch (m.k) {
           case "hello": {
-            const outs = E.hello(d, id, m.name, m.look, !!m.teacher, { uid: m.uid, card: m.card });
+            /* a phone with the previous version of the game would walk through walls: ask it to reload instead */
+            if ((m.v || 1) < PROTOCOL) return [{ to: id, msg: { k: "toast", text: d.settings.lang === "es" ? "Recarga esta página para entrar: hay una versión nueva. / Reload this page to join." : "Reload this page to join: there is a new version. / Recarga esta página." } }];
+            const outs = E.hello(d, id, m.name, m.look, !!m.teacher, { uid: m.uid, card: m.card }, now);
             const p = d.players.find((x) => x.id === id);
             if (p && d.phase !== "lobby" && p.tasks.length) outs.push({ to: id, msg: { k: "secret", s: E.secretFor(d, id, now) } });
             return outs;
@@ -102,7 +118,10 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
           case "kill": return E.kill(d, id, m.target, pos.current, now);
           case "report": return E.report(d, id, m.body, pos.current, now);
           case "emergency": return E.emergency(d, id, pos.current, now);
-          case "task": return E.taskDone(d, id, m.station, now);
+          case "task": return E.taskDone(d, id, m.station, now, m.r);
+          case "ready": return E.ready(d, id, now);
+          case "doors": return E.doors(d, id, m.room, now);
+          case "fixWifi": return E.fixWifi(d, id, pos.current, now);
           case "vote": return E.vote(d, id, m.target, now);
           case "chat": return E.chat(d, id, m.text, now);
           case "sabotage": return E.sabotage(d, id, m.kind, now);
@@ -122,7 +141,7 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
       const probe: HostState = structuredClone(cur);
       const outs = E.tick(probe, Date.now(), pos.current);
       const changed = outs.length || probe.phase !== cur.phase || probe.meeting?.stage !== cur.meeting?.stage || probe.phaseEndsAt !== cur.phaseEndsAt
-        || JSON.stringify(probe.sabotage) !== JSON.stringify(cur.sabotage);
+        || JSON.stringify(probe.sabotage) !== JSON.stringify(cur.sabotage) || !!probe.doors !== !!cur.doors;
       if (changed) apply((d, now) => E.tick(d, now, pos.current));
       else if (++beat % 8 === 0) broadcast(cur);
     }, 250);
@@ -186,6 +205,8 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
   const name = (id?: string) => (id === "teacher" ? (s.settings.lang === "es" ? "el profesor" : "the teacher") : s.players.find((p) => p.id === id)?.name || "?");
   const tt = E.taskTotals(s);
   const alive = s.players.filter((p) => p.alive).length;
+  const es = s.settings.lang === "es", map = mapOf(s.settings.map);
+  const [more, setMore] = useState(false);
 
   return (
     <div className="page">
@@ -215,19 +236,21 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
           {s.sabotage && (
             <div style={{ padding: "12px 16px", border: "3px solid #0e1113", borderRadius: 5, background: "#b4441f", color: "#fff3e0", font: "700 18px 'Space Mono',monospace", animation: "imp-blink 1s infinite" }}>
               {s.sabotage.kind === "alarm"
-                ? <><AppIcon name="siren" /> {`${T.fireAlarm} — ${Math.ceil(Math.max(0, s.sabotage.endsAt - now) / 1000)}s · ${T.alarmMsg}`}</>
-                : <><AppIcon name="bulb" /> {`${T.lightsOut} — ${T.lightsMsg}`}</>}
+                ? <><AppIcon name="siren" /> {Math.ceil(Math.max(0, s.sabotage.endsAt - now) / 1000)}s · {fill(T.alarmMsg, { a: placeName(map, map.spec.panels[0].room, es), b: placeName(map, map.spec.panels[1].room, es) })}</>
+                : s.sabotage.kind === "lights" ? <><AppIcon name="bulb" /> {fill(T.lightsMsg, { room: placeName(map, map.spec.fuse.room, es) })}</>
+                  : <><AppIcon name="phone" /> {fill(T.wifiMsg, { room: placeName(map, map.spec.router.room, es) })}</>}
             </div>
           )}
           {s.bathLocked && <div className="tag" style={{ alignSelf: "flex-start", color: "#0e1113", background: "#f2efe6", fontSize: 13 }}><AppIcon name="ban" style={{ color: "#e23d4f" }} /> {T.bathLocked}</div>}
-          <HostMap players={s.players} pos={pos} bodies={teacherView ? s.bodies : []} show={teacherView} bathLocked={s.bathLocked} sabotage={s.sabotage?.kind} held={s.sabotage ? Object.keys(s.sabotage.holds).filter((k) => s.sabotage!.holds[k].length) : []} />
+          <HostMap s={s} pos={pos} show={teacherView} es={es} />
         </div>
       )}
 
-      {s.phase !== "play" && <Fit>
+      {s.phase !== "play" && <Stage scroll={s.phase === "lobby"}>
 
       {s.phase === "lobby" && (
-        <div className="stack-sm pad-sm" style={{ flex: 1, display: "grid", gridTemplateColumns: "minmax(min(340px,100%),0.8fr) minmax(min(420px,100%),1.2fr)", gap: 36, padding: "30px 30px", alignItems: "start" }}>
+        <div className="lobby pad-sm" style={{ padding: "22px 28px" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 20, minWidth: 0 }}>
           {demo ? (
             <div>
               <div className="kicker" style={{ marginBottom: 14, background: "#9b6bd3" }}><AppIcon name="robot" /> {T.demoMode}</div>
@@ -250,8 +273,6 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
             <p className="lead" style={{ marginTop: 16, fontSize: 16 }}>{T.hostHelp}</p>
           </div>
           )}
-
-          <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
             <div className="plate">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
                 <span className="lbl lbl-y">{s.players.length} {T.players}</span>
@@ -269,24 +290,11 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
               </div>
             </div>
 
-            <div className="plate">
-              <div className="lbl lbl-y" style={{ marginBottom: 14 }}>{T.settings}</div>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 18 }}>
-                <Setting label={T.language} opts={[["en", "English"], ["es", "Español"]]} cur={s.settings.lang} onPick={(v) => setSetting("lang", v)} />
-                <Setting label={T.level} opts={(["A1", "A2", "B1", "B2", "C1", "Mixed"] as const).map((x) => [x, x])} cur={s.settings.level} onPick={(v) => setSetting("level", v)} />
-                <Setting label={T.impostors} opts={[[1, "1"], [2, "2"], [3, "3"]]} cur={s.settings.impostors} onPick={(v) => setSetting("impostors", v)} />
-                <Setting label={T.tasks} opts={[[3, "3"], [4, "4"], [5, "5"], [6, "6"]]} cur={s.settings.tasksPerPlayer} onPick={(v) => setSetting("tasksPerPlayer", v)} />
-                <Setting label={T.cooldown} opts={[[20, "20s"], [30, "30s"], [45, "45s"]]} cur={s.settings.killCooldown} onPick={(v) => setSetting("killCooldown", v)} />
-                <Setting label={T.talkTime} opts={[[30, "30s"], [45, "45s"], [60, "60s"], [90, "90s"]]} cur={s.settings.talkSecs} onPick={(v) => setSetting("talkSecs", v)} />
-                <Setting label={T.voteTime} opts={[[30, "30s"], [40, "40s"], [60, "60s"]]} cur={s.settings.voteSecs} onPick={(v) => setSetting("voteSecs", v)} />
-                <Setting label={T.sabotageOpt} opts={[[1, T.on], [0, T.off]]} cur={s.settings.sabotage ? 1 : 0} onPick={(v) => setSetting("sabotage", !!v)} />
-                <Setting label={T.ventsOpt} opts={[[1, T.on], [0, T.off]]} cur={s.settings.vents ? 1 : 0} onPick={(v) => setSetting("vents", !!v)} />
-                <Setting label={T.chatOpt} opts={[["quick", T.quickOnly], ["free", T.freeText]]} cur={s.settings.chat} onPick={(v) => setSetting("chat", v)} />
-              </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
+              <button type="button" className="btn btn-y btn-big" disabled={!E.canStart(s)} onClick={() => { unlockAudio(); apply((d, n) => { const o = E.startGame(d, n); d.matchId = `${init.code}-${d.round}-${makeId()}`; if (import.meta.env.DEV && location.search.includes("bath=locked")) d.bathLocked = true; return o; }); }}>{T.start}</button>
+              <SoundToggle T={T} />
+              {!E.canStart(s) && <span className="lbl">{T.needThree}</span>}
             </div>
-
-            <MissionsPlate s={s} T={T} />
-
             {!demo && <div className="plate" style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
               {tqr && <img src={tqr} alt="Teacher QR" style={{ width: 120, height: 120, border: "3px solid #0e1113", borderRadius: 6, imageRendering: "pixelated" }} />}
               <div style={{ flex: 1, minWidth: 200 }}>
@@ -295,12 +303,36 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
                 <button type="button" className="btn btn-s btn-sm" onClick={() => window.open(teacherUrl, "_blank", "width=420,height=860")}>{T.openWindow}</button>
               </div>
             </div>}
+          </div>
 
-            <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
-              <button type="button" className="btn btn-y btn-big" disabled={!E.canStart(s)} onClick={() => { unlockAudio(); apply((d, n) => { const o = E.startGame(d, n); d.matchId = `${init.code}-${d.round}-${makeId()}`; if (import.meta.env.DEV && location.search.includes("bath=locked")) d.bathLocked = true; return o; }); }}>{T.start}</button>
-              <SoundToggle T={T} />
-              {!E.canStart(s) && <span className="lbl">{T.needThree}</span>}
+          <div style={{ display: "flex", flexDirection: "column", gap: 20, minWidth: 0 }}>
+            <MapPicker T={T} es={es} st={s.settings} set={setSetting} />
+
+            <div className="plate">
+              <div style={{ font: "400 20px 'Archivo Black',sans-serif", color: "#f5c518", marginBottom: 14 }}><AppIcon name="gear" /> {T.settings}</div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: 18 }}>
+                <Setting label={T.impostors} opts={[[1, "1"], [2, "2"], [3, "3"]]} cur={s.settings.impostors} onPick={(v) => setSetting("impostors", v)}
+                  note={s.players.length >= 4 ? fill(T.suggested, { n: String(s.players.length), k: String(s.players.length < 15 ? 1 : s.players.length < 18 ? 2 : 3) }) : undefined} />
+                <Setting label={T.tasks} opts={[[3, "3"], [4, "4"], [5, "5"], [6, "6"]]} cur={s.settings.tasksPerPlayer} onPick={(v) => setSetting("tasksPerPlayer", v)} />
+                <Setting label={T.language} opts={[["en", "English"], ["es", "Español"]]} cur={s.settings.lang} onPick={(v) => setSetting("lang", v)} />
+              </div>
+              <button type="button" className="btn btn-d btn-sm" aria-expanded={more} style={{ marginTop: 16 }} onClick={() => setMore((x) => !x)}>{T.advanced} {more ? "▾" : "▸"}</button>
+              {more && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: 18, marginTop: 16 }}>
+                <Setting label={T.cooldown} opts={[[0, "Auto"], [20, "20s"], [30, "30s"], [45, "45s"], [60, "60s"]]} cur={s.settings.killCooldown} onPick={(v) => setSetting("killCooldown", v)} />
+                <Setting label={T.talkTime} opts={[[30, "30s"], [45, "45s"], [60, "60s"], [90, "90s"]]} cur={s.settings.talkSecs} onPick={(v) => setSetting("talkSecs", v)} />
+                <Setting label={T.voteTime} opts={[[30, "30s"], [40, "40s"], [60, "60s"]]} cur={s.settings.voteSecs} onPick={(v) => setSetting("voteSecs", v)} />
+                <Setting label={T.sabotageOpt} opts={[[1, T.on], [0, T.off]]} cur={s.settings.sabotage ? 1 : 0} onPick={(v) => setSetting("sabotage", !!v)} />
+                <Setting label={T.ventsOpt} opts={[[1, T.on], [0, T.off]]} cur={s.settings.vents ? 1 : 0} onPick={(v) => setSetting("vents", !!v)} />
+                <Setting label={T.chatOpt} opts={[["quick", T.quickOnly], ["free", T.freeText]]} cur={s.settings.chat} onPick={(v) => setSetting("chat", v)} />
+              </div>}
             </div>
+
+            <MissionsPlate s={s} T={T} />
+
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 20, minWidth: 0 }}>
+            <LessonPicker T={T} es={es} st={s.settings} set={setSetting} />
           </div>
         </div>
       )}
@@ -309,7 +341,7 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
         <Center>
           <div className="kicker">{s.round}</div>
           <h1 className="h1" style={{ textAlign: "center" }}>{s.settings.lang === "es" ? "¡Mira tu móvil!" : "Check your phone!"}</h1>
-          <div className="tag" style={{ color: "#f5c518", fontSize: 16 }}><AppIcon name="target" /> {tt.total} {T.missionsToday} · {stations.length} {T.onMap}</div>
+          <div className="tag" style={{ color: "#f5c518", fontSize: 16 }}><AppIcon name="target" /> {es ? map.spec.es : map.spec.en} · {tt.total} {T.missionsToday}</div>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center", maxWidth: 900 }}>
             {s.players.map((p) => <LingoBadge key={p.id} look={p.look} size={64} style={{ animation: "imp-bob 1.4s ease-in-out infinite" }} />)}
           </div>
@@ -331,6 +363,8 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
               <div style={{ fontSize: 17, color: "rgba(242,239,230,0.7)" }}>
                 {s.meeting.reason !== "teacher" && <>{T.by} <b>{name(s.meeting.caller)}</b></>}
                 {s.meeting.victim && <> · {T.victim}: <b style={{ color: "#f0947a" }}>{name(s.meeting.victim)}</b></>}
+                {s.meeting.room && s.meeting.victim && <> · {T.foundIn}: <b style={{ color: "#f5c518" }}>{map.place(s.meeting.room).en}</b></>}
+                {s.meeting.stage === "talk" && <>{s.meeting.reason !== "teacher" && " · "}{s.meeting.ready.length}/{s.players.filter((p) => p.alive && p.connected).length} {T.readyCount}</>}
               </div>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
@@ -359,9 +393,16 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
       {s.phase === "end" && (
         <EndScreen pub={pub} lang={s.settings.lang} note={demo ? undefined : cardsNote} onAgain={() => apply((d) => E.backToLobby(d))} />
       )}
-      </Fit>}
+      </Stage>}
     </div>
   );
+}
+
+/* everything fits the projector at a glance; on a phone the lobby scrolls instead of shrinking to nothing */
+function Stage({ scroll, children }: { scroll: boolean; children: React.ReactNode }) {
+  const [narrow, setNarrow] = useState(window.innerWidth < 720);
+  useEffect(() => { const f = () => setNarrow(window.innerWidth < 720); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []);
+  return scroll && narrow ? <div style={{ flex: 1, minHeight: 0, overflowY: "auto", overflowX: "hidden" }}>{children}</div> : <Fit>{children}</Fit>;
 }
 
 function useNow(active: boolean) {
@@ -374,7 +415,7 @@ function useNow(active: boolean) {
   return now;
 }
 
-function Setting<V extends string | number>({ label, opts, cur, onPick }: { label: string; opts: readonly (readonly [V, string])[]; cur: V; onPick: (v: V) => void }) {
+function Setting<V extends string | number>({ label, opts, cur, onPick, note }: { label: string; note?: string; opts: readonly (readonly [V, string])[]; cur: V; onPick: (v: V) => void }) {
   return (
     <div>
       <div className="lbl" style={{ marginBottom: 8 }}>{label}</div>
@@ -383,6 +424,7 @@ function Setting<V extends string | number>({ label, opts, cur, onPick }: { labe
           <button key={String(v)} type="button" className={"opt " + (v === cur ? "on" : "off")} style={{ padding: "8px 12px", fontSize: 12 }} onClick={() => onPick(v)}>{l}</button>
         ))}
       </div>
+      {note && <div style={{ marginTop: 7, fontSize: 13, color: "rgba(242,239,230,0.7)" }}>{note}</div>}
     </div>
   );
 }
@@ -410,19 +452,10 @@ function MissionsPlate({ s, T }: { s: HostState; T: ReturnType<typeof g> }) {
     </div>
   );
   return (
-    <div className="plate">
-      <div className="lbl lbl-y" style={{ marginBottom: 10 }}><AppIcon name="map" /> {T.missionsTitle}</div>
-      <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 10 }}>
-        <Num n={m.onMap} l={`${T.onMap} · ${m.rooms} ${T.inRooms}`} />
-        <Num n={m.perStudent} l={T.perStudent} />
-        <Num n={m.classGoal || "—"} l={`${T.classGoal}${m.good ? ` (${m.good} × ${m.perStudent})` : ""}`} />
-      </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(190px,1fr))", gap: "3px 12px", fontSize: 13 }}>
-        {stations.map((st) => {
-          const r = rooms.find((x) => x.id === st.room)!;
-          return <div key={st.id} style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}><span style={{ color: r.accent }}>■</span> <b>{r.en}</b> · {st.label}</div>;
-        })}
-      </div>
+    <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+      <Num n={m.onMap} l={`${T.onMap} · ${m.rooms} ${T.inRooms}`} />
+      <Num n={m.perStudent} l={T.perStudent} />
+      <Num n={m.classGoal || "—"} l={`${T.classGoal}${m.good ? ` (${m.good} × ${m.perStudent})` : ""}`} />
     </div>
   );
 }
@@ -435,38 +468,6 @@ export function TaskBar({ label, done, total }: { label: string; done: number; t
       <span className="bar" style={{ height: 22, border: "3px solid #0e1113", display: "block" }}>
         <span style={{ width: pct + "%", backgroundImage: "repeating-linear-gradient(45deg,#7bbf5a 0 9px,#5f9a2b 9px 18px)", transition: "width .4s" }} />
       </span>
-    </div>
-  );
-}
-
-/* projector map: floor plan scaled to fit; players only in teacher view */
-function HostMap({ players, pos, bodies, show, sabotage, held, bathLocked }: { players: HostState["players"]; pos: React.MutableRefObject<Record<string, Pos>>; bodies: HostState["bodies"]; show: boolean; sabotage?: string; held: string[]; bathLocked?: boolean }) {
-  const t = useClock(true, show ? 30 : 6);
-  return (
-    <div style={{ flex: 1, minHeight: 0, border: "4px solid #0e1113", borderRadius: 6, overflow: "hidden", background: "#141a1d", boxShadow: "0 6px 0 #0e1113" }}>
-      <svg viewBox={`40 20 ${WORLD.w - 40} ${WORLD.h - 20}`} preserveAspectRatio="xMidYMid meet" style={{ width: "100%", height: "100%", display: "block" }}>
-        <MapDefs />
-        <MapStatic />
-        <MapDynamic bathLocked={bathLocked} />
-        <Watchman t={t} lookDir={Math.sin(t * 0.5) > 0 ? 1 : -1} />
-        {bodies.map((b) => {
-          const p = players.find((x) => x.id === b.id);
-          return p ? <g key={b.id} transform={`translate(${b.x},${b.y})`}><Lingo look={p.look} dead /></g> : null;
-        })}
-        {sabotage === "lights" && <rect x={0} y={0} width={WORLD.w} height={WORLD.h} fill="#000" opacity={0.55} />}
-        {sabotage === "lights" && <circle cx={FUSE.x} cy={FUSE.y - 46} r={60 + Math.sin(t * 8) * 8} fill="none" stroke="#e23d4f" strokeWidth={8} />}
-        {sabotage === "alarm" && ALARM_PANELS.map((a) => <circle key={a.id} cx={a.x} cy={a.y - 8} r={56 + Math.sin(t * 10) * 8} fill="none" stroke={held.includes(a.id) ? "#7bbf5a" : "#e23d4f"} strokeWidth={8} />)}
-        {show && players.map((p) => {
-          const q = pos.current[p.id];
-          if (!q || q.vent) return null;
-          return (
-            <g key={p.id} transform={`translate(${q.x},${q.y})`}>
-              <Lingo look={p.look} ghost={!p.alive} dir={q.dir} moving={q.moving} t={t} seed={p.id} />
-              <text y={-118} textAnchor="middle" fontSize={22} fontWeight={800} fill="#f2efe6" stroke="#0e1113" strokeWidth={5} paintOrder="stroke">{p.name}</text>
-            </g>
-          );
-        })}
-      </svg>
     </div>
   );
 }
@@ -539,7 +540,7 @@ export function EjectScene({ pub, lang, impLeft }: { pub: ReturnType<typeof E.pu
 export function EndScreen({ pub, lang, onAgain, note }: { pub: ReturnType<typeof E.publicState>; lang: "en" | "es"; onAgain?: () => void; note?: string }) {
   const T = g(lang);
   const crewWin = pub.winner === "crew";
-  const why = pub.winReason === "tasks" ? T.whyTasks : pub.winReason === "impostorsOut" ? T.whyOut : pub.winReason === "outnumber" ? T.whyOutnumber : T.teacherEnded;
+  const why = pub.winReason === "tasks" ? T.whyTasks : pub.winReason === "impostorsOut" ? T.whyOut : pub.winReason === "outnumber" ? T.whyOutnumber : pub.winReason === "alarm" ? T.whyAlarm : pub.winReason === "impostorLeft" ? T.impLeftGame : T.teacherEnded;
   const imps = pub.players.filter((p) => p.role === "impostor");
   return (
     <Center>
@@ -565,9 +566,37 @@ export function EndScreen({ pub, lang, onAgain, note }: { pub: ReturnType<typeof
             ))}
           </div>
         </div>
+        {!!pub.review?.length && <Review T={T} es={lang === "es"} rows={pub.review} />}
         {note && <div className="tag" style={{ alignSelf: "flex-start", color: "#f2efe6", fontSize: 12, whiteSpace: "normal", lineHeight: 1.4 }}>{note}</div>}
         {onAgain && <div><button type="button" className="btn btn-y btn-big" onClick={onAgain}>{T.playAgain}</button></div>}
       </div>
     </Center>
+  );
+}
+
+/* what the class got right at the first try, lesson by lesson: the plan for the next ten minutes of class */
+function Review({ T, es, rows }: { T: ReturnType<typeof g>; es: boolean; rows: { k: string; ok: number; n: number }[] }) {
+  const [, setReady] = useState(0);
+  const levels = [...new Set(rows.map((r) => splitRef(r.k.split(":")[0]).level))].join();
+  useEffect(() => { let on = true; levels.split(",").forEach((l) => void loadPack(l as "A1").then(() => on && setReady((n) => n + 1)).catch(() => {})); return () => { on = false; }; }, [levels]);
+  return (
+    <div className="plate">
+      <div style={{ font: "400 20px 'Archivo Black',sans-serif", color: "#f5c518" }}><AppIcon name="books" /> {T.toReview}</div>
+      <div style={{ fontSize: 14, color: "rgba(242,239,230,0.75)", margin: "2px 0 12px" }}>{T.toReviewHelp}</div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(270px,1fr))", gap: 8 }}>
+        {rows.slice(0, 8).map((r) => {
+          const [ref, l] = r.k.split(":"), u = unitInfo(ref), pct = Math.round((r.ok / r.n) * 100);
+          return (
+            <div key={r.k} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 10px", border: "3px solid #0e1113", borderRadius: 5, background: "#20262a" }}>
+              <span style={{ font: "400 18px 'Archivo Black',sans-serif", minWidth: 50, textAlign: "right", color: pct >= 75 ? "#9fd486" : pct >= 45 ? "#f5c518" : "#ff8f6a" }}>{r.ok}/{r.n}</span>
+              <span style={{ minWidth: 0 }}>
+                <span style={{ display: "block", fontSize: 15, fontWeight: 800, lineHeight: 1.2 }}>{lessonName(ref, Number(l), es) || "…"}</span>
+                <span style={{ fontSize: 12.5, color: "rgba(242,239,230,0.65)" }}>{u ? `${u.level} · ${T.unitWord} ${u.n} · ${u.title}` : ref}</span>
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 }

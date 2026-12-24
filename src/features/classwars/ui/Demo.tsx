@@ -10,7 +10,7 @@ import { cn } from '@/lib/cn';
 import { HostSession } from '../game/host';
 import { ClientSession } from '../game/client';
 import { curriculumQuestions, savePick, savedPick, shuffleOptions, type Pick } from '../game/questions';
-import { BOT_LEVELS, type Game } from '../game/constants';
+import { BOT_LEVELS, GAME_NAMES, START_ENERGY, type Game } from '../game/constants';
 import { UnitPicker } from './UnitPicker';
 import { BOT_LEVEL_NAMES } from './Host';
 import { GameIcon } from './kit';
@@ -22,8 +22,8 @@ const loadSet = (): DemoSet => {
   const d: DemoSet = { game: 'arena', bots: 7, botLevel: 0, minutes: 5 };
   try { const v = JSON.parse(localStorage.getItem(DEMO_KEY) || '{}'); return { game: ['arena', 'paint', 'kb'].includes(v.game) ? v.game : d.game, bots: Math.min(20, Math.max(1, Number(v.bots) || d.bots)), botLevel: Math.min(2, Math.max(0, Number(v.botLevel) || 0)), minutes: [3, 5, 8].includes(v.minutes) ? v.minutes : d.minutes }; } catch { return d; }
 };
-const GAME_INFO: Record<Game, { ic: IconKey; name: [string, string] }> = {
-  arena: { ic: 'gem', name: ['Classic', 'Clásico'] }, paint: { ic: 'splat', name: ['Color Clash', 'Color Clash'] }, kb: { ic: 'launch', name: ['Knockback', 'Knockback'] },
+const GAME_INFO: Record<Game, { ic: IconKey; name: readonly [string, string] }> = {
+  arena: { ic: 'gem', name: ['Classic', 'Clásico'] }, paint: { ic: 'splat', name: GAME_NAMES.paint }, kb: { ic: 'launch', name: GAME_NAMES.kb },
 };
 import { CharacterPicker } from './CharacterPicker';
 import { GameView } from './GameView';
@@ -54,7 +54,7 @@ export function DemoScreen() {
       if (cancelled) return;
       const code = 'DEMO' + makeCode();
       const host = new HostSession({
-        code, matchId: makeId(), durationMin: set.minutes, startEnergy: 1200, goal: 0, maxPlayers: 1, questions: qs, source: `Demo ${pick.lv}${pick.un ? ' · U' + pick.un : ''}`,
+        code, matchId: makeId(), durationMin: set.minutes, startEnergy: START_ENERGY, goal: 0, maxPlayers: 1, questions: qs, source: `Demo ${pick.lv}${pick.un ? ' · U' + pick.un : ''}`,
         bots: set.bots, demo: true, hostName: 'Demo', game: set.game, teams: 2, botLevel: set.botLevel,
       });
       const name = (profile?.full_name ?? t('You', 'Tú')).split(' ')[0];
@@ -84,7 +84,7 @@ export function DemoScreen() {
   if (run && pair) {
     const { client } = pair;
     if (client.phase === 'playing') return <GameView client={client} onExit={() => setRun(0)} />;
-    if (client.phase === 'ended') return <Podium results={client.results} myIdx={client.myIdx} saved={t('Demo: card points are not saved.', 'Demo: los puntos de carta no se guardan.')} onAgain={() => setRun((r) => r + 1)} againLabel={t('Play again', 'Jugar otra vez')} onExit={() => setRun(0)} exitLabel={t('Menu', 'Menú')} />;
+    if (client.phase === 'ended') return <Podium game={client.game} winnerTeam={client.winnerTeam} results={client.results} myIdx={client.myIdx} saved={t('Demo: card points are not saved.', 'Demo: los puntos de carta no se guardan.')} onAgain={() => setRun((r) => r + 1)} againLabel={t('Play again', 'Jugar otra vez')} onExit={() => setRun(0)} exitLabel={t('Menu', 'Menú')} />;
     return <div className="grid h-full place-items-center"><Loading text={t('Getting the field ready…', 'Preparando el campo…')} /></div>;
   }
   if (run) return <div className="grid h-full place-items-center"><Loading text={t('Getting the field ready…', 'Preparando el campo…')} /></div>;

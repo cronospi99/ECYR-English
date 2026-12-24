@@ -6,6 +6,8 @@ export const WORLD_H = 2400;
 /** Game modes: the lawn arena (classic / race), team paint and the side-view knockback stage. */
 export type Game = 'arena' | 'paint' | 'kb';
 export const GAMES: readonly Game[] = ['arena', 'paint', 'kb'];
+/** What the side-view modes are called on screen (their code names stay paint / kb). */
+export const GAME_NAMES = { paint: ['Splash Recess', 'Splash Recess'], kb: ['Sky Detention', 'Sky Detention'] } as const;
 /** Both newer modes are side-view platformers (left / right + jump). */
 export const sideView = (g: Game | string) => g === 'kb' || g === 'paint';
 /** Color Clash block size (the level is a grid of blocks you paint by standing on them). */
@@ -71,12 +73,50 @@ export const CHAR_SCALE = 0.56; // TeacherToon units → world px
 
 /* Energy: everyone starts with it, every step and every shot spends it, and only correct answers
    refill it. At 0 you cannot move, shoot or use powers until you answer. */
-export const START_ENERGY = 1200; // default; the teacher picks it per match (ENERGY_RANGE)
+export const START_ENERGY = 1500; // default; the teacher picks it per match (ENERGY_RANGE)
 export const ENERGY_RANGE = { min: 200, max: 6000, step: 100 } as const;
-/** Energy per pixel walked (≈ 17 per second at base speed). */
-export const STEP_COST = 1 / 14;
+/** Energy a correct answer gives (before upgrades); the teacher picks it per match. */
+export const ANSWER_ENERGY = 1500;
+export const ANSWER_RANGE = { min: 500, max: 5000, step: 100 } as const;
+/** Every step costs this much: a non-stop run empties one answer in about 20 seconds. */
+export const STEP_ENERGY = 10;
+/** Length of one step: a stride on the lawn, one block in the side-view modes. */
+export const STEP_PX = 32;
+export const STEP_PX_SIDE = 48;
+export const stepCost = (side: boolean) => STEP_ENERGY / (side ? STEP_PX_SIDE : STEP_PX);
+
+/* Keys: mystery boxes open with one key, and keys come from correct answers. */
+export const KEYS_START = 3;
+export const KEYS_PER_ANSWER = 2;
+export const KEYS_MAX = 8;
+/** One box can never add or take more diamonds than this (no jackpots, no ruin). */
+export const BOX_CAP = 150;
+
+/* Race: every correct answer moves you this many diamonds toward the goal, and boxes and knock-outs
+   together can only cover half of it, so nobody wins without answering. */
+export const RACE_ANSWER = 50;
+export const RACE_LOOT = 0.5;
+
+/* Knockback score: launching a rival, and half as much for every correct answer. */
+export const KB_LAUNCH = 100;
+export const KB_ANSWER = 50;
+
+/** Extra time when the leading teams are level at the end (Color Clash). */
+export const OVERTIME_MS = 30000;
+
+/* Wrong answers: time to read the right one. Answering in a blink (or missing three in a row)
+   waits longer, so guessing pays less than reading. */
+export const WRONG_MS = 3000;
+export const HASTY_MS = 7000;
+export const HASTY_UNDER = 1500;
+export const wrongPause = (tookMs: number, missesInARow: number) => (tookMs < HASTY_UNDER || missesInARow >= 3 ? HASTY_MS : WRONG_MS);
 /** A touched mystery box stays grey this long, then it can be opened again. */
 export const BOX_COOLDOWN_MS = 10000;
+
+/** Map size step for a group: 0 small, 1 medium, 2 normal, 3 large (so a class of 8 meets as often
+    as one of 35). */
+export const mapSize = (people: number) => (people <= 8 ? 0 : people <= 16 ? 1 : people <= 28 ? 2 : 3);
+export const SIZE_K = [0.74, 0.87, 1, 1.18] as const;
 
 /** Portals (teleport + spawn) grow with the number of people in the match. */
 export const portalCount = (players: number) => clamp(7 + Math.ceil(Math.max(0, players - 6) / 3), 7, 17);
