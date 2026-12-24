@@ -45,7 +45,7 @@ const AREAS = [
     icon: Languages,
     color: 'var(--pink)',
     title: 'Vocabulary',
-    body: 'Linking words by function, hundreds of adjectives by category and adverbs by type, with examples, audio, quiz and PDF task.',
+    body: 'Linking words by function, prepositions with drawings, idioms, adjectives and adverbs, with examples, audio, quizzes and PDF task.',
     skill: 'vocabulary' as const,
   },
   {
@@ -61,7 +61,7 @@ const AREAS = [
     icon: Wrench,
     color: 'var(--indigo)',
     title: 'Verb Lab',
-    body: 'More than 1,000 verbs with their 3 forms, 384 C1 academic verbs, -ed pronunciation, a timed quiz, phrasal verbs by family and the 10 verb patterns.',
+    body: 'More than 2,000 verbs with their 3 forms, 384 C1 academic verbs, -ed pronunciation, a timed quiz, phrasal verbs by family and the 10 verb patterns.',
     skill: 'grammar' as const,
   },
   {

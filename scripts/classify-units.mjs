@@ -22,6 +22,9 @@ const expand = (s) => {
   return new RegExp(s, 'gi');
 };
 const COMPILED = Object.fromEntries(Object.entries(DETECTORS).map(([k, list]) => [k, list.map((d) => ({ ...d, re: d.list.map(expand) }))]));
+// Structures that turn up in every text prove little: they only win when nothing else does.
+const GENERIC = { 'C2-1:0': 0.3, 'C1-3:0': 0.15, 'C1-10:0': 0.75, 'A1-3:2': 0.55, 'A1-1:0': 0.85, 'B2-3:0': 0.8 };
+const weight = (key, i) => GENERIC[`${key}:${i}`] ?? 1;
 const straight = (s) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
 
 /** Non-overlapping matches of one point over the text, as [chunk, start, end]. */
@@ -48,9 +51,9 @@ function matches(point, chunks) {
 /** A literal quote around a match: its sentence, cut at word edges when long. */
 function quote(chunk, a, b) {
   let from = a;
-  while (from > 0 && !(/[.!?]/.test(chunk[from - 1]) && /\s/.test(chunk[from])) && a - from < 60) from--;
+  while (from > 0 && !(/[.!?]/.test(chunk[from - 1]) && /\s/.test(chunk[from])) && a - from < 110) from--;
   let to = b;
-  while (to < chunk.length && !/[.!?]/.test(chunk[to - 1]) && to - b < 55) to++;
+  while (to < chunk.length && !/[.!?]/.test(chunk[to - 1]) && to - b < 110) to++;
   if (from > 0) while (from < a && !/\s/.test(chunk[from - 1])) from++;
   if (to < chunk.length) while (to > b && !/[\s.!?,;:]/.test(chunk[to])) to--;
   return chunk.slice(from, to).trim();
@@ -84,6 +87,11 @@ for (const l of LEVELS)
 const topicHits = (key, hay) =>
   lexicon[key].filter((w) => new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(s|es|ed|ing)?\\b`).test(hay)).length;
 
+function topicQuote(key, chunks) {
+  const all = chunks.flatMap((c) => c.match(/[^.!?]+[.!?]?/g) ?? [c]).map((x) => x.trim()).filter((x) => x.length > 12 && x.length < 140);
+  return all.map((x) => [topicHits(key, straight(x).toLowerCase()), x]).sort((a, b) => b[0] - a[0])[0]?.[1] ?? chunks[0].slice(0, 100);
+}
+
 export const needFor = (point, words) => (point.flags.includes('r') || words < 130 ? 2 : 3);
 
 export function analyse(texts) {
@@ -113,6 +121,7 @@ export function analyse(texts) {
         const need = needFor(x.p, t.words);
         const lift = (c + 0.3) / ((mu[key][i] * t.words) / 100 + 1.2);
         let s = c >= need ? Math.sqrt(Math.min(c, 9)) * Math.min(lift, 3.5) : c * 0.15 * Math.min(lift, 2);
+        s *= weight(key, i);
         const focus = !!t.focus && x.p.focus.test(t.focus);
         if (focus) s += c >= need ? 4 : c ? 2 : 0.8;
         return { i, c, need, s, focus };
@@ -144,10 +153,12 @@ export function classify() {
     const cand = t.cands.find((c) => c.key === key);
     const main = cand.pts[grammar[0]];
     const list = [...new Set(grammar)];
-    if (how === 'auto') for (const x of cand.best) if (list.length < 3 && !list.includes(x.i) && x.c >= x.need) list.push(x.i);
+    if (how === 'auto') for (const x of cand.best) if (list.length < 3 && !list.includes(x.i) && x.c >= x.need && weight(key, x.i) > 0.5) list.push(x.i);
     const found = t.points[key][grammar[0]].found;
-    const quotes = ev.length ? ev : evidence(found, t.chunks);
-    const weak = ev.length >= 2 ? false : main.c < main.need && !(ev.length === 1 && t.words < 130);
+    let quotes = ev.length ? ev : evidence(found, t.chunks);
+    // No trace of the point (weak by definition): quote the sentence closest to the unit's topic instead.
+    if (!quotes.length) quotes = [topicQuote(key, t.chunks)];
+    const weak = main.c < main.need && !(ev.length >= 2 || (ev.length === 1 && t.words < 130));
     tags[t.id] = { unit: key, grammar: list.slice(0, 3), ev: quotes.slice(0, 3), ...(weak ? { weak: true } : {}) };
     t.how = how;
     count[`${t.kind}:${key}`] = (count[`${t.kind}:${key}`] ?? 0) + 1;

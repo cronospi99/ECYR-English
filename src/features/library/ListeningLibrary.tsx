@@ -1,16 +1,11 @@
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { motion } from 'motion/react';
-import { ArrowLeft, Check, Eye, EyeOff, Play, Volume2, X } from 'lucide-react';
+import { ArrowLeft, Check, Eye, EyeOff, Volume2, X } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
-import { Chip, LevelChip, PageLoader } from '@/components/ui/Misc';
 import { Segmented } from '@/components/ui/Segmented';
 import { QuestionSet, questionsToSections } from '@/components/learning/QuestionSet';
 import { PdfButton } from '@/components/learning/PdfButton';
-import { useAsync } from '@/hooks/useAsync';
-import { checkTyped, loadLibTracks, type LibTrack } from '@/content/library';
-import { CEFR_LEVELS, type CefrLevel } from '@/content/types';
+import { checkTyped, type LibTrack } from '@/content/library';
 import { useProgress } from '@/store/progress';
 import { speakAs } from '@/lib/speech';
 import { track } from '@/lib/usage';
@@ -19,101 +14,19 @@ import { AudioScrubber, usePlayer, usePlayerState } from '@/components/learning/
 import type { Worksheet } from '@/lib/worksheet';
 import { cn } from '@/lib/cn';
 import { ink } from '@/lib/color';
-import { AppIcon } from '@/components/icons';
+import { KIND_ES } from './labels';
+import { grammarSection, UnitTagLine, type TextTag } from './UnitTag';
 
-const KIND_ES: Record<string, string> = {
-  dialogue: 'Dialogue',
-  conversation: 'Conversation',
-  monologue: 'Monologue',
-  voicemail: 'Voice message',
-  announcement: 'Announcement',
-  interview: 'Interview',
-  podcast: 'Podcast',
-  'phone-call': 'Phone call',
-  news: 'News',
-  'radio-report': 'Report',
-  instructions: 'Instructions',
-  lecture: 'Class',
-  debate: 'Debate',
-  tour: 'Guided tour',
-  seminar: 'Seminar',
-};
 const SPEAKER_COLORS = ['var(--blue)', 'var(--orange)', 'var(--purple)', 'var(--green)'];
-const words = (t: LibTrack) => t.lines.reduce((n, l) => n + l.text.split(/\s+/).length, 0);
 
-export function ListeningLibrary() {
-  const { data, loading } = useAsync(loadLibTracks, []);
-  const [params, setParams] = useSearchParams();
-  const [level, setLevel] = useState<CefrLevel | 'all'>('all');
-  const activity = useProgress((s) => s.activity);
-  if (loading || !data) return <PageLoader />;
-  const open = data.find((t) => t.id === params.get('track'));
-  if (open) return <Player t={open} onBack={() => setParams({})} />;
-  const doneIds = new Set(activity.filter((a) => a.ref?.startsWith('listening:lib-')).map((a) => a.ref!.slice(14)));
-  const list = data.filter((t) => level === 'all' || t.level === level);
-
-  return (
-    <div>
-      <div className="no-scrollbar -mx-1 mb-4 flex gap-2 overflow-x-auto px-1 py-1">
-        <Chip active={level === 'all'} onClick={() => setLevel('all')}>
-          Todos · {data.length}
-        </Chip>
-        {CEFR_LEVELS.filter((l) => data.some((t) => t.level === l)).map((l) => (
-          <Chip key={l} active={level === l} onClick={() => setLevel(l)}>
-            {l}
-          </Chip>
-        ))}
-      </div>
-      {!data.length && <p className="text-label-2">The audios are being prepared.</p>}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {list.map((t, i) => (
-          <TrackCard key={t.id} t={t} i={i} done={doneIds.has(t.id)} onOpen={() => setParams({ track: t.id })} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/** A track in a list: emoji, level, kind, length and focus. */
-export function TrackCard({ t, i, done, onOpen }: { t: LibTrack; i: number; done: boolean; onOpen: () => void }) {
-  return (
-    <motion.button
-      type="button"
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: Math.min(i * 0.015, 0.4) }}
-      onClick={onOpen}
-      className="bg-card shadow-card flex items-start gap-3 rounded-[18px] p-4 text-left transition-transform active:scale-[0.99]"
-    >
-      <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] text-[26px]" style={{ background: 'color-mix(in srgb, var(--skill-listening) 16%, transparent)' }}>
-        {t.emoji}
-        <span className="bg-card absolute -right-1 -bottom-1 flex h-5 w-5 items-center justify-center rounded-full shadow">
-          <Play size={10} fill="currentColor" className="text-ink-blue" />
-        </span>
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="flex flex-wrap items-center gap-1.5">
-          <LevelChip level={t.level} />
-          <span className="text-label-2 text-[12px] font-semibold">{KIND_ES[t.kind] ?? t.kind}</span>
-          {done && <span className="text-ink-green text-[12px] font-semibold">✓</span>}
-        </span>
-        <span className="mt-1 block text-[16px] leading-snug font-bold">{t.title}</span>
-        <span className="text-label-2 mt-0.5 block text-[12.5px]">
-          {t.topic} · {t.speakers.length === 1 ? '1 voz' : `${t.speakers.length} voces`} · ~{Math.max(1, Math.round(words(t) / 140))} min
-        </span>
-        {t.focus && <span className="text-ink-indigo mt-1 block text-[12px] font-semibold"><AppIcon name="target" /> {t.focus}</span>}
-      </span>
-    </motion.button>
-  );
-}
-
-export function trackSheet(t: LibTrack): Worksheet {
+export function trackSheet(t: LibTrack, tag?: TextTag, quotes = false): Worksheet {
   return {
     title: t.title,
     subtitle: `Listening · ${t.level} · ${t.topic}`,
     level: t.level,
     intro: `Listen to the track in ECYR English (Practice → Listening → Library → "${t.title}"), then answer. You can listen twice.`,
     sections: [
+      ...(tag ? [grammarSection(tag, quotes)] : []),
       ...questionsToSections(t.questions),
       ...(t.dictation?.length ? [{ kind: 'write' as const, title: 'Dictation: write what you hear', items: t.dictation.map((d) => ({ q: '', answer: d })), lines: 2 }] : []),
     ],
@@ -121,17 +34,17 @@ export function trackSheet(t: LibTrack): Worksheet {
   };
 }
 
-function Player({ t, onBack }: { t: LibTrack; onBack: () => void }) {
-  return <TrackPlayer t={t} onBack={onBack} backLabel="Library" />;
-}
-
 /**
  * One listening track: the scrubbable player (header), the transcript with
  * the line being heard highlighted (a tap on a line jumps there), and the
  * questions / dictation. Shared by the library and the unit listenings.
  */
-export function TrackPlayer({ t, onBack, backLabel }: { t: LibTrack; onBack: () => void; backLabel: string }) {
+export function TrackPlayer({ t, tag, onBack, backLabel }: { t: LibTrack; tag?: TextTag; onBack: () => void; backLabel: string }) {
   const [show, setShow] = useState(false);
+  const [answered, setAnswered] = useState(false);
+  const [grammar, setGrammar] = useState(false);
+  // The quotes would give the audio away: only after answering or with the transcript open.
+  const revealed = show || answered;
   const [plays, setPlays] = useState(0);
   const [mode, setMode] = useState<'questions' | 'dictation'>('questions');
   const award = useProgress((s) => s.award);
@@ -153,13 +66,14 @@ export function TrackPlayer({ t, onBack, backLabel }: { t: LibTrack; onBack: () 
         <Button variant="plain" onClick={onBack}>
           <ArrowLeft size={16} /> {backLabel}
         </Button>
-        <PdfButton build={() => trackSheet(t)} />
+        <PdfButton build={() => trackSheet(t, tag, revealed)} />
       </div>
       <Card className="overflow-hidden">
         <div className="p-5 text-white sm:p-6" style={{ background: 'linear-gradient(135deg, var(--skill-listening), color-mix(in srgb, var(--skill-listening) 50%, #5b2bd9))' }}>
           <div className="flex items-center gap-2 text-[13px] font-semibold opacity-90">
-            <span className="rounded-full bg-white/20 px-2 py-0.5">{t.level}</span> {KIND_ES[t.kind] ?? t.kind} · {t.topic}{t.focus ? <> · <AppIcon name="target" /> {t.focus}</> : ''}
+            <span className="rounded-full bg-white/20 px-2 py-0.5">{t.level}</span> {KIND_ES[t.kind] ?? t.kind} · {t.topic}
           </div>
+          {tag && <UnitTagLine tag={tag} onColor className="mt-2" />}
           <h2 className="mt-2 text-[26px] leading-tight font-extrabold">
             {t.emoji} {t.title}
           </h2>
@@ -188,6 +102,29 @@ export function TrackPlayer({ t, onBack, backLabel }: { t: LibTrack; onBack: () 
           <Button variant="gray" size="sm" onClick={() => setShow((x) => !x)}>
             {show ? <EyeOff size={15} /> : <Eye size={15} />} {show ? 'Hide transcript' : 'Show transcript'}
           </Button>
+          {revealed && tag && tag.ev.length > 0 && (
+            <div className="bg-fill-2 mt-3 rounded-[14px] p-3" data-testid="grammar-block">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[14px] font-bold">Grammar in this text: {tag.points[0]}</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setGrammar(!grammar);
+                    if (!grammar) setShow(true);
+                  }}
+                  aria-pressed={grammar}
+                  className={cn('rounded-full px-3 py-1 text-[13px] font-semibold transition-colors', grammar ? 'bg-label text-bg' : 'bg-card text-label shadow-card')}
+                >
+                  {grammar ? 'Hide highlights' : 'Highlight in the transcript'}
+                </button>
+              </div>
+              <ul className="text-label-2 mt-2 list-disc space-y-0.5 pl-5 text-[13px]">
+                {tag.ev.map((q) => (
+                  <li key={q}>{q}</li>
+                ))}
+              </ul>
+            </div>
+          )}
           {show && (
             <div className="mt-3 space-y-1">
               {t.lines.map((l, i) => {
@@ -205,7 +142,9 @@ export function TrackPlayer({ t, onBack, backLabel }: { t: LibTrack; onBack: () 
                     <span className="w-20 shrink-0 truncate text-[13px] font-bold" style={{ color: ink(color) }}>
                       {t.speakers[l.s]?.name}
                     </span>
-                    <span className="flex-1 text-[15px] leading-snug">{l.text}</span>
+                    <span className="flex-1 text-[15px] leading-snug">
+                      <Highlighted text={l.text} quotes={grammar ? (tag?.ev ?? []) : []} />
+                    </span>
                   </button>
                 );
               })}
@@ -232,14 +171,29 @@ export function TrackPlayer({ t, onBack, backLabel }: { t: LibTrack; onBack: () 
         <QuestionSet
           questions={t.questions}
           color="var(--skill-listening)"
-          onChecked={(right, total) =>
-            award({ kind: 'listening', title: `Listening: ${t.title}`, skill: 'listening', xp: 6 + right, score: Math.round((right / total) * 100), level: t.level, ref: `listening:lib-${t.id}` })
-          }
+          onChecked={(right, total) => {
+            setAnswered(true);
+            award({ kind: 'listening', title: `Listening: ${t.title}`, skill: 'listening', xp: 6 + right, score: Math.round((right / total) * 100), level: t.level, ref: `listening:lib-${t.id}` });
+          }}
         />
       ) : (
         <Dictation t={t} />
       )}
     </div>
+  );
+}
+
+/** A transcript line with the grammar quotes marked. */
+function Highlighted({ text, quotes }: { text: string; quotes: string[] }) {
+  const q = quotes.find((x) => text.includes(x));
+  if (!q) return <>{text}</>;
+  const at = text.indexOf(q);
+  return (
+    <>
+      <Highlighted text={text.slice(0, at)} quotes={quotes} />
+      <mark className="rounded-[5px] bg-[color-mix(in_srgb,var(--orange)_24%,transparent)] px-0.5 text-inherit [box-decoration-break:clone]">{q}</mark>
+      <Highlighted text={text.slice(at + q.length)} quotes={quotes} />
+    </>
   );
 }
 

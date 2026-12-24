@@ -232,7 +232,7 @@ export const DETECTORS = {
   'B1-16': [
     D([`\\b{HAVE} (?:{ADV}){PP}\\b`, `\\b(?:since|so far|this (?:year|month)|in (?:the )?(?:first|last) year)\\b`], /present perfect(?!.*(continuous|for and since))|accomplish/i),
     D([`\\b(?:will|'ll) have (?:{ADV}){PP}\\b`, `\\b(?:would|'d) like to have (?:{ADV}){PP}\\b`, `\\b(?:hope to|by (?:the end of|next|then|\\d{4}))\\b`], /goal|future perfect|future plans/i, 'r'),
-    D([`\\b(?:can|can't|could|couldn't|(?:am|is|are|was|were|be|been) (?:not )?able to|unable to|manage(?:d|s)? to)\\b`], /ability|manage to/i),
+    D([`\\b(?:can't|could|couldn't|(?:am|is|are|was|were|be|been) (?:not )?able to|unable to|manage(?:d|s)? to)\\b`], /ability|manage to/i),
   ],
   // ---------------------------------------------------------------- B2 --
   'B2-1': [

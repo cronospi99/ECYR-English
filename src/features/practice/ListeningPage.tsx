@@ -16,7 +16,7 @@ import { sequencePlayer } from '@/lib/tts/seekable';
 import { AudioScrubber, usePlayer, usePlayerState } from '@/components/learning/AudioScrubber';
 import { cn } from '@/lib/cn';
 import { unitTitle } from '../learn/LevelPage';
-import { ListeningLibrary } from '@/features/library/ListeningLibrary';
+import { PracticeBrowser } from '@/features/library/PracticeBrowser';
 import { ExternalResources } from '@/features/library/ExternalResources';
 import { useSearchParams } from 'react-router-dom';
 import { PodcastsTab } from '@/features/podcasts/PodcastsTab';
@@ -26,8 +26,8 @@ type Tab = 'library' | 'podcasts' | 'dialogues' | 'months';
 export default function ListeningPage() {
   const [params, setParams] = useSearchParams();
   const [picked, setPicked] = useState<Tab>('library');
-  // The podcasts tab keeps its place in the URL (?tab=podcasts&pod=…&ep=…), so back/links land on it.
-  const tab: Tab = params.get('tab') === 'podcasts' || params.get('pod') ? 'podcasts' : picked;
+  // The podcasts and dialogues tabs keep their place in the URL, so back/links land on them.
+  const tab: Tab = params.get('tab') === 'podcasts' || params.get('pod') ? 'podcasts' : params.get('tab') === 'dialogues' ? 'dialogues' : params.get('tab') === 'unit' || params.get('track') ? 'library' : picked;
   const inTrack = (tab === 'library' && !!params.get('track')) || (tab === 'podcasts' && !!params.get('ep'));
   const setTab = (t: Tab) => {
     setPicked(t);
@@ -56,7 +56,7 @@ export default function ListeningPage() {
       )}
       {tab === 'library' ? (
         <>
-          <ListeningLibrary />
+          <PracticeBrowser kind="listening" />
           {!inTrack && <ExternalResources className="mt-8" />}
         </>
       ) : tab === 'podcasts' ? (
@@ -80,7 +80,9 @@ interface Clip {
 }
 
 function Dialogues() {
-  const [level, setLevel] = useState<CefrLevel>('A1');
+  // A unit's "Dialogue and dictation" link brings the level and the clip.
+  const [params] = useSearchParams();
+  const [level, setLevel] = useState<CefrLevel>(() => CEFR_LEVELS.find((l) => l === params.get('lvl')) ?? 'A1');
   const { data, loading } = useAsync(() => loadLevel(level), [level]);
   const clips = useMemo<Clip[]>(
     () =>
@@ -91,7 +93,7 @@ function Dialogues() {
       ),
     [data, level],
   );
-  const [sel, setSel] = useState<string | null>(null);
+  const [sel, setSel] = useState<string | null>(() => params.get('d'));
   const clip = clips.find((c) => c.id === sel) ?? clips[0];
 
   return (

@@ -22,8 +22,7 @@ import { Quiz, type QuizItem } from '@/components/learning/Quiz';
 import { SpeakButton } from '@/components/learning/SpeakButton';
 import { SaveWordButton } from '@/components/learning/SaveWordButton';
 import { UnitWritingTasks } from '@/features/practice/UnitWritingTasks';
-import { UnitReadings } from '@/features/practice/UnitReadings';
-import { UnitListenings } from './unit/UnitListening';
+import { UnitTexts } from '@/features/library/UnitTexts';
 import { AssignButton } from '@/features/tasks/AssignButton';
 import { VisualFigure } from '@/components/visuals/Visuals';
 import { unitVisualPlan, type Visual } from '@/content/visuals';
@@ -386,9 +385,9 @@ function Produce({ u, levelId }: { u: Unit; levelId: string }) {
 
         {skill === 'writing' && <UnitWritingTasks level={levelId as CefrLevel} unit={u.n} />}
 
-        {skill === 'reading' && <UnitReadings level={levelId as CefrLevel} unit={u.n} />}
+        {skill === 'reading' && <UnitTexts key={`r-${levelId}-${u.n}`} kind="reading" level={levelId.toUpperCase() as CefrLevel} unit={u.n} />}
 
-        {skill === 'listening' && <UnitListenings level={levelId as CefrLevel} unit={u.n} />}
+        {skill === 'listening' && <UnitTexts key={`l-${levelId}-${u.n}`} kind="listening" level={levelId.toUpperCase() as CefrLevel} unit={u.n} />}
 
         {skill === 'class' && u.dynamics && u.dynamics.length > 0 && (
           <Card className="p-6">

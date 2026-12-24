@@ -176,8 +176,6 @@ export interface PrepositionType {
 // ----------------------------------------------------------------- loaders --
 
 type Mod<T> = { default: T };
-const readings = import.meta.glob<Mod<LibReading[]>>('./generated/library-readings-*.json');
-const tracks = import.meta.glob<Mod<LibTrack[]>>('./generated/library-listening-*.json');
 const workshops = import.meta.glob<Mod<Workshop[]>>('./generated/workshops-*.json');
 const vocab = import.meta.glob<Mod<unknown>>('./generated/vocab-*.json');
 
@@ -193,8 +191,6 @@ async function all<T extends { level: CefrLevel }>(files: Record<string, () => P
   return parts.flatMap((m) => m.default).sort(byLevel);
 }
 
-export const loadLibReadings = () => once('lib-readings', () => all(readings));
-export const loadLibTracks = () => once('lib-tracks', () => all(tracks));
 export const loadWorkshops = () => once('workshops', () => all(workshops));
 
 async function vocabFile<T>(name: string, pick: (d: never) => T, empty: T): Promise<T> {

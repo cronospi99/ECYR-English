@@ -1,122 +1,21 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { motion } from 'motion/react';
-import { ArrowLeft, BookOpen, Clock, Square, Volume2 } from 'lucide-react';
+import { ArrowLeft, BookOpen, Square, Volume2 } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
-import { Chip, LevelChip, PageLoader } from '@/components/ui/Misc';
 import { QuestionSet, questionsToSections } from '@/components/learning/QuestionSet';
 import { PdfButton } from '@/components/learning/PdfButton';
-import { useAsync } from '@/hooks/useAsync';
-import { loadLibReadings, plainText, type LibReading } from '@/content/library';
-import { CEFR_LEVELS, type CefrLevel } from '@/content/types';
+import { plainText, type LibReading } from '@/content/library';
 import { useProgress } from '@/store/progress';
 import { speak, speakSequence, stopSpeaking } from '@/lib/speech';
 import type { Worksheet } from '@/lib/worksheet';
 import { cn } from '@/lib/cn';
 import { AppIcon } from '@/components/icons';
+import { GENRE_ES } from './labels';
+import { grammarSection, UnitTagLine, type TextTag } from './UnitTag';
 
-export const GENRE_ES: Record<string, string> = {
-  story: 'Story',
-  email: 'Email',
-  article: 'Article',
-  news: 'News',
-  biography: 'Biography',
-  blog: 'Blog',
-  review: 'Review',
-  interview: 'Interview',
-  notice: 'Notice',
-  guide: 'Guide',
-  opinion: 'Opinion',
-  science: 'Science',
-  report: 'Report',
-  essay: 'Essay',
-  ad: 'Announcement',
-  profile: 'Profile',
-  message: 'Message',
-  diary: 'Diary',
-  letter: 'Letter',
-};
 export const minutes = (words: number) => Math.max(1, Math.round(words / 130));
 
-export function ReadingLibrary() {
-  const { data, loading } = useAsync(loadLibReadings, []);
-  const [params, setParams] = useSearchParams();
-  const [level, setLevel] = useState<CefrLevel | 'all'>('all');
-  const [genre, setGenre] = useState('all');
-  if (loading || !data) return <PageLoader />;
-
-  const open = data.find((r) => r.id === params.get('lib'));
-  if (open) return <Reader r={open} onBack={() => setParams({ tab: 'library' })} />;
-
-  const genres = [...new Set(data.map((r) => r.genre))];
-  const list = data.filter((r) => (level === 'all' || r.level === level) && (genre === 'all' || r.genre === genre));
-  return (
-    <div>
-      <div className="no-scrollbar -mx-1 mb-2 flex gap-2 overflow-x-auto px-1 py-1">
-        <Chip active={level === 'all'} onClick={() => setLevel('all')}>
-          Todos · {data.length}
-        </Chip>
-        {CEFR_LEVELS.filter((l) => data.some((r) => r.level === l)).map((l) => (
-          <Chip key={l} active={level === l} onClick={() => setLevel(l)}>
-            {l}
-          </Chip>
-        ))}
-      </div>
-      <div className="no-scrollbar -mx-1 mb-4 flex gap-2 overflow-x-auto px-1 py-1">
-        <Chip active={genre === 'all'} onClick={() => setGenre('all')}>
-          All types
-        </Chip>
-        {genres.map((g) => (
-          <Chip key={g} active={genre === g} onClick={() => setGenre(g)}>
-            {GENRE_ES[g] ?? g}
-          </Chip>
-        ))}
-      </div>
-      {!data.length && <p className="text-label-2">The readings are being prepared.</p>}
-      <p className="text-label-2 mb-3 text-[12.5px]">
-        Original texts by ECYR English. The people, companies, studies and figures in the news, reports and stories are fictional, except in the biographies and historical topics.
-      </p>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {list.map((r, i) => (
-          <ReadingCard key={r.id} r={r} i={i} onOpen={() => setParams({ tab: 'library', lib: r.id })} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/** A library card: emoji, level, genre, title, topic and reading time. */
-export function ReadingCard({ r, i = 0, onOpen }: { r: LibReading; i?: number; onOpen: () => void }) {
-  const done = useProgress((s) => s.readings[`lib-${r.id}`]);
-  return (
-    <motion.button
-      type="button"
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: Math.min(i * 0.015, 0.4) }}
-      onClick={onOpen}
-      className="bg-card shadow-card flex items-start gap-3 rounded-[18px] p-4 text-left transition-transform active:scale-[0.99]"
-    >
-      <span className="bg-fill-2 flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] text-[26px]">{r.emoji}</span>
-      <span className="min-w-0 flex-1">
-        <span className="flex flex-wrap items-center gap-1.5">
-          <LevelChip level={r.level} />
-          <span className="text-label-2 text-[12px] font-semibold">{GENRE_ES[r.genre] ?? r.genre}</span>
-          {done && <span className="text-ink-green text-[12px] font-semibold">✓ {done.score}%</span>}
-        </span>
-        <span className="mt-1 block text-[16px] leading-snug font-bold">{r.title}</span>
-        <span className="text-label-2 mt-0.5 flex items-center gap-1 text-[12.5px]">
-          {r.topic} · <Clock size={12} /> {minutes(r.words)} min · {r.questions.length} questions
-        </span>
-        {r.focus && <span className="text-ink-indigo mt-1 block text-[12px] font-semibold"><AppIcon name="target" /> {r.focus}</span>}
-        {r.advisory && <span className="text-ink-orange mt-0.5 block text-[11.5px] font-semibold"><AppIcon name="warning" /> Adult topic</span>}
-      </span>
-    </motion.button>
-  );
-}
-
-export function readingSheet(r: LibReading): Worksheet {
+export function readingSheet(r: LibReading, tag?: TextTag): Worksheet {
   return {
     title: r.title,
     subtitle: `Reading · ${r.level} · ${r.topic}`,
@@ -124,6 +23,7 @@ export function readingSheet(r: LibReading): Worksheet {
     intro: 'Read the text carefully, then answer the questions.',
     sections: [
       { kind: 'text', paragraphs: r.paragraphs.map(plainText) },
+      ...(tag ? [grammarSection(tag, true)] : []),
       { kind: 'words', title: 'Glossary', items: r.glossary.map(([en, es]) => ({ en, es })) },
       ...questionsToSections(r.questions),
     ],
@@ -132,7 +32,9 @@ export function readingSheet(r: LibReading): Worksheet {
 }
 
 /** The full reader: glossed text with read-aloud, glossary, questions and the PDF worksheet. */
-export function Reader({ r, onBack, backLabel = 'Library' }: { r: LibReading; onBack: () => void; backLabel?: string }) {
+export function Reader({ r, tag, onBack, backLabel = 'Library' }: { r: LibReading; tag?: TextTag; onBack: () => void; backLabel?: string }) {
+  const [grammar, setGrammar] = useState(false);
+  const paragraphs = useMemo(() => (grammar && tag ? r.paragraphs.map((p) => markQuotes(p, tag.ev)) : r.paragraphs), [r, tag, grammar]);
   const [reading, setReading] = useState<number | null>(null);
   const [gloss, setGloss] = useState<string | null>(null);
   const completeReading = useProgress((s) => s.completeReading);
@@ -175,14 +77,14 @@ export function Reader({ r, onBack, backLabel = 'Library' }: { r: LibReading; on
         <Button variant="plain" onClick={onBack}>
           <ArrowLeft size={16} /> {backLabel}
         </Button>
-        <PdfButton build={() => readingSheet(r)} />
+        <PdfButton build={() => readingSheet(r, tag)} />
       </div>
       <Card className="overflow-hidden">
         <div className="brand-gradient p-5 text-white sm:p-6">
           <div className="flex items-center gap-2 text-[13px] font-semibold opacity-90">
             <span className="rounded-full bg-white/20 px-2 py-0.5">{r.level}</span> {GENRE_ES[r.genre] ?? r.genre} · {r.topic} · {minutes(r.words)} min
           </div>
-          {r.focus && <div className="mt-1.5 inline-block rounded-full bg-white/20 px-2.5 py-0.5 text-[12.5px] font-semibold"><AppIcon name="target" /> Grammar: {r.focus}</div>}
+          {tag && <UnitTagLine tag={tag} onColor className="mt-2" />}
           <h2 className="mt-2 text-[26px] leading-tight font-extrabold">
             {r.emoji} {r.title}
           </h2>
@@ -213,9 +115,31 @@ export function Reader({ r, onBack, backLabel = 'Library' }: { r: LibReading; on
             ))}
           </div>
         )}
+        {tag && tag.ev.length > 0 && (
+          <div className="hairline-b px-5 py-3 sm:px-6" data-testid="grammar-block">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[14px] font-bold">Grammar in this text: {tag.points[0]}</span>
+              <button
+                type="button"
+                onClick={() => setGrammar(!grammar)}
+                aria-pressed={grammar}
+                className={cn('rounded-full px-3 py-1 text-[13px] font-semibold transition-colors', grammar ? 'bg-label text-bg' : 'bg-fill-2 text-label')}
+              >
+                {grammar ? 'Hide highlights' : 'Highlight in the text'}
+              </button>
+            </div>
+            {grammar && (
+              <ul className="text-label-2 mt-2 list-disc space-y-0.5 pl-5 text-[13px]">
+                {tag.ev.map((q) => (
+                  <li key={q}>{q}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
         {r.image && <img src={r.image} alt={r.title} className="block w-full" loading="lazy" />}
         <div className="space-y-4 p-5 sm:p-6">
-          {r.paragraphs.map((p, i) =>
+          {paragraphs.map((p, i) =>
             p.startsWith('## ') ? (
               <h3 key={i} className="text-ink-orange pt-3 text-[15px] font-extrabold tracking-wide uppercase">
                 {p.slice(3)}
@@ -223,7 +147,7 @@ export function Reader({ r, onBack, backLabel = 'Library' }: { r: LibReading; on
             ) : (
             <div key={i} className={cn('group flex gap-2 rounded-[12px] transition-colors', reading === i && 'bg-[color-mix(in_srgb,var(--blue)_8%,transparent)]')}>
               <p className="flex-1 text-[17px] leading-[1.7]">
-                {r.marks ? <Marked text={p} marks={r.marks} on={layers} terms={terms} onTap={setGloss} /> : <Glossed text={p} terms={terms} onTap={setGloss} />}
+                <Marked text={p} marks={{ ...r.marks, gram: GRAMMAR_MARK }} on={grammar ? new Set([...layers, 'gram']) : layers} terms={terms} onTap={setGloss} />
               </p>
               <button type="button" onClick={() => read(i)} className="text-ink-blue mt-1 h-8 w-8 shrink-0 rounded-full hover:bg-fill-2" aria-label={reading === i ? 'Stop' : 'Listen to the paragraph'}>
                 {reading === i ? <Square size={15} className="mx-auto" /> : <Volume2 size={16} className="mx-auto" />}
@@ -266,6 +190,31 @@ export function Reader({ r, onBack, backLabel = 'Library' }: { r: LibReading; on
       />
     </div>
   );
+}
+
+const GRAMMAR_MARK = { label: 'Grammar', color: 'var(--orange)' };
+
+/** Wraps each quote in highlight markup, leaving stretches that are already marked alone. */
+function markQuotes(paragraph: string, quotes: string[]) {
+  return paragraph
+    .split(/(\[\[[a-z0-9]+\|[^\]]*\]\])/g)
+    .map((part, i) => {
+      if (i % 2) return part;
+      const spans = quotes
+        .map((q) => [part.indexOf(q), q.length] as const)
+        .filter(([at]) => at >= 0)
+        .sort((a, b) => a[0] - b[0]);
+      let out = '';
+      let from = 0;
+      for (const [at, length] of spans) {
+        const quote = part.slice(at, at + length);
+        if (at < from || /[|\]]/.test(quote)) continue;
+        out += `${part.slice(from, at)}[[gram|${quote}]]`;
+        from = at + length;
+      }
+      return out + part.slice(from);
+    })
+    .join('');
 }
 
 /** Text with highlight layers (`[[key|text|note]]`); the note shows on hover / long press. */
