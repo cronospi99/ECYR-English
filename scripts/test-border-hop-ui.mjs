@@ -312,7 +312,7 @@ for (const [name, vp] of pick('cards', [['desktop', { width: 1366, height: 768 }
   await page.waitForTimeout(900);
   ok(await card.locator('[data-testid=bh-flag] img').evaluate((i) => i.complete && i.naturalWidth > 0 && i.src.endsWith('/flags/br.svg')), `${msg} the card shows the flag of Brazil`);
   const data = await card.locator('[data-testid=bh-data]').innerText();
-  ok(/Brasília/.test(data) && /Portuguese/.test(data) && /Real/.test(data), `${msg} capital, language and money`);
+  ok(/Brasília/.test(data) && /Portuguese/.test(data) && /Brazilian real/.test(data), `${msg} capital, language and money`);
   const chips = await card.locator('[data-testid=bh-neighbours] .chip').allInnerTexts();
   ok(chips.join() === 'Colombia,+9 more', `${msg} only discovered neighbours are named (${chips})`);
   ok(await card.locator('[data-testid=bh-challenge]').count() === 1 && await card.locator('[data-testid=bh-sentence]').innerText().then((t) => t.includes('People from Brazil are Brazilian.')), `${msg} challenge and model sentence`);
