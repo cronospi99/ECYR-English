@@ -53,6 +53,40 @@ Sin pasos en Supabase.
   • Prueba nueva con partidas simuladas: npm run test:classwars.
 
 
+DICIEMBRE 2026 — IMPOSTOR (VIDEOJUEGO): MAPAS NUEVOS Y MISIONES POR UNIDAD
+======================================================================
+
+Sin pasos en Supabase. El modo clásico no cambia y el relay tampoco.
+
+  • Tres mapas para elegir en la sala: el campus (23 lugares al aire libre
+    y en edificios, con jardín de setos y un canal con puentes), el
+    aeropuerto (16 lugares y bandas transportadoras que te llevan) y la
+    academia de siempre, un 30 % más amplia.
+  • El docente elige nivel (A1 a C2) y las unidades que quiere practicar.
+    Las misiones salen de esas lecciones: arreglar el error, armar la
+    frase, decidir si está bien, ordenar un diálogo, unir significados,
+    completar, deletrear, escuchar y la prueba de la unidad. También puede
+    mezclarlas con las misiones generales, que siguen todas.
+  • Entregas: se recoge un objeto y una pista en inglés dice a qué sala
+    llevarlo, sin nombrarla.
+  • Al final, «Para repasar en clase» muestra qué lecciones costaron más
+    en el primer intento.
+  • Juego: camino de puntos hasta la misión que sigues, plano que se toca,
+    palanca que acompaña el dedo, tablero de asistencia, lluvia de
+    notificaciones y cierre de salas para el adicto al celular, reuniones
+    que dicen dónde apareció el cuerpo, tu recorrido como coartada y
+    «Listo para votar». Quien entra en el primer minuto y medio juega.
+  • Rendimiento: el celular dibuja en un solo lienzo con el mapa ya
+    pintado por partes, y baja la calidad solo si el teléfono es lento.
+  • Arreglos: si alguien se desconecta, la clase igual puede ganar por
+    misiones; si gana la alarma, la pantalla final lo dice; las preguntas
+    ya no se repiten dentro de una misión; la pausa entre eliminaciones
+    se ajusta al número de jugadores.
+  • Las preguntas de unidad se generan del contenido de los libros con
+    npm run impostor:units (no cambia el contenido). Prueba nueva:
+    npm run test:impostor.
+
+
 ======================================================================
 DICIEMBRE 2026 — TUTORIALES: RITMO MÁS ÁGIL Y AVA MÁS DINÁMICA
 ======================================================================
