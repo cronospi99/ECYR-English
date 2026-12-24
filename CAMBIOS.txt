@@ -8,6 +8,33 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — LANGUAGE DEFENDERS: ESCENARIOS NUEVOS Y PARTIDA MÁS FLUIDA
+======================================================================
+
+Sin pasos en Supabase. Las preguntas, los textos y los audios no cambian.
+
+  • Los cinco escenarios están modelados de nuevo: el colegio con su reloj
+    y el bus, el cementerio con capilla y mausoleos, la calle de neón con
+    letreros, la planta tóxica con tanques y tuberías, y las ruinas con
+    acueducto. Ladrillos, tablas, tejas, óxido y ventanas tienen relieve.
+  • Fuego, humo, niebla, brasas, murciélagos, cielo y luna con cráteres se
+    mueven solos. El portal es de piedra con líquido vivo por dentro.
+  • Los proyectiles son objetos en 3D (tizas, lápices, balones, libros,
+    marcadores...) y las ideas vuelan hasta el contador al recogerlas.
+  • Mejor respuesta al jugar: vista previa al ubicar, caída y rebote al
+    colocar, golpe al impactar, barra de vida solo cuando hace falta y
+    celebración al ganar.
+  • El tablero completo cabe en cualquier pantalla. En el celular vertical
+    antes se cortaba una columna y el título quedaba tapado.
+  • Más fluido: descarga unos 5 MB menos, prepara todo antes de empezar
+    (ya no hay tirones cuando sale algo nuevo) y dibujar cada cuadro
+    cuesta cerca de una cuarta parte menos que antes.
+  • Las miniaturas para elegir escenario son fotos reales del juego.
+  • Pruebas automáticas nuevas (e2e/defenders.spec.ts): ganar, perder, Book
+    Blitz, Boss Exam y un combate largo en los cinco escenarios.
+
+
+======================================================================
 DICIEMBRE 2026 — CLASS WARS: ESCENARIOS DE ACADEMIA Y MAPAS SEGÚN EL GRUPO
 ======================================================================
 
