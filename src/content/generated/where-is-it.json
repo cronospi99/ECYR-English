@@ -717,7 +717,7 @@
     },
     {
      "id": "nightstand",
-     "word": "nightstand",
+     "word": "bedside table",
      "art": "nightstand",
      "crop": [
       0.1504,
@@ -1243,7 +1243,7 @@
     },
     {
      "id": "kennel",
-     "word": "dog house",
+     "word": "kennel",
      "art": null,
      "prop": "kennel",
      "x": 0.3,
@@ -1605,7 +1605,7 @@
     },
     {
      "id": "ldesk",
-     "word": "left desk",
+     "word": "desk on the left",
      "art": "desk",
      "crop": [
       0.0156,
@@ -1623,7 +1623,7 @@
     },
     {
      "id": "rdesk",
-     "word": "right desk",
+     "word": "desk on the right",
      "art": "desk",
      "crop": [
       0.0156,
@@ -2226,7 +2226,7 @@
     },
     {
      "id": "chair-l",
-     "word": "left chair",
+     "word": "chair on the left",
      "art": "chair",
      "crop": [
       0.1719,
@@ -2244,7 +2244,7 @@
     },
     {
      "id": "chair-r",
-     "word": "right chair",
+     "word": "chair on the right",
      "art": "chair",
      "crop": [
       0.1719,
@@ -5168,7 +5168,7 @@
    "scene": "bedroom",
    "level": "A1",
    "mode": "follow",
-   "text": "Put the book on the nightstand.",
+   "text": "Put the book on the bedside table.",
    "object": "book",
    "relation": "on",
    "anchors": [
@@ -5216,7 +5216,7 @@
    "scene": "bedroom",
    "level": "A1",
    "mode": "follow",
-   "text": "Put the watch in the nightstand.",
+   "text": "Put the watch in the bedside table.",
    "object": "watch",
    "relation": "in",
    "anchors": [
@@ -5324,7 +5324,7 @@
    "scene": "bedroom",
    "level": "A1",
    "mode": "follow",
-   "text": "Put the watch on the nightstand.",
+   "text": "Put the watch on the bedside table.",
    "object": "watch",
    "relation": "on",
    "anchors": [
@@ -5336,7 +5336,7 @@
    "scene": "bedroom",
    "level": "A1",
    "mode": "follow",
-   "text": "Put the phone on the nightstand.",
+   "text": "Put the phone on the bedside table.",
    "object": "phone",
    "relation": "on",
    "anchors": [
@@ -5396,7 +5396,7 @@
    "scene": "bedroom",
    "level": "A2",
    "mode": "follow",
-   "text": "Put the watch inside the nightstand.",
+   "text": "Put the watch inside the bedside table.",
    "object": "watch",
    "relation": "inside",
    "anchors": [
@@ -5552,7 +5552,7 @@
    "scene": "bedroom",
    "level": "B1",
    "mode": "follow",
-   "text": "Put the watch on top of the nightstand.",
+   "text": "Put the watch on top of the bedside table.",
    "object": "watch",
    "relation": "on top of",
    "anchors": [
@@ -5612,7 +5612,7 @@
    "scene": "bedroom",
    "level": "B2",
    "mode": "follow",
-   "text": "Put the watch somewhere within the nightstand.",
+   "text": "Put the watch somewhere within the bedside table.",
    "object": "watch",
    "relation": "within",
    "anchors": [
@@ -5730,9 +5730,9 @@
     "nightstand"
    ],
    "options": [
-    "The book is on the nightstand.",
-    "The book is under the nightstand.",
-    "The book is behind the nightstand."
+    "The book is on the bedside table.",
+    "The book is under the bedside table.",
+    "The book is behind the bedside table."
    ],
    "answer": 0
   },
@@ -5798,9 +5798,9 @@
     "nightstand"
    ],
    "options": [
-    "The watch is on the nightstand.",
-    "The watch is behind the nightstand.",
-    "The watch is in the nightstand."
+    "The watch is on the bedside table.",
+    "The watch is behind the bedside table.",
+    "The watch is in the bedside table."
    ],
    "answer": 2
   },
@@ -5951,9 +5951,9 @@
     "nightstand"
    ],
    "options": [
-    "The watch is under the nightstand.",
-    "The watch is behind the nightstand.",
-    "The watch is on the nightstand."
+    "The watch is under the bedside table.",
+    "The watch is behind the bedside table.",
+    "The watch is on the bedside table."
    ],
    "answer": 2
   },
@@ -5968,9 +5968,9 @@
     "nightstand"
    ],
    "options": [
-    "The phone is under the nightstand.",
-    "The phone is on the nightstand.",
-    "The phone is behind the nightstand."
+    "The phone is under the bedside table.",
+    "The phone is on the bedside table.",
+    "The phone is behind the bedside table."
    ],
    "answer": 1
   },
@@ -6053,9 +6053,9 @@
     "nightstand"
    ],
    "options": [
-    "The watch is outside the nightstand.",
-    "The watch is on the nightstand.",
-    "The watch is inside the nightstand."
+    "The watch is outside the bedside table.",
+    "The watch is on the bedside table.",
+    "The watch is inside the bedside table."
    ],
    "answer": 2
   },
@@ -6274,9 +6274,9 @@
     "nightstand"
    ],
    "options": [
-    "The watch is under the nightstand.",
-    "The watch is on top of the nightstand.",
-    "The watch is in front of the nightstand."
+    "The watch is under the bedside table.",
+    "The watch is on top of the bedside table.",
+    "The watch is in front of the bedside table."
    ],
    "answer": 1
   },
@@ -6359,9 +6359,9 @@
     "nightstand"
    ],
    "options": [
-    "The watch is outside the nightstand.",
-    "The watch is behind the nightstand.",
-    "The watch is within the nightstand."
+    "The watch is outside the bedside table.",
+    "The watch is behind the bedside table.",
+    "The watch is within the bedside table."
    ],
    "answer": 2
   },
@@ -7681,7 +7681,7 @@
    "scene": "yard",
    "level": "A1",
    "mode": "follow",
-   "text": "Put the dog in the dog house.",
+   "text": "Put the dog in the kennel.",
    "object": "dog",
    "relation": "in",
    "anchors": [
@@ -7693,7 +7693,7 @@
    "scene": "yard",
    "level": "A1",
    "mode": "follow",
-   "text": "Put the bone in the dog house.",
+   "text": "Put the bone in the kennel.",
    "object": "bone",
    "relation": "in",
    "anchors": [
@@ -7789,7 +7789,7 @@
    "scene": "yard",
    "level": "A1",
    "mode": "follow",
-   "text": "Put the hen between the dog house and the flower bed.",
+   "text": "Put the hen between the kennel and the flower bed.",
    "object": "hen",
    "relation": "between",
    "anchors": [
@@ -7826,7 +7826,7 @@
    "scene": "yard",
    "level": "A1",
    "mode": "follow",
-   "text": "Put the bone next to the dog house.",
+   "text": "Put the bone next to the kennel.",
    "object": "bone",
    "relation": "next to",
    "anchors": [
@@ -7838,7 +7838,7 @@
    "scene": "yard",
    "level": "A1",
    "mode": "follow",
-   "text": "Put the dog in front of the dog house.",
+   "text": "Put the dog in front of the kennel.",
    "object": "dog",
    "relation": "in front of",
    "anchors": [
@@ -7898,7 +7898,7 @@
    "scene": "yard",
    "level": "A2",
    "mode": "follow",
-   "text": "Put the dog inside the dog house.",
+   "text": "Put the dog inside the kennel.",
    "object": "dog",
    "relation": "inside",
    "anchors": [
@@ -7934,7 +7934,7 @@
    "scene": "yard",
    "level": "A2",
    "mode": "follow",
-   "text": "Put the kite above the dog house.",
+   "text": "Put the kite above the kennel.",
    "object": "kite",
    "relation": "above",
    "anchors": [
@@ -8102,7 +8102,7 @@
    "scene": "yard",
    "level": "B1",
    "mode": "follow",
-   "text": "Put the cat on top of the dog house.",
+   "text": "Put the cat on top of the kennel.",
    "object": "cat",
    "relation": "on top of",
    "anchors": [
@@ -8150,7 +8150,7 @@
    "scene": "yard",
    "level": "B2",
    "mode": "follow",
-   "text": "Put the dog somewhere within the dog house.",
+   "text": "Put the dog somewhere within the kennel.",
    "object": "dog",
    "relation": "within",
    "anchors": [
@@ -8198,7 +8198,7 @@
    "scene": "yard",
    "level": "B2",
    "mode": "follow",
-   "text": "Put the bone somewhere within the dog house.",
+   "text": "Put the bone somewhere within the kennel.",
    "object": "bone",
    "relation": "within",
    "anchors": [
@@ -8222,7 +8222,7 @@
    "scene": "yard",
    "level": "A1",
    "mode": "follow",
-   "text": "Put the dog in the dog house and the ball in the paddling pool.",
+   "text": "Put the dog in the kennel and the ball in the paddling pool.",
    "steps": [
     {
      "object": "dog",
@@ -8251,9 +8251,9 @@
     "kennel"
    ],
    "options": [
-    "The dog is on the dog house.",
-    "The dog is in the dog house.",
-    "The dog is behind the dog house."
+    "The dog is on the kennel.",
+    "The dog is in the kennel.",
+    "The dog is behind the kennel."
    ],
    "answer": 1
   },
@@ -8268,9 +8268,9 @@
     "kennel"
    ],
    "options": [
-    "The bone is in the dog house.",
-    "The bone is on the dog house.",
-    "The bone is behind the dog house."
+    "The bone is in the kennel.",
+    "The bone is on the kennel.",
+    "The bone is behind the kennel."
    ],
    "answer": 0
   },
@@ -8438,9 +8438,9 @@
     "kennel"
    ],
    "options": [
-    "The bone is on the dog house.",
-    "The bone is in front of the dog house.",
-    "The bone is next to the dog house."
+    "The bone is on the kennel.",
+    "The bone is in front of the kennel.",
+    "The bone is next to the kennel."
    ],
    "answer": 2
   },
@@ -8455,9 +8455,9 @@
     "kennel"
    ],
    "options": [
-    "The dog is behind the dog house.",
-    "The dog is in front of the dog house.",
-    "The dog is on the dog house."
+    "The dog is behind the kennel.",
+    "The dog is in front of the kennel.",
+    "The dog is on the kennel."
    ],
    "answer": 1
   },
@@ -8540,9 +8540,9 @@
     "kennel"
    ],
    "options": [
-    "The dog is outside the dog house.",
-    "The dog is on the dog house.",
-    "The dog is inside the dog house."
+    "The dog is outside the kennel.",
+    "The dog is on the kennel.",
+    "The dog is inside the kennel."
    ],
    "answer": 2
   },
@@ -8591,9 +8591,9 @@
     "kennel"
    ],
    "options": [
-    "The kite is below the dog house.",
-    "The kite is on the dog house.",
-    "The kite is above the dog house."
+    "The kite is below the kennel.",
+    "The kite is on the kennel.",
+    "The kite is above the kennel."
    ],
    "answer": 2
   },
@@ -8829,9 +8829,9 @@
     "kennel"
    ],
    "options": [
-    "The cat is on top of the dog house.",
-    "The cat is under the dog house.",
-    "The cat is in front of the dog house."
+    "The cat is on top of the kennel.",
+    "The cat is under the kennel.",
+    "The cat is in front of the kennel."
    ],
    "answer": 0
   },
@@ -8897,9 +8897,9 @@
     "kennel"
    ],
    "options": [
-    "The dog is outside the dog house.",
-    "The dog is behind the dog house.",
-    "The dog is within the dog house."
+    "The dog is outside the kennel.",
+    "The dog is behind the kennel.",
+    "The dog is within the kennel."
    ],
    "answer": 2
   },
@@ -8965,9 +8965,9 @@
     "kennel"
    ],
    "options": [
-    "The bone is outside the dog house.",
-    "The bone is within the dog house.",
-    "The bone is behind the dog house."
+    "The bone is outside the kennel.",
+    "The bone is within the kennel.",
+    "The bone is behind the kennel."
    ],
    "answer": 1
   },
@@ -8993,7 +8993,7 @@
    "scene": "classroom",
    "level": "A1",
    "mode": "follow",
-   "text": "Put the pencil on the left desk.",
+   "text": "Put the pencil on the desk on the left.",
    "object": "pencil",
    "relation": "on",
    "anchors": [
@@ -9005,7 +9005,7 @@
    "scene": "classroom",
    "level": "A1",
    "mode": "follow",
-   "text": "Put the ruler on the right desk.",
+   "text": "Put the ruler on the desk on the right.",
    "object": "ruler",
    "relation": "on",
    "anchors": [
@@ -9053,7 +9053,7 @@
    "scene": "classroom",
    "level": "A1",
    "mode": "follow",
-   "text": "Put the backpack under the right desk.",
+   "text": "Put the backpack under the desk on the right.",
    "object": "backpack",
    "relation": "under",
    "anchors": [
@@ -9065,7 +9065,7 @@
    "scene": "classroom",
    "level": "A1",
    "mode": "follow",
-   "text": "Put the ball under the left desk.",
+   "text": "Put the ball under the desk on the left.",
    "object": "ball",
    "relation": "under",
    "anchors": [
@@ -9125,7 +9125,7 @@
    "scene": "classroom",
    "level": "A1",
    "mode": "follow",
-   "text": "Put the pencil on the right desk.",
+   "text": "Put the pencil on the desk on the right.",
    "object": "pencil",
    "relation": "on",
    "anchors": [
@@ -9137,7 +9137,7 @@
    "scene": "classroom",
    "level": "A1",
    "mode": "follow",
-   "text": "Put the backpack next to the left desk.",
+   "text": "Put the backpack next to the desk on the left.",
    "object": "backpack",
    "relation": "next to",
    "anchors": [
@@ -9353,7 +9353,7 @@
    "scene": "classroom",
    "level": "B1",
    "mode": "follow",
-   "text": "Put the glasses on top of the right desk.",
+   "text": "Put the glasses on top of the desk on the right.",
    "object": "glasses",
    "relation": "on top of",
    "anchors": [
@@ -9389,7 +9389,7 @@
    "scene": "classroom",
    "level": "B2",
    "mode": "follow",
-   "text": "Put the backpack underneath the left desk.",
+   "text": "Put the backpack underneath the desk on the left.",
    "object": "backpack",
    "relation": "underneath",
    "anchors": [
@@ -9425,7 +9425,7 @@
    "scene": "classroom",
    "level": "B2",
    "mode": "follow",
-   "text": "Put the ball with the left desk and the right desk on either side of it.",
+   "text": "Put the ball so that the desk on the left and the desk on the right are on either side of it.",
    "object": "ball",
    "relation": "on either side of",
    "anchors": [
@@ -9474,7 +9474,7 @@
    "scene": "classroom",
    "level": "A1",
    "mode": "follow",
-   "text": "Put the book on the teacher's desk and the backpack under the left desk.",
+   "text": "Put the book on the teacher's desk and the backpack under the desk on the left.",
    "steps": [
     {
      "object": "book",
@@ -9503,9 +9503,9 @@
     "ldesk"
    ],
    "options": [
-    "The pencil is under the left desk.",
-    "The pencil is on the left desk.",
-    "The pencil is behind the left desk."
+    "The pencil is under the desk on the left.",
+    "The pencil is on the desk on the left.",
+    "The pencil is behind the desk on the left."
    ],
    "answer": 1
   },
@@ -9520,9 +9520,9 @@
     "rdesk"
    ],
    "options": [
-    "The backpack is under the right desk.",
-    "The backpack is on the right desk.",
-    "The backpack is in front of the right desk."
+    "The backpack is under the desk on the right.",
+    "The backpack is on the desk on the right.",
+    "The backpack is in front of the desk on the right."
    ],
    "answer": 0
   },
@@ -9724,9 +9724,9 @@
     "ldesk"
    ],
    "options": [
-    "The backpack is underneath the left desk.",
-    "The backpack is on top of the left desk.",
-    "The backpack is beside the left desk."
+    "The backpack is underneath the desk on the left.",
+    "The backpack is on top of the desk on the left.",
+    "The backpack is beside the desk on the left."
    ],
    "answer": 0
   },
@@ -9775,9 +9775,9 @@
     "rdesk"
    ],
    "options": [
-    "The ruler is on the right desk.",
-    "The ruler is under the right desk.",
-    "The ruler is behind the right desk."
+    "The ruler is on the desk on the right.",
+    "The ruler is under the desk on the right.",
+    "The ruler is behind the desk on the right."
    ],
    "answer": 0
   },
@@ -9826,9 +9826,9 @@
     "ldesk"
    ],
    "options": [
-    "The ball is under the left desk.",
-    "The ball is on the left desk.",
-    "The ball is in front of the left desk."
+    "The ball is under the desk on the left.",
+    "The ball is on the desk on the left.",
+    "The ball is in front of the desk on the left."
    ],
    "answer": 0
   },
@@ -9894,9 +9894,9 @@
     "rdesk"
    ],
    "options": [
-    "The pencil is under the right desk.",
-    "The pencil is behind the right desk.",
-    "The pencil is on the right desk."
+    "The pencil is under the desk on the right.",
+    "The pencil is behind the desk on the right.",
+    "The pencil is on the desk on the right."
    ],
    "answer": 2
   },
@@ -9911,9 +9911,9 @@
     "ldesk"
    ],
    "options": [
-    "The backpack is on the left desk.",
-    "The backpack is next to the left desk.",
-    "The backpack is in front of the left desk."
+    "The backpack is on the desk on the left.",
+    "The backpack is next to the desk on the left.",
+    "The backpack is in front of the desk on the left."
    ],
    "answer": 1
   },
@@ -10064,9 +10064,9 @@
     "rdesk"
    ],
    "options": [
-    "The glasses are under the right desk.",
-    "The glasses are on top of the right desk.",
-    "The glasses are in front of the right desk."
+    "The glasses are under the desk on the right.",
+    "The glasses are on top of the desk on the right.",
+    "The glasses are in front of the desk on the right."
    ],
    "answer": 1
   },

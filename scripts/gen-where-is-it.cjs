@@ -52,6 +52,8 @@ function build(s) {
     let t;
     if (r === 'between') t = `Put the ${objWord[o]} between ${phr(an[0])} and ${phr(an[1])}.`;
     else if (r === 'among') t = `Put the ${objWord[o]} among ${extra}.`;
+    // "the desk on the right on either side of it" would be hard to follow
+    else if (r === 'on either side of' && an.some(x => / on the (left|right)$/.test(wordOf[x]))) t = `Put the ${objWord[o]} so that ${phr(an[0])} and ${phr(an[1])} are on either side of it.`;
     else if (r === 'on either side of') t = `Put the ${objWord[o]} with ${phr(an[0])} and ${phr(an[1])} on either side of it.`;
     else if (r === 'within') t = `Put the ${objWord[o]} somewhere within ${phr(an[0])}.`;
     else if (r === 'facing' && an.length > 1) t = `Put the ${objWord[o]} across ${extra || phr(an[1])}, facing ${phr(an[0])}.`;
@@ -149,7 +151,7 @@ build({ p: 'ba', id: 'bathroom', title: 'Bathroom', title_es: 'Baño', room: 'th
   steps: ['A1|duck:in:bathtub;soap:on:sink'],
   describe: [] });
 
-// ---------- BEDROOM (the wardrobe opens; the nightstand and the chest of drawers have drawers that slide out in 3D)
+// ---------- BEDROOM (the wardrobe opens; the bedside table and the chest of drawers have drawers that slide out in 3D)
 build({ p: 'bd', id: 'bedroom', title: 'Bedroom', title_es: 'Cuarto', room: 'the bedroom',
   anchors: [
     F('clock','clock','clock',.30,.20,.09,0),
@@ -158,7 +160,7 @@ build({ p: 'bd', id: 'bedroom', title: 'Bedroom', title_es: 'Cuarto', room: 'the
     F('wardrobe','wardrobe','wardrobe',.125,.66,.46,1,0,1),
     S('lamp','lamp','lamp',.40,.70,.05,.26,1),
     F('bed','bed','bed',.54,.80,.28,1,1),
-    F('nightstand','nightstand','nightstand',.69,.70,.16,1,1,1),
+    F('nightstand','bedside table','nightstand',.69,.70,.16,1,1,1),
     F('chest','chest of drawers','chest of drawers',.30,.62,.20,1,1,1),
     F('box','toy box','box',.20,.95,.12,2,1,1),
     F('desk','desk','desk',.86,.68,.22,1,1)],
@@ -197,13 +199,13 @@ build({ p: 'pk', id: 'park', title: 'Park', title_es: 'Parque', room: 'the park'
     'B1|dog|beside|pond','B1|cat|beneath|big-tree','B1|hat|on top of|slide','B1|duck|in the middle of|pond',
     'B2|kite|over|pond','B2|ball|beyond|pond','B2|duck|within|pond','B2|dog|facing|kiosk'] });
 
-// ---------- YARD (the shed door, the dog house and the tent: things go inside; the paddling pool has water)
+// ---------- YARD (the shed door, the kennel and the tent: things go inside; the paddling pool has water)
 build({ p: 'yd', id: 'yard', title: 'Yard', title_es: 'Patio', room: 'the yard',
   anchors: [
     S('shed','shed','shed',.12,.52,.18,.32,0,1,1),
     S('fence','fence','fence',.48,.44,.48,.10,0),
     S('tree','tree','tree',.88,.58,.16,.44,1),
-    S('kennel','dog house','kennel',.36,.64,.12,.14,1,1,1),
+    S('kennel','kennel','kennel',.36,.64,.12,.14,1,1,1),
     S('flower-bed','flower bed','flower-bed',.62,.62,.16,.10,1,0,1),
     F('tent','tent','tent',.16,.86,.16,2,0,1),
     S('pool','paddling pool','pool',.48,.90,.22,.12,2,0,1),
@@ -229,8 +231,8 @@ build({ p: 'cl', id: 'classroom', title: 'Classroom', title_es: 'Aula', room: 't
     F('tchair',"teacher's chair",'chair',.60,.56,.20,1,1),
     S('cupboard','cupboard','cupboard',.74,.60,.12,.26,1,1,1),
     F('bookshelf','bookshelf','bookshelf',.92,.66,.32,1,1,1),
-    F('ldesk','left desk','desk',.36,.90,.24,2,1),
-    F('rdesk','right desk','desk',.56,.90,.24,2,1),
+    F('ldesk','desk on the left','desk',.36,.90,.24,2,1),
+    F('rdesk','desk on the right','desk',.56,.90,.24,2,1),
     S('bin','bin','bin',.94,.96,.09,.15,2,0,1)],
   objects: [O('pencil','pencil','pencil'),O('backpack','backpack','backpack'),O('book','book',null,'📘'),O('ruler','ruler',null,'📏'),O('scissors','scissors','scissors'),O('ball','ball','ball'),O('apple','apple','apple'),O('glasses','glasses','glasses'),O('cap','cap','cap'),O('umbrella','umbrella','umbrella')],
   follow: ['A1|pencil|on|ldesk','A1|ruler|on|rdesk','A1|apple|on|tdesk','A1|glasses|on|tdesk','A1|book|in|bookshelf','A1|backpack|under|rdesk','A1|ball|under|ldesk','A1|scissors|in|cupboard','A1|cap|on|tchair','A1|umbrella|next to|door',
@@ -280,8 +282,8 @@ build({ p: 'k', id: 'kitchen', title: 'Kitchen', title_es: 'Cocina', room: 'the 
     S('sink','sink','sink',.55,.62,.18,.20,1,0,1),
     F('fridge','fridge','fridge',.88,.70,.56,1,1,1),
     F('table','table','table',.46,.96,.22,2,1),
-    F('chair-l','left chair','chair',.24,.96,.26,2,1),
-    F('chair-r','right chair','chair',.68,.96,.26,2,1),
+    F('chair-l','chair on the left','chair',.24,.96,.26,2,1),
+    F('chair-r','chair on the right','chair',.68,.96,.26,2,1),
     S('bin','bin','bin',.71,.66,.09,.15,1,0,1)],
   objects: [O('cup','cup','cup'),O('plate','plate','plate'),O('apple','apple','apple'),O('bread','bread','bread'),O('milk','milk','milk'),O('egg','egg','egg'),O('cheese','cheese','cheese'),O('banana','banana','banana'),O('kettle','kettle','kettle'),O('spoon','spoon',null,'🥄')],
   follow: ['A1|milk|in|fridge','A1|egg|in|fridge','A1|cheese|in|fridge','A1|cup|in|cupboard','A1|plate|on|table','A1|bread|on|counter','A1|kettle|on|cooker','A1|spoon|in|sink','A1|apple|on|table','A1|banana|on|counter',

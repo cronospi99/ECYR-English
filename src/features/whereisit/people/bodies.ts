@@ -10,7 +10,9 @@ export type StandClip = (typeof CLIPS)[number];
 export const LOOK_MAX = 0.55;
 
 export interface Bodies {
+  /** character → height of its soles over its own floor (metres, usually a few millimetres under) */
+  sole: Record<string, number>;
   env: Record<string, Partial<Record<StandClip | 'seat', string>>>;
-  /** place|piece|seat → character → [z, how far the hips go down, can also look around] */
-  seats: Record<string, Record<string, [number, number, 0 | 1]>>;
+  /** place|piece|seat → character → [z, how far the hips go down, how far the feet go forward, can also look around, how far aside of the middle of the place] */
+  seats: Record<string, Record<string, [number, number, number, 0 | 1, number]>>;
 }

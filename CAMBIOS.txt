@@ -23,6 +23,11 @@ Sin pasos en Supabase.
   • Border Hop: la ficha de cada país trae bandera, capital, idiomas,
     moneda, población, lugares y frases modelo. Al tocar un país ya
     visitado se vuelve a abrir su ficha.
+  • Where Is It?: modo nuevo para buscar personas en siete lugares (sala,
+    parque, patio, salón de clase, oficina, cocina y calle), de A1 a B2.
+    Se toca a la persona descrita o se elige la frase correcta. También se
+    corrigió la imagen deformada después del zoom, y ahora dice "kennel",
+    "bedside table" y "the chair on the right".
   • Vocabulary: pestañas nuevas de Prepositions e Idioms, conectores con
     buscador y filtros, más adjetivos y adverbios, y Verb Lab con 2.026
     verbos. Las escenas de las preposiciones son dibujos SVG.

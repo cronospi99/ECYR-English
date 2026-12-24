@@ -5,7 +5,7 @@ import { vocabArt } from '@/content/vocabArt';
 import type { AnchorDef, ObjectDef, SceneDef } from './engine';
 import { coverage } from './relations';
 import { can3D, disable3D, getThumb, is3DWarm, isMobile, onThumbs, reducedMotion, set3DWarm } from './gfx/support';
-import type { ViewHandle, ViewObj, HeldObj } from './gfx/view';
+import type { PeopleSpec, ViewHandle, ViewObj, HeldObj } from './gfx/view';
 
 export const ASPECT = 16 / 10;
 const zi = (z: number) => Math.round(z * 10) + 100;
@@ -146,7 +146,7 @@ const insideContainer = (scene: SceneDef, o: DrawObject) =>
 
 /** Mounts the shared 3D renderer (lazy chunk) behind the DOM layers; `on` turns true once a 3D frame is on screen.
  *  `turned` is true while the pupil has rotated the view away from its resting pose. */
-function use3D(host: RefObject<HTMLDivElement | null>, scene: SceneDef, objects: DrawObject[], held: HeldDraw | null | undefined) {
+function use3D(host: RefObject<HTMLDivElement | null>, scene: SceneDef, objects: DrawObject[], held: HeldDraw | null | undefined, people?: PeopleSpec | null, onView?: (v: ViewHandle | null) => void) {
   const [on, setOn] = useState(() => can3D() && is3DWarm());
   const [turned, setTurned] = useState(false);
   const handle = useRef<ViewHandle | null>(null);
@@ -165,11 +165,12 @@ function use3D(host: RefObject<HTMLDivElement | null>, scene: SceneDef, objects:
         h.onOrbit((v) => { if (!dead) setTurned(v); });
         const l = latest.current;
         h.update(l.scene, toView(l.objects), l.held ?? null);
+        onView?.(h);
       })
       .catch((e) => { console.warn('[wii3d] 3D no disponible, se usa la escena 2D', e); disable3D(); if (!dead) setOn(false); });
-    return () => { dead = true; handle.current?.release(); handle.current = null; };
+    return () => { dead = true; handle.current?.release(); handle.current = null; onView?.(null); };
   }, [host]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { handle.current?.update(scene, toView(objects), held ?? null); });
+  useEffect(() => { handle.current?.update(scene, toView(objects), held ?? null); if (people) handle.current?.people(people); });
   return { on, turned, view: handle };
 }
 
@@ -205,12 +206,12 @@ function useZoom(frame: RefObject<HTMLDivElement | null>, view: RefObject<ViewHa
   const cur = useRef(zoom);
   const anim = useRef(0);
   const set = (q: Zoom) => { cur.current = q; setZoomS(q); view.current?.zoom(q.z, q.x, q.y); };
-  const glide = (to: Zoom) => {
+  const glide = (to: Zoom, ms = 180) => {
     cancelAnimationFrame(anim.current);
     if (reducedMotion()) { set(to); return; }
     const from = cur.current, t0 = performance.now();
     const step = (t: number) => {
-      const k = Math.min(1, (t - t0) / 180), e = 1 - (1 - k) ** 3;
+      const k = Math.min(1, (t - t0) / ms), e = 1 - (1 - k) ** 3;
       set({ z: from.z + (to.z - from.z) * e, x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e });
       if (k < 1) anim.current = requestAnimationFrame(step);
     };
@@ -248,6 +249,8 @@ function useZoom(frame: RefObject<HTMLDivElement | null>, view: RefObject<ViewHa
       glide(f > 1 && q.z * f > ZMAX - 0.05 ? zoomAbout(q, ZMAX, 0.5, 0.5) : zoomAbout(q, q.z * f, 0.5, 0.5));
     },
     reset() { glide({ z: 1, x: 0, y: 0 }); },
+    /** glide to a window of the picture (people mode: whoever the answer is about) */
+    to(q: Zoom | null) { glide(clampZoom(q ?? { z: 1, x: 0, y: 0 }), 650); },
     /** pan by a drag of (dx, dy) pixels of the frame */
     panBy(dx: number, dy: number) {
       const el = frame.current, q = cur.current;
@@ -284,7 +287,7 @@ const HINT_KEY = 'wii:orbit-hint:v1';
  * the finger lifts and springs back from the edges. A tap without moving opens or shuts what is under it (fridge,
  * drawers, doors...) from any angle.
  */
-function useOrbit(view: RefObject<ViewHandle | null>, is3D: boolean, zoom: { zoomed: boolean; pinching: () => boolean; panBy: (dx: number, dy: number) => void }) {
+function useOrbit(view: RefObject<ViewHandle | null>, is3D: boolean, zoom: { zoomed: boolean; pinching: () => boolean; panBy: (dx: number, dy: number) => void }, onPerson?: (i: number) => void) {
   const enabled = is3D || zoom.zoomed;
   const g = useRef<{ id: number; x: number; y: number; lx: number; ly: number; moved: boolean; samples: [number, number, number][] } | null>(null);
   const [hint, setHint] = useState(() => { try { return !localStorage.getItem(HINT_KEY); } catch { return false; } });
@@ -328,6 +331,11 @@ function useOrbit(view: RefObject<ViewHandle | null>, is3D: boolean, zoom: { zoo
       }
       if (e.type !== 'pointerup' || !is3D) return;
       const r = e.currentTarget.getBoundingClientRect();
+      if (onPerson) {
+        const i = view.current?.pickPerson((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+        if (i !== null && i !== undefined) onPerson(i);
+        return;
+      }
       view.current?.tap((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
     },
   };
@@ -369,27 +377,70 @@ function useLabelsClear(frame: RefObject<HTMLDivElement | null>, z: number) {
 }
 
 /** Things with doors or drawers in 3D: a tap opens / shuts them (they also open by themselves when something goes in). */
+/** Zoom window the page asks for (people mode). */
+export type Focus = Zoom;
+interface Avoid { x0: number; x1: number; y0: number; y1: number }
+
+/**
+ * People mode: where each label goes so that it never covers a face, and a body only if there is no other way. Tries
+ * the top edge of the piece, its foot and a few places in between and to the sides; labels keep off one another too.
+ */
+function labelsAround(scene: SceneDef, avoid: Avoid[], W0: number, H: number, k: number) {
+  const out = new Map<string, { dx: number; dy: number }>();
+  const done: { l: number; r: number; t: number; b: number }[] = [];
+  const hit = (a: { l: number; r: number; t: number; b: number }, b: { l: number; r: number; t: number; b: number }) => Math.max(0, Math.min(a.r, b.r) - Math.max(a.l, b.l)) * Math.max(0, Math.min(a.b, b.b) - Math.max(a.t, b.t));
+  const bodies = avoid.map((p) => ({ l: p.x0 * W0, r: p.x1 * W0, t: p.y0 * H, b: p.y1 * H }));
+  const faces = bodies.map((p) => { const h = (p.b - p.t) * 0.24, m = (p.l + p.r) / 2; return { l: m - h * 0.62, r: m + h * 0.62, t: p.t - 14, b: p.t + h }; });
+  const nearer = (a: AnchorDef, q: { l: number; r: number; t: number; b: number }) => scene.anchors.reduce((s, o) => (o.y + o.h > a.y + a.h + 0.02 && o.id !== a.id && hit(q, { l: o.x * W0, r: (o.x + o.w) * W0, t: o.y * H, b: (o.y + o.h) * H }) > 40 ? 15 : s), 0);
+  const zoomBtn = { l: W0 - 54, r: W0, t: H - 100, b: H };
+  for (const a of scene.anchors) {
+    const half = (a.word.length * 3.1 + 8) * k, cx = (a.x + a.w / 2) * W0, top = Math.max(a.y * H, 11), h = a.h * H, w = a.w * W0;
+    let best = { cost: Infinity, dx: 0, dy: 0 }, box = done[0];
+    for (const fy of [0, 1, 0.25, 0.5, 0.75]) for (const fx of [0, -0.3, 0.3, -0.5, 0.5, -0.8, 0.8]) {
+      const x = Math.max(half + 3, Math.min(W0 - half - 3, cx + fx * w)), y = Math.min(H - 11, top + fy * Math.max(0, h - (top - a.y * H)));
+      const q = { l: x - half, r: x + half, t: y - 8 * k, b: y + 8 * k };
+      const cost = (fy ? 6 + fy * 10 : 0) + Math.abs(fx) * 26 + (Math.abs(fx) > 0.5 ? 150 : 0) + nearer(a, q) + faces.reduce((s, f) => s + (hit(q, f) ? 260 + hit(q, f) : 0), 0) + bodies.reduce((s, f) => s + hit(q, f) * 0.12, 0) + done.reduce((s, f) => s + (hit(q, f) > 12 ? 420 : 0), 0) + (W0 >= 520 && hit(q, zoomBtn) ? 300 : 0);
+      if (cost < best.cost) { best = { cost, dx: x - cx, dy: y - a.y * H }; box = q; }
+    }
+    out.set(a.id, best);
+    done.push(box!);
+  }
+  return out;
+}
+
 const OPENS_RE = /fridge|refrigerator|cupboard|cabinet|chest|drawers|nightstand|bedside|filing|wardrobe|washing|washer|shower|shed|tent|toy box/i;
 
-export const SceneView = forwardRef<HTMLDivElement, { scene: SceneDef; objects: DrawObject[]; width: number; labels?: boolean; held?: HeldDraw | null; on3D?: (on: boolean) => void }>(function SceneView({ scene, objects, width, labels = true, held, on3D }, ref) {
+export const SceneView = forwardRef<HTMLDivElement, { scene: SceneDef; objects: DrawObject[]; width: number; labels?: boolean; held?: HeldDraw | null; on3D?: (on: boolean) => void;
+  /** people mode: who is in the scene, what they cover, who is tapped, and the window the camera should show */
+  people?: PeopleSpec | null; avoid?: Avoid[]; onPerson?: (i: number) => void; focus?: Focus | null; onView?: (v: ViewHandle | null) => void;
+}>(function SceneView({ scene, objects, width, labels = true, held, on3D, people, avoid, onPerson, focus, onView }, ref) {
   const H = width / ASPECT;
   const kind = kindOf(scene);
   const host = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   useGameLang();
-  const { on: is3D, turned, view } = use3D(host, scene, objects, held);
+  const { on: is3D, turned, view } = use3D(host, scene, objects, held, people, onView);
   const zoom = useZoom(frame, view, scene.id);
-  const orbit = useOrbit(view, is3D, zoom);
+  const orbit = useOrbit(view, is3D, zoom, onPerson);
+  const inPeople = !!scene.world;
+  const fkey = focus ? `${focus.z.toFixed(3)},${focus.x.toFixed(3)},${focus.y.toFixed(3)}` : '';
+  const focused = useRef(false);
+  useEffect(() => {
+    if (focus) { focused.current = true; view.current?.home(); zoom.to(focus); } else if (focused.current) { focused.current = false; zoom.to(null); }
+  }, [fkey]); // eslint-disable-line react-hooks/exhaustive-deps
   const { z, x: zx, y: zy } = zoom.zoom;
   useLabelsClear(frame, z);
   useEffect(() => { on3D?.(is3D); }, [is3D, on3D]);
   const pad = isMobile() ? '-inset-3' : '-inset-1';
-  const opens = (a: AnchorDef) => is3D && OPENS_RE.test(a.word);
+  const opens = (a: AnchorDef) => is3D && !inPeople && OPENS_RE.test(a.word);
   // 3D labels sit on each piece's top edge; two neighbours at the same height would cover each other, so the later one moves down a line
   // and a label at the frame's left / right edge slides inwards so it is never cut off
   const drop = new Map<string, number>();
   const shift = new Map<string, number>();
-  if (labels) {
+  // a little bigger on a big screen (people mode)
+  const labelK = Math.max(1, Math.min(1.45, width / 950));
+  const around = labels && inPeople ? labelsAround(scene, avoid ?? [], width, H, labelK) : null;
+  if (labels && !around) {
     const placed: { cx: number; y: number; half: number }[] = [];
     for (const a of scene.anchors) {
       const half = a.word.length * 3.1 + 8;
@@ -419,7 +470,7 @@ export const SceneView = forwardRef<HTMLDivElement, { scene: SceneDef; objects: 
           title={opens(a) ? t(`Tap to open / close the ${a.word}`, `Toca para abrir o cerrar: ${a.word}`) : undefined}
           style={{ left: `${a.x * 100}%`, top: `${a.y * 100}%`, width: `${a.w * 100}%`, height: `${a.h * 100}%`, zIndex: zi(a.z) }}>
           {!is3D && <Pic word={a.word} art={a.art} emoji={a.emoji} prop={a.prop} crop={a.crop} pw={a.w * width} ph={a.h * H} />}
-          {labels && <span data-wii-label={a.id} style={drop.get(a.id) || shift.get(a.id) ? { marginTop: drop.get(a.id) || undefined, marginLeft: shift.get(a.id) || undefined } : undefined} className={`pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-full px-1.5 text-[10px] leading-4 font-extrabold whitespace-nowrap text-[#10204a] ${is3D ? `${a.y < 0.03 ? 'top-0.5' : 'top-0 -translate-y-1/2'} bg-white/90 shadow-[0_1px_2px_rgb(0_0_0/0.25)]` : 'top-full -mt-0.5 bg-white/80'}`}>{a.word}</span>}
+          {labels && <span data-wii-label={a.id} style={around ? { marginTop: around.get(a.id)?.dy, marginLeft: around.get(a.id)?.dx, scale: `${labelK / Math.sqrt(z)}` } : drop.get(a.id) || shift.get(a.id) ? { marginTop: drop.get(a.id) || undefined, marginLeft: shift.get(a.id) || undefined } : undefined} className={`pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-full px-1.5 text-[10px] leading-4 font-extrabold whitespace-nowrap text-[#10204a] ${is3D ? `${a.y < 0.03 && !around ? 'top-0.5' : 'top-0 -translate-y-1/2'} bg-white/90 shadow-[0_1px_2px_rgb(0_0_0/0.25)]` : 'top-full -mt-0.5 bg-white/80'}`}>{a.word}</span>}
         </div>
       ))}
       {objects.map((o) => (
@@ -435,20 +486,20 @@ export const SceneView = forwardRef<HTMLDivElement, { scene: SceneDef; objects: 
         </div>
       ))}
       </div>
-      <div data-wii-avoid="zoom" className="absolute right-2 bottom-2 z-[400] flex flex-col overflow-hidden rounded-2xl bg-white/95 shadow-[0_2px_6px_rgb(0_0_0/0.25)]">
+      {!(inPeople && width < 520) && <div data-wii-avoid="zoom" className="absolute right-2 bottom-2 z-[400] flex flex-col overflow-hidden rounded-2xl bg-white/95 shadow-[0_2px_6px_rgb(0_0_0/0.25)]">
         <button type="button" data-testid="wii-zoom-in" aria-label={t('Zoom in', 'Acercar')} title={t('Zoom in', 'Acercar')} disabled={z >= ZMAX - 0.01} onClick={() => zoom.by(1.45)}
           className="grid h-10 w-10 place-items-center text-[#10204a] disabled:opacity-35"><ZoomIn size={20} /></button>
         <span className="mx-2 h-px bg-[#10204a]/15" aria-hidden />
         <button type="button" data-testid="wii-zoom-out" aria-label={t('Zoom out', 'Alejar')} title={t('Zoom out', 'Alejar')} disabled={!zoom.zoomed} onClick={() => zoom.by(1 / 1.45)}
           className="grid h-10 w-10 place-items-center text-[#10204a] disabled:opacity-35"><ZoomOut size={20} /></button>
-      </div>
-      {((is3D && turned) || zoom.zoomed) && (
+      </div>}
+      {((is3D && turned) || zoom.zoomed) && !focus && (
         <button type="button" data-testid="wii-recenter" data-wii-avoid="recenter" onClick={() => { view.current?.home(); zoom.reset(); }}
           className="absolute top-2 right-2 z-[400] inline-flex h-10 items-center gap-1.5 rounded-full bg-white/95 px-3.5 text-[14px] font-black text-[#10204a] shadow-[0_2px_6px_rgb(0_0_0/0.25)]">
           <LocateFixed size={18} />{t('Centre view', 'Centrar vista')}
         </button>
       )}
-      {orbit.hint && !turned && (
+      {orbit.hint && !turned && !inPeople && (
         <span data-wii-avoid="hint" data-testid="wii-orbit-hint" className="pointer-events-none absolute bottom-2 left-2 z-[400] inline-flex items-center gap-1.5 rounded-full bg-[#10204a]/80 px-3 py-1.5 text-[12px] font-bold text-white">
           <Move3d size={15} />{t('Drag the room to turn it', 'Arrastra la escena para girarla')}
         </span>

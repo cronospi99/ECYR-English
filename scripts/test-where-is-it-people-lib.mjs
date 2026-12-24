@@ -79,3 +79,19 @@ export function skinned(c, { lod = 0, dense = false } = {}) {
   });
   return Float32Array.from(out);
 }
+/** Parte del cuerpo de cada punto de `skinned(c, { dense: true })`, por su hueso dominante. */
+export function partsOf(c, { lod = 0 } = {}) {
+  const out = [];
+  const name = (n) => (/Hand|Finger|Thumb/.test(n) ? 'manos' : /Arm|Clavicle/i.test(n) ? 'brazos' : /Foot|Toe/.test(n) ? 'pies' : /Calf/.test(n) ? 'pantorrillas' : /Thigh/.test(n) ? 'muslos' : /Pelvis/.test(n) ? 'cadera' : /Head|Neck|Eye|Jaw|Mouth|Lip|Brow|Cheek|Tongue|Nose|Lid/i.test(n) ? 'cabeza' : /Spine/.test(n) ? 'espalda' : `otro:${n}`);
+  c.model.traverse((m) => {
+    if (!m.isSkinnedMesh || !new RegExp(`_LOD${c.template.lite ? 1 : lod}`).test(m.name + (m.parent?.name ?? ''))) return;
+    const g = m.geometry, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, base = out.length;
+    for (let i = 0; i < g.attributes.position.count; i++) {
+      let b = 0, w = -1;
+      for (let k = 0; k < 4; k++) { const q = sw.getComponent(i, k); if (q > w) { w = q; b = si.getComponent(i, k); } }
+      out.push(name(m.skeleton.bones[b].name));
+    }
+    if (g.index) for (let i = 0; i < g.index.count; i += 3) out.push(out[base + g.index.getX(i)]);
+  });
+  return out;
+}

@@ -12,13 +12,13 @@ export interface SceneDef {
 }
 export interface Step { object: string; relation: string; anchors: string[] }
 export interface ItemDef extends Step {
-  id: string; scene: string; level: string; mode: 'follow' | 'describe';
+  id: string; scene: string; level: string; mode: Mode;
   text?: string; options?: string[]; answer?: string | number; steps?: Step[];
 }
 interface Data { scenes: SceneDef[]; items: ItemDef[]; tips_es?: Record<string, string> }
 export const DATA = raw as unknown as Data;
 export const LEVELS = ['A1', 'A2', 'B1', 'B2'] as const;
-export type Mode = 'follow' | 'describe';
+export type Mode = 'follow' | 'describe' | 'people';
 export const ROUND_LENGTH = 10;
 
 export const sceneOf = (id: string) => DATA.scenes.find((s) => s.id === id);
@@ -124,7 +124,8 @@ const CONFUSABLE: Record<string, string[]> = {
   over: ['above', 'on', 'under', 'across from'], among: ['between', 'near', 'next to', 'in'],
 };
 export const relationIn = (text: string): Relation | null => {
-  const t = text.toLowerCase().replace(/\bat the front of\b/g, 'FRONTOF');
+  // "the desk on the left" is the name of a piece, not a relation
+  const t = text.toLowerCase().replace(/\bat the front of\b/g, 'FRONTOF').replace(/ on the (left|right)\b/g, '');
   let best: Relation | null = null;
   for (const r of RELATIONS) if (new RegExp(`(^|[^a-z])${r}([^a-z]|$)`).test(t) && (!best || r.length > best.length)) best = r;
   return best;

@@ -179,6 +179,8 @@ export interface Frame {
   topZ?: [number, number];
   /** real, human-size piece (people mode): seats at sitting height and free of cushions where somebody sits */
   human?: boolean;
+  /** its word, when the world was written directly (people mode) */
+  word?: string;
 }
 export interface World {
   kind: Kind; cam: Cam; wallZ: number; backLine: number; frames: Frame[]; nearZ: number;

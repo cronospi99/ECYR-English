@@ -26,6 +26,7 @@ import { DIMS, FLOATS, SIDEWAYS, buildObject, objType, type ObjType } from './ob
 import { arcTo, drop, hold, newBody, step, type Body } from './physics';
 import { blobMaterial, ghostMaterial, glassMaterial, glowMaterial, haloMaterial, roomU, softShadowFilter, uberMaterial } from './materials';
 import { fxParam, putThumb, reducedMotion, thumbKey } from './support';
+import type { PeopleSpec, PeopleStage } from '../people/stage';
 import {
   Governor, PROFILES, TIERS, detectTier, wantMsaa, deviceInfo, deviceKey, getQualityPref, loadAuto, onQualityPref, saveAuto, setGeo, urlTier,
   type DeviceInfo, type Profile, type QualityPref, type Tier,
@@ -139,6 +140,7 @@ export class Engine {
   private sun = new T.DirectionalLight(0xffffff, 2.5);
   private hemi = new T.HemisphereLight(0xffffff, 0x888888, 1);
   private envTex: T.Texture | null = null;
+  private envRT: { dispose(): void } | null = null;
   /** Materials made for one scene's own set of patterns (the yard), keyed by that set (rebuilt with the shading grade). */
   private detailMats = new Map<string, T.Material>();
   private envIntensity = 0.6;
@@ -176,6 +178,8 @@ export class Engine {
   private clock = 0;
   private compiling = false;
   private frameCbs: (() => void)[] = [];
+  /** people mode: the characters standing in the scene (see ../people/stage.ts) */
+  private people: PeopleStage | null = null;
   stats = { drawCalls: 0, triangles: 0, frames: 0, ms: 0 };
 
   /** Runs once after the next frame is on screen (the view swaps the 2D picture for the canvas then). */
@@ -309,17 +313,18 @@ export class Engine {
     this.anchorBlobU.value = p.shadow === 'off' ? 0.55 : p.shadow === 'static' ? 0.45 : 0.4;
     // the prefiltered environment: none on 'low' (the hemisphere light fills in), 128 or 256 px faces above
     if (p.envSize > 0) this.makeEnvironment(this.envColors);
-    else if (this.envTex) { this.envTex.dispose(); this.envTex = null; this.envKey = ''; this.scene.environment = null; }
+    else if (this.envTex) { this.envRT?.dispose(); this.envRT = null; this.envTex = null; this.envKey = ''; this.scene.environment = null; }
     this.scene.environmentIntensity = this.envBoost();
     this.hemi.intensity = this.hemiBase * (p.envSize === 0 ? 1.4 : p.envSize < 256 ? 1.15 : 1);
-    // occlusion pass
-    const want = p.ao && fxParam() !== 'off' ? `${p.ao.scale}/${p.ao.samples}` : '';
+    // occlusion pass (not with people: it would draw every character twice more; the analytic corners stay)
+    const want = p.ao && !this.people && fxParam() !== 'off' ? `${p.ao.scale}/${p.ao.samples}` : '';
     if (want !== this.pipeKey) {
       if (this.pipe) { this.pipe.dispose(); this.pipe = null; }
       this.pipeKey = '';
       if (want && p.ao) this.makePipeline(p.ao.scale, p.ao.samples);
     }
     roomU.on.value = this.roomOn ? (this.pipe ? 0.75 : 1) : 0;
+    this.people?.quality(p.shadow === 'live');
     if (!first) {
       this.resize();
       if (recompile && this.world) {
@@ -392,7 +397,9 @@ export class Engine {
       env.add(p1, p2);
       const pm = new T.PMREMGenerator(this.renderer);
       const rt = pm.fromScene(env, 0.04, 0.1, 100, { size });
-      this.envTex?.dispose();
+      // the whole target: disposing only its texture left 4 MB behind with every new place
+      this.envRT?.dispose();
+      this.envRT = rt;
       this.envTex = rt.texture;
       this.envKey = key;
       this.scene.environment = this.envTex;
@@ -507,7 +514,7 @@ export class Engine {
   }
 
   setScene(sc: SceneDef) {
-    const key = `${sc.id}|${sc.anchors.length}`;
+    const key = `${sc.id}|${sc.anchors.length}${sc.world ? '|people' : ''}`;
     if (key === this.sceneKey) return;
     this.clearScene();
     this.sceneKey = key;
@@ -516,10 +523,9 @@ export class Engine {
     this.world = w;
     const b = new Builder();
     const look = buildBackdrop(b, w, sc.id);
-    sc.anchors.forEach((a, i) => {
-      const f = w.frames[i]!;
+    w.frames.forEach((f, i) => {
       b.push({ x: (f.x0 + f.x1) / 2, y: f.y0, z: f.zf });
-      buildAnchor(b, f, w.kind, a.word);
+      buildAnchor(b, f, w.kind, f.word ?? sc.anchors[i]!.word);
       b.pop();
     });
     const geos: [string, T.BufferGeometry][] = [];
@@ -630,7 +636,52 @@ export class Engine {
     }
   }
 
+  // ------------------------------------------------------------------------------------------- people
+  /**
+   * People mode: downloads the characters of a round and stands them in the scene. They live until the next round, the
+   * next scene or `dropPeople()`. The caller drives them with `syncPeople`.
+   */
+  async loadPeople(ids: string[], onProgress?: (f: number) => void): Promise<void> {
+    const { PeopleStage } = await import('../people/stage');
+    const st = await PeopleStage.load(this.renderer, ids, { lite: this.lite, reduced: this.reduced, onProgress });
+    if (this.lost) { st.dispose(); throw new Error('contexto perdido'); }
+    this.dropPeople();
+    this.people = st;
+    this.root.add(st.group);
+    this.sun.shadow.camera.layers.enable(1); // the light models that only cast
+    this.applyProfile(this.prof);
+  }
+  syncPeople(spec: PeopleSpec) {
+    if (!this.people) return;
+    const first = this.people.info().key === '';
+    this.people.set(spec);
+    if (first) this.people.update(0, this.camera);
+    if (first && !this.compiling) {
+      this.compiling = true;
+      this.renderer.compileAsync(this.scene, this.camera).catch(() => undefined).finally(() => { this.compiling = false; this.invalidate(); });
+    }
+    this.invalidate();
+  }
+  dropPeople() {
+    if (!this.people) return;
+    this.people.dispose();
+    this.people = null;
+    this.sun.shadow.camera.layers.disable(1);
+    if (!this.lost) this.applyProfile(this.prof);
+    this.sun.shadow.needsUpdate = true;
+  }
+  /** The person under a point of the view (0…1). */
+  pickPerson(sx: number, sy: number): number | null {
+    const c = this.canvas;
+    return this.people?.pick(sx, sy, this.camera, c.clientWidth || 1, c.clientHeight || 1) ?? null;
+  }
+  hidePeople(v: boolean) { if (this.people) { this.people.group.visible = !v; this.people.shadowDirty = true; } }
+  get hasPeople() { return !!this.people; }
+  /** Debug / test. */
+  peopleInfo() { return this.people ? { ...this.people.info(), boxes: this.people.boxes(this.camera) } : null; }
+
   private clearScene() {
+    this.dropPeople();
     for (const o of [...this.objs.keys()]) this.removeObj(o);
     for (const m of this.statics) { m.geometry.dispose(); this.root.remove(m); }
     this.statics = [];
@@ -856,6 +907,11 @@ export class Engine {
     }
     this.objMovedLast = objMoving;
     this.doorsMoving = doorsMoved;
+    if (this.people) {
+      if (this.people.update(dt, this.camera)) moving = true;
+      // their shadows follow at a third of the rate: nobody notices and the shadow pass costs a third
+      if (this.sun.castShadow && (this.people.shadowDirty || (this.people.casts && !this.reduced && this.stats.frames % 3 === 0))) { this.sun.shadow.needsUpdate = true; this.people.shadowDirty = false; }
+    }
     if (this.stepOrbit(dt)) moving = true;
     // quality regulator (auto): fed with the interval between consecutive frames of a continuous run
     if (this.chained && this.timeScale === 1 && !document.hidden) {
@@ -967,7 +1023,11 @@ export class Engine {
    */
   setZoom(z: number, x: number, y: number) {
     if (z <= 1.0005) this.camera.clearViewOffset();
-    else this.camera.setViewOffset(1, 1, x, y, 1 / z, 1 / z);
+    else {
+      // in units of the picture's height: three takes the camera's proportions from the full size given here
+      const a = this.host ? Math.max(1, this.host.clientWidth) / Math.max(1, this.host.clientHeight) : this.camera.aspect;
+      this.camera.setViewOffset(a, 1, x * a, y, a / z, 1 / z);
+    }
     this.invalidate();
   }
   private stepOrbit(dt: number): boolean {
@@ -1137,7 +1197,7 @@ export class Engine {
     this.pipe = null;
     this.halo.geometry = new T.BufferGeometry();
     this.halo.geometry.dispose();
-    this.envTex?.dispose();
+    this.envRT?.dispose();
     this.sun.shadow.map?.dispose();
     this.sun.dispose();
     this.hemi.dispose();
@@ -1179,6 +1239,8 @@ export function release() {
   }
 }
 export function setTimeScale(v: number) { if (eng) eng.timeScale = v; }
+/** Tests: draws the scene without its people, to know what they cost. */
+export function hidePeople(v: boolean) { eng?.hidePeople(v); }
 export function forceTier(t: Tier) { eng?.forceTier(t); }
 export function engineStats() {
   const r = eng?.renderer;
@@ -1189,6 +1251,6 @@ export function engineStats() {
     texMB: r ? +((r.info.memory.texturesSize ?? 0) / 1048576).toFixed(2) : 0,
     geometries: r?.info.memory.geometries ?? 0, textures: r?.info.memory.textures ?? 0,
     drawCalls: eng?.stats.drawCalls ?? 0, triangles: eng?.stats.triangles ?? 0, frames: eng?.stats.frames ?? 0, ms: eng?.stats.ms ?? 0,
-    idle: eng ? eng.idle : true, objects: eng?.objects() ?? [], doors: eng?.doorState() ?? {},
+    idle: eng ? eng.idle : true, objects: eng?.objects() ?? [], doors: eng?.doorState() ?? {}, people: eng?.peopleInfo() ?? null,
   };
 }

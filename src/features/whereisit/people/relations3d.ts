@@ -58,6 +58,16 @@ export class Judge {
       || this.people.some((p, j) => j !== i && !ids.includes(`@${j}`) && inWay(bodyRect(p)));
   }
 
+  /** In the picture, somebody else stands between a person and the thing (even if a little nearer or farther). */
+  private between(i: number, b: Body, id: string) {
+    const me = this.screenOf(b), it = this.screen(id), mx = (me.x0 + me.x1) / 2, ex = mx < it.x0 ? it.x0 : mx > it.x1 ? it.x1 : mx;
+    return this.people.some((p, j) => {
+      if (j === i || id === `@${j}`) return false;
+      const s = this.screenOf(p), x = (s.x0 + s.x1) / 2;
+      return x > Math.min(mx, ex) && x < Math.max(mx, ex) && Math.abs(p.z - b.z) < 1.6 && s.y1 > me.y0 && s.y0 < me.y1;
+    });
+  }
+
   truth(i: number, c: Clause): Truth {
     const b = this.people[i]!, info = this.s.info, k = this.k, id = c.a[0] ?? '';
     const near = 1.55 * k, w = this.s.world;
@@ -78,8 +88,8 @@ export class Judge {
         const [l, r] = A.x0 < B.x0 ? [A, B] : [B, A];
         const gl = b.x - R - l.x1, gr = r.x0 - b.x - R;
         const [sl, sr] = c.a.map((q) => this.screen(q)).sort((p, q) => p.x0 - q.x0), me = this.screenOf(b);
-        const seen = me.x1 > sl!.x1 - 0.01 && me.x0 < sr!.x0 + 0.01;
-        if (gl >= -0.02 && gr >= -0.02 && gl < 1.0 * k && gr < 1.0 * k && t > 0.2 && t < 0.8 && perp < 0.45 && seen && !this.blocked(i, b, c.a, l.x1, b.z) && !this.blocked(i, b, c.a, r.x0, b.z)) return 'y';
+        const mid = (me.x0 + me.x1) / 2, seen = mid > sl!.x1 && mid < sr!.x0;
+        if (gl >= -0.02 && gr >= -0.02 && gl < 1.0 * k && gr < 1.0 * k && t > 0.2 && t < 0.8 && perp < 0.45 && seen && !c.a.some((q) => this.between(i, b, q)) && !this.blocked(i, b, c.a, l.x1, b.z) && !this.blocked(i, b, c.a, r.x0, b.z)) return 'y';
         const midX = (me.x0 + me.x1) / 2;
         const looks = midX > sl!.x0 && midX < sr!.x1;
         return (t < 0 || t > 1 || perp > 1.6) && !looks ? 'n' : 'm';
@@ -87,6 +97,10 @@ export class Judge {
       default:
     }
     const own = b.seat === id, of = b.seat ? info[b.seat]?.seatOf === id : false;
+    // on a chair at one side of the table: at the table, and nobody would say "next to the table"
+    const side = b.seat ? info[b.seat]?.sideOf === id : false;
+    // "at the bus stop" is not only for who sits there: whoever stands by it is at the bus stop too
+    const rel = c.rel === 'on' && info[id]?.seatPrep === 'at' ? 'at' : c.rel;
     const F = this.rect(id), f = id[0] === '@' ? null : this.frame(id), gap = this.gap(b, F);
     const me = this.screenOf(b), it = this.screen(id), mid = (me.x0 + me.x1) / 2;
     const overlap = Math.min(me.x1, it.x1) - Math.max(me.x0, it.x0);
@@ -94,14 +108,14 @@ export class Judge {
     const looksBeside = overlap > -0.045 && me.y1 > it.y0 && me.y0 < it.y1;
     const dx = Math.max(F.x0 - b.x, b.x - F.x1, 0);
     const inDepth = b.z > F.zb - 0.3 && b.z < F.zf + 0.35;
-    switch (c.rel) {
+    switch (rel) {
       case 'on': {
         if (own) return 'y';
         if (info[id]?.standOn) { const inside = b.x > F.x0 + 0.1 && b.x < F.x1 - 0.1 && b.z > F.zb + 0.05 && b.z < F.zf - 0.05; return inside ? 'y' : gap > 0.25 ? 'n' : 'm'; }
         return 'n';
       }
       case 'at': {
-        if (own || of) return 'y';
+        if (own || of || side) return 'y';
         if (!f) return 'm';
         const d = f.mount === 'wall' ? 0.75 : 0.45;
         if (dx < 0.05 && b.z > F.zf && b.z - F.zf - 0.2 < d && !this.blocked(i, b, c.a, b.x, F.zf)) return 'y';
@@ -119,23 +133,25 @@ export class Judge {
         return !across && b.z < road[0] ? 'n' : dx > 0.9 ? 'n' : 'm';
       }
       case 'near': {
-        if (own || of) return 'm';
-        return gap < 0.8 * k && !this.blocked(i, b, c.a, Math.max(F.x0, Math.min(F.x1, b.x)), Math.max(F.zb, Math.min(F.zf, b.z))) ? 'y' : gap > 1.9 * k && !looksBeside ? 'n' : 'm';
+        if (own || of || side) return 'm';
+        return gap < 0.8 * k && !this.between(i, b, id) && !this.blocked(i, b, c.a, Math.max(F.x0, Math.min(F.x1, b.x)), Math.max(F.zb, Math.min(F.zf, b.z))) ? 'y' : gap > 1.9 * k && !looksBeside ? 'n' : 'm';
       }
       case 'next to': case 'beside': case 'by': case 'alongside': {
         if (own) return 'n';
-        if (of) return 'm';
+        if (of || side) return 'm';
         const g = dx - R;
         // for something on the wall, beside means along that wall
         const row = f?.mount === 'wall' ? b.z - w.wallZ < 0.95 : f ? inDepth : Math.abs(b.z - (F.zb + F.zf) / 2) < 0.4;
-        if (g > -0.12 && g < 0.5 * k && row && !this.blocked(i, b, c.a, b.x < F.x0 ? F.x0 : F.x1, b.z)) return 'y';
+        if (g > -0.12 && g < 0.5 * k && row && !this.blocked(i, b, c.a, b.x < F.x0 ? F.x0 : F.x1, b.z) && !this.between(i, b, id)) return 'y';
         return gap > near && !looksBeside ? 'n' : 'm';
       }
       case 'left': case 'right': {
-        if (own || of) return 'n';
-        const s = c.rel === 'left' ? -1 : 1, cx = (F.x0 + F.x1) / 2, g = s > 0 ? b.x - R - F.x1 : F.x0 - b.x - R;
+        const s = c.rel === 'left' ? -1 : 1, cx = (F.x0 + F.x1) / 2;
+        // on the right half of the sofa: some would say "on the right"
+        if (own || of) return s * (b.x - cx) > 0.05 ? 'm' : 'n';
+        const g = s > 0 ? b.x - R - F.x1 : F.x0 - b.x - R;
         const c2 = (it.x0 + it.x1) / 2;
-        if (g > -0.1 && g < 0.9 * k && inDepth && (s > 0 ? mid > it.x1 : mid < it.x0) && !this.blocked(i, b, c.a, s > 0 ? F.x1 : F.x0, b.z)) return 'y';
+        if (g > -0.1 && g < 0.9 * k && inDepth && !this.between(i, b, id) && (s > 0 ? mid > it.x1 : mid < it.x0) && !this.blocked(i, b, c.a, s > 0 ? F.x1 : F.x0, b.z)) return 'y';
         return s * (b.x - cx) < -0.1 && s * (mid - c2) < -0.01 ? 'n' : 'm';
       }
       case 'in front of': {

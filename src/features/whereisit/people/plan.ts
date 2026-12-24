@@ -9,7 +9,7 @@
  * Si no hay hueco bueno se usa menos gente: nunca un sitio malo.
  */
 import { project, type Frame } from '../gfx/layout';
-import { buildSolids, DIRS, DX, DZ, groundAt, SLABS, type SceneSolids, type Solid } from './solids';
+import { buildSolids, DIRS, DX, DZ, flatsOf, groundAt, SLABS, type SceneSolids, type Solid } from './solids';
 import type { Bodies, StandClip } from './bodies';
 import type { PeopleScene } from './scenes';
 import { Judge, R, type Body } from './relations3d';
@@ -20,13 +20,13 @@ const TURN = (2 * Math.PI) / DIRS;
 
 export interface Person extends Body {
   id: string;
-  /** height of the ground under the feet */
-  y: number;
+  /** height of the model's origin (its soles then touch the ground) and of the ground there */
+  y: number; ground: number;
   /** turned `rot` × 22.5° towards the player's right (0 = facing the player) */
   rot: number;
   clip: StandClip | 'seat';
-  /** seated: how far the hips go down; may also look around */
-  drop?: number; looks?: boolean;
+  /** seated: how far the hips go down and the feet forward; may also look around */
+  drop?: number; push?: number; looks?: boolean;
   seatKey?: string;
   /** gestures that fit where they stand */
   can: StandClip[];
@@ -50,11 +50,14 @@ interface Spot { x: number; z: number; kind: string }
 export class Planner {
   readonly solids: SceneSolids;
   private envs = new Map<string, Int8Array>();
+  private figs = new WeakMap<Person, { out: { k: number; z: number; head: boolean }[]; total: number; heads: number }>();
   private zbuf = new Float32Array(BW * BH).fill(Infinity);
-  private ground = new Map<string, number>();
+  private flats: ReturnType<typeof flatsOf>;
+  private pieces: { id: string; x0: number; x1: number; y0: number; y1: number; z: number; area: number; n: number }[] | null = null;
 
   constructor(readonly s: PeopleScene, readonly bodies: Bodies) {
     this.solids = buildSolids(s);
+    this.flats = flatsOf(this.solids.all);
     this.depthMap();
   }
 
@@ -122,11 +125,18 @@ export class Planner {
     }
     return true;
   }
-  private groundY(x: number, z: number) {
-    const k = `${x.toFixed(2)},${z.toFixed(2)}`;
-    let y = this.ground.get(k);
-    if (y === undefined) { y = groundAt(this.solids.all, x, z, 0.2); this.ground.set(k, y); }
-    return y;
+  /** Puts the soles on the ground. False on an uneven spot (one foot on the rug and the other off it). */
+  private stand(p: Person): boolean {
+    const road = this.s.road;
+    if (road && p.z > road[0] - 0.12 && p.z < road[1] + 0.12) {
+      // nobody waits in the middle of the road: only on the crossing
+      const c = this.s.world.frames.find((f) => f.type === 'crosswalk');
+      if (!c || p.x < c.x0 + 0.2 || p.x > c.x1 - 0.2) return false;
+    }
+    const [lo, hi] = groundAt(this.flats, p.x, p.z);
+    p.ground = (lo + hi) / 2;
+    p.y = p.ground - (this.bodies.sole[p.id] ?? 0);
+    return hi - lo < 0.013;
   }
 
   // ---------------------------------------------------------------------------------------- what is seen
@@ -157,6 +167,11 @@ export class Planner {
   }
   /** Pixels of a person's figure (head apart) and its depth. */
   private figure(p: Person) {
+    let f = this.figs.get(p);
+    if (!f) this.figs.set(p, f = this.draw(p));
+    return f;
+  }
+  private draw(p: Person) {
     const c = this.s.world.cam, out: { k: number; z: number; head: boolean }[] = [];
     let total = 0, heads = 0;
     const part = (y0: number, y1: number, half: number, dz: number, head: boolean) => {
@@ -185,16 +200,54 @@ export class Planner {
       return { head: h / Math.max(1, f.heads), body: b / Math.max(1, f.total) };
     });
   }
+  /** Behind the ropes of the swings: they would cross the face. */
+  private striped(p: Person): boolean {
+    const f = this.s.world.frames.find((q) => q.type === 'swings');
+    if (!f || p.z > (f.zb + f.zf) / 2) return false;
+    const c = this.s.world.cam, z = (f.zb + f.zf) / 2, a = project(c, [f.x0, f.y1, z]).sx, b = project(c, [f.x1, f.y1, z]).sx, x = project(c, [p.x, p.h, p.z]).sx;
+    return x > a - 0.012 && x < b + 0.012;
+  }
+  /** Only the feet are behind something nearer: from here the person seems to be standing ON it (the back of a chair, a bin). */
+  perched(p: Pick<Person, 'x' | 'z' | 'ground' | 'seat'>): boolean {
+    if (p.seat) return false;
+    const c = this.s.world.cam;
+    let bad = 0;
+    for (const dx of [-0.14, -0.07, 0, 0.07, 0.14]) {
+      let top = -1;
+      for (let y = -0.07; y < 0.7; y += 0.02) {
+        const q = project(c, [p.x + dx, p.ground + y, p.z]), X = Math.floor(q.sx * BW), Y = Math.floor(q.sy * BH);
+        // under the soles the picture shows the floor in front of them, a little nearer than the feet
+        if (X >= 0 && Y >= 0 && X < BW && Y < BH && this.zbuf[Y * BW + X]! < q.depth - (y < 0.02 ? 0.45 : 0.06)) top = y;
+      }
+      if (top > -1 && top < 0.4) bad++;
+    }
+    return bad >= 2;
+  }
+  /** Some named piece disappears behind people: nobody could follow a sentence about it. */
+  private hides(list: Person[]): boolean {
+    this.pieces ??= this.s.world.frames.filter((f) => !this.s.info[f.id]!.mute && !this.s.info[f.id]!.standOn && f.type !== 'building' && f.type !== 'fence').map((f) => {
+      const c = this.s.world.cam, q = [[f.x0, f.y0, f.zf], [f.x1, f.y1, f.zf], [f.x0, f.y0, f.zb], [f.x1, f.y1, f.zb]].map((v) => project(c, v as [number, number, number]));
+      const lim = (v: number, m: number) => Math.max(0, Math.min(m, Math.round(v)));
+      const x0 = lim(Math.min(...q.map((v) => v.sx)) * BW, BW), x1 = lim(Math.max(...q.map((v) => v.sx)) * BW, BW), y0 = lim(Math.min(...q.map((v) => v.sy)) * BH, BH), y1 = lim(Math.max(...q.map((v) => v.sy)) * BH, BH);
+      return { id: f.id, x0, x1, y0, y1, z: q[0]!.depth, area: Math.max(1, (x1 - x0) * (y1 - y0)), n: 0 };
+    });
+    for (const b of this.pieces) b.n = 0;
+    for (const p of list) {
+      const out = this.figure(p).out;
+      for (const b of this.pieces) if (p.seat !== b.id) for (const q of out) if (q.z < b.z) { const x = q.k % BW, y = (q.k - x) / BW; if (x >= b.x0 && x < b.x1 && y >= b.y0 && y < b.y1) b.n++; }
+    }
+    return this.pieces.some((b) => b.n / b.area > 0.5);
+  }
   /** Whole swept body inside the picture, clear of the zoom buttons at the bottom right. */
   framed(p: Person, extra = 0): boolean {
     const e = this.env(p.id, p.clip), c = this.s.world.cam;
     if (!e) return false;
-    const mx = 0.012 + extra, top = 0.03;
+    const mx = 0.02 + extra, top = 0.03;
     let low = 0, right = 0;
     for (let s = 0; s < SLABS; s++) {
       if (e[s * DIRS] === -128) continue;
       const y1 = Math.min((s + 1) * 0.1, p.h + 0.06) + p.y;
-      for (let k = 0; k < DIRS; k += 2) {
+      for (let k = 0; k < DIRS; k++) {
         const q = e[s * DIRS + ((k + p.rot + DIRS) % DIRS)]! / 100, X = p.x + q * DX[k]!, Z = p.z + q * DZ[k]!;
         const a = project(c, [X, s * 0.1, Z]), b = project(c, [X, y1, Z]);
         if (Math.min(a.sx, b.sx) < mx || Math.max(a.sx, b.sx) > 1 - mx || b.sy < top || a.sy > 0.975) return false;
@@ -260,7 +313,7 @@ export class Planner {
   }
 
   private attempt(rnd: () => number, ids: string[], o: { clips?: (StandClip | undefined)[]; pair?: [number, number] | null; seats?: number }): Person[] | null {
-    const spots = shuffleWith(rnd, this.spots(rnd));
+    const spots = shuffleWith(rnd, this.spots(rnd)).filter((q) => !this.perched({ x: q.x, z: q.z, ground: groundAt(this.flats, q.x, q.z)[0] }));
     const placed: (Person | null)[] = ids.map(() => null);
     const list = () => placed.filter((p): p is Person => !!p);
     const kinds = new Map<string, number>();
@@ -271,8 +324,8 @@ export class Planner {
       const others = list();
       if (others.some((q) => !this.apart(p, q))) return false;
       if (!this.tappable(new Judge(this.s, []), p, others)) return false;
-      if (!this.framed(p)) return false;
-      return this.seen([...others, p]).every((v) => v.head > 0.88 && v.body > 0.46);
+      if (!this.framed(p) || this.striped(p) || this.perched(p)) return false;
+      return this.seen([...others, p]).every((v) => v.head > 0.88 && v.body > 0.49) && !this.hides([...others, p]);
     };
     const pairOf = (i: number) => (o.pair ? (o.pair[0] === i ? o.pair[1] : o.pair[1] === i ? o.pair[0] : -1) : -1);
     const order = shuffleWith(rnd, ids.map((_, i) => i)).sort((a, b) => (pairOf(b) >= 0 ? 1 : 0) - (pairOf(a) >= 0 ? 1 : 0));
@@ -281,13 +334,18 @@ export class Planner {
       const id = ids[i]!, h = heightOf(id), child = childOf(id), mate = pairOf(i);
       // seats first for a few, when this person fits one
       if (mate < 0 && !o.clips?.[i] && seated < maxSeats && rnd() < 0.62) {
-        const key = seatsLeft.find((k) => this.bodies.seats[k]![id] && !placed.some((p) => p?.seat === k.split('|')[1] && this.s.world.kind === 'room' && this.frame(p.seat!).x1 - this.frame(p.seat!).x0 < 1.7));
-        if (key) {
-          const [z, drop, looks] = this.bodies.seats[key]![id]!, [, fid, si] = key.split('|') as [string, string, string];
-          const f = this.frame(fid), x = (f.x0 + f.x1) / 2 + this.s.info[fid]!.seats![+si]!;
-          const p: Person = { id, x, y: 0, z, h: (child ? 1.2 : 1.55) - drop, child, rot: 0, clip: 'seat', drop, looks: !!looks, seat: fid, seatKey: key, can: [] };
-          if (ok(p)) { placed[i] = p; seated++; seatsLeft.splice(seatsLeft.indexOf(key), 1); continue; }
+        const free = seatsLeft.filter((k) => this.bodies.seats[k]![id] && !placed.some((p) => p?.seat === k.split('|')[1] && this.s.world.kind === 'room' && this.frame(p.seat!).x1 - this.frame(p.seat!).x0 < 1.7));
+        let sat = false;
+        for (const key of free) {
+          const [z, drop, push, looks, aside] = this.bodies.seats[key]![id]!, [, fid, si] = key.split('|') as [string, string, string];
+          const f = this.frame(fid), x = (f.x0 + f.x1) / 2 + this.s.info[fid]!.seats![+si]! + aside;
+          const p: Person = { id, x, y: 0, ground: 0, z, h: (child ? 1.2 : 1.55) - drop, child, rot: 0, clip: 'seat', drop, push, looks: !!looks && !femaleOf(id), seat: fid, seatKey: key, can: [] };
+          // the feet rest on whatever is in front of the seat (a rug), all of it at the same height
+          const [lo, hi] = groundAt(this.flats, x, z + 0.3 + push);
+          p.ground = (lo + hi) / 2;
+          if (hi - lo < 0.013 && ok(p)) { placed[i] = p; seated++; seatsLeft.splice(seatsLeft.indexOf(key), 1); sat = true; break; }
         }
+        if (sat) continue;
       }
       let done = false;
       const sorted = [...spots].sort((a, b) => (kinds.get(a.kind) ?? 0) - (kinds.get(b.kind) ?? 0));
@@ -296,10 +354,10 @@ export class Planner {
         if (mate >= 0) {
           // two people talking: side by side, each turned towards the other
           const od = ids[mate]!, side = rnd() < 0.5 ? 1 : -1, d = 1.0 + rnd() * 0.25;
-          const a: Person = { id, x: s.x, y: 0, z: s.z, h, child, rot: side * 3, clip: 'talk', can: [], partner: mate };
-          const b: Person = { id: od, x: s.x + side * d, y: 0, z: s.z + (rnd() - 0.5) * 0.2, h: heightOf(od), child: childOf(od), rot: -side * 3, clip: 'listen', can: [], partner: i };
+          const a: Person = { id, x: s.x, y: 0, ground: 0, z: s.z, h, child, rot: side * 3, clip: 'talk', can: [], partner: mate };
+          const b: Person = { id: od, x: s.x + side * d, y: 0, ground: 0, z: s.z + (rnd() - 0.5) * 0.2, h: heightOf(od), child: childOf(od), rot: -side * 3, clip: 'listen', can: [], partner: i };
           if (!this.fits(a.id, 'talk', a.rot, a.x, a.z) || !this.fits(b.id, 'listen', b.rot, b.x, b.z)) continue;
-          a.y = this.groundY(a.x, a.z); b.y = this.groundY(b.x, b.z);
+          if (!this.stand(a) || !this.stand(b)) continue;
           if (!ok(a)) continue;
           placed[i] = a;
           if (!ok(b)) { placed[i] = null; continue; }
@@ -312,8 +370,8 @@ export class Planner {
         const clip = base ?? (['idle', 'idle2', 'wait', 'listen'] as const)[Math.floor(rnd() * 4)]!;
         const rot = this.fits(id, clip, wantRot, s.x, s.z) ? wantRot : this.fits(id, clip, 0, s.x, s.z) ? 0 : null;
         if (rot === null) continue;
-        const p: Person = { id, x: s.x, y: 0, z: s.z, h, child, rot, clip, can: [] };
-        p.y = this.groundY(p.x, p.z);
+        const p: Person = { id, x: s.x, y: 0, ground: 0, z: s.z, h, child, rot, clip, can: [] };
+        if (!this.stand(p)) continue;
         if (!ok(p)) continue;
         placed[i] = p;
         kinds.set(s.kind, (kinds.get(s.kind) ?? 0) + 1);
@@ -329,7 +387,8 @@ export class Planner {
     got.forEach((p) => { if (p.partner !== undefined) { const m = map.get(p.partner); if (m === undefined) delete p.partner; else p.partner = m; } });
     // gestures that fit right there (whole clip, everything and everybody around)
     for (const p of got) if (p.clip !== 'seat') for (const g of ['wave', 'clap', 'laugh'] as const) {
-      if (this.fits(p.id, g, p.rot, p.x, p.z, 0.015) && got.every((q) => q === p || this.apart(p, q, g, q.clip, 0.02)) && this.framed({ ...p, clip: g })) p.can.push(g);
+      if (p.clip === 'phone' && g !== 'laugh') continue; // nobody waves or claps with the phone in the hand
+      if (this.fits(p.id, g, p.rot, p.x, p.z, 0.025) && got.every((q) => q === p || this.apart(p, q, g, q.clip, 0.02)) && this.framed({ ...p, clip: g })) p.can.push(g);
     }
     return got;
   }

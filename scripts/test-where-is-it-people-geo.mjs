@@ -100,10 +100,10 @@ export function deepest(pts, shapes, dx = 0, dy = 0, dz = 0, stopAt = Infinity) 
   let lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
   for (let i = 0; i < pts.length; i++) { const a = i % 3; if (pts[i] < lo[a]) lo[a] = pts[i]; if (pts[i] > hi[a]) hi[a] = pts[i]; }
   const near = shapes.filter((s) => s.solid && s.hi[0] > lo[0] + dx && s.lo[0] < hi[0] + dx && s.hi[1] > lo[1] + dy && s.lo[1] < hi[1] + dy && s.hi[2] > lo[2] + dz && s.lo[2] < hi[2] + dz);
-  let best = 0, tag = '', at = null;
+  let best = 0, tag = '', at = null, index = -1;
   for (const s of near) for (let i = 0; i < pts.length; i += 3) {
     const x = pts[i] + dx, y = pts[i + 1] + dy, z = pts[i + 2] + dz, d = depth(s, x, y, z);
-    if (d > best) { best = d; tag = s.tag || 'decor'; at = [x, y, z]; if (d > stopAt) return { d: best, tag, at }; }
+    if (d > best) { best = d; tag = s.tag || 'decor'; at = [x, y, z]; index = i / 3; if (d > stopAt) return { d: best, tag, at, index }; }
   }
-  return { d: best, tag, at };
+  return { d: best, tag, at, index };
 }

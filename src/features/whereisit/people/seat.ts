@@ -2,7 +2,7 @@
  * "Where Is It?" · personas — sentarse de verdad. El clip "sit" de Rocketbox está hecho para un taburete alto (las
  * mujeres quedan a 60 cm, los hombres a 50): aquí se baja (o sube) el cuerpo hasta el asiento, las piernas se resuelven
  * con IK de dos huesos para que los pies sigan apoyados en el suelo y las manos siguen a los muslos (si no, al subir
- * las rodillas se hundirían en ellos).
+ * las rodillas se hundirían en ellos). La cabeza, que el clip deja mirando al regazo, se levanta un poco.
  * Cada fotograma: before() → mixer → after(). before() devuelve los huesos a como los dejó el clip.
  */
 import * as T from 'three/webgpu';
@@ -13,6 +13,8 @@ export interface SeatFit {
   drop: number;
   /** how far forward the feet go from where the clip leaves them */
   push: number;
+  /** height of the floor under the feet (a rug) */
+  lift?: number;
 }
 interface Limb { a: T.Object3D; b: T.Object3D; c: T.Object3D }
 interface Side { leg: Limb; arm: Limb | null; at: T.Vector3; q: T.Quaternion; hand: T.Matrix4 }
@@ -58,6 +60,7 @@ export class SeatPose {
   private saved: T.Quaternion[] = [];
   private dirty = false;
   private pole = new T.Vector3();
+  private head: T.Object3D | undefined;
   constructor(private c: Character, public fit: SeatFit) {
     // where the clip leaves the feet, in the root's space (a still frame of "sit")
     const act = c.mixer.clipAction(c.template.clips.get('sit')!);
@@ -83,6 +86,8 @@ export class SeatPose {
       });
       for (const l of [leg, arm]) if (l) this.bones.push(l.a, l.b, l.c);
     }
+    this.head = c.model.getObjectByName('Bip01_Head');
+    if (this.head) this.bones.push(this.head);
     this.saved = this.bones.map(() => new T.Quaternion());
   }
 
@@ -104,7 +109,7 @@ export class SeatPose {
     for (const s of this.sides) if (s.arm) s.hand.copy(s.leg.a.matrixWorld).invert().multiply(s.arm.c.matrixWorld);
     this.pole.set(0, 0.6, 1).applyQuaternion(qr);
     for (const s of this.sides) {
-      vT.copy(s.at); vT.z += fit.push;
+      vT.copy(s.at); vT.z += fit.push; vT.y += fit.lift ?? 0;
       vT.applyMatrix4(c.root.matrixWorld);
       reach(s.leg, vT, this.pole);
       setWorld(s.leg.c, qt.copy(qr).multiply(s.q));
@@ -115,6 +120,12 @@ export class SeatPose {
       reach(s.arm, vT, null);
       setWorld(s.arm.c, qt);
     }
+    if (!this.head) return;
+    // chin up: whatever the clip looks down beyond a few degrees (the face has to be seen)
+    this.head.getWorldQuaternion(qw);
+    vD.set(0.2, 0.98, 0).normalize().applyQuaternion(qw);
+    const up = Math.min(0.36, Math.max(0, -0.09 - Math.asin(Math.max(-1, Math.min(1, vD.y)))));
+    if (up > 0.005) rotateWorld(this.head, qa.setFromAxisAngle(t1.set(vD.z, 0, -vD.x).normalize(), -up));
   }
 
   /** Stands up again. */

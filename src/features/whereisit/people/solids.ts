@@ -89,14 +89,23 @@ export function buildSolids(s: PeopleScene): SceneSolids {
   return { world, all: b.solids, near };
 }
 
-/** Height of the ground where somebody stands (a rug, a stripe of the crossing). */
-export function groundAt(all: SceneSolids['all'], x: number, z: number, r = 0.12): number {
-  let y = 0;
+/** Thin things people step on: rugs, the stripes of the crossing, flat stones (x0, z0, x1, z1, top). */
+export function flatsOf(all: SceneSolids['all']): [number, number, number, number, number][] {
+  const out: [number, number, number, number, number][] = [];
   for (const s of all) {
-    let lx = Infinity, hx = -Infinity, lz = Infinity, hz = -Infinity, hy = -Infinity, ly = Infinity;
-    for (let i = 0; i < s.pts.length; i += 3) { lx = Math.min(lx, s.pts[i]!); hx = Math.max(hx, s.pts[i]!); ly = Math.min(ly, s.pts[i + 1]!); hy = Math.max(hy, s.pts[i + 1]!); lz = Math.min(lz, s.pts[i + 2]!); hz = Math.max(hz, s.pts[i + 2]!); }
-    if (hy > 0.021 || hy <= 0 || hx - lx > 30) continue;
-    if (x + r > lx && x - r < hx && z + r > lz && z - r < hz) y = Math.max(y, hy);
+    let lx = Infinity, hx = -Infinity, lz = Infinity, hz = -Infinity, hy = -Infinity;
+    for (let i = 0; i < s.pts.length; i += 3) { lx = Math.min(lx, s.pts[i]!); hx = Math.max(hx, s.pts[i]!); hy = Math.max(hy, s.pts[i + 1]!); lz = Math.min(lz, s.pts[i + 2]!); hz = Math.max(hz, s.pts[i + 2]!); }
+    if (hy > 0 && hy <= 0.021 && hx - lx < 30) out.push([lx, lz, hx, hz, hy]);
   }
-  return y;
+  return out;
+}
+/** Lowest and highest ground under somebody's feet. */
+export function groundAt(flats: [number, number, number, number, number][], x: number, z: number): [number, number] {
+  let lo = Infinity, hi = 0;
+  for (const dx of [-0.2, 0, 0.2]) for (const dz of [-0.16, 0.04, 0.24]) {
+    let y = 0;
+    for (const f of flats) if (x + dx > f[0] && x + dx < f[2] && z + dz > f[1] && z + dz < f[3]) y = Math.max(y, f[4]);
+    lo = Math.min(lo, y); hi = Math.max(hi, y);
+  }
+  return [lo, hi];
 }

@@ -4,9 +4,10 @@
  * desmontarse, se lo devuelve a la anterior.
  */
 import type { SceneDef } from '../engine';
-import { acquire, engineStats, forceTier, release, setTimeScale, type Engine, type HeldObj, type ViewObj } from './engine';
+import type { PeopleSpec } from '../people/stage';
+import { acquire, engineStats, forceTier, hidePeople, release, setTimeScale, type Engine, type HeldObj, type ViewObj } from './engine';
 
-export type { HeldObj, ViewObj };
+export type { HeldObj, PeopleSpec, ViewObj };
 export interface ViewHandle {
   update(scene: SceneDef, objs: ViewObj[], held: HeldObj | null): void; release(): void; toggleDoor(anchor: string): boolean;
   /** turn the view by a drag of (dx, dy) pixels; release with the finger's speed (px/s) for inertia */
@@ -17,6 +18,13 @@ export interface ViewHandle {
   onOrbit(cb: (turned: boolean) => void): void;
   /** zoom `z` (1 = whole scene) showing the window that starts at (x, y), as shares of the frame */
   zoom(z: number, x: number, y: number): void;
+  /** people mode: download the characters of a round, then keep them where `people` says (null = nobody) */
+  loadPeople(ids: string[], onProgress?: (f: number) => void): Promise<void>;
+  people(spec: PeopleSpec): void;
+  /** once the next frame is on screen (shaders compiled) */
+  afterFrame(cb: () => void): void;
+  /** the person under a point of the visible frame (0…1), with a generous finger area */
+  pickPerson(sx: number, sy: number): number | null;
 }
 
 interface View { zoom: [number, number, number]; orbit?: (t: boolean) => void; host: HTMLElement; scene: SceneDef | null; objs: ViewObj[]; held: HeldObj | null; onLost: () => void; onReady: () => void; ready: boolean }
@@ -62,8 +70,16 @@ export async function mountView(host: HTMLElement, onReady: () => void, onLost: 
     orbitBy(dx, dy) { if (live()) e.orbitBy(dx, dy); },
     orbitRelease(vx, vy) { if (live()) e.orbitRelease(vx, vy); },
     home() { if (live()) e.home(); },
+    async loadPeople(ids, onProgress) {
+      if (!live()) throw new Error('sin escena 3D');
+      await e.loadPeople(ids, onProgress);
+      if (!live()) { e.dropPeople(); throw new Error('vista cerrada'); }
+    },
+    afterFrame(cb) { if (live()) e.afterFrame(cb); },
+    people(spec) { if (live()) e.syncPeople(spec); },
+    pickPerson(sx, sy) { return live() ? e.pickPerson(sx, sy) : null; },
     tap(sx, sy) {
-      if (!live()) return null;
+      if (!live() || e.hasPeople) return null; // with people around, doors stay shut: nobody gets one through the body
       const id = e.pick(sx, sy);
       return id && e.toggleDoor(id) ? id : null;
     },
@@ -76,6 +92,7 @@ export async function mountView(host: HTMLElement, onReady: () => void, onLost: 
       const top = i === stack.length - 1;
       if (i >= 0) stack.splice(i, 1);
       if (top) {
+        e.dropPeople();
         e.detach();
         const next = stack[stack.length - 1];
         if (next && !e.lost) show(e, next);
@@ -85,5 +102,5 @@ export async function mountView(host: HTMLElement, onReady: () => void, onLost: 
   };
 }
 
-declare global { interface Window { __wii3d?: { stats: typeof engineStats; slowmo: typeof setTimeScale; tier: typeof forceTier } } }
-if (typeof window !== 'undefined') window.__wii3d = { stats: engineStats, slowmo: setTimeScale, tier: forceTier };
+declare global { interface Window { __wii3d?: { stats: typeof engineStats; slowmo: typeof setTimeScale; tier: typeof forceTier; hidePeople: typeof hidePeople } } }
+if (typeof window !== 'undefined') window.__wii3d = { stats: engineStats, slowmo: setTimeScale, tier: forceTier, hidePeople };
