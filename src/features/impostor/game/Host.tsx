@@ -299,13 +299,14 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
             <div className="plate">
               <div style={{ font: "400 20px 'Archivo Black',sans-serif", color: "#f5c518", marginBottom: 14 }}><AppIcon name="gear" /> {T.settings}</div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: 18 }}>
-                <Setting label={T.impostors} opts={[[1, "1"], [2, "2"], [3, "3"]]} cur={s.settings.impostors} onPick={(v) => setSetting("impostors", v)} />
+                <Setting label={T.impostors} opts={[[1, "1"], [2, "2"], [3, "3"]]} cur={s.settings.impostors} onPick={(v) => setSetting("impostors", v)}
+                  note={s.players.length >= 4 ? fill(T.suggested, { n: String(s.players.length), k: String(s.players.length < 12 ? 1 : s.players.length < 18 ? 2 : 3) }) : undefined} />
                 <Setting label={T.tasks} opts={[[3, "3"], [4, "4"], [5, "5"], [6, "6"]]} cur={s.settings.tasksPerPlayer} onPick={(v) => setSetting("tasksPerPlayer", v)} />
                 <Setting label={T.language} opts={[["en", "English"], ["es", "Español"]]} cur={s.settings.lang} onPick={(v) => setSetting("lang", v)} />
               </div>
               <button type="button" className="btn btn-d btn-sm" aria-expanded={more} style={{ marginTop: 16 }} onClick={() => setMore((x) => !x)}>{T.advanced} {more ? "▾" : "▸"}</button>
               {more && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: 18, marginTop: 16 }}>
-                <Setting label={T.cooldown} opts={[[20, "20s"], [30, "30s"], [45, "45s"]]} cur={s.settings.killCooldown} onPick={(v) => setSetting("killCooldown", v)} />
+                <Setting label={T.cooldown} opts={[[0, "Auto"], [20, "20s"], [30, "30s"], [45, "45s"], [60, "60s"]]} cur={s.settings.killCooldown} onPick={(v) => setSetting("killCooldown", v)} />
                 <Setting label={T.talkTime} opts={[[30, "30s"], [45, "45s"], [60, "60s"], [90, "90s"]]} cur={s.settings.talkSecs} onPick={(v) => setSetting("talkSecs", v)} />
                 <Setting label={T.voteTime} opts={[[30, "30s"], [40, "40s"], [60, "60s"]]} cur={s.settings.voteSecs} onPick={(v) => setSetting("voteSecs", v)} />
                 <Setting label={T.sabotageOpt} opts={[[1, T.on], [0, T.off]]} cur={s.settings.sabotage ? 1 : 0} onPick={(v) => setSetting("sabotage", !!v)} />
@@ -395,7 +396,7 @@ function useNow(active: boolean) {
   return now;
 }
 
-function Setting<V extends string | number>({ label, opts, cur, onPick }: { label: string; opts: readonly (readonly [V, string])[]; cur: V; onPick: (v: V) => void }) {
+function Setting<V extends string | number>({ label, opts, cur, onPick, note }: { label: string; note?: string; opts: readonly (readonly [V, string])[]; cur: V; onPick: (v: V) => void }) {
   return (
     <div>
       <div className="lbl" style={{ marginBottom: 8 }}>{label}</div>
@@ -404,6 +405,7 @@ function Setting<V extends string | number>({ label, opts, cur, onPick }: { labe
           <button key={String(v)} type="button" className={"opt " + (v === cur ? "on" : "off")} style={{ padding: "8px 12px", fontSize: 12 }} onClick={() => onPick(v)}>{l}</button>
         ))}
       </div>
+      {note && <div style={{ marginTop: 7, fontSize: 13, color: "rgba(242,239,230,0.7)" }}>{note}</div>}
     </div>
   );
 }

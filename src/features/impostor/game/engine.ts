@@ -36,6 +36,15 @@ export function createState(code: string): HostState {
     prevImpostors: [], log: [], sabotage: null, sabotageReadyAt: 0, doors: null, doorsReadyAt: 0, startedAt: 0, lastKill: null, bathLocked: false
   };
 }
+/* pause between eliminations. "Automatic" (0) looks at how many students there are for each phone addict, so small
+   groups and games with two or three addicts stay as fair as a full class */
+export function killPause(s: HostState): number {
+  const st = s.settings;
+  if (st.killCooldown > 0) return st.killCooldown * 1000;
+  const imps = s.players.filter((p) => p.role === "impostor").length || addictCount(st, s.players.length);
+  const perAddict = (s.players.length - imps) / Math.max(1, imps);
+  return Math.round(30 * Math.max(0.85, Math.min(1.8, 8 / Math.max(1, perAddict)))) * 1000;
+}
 const mapFor = (s: HostState) => mapOf(s.settings.map);
 /* doors that are shut right now, for the map's walls */
 export function closedDoors(settings: Settings, bathLocked: boolean, doorsRoom?: string) {
@@ -185,10 +194,10 @@ export function startGame(s: HostState, now: number): Out[] {
   s.doorsReadyAt = now + REVEAL_MS + FIRST_SABOTAGE_MS;
   s.startedAt = now + REVEAL_MS;
   s.bathLocked = !!mapFor(s).spec.bathDoor && randInt(5) === 0;
+  s.players.forEach((p) => { p.role = imps.indexOf(p.id) !== -1 ? "impostor" : "crew"; });
   s.players.forEach((p) => {
     p.alive = true;
     p.goneAt = 0;
-    p.role = imps.indexOf(p.id) !== -1 ? "impostor" : "crew";
     giveMissions(s, p);
     p.emergencyLeft = st.emergencies;
     p.killReadyAt = now + REVEAL_MS + START_COOLDOWN_MS;
@@ -240,7 +249,7 @@ export function kill(s: HostState, killerId: string, targetId: string, pos: Posi
   const bx = Math.round(tp.x), by = Math.round(tp.y);
   s.bodies.push({ id: t.id, x: bx, y: by });
   s.lastKill = { x: bx, y: by, at: now, victim: t.id };
-  k.killReadyAt = now + s.settings.killCooldown * 1000;
+  k.killReadyAt = now + killPause(s);
   s.log.push(`${k.name} eliminated ${t.name}`);
   award(k, "elimination", POINTS.elimination);
   /* like the original: the killer snaps onto the victim's spot */
@@ -513,7 +522,7 @@ export function tick(s: HostState, now: number, pos: Positions = {}): Out[] {
     if (s.phase === "eject") {
       s.phase = "play";
       s.phaseEndsAt = now;
-      s.players.forEach((p) => { if (p.role === "impostor") p.killReadyAt = now + s.settings.killCooldown * 1000; });
+      s.players.forEach((p) => { if (p.role === "impostor") p.killReadyAt = now + killPause(s); });
       s.sabotageReadyAt = Math.max(s.sabotageReadyAt, now + FIRST_SABOTAGE_MS / 2);
       return [...teleportAll(s), ...secrets(s, now)];
     }

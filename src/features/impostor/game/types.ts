@@ -36,7 +36,7 @@ export interface Settings {
   content: Content;
   impostors: number;
   tasksPerPlayer: number;
-  killCooldown: number; // seconds
+  killCooldown: number; // seconds; 0 = automatic (engine.killPause)
   /* Among Us-style discussion before the vote */
   talkSecs: number;
   voteSecs: number;
@@ -54,7 +54,7 @@ export const defaultSettings: Settings = {
   content: "mix",
   impostors: 1,
   tasksPerPlayer: 4,
-  killCooldown: 30,
+  killCooldown: 0,
   talkSecs: 45,
   voteSecs: 40,
   emergencies: 1,

@@ -44,6 +44,7 @@ const en = {
   missionsTitle: "Missions", onMap: "missions on the map", inRooms: "rooms", perStudent: "Each good student", classGoal: "Class goal",
   missionsToday: "missions to complete together", yourMissions: "Your missions", ofOnMap: "of {n} on the map", youAreHere: "You are here", done: "done",
   // videogame mode: maps, lessons and the newer tools
+  suggested: "Suggested for {n} players: {k}",
   mapOpt: "Map", mapFor: "{a}–{b} players", lesson: "Lesson to practise", wholeLevel: "Whole level", wholeLevelHelp: "Tick units to practise only those. With none ticked, challenges come from every unit of the level.",
   contentOpt: "Missions", mix: "Unit + general", unitOnly: "Only the unit", general: "Only general", advanced: "More settings", unitsPicked: "units chosen", clearUnits: "Clear",
   justInTime: "Just in time! You have your missions.", updatePhone: "This page is out of date. Reload it to join.", updateHost: "The projector has an older version of the game. Ask your teacher to reload that page.",
@@ -98,6 +99,7 @@ const es: typeof en = {
   missionsTitle: "Misiones", onMap: "misiones en el mapa", inRooms: "salas", perStudent: "Cada buen estudiante", classGoal: "Meta de la clase",
   missionsToday: "misiones para completar entre todos", yourMissions: "Tus misiones", ofOnMap: "de {n} en el mapa", youAreHere: "Estás aquí", done: "hechas",
   // modo videojuego: mapas, lecciones y herramientas nuevas
+  suggested: "Sugerido para {n} jugadores: {k}",
   mapOpt: "Mapa", mapFor: "{a} a {b} jugadores", lesson: "Lección para practicar", wholeLevel: "Todo el nivel", wholeLevelHelp: "Marca unidades para practicar solo esas. Si no marcas ninguna, los desafíos salen de todas las unidades del nivel.",
   contentOpt: "Misiones", mix: "Unidad + generales", unitOnly: "Solo la unidad", general: "Solo generales", advanced: "Más ajustes", unitsPicked: "unidades elegidas", clearUnits: "Quitar",
   justInTime: "¡Justo a tiempo! Ya tienes tus misiones.", updatePhone: "Esta página está desactualizada. Recárgala para entrar.", updateHost: "El proyector tiene una versión anterior del juego. Pídele a tu profe que recargue esa página.",
