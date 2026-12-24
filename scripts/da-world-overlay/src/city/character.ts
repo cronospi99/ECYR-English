@@ -209,6 +209,7 @@ export class Character {
       p.driving = this.drives;
       p.grip = this.gripPose;
       p.setSeated(this.seated, this.seatPose);
+      p.setShadow(this.shadow);
       this.group.add(p.root);
       p.update(1 / 60, 0);
       for (const fn of this.readyFns.splice(0)) fn();
@@ -234,6 +235,10 @@ export class Character {
     const close = distance < (this.close ? 9 : 6.5);
     if (close !== this.close) { this.close = close; if (this.wanted) this.fetchBody(); }
   }
+
+  /** A real shadow or none (people down the street): see world/blobs.ts. True when it is real. */
+  setShadow(on: boolean): boolean { this.person?.setShadow(on); this.shadow = on; return on || !this.person; }
+  private shadow = true;
 
   /** No Rocketbox: the older realistic bodies, or the procedural rig until (or unless) they come. */
   private fallBack(): void {

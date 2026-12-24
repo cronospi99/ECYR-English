@@ -3,7 +3,8 @@ import "../styles.css";
 import { Engine } from "../core/engine";
 import { chooseQuality } from "../core/gpu";
 import { QUALITY } from "../core/quality";
-import { setPlainCars, loadCarPack } from "../city/carpack";
+import { loadCarPack } from "../city/carpack";
+import { setFleetDetail } from "../city/fleet";
 import { setRealHumans } from "../city/humans";
 import { enableRocketbox } from "../people/rocketbox";
 import { setCityDetail } from "./textures";
@@ -47,7 +48,7 @@ async function boot(): Promise<void> {
   setSurfaceAnisotropy(QUALITY[quality].anisotropy);
   if (quality !== "low") loadSurfaces();
   setCityDetail(quality);
-  setPlainCars(quality === "low");
+  setFleetDetail(quality === "low" || quality === "medium" ? quality : "high");
   // Realistic people (driver + passengers): skinned man/woman bodies streamed in the
   // background. Until they land — and on the lowest tier — Character keeps the boxes.
   // Dec 2026: the people are Microsoft Rocketbox characters (people/rocketbox.ts), shared with

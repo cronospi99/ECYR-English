@@ -195,11 +195,16 @@ export class Classmates {
       const dx = view.target.x - position.x;
       const dz = view.target.z - position.z;
 
-      if ((position.x - playerX) ** 2 + (position.z - playerZ) ** 2 > SIM_RANGE * SIM_RANGE) {
+      // Dec 2026: their body is only loaded when told how far they are, and nobody told it:
+      // the class was a set of name tags in the air
+      const far = Math.hypot(position.x - playerX, position.z - playerZ);
+      view.character.stream(far);
+      if (far > SIM_RANGE) {
         view.group.visible = false;
         continue;
       }
       view.group.visible = true;
+      view.character.setShadow(far < 20);
 
       position.x += dx * ease;
       position.z += dz * ease;

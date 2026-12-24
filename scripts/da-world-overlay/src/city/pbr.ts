@@ -43,7 +43,7 @@ export type SurfaceKind = 'building' | 'car' | 'prop';
  */
 export const interiorUniforms = { uDwNight: { value: 0 } };
 
-const INTERIOR_GLSL = /* glsl */ `
+export const INTERIOR_GLSL = /* glsl */ `
   uniform float uDwNight;
   float dwGlass = 0.0;
   float dwRoomLit = 0.0;
@@ -131,6 +131,43 @@ function injectInteriors(shader: WebGLProgramParametersWithUniforms): void {
 
 const surfaceAtlases = new Map<string, CanvasTexture>();
 
+/** What a palette colour is made of: roughness, metalness and its real surface (surfaces.ts, or -1). */
+export function classify(r: number, g: number, b: number, kind: SurfaceKind, out: { rough: number; metal: number; layer: number }): void {
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  const sat = max ? (max - min) / max : 0;
+  let rough = 0.82, metal = 0;
+  // ECYR rebuild: which real surface the texel is (surfaces.ts), +1; 0 is none.
+  let layer: number = kind === 'building' ? (sat < 0.14 && lum > 0.25 && lum < 0.7 ? SURFACE.concrete : SURFACE.plaster) : -1;
+  const darkGlass = kind === 'building' && b > r + 12 && b > g + 8 && lum < 0.4 && lum > 0.22;
+  if ((b > r + 55 && b > g + 30) || darkGlass) {
+    // glass: smooth, and a little metallic so it takes the sky's colour
+    rough = 0.035; metal = kind === 'car' ? 0.25 : 0.8;
+    layer = -1;
+  } else if (g > r + 18 && g > b + 10) {
+    rough = 0.95; // foliage, grass
+    layer = kind === 'prop' ? SURFACE.grass : SURFACE.leaf;
+  } else if (sat < 0.14 && lum < 0.3) {
+    rough = 0.42; metal = 0.55; // frames, rails, vents, dark trims
+    layer = kind === 'prop' ? SURFACE.asphalt : SURFACE.metal;
+  } else if (sat < 0.12 && lum > 0.82) {
+    rough = kind === 'car' ? 0.3 : 0.7; // white paint, trims
+    layer = kind === 'building' ? SURFACE.plaster : -1;
+  } else if (r > g + 30 && r > b + 30 && lum < 0.6) {
+    rough = 0.9; // brick, terracotta tiles
+    layer = kind === 'building' ? SURFACE.brick : -1;
+  } else if (kind === 'prop' && sat < 0.14) {
+    layer = lum < 0.45 ? SURFACE.asphalt : SURFACE.paving;
+  }
+  if (kind === 'car') layer = -1;
+  if (kind === 'car' && !(b > r + 55 && b > g + 30)) {
+    // car paint: a lacquer; tyres and plastics stay matte
+    rough = lum < 0.16 ? 0.85 : sat > 0.25 ? 0.24 : Math.min(rough, 0.4);
+    metal = lum < 0.16 ? 0 : sat > 0.25 ? 0.35 : metal;
+  }
+  out.rough = rough; out.metal = metal; out.layer = layer;
+}
+
 /** Roughness (G) and metalness (B) for one atlas, derived from its colours. */
 function surfaceAtlas(tex: Texture, kind: SurfaceKind): CanvasTexture | null {
   const key = tex.uuid + kind;
@@ -146,43 +183,12 @@ function surfaceAtlas(tex: Texture, kind: SurfaceKind): CanvasTexture | null {
   ctx.drawImage(img, 0, 0, w, h);
   const data = ctx.getImageData(0, 0, w, h);
   const d = data.data;
+  const what = { rough: 0, metal: 0, layer: 0 };
   for (let i = 0; i < d.length; i += 4) {
-    const r = d[i], g = d[i + 1], b = d[i + 2];
-    const max = Math.max(r, g, b), min = Math.min(r, g, b);
-    const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-    const sat = max ? (max - min) / max : 0;
-    let rough = 0.82, metal = 0;
-    // ECYR rebuild: which real surface the texel is (surfaces.ts), +1; 0 is none.
-    let layer: number = kind === 'building' ? (sat < 0.14 && lum > 0.25 && lum < 0.7 ? SURFACE.concrete : SURFACE.plaster) : -1;
-    const darkGlass = kind === 'building' && b > r + 12 && b > g + 8 && lum < 0.4 && lum > 0.22;
-    if ((b > r + 55 && b > g + 30) || darkGlass) {
-      // glass: smooth, and a little metallic so it takes the sky's colour
-      rough = 0.035; metal = kind === 'car' ? 0.25 : 0.8;
-      layer = -1;
-    } else if (g > r + 18 && g > b + 10) {
-      rough = 0.95; // foliage, grass
-      layer = kind === 'prop' ? SURFACE.grass : SURFACE.leaf;
-    } else if (sat < 0.14 && lum < 0.3) {
-      rough = 0.42; metal = 0.55; // frames, rails, vents, dark trims
-      layer = kind === 'prop' ? SURFACE.asphalt : SURFACE.metal;
-    } else if (sat < 0.12 && lum > 0.82) {
-      rough = kind === 'car' ? 0.3 : 0.7; // white paint, trims
-      layer = kind === 'building' ? SURFACE.plaster : -1;
-    } else if (r > g + 30 && r > b + 30 && lum < 0.6) {
-      rough = 0.9; // brick, terracotta tiles
-      layer = kind === 'building' ? SURFACE.brick : -1;
-    } else if (kind === 'prop' && sat < 0.14) {
-      layer = lum < 0.45 ? SURFACE.asphalt : SURFACE.paving;
-    }
-    if (kind === 'car') layer = -1;
-    if (kind === 'car' && !(b > r + 55 && b > g + 30)) {
-      // car paint: a lacquer; tyres and plastics stay matte
-      rough = lum < 0.16 ? 0.85 : sat > 0.25 ? 0.24 : Math.min(rough, 0.4);
-      metal = lum < 0.16 ? 0 : sat > 0.25 ? 0.35 : metal;
-    }
-    d[i] = layer + 1;
-    d[i + 1] = Math.round(rough * 255);
-    d[i + 2] = Math.round(metal * 255);
+    classify(d[i], d[i + 1], d[i + 2], kind, what);
+    d[i] = what.layer + 1;
+    d[i + 1] = Math.round(what.rough * 255);
+    d[i + 2] = Math.round(what.metal * 255);
     d[i + 3] = 255;
   }
   ctx.putImageData(data, 0, 0);
@@ -197,17 +203,20 @@ function surfaceAtlas(tex: Texture, kind: SurfaceKind): CanvasTexture | null {
   return out;
 }
 
-const DETAIL_PARS = /* glsl */ `
-  varying vec3 vDwWorld;
-  uniform float uDwBump;
-  uniform float uDwGrime;
-  uniform float uDwContact;
+export const NOISE_GLSL = /* glsl */ `
   float dwHash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
   float dwNoise(vec3 x) {
     vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
     return mix(mix(mix(dwHash(i + vec3(0, 0, 0)), dwHash(i + vec3(1, 0, 0)), f.x), mix(dwHash(i + vec3(0, 1, 0)), dwHash(i + vec3(1, 1, 0)), f.x), f.y),
                mix(mix(dwHash(i + vec3(0, 0, 1)), dwHash(i + vec3(1, 0, 1)), f.x), mix(dwHash(i + vec3(0, 1, 1)), dwHash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
   }
+`;
+
+const DETAIL_PARS = NOISE_GLSL + /* glsl */ `
+  varying vec3 vDwWorld;
+  uniform float uDwBump;
+  uniform float uDwGrime;
+  uniform float uDwContact;
   vec3 dwPerturb(vec3 surf_pos, vec3 surf_norm, vec2 dHdxy, float faceDir) {
     vec3 vSigmaX = normalize(dFdx(surf_pos.xyz));
     vec3 vSigmaY = normalize(dFdy(surf_pos.xyz));

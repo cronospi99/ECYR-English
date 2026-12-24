@@ -6,14 +6,10 @@
  * and brake for pedestrians, so "cross at the crosswalk when the light is red
  * for the cars" is a rule the student can actually observe.
  *
- * The vehicles themselves are Kenney Car Kit models: one merged mesh per
- * vehicle, sharing the kit's single palette material, so a saloon costs one
- * draw call and comes with wheels, mirrors, a grille and glass that no amount
- * of stacked boxes was going to produce. What the models do *not* have is
- * lamps that can be switched, and those are gameplay — a queue at a red light
- * with its hazards on is the whole point — so headlights, brake lights,
- * indicators and beacons are still four small emissive meshes bolted on in the
- * vehicle's own space, each merged so that a swap costs one material change.
+ * The vehicles are everyday cars plus the Kenney Car Kit's working ones, all drawn
+ * in one batch (city/fleet.ts). Their lamps are gameplay — a queue at a red light
+ * with its hazards on is the whole point — so brake lights, indicators and beacons
+ * are switched per vehicle, in the batch.
  *
  * A car's length is read from its model rather than declared, because the
  * following distance, the stop line and the wrap-around all measure in tiles.
@@ -22,24 +18,30 @@
 import {
   BoxGeometry,
   BufferGeometry,
+  Color,
   CylinderGeometry,
   Group,
-  type Material,
+  InstancedMesh,
   Mesh,
   MeshBasicMaterial,
   MeshLambertMaterial,
+  Object3D,
 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { GH, GW, HROADS, INTERSECTIONS, ROAD_OVERRUN, ROAD_W, VROADS, laneOffsets } from './layout';
 import { PALETTE, mat } from './palette';
-import { kitMaterial, localGeometry, model } from './kits';
+import { kitPalette, localGeometry, model } from './kits';
 import { mulberry32 } from '../core/rng';
 import { CURB } from './city';
-import { carObject, carPackReady, carPaint, carTemplates, CAR_COLOURS } from './carpack';
+import { carPackReady, carTemplates, CAR_COLOURS } from './carpack';
+import { Fleet, LAMP, packModel, paletteModel, type FleetModel } from './fleet';
+import { Blobs } from '../world/blobs';
+import { interiorUniforms } from './pbr';
 
 export type LightColor = 'g' | 'y' | 'r';
 
 const CYCLE = 9;
+const LENS: Record<LightColor, Color> = { r: new Color('#ff4d4d'), y: new Color('#ffc633'), g: new Color('#3fdc73') };
 
 export function lightPhase(time: number, vi: number, hi: number): number {
   return (time + (vi * 2 + hi) * 1.45) % CYCLE;
@@ -65,13 +67,10 @@ interface Vehicle {
   len: number;
   hi: number;
   vi: number;
-  mesh: Group;
-  /** Roof beacons (police) — alternate, never both on. */
-  beacons: Mesh[];
-  /** Amber indicators, blinking only while the vehicle is stopped. */
-  indicators: Mesh[];
-  /** Brake lights, on whenever the vehicle is held. */
-  brakes: Mesh[];
+  /** Where it is and how it is turned; what is drawn is its entry in the fleet (city/fleet.ts). */
+  mesh: Object3D;
+  model: FleetModel;
+  color: string;
   stopped: boolean;
   /** ECYR rebuild: what Taxi Rush sees of this car, and the flight after a hit. */
   view: StreetCar;
@@ -82,18 +81,11 @@ interface Vehicle {
 export interface StreetCar { x: number; z: number; yaw: number; len: number; wid: number; flying: boolean; grazed: number }
 
 /** ECYR rebuild: an everyday car from the car pack, painted, with a roof sign for taxis. */
-function buildPackCar(kind: VehicleKind, rand: () => number): VehicleBuild & { wid: number } {
+function buildPackCar(kind: VehicleKind, rand: () => number): VehicleBuild {
   const tpls = carTemplates();
   const t = tpls[Math.floor(rand() * tpls.length)];
-  const colour = kind === 'taxi' ? '#ffcc1a' : CAR_COLOURS[Math.floor(rand() * CAR_COLOURS.length)];
-  const g = new Group();
-  g.add(carObject(t, carPaint(t, colour)));
-  if (kind === 'taxi') {
-    const sign = new Mesh(new BoxGeometry(0.5, 0.16, 0.22), mat('#ffe8ad', { glow: 'sign', roughness: 0.4 }));
-    sign.position.set(0, t.height + 0.06, -0.1);
-    g.add(sign);
-  }
-  return { group: g, beacons: [], indicators: [], brakes: [], len: t.length, wid: t.width };
+  const color = kind === 'taxi' ? '#ffcc1a' : CAR_COLOURS[Math.floor(rand() * CAR_COLOURS.length)];
+  return { model: packModel(t, kind === 'taxi'), color };
 }
 
 /**
@@ -120,31 +112,7 @@ const HAS_BEACONS = new Set(['police', 'ambulance', 'firetruck']);
  */
 const CAR_SCALE = 0.63;
 
-/** Lamp materials shared by every vehicle: swapped, never re-created. */
-const LAMP = {
-  amberOn: new MeshBasicMaterial({ color: '#ffb020' }),
-  amberOff: new MeshBasicMaterial({ color: '#6b5320' }),
-  redOn: new MeshBasicMaterial({ color: '#ff3b2f' }),
-  redOff: new MeshBasicMaterial({ color: '#6e211c' }),
-  blueOn: new MeshBasicMaterial({ color: '#3f7bff' }),
-  blueOff: new MeshBasicMaterial({ color: '#1e2f6b' }),
-};
-
-interface VehicleBuild {
-  group: Group;
-  beacons: Mesh[];
-  indicators: Mesh[];
-  brakes: Mesh[];
-  /** Bumper-to-bumper length in tiles, measured off the model. */
-  len: number;
-}
-
-/** One merged mesh per lamp bank, so switching them is one material swap. */
-function lampMesh(geos: BufferGeometry[], material: Material): Mesh {
-  const mesh = new Mesh(mergeGeometries(geos, false)!, material);
-  geos.forEach((g) => g.dispose());
-  return mesh;
-}
+interface VehicleBuild { model: FleetModel; color: string }
 
 /**
  * A vehicle: the kit model, plus the lamps the model does not have.
@@ -152,17 +120,12 @@ function lampMesh(geos: BufferGeometry[], material: Material): Mesh {
  * Everything is built in the model's own frame — the kit exports its cars
  * facing +Z — and the group is turned to face down its lane at spawn time.
  */
-function buildVehicleMesh(name: string): VehicleBuild {
-  const g = new Group();
+function buildVehicle(name: string): VehicleBuild {
   const kitModel = model('cars', name);
   // `origin` keeps the model centred on its own axle line and drops the wheels
   // onto y = 0, which is where the road is.
   const geo = localGeometry(kitModel, 'origin');
   geo.scale(CAR_SCALE, CAR_SCALE, CAR_SCALE);
-  const body = new Mesh(geo, kitMaterial('cars', { roughness: 0.55, metalness: 0.05 }));
-  body.castShadow = true;
-  g.add(body);
-
   const len = kitModel.size.z * CAR_SCALE;
   const halfW = (kitModel.size.x / 2) * CAR_SCALE;
   const nose = kitModel.max.z * CAR_SCALE;
@@ -170,58 +133,27 @@ function buildVehicleMesh(name: string): VehicleBuild {
   const roofY = (kitModel.max.y - kitModel.min.y) * CAR_SCALE;
   const lampY = roofY * 0.36;
 
+  const lamps: Parameters<typeof paletteModel>[3] = [];
   const lampGeo = () => new BoxGeometry(0.16, 0.1, 0.07);
-  const heads: BufferGeometry[] = [];
-  const tails: BufferGeometry[] = [];
-  const blinkers: BufferGeometry[] = [];
   for (const s of [-1, 1]) {
-    heads.push(lampGeo().translate(s * halfW * 0.62, lampY, nose - 0.03));
-    tails.push(lampGeo().translate(s * halfW * 0.62, lampY, tailZ + 0.03));
+    lamps.push({ kind: 'head', geometry: lampGeo().translate(s * halfW * 0.62, lampY, nose - 0.03) });
+    lamps.push({ kind: 'tail', geometry: lampGeo().translate(s * halfW * 0.62, lampY, tailZ + 0.03) });
     // Indicators sit outboard of the lamps, at both ends.
-    blinkers.push(new BoxGeometry(0.08, 0.09, 0.09).translate(s * halfW * 0.93, lampY, nose - 0.12));
-    blinkers.push(new BoxGeometry(0.08, 0.09, 0.09).translate(s * halfW * 0.93, lampY, tailZ + 0.12));
+    for (const z of [nose - 0.12, tailZ + 0.12]) lamps.push({ kind: 'amber', geometry: new BoxGeometry(0.08, 0.09, 0.09).translate(s * halfW * 0.93, lampY, z) });
   }
-
-  g.add(lampMesh(heads, mat('#fff4d8', { glow: 'head', roughness: 0.2 })));
-  const brake = lampMesh(tails, LAMP.redOff);
-  g.add(brake);
-  const indicator = lampMesh(blinkers, LAMP.amberOff);
-  g.add(indicator);
-
-  const beacons: Mesh[] = [];
-  if (HAS_BEACONS.has(name)) {
-    // A two-lamp bar above the cabin, the halves out of phase with each other.
-    for (const [s, hue] of [
-      [-1, 'red'],
-      [1, 'blue'],
-    ] as const) {
-      const lamp = new Mesh(
-        new BoxGeometry(0.2, 0.1, 0.2),
-        hue === 'blue' ? LAMP.blueOff : LAMP.redOff,
-      );
-      lamp.position.set(s * 0.16, roofY + 0.05, len * 0.05);
-      lamp.userData.hue = hue;
-      g.add(lamp);
-      beacons.push(lamp);
-    }
-  }
-  if (name === 'taxi') {
-    const sign = new Mesh(
-      new BoxGeometry(0.4, 0.14, 0.18),
-      mat('#ffe8ad', { glow: 'sign', roughness: 0.4 }),
-    );
-    sign.position.set(0, roofY + 0.05, 0);
-    g.add(sign);
-  }
-
-  return { group: g, beacons, indicators: [indicator], brakes: [brake], len };
+  // A two-lamp bar above the cabin, the halves out of phase with each other.
+  if (HAS_BEACONS.has(name)) for (const s of [-1, 1]) lamps.push({ kind: s < 0 ? 'beaconRed' : 'beaconBlue', geometry: new BoxGeometry(0.2, 0.1, 0.2).translate(s * 0.16, roofY + 0.05, len * 0.05) });
+  if (name === 'taxi') lamps.push({ kind: 'sign', geometry: new BoxGeometry(0.4, 0.14, 0.18).translate(0, roofY + 0.05, 0) });
+  return { model: paletteModel(name, geo, kitPalette('cars'), lamps, { length: len, width: halfW * 2, height: roofY }), color: '#ffffff' };
 }
 
 export class Traffic {
   readonly group = new Group();
   private vehicles: Vehicle[] = [];
-  private lamps: { mesh: Mesh; vi: number; hi: number; axis: 'h' | 'v' }[] = [];
-  private lampMats: Record<LightColor, MeshBasicMaterial>;
+  private readonly fleet: Fleet;
+  private lamps: { vi: number; hi: number; axis: 'h' | 'v'; at: Object3D; shows: LightColor | '' }[] = [];
+  /** Every lens of every light, one draw call; a change of light is a change of instance colour. */
+  private readonly lenses: InstancedMesh;
 
   constructor() {
     const rand = mulberry32(2026);
@@ -237,11 +169,10 @@ export class Traffic {
     ): void => {
       const pool = MODELS[kind];
       const pack = (kind === 'car' || kind === 'taxi') && carPackReady();
-      const build = pack ? buildPackCar(kind, rand) : buildVehicleMesh(pool[Math.floor(rand() * pool.length)]);
-      this.group.add(build.group);
-      const wid = 'wid' in build ? (build as { wid: number }).wid : 1;
+      const build = pack ? buildPackCar(kind, rand) : buildVehicle(pool[Math.floor(rand() * pool.length)]);
+      const mesh = new Object3D();
       this.vehicles.push({
-        view: { x: 0, z: 0, yaw: 0, len: build.len, wid, flying: false, grazed: -99 },
+        view: { x: 0, z: 0, yaw: 0, len: build.model.length, wid: pack ? build.model.width : 1, flying: false, grazed: -99 },
         fly: null,
         kind,
         axis,
@@ -249,13 +180,12 @@ export class Traffic {
         dir,
         pos: rand() * span,
         speed: (kind === 'large' ? 1.7 : 2.0) + rand() * 1.3,
-        len: build.len,
+        len: build.model.length,
         hi,
         vi,
-        mesh: build.group,
-        beacons: build.beacons,
-        indicators: build.indicators,
-        brakes: build.brakes,
+        mesh,
+        model: build.model,
+        color: build.color,
         stopped: false,
       });
     };
@@ -277,12 +207,10 @@ export class Traffic {
       }
     });
 
+    this.fleet = new Fleet(this.vehicles);
+    this.group.add(this.fleet.mesh, this.blobs.mesh);
+
     /* ---- traffic lights ---- */
-    this.lampMats = {
-      r: new MeshBasicMaterial({ color: '#ff4d4d' }),
-      y: new MeshBasicMaterial({ color: '#ffc633' }),
-      g: new MeshBasicMaterial({ color: '#3fdc73' }),
-    };
     const poles: BufferGeometry[] = [];
     const heads: BufferGeometry[] = [];
     const lampGeo = new CylinderGeometry(0.13, 0.13, 0.1, 8);
@@ -300,14 +228,18 @@ export class Traffic {
         const head = new BoxGeometry(0.3, 0.78, 0.3);
         head.translate(s.x, CURB + 3.05, s.z);
         heads.push(head);
-        const lamp = new Mesh(lampGeo, this.lampMats.g);
+        const lamp = new Object3D();
         lamp.position.set(s.x + 0.16, CURB + 3.05, s.z);
         lamp.rotation.y = s.rot;
         if (s.rot) lamp.position.set(s.x, CURB + 3.05, s.z + 0.16);
-        this.group.add(lamp);
-        this.lamps.push({ mesh: lamp, vi: it.vi, hi: it.hi, axis: s.axis });
+        lamp.updateMatrix();
+        this.lamps.push({ at: lamp, vi: it.vi, hi: it.hi, axis: s.axis, shows: '' });
       }
     }
+    this.lenses = new InstancedMesh(lampGeo, new MeshBasicMaterial(), this.lamps.length);
+    this.lamps.forEach((l, i) => { this.lenses.setMatrixAt(i, l.at.matrix); this.lenses.setColorAt(i, LENS.g); });
+    this.lenses.frustumCulled = false;
+    this.group.add(this.lenses);
     const poleMesh = new Mesh(mergeGeometries(poles, false)!, mat(PALETTE.darkMetal));
     poleMesh.castShadow = true;
     this.group.add(poleMesh);
@@ -356,13 +288,32 @@ export class Traffic {
     v.view.flying = true;
   }
 
+  /** Only the cars that matter are drawn; past this the haze has them. */
+  drawRadius = 110;
+  /** Dec 2026: the sun draws shadows at all on this tier; the cars it does not reach get a soft patch. */
+  shadows = true;
+  private readonly blobs = new Blobs(64);
+  private draw(x: number, z: number): void {
+    this.blobs.begin(interiorUniforms.uDwNight.value);
+    for (let k = 0; k < this.vehicles.length; k++) {
+      const m = this.vehicles[k].mesh, d = Math.hypot(m.position.x - x, m.position.z - z);
+      if (d > this.drawRadius) { this.fleet.hide(k); continue; }
+      m.updateMatrix();
+      const shadow = this.shadows && d < 30;
+      this.fleet.place(k, m.matrix, d, shadow);
+      if (!shadow && d < 80 && !this.vehicles[k].fly) this.blobs.add(m.position.x, 0.03, m.position.z, this.vehicles[k].model.width * 1.5, this.vehicles[k].len * 1.25, m.rotation.y);
+    }
+    this.blobs.end();
+  }
+
   update(dt: number, time: number, playerX: number, playerZ: number): void {
     // One phase for the whole city, so a row of waiting cars blinks together —
     // which is exactly what a real queue at a red light looks like.
     const blinkOn = time % 0.9 < 0.45;
     const beaconOn = time % 0.6 < 0.3;
 
-    for (const v of this.vehicles) {
+    for (let k = 0; k < this.vehicles.length; k++) {
+      const v = this.vehicles[k];
       if (v.fly) {
         const f = v.fly;
         f.vy -= 22 * dt;
@@ -409,23 +360,9 @@ export class Traffic {
         if (v.pos < -ROAD_OVERRUN) v.pos = span;
       }
 
-      if (v.stopped !== stop) {
-        v.stopped = stop;
-        for (const b of v.brakes) b.material = stop ? LAMP.redOn : LAMP.redOff;
-      }
-      // Hazards while held, dark while rolling: one material swap per change,
-      // not per frame.
-      const wantAmber = stop && blinkOn;
-      for (const ind of v.indicators) {
-        const next = wantAmber ? LAMP.amberOn : LAMP.amberOff;
-        if (ind.material !== next) ind.material = next;
-      }
-      for (const lamp of v.beacons) {
-        const blue = lamp.userData.hue === 'blue';
-        const on = blue ? !beaconOn : beaconOn;
-        const next = blue ? (on ? LAMP.blueOn : LAMP.blueOff) : on ? LAMP.redOn : LAMP.redOff;
-        if (lamp.material !== next) lamp.material = next;
-      }
+      v.stopped = stop;
+      // Brakes while held, hazards blinking with them; the light bars never rest.
+      this.fleet.lamps(k, (stop ? LAMP.brake | (blinkOn ? LAMP.amber : 0) : 0) | (beaconOn ? LAMP.beacon : LAMP.beaconOther));
 
       // The kit exports its cars nose-first along +Z, so a vehicle heading east
       // is turned a quarter turn and one heading south is left alone.
@@ -439,8 +376,14 @@ export class Traffic {
       v.view.x = v.mesh.position.x; v.view.z = v.mesh.position.z; v.view.yaw = v.mesh.rotation.y;
     }
 
-    for (const l of this.lamps) {
-      l.mesh.material = this.lampMats[lightState(time, l.vi, l.hi, l.axis)];
+    this.draw(playerX, playerZ);
+
+    for (let i = 0; i < this.lamps.length; i++) {
+      const l = this.lamps[i], now = lightState(time, l.vi, l.hi, l.axis);
+      if (now === l.shows) continue;
+      l.shows = now;
+      this.lenses.setColorAt(i, LENS[now]);
+      this.lenses.instanceColor!.needsUpdate = true;
     }
   }
 }

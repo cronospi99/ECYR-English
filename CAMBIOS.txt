@@ -42,6 +42,11 @@ Sin pasos en Supabase.
     y se puede cambiar a mano en el menú o con ?q=low|medium|high|ultra.
     En calidad baja y media dibuja directo a la pantalla, sin efectos
     encima. De noche hay menos resplandor y se lee mejor.
+  • Fase 3 (primera parte): la ciudad de Da World se dibuja con 81 objetos
+    en vez de 490 y con un 80 % menos de triángulos (calidad media), sin
+    cambiar de aspecto. En Taxi Rush, los autos oscuros ya se distinguen de
+    noche. Corregido: los compañeros de clase no tenían cuerpo, y al abrir
+    Taxi Rush desde Da World se veían dos ciudades encimadas.
   • Medidor de rendimiento: abrir /modules/da-world/taxi.html?perf=1 o
     /modules/da-world/index.html?perf=1, tocar "Run test (60 s)" y luego
     "Copy JSON". No incluye datos personales.

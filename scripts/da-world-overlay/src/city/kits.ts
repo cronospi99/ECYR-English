@@ -146,6 +146,24 @@ const atlases = new Map<KitName, Texture[]>();
 /** How many interchangeable colour schemes this kit was loaded with. */
 export const variationCount = (kit: KitName): number => atlases.get(kit)?.length ?? 1;
 
+/** The colour picture of a kit (city/fleet.ts copies the cars' one into its atlas). */
+export const kitPalette = (kit: KitName): CanvasImageSource => atlases.get(kit)![0].image as CanvasImageSource;
+
+const pixels = new Map<Texture, ImageData>();
+/** The same, as numbers: what the city is baked from (city/town.ts). Variations wrap round. */
+export function kitPixels(kit: KitName, variation = 0): ImageData {
+  const list = atlases.get(kit)!, tex = list[((variation % list.length) + list.length) % list.length];
+  let had = pixels.get(tex);
+  if (!had) {
+    const img = tex.image as CanvasImageSource & { width: number; height: number }, cv = document.createElement('canvas');
+    cv.width = img.width; cv.height = img.height;
+    const c = cv.getContext('2d', { willReadFrequently: true })!;
+    c.drawImage(img, 0, 0);
+    pixels.set(tex, (had = c.getImageData(0, 0, cv.width, cv.height)));
+  }
+  return had;
+}
+
 function setupAtlas(tex: Texture): Texture {
   tex.colorSpace = SRGBColorSpace;
   // glTF UVs run from the top-left, so the atlas must not be flipped.
@@ -308,7 +326,7 @@ const tmpPos = new Vector3();
 const tmpScale = new Vector3();
 const UP = new Vector3(0, 1, 0);
 
-function placementMatrix(p: Placement, out = new Matrix4()): Matrix4 {
+export function placementMatrix(p: Placement, out = new Matrix4()): Matrix4 {
   const s = p.scale ?? 1;
   tmpPos.set(p.x, p.y, p.z);
   tmpQuat.setFromAxisAngle(UP, p.rotY ?? 0);

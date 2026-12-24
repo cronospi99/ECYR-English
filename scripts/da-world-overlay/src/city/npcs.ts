@@ -6,6 +6,8 @@ import { buildNpcs, type Npc } from "../game/quests";
 import type { GameMode } from "../game/modes";
 import type { Detective } from "../game/detective";
 import { CITIZENS } from "../people/cast";
+import { Blobs } from "../world/blobs";
+import { interiorUniforms } from "./pbr";
 
 /**
  * The people on the pavement, and the reason to walk up to them.
@@ -46,6 +48,9 @@ const BODY_RADIUS = 0.34;
 /** Past this distance a citizen is not simulated at all. */
 const SIM_RANGE = 60;
 
+/** Dec 2026: up to here people cast a real shadow; past it, a soft patch (units, with some slack). */
+const SHADOW_RANGE = 15;
+
 function markerSprite(done: boolean): Sprite {
   const cv = document.createElement("canvas");
   cv.width = 128;
@@ -83,12 +88,16 @@ interface NpcView {
   home: { x: number; y: number };
   /** ECYR: already waved at the player. */
   greeted?: boolean;
+  shadow?: boolean;
 }
 
 export class Npcs {
   readonly group = new Group();
   readonly npcs: Npc[];
   private readonly views: NpcView[] = [];
+  private readonly blobs = new Blobs(48);
+  /** The sun draws shadows at all on this tier. */
+  shadows = true;
 
   /**
    * @param detective The open case, in Family Detective. The crowd needs it
@@ -98,6 +107,7 @@ export class Npcs {
    */
   constructor(mode: GameMode, detective: Detective | null = null) {
     this.npcs = buildNpcs(mode.kinds, detective);
+    this.group.add(this.blobs.mesh);
     for (const npc of this.npcs) {
       const holder = new Group();
       // ECYR: each citizen is one of the Rocketbox people, whose job shows when it has one; the
@@ -183,7 +193,9 @@ export class Npcs {
     return best;
   }
 
-  update(dt: number, time: number, playerX: number, playerZ: number): void {
+  update(dt: number, time: number, playerX: number, playerZ: number, playerY = CURB): void {
+    this.blobs.begin(interiorUniforms.uDwNight.value);
+    if (!this.shadows) this.blobs.add(playerX, playerY + 0.035, playerZ, 0.8, 0.8);
     for (const view of this.views) {
       const npc = view.npc;
       const dx = playerX - npc.x;
@@ -214,6 +226,8 @@ export class Npcs {
       }
 
       const dist = Math.sqrt(distSq);
+      view.shadow = this.shadows && dist < SHADOW_RANGE + (view.shadow ? 1.5 : 0);
+      if (!view.character.setShadow(view.shadow) && view.character.ready) this.blobs.add(npc.x, CURB + 0.035, npc.y, 0.8, 0.8);
       // Turn to greet the player. That beats any amount of walking animation
       // as a signal that this person is waiting to be spoken to.
       if (dist < 5) {
@@ -236,5 +250,6 @@ export class Npcs {
       view.marker.position.y = MARKER_Y + Math.sin(time * 2.2 + npc.id) * 0.07;
       view.character.update(dt, speed01);
     }
+    this.blobs.end();
   }
 }

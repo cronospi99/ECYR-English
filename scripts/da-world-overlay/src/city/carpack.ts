@@ -7,8 +7,8 @@
  * ships them parked around one scene, each at its own angle, with loose
  * wheels; here every car is taken out, its four nearest wheels found, turned
  * to face +Z, centred, set on the road and scaled to the city's units, and its
- * parts merged by material so a car costs four draw calls (or four instanced
- * meshes for a whole fleet of one model).
+ * parts merged by role. What draws them is city/fleet.ts: every car of the street in
+ * one batch, with one atlas and one material.
  *
  * The paint texture is reduced to its light and shade, so each car can be
  * painted any colour per instance without losing its panel lines.
@@ -17,6 +17,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { prepareFleet } from './fleet';
 
 /** City units per metre (the taxi is 4.36 m and 2.95 units long). */
 export const UNITS_PER_METRE = 2.95 / 4.36;
@@ -28,7 +29,8 @@ const REAL_LENGTH: Record<CarKind, number> = {
 /** Which way each body faces in the pack after levelling; flipped where the nose came out backwards. */
 const FLIP: Partial<Record<CarKind, boolean>> = { compact: true, coupe: true, sedan: true, wagon: true, offroad: true };
 
-export interface CarPart { geometry: THREE.BufferGeometry; material: THREE.Material; role: 'body' | 'glass' | 'lights' | 'wheels' }
+/** `image`: the picture its uv's refer to (null: plain white). */
+export interface CarPart { geometry: THREE.BufferGeometry; image: CanvasImageSource | null; role: 'body' | 'glass' | 'lights' | 'wheels' }
 export interface CarTemplate { kind: CarKind; parts: CarPart[]; length: number; width: number; height: number }
 
 const templates = new Map<CarKind, CarTemplate>();
@@ -47,22 +49,15 @@ export function loadCarPack(): Promise<void> {
   loader.setMeshoptDecoder(MeshoptDecoder);
   loading = loader
     .loadAsync(`${import.meta.env.BASE_URL}cars/traffic.glb`)
-    .then((g) => extract(g.scene))
+    .then(async (g) => { extract(g.scene); await prepareFleet(); })
     .catch((e) => console.warn('[Da World] everyday cars unavailable:', e));
   return loading;
 }
 
-/**
- * The lowest tier does without the wheels' roughness pictures (one per car, 1.3 MB of video
- * memory each, for a glint nobody sees at that resolution). Say so before the pack loads.
- */
-let plainWheels = false;
-export function setPlainCars(on: boolean): void { plainWheels = on; }
-
 /** Light-and-shade copy of a paint texture: the colour comes from the instance. */
-function greyPaint(tex: THREE.Texture | null): THREE.Texture | null {
+function greyPaint(tex: THREE.Texture | null): CanvasImageSource | null {
   const img = tex?.image as (CanvasImageSource & { width: number; height: number }) | undefined;
-  if (!tex || !img?.width) return tex ?? null;
+  if (!tex || !img?.width) return null;
   const cv = document.createElement('canvas');
   cv.width = img.width; cv.height = img.height;
   const c = cv.getContext('2d', { willReadFrequently: true })!;
@@ -78,12 +73,7 @@ function greyPaint(tex: THREE.Texture | null): THREE.Texture | null {
     p[i] = p[i + 1] = p[i + 2] = l;
   }
   c.putImageData(d, 0, 0);
-  const t = new THREE.CanvasTexture(cv);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.flipY = tex.flipY;
-  t.wrapS = tex.wrapS; t.wrapT = tex.wrapT;
-  t.anisotropy = 4;
-  return t;
+  return cv;
 }
 
 function kindOf(name: string): CarKind | null {
@@ -103,9 +93,7 @@ function extract(scene: THREE.Object3D): void {
   });
   const centre = (o: THREE.Object3D) => new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
 
-  const paints = new Map<THREE.Material, THREE.MeshPhysicalMaterial>();
-  const glass = new THREE.MeshPhysicalMaterial({ color: '#0c1218', metalness: 0.2, roughness: 0.04, transparent: true, opacity: 0.55, envMapIntensity: 1.6 });
-  const tyre = new Map<THREE.Material, THREE.MeshStandardMaterial>();
+  const paints = new Map<THREE.Material, CanvasImageSource | null>();
 
   for (const { kind, node } of bodies) {
     if (templates.has(kind)) continue;
@@ -144,31 +132,17 @@ function extract(scene: THREE.Object3D): void {
     const toCar = new THREE.Matrix4()
       .makeRotationY(-yaw + (FLIP[kind] ? Math.PI : 0))
       .multiply(new THREE.Matrix4().makeTranslation(-mid.x, -box.min.y, -mid.z));
-    const byRole = new Map<CarPart['role'], { geos: THREE.BufferGeometry[]; mat: THREE.Material }>();
+    const byRole = new Map<CarPart['role'], { geos: THREE.BufferGeometry[]; image: CanvasImageSource | null }>();
     const collect = (root: THREE.Object3D, isWheel: boolean) => {
       root.traverse((o) => {
         const m = o as THREE.Mesh;
         if (!m.isMesh) return;
         const src = m.material as THREE.MeshStandardMaterial;
         const nm = (src.name || '').toLowerCase();
-        let role: CarPart['role'] = isWheel ? 'wheels' : nm.startsWith('glass') ? 'glass' : nm.startsWith('optics') ? 'lights' : nm.startsWith('wheel') || nm.startsWith('wheek') ? 'wheels' : 'body';
-        let mat: THREE.Material;
-        if (role === 'glass') mat = glass;
-        else if (role === 'body') {
-          let p = paints.get(src);
-          if (!p) {
-            p = new THREE.MeshPhysicalMaterial({ map: greyPaint(src.map), color: '#ffffff', metalness: 0.35, roughness: 0.35, clearcoat: 0.8, clearcoatRoughness: 0.12, envMapIntensity: 1.2 });
-            paints.set(src, p);
-          }
-          mat = p;
-        } else if (role === 'wheels') {
-          let t = tyre.get(src);
-          if (!t) { t = src.clone(); t.envMapIntensity = 1; if (plainWheels) { t.roughnessMap = null; t.metalnessMap = null; t.normalMap = null; t.roughness = 0.6; t.metalness = 0.15; } tyre.set(src, t); }
-          mat = t;
-        } else {
-          const l = src.clone(); l.emissive = new THREE.Color('#fff2d0'); l.emissiveMap = src.map; l.emissiveIntensity = 0.25;
-          mat = l;
-        }
+        const role: CarPart['role'] = isWheel ? 'wheels' : nm.startsWith('glass') ? 'glass' : nm.startsWith('optics') ? 'lights' : nm.startsWith('wheel') || nm.startsWith('wheek') ? 'wheels' : 'body';
+        let image = (src.map?.image ?? null) as CanvasImageSource | null;
+        if (role === 'glass') image = null;
+        else if (role === 'body') { if (!paints.has(src)) paints.set(src, greyPaint(src.map)); image = paints.get(src)!; }
         const g = m.geometry.clone();
         for (const name of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(name)) g.deleteAttribute(name);
         if (!g.getAttribute('uv')) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(g.getAttribute('position').count * 2), 2));
@@ -183,23 +157,22 @@ function extract(scene: THREE.Object3D): void {
           }
         }
         g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(toCar, m.matrixWorld));
-        const r = byRole.get(role) ?? { geos: [], mat };
-        r.geos.push(g.index ? g : g);
+        const r = byRole.get(role) ?? { geos: [], image };
+        r.geos.push(g);
         byRole.set(role, r);
-        void role;
       });
     };
     collect(node, false);
     for (const w of mine) collect(w, true);
     const parts: CarPart[] = [];
     let bounds = new THREE.Box3();
-    for (const [role, { geos, mat }] of byRole) {
+    for (const [role, { geos, image }] of byRole) {
       const indexed = geos.every((g) => g.index), plain = geos.map((g) => (indexed ? g : g.index ? g.toNonIndexed() : g));
       const merged = mergeGeometries(plain, false);
       if (!merged) continue;
       merged.computeBoundingBox();
       bounds = bounds.union(merged.boundingBox!);
-      parts.push({ geometry: merged, material: mat, role });
+      parts.push({ geometry: merged, image, role });
     }
     // tyres on the road, centred front to back and side to side
     const cx = (bounds.min.x + bounds.max.x) / 2, cz = (bounds.min.z + bounds.max.z) / 2;
@@ -211,28 +184,6 @@ function extract(scene: THREE.Object3D): void {
     const size2 = bounds.getSize(new THREE.Vector3()).multiplyScalar(s);
     templates.set(kind, { kind, parts, length: size2.z, width: size2.x, height: size2.y });
   }
-}
-
-/** A single car as an ordinary object (four meshes), painted `color`. */
-export function carObject(t: CarTemplate, paint: THREE.Material): THREE.Group {
-  const g = new THREE.Group();
-  for (const p of t.parts) {
-    const m = new THREE.Mesh(p.geometry, p.role === 'body' ? paint : p.material);
-    m.castShadow = p.role !== 'glass';
-    m.receiveShadow = true;
-    g.add(m);
-  }
-  return g;
-}
-
-/** Shared paint materials, one per colour (the body texture is grey). */
-const paintCache = new Map<string, THREE.Material>();
-export function carPaint(t: CarTemplate, color: string): THREE.Material {
-  const body = t.parts.find((p) => p.role === 'body')!.material as THREE.MeshPhysicalMaterial;
-  const key = body.uuid + color;
-  let m = paintCache.get(key);
-  if (!m) { const c = body.clone(); c.color = new THREE.Color(color); paintCache.set(key, (m = c)); }
-  return m;
 }
 
 export const CAR_COLOURS = ['#c9ccd1', '#f2f2f0', '#1c1f24', '#3b4a5e', '#8a1f24', '#1f4f8a', '#2f5d3a', '#7a7f87', '#b8892d', '#4a2c22', '#d65a1f', '#5a6b7d'];

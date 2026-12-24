@@ -11,6 +11,8 @@
  *     --quality low,medium,high,ultra     (por defecto medium)
  *     --mobile             844x390, táctil
  *     --only a,b           solo esas cámaras        --noshots   sin capturas
+ *     --dark               añade la cámara nocturna con autos negros en sitios fijos
+ *     --parts [all]        desglose por familia (con `all`, por objeto)
  *     --proof              compara, en la misma escena, el dibujo directo al canvas con el camino hdr
  *                          (sin bloom): el color se resuelve una sola vez y da lo mismo
  *     --port 5405
@@ -104,6 +106,20 @@ function helpers() {
     for (const k in acc) out[k] = med([...acc[k]]);
     return out;
   };
+  /** Who draws what, in one frame: by family (set by `kind`), with the shadow pass apart. */
+  window.__parts = (detail) => {
+    const r = e.renderer, real = r.renderBufferDirect, m = new Map(), w = window.__world, t = window.__taxi?.();
+    const roots = new Map(); const put = (o, n) => { if (o) roots.set(o, n); };
+    if (w) { put(w.city?.group, 'ciudad'); put(w.traffic?.group, 'autos'); put(w.npcs?.group, 'personas'); put(w.player?.object, 'jugador'); put(w.classmates?.group, 'clase'); }
+    r.renderBufferDirect = function (camera, scene, geometry, material, object, group) {
+      const b = r.info.render, c0 = b.calls, t0 = b.triangles; real.apply(this, arguments);
+      let o = object, kind = ''; while (o) { if (o.userData?.kind) { kind = o.userData.kind; break; } if (roots.has(o)) { kind = roots.get(o); break; } if (!o.parent || o.parent.isScene) { kind = o.name || 'suelto'; break; } o = o.parent; }
+      const sh = scene === null || !!material.isMeshDepthMaterial || !!material.isMeshDistanceMaterial, k = (sh ? 'sombra ' : '') + kind + (detail ? ' / ' + (object.name || object.parent?.name || '-') + ' ' + (object.isInstancedMesh ? 'I' + object.count : object.isSkinnedMesh ? 'S' : object.isPoints ? 'P' : '') + ' ' + (material.name || material.type.replace('Mesh', '').replace('Material', '')) + (material.map ? '+map' : '') : '');
+      const v = m.get(k) ?? [0, 0]; v[0] += b.calls - c0; v[1] += b.triangles - t0; m.set(k, v);
+    };
+    r.info.autoReset = false; r.info.reset(); window.__render(); r.renderBufferDirect = real;
+    return [...m].sort((x, y) => y[1][0] - x[1][0] || y[1][1] - x[1][1]).map(([k, v]) => [k, v[0], Math.round(v[1])]);
+  };
   /** The same frame by both roads to the screen: mean luminance, p5-p95 contrast, saturation, difference. */
   window.__proof = () => {
     const c = document.createElement('canvas'); c.width = 960; c.height = Math.round((960 * e.renderer.domElement.height) / e.renderer.domElement.width);
@@ -141,6 +157,7 @@ function helpers() {
 const TAXI = {
   coast: [null, null, 0, 16.2], downtown: [1, -3, 0, 16.2], centre: [1, 2, Math.PI / 2, 16.2], oldtown: [-3, 1, Math.PI / 2, 16.2],
   'coast-sunset': [null, null, 0, 18.7], 'centre-night': [1, 2, Math.PI / 2, 22.5], 'downtown-night': [1, -3, 0, 22.5], cab: [1, 2, Math.PI / 2, 16.2, true],
+  ...(arg('dark', false) ? { 'dark-night': [1, -3, 0, 22.5, false, true], 'dark-sunset': [1, -3, 0, 18.9, false, true] } : {}),
 };
 /** Next to somebody whose corner never changes: [who, dx, dz, heading, hour] */
 const WALK = {
@@ -199,6 +216,12 @@ async function run(game, quality) {
           t.arrow.visible = false; const g = t.model.group, V = e.camera.position.constructor; g.updateMatrixWorld(true);
           e.camera.position.copy(new V(-1.9, 2.0, 3.4).applyMatrix4(g.matrixWorld)); e.camera.lookAt(new V(0.05, 0.85, -0.3).applyMatrix4(g.matrixWorld)); e.camera.fov = 40; e.camera.updateProjectionMatrix(); e.camera.updateMatrixWorld();
         }
+        if (p[5]) { // the same dark cars standing in the same places, whatever the dice say
+          const s = t.street, mine = s.cars.slice(0, 4), spots = [[4.4, 3, Math.PI], [0.3, 8, 0], [4.2, 17, Math.PI], [0, 27, Math.PI / 2]], V = mine[0].color.clone(), sn = Math.sin(c.yaw), co = Math.cos(c.yaw);
+          for (const q of s.cars) if (!mine.includes(q) && Math.hypot(q.x - c.x, q.z - c.z) < 45) { s.take(q); q.fly = { y: 0, vx: 0, vy: 0, vz: 0, rx: 0, rz: 0, wx: 0, wy: 0, wz: 0, t: 99 }; q.x += 400; }
+          mine.forEach((q, i) => { q.color.set(['#1c1f24', '#1c1f24', '#3b4a5e', '#1c1f24'][i]); s.take(q); q.fly = { y: 0, vx: 0, vy: 0, vz: 0, rx: 0, rz: 0, wx: 0, wy: 0, wz: 0, t: 99 }; const [dx, dz, y] = spots[i]; q.x = c.x + dx * co + dz * sn; q.z = c.z - dx * sn + dz * co; q.yaw = c.yaw + y; V.copy(q.color); s.fleet?.mesh.setColorAt(i, { toArray: (l, o) => { l[o] = V.r; l[o + 1] = V.g; l[o + 2] = V.b; l[o + 3] = 0; } }); });
+          s.update(0, c); t.arrow.visible = false;
+        }
         window.__render(); const f = window.__frame(); f.renderMs = +window.__median(9, () => window.__frame().renderMs).toFixed(1);
         return { ...f, cpu };
       }, p);
@@ -215,6 +238,7 @@ async function run(game, quality) {
       }, p);
     }
     await save(name);
+    if (arg('parts', false)) { const l = await page.evaluate((d) => window.__parts(d), arg('parts') === 'all'); points[name].parts = l; for (const x of l.slice(0, 70)) console.log('  parte', name, String(x[1]).padStart(4), String(x[2]).padStart(8), x[0]); }
     if (arg('proof', false)) { points[name].proof = await page.evaluate(() => window.__proof()); console.log('  color', name, JSON.stringify(points[name].proof)); }
     console.log(game, quality, name.padEnd(15), JSON.stringify(points[name]));
   }

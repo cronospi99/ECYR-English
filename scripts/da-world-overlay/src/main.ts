@@ -8,6 +8,9 @@ import { rememberQuality, QUALITY } from "./core/quality";
 import { setRealHumans } from "./city/humans";
 import { enableRocketbox } from "./people/rocketbox";
 import { loadCarPack } from "./city/carpack";
+import { setFleetDetail } from "./city/fleet";
+import { setSignDetail } from "./city/signs";
+import { setTownDetail } from "./city/town";
 import { loadSurfaces, setSurfaceAnisotropy } from "./city/surfaces";
 import { BUILDING_BY_ID, type Building } from "./city/buildings";
 import { City, TREE_SPOTS } from "./city/city";
@@ -130,6 +133,10 @@ async function boot(): Promise<void> {
   setSurfaceAnisotropy(QUALITY[quality].anisotropy);
   if (quality !== "low") loadSurfaces();
 
+  setFleetDetail(quality === "low" || quality === "medium" ? quality : "high");
+  setSignDetail(quality === "low" || quality === "medium" ? quality : "high");
+  setTownDetail(quality === "low" || quality === "medium" ? quality : "high");
+
   const engine = new Engine(container!, quality);
   (window as unknown as Record<string, unknown>).__engine = engine;
   enableRocketbox(engine.renderer, quality === "low" ? "plain" : quality === "medium" ? "lite" : "full");
@@ -146,6 +153,7 @@ async function boot(): Promise<void> {
 
   const city = new City();
   engine.scene.add(city.group);
+  environment.setStill(city.town.casters);
 
   const traffic = new Traffic();
   engine.scene.add(traffic.group);
@@ -648,9 +656,6 @@ async function boot(): Promise<void> {
     input.update();
     if (taxi?.active) {
       taxi.update(dt, elapsed);
-      const sky = dayNight.current();
-      city.setNight(sky.night);
-      traffic.update(dt, elapsed, engine.camera.position.x, engine.camera.position.z);
       input.endFrame();
       return;
     }
@@ -671,8 +676,10 @@ async function boot(): Promise<void> {
     if (!paused) player.update(dt, input, rig.yaw, rig.isManual);
 
     environment.follow(elapsed, player.position);
+    city.town.update(engine.camera.position);
+    npcs.shadows = traffic.shadows = engine.renderer.shadowMap.enabled;
     traffic.update(dt, elapsed, player.position.x, player.position.z);
-    npcs.update(dt, elapsed, player.position.x, player.position.z);
+    npcs.update(dt, elapsed, player.position.x, player.position.z, player.position.y);
     classmates.update(dt, player.position.x, player.position.z);
     if (!paused) net.move(player.position.x, player.position.z, player.body.facing);
     city.update(elapsed, hintTarget());
@@ -1139,8 +1146,12 @@ async function boot(): Promise<void> {
     engine,
     environment,
     dayNight,
-    traffic,
+    traffic: null, // (it brings its own)
     setWalking: (visible) => {
+      // Dec 2026: Taxi Rush has a city of its own on the same spot; the two used to be drawn
+      // through each other, with the walking city's houses in the middle of its roads
+      city.group.visible = traffic.group.visible = visible;
+      environment.setStill(visible ? city.town.casters : null);
       player.object.visible = visible;
       npcs.group.visible = visible;
       classmates.group.visible = visible;
@@ -1220,6 +1231,8 @@ async function boot(): Promise<void> {
   });
 
   engine.start();
+  // Dec 2026: the lamps of the night too, or their shaders are built in the middle of a dusk walk
+  requestAnimationFrame(() => void engine.precompile());
   checkMissions();
 
   // ECYR: what the platform is told at the end of a session.

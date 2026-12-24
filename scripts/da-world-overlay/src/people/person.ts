@@ -19,6 +19,7 @@
 import * as THREE from 'three';
 import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { SeatPose } from '../city/humans';
 import { cleanHair, dyed, waistPlane, type Dye } from './rbmaterial';
 import { clothesMask, personInfo, rocketboxPlain, type Template } from './rocketbox';
@@ -61,6 +62,15 @@ const RoundedBox = (w: number, h: number, d: number) => new RoundedBoxGeometry(w
 interface Head { top: number; w: number; front: number; back: number; eyes: number }
 const heads = new Map<string, Head>();
 const patched = new WeakSet<THREE.Material>();
+
+/** The material of the things worn, shared by everybody (by how they shine, in steps of a tenth). */
+const wardrobes = new Map<string, THREE.MeshStandardMaterial>();
+function wardrobe(rough: number, metal: number): THREE.MeshStandardMaterial {
+  const r = Math.round(rough * 10) / 10, k = Math.round(metal * 10) / 10, key = `${r}|${k}`;
+  let m = wardrobes.get(key);
+  if (!m) wardrobes.set(key, (m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: r, metalness: k, side: THREE.DoubleSide })));
+  return m;
+}
 
 export interface PersonOptions { dye?: Dye; outfit?: string; shirt?: string; shadows?: boolean }
 
@@ -106,6 +116,9 @@ export class RbPerson {
   private oneShot: THREE.AnimationAction | null = null;
   private time = Math.random() * 20;
   private lod = 0;
+  /** What casts a shadow when shadows are on (see `setShadow`). */
+  private readonly casters: THREE.Mesh[] = [];
+  private shadowOn = true;
 
   constructor(private readonly tpl: Template, opts: PersonOptions = {}) {
     this.id = tpl.id;
@@ -134,6 +147,7 @@ export class RbPerson {
         mesh.material = m;
       }
       mesh.castShadow = !cards && opts.shadows !== false;
+      if (mesh.castShadow) this.casters.push(mesh);
       mesh.receiveShadow = !cards;
       mesh.frustumCulled = true;
       mesh.boundingSphere = reachS.clone().applyMatrix4(inv.copy(mesh.matrixWorld).invert());
@@ -169,6 +183,13 @@ export class RbPerson {
     const hasBoth = this.near.length > 0 && this.far.length > 0;
     for (const m of this.near) m.visible = !hasBoth || l === 0;
     for (const m of this.far) m.visible = !hasBoth || l === 1;
+  }
+
+  /** Somebody down the street does without a real shadow (world/blobs.ts gives them a soft one). */
+  setShadow(on: boolean): void {
+    if (on === this.shadowOn) return;
+    this.shadowOn = on;
+    for (const m of this.casters) m.castShadow = on;
   }
 
   /* ---------------------------------------------------------- acting -- */
@@ -468,13 +489,38 @@ export class RbPerson {
     return out;
   }
 
-  /** The things people wear on top of their own clothes (the player's and the driver's choices). */
+  /**
+   * The things people wear on top of their own clothes (the player's and the driver's choices).
+   * They are built from pieces and end up as one mesh per bone, coloured by vertex.
+   */
   private dress(o: PersonOptions): void {
+    const parts: { holder: THREE.Group; mesh: THREE.Mesh }[] = [];
+    this.wear(o, (g, geo, m) => { const mesh = new THREE.Mesh(geo, m); parts.push({ holder: g, mesh }); return mesh; });
+    for (const holder of new Set(parts.map((p) => p.holder))) {
+      const own = parts.filter((p) => p.holder === holder), list: THREE.BufferGeometry[] = [], c = new THREE.Color();
+      let rough = 0, metal = 0, area = 0;
+      for (const { mesh } of own) {
+        const m = mesh.material as THREE.MeshStandardMaterial; mesh.updateMatrix();
+        const g = (mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry).applyMatrix4(mesh.matrix), n = g.getAttribute('position').count, col = new Float32Array(n * 3);
+        c.copy(m.color); for (let i = 0; i < n; i++) c.toArray(col, i * 3);
+        g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.deleteAttribute('uv');
+        list.push(g); rough += m.roughness * n; metal += m.metalness * n; area += n;
+      }
+      const geo = mergeGeometries(list, false);
+      for (const { mesh } of own) { mesh.geometry.dispose(); (mesh.material as THREE.Material).dispose(); }
+      if (!geo) continue;
+      const worn = new THREE.Mesh(geo, wardrobe(rough / area, metal / area));
+      this.owned.push(geo);
+      worn.castShadow = o.shadows !== false && o.outfit !== 'glasses';
+      if (worn.castShadow) this.casters.push(worn);
+      holder.add(worn);
+    }
+  }
+
+  private wear(o: PersonOptions, put: (g: THREE.Group, geo: THREE.BufferGeometry, m: THREE.Material) => THREE.Mesh): void {
     const kind = o.outfit;
     if (!kind || kind === 'none') return;
-    const own = <T extends { dispose(): void }>(x: T): T => { this.owned.push(x); return x; };
-    const put = (g: THREE.Group, geo: THREE.BufferGeometry, m: THREE.Material): THREE.Mesh => { const mesh = new THREE.Mesh(own(geo), m); mesh.castShadow = true; g.add(mesh); return mesh; };
-    const cloth = (c: string, r = 0.8) => own(new THREE.MeshStandardMaterial({ color: c, roughness: r, side: THREE.DoubleSide }));
+    const cloth = (c: string, r = 0.8) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
     if (kind === 'backpack' || kind === 'apron') {
       const g = this.holder('Spine2');
       if (!g) return;
@@ -525,15 +571,15 @@ export class RbPerson {
         break;
       }
       case 'helmet': {
-        const m = own(new THREE.MeshStandardMaterial({ color: '#f2f2f2', roughness: 0.25, side: THREE.DoubleSide }));
+        const m = cloth('#f2f2f2', 0.25);
         dome(m, 1.17, brow - 0.03, h.top - brow + 0.06);
         const rim = put(g, new THREE.CylinderGeometry(1, 1, 0.02, 24, 1, true), cloth('#c0392b'));
         rim.scale.set(h.w * 1.18, 1, depth * 1.18); rim.position.set(0, brow - 0.028, midZ);
         break;
       }
       case 'glasses': {
-        const frame = own(new THREE.MeshStandardMaterial({ color: '#14161b', roughness: 0.35 }));
-        const lens = own(new THREE.MeshStandardMaterial({ color: '#10151c', roughness: 0.08, metalness: 0.4 }));
+        const frame = cloth('#14161b', 0.35);
+        const lens = new THREE.MeshStandardMaterial({ color: '#10151c', roughness: 0.08, metalness: 0.4 });
         const z = h.front * 0.93;
         for (const s of [-1, 1]) {
           const l = put(g, RoundedBox(0.05, 0.034, 0.008), lens); l.position.set(s * 0.031, h.eyes, z); l.rotation.y = s * 0.16;

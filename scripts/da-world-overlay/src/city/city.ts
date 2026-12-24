@@ -25,7 +25,6 @@
  */
 
 import {
-  Matrix4,
   AdditiveBlending,
   BoxGeometry,
   BufferAttribute,
@@ -33,10 +32,8 @@ import {
   Color,
   ConeGeometry,
   Group,
-  InstancedMesh,
   Mesh,
   MeshBasicMaterial,
-  Object3D,
   PlaneGeometry,
   RepeatWrapping,
   SRGBColorSpace,
@@ -68,17 +65,10 @@ import {
 import { BUILDINGS, type Building } from './buildings';
 import { solid, solidRow } from './props';
 import { TREES, shellFor, wantsRoofPlant } from './kit';
-import {
-  kitMaterial,
-  localGeometry,
-  model,
-  placedGeometry,
-  variationCount,
-  type KitMatOptions,
-  type KitName,
-  type Placement,
-} from './kits';
-import { PALETTE, mat, type MatOptions } from './palette';
+import { variationCount } from './kits';
+import { Signs } from './signs';
+import { TownBuilder, type Town } from './town';
+import { PALETTE, type MatOptions } from './palette';
 import { TILE_SIZE, uvScaleBox, uvScaleUniform } from './textures';
 import {
   pavementNameTexture,
@@ -99,24 +89,8 @@ export { X_BANDS, Y_BANDS };
  * Geometry batching                                                   *
  * ------------------------------------------------------------------ */
 
-interface Bucket {
-  color: string;
-  opts: MatOptions;
-  geos: BufferGeometry[];
-}
-type GeoBag = Map<string, Bucket>;
-
-const keyOf = (color: string, opts: MatOptions): string =>
-  `${color}|${opts.map ?? '-'}|${opts.flat ? 1 : 0}|${opts.vertexColors ? 1 : 0}|${
-    opts.seeThrough ? 1 : 0
-  }|${opts.glow ?? '-'}|${opts.roughness ?? '-'}|${opts.metalness ?? '-'}`;
-
-function push(bags: GeoBag, color: string, opts: MatOptions, geo: BufferGeometry): void {
-  const key = keyOf(color, opts);
-  let bucket = bags.get(key);
-  if (!bucket) bags.set(key, (bucket = { color, opts, geos: [] }));
-  bucket.geos.push(geo);
-}
+/** Dec 2026: everything goes to one builder, which cuts it by block (town.ts). */
+type GeoBag = TownBuilder;
 
 /**
  * Bake ambient occlusion into vertex colours.
@@ -190,7 +164,7 @@ function box(
     if (opts.ao !== undefined) bakeAo(geo, opts.ao);
     else flatColor(geo, opts.shade ?? 1);
   }
-  push(bags, color, opts, geo);
+  bags.add(color, opts, geo);
 }
 
 /** A rectangular ring of four boxes — stadium tiers, parapets, planters. */
@@ -213,59 +187,6 @@ function ring(
     box(bags, color, thick, height, inner, cx - halfW + thick / 2, y, cz, opts);
     box(bags, color, thick, height, inner, cx + halfW - thick / 2, y, cz, opts);
   }
-}
-
-/**
- * The same trick as `GeoBag`, for kit models.
- *
- * Everything a kit exports shares one texture, so the only thing that splits a
- * batch is which colour variation and which material options a piece wants.
- * Collect by that, merge once, and a thousand cones, planters, lamps and fences
- * cost a handful of draw calls.
- */
-class KitBag {
-  private buckets = new Map<
-    string,
-    { kit: KitName; opts: KitMatOptions; geos: BufferGeometry[] }
-  >();
-
-  add(kit: KitName, name: string, p: Placement, opts: KitMatOptions = {}): void {
-    const key = `${kit}|${opts.variation ?? 0}|${opts.seeThrough ? 's' : '-'}|${
-      opts.litWindows ? 'w' : '-'
-    }|${opts.roughness ?? '-'}`;
-    let bucket = this.buckets.get(key);
-    if (!bucket) this.buckets.set(key, (bucket = { kit, opts, geos: [] }));
-    bucket.geos.push(placedGeometry(model(kit, name), p));
-  }
-
-  flush(parent: Group, cast = true, receive = true): void {
-    for (const bucket of this.buckets.values()) {
-      const merged = mergeGeometries(bucket.geos, false);
-      bucket.geos.forEach((g) => g.dispose());
-      if (!merged) continue;
-      const mesh = new Mesh(merged, kitMaterial(bucket.kit, bucket.opts));
-      mesh.castShadow = cast;
-      mesh.receiveShadow = receive;
-      mesh.matrixAutoUpdate = false;
-      parent.add(mesh);
-    }
-    this.buckets.clear();
-  }
-}
-
-function flush(bags: GeoBag, parent: Group, cast = true, receive = true): void {
-  for (const bucket of bags.values()) {
-    if (!bucket.geos.length) continue;
-    const merged = mergeGeometries(bucket.geos, false);
-    if (!merged) continue;
-    bucket.geos.forEach((g) => g.dispose());
-    const mesh = new Mesh(merged, mat(bucket.color, bucket.opts));
-    mesh.castShadow = cast;
-    mesh.receiveShadow = receive;
-    mesh.matrixAutoUpdate = false;
-    parent.add(mesh);
-  }
-  bags.clear();
 }
 
 /* ------------------------------------------------------------------ *
@@ -387,9 +308,9 @@ function quad(w: number, d: number, x: number, z: number, y: number): BufferGeom
   return g;
 }
 
-function buildGround(parent: Group, painter: DecalPainter): void {
+function buildGround(parent: Group, painter: DecalPainter, bags: GeoBag): void {
   const rand = mulberry32(4242);
-  const bags: GeoBag = new Map();
+  bags.onGround = true;
   const road: MatOptions = { map: 'asphalt', vertexColors: true };
   const pave: MatOptions = { map: 'paving', vertexColors: true };
   const turf: MatOptions = { map: 'grass', vertexColors: true };
@@ -447,7 +368,7 @@ function buildGround(parent: Group, painter: DecalPainter): void {
       }
     }
   }
-  flush(bags, parent, false, true);
+  bags.onGround = false;
 
   /* ---- road paint ---- */
   const half = ROAD_W / 2;
@@ -487,24 +408,6 @@ function buildGround(parent: Group, painter: DecalPainter): void {
     }
   }
 
-  const dashMesh = new Mesh(
-    mergeGeometries(marks, false)!,
-    new MeshBasicMaterial({ color: PALETTE.laneMark }),
-  );
-  dashMesh.matrixAutoUpdate = false;
-  parent.add(dashMesh);
-  painter.add(dashMesh, 0.5);
-  marks.forEach((g) => g.dispose());
-
-  const solidMesh = new Mesh(
-    mergeGeometries(solids, false)!,
-    new MeshBasicMaterial({ color: '#e6dfc6' }),
-  );
-  solidMesh.matrixAutoUpdate = false;
-  parent.add(solidMesh);
-  painter.add(solidMesh, 0.5);
-  solids.forEach((g) => g.dispose());
-
   /* ---- zebra crossings ----
      A real zebra: bars that run kerb to kerb, the way the pedestrian walks,
      repeated along the road so a driver sees a ladder across their lane.
@@ -532,14 +435,19 @@ function buildGround(parent: Group, painter: DecalPainter): void {
       );
     }
   }
-  const zebraMesh = new Mesh(
-    mergeGeometries(zebra, false)!,
-    new MeshBasicMaterial({ color: PALETTE.crosswalk }),
-  );
-  zebraMesh.matrixAutoUpdate = false;
-  parent.add(zebraMesh);
-  painter.add(zebraMesh, 0.55);
-  zebra.forEach((g) => g.dispose());
+  // one mesh for all the paint of the streets, each with its own colour
+  const paint = (list: BufferGeometry[], colour: string): BufferGeometry => {
+    const g = mergeGeometries(list, false)!, c = new Color(colour), n = g.getAttribute('position').count, a = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) c.toArray(a, i * 3);
+    g.setAttribute('color', new BufferAttribute(a, 3));
+    list.forEach((q) => q.dispose());
+    return g;
+  };
+  const paintMesh = new Mesh(mergeGeometries([paint(marks, PALETTE.laneMark), paint(solids, '#e6dfc6'), paint(zebra, PALETTE.crosswalk)], false)!, new MeshBasicMaterial({ vertexColors: true }));
+  paintMesh.name = 'road paint';
+  paintMesh.matrixAutoUpdate = false;
+  parent.add(paintMesh);
+  painter.add(paintMesh, 0.52);
 }
 
 /* ------------------------------------------------------------------ *
@@ -552,35 +460,13 @@ function buildGround(parent: Group, painter: DecalPainter): void {
  * student can read without walking up to a post, which is exactly why the
  * directions quests can talk about "Oak Street" and be followed.
  */
-function buildPavementNames(parent: Group, painter: DecalPainter): void {
-  const group = new Group();
-  const cache = new Map<string, MeshBasicMaterial>();
-  // Every repeat of one street's name shares a texture, so they all merge into
-  // a single mesh: nine draw calls for the whole city's lettering.
-  const parts = new Map<string, BufferGeometry[]>();
-
-  const material = (name: string): MeshBasicMaterial => {
-    let m = cache.get(name);
-    if (!m) {
-      m = new MeshBasicMaterial({
-        map: pavementNameTexture(name),
-        transparent: true,
-        depthWrite: false,
-        opacity: 0.92,
-      });
-      cache.set(name, m);
-    }
-    return m;
-  };
-
+function buildPavementNames(signs: Signs): void {
   const decal = (name: string, x: number, z: number, len: number, vertical: boolean): void => {
     const geo = new PlaneGeometry(len, len / 6.4);
     geo.rotateX(-Math.PI / 2);
     if (vertical) geo.rotateY(-Math.PI / 2);
     geo.translate(x, CURB + 0.055, z);
-    let list = parts.get(name);
-    if (!list) parts.set(name, (list = []));
-    list.push(geo);
+    signs.add(`floor ${name}`, 'floor', () => pavementNameTexture(name), geo);
   };
 
   for (const r of HROADS) {
@@ -610,17 +496,6 @@ function buildPavementNames(parent: Group, painter: DecalPainter): void {
     }
   }
 
-  for (const [name, list] of parts) {
-    const merged = mergeGeometries(list, false);
-    list.forEach((g) => g.dispose());
-    if (!merged) continue;
-    const mesh = new Mesh(merged, material(name));
-    mesh.renderOrder = 2;
-    mesh.matrixAutoUpdate = false;
-    group.add(mesh);
-  }
-  for (const m of cache.values()) painter.addMaterial(m, 0.34);
-  parent.add(group);
 }
 
 /**
@@ -628,21 +503,8 @@ function buildPavementNames(parent: Group, painter: DecalPainter): void {
  * one plate, the avenue on the other, crossed at right angles like the real
  * thing.
  */
-function buildStreetBlades(parent: Group): void {
-  const bags: GeoBag = new Map();
-  const group = new Group();
+function buildStreetBlades(bags: GeoBag, signs: Signs): void {
   const trim: BoxOpts = { vertexColors: true, ao: CURB };
-  const blades = new Map<string, MeshBasicMaterial>();
-  const plates = new Map<string, BufferGeometry[]>();
-
-  const bladeMat = (name: string, avenue: boolean): MeshBasicMaterial => {
-    let m = blades.get(name);
-    if (!m) {
-      m = new MeshBasicMaterial({ map: streetBladeTexture(name, avenue) });
-      blades.set(name, m);
-    }
-    return m;
-  };
 
   const half = ROAD_W / 2;
   for (const it of INTERSECTIONS) {
@@ -662,9 +524,6 @@ function buildStreetBlades(parent: Group): void {
       [hName, false, 0, 3.32],
       [vName, true, Math.PI / 2, 2.84],
     ] as const) {
-      bladeMat(name, avenue);
-      let list = plates.get(name);
-      if (!list) plates.set(name, (list = []));
       const W = 2.5, H = 0.52, out = W / 2 + 0.1;
       // the plate runs along its road: +x for the street, +z for the avenue
       const cx = px + (avenue ? 0 : out), cz = pz + (avenue ? out : 0);
@@ -673,17 +532,10 @@ function buildStreetBlades(parent: Group): void {
         const geo = new PlaneGeometry(W, H);
         geo.rotateY(face);
         geo.translate(cx + (avenue ? side * 0.032 : 0), CURB + y, cz + (avenue ? 0 : side * 0.032));
-        list.push(geo);
+        signs.add(`blade ${name}`, 'wall', () => streetBladeTexture(name, avenue), geo);
       }
     }
   }
-  for (const [name, list] of plates) {
-    const merged = mergeGeometries(list, false);
-    list.forEach((g) => g.dispose());
-    if (merged) group.add(new Mesh(merged, blades.get(name)!));
-  }
-  flush(bags, parent);
-  parent.add(group);
 }
 
 /* ------------------------------------------------------------------ *
@@ -862,35 +714,19 @@ function buildStadium(bags: GeoBag, b: Building): void {
  * words are the whole point, so every place still gets its own painted board
  * bolted to the wall that faces the street.
  */
-function addFascia(group: Group, b: Building, height: number): void {
-  const width = Math.min(b.w * 0.86, 3.4);
-  const sign = new Mesh(
-    new PlaneGeometry(width, width / 4.36),
-    new MeshBasicMaterial({ map: shopSignTexture(b.name, b.emoji, b.color), transparent: true }),
-  );
+function addFascia(signs: Signs, b: Building, height: number): void {
+  const width = Math.min(b.w * 0.86, 3.4), sign = new PlaneGeometry(width, width / 4.36);
   const front = b.face === 'up' ? b.y - 0.08 : b.y + b.h + 0.08;
+  if (b.face === 'up') sign.rotateY(Math.PI);
   // Above the door but below the first-floor windows, wherever the model put
   // them: a third of the way up, never so low that a doorway swallows it.
-  sign.position.set(b.x + b.w / 2, CURB + Math.min(2.3, Math.max(1.45, height * 0.3)), front);
-  sign.rotation.y = b.face === 'up' ? Math.PI : 0;
-  group.add(sign);
+  sign.translate(b.x + b.w / 2, CURB + Math.min(2.3, Math.max(1.45, height * 0.3)), front);
+  signs.add(`shop ${b.id}`, 'wall', () => shopSignTexture(b.name, b.emoji, b.color), sign);
 }
 
-function buildBuildings(parent: Group): BuildingView[] {
-  // The stadium is the one place in the city with no counterpart in any kit, so
-  // it keeps the bespoke shell it always had and still needs a geometry bag.
-  const bags: GeoBag = new Map();
-  const roofPlant = new KitBag();
+function buildBuildings(bags: GeoBag, signs: Signs): BuildingView[] {
   const views: BuildingView[] = [];
-  const signGroup = new Group();
   const rand = mulberry32(4711);
-
-  interface ShellBatch {
-    kit: KitName;
-    variation: number;
-    geos: BufferGeometry[];
-  }
-  const batches = new Map<string, ShellBatch>();
 
   let seed = 90210;
   for (const b of BUILDINGS) {
@@ -903,18 +739,7 @@ function buildBuildings(parent: Group): BuildingView[] {
       height = 5.6;
     } else {
       const shell = shellFor(b, (seed += 977));
-      const key = `${shell.kit}|${shell.variation}`;
-      let batch = batches.get(key);
-      if (!batch) batches.set(key, (batch = { kit: shell.kit, variation: shell.variation, geos: [] }));
-      batch.geos.push(
-        placedGeometry(shell.model, {
-          x: cx,
-          y: CURB,
-          z: cz,
-          rotY: shell.rotY,
-          scale: shell.scale,
-        }),
-      );
+      bags.kit(shell.kit, shell.model.name, { x: cx, y: CURB, z: cz, rotY: shell.rotY, scale: shell.scale }, shell.variation, true);
       height = shell.height;
 
       // A chimney or a settling tank on the works and the depots: it is what
@@ -926,14 +751,14 @@ function buildBuildings(parent: Group): BuildingView[] {
         // kit hall's roof is rarely flat and a floating chimney reads at once.
         const roof = CURB + height * 0.86;
         if (rand() < 0.5) {
-          roofPlant.add('industrial', 'chimney-large', {
+          bags.kit('industrial', 'chimney-large', {
             x: cx + ox,
             y: roof,
             z: cz + oz,
             scale: 0.45,
           });
         } else {
-          roofPlant.add('industrial', 'detail-tank', {
+          bags.kit('industrial', 'detail-tank', {
             x: cx + ox,
             y: roof,
             z: cz + oz,
@@ -944,37 +769,16 @@ function buildBuildings(parent: Group): BuildingView[] {
       }
     }
 
-    addFascia(signGroup, b, height);
+    addFascia(signs, b, height);
     views.push({ building: b, top: CURB + height });
   }
 
-  // One mesh per kit and colour variation: eight or so draw calls for ninety
-  // buildings, which is what makes a city of modelled facades affordable.
-  for (const batch of batches.values()) {
-    const merged = mergeGeometries(batch.geos, false);
-    batch.geos.forEach((g) => g.dispose());
-    if (!merged) continue;
-    const mesh = new Mesh(
-      merged,
-      kitMaterial(batch.kit, { variation: batch.variation, seeThrough: true, litWindows: true }),
-    );
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    mesh.matrixAutoUpdate = false;
-    parent.add(mesh);
-  }
-
-  roofPlant.flush(parent);
-  flush(bags, parent);
-  parent.add(signGroup);
   return views;
 }
 
 /* ------------------------------------------------------------------ *
  * Vegetation and street furniture                                     *
  * ------------------------------------------------------------------ */
-
-const dummy = new Object3D();
 
 interface TreeSpot {
   x: number;
@@ -1084,23 +888,12 @@ export const TREE_SPOTS: TreeSpot[] = treeSpots();
  * parks, kerbs, gardens and the belt beyond the city limits — is eight draw
  * calls for a couple of thousand trees.
  */
-/** ECYR rebuild: the woodland belt beyond the city limits, which Taxi Rush clears for its new districts. */
-const woodland: { mesh: InstancedMesh; saved: { i: number; m: Matrix4 }[] }[] = [];
-const HIDDEN = new Matrix4().makeScale(0, 0, 0);
-export function setWoodland(visible: boolean): void {
-  for (const w of woodland) {
-    for (const s of w.saved) w.mesh.setMatrixAt(s.i, visible ? s.m : HIDDEN);
-    w.mesh.instanceMatrix.needsUpdate = true;
-  }
-}
-
-function buildVegetation(parent: Group): void {
+function buildVegetation(bags: GeoBag): void {
   const rand = mulberry32(21);
-  const spots = TREE_SPOTS;
   const variations = variationCount('suburban');
-
+  // (dealt in two rounds, as when each kind was a batch of its own: the same trees as always)
   const buckets = new Map<string, TreeSpot[]>();
-  for (const s of spots) {
+  for (const s of TREE_SPOTS) {
     // `kind` came from the old three-species split; two models and several
     // palettes cover the same ground.
     const key = `${s.kind % TREES.length}|${Math.floor(rand() * variations)}`;
@@ -1108,36 +901,19 @@ function buildVegetation(parent: Group): void {
     if (!list) buckets.set(key, (list = []));
     list.push(s);
   }
-
   for (const [key, list] of buckets) {
     const [which, variation] = key.split('|').map(Number);
-    const outer: number[] = [];
-    const mesh = new InstancedMesh(
-      localGeometry(model('suburban', TREES[which])),
-      kitMaterial('suburban', { variation, roughness: 0.85 }),
-      list.length,
-    );
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    list.forEach((s, i) => {
+    for (const s of list) {
       // The kit trees are slender next to the old blobs; 2.7 puts a street
       // tree back at roughly the height of a first-floor window.
-      const scale = s.s * 2.7;
-      dummy.position.set(s.x, CURB, s.z);
-      dummy.scale.set(scale, scale * (0.88 + rand() * 0.4), scale);
-      dummy.rotation.set(0, rand() * Math.PI * 2, 0);
-      dummy.updateMatrix();
-      mesh.setMatrixAt(i, dummy.matrix);
-      if (s.x < -1 || s.x > GW + 1 || s.z < -1 || s.z > GH + 1) outer.push(i);
-    });
-    mesh.instanceMatrix.needsUpdate = true;
-    parent.add(mesh);
-    if (outer.length) woodland.push({ mesh, saved: outer.map((i) => { const m = new Matrix4(); mesh.getMatrixAt(i, m); return { i, m }; }) });
+      const scale = s.s * 2.7, y = scale * (0.88 + rand() * 0.4);
+      bags.kit('suburban', TREES[which], { x: s.x, y: CURB, z: s.z, rotY: rand() * Math.PI * 2, scale: { x: scale, y, z: scale } }, variation);
+    }
   }
 
   // Only the trunks stop anybody. The canopy is well over head height, so a
   // tree you can walk under is a tree you should be able to walk under.
-  for (const s of spots) solid(s.x, s.z, s.s * 0.2);
+  for (const s of TREE_SPOTS) solid(s.x, s.z, s.s * 0.2);
 }
 
 /** Kit lamp posts are 0.67 units tall; the city's stand about three tiles. */
@@ -1153,9 +929,7 @@ const LAMP_REACH = 0.2 * LAMP_SCALE;
  */
 const lampRotation = (ax: number, az: number): number => Math.atan2(-ax, -az);
 
-function buildStreetProps(parent: Group, lamplight: Lamplight): void {
-  const bags: GeoBag = new Map();
-  const props = new KitBag();
+function buildStreetProps(parent: Group, lamplight: Lamplight, bags: GeoBag): void {
   const rand = mulberry32(515);
   const pools: { x: number; z: number; r: number }[] = [];
   const trim: BoxOpts = { vertexColors: true, ao: CURB };
@@ -1179,7 +953,7 @@ function buildStreetProps(parent: Group, lamplight: Lamplight): void {
       const x = it.cx + dx;
       const z = it.cy + dz;
       const ax = -Math.sign(dx);
-      props.add('roads', 'light-curved', {
+      bags.kit('roads', 'light-curved', {
         x,
         y: CURB,
         z,
@@ -1205,7 +979,7 @@ function buildStreetProps(parent: Group, lamplight: Lamplight): void {
       if (vColSet.has(Math.floor(x))) continue;
       for (const z of [kerbLine(r.rows, -1), kerbLine(r.rows, 1)]) {
         const towardsRoad = z < r.rows[0] ? 1 : -1;
-        props.add('roads', 'light-curved-double', {
+        bags.kit('roads', 'light-curved-double', {
           x,
           y: CURB,
           z,
@@ -1219,25 +993,27 @@ function buildStreetProps(parent: Group, lamplight: Lamplight): void {
     }
   }
 
+  bags.small = true;
   // Roadworks: a cone and a barrier on one corner of a few junctions, because
   // a city with nothing out of place does not look like a city.
   for (const it of INTERSECTIONS) {
     if (rand() < 0.7) continue;
     const x = it.cx + half + 1.4;
     const z = it.cy - half - 1.4;
-    props.add('roads', 'construction-barrier', { x, y: CURB, z, scale: 4, rotY: Math.PI / 2 });
+    bags.kit('roads', 'construction-barrier', { x, y: CURB, z, scale: 4, rotY: Math.PI / 2 });
     solid(x, z, 0.5);
     for (let i = 0; i < 3; i++) {
-      props.add('roads', 'construction-cone', { x: x + 0.5, y: CURB, z: z + 0.5 + i * 0.6, scale: 4 });
+      bags.kit('roads', 'construction-cone', { x: x + 0.5, y: CURB, z: z + 0.5 + i * 0.6, scale: 4 });
       solid(x + 0.5, z + 0.5 + i * 0.6, 0.2);
     }
   }
 
+  bags.small = false;
   // Direction signs on the verge where each avenue leaves town, angled back at
   // the traffic coming in so the city reads as somewhere you arrive at.
   for (const r of VROADS) {
     for (const s of [-1, 1]) {
-      props.add('roads', 'sign-highway', {
+      bags.kit('roads', 'sign-highway', {
         x: r.cols[0] + (s < 0 ? -1.6 : ROAD_W + 1.6),
         y: 0,
         z: s < 0 ? -ROAD_OVERRUN * 0.7 : GH + ROAD_OVERRUN * 0.7,
@@ -1247,6 +1023,7 @@ function buildStreetProps(parent: Group, lamplight: Lamplight): void {
     }
   }
 
+  bags.small = true;
   // Benches, bins, hydrants and bus shelters along the busy streets.
   for (const r of [HROADS[0], HROADS[2], HROADS[4]]) {
     for (let x = 3.5; x < GW; x += 7) {
@@ -1269,6 +1046,7 @@ function buildStreetProps(parent: Group, lamplight: Lamplight): void {
     }
   }
 
+  bags.small = false;
   // Bus shelters at four stops, on the north pavement of the main streets.
   for (const r of [HROADS[0], HROADS[1], HROADS[3], HROADS[4]]) {
     const x = X_BANDS[2].a + 3.5;
@@ -1311,36 +1089,36 @@ function buildStreetProps(parent: Group, lamplight: Lamplight): void {
   // of a frontage rather than across the middle of it, because the door is in
   // the middle and a planter in front of a door is a place you cannot visit.
   const AGAINST_WALL = 0.3;
+  bags.small = true;
   for (const b of BUILDINGS) {
     if (b.landmark || rand() < 0.45) continue;
     const front = b.face === 'up' ? b.y - AGAINST_WALL : b.y + b.h + AGAINST_WALL;
     const facing = b.face === 'up' ? Math.PI : 0;
     if (rand() < 0.55) {
       const px = b.x + b.w * (rand() < 0.5 ? 0.16 : 0.84);
-      props.add(
+      bags.kit(
         'commercial',
         'detail-parasol-' + (rand() < 0.5 ? 'a' : 'b'),
         { x: px, y: CURB, z: front, rotY: rand() * Math.PI * 2, scale: 2.0 },
-        { variation: Math.floor(rand() * variationCount('commercial')) },
+        Math.floor(rand() * variationCount('commercial')),
       );
       // Only the table and its stem: a parasol's canopy is over head height,
       // and being stopped by a shadow is worse than walking through a fringe.
       solid(px, front, 0.3);
     } else {
       const px = b.x + b.w * (rand() < 0.5 ? 0.14 : 0.86);
-      props.add(
+      bags.kit(
         'suburban',
         'planter',
         { x: px, y: CURB, z: front, rotY: facing, scale: 2.2 },
-        { variation: Math.floor(rand() * variationCount('suburban')) },
+        Math.floor(rand() * variationCount('suburban')),
       );
       solid(px, front, 0.3);
     }
   }
 
+  bags.small = false;
   lamplight.build(parent, pools);
-  props.flush(parent);
-  flush(bags, parent);
 }
 
 /* ------------------------------------------------------------------ *
@@ -1403,24 +1181,24 @@ function buildCentralPark(bags: GeoBag, p: Zone): void {
  * Kit dressing for the parks: a rail along the street edge, planters where the
  * flower beds are and a run of stepping stones off the main path.
  */
-function dressCentralPark(props: KitBag, p: Zone): void {
+function dressCentralPark(bags: GeoBag, p: Zone): void {
   const rand = mulberry32(88);
   // Park railing along the north edge, in whole fence sections.
   const FENCE = 0.48 * 2.6;
   for (let x = p.x + 0.7; x < p.x + p.w - 0.7; x += FENCE) {
-    props.add('suburban', 'fence', { x: x + FENCE / 2, y: CURB, z: p.y + 0.45, scale: 2.6 });
+    bags.kit('suburban', 'fence', { x: x + FENCE / 2, y: CURB, z: p.y + 0.45, scale: 2.6 });
   }
   for (let i = 0; i < 4; i++) {
-    props.add(
+    bags.kit(
       'suburban',
       'planter',
       { x: p.x + 0.9 + i * 1.7, y: CURB, z: p.y + 1.1, scale: 2.6 },
-      { variation: i % variationCount('suburban') },
+      i % variationCount('suburban'),
     );
   }
   // Stepping stones wandering from the plaza towards the pond.
   for (let i = 0; i < 7; i++) {
-    props.add('suburban', 'path-stones-short', {
+    bags.kit('suburban', 'path-stones-short', {
       x: p.x + p.w / 2 - i * 0.42,
       y: CURB + 0.05,
       z: p.y + p.h / 2 - 0.6 - i * 0.5,
@@ -1530,15 +1308,11 @@ function buildSportsPark(bags: GeoBag, p: Zone): void {
   }
 }
 
-function buildParks(parent: Group): void {
-  const bags: GeoBag = new Map();
-  const props = new KitBag();
-  const signGroup = new Group();
-
+function buildParks(bags: GeoBag, signs: Signs): void {
   for (const p of PARKS) {
     if (p.kind === 'central') {
       buildCentralPark(bags, p);
-      dressCentralPark(props, p);
+      dressCentralPark(bags, p);
     } else if (p.kind === 'riverside') buildRiversidePark(bags, p);
     else buildSportsPark(bags, p);
 
@@ -1552,18 +1326,11 @@ function buildParks(parent: Group): void {
         ao: CURB,
       });
     }
-    const board = new Mesh(
-      new PlaneGeometry(2.9, 0.79),
-      new MeshBasicMaterial({ map: zoneSignTexture(p.name, p.emoji), transparent: true }),
-    );
-    board.position.set(sx, CURB + 1.4, sz + (faceSouth ? 0.09 : -0.09));
-    board.rotation.y = faceSouth ? 0 : Math.PI;
-    signGroup.add(board);
+    const board = new PlaneGeometry(2.9, 0.79);
+    if (!faceSouth) board.rotateY(Math.PI);
+    board.translate(sx, CURB + 1.4, sz + (faceSouth ? 0.09 : -0.09));
+    signs.add(`park ${p.id}`, 'wall', () => zoneSignTexture(p.name, p.emoji), board);
   }
-
-  props.flush(parent);
-  flush(bags, parent, true, true);
-  parent.add(signGroup);
 }
 
 /* ------------------------------------------------------------------ *
@@ -1579,16 +1346,21 @@ export class City {
   private lamplight = new Lamplight();
   /** Where the roof of each place ended up, so the hint arrow clears it. */
   private tops = new Map<string, number>();
+  /** Dec 2026: houses, trees, parks, lamps and ground, cut by block (town.ts). */
+  readonly town: Town;
 
   constructor() {
-    buildGround(this.group, this.painter);
-    buildPavementNames(this.group, this.painter);
-    buildParks(this.group);
-    this.views = buildBuildings(this.group);
+    const bags = new TownBuilder(), signs = new Signs();
+    buildGround(this.group, this.painter, bags);
+    buildPavementNames(signs);
+    buildParks(bags, signs);
+    this.views = buildBuildings(bags, signs);
     for (const v of this.views) this.tops.set(v.building.id, v.top);
-    buildVegetation(this.group);
-    buildStreetProps(this.group, this.lamplight);
-    buildStreetBlades(this.group);
+    buildVegetation(bags);
+    buildStreetProps(this.group, this.lamplight, bags);
+    buildStreetBlades(bags, signs);
+    this.town = bags.finish(this.group);
+    this.painter.addMaterial(signs.build(this.group).floor, 0.34);
 
     const geo = new ConeGeometry(0.55, 1.1, 4);
     geo.rotateX(Math.PI);

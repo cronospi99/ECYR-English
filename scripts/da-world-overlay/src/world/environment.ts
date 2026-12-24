@@ -4,6 +4,7 @@ import { sunState } from "../core/post";
 import { interiorUniforms } from "../city/pbr";
 import { PALETTE } from "../city/palette";
 import type { SkySample } from "../city/daynight";
+import { ShadowCache } from "./shadowcache";
 
 /**
  * Sky, light and air over the city.
@@ -34,6 +35,12 @@ export interface Environment {
   apply(sample: SkySample): void;
   /** Per-frame: keeps the dome, the stars and the shadow box on the player. */
   follow(elapsed: number, target: THREE.Vector3): void;
+  /**
+   * Dec 2026: what stands still for good (it must not cast by itself). Its shadows are kept in a
+   * map of their own (world/shadowcache.ts); null, and the light follows its target every frame
+   * and draws everything, as before (Taxi Rush).
+   */
+  setStill(casters: THREE.BufferGeometry[] | null): void;
   /** Resize the sun's shadow map when the quality tier changes. */
   setShadowQuality(size: number, radius: number): void;
   /**
@@ -316,6 +323,25 @@ export function createEnvironment(
   const sunDirection = new THREE.Vector3(-0.55, 1, 0.42);
   const snapRight = new THREE.Vector3(), snapUp = new THREE.Vector3(), snapAt = new THREE.Vector3();
 
+  // Keep the shadow frustum glued to the player, so the whole map is spent on what is on screen.
+  // ECYR quality: snap the frustum to whole shadow texels across the light's view, so
+  // the shadow edges stay still instead of crawling while the car moves.
+  const placeSun = (target: THREE.Vector3, dir: THREE.Vector3): void => {
+    const d = SHADOW_EXTENT * 1.4;
+    const texel = (2 * SHADOW_EXTENT) / Math.max(1, sun.shadow.mapSize.x);
+    snapRight.set(dir.z, 0, -dir.x);
+    if (snapRight.lengthSq() < 1e-6) snapRight.set(1, 0, 0);
+    snapRight.normalize();
+    snapUp.crossVectors(dir, snapRight).normalize();
+    snapAt.set(target.x, 0, target.z);
+    const r = snapAt.dot(snapRight), u = snapAt.dot(snapUp);
+    snapAt.addScaledVector(snapRight, Math.round(r / texel) * texel - r).addScaledVector(snapUp, Math.round(u / texel) * texel - u);
+    sun.position.set(snapAt.x + dir.x * d, snapAt.y + Math.max(6, dir.y * d), snapAt.z + dir.z * d);
+    sun.target.position.copy(snapAt);
+    sun.target.updateMatrixWorld();
+  };
+  let still: ShadowCache | null = null;
+
   /* ---- ECYR rebuild: a reflection probe ----
    * A cube camera a few metres above the player photographs the real city —
    * buildings, sky, sun, cars — and PMREM turns it into the environment every
@@ -371,6 +397,11 @@ export function createEnvironment(
   return {
     sun,
     sky,
+
+    setStill(casters: THREE.BufferGeometry[] | null) {
+      still?.dispose();
+      still = casters?.length ? new ShadowCache(renderer, sun, scene, casters, placeSun) : null;
+    },
 
     setDomeScale(k: number) {
       sky.scale.setScalar(k); stars.scale.setScalar(k);
@@ -463,26 +494,7 @@ export function createEnvironment(
       stars.position.set(target.x, 0, target.z);
       lawn.position.set(target.x, -0.09, target.z);
 
-      // Keep the shadow frustum glued to the player, so the whole 2048² map is
-      // spent on what is actually on screen.
-      // ECYR quality: snap the frustum to whole shadow texels across the light's view, so
-      // the shadow edges stay still instead of crawling while the car moves.
-      const d = SHADOW_EXTENT * 1.4;
-      const texel = (2 * SHADOW_EXTENT) / Math.max(1, sun.shadow.mapSize.x);
-      snapRight.set(sunDirection.z, 0, -sunDirection.x);
-      if (snapRight.lengthSq() < 1e-6) snapRight.set(1, 0, 0);
-      snapRight.normalize();
-      snapUp.crossVectors(sunDirection, snapRight).normalize();
-      snapAt.set(target.x, 0, target.z);
-      const r = snapAt.dot(snapRight), u = snapAt.dot(snapUp);
-      snapAt.addScaledVector(snapRight, Math.round(r / texel) * texel - r).addScaledVector(snapUp, Math.round(u / texel) * texel - u);
-      sun.position.set(
-        snapAt.x + sunDirection.x * d,
-        snapAt.y + Math.max(6, sunDirection.y * d),
-        snapAt.z + sunDirection.z * d,
-      );
-      sun.target.position.copy(snapAt);
-      sun.target.updateMatrixWorld();
+      if (still) still.aim(target, sunDirection); else placeSun(target, sunDirection);
     },
   };
 }
