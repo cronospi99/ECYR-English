@@ -1,0 +1,2 @@
+phase play players 19 log Bot0 eliminated Bot7; Bot10 eliminated Bot4; Bot6 eliminated Bot9; sabotage: wifi
+peak msg/s host 40 phones max 10 largest msg 3417 KB/s down per phone 6.8

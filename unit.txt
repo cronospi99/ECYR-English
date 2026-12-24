@@ -1,0 +1,11 @@
+
+> ecyr-english@0.1.0 test:impostor
+> node scripts/test-impostor.mjs
+
+  campus · 8 players, 1 impostor(s): crew (tasks) in 6.1 min, missions 28/28
+  campus · 20 players, 3 impostor(s): impostor (outnumber) in 10.0 min, missions 67/68
+  airport · 12 players, 2 impostor(s): crew (tasks) in 8.3 min, missions 40/40
+  airport · 6 players, 1 impostor(s): impostor (outnumber) in 7.6 min, missions 19/20
+  academy · 5 players, 1 impostor(s): impostor (outnumber) in 3.6 min, missions 11/16
+  academy · 10 players, 2 impostor(s): impostor (outnumber) in 4.3 min, missions 21/32
+impostor: 15494 ok, 0 failed

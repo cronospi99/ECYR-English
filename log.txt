@@ -1,0 +1,11 @@
+
+Running 6 tests using 2 workers
+
+  ✓  1 [desktop] › e2e/impostor.spec.ts:108:3 › Impostor: mapa airport (26.7s)
+  ✓  2 [desktop] › e2e/impostor.spec.ts:64:1 › Impostor: partida con unidad, desafíos y mapa del campus (32.7s)
+  ✓  3 [desktop] › e2e/impostor.spec.ts:108:3 › Impostor: mapa academy (32.7s)
+  ✓  4 [phone] › e2e/impostor.spec.ts:64:1 › Impostor: partida con unidad, desafíos y mapa del campus (34.0s)
+  ✓  5 [phone] › e2e/impostor.spec.ts:108:3 › Impostor: mapa airport (25.9s)
+  ✓  6 [phone] › e2e/impostor.spec.ts:108:3 › Impostor: mapa academy (32.2s)
+
+  6 passed (1.7m)
