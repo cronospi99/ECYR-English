@@ -1,11 +1,18 @@
 /* Class Wars — the lawn arena. Generated from a seed so every device builds the same map
    (only the seed travels over the network), plus collision helpers shared by the host
    simulation and the clients' movement prediction. */
-import { KB_H, KB_W, PAINT_CELL, PLAYER_R, TILE, WORLD_H, WORLD_W, rng, sideView, type Game } from './constants';
+import { KB_H, KB_W, PAINT_CELL, PLAYER_R, SIZE_K, TILE, WORLD_H, WORLD_W, rng, sideView, type Game } from './constants';
 
 export type PropKind =
   | 'tree' | 'pine' | 'bush' | 'pot' | 'rock' | 'crate' | 'barrel' | 'bench' | 'fenceH' | 'fenceV'
-  | 'clover' | 'flowers' | 'stump' | 'mushroom' | 'lamp';
+  | 'clover' | 'flowers' | 'stump' | 'mushroom' | 'lamp'
+  // the academy: walls, street front and furniture (drawn by features/smartart)
+  | 'wallWord' | 'wallMural' | 'wallPlain' | 'wallGlass' | 'wallDoor' | 'facade'
+  | 'booths' | 'armchair' | 'sofa' | 'screen' | 'poufs' | 'pouf' | 'counter' | 'planter' | 'shelf';
+
+/** A room of the academy on the campus: a floor with its furniture (x, y = top-left corner). */
+export type RoomKind = 'reception' | 'classroom' | 'study' | 'cinema' | 'library';
+export interface Room { k: RoomKind; x: number; y: number; w: number; h: number; v: number }
 
 export interface Prop { k: PropKind; x: number; y: number; v: number; s: number }
 /** c = circle, r = box (half sizes), e = ellipse (ponds). tall = blocks projectiles. */
@@ -26,6 +33,9 @@ export interface GameMap {
   tiles?: { cols: number; rows: number; grid: Uint8Array };
   w: number;
   h: number;
+  /** Size step the map was built with (see mapSize). */
+  size: number;
+  rooms: Room[];
   props: Prop[]; // drawn, y-sorted when tall
   colliders: Collider[];
   ponds: Pond[];
@@ -56,6 +66,22 @@ export const PROP_INFO: Record<PropKind, { solid: boolean; tall: boolean; r?: nu
   stump: { solid: true, tall: true, r: 20 },
   mushroom: { solid: false, tall: false, flat: true },
   lamp: { solid: true, tall: true, r: 10 },
+  wallWord: { solid: true, tall: true, hw: 118, hh: 10 },
+  wallMural: { solid: true, tall: true, hw: 118, hh: 10 },
+  wallPlain: { solid: true, tall: true, hw: 58, hh: 10 },
+  wallGlass: { solid: true, tall: true, hw: 118, hh: 10 },
+  wallDoor: { solid: true, tall: true, hw: 58, hh: 10 },
+  facade: { solid: false, tall: false },
+  // furniture you can shoot over
+  booths: { solid: true, tall: false, hw: 110, hh: 16 },
+  armchair: { solid: true, tall: false, hw: 32, hh: 13 },
+  sofa: { solid: true, tall: false, hw: 78, hh: 14 },
+  poufs: { solid: true, tall: false, hw: 58, hh: 18 },
+  pouf: { solid: true, tall: false, r: 22 },
+  counter: { solid: true, tall: false, hw: 86, hh: 15 },
+  screen: { solid: true, tall: true, hw: 42, hh: 10 },
+  planter: { solid: true, tall: true, r: 18 },
+  shelf: { solid: true, tall: true, hw: 60, hh: 12 },
 };
 
 function distToSeg(px: number, py: number, ax: number, ay: number, bx: number, by: number) {
@@ -73,13 +99,44 @@ export function distToPath(p: Path, x: number, y: number) {
   return d;
 }
 
-export function generateMap(seed: number, portals = 7, kind: Game = 'arena'): GameMap {
-  if (kind === 'kb') return generateStage(seed);
-  if (kind === 'paint') return generateBlocks(seed);
+/* Rooms: furniture positions from the room's top centre (dx, dy), drawn from the academies' real
+   spaces. Every back wall has a doorway in the middle or on a side, so nobody gets cornered. */
+type Item = [k: PropKind, dx: number, dy: number, v?: number];
+const ROOM_W = 620, ROOM_H = 430;
+const ROOMS: Record<RoomKind, (v: number) => Item[]> = {
+  classroom: (v) => [
+    ['wallWord', -192, 6, v], ['wallMural', 192, 6, v + 1], ['screen', 0, 84, v],
+    ...[128, 226, 324].flatMap((y): Item[] => [['armchair', -232, y, 0], ['armchair', 232, y, 1]]),
+    ['armchair', -96, 176, 0], ['armchair', 96, 176, 1], ['armchair', -96, 290, 0], ['armchair', 96, 290, 1],
+    ['planter', -284, 60], ['planter', 284, 60],
+  ],
+  study: (v) => [
+    ['wallWord', -192, 6, v + 2], ['wallDoor', 132, 6, v], ['wallPlain', 250, 6, v],
+    ['booths', -178, 150, v], ['booths', 178, 150, v + 1], ['booths', -178, 300, v + 2], ['booths', 178, 300, v + 3],
+    ['planter', -10, 372],
+  ],
+  reception: (v) => [
+    ['wallMural', -192, 6, v], ['wallGlass', 192, 6, v], ['counter', -186, 104, v],
+    ['poufs', 60, 232, 0], ['planter', 284, 62], ['planter', -284, 330], ['shelf', 226, 372, v], ['pouf', -150, 318, 1], ['pouf', -84, 344, 2],
+  ],
+  cinema: (v) => [
+    ['wallWord', -192, 6, 8], ['wallWord', 192, 6, v + 4], ['screen', 0, 84, v + 3],
+    ['sofa', -170, 196, 0], ['sofa', 170, 196, 0], ['sofa', -170, 312, 0], ['sofa', 170, 312, 0], ['pouf', 0, 254, 0], ['planter', -284, 390], ['planter', 284, 390],
+  ],
+  library: (v) => [
+    ['wallGlass', -192, 6, v], ['wallMural', 192, 6, v + 3], ['shelf', -210, 150, v], ['shelf', -40, 150, v + 1], ['shelf', 210, 214, v + 2], ['shelf', -130, 300, v + 3], ['shelf', 60, 330, v + 4],
+    ['pouf', 60, 236, 0], ['pouf', -260, 236, 1], ['pouf', 262, 340, 2], ['planter', 284, 62],
+  ],
+};
+
+export function generateMap(seed: number, portals = 7, kind: Game = 'arena', size = 2): GameMap {
+  if (kind === 'kb') return generateStage(seed, size);
+  if (kind === 'paint') return generateBlocks(seed, size);
   const R = rng(seed);
-  const W = WORLD_W, H = WORLD_H;
+  const K = SIZE_K[size] ?? 1, K2 = K * K; // side and area factors
+  const W = Math.round((WORLD_W * K) / 64) * 64, H = Math.round((WORLD_H * K) / 64) * 64;
   const rr = (a: number, b: number) => a + R() * (b - a);
-  const map: GameMap = { seed, kind, plats: [], w: W, h: H, props: [], colliders: [], ponds: [], paths: [], burrows: [], bushes: [], grid: new Map() };
+  const map: GameMap = { seed, kind, size, rooms: [], plats: [], w: W, h: H, props: [], colliders: [], ponds: [], paths: [], burrows: [], bushes: [], grid: new Map() };
 
   // Portals (spawn + teleport tunnels): corners, sides and the centre plaza; bigger matches get
   // more of them, between those, so nobody is far from one.
@@ -111,7 +168,10 @@ export function generateMap(seed: number, portals = 7, kind: Game = 'arena'): Ga
 
   // Occupancy for spacing (x, y, radius).
   const occ: [number, number, number][] = [];
+  const inRoom = (x: number, y: number, r: number) => map.rooms.some((q) => x > q.x - r && x < q.x + q.w + r && y > q.y - r && y < q.y + q.h + r);
   const clearOf = (x: number, y: number, r: number, gap: number) => {
+    if (inRoom(x, y, r + 34)) return false;
+    if (((x - map.burrows[6].x) / (250 + r)) ** 2 + ((y - map.burrows[6].y) / (210 + r)) ** 2 < 1) return false; // the plaza stays open
     if (x < EDGE + r + 30 || y < EDGE + r + 30 || x > W - EDGE - r - 30 || y > H - EDGE - r - 30) return false;
     for (const b of map.burrows) if (Math.hypot(b.x - x, b.y - y) < 150 + r) return false;
     for (const p of map.paths) if (distToPath(p, x, y) < p.w / 2 + r + 8) return false;
@@ -120,8 +180,28 @@ export function generateMap(seed: number, portals = 7, kind: Game = 'arena'): Ga
     return true;
   };
 
+  // The academy: its street front along the top, and a few of its rooms out on the campus.
+  const FW = 320, fn = Math.ceil(W / FW);
+  for (let i = 0; i < fn; i++) map.props.push({ k: 'facade', x: ((i + 0.5) * W) / fn, y: EDGE + 6, v: i, s: 1 });
+  const kinds: RoomKind[] = ['classroom', 'reception', 'study', 'cinema', 'library'];
+  for (let i = kinds.length - 1; i > 1; i--) { const j = 1 + Math.floor(R() * i); [kinds[i], kinds[j]] = [kinds[j], kinds[i]]; }
+  for (const k of kinds.slice(0, size === 0 ? 2 : size === 1 ? 3 : size === 2 ? 4 : 5)) {
+    for (let t = 0; t < 260; t++) {
+      const x = rr(EDGE + 70, W - EDGE - 70 - ROOM_W), y = rr(EDGE + 210, H - EDGE - 90 - ROOM_H);
+      const gap = t < 180 ? 120 : 70;
+      if (map.burrows.some((b) => b.x > x - 110 && b.x < x + ROOM_W + 110 && b.y > y - 170 && b.y < y + ROOM_H + 100)) continue;
+      if (map.rooms.some((q) => x < q.x + q.w + gap && x + ROOM_W + gap > q.x && y < q.y + q.h + gap + 130 && y + ROOM_H + gap + 130 > q.y)) continue;
+      const room: Room = { k, x: Math.round(x), y: Math.round(y), w: ROOM_W, h: ROOM_H, v: Math.floor(R() * 8) };
+      map.rooms.push(room);
+      for (const [pk, dx, dy, v] of ROOMS[k](room.v)) map.props.push({ k: pk, x: room.x + ROOM_W / 2 + dx, y: room.y + dy, v: v ?? 0, s: 1 });
+      break;
+    }
+  }
+  // seats around the central portal
+  for (const [dx, dy, v] of [[-150, -40, 0], [150, -40, 1], [-150, 78, 2], [150, 78, 0]]) map.props.push({ k: 'pouf', x: c.x + dx, y: c.y + dy, v, s: 1 }), occ.push([c.x + dx, c.y + dy, 24]);
+
   // Ponds.
-  for (let n = 0, tries = 0; n < 3 && tries < 200; tries++) {
+  for (let n = 0, tries = 0; n < Math.round(3 * K2) && tries < 200; tries++) {
     const rx = rr(120, 190), ry = rr(80, 125);
     const x = rr(300, W - 300), y = rr(300, H - 300);
     if (!clearOf(x, y, Math.max(rx, ry), 60)) continue;
@@ -149,17 +229,18 @@ export function generateMap(seed: number, portals = 7, kind: Game = 'arena'): Ga
   };
 
   // Groves: trees with bushes, pots and flowers around them.
-  for (let g = 0; g < 13; g++) {
+  for (let g = 0; g < Math.round(13 * K2); g++) {
     const gx = rr(200, W - 200), gy = rr(200, H - 200);
     if (!clearOf(gx, gy, 40, 40)) continue;
     tryPlace(R() < 0.7 ? 'tree' : 'pine', 2 + Math.floor(R() * 3), 46, [gx, gy, 170]);
     tryPlace('pot', R() < 0.6 ? 1 : 0, 40, [gx, gy, 150]);
     tryPlace('stump', R() < 0.3 ? 1 : 0, 46, [gx, gy, 170]);
   }
-  tryPlace('tree', 10, 60);
-  tryPlace('rock', 20, 54);
+  tryPlace('tree', Math.round(10 * K2), 60);
+  tryPlace('rock', Math.round(12 * K2), 54);
+  tryPlace('planter', Math.round(8 * K2), 60);
   // Crate / barrel piles.
-  for (let g = 0; g < 8; g++) {
+  for (let g = 0; g < Math.round(6 * K2); g++) {
     const gx = rr(240, W - 240), gy = rr(240, H - 240);
     tryPlace('crate', 1 + Math.floor(R() * 2), 6, [gx, gy, 70]);
     tryPlace('barrel', 1 + Math.floor(R() * 2), 6, [gx, gy, 80]);
@@ -176,7 +257,7 @@ export function generateMap(seed: number, portals = 7, kind: Game = 'arena'): Ga
     }
   }
   // Fence runs.
-  for (let f = 0; f < 7; f++) {
+  for (let f = 0; f < Math.round(7 * K2); f++) {
     const horiz = R() < 0.55;
     const n = 3 + Math.floor(R() * 4);
     const x0 = rr(260, W - 260 - (horiz ? n * 68 : 0)), y0 = rr(260, H - 260 - (horiz ? 0 : n * 68));
@@ -185,10 +266,10 @@ export function generateMap(seed: number, portals = 7, kind: Game = 'arena'): Ga
     if (!ok) continue;
     for (let i = 0; i < n; i++) place(horiz ? 'fenceH' : 'fenceV', horiz ? x0 + i * 68 : x0, horiz ? y0 : y0 + i * 68, -80);
   }
-  tryPlace('pot', 12, 70);
+  tryPlace('pot', Math.round(12 * K2), 70);
   tryPlace('barrel', 4, 60);
   // Bushes (walk-through hiding spots).
-  for (let t = 0; t < 400 && map.bushes.length < 34; t++) {
+  for (let t = 0; t < 400 && map.bushes.length < 34 * K2; t++) {
     const x = rr(EDGE + 40, W - EDGE - 40), y = rr(EDGE + 40, H - EDGE - 40);
     if (!clearOf(x, y, 34, 10)) continue;
     if (map.bushes.some((b) => Math.hypot(b.x - x, b.y - y) < 90)) continue;
@@ -197,7 +278,10 @@ export function generateMap(seed: number, portals = 7, kind: Game = 'arena'): Ga
     map.props.push({ k: 'bush', x, y, v: Math.floor(R() * 3), s });
   }
   // Flat decoration.
-  for (let i = 0; i < 70; i++) map.props.push({ k: R() < 0.45 ? 'clover' : R() < 0.85 ? 'flowers' : 'mushroom', x: rr(EDGE + 20, W - EDGE - 20), y: rr(EDGE + 20, H - EDGE - 20), v: Math.floor(R() * 4), s: rr(0.8, 1.2) });
+  for (let i = 0; i < 70 * K2; i++) {
+    const p: Prop = { k: R() < 0.45 ? 'clover' : R() < 0.85 ? 'flowers' : 'mushroom', x: rr(EDGE + 20, W - EDGE - 20), y: rr(EDGE + 20, H - EDGE - 20), v: Math.floor(R() * 4), s: rr(0.8, 1.2) };
+    if (!inRoom(p.x, p.y, 16)) map.props.push(p);
+  }
 
   // Colliders.
   for (const p of map.props) {
@@ -231,24 +315,24 @@ function indexColliders(map: GameMap) {
     jump carries ~360 px sideways), but the void between them makes every hit risky. Spawn points
     (in `burrows`) float in the air above the floor (you appear on a pedestal that vanishes): 0 far
     left, 1 far right, 2–3 inner left/right, then the rest. `v` picks the platform colour. */
-function generateStage(seed: number): GameMap {
+function generateStage(seed: number, size = 2): GameMap {
   const R = rng(seed);
   const rr = (a: number, b: number) => a + R() * (b - a);
-  const W = KB_W, H = KB_H;
-  const map: GameMap = { seed, kind: 'kb', plats: [], w: W, h: H, props: [], colliders: [], ponds: [], paths: [], burrows: [], bushes: [], grid: new Map() };
+  const W = KB_W, H = KB_H, K = [0.8, 0.9, 1, 1][size] ?? 1; // smaller groups get a shorter floor
+  const map: GameMap = { seed, kind: 'kb', size, rooms: [], plats: [], w: W, h: H, props: [], colliders: [], ponds: [], paths: [], burrows: [], bushes: [], grid: new Map() };
   const mid = W / 2;
   const add = (cx: number, top: number, w: number, thin: boolean, h: number, v: number) => map.plats.push({ x: Math.round(cx - w / 2), y: Math.round(top), w: Math.round(w), h, thin, v });
   const pair = (dx: number, top: number, w: number, v: number) => { add(mid - dx, top, w, true, 72, v); add(mid + dx, top, w, true, 72, v); };
   const layout = Math.floor(R() * 3);
   const FLOOR = 1200;
-  const half = layout === 1 ? 950 : 1060; // floor half width (a long walk: ~7 s end to end)
+  const half = (layout === 1 ? 950 : 1060) * K; // floor half width (a long walk: ~7 s end to end)
   add(mid, FLOOR, half * 2, false, 132, 2);
   // side bases: a wide gap (~240–280 px) at about the same height as the floor
-  const sw = rr(600, 700), sGap = rr(240, 280);
+  const sw = rr(600, 700) * K, sGap = rr(240, 280);
   const sdx = half + sGap + sw / 2;
   pair(sdx, FLOOR - rr(40, 80), sw, 1);
   // upper bases over the floor's ends (reach them by jumping up through them)
-  const uw = rr(460, 540), udx = half - uw / 2 - rr(120, 220);
+  const uw = rr(460, 540) * K, udx = half - uw / 2 - rr(120, 220);
   const uy = FLOOR - rr(225, 250);
   pair(udx, uy, uw, 3);
   if (layout === 2) add(mid, uy - rr(220, 240), rr(560, 640), true, 72, 0); // a top base in the middle (6 in all)
@@ -273,9 +357,9 @@ function generateStage(seed: number): GameMap {
     floor, walls, a ceiling and floating rows of blocks every few rows (reachable with a jump),
     with a few pillars and stairs. Team spawns (in `burrows`): bottom-left, bottom-right, then the
     top corners; the rest are platform tops. */
-function generateBlocks(seed: number): GameMap {
+function generateBlocks(seed: number, size = 2): GameMap {
   const R = rng(seed);
-  const cols = 64, rows = 38;
+  const [cols, rows] = [[44, 30], [54, 34], [64, 38], [76, 42]][size] ?? [64, 38];
   const grid = new Uint8Array(cols * rows);
   const set = (c: number, r: number) => { if (c >= 0 && c < cols && r >= 0 && r < rows) { grid[r * cols + c] = 1; grid[r * cols + (cols - 1 - c)] = 1; } };
   for (let c = 0; c < cols; c++) { set(c, 0); set(c, rows - 1); set(c, rows - 2); }
@@ -298,7 +382,7 @@ function generateBlocks(seed: number): GameMap {
     for (let k = 0; k < h; k++) set(c, rows - 3 - k);
   }
   const W = cols * TILE, H = rows * TILE;
-  const map: GameMap = { seed, kind: 'paint', plats: [], tiles: { cols, rows, grid }, w: W, h: H, props: [], colliders: [], ponds: [], paths: [], burrows: [], bushes: [], grid: new Map() };
+  const map: GameMap = { seed, kind: 'paint', size, rooms: [], plats: [], tiles: { cols, rows, grid }, w: W, h: H, props: [], colliders: [], ponds: [], paths: [], burrows: [], bushes: [], grid: new Map() };
   // physics rectangles: runs of solid blocks per row
   for (let r = 0; r < rows; r++)
     for (let c = 0; c < cols;) {
@@ -388,8 +472,8 @@ export function resolve(map: GameMap, x: number, y: number, r = PLAYER_R): [numb
   }
   if (sideView(map.kind)) return [x, y];
   const m = EDGE + r;
-  x = x < m ? m : x > WORLD_W - m ? WORLD_W - m : x;
-  y = y < m ? m : y > WORLD_H - m ? WORLD_H - m : y;
+  x = x < m ? m : x > map.w - m ? map.w - m : x;
+  y = y < m ? m : y > map.h - m ? map.h - m : y;
   return [x, y];
 }
 
@@ -405,7 +489,7 @@ export function moveCircle(map: GameMap, x: number, y: number, dx: number, dy: n
 export function hitsWall(map: GameMap, x: number, y: number, r = 4): boolean {
   if (map.tiles) return solidAt(map, x, y);
   if (map.kind === 'kb') { if (x < -400 || x > map.w + 400 || y < -600 || y > map.h + 200) return true; }
-  else if (x < EDGE || y < EDGE || x > WORLD_W - EDGE || y > WORLD_H - EDGE) return true;
+  else if (x < EDGE || y < EDGE || x > map.w - EDGE || y > map.h - EDGE) return true;
   for (const i of near(map, x, y)) {
     const c = map.colliders[i];
     if (!c.tall) continue;

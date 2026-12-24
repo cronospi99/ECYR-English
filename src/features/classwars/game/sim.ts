@@ -76,6 +76,8 @@ export interface SimSettings {
   durationMs: number; goal: number; portals?: number; startEnergy?: number;
   /** Energy a correct answer gives (before upgrades). */
   answerEnergy?: number;
+  /** Map size step (mapSize). */
+  size?: number;
   game?: Game;
   /** Color Clash: number of teams (2–4). */
   teams?: number;
@@ -123,7 +125,7 @@ export class Sim {
   constructor(seed: number, settings: SimSettings) {
     this.game = settings.game ?? 'arena';
     this.teams = this.game === 'paint' ? Math.max(2, Math.min(4, settings.teams ?? 2)) : 0;
-    this.map = generateMap(seed, settings.portals, this.game);
+    this.map = generateMap(seed, settings.portals, this.game, settings.size);
     this.settings = settings;
     this.per = settings.answerEnergy ?? ANSWER_ENERGY;
     if (this.game === 'paint') {
@@ -792,7 +794,7 @@ export class Sim {
   setupBoxes(count: number) {
     const spots = [...this.boxes.values()];
     if (this.game === 'kb') count = Math.min(count, Math.round(this.map.plats.length * 2.5));
-    if (this.map.tiles) count = Math.min(count, 18);
+    if (this.map.tiles) count = Math.min(count, [10, 14, 18, 24][this.map.size] ?? 18);
     for (let tries = 0; this.boxes.size < count && tries < count * 40; tries++) {
       const [x, y] = this.side ? this.ledgeSpot() : freeSpot(this.map, this.rand, 110);
       const gap = tries < count * 25 ? 190 : 120;

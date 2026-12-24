@@ -3,7 +3,7 @@
    one broadcast snapshot every 100 ms (+ urgent events), question batches on demand. */
 import { Relay, type Envelope } from '@/lib/relay';
 import { awardGamePoints, type Award } from '@/features/cards/api';
-import { ANSWER_ENERGY, SNAP_EVERY, TICK_MS, byteToAim, BASE_SPEED, boxCount, lerp, portalCount, sideView, type Game } from './constants';
+import { ANSWER_ENERGY, SNAP_EVERY, TICK_MS, byteToAim, BASE_SPEED, boxCount, lerp, mapSize, portalCount, sideView, type Game } from './constants';
 import type { RenderSource, RP } from './client';
 import { CHAR_IDS, UPGRADES } from './defs';
 import { Sim, type Ev, type SimPlayer } from './sim';
@@ -297,7 +297,7 @@ export class HostSession {
     if (!this.sim) return;
     const idx = this.peerIdx.get(peer) ?? -1;
     this.relay.send({
-      k: 'start', seed: this.seed, game: this.sim.game, teams: this.sim.teams, portals: this.sim.map.burrows.length, en0: this.cfg.startEnergy, per: this.sim.per, salt: this.salt, dur: this.cfg.durationMin * 60000, goal: this.cfg.goal, roster: this.roster(), you: idx,
+      k: 'start', seed: this.seed, game: this.sim.game, teams: this.sim.teams, portals: this.sim.map.burrows.length, size: this.sim.map.size, en0: this.cfg.startEnergy, per: this.sim.per, salt: this.salt, dur: this.cfg.durationMin * 60000, goal: this.cfg.goal, roster: this.roster(), you: idx,
       full: this.sim.full(), paused: this.phase === 'paused',
     }, peer);
     if (idx >= 0) {
@@ -314,7 +314,7 @@ export class HostSession {
     const game = this.cfg.game ?? 'arena';
     const sim = new Sim(this.seed, {
       durationMs: this.cfg.durationMin * 60000, goal: game === 'arena' ? this.cfg.goal : 0, portals: portalCount(people), startEnergy: this.cfg.startEnergy, answerEnergy: this.cfg.answerEnergy ?? ANSWER_ENERGY,
-      game, teams: this.cfg.teams, botLevel: this.cfg.botLevel,
+      game, teams: this.cfg.teams, botLevel: this.cfg.botLevel, size: mapSize(people),
     });
     this.sim = sim;
     for (const lp of this.lobby.values()) {

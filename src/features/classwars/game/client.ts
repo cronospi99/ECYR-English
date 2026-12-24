@@ -184,10 +184,10 @@ export class ClientSession implements RenderSource {
     for (const [idx, peer, name, char, guest, bot, team] of r as [number, string, string, number, number, number, number?][]) this.roster.set(idx, { idx, peer, name, char, guest: !!guest, bot: !!bot, team: team ?? -1 });
   }
 
-  private onStart(d: { seed: number; game?: Game; teams?: number; portals?: number; en0?: number; per?: number; salt: number; dur: number; goal: number; roster: (string | number)[][]; you: number; full: { t: number; boxes: number[][]; gems: number[][]; zones: number[][]; ups: number[][]; streaks: number[]; cds: number[]; paint?: number[] | null; ts?: number[] }; paused: boolean }) {
+  private onStart(d: { seed: number; game?: Game; teams?: number; portals?: number; size?: number; en0?: number; per?: number; salt: number; dur: number; goal: number; roster: (string | number)[][]; you: number; full: { t: number; boxes: number[][]; gems: number[][]; zones: number[][]; ups: number[][]; streaks: number[]; cds: number[]; paint?: number[] | null; ts?: number[] }; paused: boolean }) {
     const game = d.game ?? 'arena';
-    if (!this.map || this.map.seed !== d.seed || this.map.kind !== game || (game !== 'kb' && this.map.burrows.length !== (d.portals ?? 7))) {
-      this.map = generateMap(d.seed, d.portals ?? 7, game);
+    if (!this.map || this.map.seed !== d.seed || this.map.kind !== game || this.map.size !== (d.size ?? 2) || (game !== 'kb' && this.map.burrows.length !== (d.portals ?? 7))) {
+      this.map = generateMap(d.seed, d.portals ?? 7, game, d.size ?? 2);
       this.vis = new VisualWorld(this.map);
     }
     this.game = game;

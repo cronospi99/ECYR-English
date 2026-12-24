@@ -113,6 +113,11 @@ export const wrongPause = (tookMs: number, missesInARow: number) => (tookMs < HA
 /** A touched mystery box stays grey this long, then it can be opened again. */
 export const BOX_COOLDOWN_MS = 10000;
 
+/** Map size step for a group: 0 small, 1 medium, 2 normal, 3 large (so a class of 8 meets as often
+    as one of 35). */
+export const mapSize = (people: number) => (people <= 8 ? 0 : people <= 16 ? 1 : people <= 28 ? 2 : 3);
+export const SIZE_K = [0.74, 0.87, 1, 1.18] as const;
+
 /** Portals (teleport + spawn) grow with the number of people in the match. */
 export const portalCount = (players: number) => clamp(7 + Math.ceil(Math.max(0, players - 6) / 3), 7, 17);
 /** Fixed mystery boxes on the map, more for bigger classes. */
