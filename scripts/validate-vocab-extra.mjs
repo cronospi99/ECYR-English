@@ -10,8 +10,8 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
-import { findPhrase } from '../src/features/vocabulary/phrase.ts';
+import { fileURLToPath } from 'node:url';
+import { findPhrase, gapSpan } from '../src/features/vocabulary/phrase.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
@@ -181,16 +181,18 @@ if (wanted('idioms')) {
 // ------------------------------------------------------------- prepositions --
 /** The ids drawn by PrepositionScene.tsx (bundled with esbuild); null while the file is not there. */
 async function sceneIds() {
-  const entry = path.join(ROOT, 'src/components/visuals/PrepositionScene.tsx');
-  if (!fs.existsSync(entry)) return null;
-  const outfile = path.join(ROOT, 'node_modules/.cache/validate-vocab/scenes.mjs');
+  const entry = '/src/components/visuals/PrepositionScene.tsx';
+  if (!fs.existsSync(path.join(ROOT, entry))) return null;
+  let server;
   try {
-    const { build } = await import('esbuild');
-    await build({ entryPoints: [entry], outfile, bundle: true, format: 'esm', platform: 'node', jsx: 'automatic', logLevel: 'silent', alias: { '@': path.join(ROOT, 'src') }, external: ['react', 'react/jsx-runtime', 'react-dom', 'motion', 'motion/react'], loader: { '.css': 'empty' } });
-    return (await import(`${pathToFileURL(outfile)}?t=${Date.now()}`)).SCENE_IDS;
+    const { createServer } = await import('vite');
+    server = await createServer({ root: ROOT, configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true, hmr: false, watch: null }, resolve: { alias: { '@': path.join(ROOT, 'src') } }, optimizeDeps: { noDiscovery: true, include: [] } });
+    return (await server.ssrLoadModule(entry)).SCENE_IDS;
   } catch (e) {
     warn('PrepositionScene.tsx', `no se pudo leer SCENE_IDS: ${e.message.split('\n')[0]}`);
     return null;
+  } finally {
+    await server?.close();
   }
 }
 const CONTRACT_SCENES = `in on under above below over next-to between behind in-front-of near far-from opposite among inside outside against at by on-top-of underneath at-the-top-of at-the-bottom-of in-the-middle-of in-the-corner-of on-the-left-of on-the-right-of on-the-edge-of within beyond upon-surface
@@ -211,7 +213,11 @@ if (wanted('prepositions')) {
     item(file, g, x, at) {
       fields(file, at, x, ['w', 'es', 'ex', 'level'], ['scene', 'emoji', 'head', 'note_es', 'wrong', 'right', 'art']);
       level(file, at, x.level);
-      example(file, at, x.ex, x.w, /\s(sb|sth|someone|something)\b/.test(x.w ?? ''));
+      // Dependent combinations only need their preposition in the example ("blame the driver for").
+      if (str(x.ex) && str(x.w)) {
+        const dependent = !!x.head || /\s(somebody|someone|something|sb|sth)\b/.test(x.w);
+        if (dependent ? !gapSpan(x) : !findPhrase(x.ex, x.w)) err(file, `${at}: ex no contiene ${dependent ? 'la preposicion de ' : ''}"${x.w}" -> "${x.ex}"`);
+      }
       if (!str(x.scene) && !str(x.emoji)) err(file, `${at}: falta "scene" o "emoji"`);
       if (str(x.scene) && !(drawn ? drawn.has(x.scene) : CONTRACT_SCENES.includes(x.scene))) {
         if (!CONTRACT_SCENES.includes(x.scene)) err(file, `${at}: scene "${x.scene}" no existe`);
@@ -244,6 +250,8 @@ function regularPasts(en) {
 /** The -ed sound when the spelling decides it; null when it does not. */
 function edSound(en) {
   const w = en.split(' ')[0];
+  // French spellings with a silent t.
+  if (/^(crochet|ricochet|ballet|debut|buffet)$/.test(w)) return 'd';
   if (/(t|d|te|de)$/.test(w)) return 'id';
   if (/(gh|th|the|se|s|ge|g)$/.test(w) && !/ss$/.test(w)) return /(g|ge)$/.test(w) && !/gh$/.test(w) ? 'd' : null;
   if (/(p|pe|k|ke|f|fe|ph|ss|x|ch|che|sh|ce|que)$/.test(w)) return 't';
@@ -286,7 +294,7 @@ if (wanted('verbs')) {
       if (str(e.past) && !has(e.past, v.past)) err(file, `${at}: examples.past sin "${v.past}" -> "${e.past}"`);
       if (str(e.part)) {
         if (!has(e.part, v.part)) err(file, `${at}: examples.part sin "${v.part}" -> "${e.part}"`);
-        else if (!/\b(have|has|had|having|am|is|are|was|were|be|been|being|get|gets|got)\b|'(s|ve|d|re|m)\b|n't\b/i.test(e.part)) err(file, `${at}: examples.part sin have/has/had ni pasiva -> "${e.part}"`);
+        else if (!/\b(have|has|had|having|am|is|are|was|were|be|been|being|get|gets|got|feel|feels|felt|look|looks|looked|seem|seems|seemed|become|became|remain|remains|remained)\b|'(s|ve|d|re|m)\b|n't\b/i.test(e.part)) err(file, `${at}: examples.part sin have/has/had ni pasiva -> "${e.part}"`);
       }
       count('verbs', v.type, 'all');
     }

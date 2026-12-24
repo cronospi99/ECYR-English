@@ -22,9 +22,9 @@ const KIND: Record<Entry['k'], { label: string; icon: LucideIcon; color: string 
 };
 
 const PAGES: Entry[] = [
-  { k: 'page', t: 'Verb Lab', s: 'Practice · 1,500+ verbs, three forms, -ed sounds, verb patterns', to: '/practice/verbs', x: 'verbos irregulares regulares conjugación conjugation past participle participio gerund infinitive patrones académicos academic' },
+  { k: 'page', t: 'Verb Lab', s: 'Practice · 2,000+ verbs, three forms, -ed sounds, verb patterns', to: '/practice/verbs', x: 'verbos irregulares regulares conjugación conjugation past participle participio gerund infinitive patrones académicos academic' },
   { k: 'page', t: 'Phrasal Verbs', s: 'Practice · 1,250+ phrasal verbs with examples and quiz', to: '/practice/phrasal-verbs', x: 'verbos frasales get up look for take off' },
-  { k: 'page', t: 'Vocabulary', s: 'Practice · connectors, adjectives, adverbs, picture cards', to: '/practice/vocabulary', x: 'vocabulario conectores linking words adjetivos adverbios visual' },
+  { k: 'page', t: 'Vocabulary', s: 'Practice · connectors, prepositions, idioms, adjectives, adverbs, picture cards', to: '/practice/vocabulary', x: 'vocabulario conectores linking words preposiciones prepositions modismos expresiones idioms adjetivos adverbios visual' },
   { k: 'page', t: 'Reading', s: 'Practice · texts by level', to: '/practice/reading', x: 'lectura leer comprensión' },
   { k: 'page', t: 'Listening', s: 'Practice · audios by level', to: '/practice/listening', x: 'escucha audio oír comprensión auditiva' },
   { k: 'page', t: 'Speaking', s: 'Practice · record yourself and get feedback', to: '/practice/speaking', x: 'hablar pronunciación pronunciation oral' },

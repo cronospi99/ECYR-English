@@ -31,7 +31,9 @@ export function tokens(s: string) {
   return [...clean(s).matchAll(/[\p{L}\p{N}]+(?:['-][\p{L}\p{N}]+)*'?/gu)].map((m) => ({ t: m[0], a: m.index, b: m.index + m[0].length }));
 }
 
-function sameWord(pat: string, t: string): boolean {
+function sameWord(pat: string, word: string): boolean {
+  // "parents'" or a closing quote: 'for sale'.
+  const t = word.replace(/'$/, '');
   if (pat === t) return true;
   if (POSS_SLOT.has(pat)) return POSSESSIVE.has(t) || /'s?$/.test(t);
   if (pat === 'a' || pat === 'an') return t === 'a' || t === 'an';
@@ -103,9 +105,15 @@ function matchVariant(words: ReturnType<typeof tokens>, chunks: string[][], loos
 
 function follow(words: ReturnType<typeof tokens>, pat: string[], p: number, w: number, gap: number, first: boolean): number[] | null {
   if (p >= pat.length) return [];
-  const slot = GAP_SLOT.has(pat[p]!);
-  const max = first ? 0 : slot ? 4 : gap;
-  if (slot) return follow(words, pat, p + 1, w + 1, gap, false);
+  // "somebody", "sth"… stand for one to four words.
+  if (GAP_SLOT.has(pat[p]!)) {
+    for (let k = 1; k <= 4 && w + k <= words.length; k++) {
+      const rest = follow(words, pat, p + 1, w + k, gap, false);
+      if (rest) return rest;
+    }
+    return null;
+  }
+  const max = first ? 0 : gap;
   for (let k = 0; k <= max && w + k < words.length; k++) {
     if (!sameWord(pat[p]!, words[w + k]!.t)) continue;
     const rest = follow(words, pat, p + 1, w + k + 1, gap, false);
@@ -130,4 +138,38 @@ export function blank(sentence: string, spans: Span[]) {
   let out = sentence;
   for (const [a, b] of [...spans].reverse()) out = `${out.slice(0, a)}____${out.slice(b)}`;
   return out;
+}
+
+/** Words that are never part of the preposition in a dependent combination. */
+const NOT_PREP = new Set(['be', 'a', 'an', 'the', 'sb', 'sth', 'someone', 'somebody', 'something']);
+
+/** The preposition(s) of an item: "interested in" (head "interested") → "in"; "accuse somebody of" → "of". */
+export function prepOf(x: { w: string; head?: string }): string {
+  const list = x.w.replace(/…|\.\.\./g, ' ').split(/\s+/).filter(Boolean);
+  if (!x.head) return /\s(somebody|someone|something|sb|sth)\b/.test(x.w) ? list[list.length - 1]! : x.w;
+  const head = x.head.toLowerCase().split(' ');
+  const rest = list.filter((t) => !head.includes(t.toLowerCase()) && !NOT_PREP.has(t.toLowerCase()));
+  return rest.join(' ') || list[list.length - 1]!;
+}
+
+/** Where the gap of an item goes in its example: only the preposition for dependent combinations. */
+export function gapSpan(x: { w: string; ex: string; head?: string }): Span[] | null {
+  const prep = prepOf(x);
+  if (prep === x.w) return findPhrase(x.ex, x.w);
+  const whole = findPhrase(x.ex, x.w, true);
+  // After the head word when the whole combination is not found as such.
+  const from = whole ? whole[0]![0] : x.head ? (findPhrase(x.ex, x.head)?.[0]?.[1] ?? 0) : 0;
+  const found = findPhrase(x.ex.slice(from), prep);
+  return found ? found.map(([a, b]) => [a + from, b + from] as Span) : null;
+}
+
+/** Verbs Spanish speakers give a preposition they do not take. */
+const BARE_VERBS = /^(enter|discuss|marry|reach|answer|phone|call|approach|lack|resemble|attend|contact|obey|follow|tell|ask|leave|influence|survive)$/i;
+
+/** The verb of a "no preposition needed" item (enter, discuss, marry…): its wrong form adds one that the right form drops. */
+export function extraPrep(x: { w: string; wrong?: string; right?: string }): string | null {
+  if (!BARE_VERBS.test(x.w) || !x.wrong || !x.right) return null;
+  const strip = (s: string) => s.replace(/\([^)]*\)/g, ' ').toLowerCase();
+  const prep = strip(x.wrong).match(new RegExp(`\\b${x.w} (to|in|about|with|of|for|at|on)\\b`))?.[1];
+  return prep && !new RegExp(`\\b${x.w} ${prep}\\b`).test(strip(x.right)) ? prep : null;
 }

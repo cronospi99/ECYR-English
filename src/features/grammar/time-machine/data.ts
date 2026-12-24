@@ -168,7 +168,7 @@ export const NO_DOUBLE = 'wxy';
 export const STRESSED_FINAL = [
   'admit', 'commit', 'permit', 'omit', 'submit', 'emit', 'transmit', 'acquit', 'outwit', 'regret', 'forget', 'beget', 'begin',
   'prefer', 'refer', 'confer', 'defer', 'infer', 'transfer', 'deter', 'occur', 'recur', 'incur', 'concur', 'abhor',
-  'control', 'patrol', 'enrol', 'compel', 'expel', 'propel', 'repel', 'excel', 'rebel', 'equip', 'allot', 'upset', 'unzip', 'embed',
+  'control', 'patrol', 'enrol', 'compel', 'expel', 'propel', 'repel', 'excel', 'rebel', 'equip', 'allot', 'upset', 'unzip', 'embed', 'debug', 'unclog',
 ];
 /** -ic verbs add k before -ed / -ing: panic → panicked, picnic → picnicking. */
 export const IC_VERBS = ['panic', 'picnic', 'mimic', 'traffic', 'frolic'];
