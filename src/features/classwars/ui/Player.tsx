@@ -90,7 +90,7 @@ export function PlayScreen() {
 
   if (!client) return <div className="grid h-full place-items-center"><Loading /></div>;
   if (client.phase === 'playing') return <GameView client={client} onExit={() => nav('/classwars')} goal={client.goal || undefined} />;
-  if (client.phase === 'ended') return <Podium results={client.results} myIdx={client.myIdx} onExit={() => nav('/classwars')} exitLabel={t('Leave', 'Salir')} />;
+  if (client.phase === 'ended') return <Podium game={client.game} winnerTeam={client.winnerTeam} results={client.results} myIdx={client.myIdx} onExit={() => nav('/classwars')} exitLabel={t('Leave', 'Salir')} />;
   if (client.phase === 'kicked' || client.phase === 'full') return (
     <div className="grid h-full place-items-center p-4"><Panel className="max-w-[400px] p-6 text-center">
       <div className="text-[44px]"><GameIcon k={client.phase === 'full' ? 'robot' : 'flag'} size={52} className="mx-auto" /></div>

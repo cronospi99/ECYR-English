@@ -3,7 +3,7 @@
 import { BOX_COOLDOWN_MS, FLAG, PED_MS, TEAM_COLORS, TEAM_DARK, TILE, WORLD_H, WORLD_W, clamp, lerp, sideView } from '../game/constants';
 import { onGround } from '../game/kb';
 import { PaintLayer, Stage, pedestal } from './stage';
-import { BLASTER, CHAR_IDS, DIA_OUTCOMES, PIXEL, POWERS, UPGRADES, WEAPONS, PJ_LOOK, blasterTier, isPixelPj, outcomeColor, outcomeLabel } from '../game/defs';
+import { BLASTER, BOX_EFFECTS, CHAR_IDS, DIA_OUTCOMES, PIXEL, POWERS, UPGRADES, WEAPONS, PJ_LOOK, blasterTier, isPixelPj, outcomeColor, outcomeLabel } from '../game/defs';
 import { num, t as tr, tx, type Tx } from '../i18n';
 import type { IconKey } from '../game/icons';
 import { inBush, PROP_INFO, type GameMap, type Prop } from '../game/map';
@@ -911,6 +911,15 @@ export class Renderer {
         }
         case 'box': {
           const mine = !!me && f.idx === me.idx;
+          if (f.out === -2) {
+            // Sky Detention: a tool, no diamonds
+            const e = BOX_EFFECTS[f.eff];
+            this.burst(f.x, f.y - 30, 22, [e?.color ?? '#ffd23f', '#ffffff', '#ffd23f'], P_CONF, 320, 1.0, 10, 380);
+            this.ring(f.x, f.y, 90, e?.color ?? '#ffd23f', 0.45);
+            if (e) this.popup(-1, f.x, f.y - 74, tx(e.title), e.color, 20, 1300, e.ic);
+            if (mine) sfx.box();
+            break;
+          }
           if (f.out < 0) {
             // Color Clash paint bomb
             const col = TEAM_COLORS[byIdx.get(f.idx)?.team ?? 0] ?? '#ffd23f';
@@ -929,7 +938,7 @@ export class Renderer {
           if (f.dia) this.popup(f.idx, 0, 0, `${f.dia > 0 ? '+' : '−'}${num(Math.abs(f.dia))}`, f.dia > 0 ? '#7ef0ff' : '#ff5b5b', mine ? 24 : 17, 1300, 'gem');
           if (mine) {
             if (o.kind === 'cut') { sfx.trap(); this.shake(0.5); }
-            else { sfx.box(); if (f.dia > 0) sfx.gem(Math.min(12, Math.round(Math.sqrt(f.dia)))); if (o.kind === 'mul' || o.v >= 500) this.shake(0.35); }
+            else { sfx.box(); if (f.dia > 0) sfx.gem(Math.min(12, Math.round(Math.sqrt(f.dia)))); if (o.kind === 'mul' || o.v >= 100) this.shake(0.35); }
           } else if (near(f.x, f.y)) sfx.box();
           break;
         }
@@ -968,6 +977,11 @@ export class Renderer {
             this.popup(f.idx, 0, 0, `+${f.gain}`, '#ffe14d', p.me ? 22 : 17, 1200, 'bolt');
             if (Math.random() < 0.6) this.burst(p.x, p.y - 60, 5, ['#ffe14d', '#ffffff'], P_SPARK, 120, 0.5, 5);
           }
+          break;
+        }
+        case 'nokey': {
+          const p = byIdx.get(f.idx);
+          if (p?.me) { this.popup(f.idx, 0, 0, tr('No keys: answer to get more', 'Sin llaves: responde para ganar más'), '#ffd23f', 19, 1500, 'key'); sfx.trap(); }
           break;
         }
         case 'tired': {

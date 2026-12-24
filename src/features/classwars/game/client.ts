@@ -3,13 +3,14 @@
    the host's 10 Hz snapshots. */
 import { Relay, type Envelope, type NetStatus } from '@/lib/relay';
 import {
+  ANSWER_ENERGY, HASTY_MS, wrongPause,
   BASE_SPEED, FLAG, PED_MS, INPUT_MS, INTERP_MS, aimToByte, byteToAim, lerp, lerpAngle, sideView, speedFromFlags, type Game,
 } from './constants';
 import { CHAR_IDS, PIXEL, PIXEL_PJ, POWERS, UPGRADES, WEAPONS, answerGain, freshUps, upsFromArr, type Ups } from './defs';
 import { generateMap, moveCircle, type GameMap } from './map';
 import { paintSpeed, type Ev } from './sim';
 import { kbStep, newBody, standOn, type Body } from './kb';
-import { savedPick, savePick, type Pick } from './questions';
+import { savedPick, savePick, shuffle, type Pick } from './questions';
 import { VisualWorld } from './vis';
 import { decAnswer, type Result } from './host';
 
@@ -20,8 +21,13 @@ export interface RP {
   weapon: number; ammo: number; maxHp: number; borrowed: number; charges: number; name: string; me: boolean; bot: boolean;
   /** Color Clash team (−1 none), Knockback damage % and pixel blaster tier. */
   team: number; pct: number; lvl: number;
+  /** Keys for mystery boxes. */
+  keys: number;
 }
-export interface ServedQ { id: number; q: string; o: string[]; a: number }
+/** A question on the phone. `again`: missed before; `order`: its options were reshuffled for this try. */
+export interface ServedQ { id: number; q: string; o: string[]; a: number; again?: number; order?: number[] }
+/** The correction on screen after a wrong answer: it stays until `until`, even if the screen is closed. */
+export interface Review { q: ServedQ; choice: number; from: number; until: number; hasty: boolean }
 
 type SnapRow = number[];
 interface Snap { t: number; p: Map<number, SnapRow>; r: number }
@@ -53,7 +59,9 @@ export class ClientSession implements RenderSource {
   salt = 0;
   durMs = 0;
   /** Energy everyone started with (the HUD bar's full mark). */
-  startEnergy = 1200;
+  startEnergy = 1500;
+  /** Energy a correct answer gives in this match (before upgrades). */
+  per: number = ANSWER_ENERGY;
   goal = 0;
   game: Game = 'arena';
   teams = 0;
@@ -62,6 +70,8 @@ export class ClientSession implements RenderSource {
   /** The teacher lets each student choose their level + unit. */
   perStudent = false;
   teamCellsEnd: number[] = [];
+  /** Winning team at the end (−1 = draw or no teams). */
+  winnerTeam = -1;
   isPaused = false;
   /** Host time when we received 'start' (0 = we were there from the beginning). */
   joinedAtMs = 0;
@@ -89,6 +99,12 @@ export class ClientSession implements RenderSource {
   /* questions */
   queue: ServedQ[] = [];
   private askedMore = false;
+  review: Review | null = null;
+  /** When the question on screen came up, and wrong answers in a row. */
+  private shownAt = 0;
+  private shownQ: ServedQ | null = null;
+  private misses = 0;
+  private lastHere = 0;
   streak = 0;
   ups: Ups = freshUps();
   /** Local cooldown bookkeeping for the power slot. */
@@ -145,7 +161,7 @@ export class ClientSession implements RenderSource {
       case 'start': this.onStart(d); break;
       case 'roster': this.setRoster(d.r); this.bump(); break;
       case 'qs':
-        for (const [id, q, o, e] of d.items as [number, string, string[], number][]) this.queue.push({ id, q, o, a: decAnswer(e, id, this.salt) });
+        for (const [id, q, o, e] of d.items as [number, string, string[], number][]) if (!this.queue.some((x) => x.id === id)) this.queue.push({ id, q, o, a: decAnswer(e, id, this.salt) });
         this.askedMore = false;
         this.bump();
         break;
@@ -155,6 +171,9 @@ export class ClientSession implements RenderSource {
         this.results = d.res;
         this.winner = d.winner;
         this.teamCellsEnd = d.teams ?? [];
+        this.winnerTeam = d.wt ?? -1;
+        this.quizOpen = false;
+        this.review = null;
         this.phase = 'ended';
         this.bump();
         break;
@@ -165,7 +184,7 @@ export class ClientSession implements RenderSource {
     for (const [idx, peer, name, char, guest, bot, team] of r as [number, string, string, number, number, number, number?][]) this.roster.set(idx, { idx, peer, name, char, guest: !!guest, bot: !!bot, team: team ?? -1 });
   }
 
-  private onStart(d: { seed: number; game?: Game; teams?: number; portals?: number; en0?: number; salt: number; dur: number; goal: number; roster: (string | number)[][]; you: number; full: { t: number; boxes: number[][]; gems: number[][]; zones: number[][]; ups: number[][]; streaks: number[]; cds: number[]; paint?: number[] | null; ts?: number[] }; paused: boolean }) {
+  private onStart(d: { seed: number; game?: Game; teams?: number; portals?: number; en0?: number; per?: number; salt: number; dur: number; goal: number; roster: (string | number)[][]; you: number; full: { t: number; boxes: number[][]; gems: number[][]; zones: number[][]; ups: number[][]; streaks: number[]; cds: number[]; paint?: number[] | null; ts?: number[] }; paused: boolean }) {
     const game = d.game ?? 'arena';
     if (!this.map || this.map.seed !== d.seed || this.map.kind !== game || (game !== 'kb' && this.map.burrows.length !== (d.portals ?? 7))) {
       this.map = generateMap(d.seed, d.portals ?? 7, game);
@@ -175,6 +194,7 @@ export class ClientSession implements RenderSource {
     this.teams = d.teams ?? 0;
     this.salt = d.salt;
     if (d.en0) this.startEnergy = d.en0;
+    if (d.per) this.per = d.per;
     this.joinedAtMs = d.full.t;
     this.durMs = d.dur;
     this.goal = d.goal;
@@ -193,6 +213,8 @@ export class ClientSession implements RenderSource {
     this.me.fv = -1; // adopt the host position from the first snapshot
     this.lastSnapLocal = performance.now();
     this.phase = 'playing';
+    // back after a cut while answering: the host dropped our study bubble, ask for it again
+    if (this.quizOpen) this.relay.send({ k: 'qz', on: 1 }, 'host');
     this.bump();
   }
 
@@ -267,6 +289,11 @@ export class ClientSession implements RenderSource {
     if (this.phase !== 'playing' || !this.map) return;
     const row = this.myRow();
     const flags = row ? row[7] : FLAG.alive;
+    if (flags & FLAG.away && performance.now() - this.lastHere > 1500) {
+      // the host thinks we left (an old connection closed late): tell it we are still here
+      this.lastHere = performance.now();
+      this.relay.send({ k: 'here', on: this.quizOpen ? 1 : 0 }, 'host');
+    }
     const alive = !!(flags & FLAG.alive);
     if (alive && !this.isPaused && this.me.fv !== -1 && sideView(this.game)) {
       // Side view: walk left/right, jump (double jump in the air), down drops through ledges (not in
@@ -372,13 +399,25 @@ export class ClientSession implements RenderSource {
     this.bump();
   }
 
+  /** The quiz screen calls this when a question appears (to tell reading from guessing). */
+  showing(q: ServedQ) { if (this.shownQ !== q) { this.shownQ = q; this.shownAt = performance.now(); } }
+
   answer(q: ServedQ, choice: number): { ok: boolean; gain: number } {
+    const now = performance.now();
+    if (this.review && now < this.review.until) return { ok: false, gain: 0 };
     const ok = choice === q.a;
     const row = this.myRow();
-    const gain = ok ? answerGain(this.ups, this.streak, !!(row && row[7] & FLAG.genius)) : 0;
-    this.relay.send({ k: 'ans', q: q.id, c: choice }, 'host');
+    const gain = ok ? answerGain(this.ups, this.streak, !!(row && row[7] & FLAG.genius), this.per) : 0;
+    this.relay.send({ k: 'ans', q: q.id, c: q.order ? q.order[choice] : choice }, 'host');
     this.queue = this.queue.filter((x) => x !== q);
-    if (ok) this.streak++; else this.streak = 0;
+    if (ok) { this.streak++; this.misses = 0; this.review = null; }
+    else {
+      this.streak = 0;
+      const pause = wrongPause(now - this.shownAt, ++this.misses);
+      this.review = { q, choice, from: now, until: now + pause, hasty: pause === HASTY_MS };
+      // it comes back a few questions later, with its options in another order
+      if ((q.again ?? 0) < 2) this.queue.splice(Math.min(3, this.queue.length), 0, reshuffled(q));
+    }
     this.bump();
     return { ok, gain };
   }
@@ -413,7 +452,7 @@ export class ClientSession implements RenderSource {
         y: me ? this.me.y : tp ? rb[2] : lerp(ra[2], rb[2], t),
         aim: me ? this.input.aim : lerpAngle(byteToAim(ra[3]), byteToAim(rb[3]), t),
         hp: live[4], sh: live[5], dia: live[6], en: live[14] ?? 0, flags: live[7], look: live[8], weapon: live[9], ammo: live[10], maxHp: live[11], borrowed: live[12], charges: live[13],
-        name: r?.name ?? '?', me, bot: !!r?.bot, team: live[15] ?? -1, pct: live[16] ?? 0, lvl: live[18] ?? 0,
+        name: r?.name ?? '?', me, bot: !!r?.bot, team: live[15] ?? -1, pct: live[16] ?? 0, lvl: live[18] ?? 0, keys: live[19] ?? 0,
       });
     }
     return out;
@@ -427,6 +466,12 @@ export class ClientSession implements RenderSource {
       .map((r) => ({ idx: r[0], name: this.roster.get(r[0])?.name ?? '?', char: r[8], dia: r[6], alive: !!(r[7] & FLAG.alive), bot: !!this.roster.get(r[0])?.bot, kos: 0, team: r[15] ?? -1 }))
       .sort((x, y) => y.dia - x.dia);
   }
+}
+
+/** The same question for another try: options in a new order (`order` maps back to the host's). */
+function reshuffled(q: ServedQ): ServedQ {
+  const order = shuffle(q.o.map((_, i) => i));
+  return { id: q.id, q: q.q, o: order.map((i) => q.o[i]), a: order.indexOf(q.a), again: (q.again ?? 0) + 1, order: order.map((i) => (q.order ? q.order[i] : i)) };
 }
 
 function powerCd(ci: number) { return POWERS[CHAR_IDS[ci]]?.cd ?? 12; }

@@ -3,7 +3,7 @@
    one broadcast snapshot every 100 ms (+ urgent events), question batches on demand. */
 import { Relay, type Envelope } from '@/lib/relay';
 import { awardGamePoints, type Award } from '@/features/cards/api';
-import { SNAP_EVERY, TICK_MS, byteToAim, BASE_SPEED, boxCount, lerp, portalCount, sideView, type Game } from './constants';
+import { ANSWER_ENERGY, SNAP_EVERY, TICK_MS, byteToAim, BASE_SPEED, boxCount, lerp, portalCount, sideView, type Game } from './constants';
 import type { RenderSource, RP } from './client';
 import { CHAR_IDS, UPGRADES } from './defs';
 import { Sim, type Ev, type SimPlayer } from './sim';
@@ -18,6 +18,8 @@ export interface HostConfig {
   durationMin: number;
   /** Energy every player starts with. */
   startEnergy: number;
+  /** Energy every correct answer gives (before upgrades). */
+  answerEnergy?: number;
   goal: number;
   maxPlayers: number;
   questions: Q[];
@@ -141,6 +143,10 @@ export class HostSession {
     }
     if (!d || typeof d !== 'object') return;
     const peer = env.f;
+    // Any message proves the player is here (a late "left" notice from an old connection may have
+    // arrived after they came back).
+    const here = this.player(peer);
+    if (here && !here.connected && d.k !== 'hello') { here.connected = true; this.bump(); }
     switch (d.k) {
       case 'hello': {
         const name = String(d.name ?? '').trim().slice(0, 24) || 'Jugador';
@@ -181,6 +187,7 @@ export class HostSession {
         break;
       }
       case 'in': this.onInput(peer, d); break;
+      case 'here':
       case 'qz': { const p = this.player(peer); if (p && this.sim) this.sim.setQuiz(p, !!d.on); break; }
       case 'more': { const p = this.player(peer); if (p) this.sendQuestions(peer, p.idx); break; }
       case 'ans': {
@@ -189,9 +196,11 @@ export class HostSession {
         const bag = this.qBags.get(p.idx);
         const qid = Number(d.q) | 0;
         if (!bag || !bag.served.has(qid)) return;
-        bag.served.delete(qid);
         const q = bag.qs[qid];
-        if (q) this.sim.answer(p, Number(d.c) === q.a);
+        const ok = !!q && Number(d.c) === q.a;
+        if (!q || !this.sim.answer(p, ok)) return;
+        // a missed question stays open: the player gets it again a few questions later
+        if (ok) bag.served.delete(qid);
         break;
       }
       case 'wb': {
@@ -227,7 +236,7 @@ export class HostSession {
       // Side view: the phone runs its own physics (falls and launches are fast); only reject teleports.
       const elapsed = Math.min(1200, sim.now - p.lastAcceptT);
       if (Math.hypot(d.x - p.x, d.y - p.y) > 3000 * (elapsed / 1000) + 160) { sim.teleport(p, p.x, p.y, 'fix'); return; }
-      p.tx = d.x; p.ty = d.y; p.hasT = true; p.lastAcceptT = sim.now;
+      p.tx = d.x; p.ty = d.y; p.hasT = true; p.lastAcceptT = sim.now; p.ghost = null;
       return;
     }
     if (sim.speedMul(p) === 0) return;
@@ -267,7 +276,7 @@ export class HostSession {
     if (!qs.length) return;
     let bag = this.qBags.get(idx);
     if (!bag || bag.qs !== qs) { bag = { qs, order: shuffle(qs.map((_, i) => i)), pos: 0, served: new Set() }; this.qBags.set(idx, bag); }
-    if (bag.served.size > 24) bag.served.clear();
+    for (const old of bag.served) { if (bag.served.size <= 40) break; bag.served.delete(old); }
     const items: (string | number | string[])[][] = [];
     for (let i = 0; i < BATCH; i++) {
       if (bag.pos >= bag.order.length) { bag.order = shuffle(bag.order); bag.pos = 0; }
@@ -288,7 +297,7 @@ export class HostSession {
     if (!this.sim) return;
     const idx = this.peerIdx.get(peer) ?? -1;
     this.relay.send({
-      k: 'start', seed: this.seed, game: this.sim.game, teams: this.sim.teams, portals: this.sim.map.burrows.length, en0: this.cfg.startEnergy, salt: this.salt, dur: this.cfg.durationMin * 60000, goal: this.cfg.goal, roster: this.roster(), you: idx,
+      k: 'start', seed: this.seed, game: this.sim.game, teams: this.sim.teams, portals: this.sim.map.burrows.length, en0: this.cfg.startEnergy, per: this.sim.per, salt: this.salt, dur: this.cfg.durationMin * 60000, goal: this.cfg.goal, roster: this.roster(), you: idx,
       full: this.sim.full(), paused: this.phase === 'paused',
     }, peer);
     if (idx >= 0) {
@@ -304,7 +313,7 @@ export class HostSession {
     const people = this.lobby.size + this.cfg.bots;
     const game = this.cfg.game ?? 'arena';
     const sim = new Sim(this.seed, {
-      durationMs: this.cfg.durationMin * 60000, goal: game === 'arena' ? this.cfg.goal : 0, portals: portalCount(people), startEnergy: this.cfg.startEnergy,
+      durationMs: this.cfg.durationMin * 60000, goal: game === 'arena' ? this.cfg.goal : 0, portals: portalCount(people), startEnergy: this.cfg.startEnergy, answerEnergy: this.cfg.answerEnergy ?? ANSWER_ENERGY,
       game, teams: this.cfg.teams, botLevel: this.cfg.botLevel,
     });
     this.sim = sim;
@@ -386,7 +395,7 @@ export class HostSession {
     this.stopTick?.();
     this.stopTick = null;
     // Color Clash: the winning team first, then by paint points.
-    const teamRank = (t: number) => (sim.teams ? [...sim.teamCells].sort((a, b) => b - a).indexOf(sim.teamCells[t]) : 0);
+    const teamRank = (t: number) => (!sim.teams || t === sim.winnerTeam ? 0 : (sim.winnerTeam < 0 ? 0 : 1) + sim.teamCells.filter((c) => c > sim.teamCells[t]).length);
     const ranked = [...sim.players].sort((a, b) => teamRank(a.team) - teamRank(b.team) || b.dia - a.dia || b.correct - a.correct || b.kos - a.kos);
     this.winner = sim.winner >= 0 ? sim.winner : ranked[0]?.idx ?? -1;
     const placeBonus = [10, 7, 5];
@@ -398,7 +407,7 @@ export class HostSession {
         boxes: p.boxes, streak: p.bestStreak, place: i + 1, points: p.bot ? 0 : points + (sim.teams && teamRank(p.team) === 0 ? 3 : 0), bot: p.bot, guest: p.guest, peer: p.peer, team: p.team,
       };
     });
-    this.relay.send({ k: 'end', res: this.results, winner: this.winner, teams: sim.teamCells });
+    this.relay.send({ k: 'end', res: this.results, winner: this.winner, teams: sim.teamCells, wt: sim.winnerTeam });
     this.bump();
     void this.saveAwards();
   }
@@ -444,7 +453,7 @@ export function hostSource(h: HostSession): RenderSource {
         out.push({
           idx: p.idx, x: lerp(p.px, p.x, a), y: lerp(p.py, p.y, a), aim: p.aim, hp: Math.ceil(p.hp), sh: Math.ceil(p.sh), dia: p.dia, en: Math.ceil(p.en), flags: sim.flags(p),
           look: sim.lookChar(p), weapon: p.weapon, ammo: p.ammo, maxHp: sim.maxHp(p), borrowed: p.borrowed, charges: p.bCharges, name: p.name, me: false, bot: p.bot,
-          team: p.team, pct: Math.round(p.pct), lvl: p.lvl,
+          team: p.team, pct: Math.round(p.pct), lvl: p.lvl, keys: p.keys,
         });
       }
       return out;

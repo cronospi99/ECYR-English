@@ -8,6 +8,36 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — CLASS WARS: REGLAS JUSTAS Y ENERGÍA QUE SE GANA RESPONDIENDO
+======================================================================
+
+Sin pasos en Supabase.
+
+  • Energía: solo se gana respondiendo bien. Cada acierto da 1.500 y el
+    docente lo cambia al crear la partida (de 500 a 5.000). Cada paso
+    gasta 10 y los disparos gastan más, así que correr sin parar agota un
+    acierto en unos 20 segundos.
+  • Llaves: cada caja sorpresa pide una llave. Se empieza con 3 y cada
+    acierto da 2 (máximo 8). Ninguna caja suma ni quita más de 150
+    diamantes (la mejora «Diamantes por caja» sube ese tope).
+  • Adivinar ya no conviene: al fallar se ve la respuesta correcta 3
+    segundos (7 si se tocó sin leer o van tres fallos seguidos) y la
+    pregunta vuelve a salir más tarde con las opciones en otro orden.
+  • Carrera: cada acierto suma 50 diamantes y las cajas y los noqueos solo
+    cubren la mitad de la meta. Nadie gana sin responder.
+  • Knockback ahora se llama Sky Detention: 100 puntos por cada rival que
+    sacas y 50 por cada acierto. Que te saquen no quita puntos. Sus cajas
+    dan herramientas, no diamantes.
+  • Color Clash ahora se llama Splash Recess: si los equipos quedan
+    empatados hay 30 segundos extra; si siguen igual, gana el que tenga
+    más respuestas correctas, y si no, se anuncia empate.
+  • Arreglado: un empate se anunciaba como victoria; quien se reconectaba
+    mientras respondía perdía el escudo; un celular bloqueado se quedaba
+    quieto en el aire al recibir un golpe.
+  • Prueba nueva con partidas simuladas: npm run test:classwars.
+
+
+======================================================================
 DICIEMBRE 2026 — TUTORIALES: RITMO MÁS ÁGIL Y AVA MÁS DINÁMICA
 ======================================================================
 
