@@ -11,7 +11,7 @@ import type { Worksheet } from '@/lib/worksheet';
 import { cn } from '@/lib/cn';
 import { AppIcon } from '@/components/icons';
 import { GENRE_ES } from './labels';
-import { grammarSection, prettyQuote, UnitTagLine, type TextTag } from './UnitTag';
+import { bareQuote, grammarSection, prettyQuote, UnitTagLine, type TextTag } from './UnitTag';
 
 export const minutes = (words: number) => Math.max(1, Math.round(words / 130));
 
@@ -34,7 +34,7 @@ export function readingSheet(r: LibReading, tag?: TextTag): Worksheet {
 /** The full reader: glossed text with read-aloud, glossary, questions and the PDF worksheet. */
 export function Reader({ r, tag, onBack, backLabel = 'Library' }: { r: LibReading; tag?: TextTag; onBack: () => void; backLabel?: string }) {
   const [grammar, setGrammar] = useState(false);
-  const paragraphs = useMemo(() => (grammar && tag ? r.paragraphs.map((p) => markQuotes(p, tag.ev)) : r.paragraphs), [r, tag, grammar]);
+  const paragraphs = useMemo(() => (grammar && tag ? r.paragraphs.map((p) => markQuotes(p, tag.ev.map(bareQuote))) : r.paragraphs), [r, tag, grammar]);
   const [reading, setReading] = useState<number | null>(null);
   const [gloss, setGloss] = useState<string | null>(null);
   const completeReading = useProgress((s) => s.completeReading);

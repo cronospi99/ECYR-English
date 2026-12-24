@@ -26,7 +26,7 @@ const expand = (s) => {
   for (let i = 0; i < 3; i++) s = s.replace(/\{([A-Z_]+)\}/g, (x, k) => MACROS[k] ?? x);
   return new RegExp(s, 'gi');
 };
-const COMPILED = Object.fromEntries(Object.entries(DETECTORS).map(([k, list]) => [k, list.map((d) => ({ ...d, re: d.list.map(expand) }))]));
+export const COMPILED = Object.fromEntries(Object.entries(DETECTORS).map(([k, list]) => [k, list.map((d) => ({ ...d, re: d.list.map(expand) }))]));
 // Structures that turn up in every text prove little: they only win when nothing else does.
 const GENERIC = { 'C2-1:0': 0.3, 'C1-3:0': 0, 'C1-10:0': 0.75, 'C1-7:0': 0.6, 'A1-3:2': 0.55, 'A1-1:0': 0.85, 'B2-3:0': 0.8 };
 const weight = (key, i) => GENERIC[`${key}:${i}`] ?? 1;
@@ -48,7 +48,7 @@ function sentences(chunk) {
 }
 
 /** Non-overlapping matches of one point over the text, as [chunk, start, end, core]. */
-function matches(point, chunks) {
+export function matches(point, chunks) {
   const out = [];
   chunks.forEach((chunk, c) => {
     const s = straight(chunk);
@@ -60,13 +60,19 @@ function matches(point, chunks) {
         const lead = m[0].length - m[0].replace(/^[\s.!?;:,"]+/, '').length;
         const a = m.index + lead;
         const b = m.index + m[0].length;
-        if (b > a && !skipped.some(([x, y]) => a >= x && a < y) && !spans.some(([x, y]) => a < y && b > x)) spans.push([a, b, k === 0]);
+        if (b > a && !point.reject?.test(chunk.slice(a, b)) && !skipped.some(([x, y]) => a >= x && a < y) && !spans.some(([x, y]) => a < y && b > x)) spans.push([a, b, k === 0]);
       }
     });
     spans.sort((x, y) => x[0] - y[0]);
     for (const [a, b, core] of spans) out.push([c, a, b, core]);
   });
-  return point.flags.includes('c') && !out.some((m) => m[3]) ? [] : out;
+  const core = out.filter((m) => m[3]);
+  if (point.flags.includes('c') && !core.length) return [];
+  if (point.flags.includes('d') && core.length < 2) {
+    const sentenceOf = ([c, a]) => `${c}:${sentences(chunks[c]).findIndex(([, y]) => a < y)}`;
+    if (!core.length || !out.some((m) => !m[3] && sentenceOf(m) === sentenceOf(core[0]))) return [];
+  }
+  return out;
 }
 
 /** The whole sentence(s) around a match; a very long one is cut at its commas. */
@@ -88,15 +94,25 @@ function quote(chunk, a, b) {
 
 const bare = (q) => straight(q).toLowerCase().replace(/[^a-z0-9 ]+/g, '').trim();
 
+const wordsOf = (s) => straight(s).toLowerCase().match(/[a-z0-9']+/g) ?? [];
+/** "Boarding is at three forty." / "Gate twelve at three forty.": the same use said twice. */
+function echoes(x, q, hit, next) {
+  if (wordsOf(hit).length < 2 || !next || x.hit !== bare(hit) || x.next !== next) return false;
+  const [a, b] = [new Set(wordsOf(x.q)), new Set(wordsOf(q))];
+  return [...a].filter((w) => b.has(w)).length >= 0.6 * Math.min(a.size, b.size);
+}
+
 /** The different sentences that hold the matches (an echo of a sentence does not count again). */
-function places(found, chunks) {
+export function places(found, chunks) {
   const seen = [];
   for (const [c, a, b, core] of found) {
     const q = quote(chunks[c], a, b);
     const n = bare(q);
-    const same = seen.find((x) => x.n === n || x.n.includes(n) || (n.includes(x.n) && x.n.length > 12));
+    const hit = chunks[c].slice(a, b);
+    const next = /^\s*([A-Za-z0-9']+)/.exec(chunks[c].slice(b))?.[1].toLowerCase() ?? ''; // "at three| forty"
+    const same = seen.find((x) => x.n === n || x.n.includes(n) || (n.includes(x.n) && x.n.length > 12) || echoes(x, q, hit, next));
     if (same) same.core ||= core;
-    else seen.push({ q, n, core, at: seen.length });
+    else seen.push({ q, n, core, hit: bare(hit), next, at: seen.length });
   }
   return seen;
 }
@@ -185,44 +201,28 @@ export function analyse(texts) {
   return mu;
 }
 
+/**
+ * A review entry: "12:0,1|fragment|fragment" (unit points, quotes widened to their sentence), or
+ * { "unit": "C1-12", "point": 0 | [1, 0], "ev": [...] } / { "unit"?, "own": "label", "ev": [...], "single"? }
+ * with quotes used exactly as written.
+ */
 function parseReview(value) {
-  // A "/…/" pattern may hold "|", so the value is cut only outside patterns.
-  const [head, ...ev] = value.split(/\|(?=(?:[^/]*\/[^/]*\/)*[^/]*$)/);
-  const own = head.includes('own=') ? head.slice(head.indexOf('own=') + 4).trim() : '';
-  const n = head.startsWith('own=') ? null : Number(head.split(':')[0]);
-  return { n, grammar: own ? [] : head.split(':')[1].split(',').map(Number), own, ev };
+  if (typeof value === 'object') {
+    const n = value.unit ? Number(value.unit.split('-')[1]) : null;
+    return { n, grammar: value.own ? [] : [value.point].flat(), own: value.own ?? '', ev: value.ev ?? [], single: value.single, literal: true };
+  }
+  const [head, ...ev] = value.split('|');
+  if (head.includes('own=')) throw new Error(`own grammar entries are objects with literal quotes: ${value}`);
+  return { n: Number(head.split(':')[0]), grammar: head.split(':')[1].split(',').map(Number), own: '', ev, literal: false };
 }
 
-/** A quote of the review file, widened to the whole sentence it comes from. */
+/** A fragment of a string review entry, widened to the whole sentence it comes from. */
 function widen(t, fragment) {
   for (const chunk of t.chunks) {
     const at = straight(chunk).indexOf(straight(fragment));
     if (at >= 0) return quote(chunk, at, at + fragment.length);
   }
   throw new Error(`${t.id}: quote not in the text: ${fragment}`);
-}
-
-/** The first sentences that match a pattern written "/…/" in the review file. */
-function byPattern(t, source) {
-  const re = new RegExp(source, 'i');
-  const out = [];
-  for (const chunk of t.chunks)
-    for (const [x, y] of sentences(chunk)) {
-      const m = re.exec(straight(chunk.slice(x, y)));
-      if (m) out.push(quote(chunk, x + m.index, x + m.index + m[0].length));
-    }
-  if (!out.length) console.error(`${t.id}: no sentence matches /${source}/`);
-  return out.slice(0, 3);
-}
-
-/** Quotes for a `focus` that names a structure of another level. */
-function ownQuotes(t) {
-  const found = [];
-  for (const [key, list] of Object.entries(COMPILED))
-    for (const [i, p] of list.entries())
-      if (focusParts(t.focus).some((f) => p.focus.test(f)) && weight(key, i) > 0.5) found.push(...matches(p, t.chunks));
-  found.sort((x, y) => x[0] - y[0] || x[1] - y[1]);
-  return evidence(places(found, t.chunks));
 }
 
 export function classify() {
@@ -239,16 +239,17 @@ export function classify() {
     return t.cands.filter((c) => c.hits >= 0.75 * top).sort((a, b) => load(t, a) - load(t, b) || b.hits - a.hits)[0];
   };
 
-  const assign = (t, key, grammar, { ev = [], own = '', how = 'auto' } = {}) => {
+  const assign = (t, key, grammar, { ev = [], own = '', how = 'auto', literal = false, single = false } = {}) => {
     const cand = t.cands.find((c) => c.key === key);
     const list = [...new Set(grammar)];
     if (how === 'auto' && list.length) for (const x of cand.best) if (list.length < 3 && !list.includes(x.i) && x.c >= x.need && weight(key, x.i) > 0.6) list.push(x.i);
-    let quotes = ev.length ? [...new Set(ev.flatMap((q) => (q.length > 2 && q.startsWith('/') ? byPattern(t, q.slice(1, -1)) : [widen(t, q)])))] : list.length ? evidence(t.points[key][list[0]].where) : ownQuotes(t);
+    // Own grammar is only ever quoted by hand: without a review entry its quotes are pending.
+    let quotes = ev.length ? (literal ? ev : [...new Set(ev.map((q) => widen(t, q)))]) : list.length ? evidence(t.points[key][list[0]].where) : [];
     // Nothing to go on: the sentence closest to the unit's topic, to be reviewed by hand.
-    const blind = !quotes.length;
+    const blind = list.length > 0 && !quotes.length;
     if (blind) quotes = [topicQuote(key, t.chunks)];
     const label = list.length ? '' : own || t.focus || '';
-    tags[t.id] = { unit: key, grammar: list.slice(0, 3), ...(list.length ? {} : { own: label }), ev: quotes.slice(0, 3) };
+    tags[t.id] = { unit: key, grammar: list.slice(0, 3), ...(list.length ? {} : { own: label, ...(single ? { single: true } : {}) }), ev: quotes.slice(0, 3) };
     t.how = how;
     t.low = how === 'auto' && (!list.length || blind || cand.pts[list[0]].c <= cand.pts[list[0]].need);
     count[`${t.kind}:${key}`] = (count[`${t.kind}:${key}`] ?? 0) + 1;
@@ -262,8 +263,8 @@ export function classify() {
       continue;
     }
     const r = review[t.id] ? parseReview(review[t.id]) : null;
-    if (r && r.n != null) assign(t, `${t.level}-${r.n}`, r.grammar, { ev: r.ev, own: r.own, how: 'review' });
-    else if (r) assign(t, t.fileUnit != null ? `${t.level}-${t.fileUnit}` : byTopic(t).key, [], { ev: r.ev, own: r.own, how: 'review' });
+    if (r && r.n != null) assign(t, `${t.level}-${r.n}`, r.grammar, { ...r, how: 'review' });
+    else if (r) assign(t, t.fileUnit != null ? `${t.level}-${t.fileUnit}` : byTopic(t).key, [], { ...r, how: 'review' });
     else if (t.fileUnit != null) {
       // Written for that unit: only the grammar point is to be found.
       const key = `${t.level}-${t.fileUnit}`;

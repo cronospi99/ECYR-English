@@ -15,7 +15,7 @@ import type { Worksheet } from '@/lib/worksheet';
 import { cn } from '@/lib/cn';
 import { ink } from '@/lib/color';
 import { KIND_ES } from './labels';
-import { grammarSection, prettyQuote, UnitTagLine, type TextTag } from './UnitTag';
+import { bareQuote, grammarSection, prettyQuote, UnitTagLine, type TextTag } from './UnitTag';
 
 const SPEAKER_COLORS = ['var(--blue)', 'var(--orange)', 'var(--purple)', 'var(--green)'];
 
@@ -143,7 +143,7 @@ export function TrackPlayer({ t, tag, onBack, backLabel }: { t: LibTrack; tag?: 
                       {t.speakers[l.s]?.name}
                     </span>
                     <span className="flex-1 text-[15px] leading-snug">
-                      <Highlighted text={l.text} quotes={grammar ? (tag?.ev ?? []) : []} />
+                      <Highlighted text={l.text} quotes={grammar ? (tag?.ev.map(bareQuote) ?? []) : []} />
                     </span>
                   </button>
                 );

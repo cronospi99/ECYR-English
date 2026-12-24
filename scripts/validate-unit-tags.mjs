@@ -6,6 +6,7 @@
  * points that have no reading or no audio yet.
  */
 import fs from 'node:fs';
+import { quoteProblems } from './lib/quotes.mjs';
 import { goldScore } from './lib/gold.mjs';
 import { staleIndexFiles } from './build-practice-index.mjs';
 import { LEVELS, books, loadTexts, inlineTag, readJson, unitOf } from './lib/unit-data.mjs';
@@ -16,6 +17,7 @@ const errors = [];
 const ids = new Set();
 const cover = {}; // "A2-12:0" -> { reading, listening }
 let own_ = 0;
+const pending = []; // own grammar still without hand-picked quotes
 const perLevel = {};
 let inline = 0;
 
@@ -43,9 +45,11 @@ for (const t of texts) {
   } else if (!Array.isArray(g.grammar) || g.grammar.length > 3) fail('grammar needs at most 3 points');
   else if (g.grammar.some((i) => !Number.isInteger(i) || !unit.grammar[i]) || new Set(g.grammar).size !== g.grammar.length) fail(`bad grammar index ${g.grammar}`);
   const ev = g.ev ?? [];
-  // A text may carry no evidence of its own; in unit-tags.json there is always at least one quote.
-  if ((!own && !ev.length) || ev.length > 3) fail('evidence needs 1 to 3 quotes');
-  for (const q of ev) if (!t.chunks.some((c) => c.includes(q))) fail(`quote not in the text: ${q}`);
+  // A text may carry no evidence of its own; a tag of unit-tags.json always quotes the text.
+  if (Array.isArray(g.grammar) && (!own || ev.length)) {
+    if (!g.grammar.length && !ev.length) pending.push(t.id);
+    else for (const problem of quoteProblems(t.chunks, ev, { own: !g.grammar.length, single: g.single })) fail(problem);
+  }
   const level = (perLevel[t.level] ??= { point: 0, own: 0 });
   level[g.grammar.length ? 'point' : 'own']++;
   if (!g.grammar.length) own_++;
@@ -59,6 +63,8 @@ const byId = Object.fromEntries(texts.map((t) => [t.id, inlineTag(t) ?? tags[t.i
 const score = goldScore(gold, (id) => byId[id]);
 console.log(`Audited sample: ${score.pct.toFixed(1)} % of ${score.n} texts with the right main point`);
 if (score.pct < 95) errors.push(`audited sample below 95 %:\n${score.wrong.join('\n')}`);
+
+if (pending.length) errors.unshift(`${pending.length} texts with their own grammar are waiting for hand-picked quotes: ${pending.slice(0, 8).join(', ')}…`);
 
 const gaps = [];
 let points = 0;

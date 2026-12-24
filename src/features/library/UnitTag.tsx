@@ -27,6 +27,9 @@ export function textTag(x: { level: CefrLevel; unit: number; grammar: number[]; 
 
 export const tagTitle = (t: TextTag) => `Unit ${t.unit} · ${t.points[0] ?? t.unitTitle}`;
 
+/** The quote as it stands in the text (without the "…" of a cut one). */
+export const bareQuote = (q: string) => q.replace(/^…\s*|\s*…$/g, '');
+
 /** A quote that starts or stops inside a sentence is shown with "…". */
 export const prettyQuote = (q: string) => `${/^[a-z]/.test(q) ? '…' : ''}${q}${/[.!?…'"”’)]$/.test(q) ? '' : '…'}`;
 
