@@ -27,8 +27,8 @@ Sin pasos en Supabase. Las preguntas, los textos y los audios no cambian.
   • El tablero completo cabe en cualquier pantalla. En el celular vertical
     antes se cortaba una columna y el título quedaba tapado.
   • Más fluido: descarga unos 5 MB menos, prepara todo antes de empezar
-    (ya no hay tirones cuando sale algo nuevo) y dibujar cada cuadro
-    cuesta cerca de una cuarta parte menos que antes.
+    (ya no hay tirones cuando sale algo nuevo) y cada cuadro dibuja 195
+    objetos en vez de 626, con un 30 % menos de geometría.
   • Las miniaturas para elegir escenario son fotos reales del juego.
   • Pruebas automáticas nuevas (e2e/defenders.spec.ts): ganar, perder, Book
     Blitz, Boss Exam y un combate largo en los cinco escenarios.
