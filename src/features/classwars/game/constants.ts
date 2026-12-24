@@ -3,13 +3,13 @@
 export const WORLD_W = 3200;
 export const WORLD_H = 2400;
 
-/** Game modes: the lawn arena (classic / race), team paint and the side-view knockback stage. */
-export type Game = 'arena' | 'paint' | 'kb';
-export const GAMES: readonly Game[] = ['arena', 'paint', 'kb'];
+/** Game modes: the lawn arena (classic / race), team paint, the side-view knockback stage and the tower. */
+export type Game = 'arena' | 'paint' | 'kb' | 'climb';
+export const GAMES: readonly Game[] = ['arena', 'paint', 'kb', 'climb'];
 /** What the side-view modes are called on screen (their code names stay paint / kb). */
-export const GAME_NAMES = { paint: ['Splash Recess', 'Splash Recess'], kb: ['Sky Detention', 'Sky Detention'] } as const;
-/** Both newer modes are side-view platformers (left / right + jump). */
-export const sideView = (g: Game | string) => g === 'kb' || g === 'paint';
+export const GAME_NAMES = { paint: ['Splash Recess', 'Splash Recess'], kb: ['Sky Detention', 'Sky Detention'], climb: ['Top of the Class', 'Top of the Class'] } as const;
+/** These modes are side-view platformers (left / right + jump). */
+export const sideView = (g: Game | string) => g === 'kb' || g === 'paint' || g === 'climb';
 /** Color Clash block size (the level is a grid of blocks you paint by standing on them). */
 export const TILE = 48;
 /** Extra air jumps a Color Clash player can stack from boxes. */
@@ -96,10 +96,27 @@ export const BOX_CAP = 150;
    together can only cover half of it, so nobody wins without answering. */
 export const RACE_ANSWER = 50;
 export const RACE_LOOT = 0.5;
+/** The goal is walked in this many stations: once you reach one you never fall behind it. */
+export const RACE_STATIONS = 4;
+/** Final bell in the Classic: diamonds every right answer adds. */
+export const BELL_DIA = 25;
+/** When the first one arrives, everybody else has this long to finish. */
+export const RACE_LAST_MS = 60000;
 
 /* Knockback score: launching a rival, and half as much for every correct answer. */
 export const KB_LAUNCH = 100;
 export const KB_ANSWER = 50;
+/** From this score on, whoever leads is "wanted": launching them pays this many times more. */
+export const WANTED_FROM = 200;
+export const WANTED_X = 2;
+
+/* Splash Recess: classrooms (blocks of the level) lock for the team that paints them whole, and
+   every few right answers in a row empty a paint bucket around you. */
+export const ROOM_COLS = 11;
+export const ROOM_ROWS = 8;
+export const ROOM_LOCK_MS = 20000;
+export const ROOM_REST_MS = 25000;
+export const BUCKET_STREAK = 3;
 
 /** Extra time when the leading teams are level at the end (Color Clash). */
 export const OVERTIME_MS = 30000;

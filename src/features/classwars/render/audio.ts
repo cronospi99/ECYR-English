@@ -177,6 +177,9 @@ export const sfx = {
     }
     return false;
   },
+  /** School bell: a moment of the day starts. */
+  bell() { if (throttle('bell', 900)) for (let i = 0; i < 9; i++) { tone(1320, 0.09, 'triangle', 0.09, 1300, i * 0.075, { verb: 0.25 }); tone(1760, 0.07, 'sine', 0.045, 1740, i * 0.075 + 0.02); } },
+  boing() { if (throttle('boing', 80)) tone(190, 0.26, 'sine', 0.2, 620); },
   whistle() { tone(2400, 0.35, 'sine', 0.12, 2600); tone(2600, 0.22, 'sine', 0.08, 2400, 0.1); },
   laser() { tone(1800, 0.32, 'sawtooth', 0.07, 300, 0, { verb: 0.3 }); },
   status() { if (throttle('status', 100)) tone(700, 0.18, 'triangle', 0.08, 350); },

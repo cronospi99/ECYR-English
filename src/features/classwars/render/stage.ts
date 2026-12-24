@@ -8,6 +8,7 @@ import { INK, propSprite } from './sprites';
 import { SMART, floor } from '@/features/smartart/pieces';
 import { storey, type Storey } from '@/features/smartart/rooms';
 import type { PropKind } from '../game/map';
+import { platAt } from '../game/climb';
 
 type G = CanvasRenderingContext2D;
 
@@ -111,14 +112,16 @@ export class Stage {
   }
 
   /** Platforms in world space. */
-  draw(g: G, S: number, x0: number, x1: number, y0: number, y1: number) {
+  draw(g: G, S: number, x0: number, x1: number, y0: number, y1: number, clock = 0) {
     if (S !== this.s) { this.cache.clear(); this.s = S; }
     for (const p of this.map.plats) {
-      if (p.x > x1 || p.x + p.w + PAD < x0 || p.y - PAD > y1 || p.y + p.h + PAD < y0) continue;
+      const mx = p.mv?.dx ?? 0;
+      if (p.x - mx > x1 || p.x + p.w + PAD + mx < x0 || p.y - PAD > y1 || p.y + p.h + PAD < y0) continue;
       const key = `${p.x},${p.y}`;
       let c = this.cache.get(key);
       if (!c) { c = this.bake(p, S); this.cache.set(key, c); }
-      g.drawImage(c, p.x - PAD, p.y - PAD, p.w + PAD * 2, p.h + PAD * 2);
+      const at = platAt(p, clock);
+      g.drawImage(c, at.x - PAD, at.y - PAD, p.w + PAD * 2, p.h + PAD * 2);
     }
     // furniture on the academy floors, behind the players and dimmed by the night
     for (const d of this.decor()) {
@@ -143,6 +146,7 @@ export class Stage {
       [['sofa', 200], ['screen', 170], ['sofa', 200], ['planter', 90]],
     ];
     this.map.plats.forEach((p, i) => {
+      if (p.mv) return;
       let x = p.x + 40 + R() * 30, s = i + Math.floor(R() * 5);
       while (x < p.x + p.w - 60) {
         for (const [k, w] of sets[s % sets.length]) { if (x + w > p.x + p.w - 24) continue; this.items!.push({ k, x: x + w / 2, y: p.y, v: Math.floor(R() * 8) }); x += w; }

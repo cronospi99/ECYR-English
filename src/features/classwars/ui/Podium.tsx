@@ -7,10 +7,9 @@ import { RANK_AT, rankOf } from '@/features/cards/api';
 import { cn } from '@/lib/cn';
 import type { Result } from '../game/host';
 import { sfx } from '../render/audio';
-import { Btn, GameIcon, Toon } from './kit';
+import { Btn, GameIcon, ScoreIcon, Toon } from './kit';
 import { t, tx } from '../i18n';
 import { TEAM_COLORS, TEAM_NAMES, type Game } from '../game/constants';
-import { ScoreIcon } from './GameView';
 
 const RANK_ES = { bronze: 'Bronce', silver: 'Plata', gold: 'Oro', diamond: 'Diamante' } as const;
 const RANK_EN = { bronze: 'Bronze', silver: 'Silver', gold: 'Gold', diamond: 'Diamond' } as const;

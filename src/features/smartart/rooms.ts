@@ -21,7 +21,8 @@ function ground(g: G, w: number, h: number, kind: A.FloorKind) {
 /** A framed picture hung on the wall. */
 function frame(g: G, x: number, y: number, w: number, h: number, v: number) { g.fillStyle = 'rgba(40,20,20,0.22)'; g.fillRect(x + 5, y + 7, w, h); A.mural(g, x, y, w, h, v); g.lineWidth = 6; g.strokeStyle = SMART.blackLo; g.strokeRect(x, y, w, h); }
 
-export function storey(g: G, kind: Storey, w: number, h: number, seed = 1) {
+/** `open`: outdoor storeys leave their sky out (the caller has its own behind). */
+export function storey(g: G, kind: Storey, w: number, h: number, seed = 1, o: { open?: boolean } = {}) {
   const F = h - FLOOR_H; // where things stand
   g.save(); g.beginPath(); g.rect(0, 0, w, h); g.clip();
   switch (kind) {
@@ -78,8 +79,7 @@ export function storey(g: G, kind: Storey, w: number, h: number, seed = 1) {
       break;
     }
     case 'terrace': {
-      g.fillStyle = grad(g, 0, F, '#8fd0f5', '#d9f1fb', '#ffe9cf'); g.fillRect(0, 0, w, h);
-      hills(g, w, F, seed);
+      if (!o.open) { g.fillStyle = grad(g, 0, F, '#8fd0f5', '#d9f1fb', '#ffe9cf'); g.fillRect(0, 0, w, h); hills(g, w, F, seed); }
       ground(g, w, h, 'wood');
       for (let i = 0; i < Math.ceil(w / 150); i++) at(g, 75 + i * 150, F + 6, () => A.railing(g, 146), 1.2);
       for (const [k, s] of [[0.08, 1.6], [0.27, 1.2], [0.66, 1.3], [0.94, 1.7]]) at(g, w * k, F + 22, () => A.planter(g, s));

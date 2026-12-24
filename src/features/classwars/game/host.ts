@@ -11,6 +11,8 @@ import { botThink, BOT_NAMES } from './bots';
 import { VisualWorld } from './vis';
 import { curriculumQuestions, pickKey, shuffle, shuffleOptions, validPick, type Pick, type Q } from './questions';
 import { resolve } from './map';
+import { climbFloors } from './climb';
+import { EXAM_GOAL, EXAM_MS } from './day';
 
 export interface HostConfig {
   code: string;
@@ -30,6 +32,8 @@ export interface HostConfig {
   game?: Game;
   teams?: number;
   botLevel?: number;
+  /** School-day moments (recess, pop quiz, class change, final bell). On unless the teacher turns it off. */
+  day?: boolean;
   /** Course questions: each student answers only the level + unit they (or the teacher) chose. */
   perStudent?: boolean;
 }
@@ -39,6 +43,11 @@ export interface Result {
   idx: number; name: string; char: number; dia: number; correct: number; wrong: number; kos: number; deaths: number;
   boxes: number; streak: number; place: number; points: number; bot: boolean; guest: boolean; peer: string | null; team: number;
 }
+
+/** The pop quiz on the projector. */
+export interface HostExam { q: Q; until: number; ms: number; answers: Map<number, boolean>; bots: Map<number, number>; result: null | { right: number; total: number; prize: boolean; resumeAt: number } }
+/** How long the pop quiz's result stays before the match goes on. */
+const EXAM_SHOW_MS = 5000;
 
 const BATCH = 8;
 const salt = () => Math.floor(Math.random() * 1000);
@@ -69,6 +78,8 @@ export class HostSession {
   seed = Math.floor(Math.random() * 1e9);
   salt = salt();
   results: Result[] = [];
+  exam: HostExam | null = null;
+  private examUsed = new Set<Q>();
   winner = -1;
   version = 0;
   private listeners = new Set<() => void>();
@@ -203,6 +214,11 @@ export class HostSession {
         if (ok) bag.served.delete(qid);
         break;
       }
+      case 'xa': {
+        const p = this.player(peer);
+        if (p && this.exam && !this.exam.result && !this.exam.answers.has(p.idx)) { this.exam.answers.set(p.idx, Number(d.c) === this.exam.q.a); this.bump(); }
+        break;
+      }
       case 'wb': {
         const p = this.player(peer);
         if (p && this.sim && this.phase === 'playing') this.sim.upgradeBlaster(p);
@@ -221,10 +237,11 @@ export class HostSession {
     return i === undefined || !this.sim ? null : this.sim.players[i];
   }
 
-  private onInput(peer: string, d: { x: number; y: number; a: number; ad: number; b: number; c: number; w: number; u: number; fv: number }) {
+  private onInput(peer: string, d: { x: number; y: number; a: number; ad: number; b: number; c: number; w: number; u: number; fv: number; j?: number }) {
     const p = this.player(peer);
     const sim = this.sim;
-    if (!p || !sim || this.phase !== 'playing') return;
+    if (!p || !sim || this.phase !== 'playing' || this.exam) return;
+    if (sim.map.tower && Number.isFinite(d.j)) sim.payJumps(p, Number(d.j) | 0);
     p.aim = byteToAim(Number(d.a) & 255);
     p.ad = Math.max(0, Math.min(600, Number(d.ad) || 0));
     p.attackHeld = !!d.b && !p.inQuiz;
@@ -298,7 +315,7 @@ export class HostSession {
     const idx = this.peerIdx.get(peer) ?? -1;
     this.relay.send({
       k: 'start', seed: this.seed, game: this.sim.game, teams: this.sim.teams, portals: this.sim.map.burrows.length, size: this.sim.map.size, en0: this.cfg.startEnergy, per: this.sim.per, salt: this.salt, dur: this.cfg.durationMin * 60000, goal: this.cfg.goal, roster: this.roster(), you: idx,
-      full: this.sim.full(), paused: this.phase === 'paused',
+      full: this.sim.full(), paused: this.phase === 'paused', exam: this.exam && !this.exam.result ? { q: this.exam.q.q, o: this.exam.q.o, e: encAnswer(this.exam.q.a, 0, this.salt), left: Math.max(0, Math.round(this.exam.until - performance.now())) } : null,
     }, peer);
     if (idx >= 0) {
       this.sendQuestions(peer, idx);
@@ -314,10 +331,12 @@ export class HostSession {
     const game = this.cfg.game ?? 'arena';
     const sim = new Sim(this.seed, {
       durationMs: this.cfg.durationMin * 60000, goal: game === 'arena' ? this.cfg.goal : 0, portals: portalCount(people), startEnergy: this.cfg.startEnergy, answerEnergy: this.cfg.answerEnergy ?? ANSWER_ENERGY,
-      game, teams: this.cfg.teams, botLevel: this.cfg.botLevel, size: mapSize(people),
+      game, teams: this.cfg.teams, botLevel: this.cfg.botLevel, size: game === 'climb' ? climbFloors(this.cfg.durationMin) : mapSize(people), day: this.cfg.day ?? true,
     });
     this.sim = sim;
-    for (const lp of this.lobby.values()) {
+    // teams: deal the players out by the level they chose, so every team gets a similar mix
+    const lv = (p: LobbyPlayer) => (sim.teams && p.pick ? p.pick.lv : '');
+    for (const lp of [...this.lobby.values()].sort((a, b) => lv(a).localeCompare(lv(b)))) {
       const p = sim.addPlayer({ peer: lp.peer, name: lp.name, char: lp.char, uid: lp.uid, guest: lp.guest, bot: false });
       this.peerIdx.set(lp.peer, p.idx);
       if (lp.pick) this.picks.set(p.idx, lp.pick);
@@ -347,7 +366,7 @@ export class HostSession {
     this.bump();
   }
 
-  endNow() { if (this.sim) { this.sim.ended = true; this.tick(); } }
+  endNow() { if (this.sim) { this.exam = null; this.sim.ended = true; this.tick(); } }
 
   /** Interpolation factor between the previous and current tick (for the projector view). */
   get alpha() { return Math.min(1, this.acc / TICK_MS); }
@@ -358,6 +377,8 @@ export class HostSession {
     const now = performance.now();
     if (this.phase === 'paused') { this.last = now; return; }
     if (this.phase !== 'playing') return;
+    if (this.exam) { this.last = now; this.runExam(now); return; }
+    if (sim.examDue && !sim.ended) { this.startExam(now); return; }
     this.acc += Math.min(250, now - this.last);
     this.last = now;
     let steps = 0;
@@ -372,6 +393,41 @@ export class HostSession {
     }
     if (steps >= 8) this.acc = 0;
     if (sim.ended) this.finish();
+  }
+
+  /** Pop quiz: the match stops and everybody gets the same question, also on the projector. */
+  private startExam(now: number) {
+    const sim = this.sim!;
+    const fit = this.cfg.questions.filter((q) => q.q.length < 130 && q.o.every((o) => o.length < 60));
+    const fresh = fit.filter((q) => !this.examUsed.has(q));
+    const q = (fresh.length ? fresh : fit)[Math.floor(Math.random() * (fresh.length || fit.length))];
+    if (!q) { sim.examDue = false; return; }
+    this.examUsed.add(q);
+    this.flush();
+    const bots = new Map(sim.players.filter((p) => p.bot).map((p) => [p.idx, now + 3000 + Math.random() * 9000]));
+    this.exam = { q, until: now + EXAM_MS, ms: EXAM_MS, answers: new Map(), bots, result: null };
+    this.relay.send({ k: 'exam', q: q.q, o: q.o, e: encAnswer(q.a, 0, this.salt), left: EXAM_MS });
+    this.bump();
+  }
+  private runExam(now: number) {
+    const sim = this.sim!, x = this.exam!;
+    if (x.result) {
+      if (now < x.result.resumeAt) return;
+      this.exam = null;
+      this.acc = 0;
+      this.relay.send({ k: 'xe' });
+      this.flush();
+      return;
+    }
+    for (const [i, at] of x.bots) if (now >= at) { x.bots.delete(i); x.answers.set(i, Math.random() < (sim.players[i].brain?.acc ?? 0.6)); this.bump(); }
+    const here = sim.players.filter((p) => p.connected);
+    if (now < x.until + 600 && here.some((p) => !x.answers.has(p.idx))) return;
+    const right = here.filter((p) => x.answers.get(p.idx)).map((p) => p.idx);
+    const prize = here.length > 0 && right.length / here.length >= EXAM_GOAL;
+    sim.examDone(right, prize);
+    x.result = { right: right.length, total: here.length, prize, resumeAt: now + EXAM_SHOW_MS };
+    this.relay.send({ k: 'xr', right: right.length, total: here.length, prize: prize ? 1 : 0 });
+    this.bump();
   }
 
   private flush() {
@@ -396,7 +452,7 @@ export class HostSession {
     this.stopTick = null;
     // Color Clash: the winning team first, then by paint points.
     const teamRank = (t: number) => (!sim.teams || t === sim.winnerTeam ? 0 : (sim.winnerTeam < 0 ? 0 : 1) + sim.teamCells.filter((c) => c > sim.teamCells[t]).length);
-    const ranked = [...sim.players].sort((a, b) => teamRank(a.team) - teamRank(b.team) || b.dia - a.dia || b.correct - a.correct || b.kos - a.kos);
+    const ranked = [...sim.players].sort((a, b) => teamRank(a.team) - teamRank(b.team) || sim.rank(a, b));
     this.winner = sim.winner >= 0 ? sim.winner : ranked[0]?.idx ?? -1;
     const placeBonus = [10, 7, 5];
     this.results = ranked.map((p, i) => {
@@ -432,7 +488,7 @@ export class HostSession {
   /** Stats for the projector (leaderboard etc.). */
   leaderboard() {
     if (!this.sim) return [];
-    return [...this.sim.players].filter((p) => p.connected || p.dia > 0).sort((a, b) => b.dia - a.dia).map((p) => ({ idx: p.idx, name: p.name, char: p.costume >= 0 ? p.costume : p.char, dia: p.dia, alive: p.alive, bot: p.bot, kos: p.kos, team: p.team }));
+    return [...this.sim.players].filter((p) => p.connected || p.dia > 0).sort((a, b) => this.sim!.rank(a, b)).map((p) => ({ idx: p.idx, name: p.name, char: p.costume >= 0 ? p.costume : p.char, dia: p.dia, alive: p.alive, bot: p.bot, kos: p.kos, team: p.team }));
   }
 
   upgradeName(i: number) { return UPGRADES[i]?.name ?? ''; }
@@ -453,12 +509,13 @@ export function hostSource(h: HostSession): RenderSource {
         out.push({
           idx: p.idx, x: lerp(p.px, p.x, a), y: lerp(p.py, p.y, a), aim: p.aim, hp: Math.ceil(p.hp), sh: Math.ceil(p.sh), dia: p.dia, en: Math.ceil(p.en), flags: sim.flags(p),
           look: sim.lookChar(p), weapon: p.weapon, ammo: p.ammo, maxHp: sim.maxHp(p), borrowed: p.borrowed, charges: p.bCharges, name: p.name, me: false, bot: p.bot,
-          team: p.team, pct: Math.round(p.pct), lvl: p.lvl, keys: p.keys,
+          team: p.team, pct: Math.round(p.pct), lvl: p.lvl, keys: p.keys, fin: p.fin,
         });
       }
       return out;
     },
     remainingMs: () => sim.remainingMs,
-    paused: () => h.phase === 'paused',
+    paused: () => h.phase === 'paused' || !!h.exam,
+    clock: () => (h.phase === 'playing' && !h.exam ? sim.now + (h.alpha - 1) * TICK_MS : sim.now),
   };
 }

@@ -11,7 +11,7 @@ const shot = async (page: Page, info: TestInfo, tag: string) => {
   await info.attach(tag, { body, contentType: 'image/jpeg' });
 };
 
-for (const mode of ['Classic', 'Splash Recess', 'Sky Detention']) {
+for (const mode of ['Classic', 'Top of the Class', 'Splash Recess', 'Sky Detention']) {
   test(`Class Wars, demo: ${mode}`, async ({ page }, info) => {
     test.setTimeout(90_000);
     const errors = await guard(page);

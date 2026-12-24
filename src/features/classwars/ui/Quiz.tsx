@@ -5,9 +5,9 @@ import { Check, Flame, ShoppingBag, X, BookOpen, ShieldAlert, Shield } from 'luc
 import { cn } from '@/lib/cn';
 import type { ClientSession, ServedQ } from '../game/client';
 import { FLAG, KB_ANSWER, KEYS_MAX, KEYS_PER_ANSWER, RACE_ANSWER } from '../game/constants';
-import { BLASTER, PIXEL, UPGRADES, WEAPONS, answerGain, blasterTier, scaled, upCost, upLabel } from '../game/defs';
+import { BLASTER, PIXEL, WEAPONS, answerGain, blasterTier, scaled, upCost, upLabel, upgradesFor } from '../game/defs';
 import { sfx } from '../render/audio';
-import { Btn, Diamond, GameIcon } from './kit';
+import { Btn, Diamond, GameIcon, ScoreIcon } from './kit';
 import { num, t, tx } from '../i18n';
 
 const TILE = [
@@ -33,7 +33,7 @@ export function QuizOverlay({ client, onClose, tab, setTab }: { client: ClientSe
       <div className="flex shrink-0 items-center gap-2 px-3 pt-[max(8px,env(safe-area-inset-top))] pb-2 sm:gap-3 sm:px-5">
         <div className="flex items-center gap-1 rounded-full bg-black/30 py-1.5 pr-3.5 pl-2 text-[18px] font-black tabular-nums text-[#ffe14d]"><GameIcon k="bolt" size={20} />{en}</div>
         <div className="flex items-center gap-1 rounded-full bg-black/30 py-1.5 pr-3.5 pl-2 text-[18px] font-black tabular-nums" title={t('Keys for mystery boxes', 'Llaves para las cajas sorpresa')}><GameIcon k="key" size={20} />{keys}</div>
-        <div className="flex items-center gap-1.5 rounded-full bg-black/30 py-1.5 pr-3.5 pl-2 text-[18px] font-black tabular-nums"><Diamond size={22} />{dia}</div>
+        <div className="flex items-center gap-1.5 rounded-full bg-black/30 py-1.5 pr-3.5 pl-2 text-[18px] font-black tabular-nums"><ScoreIcon game={client.game} size={22} />{dia}</div>
         <div className={cn('flex items-center gap-1 rounded-full px-3 py-1.5 text-[15px] font-black', client.streak >= 3 ? 'bg-[#ff7a1a] text-white' : 'bg-black/30 text-white/80')}><Flame size={16} />{client.streak}</div>
         <div className="hidden rounded-full bg-black/30 px-3 py-1.5 text-[13px] font-bold text-white/75 md:block"><span className="inline-flex items-center gap-1">+{num(per)} <GameIcon k="bolt" size={14} /> +{KEYS_PER_ANSWER} <GameIcon k="key" size={14} /> {t('per answer', 'por acierto')}{genius && ' · ×2'}</span></div>
         <div className="ml-auto flex rounded-full bg-black/30 p-1">
@@ -177,7 +177,7 @@ function Shop({ client, en }: { client: ClientSession; en: number }) {
       <p className="mb-3 text-center text-[14px] font-semibold text-white/70">{t('Invest your energy in upgrades: recharge more per answer, get more diamonds from boxes and spend less when moving.', 'Invierte tu energía en mejoras: recarga más con cada pregunta, saca más diamantes de las cajas y gasta menos al moverte.')}</p>
       {client.game === 'kb' && <BlasterShop client={client} en={en} />}
       <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {UPGRADES.map((u) => {
+        {upgradesFor(client.game).map((u) => {
           // Knockback has no health: the HP upgrade is "Weight" (you fly less far)
           const kbHp = client.game === 'kb' && u.id === 'hp';
           const lvl = client.ups[u.id];

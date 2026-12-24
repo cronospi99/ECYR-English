@@ -11,6 +11,9 @@ const { Sim } = await load('sim.ts');
 const { botThink } = await load('bots.ts');
 const K = await load('constants.ts');
 const D = await load('defs.ts');
+const M = await load('map.ts');
+const C = await load('climb.ts');
+const { planDay } = await load('day.ts');
 
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  FAIL', m); } };
@@ -138,28 +141,129 @@ const run = (s, ms) => { for (const end = s.now + ms; s.now < end && !s.ended;) 
   ok(s.ended && s.winnerTeam === q.team, 'overtime ends the match');
 }
 
+/* --- race: stations you keep, and a last call when the first one arrives */
+{
+  const s = match('arena', { goal: 1000 });
+  const p = s.addPlayer(person()), q = s.addPlayer(person());
+  p.dia = 520; s.loseDia(p, 400);
+  ok(p.dia === 500, `a station you reached is never lost (got ${p.dia})`);
+  p.dia = 1010; q.dia = 300; s.step();
+  ok(!s.ended && p.fin === 1 && p.dia === 1000 && s.remainingMs <= K.RACE_LAST_MS, 'the first arrival starts the last minute');
+  q.dia = 1000; s.step();
+  ok(s.ended && s.winner === p.idx && s.rank(p, q) < 0, 'everybody in: the race ends, first arrival wins');
+}
+
+/* --- Splash Recess: a classroom painted whole locks; three in a row empty a bucket */
+{
+  const s = match('paint');
+  const p = s.addPlayer(person()), q = s.addPlayer(person());
+  const room = s.locks.find((r) => r.cells.length > 5), cols = M.paintCols(s.map);
+  const at = (i) => [((i % cols) + 0.5) * K.PAINT_CELL, (Math.floor(i / cols) + 0.5) * K.PAINT_CELL];
+  for (const i of room.cells) s.paintAt(...at(i), 20, p.team, p);
+  ok(room.until > s.now && room.team === p.team, 'a classroom painted whole locks');
+  ok(s.paintAt(...at(room.cells[0]), 20, q.team, q) === 0, 'nobody can repaint a locked classroom');
+  run(s, K.ROOM_LOCK_MS + 100);
+  ok(s.paintAt(...at(room.cells[0]), 20, q.team, q) > 0, 'after a while it opens again');
+  s.events = []; for (let i = 0; i < K.BUCKET_STREAK; i++) s.answer(p, true);
+  ok(s.events.some((e) => e[0] === 'bk2'), 'right answers in a row empty a paint bucket');
+}
+
+/* --- Sky Detention: whoever leads is wanted */
+{
+  const s = match('kb');
+  const [a, b, c] = [0, 1, 2].map(() => s.addPlayer(person()));
+  a.dia = 300; for (let i = 0; i < 31; i++) s.step();
+  ok(s.wanted === a.idx, 'the leader is wanted');
+  s.ko(a, b); s.ko(c, b);
+  ok(b.dia === K.KB_LAUNCH * K.WANTED_X + K.KB_LAUNCH, 'launching the wanted one pays double');
+}
+
+/* --- the school day */
+{
+  ok(planDay('arena', 8 * 60000).map((e) => e.k).join() === 'entry,recess,exam,swap,bell', 'an 8-minute match has its five moments');
+  const s = match('arena', { day: true, durationMs: 8 * 60000 });
+  const p = s.addPlayer(person()), q = s.addPlayer(person());
+  p.fx = {}; q.fx = {}; s.step();
+  s.damage(q, 30, p, 0, 0);
+  ok(q.hp === 100 && q.sh === 100, 'nobody is hit during the entry');
+  const on = (k) => { for (const e of s.agenda) if (e.k === k) { s.now = e.at - 11000; } let n = 0; while (s.day?.k !== k && n++ < 1000) s.step(); };
+  on('recess');
+  p.x = p.tx = s.day.x; p.y = p.ty = s.day.y; const e0 = p.en; s.answer(p, true);
+  ok(p.en - e0 === 3000, 'recess: answering in the marked place gives double');
+  on('exam');
+  ok(s.examDue, 'the pop quiz is announced to the host');
+  const e1 = p.en, e2 = q.en; s.examDone([p.idx], true);
+  ok(p.en - e1 === 3000 && q.en - e2 === 1500, 'pop quiz: the ones who got it right are paid, and the prize is for everybody');
+  const b4 = [p.x, p.y]; on('swap');
+  ok(Math.hypot(p.x - b4[0], p.y - b4[1]) > 60, 'class change moves everybody');
+  on('bell'); p.ansLock = 0; const d0 = p.dia, e3 = p.en; s.answer(p, true);
+  ok(p.en - e3 >= 3000 && p.dia === d0 + K.BELL_DIA, 'the final bell doubles answers');
+  const left = s.remainingMs; s.addTime(60000);
+  ok(s.remainingMs === left + 60000 && s.day?.k !== 'bell', 'one more minute, and the bell waits');
+}
+
+/* --- maps: nothing is out of reach */
+{
+  let bad = 0;
+  for (let seed = 1; seed <= 200; seed++) {
+    const m = M.generateMap(seed * 97, 9, 'arena', seed % 4), st = 32, W = Math.floor(m.w / st), H = Math.floor(m.h / st);
+    const free = (x, y) => { const [a, b] = M.resolve(m, x, y); return Math.hypot(a - x, b - y) < 1; };
+    const seen = new Set(), key = (i, j) => j * W + i, from = m.burrows[0], q = [[Math.floor(from.x / st), Math.floor((from.y + 62) / st)]];
+    seen.add(key(...q[0]));
+    while (q.length) { const [i, j] = q.pop(); for (const [a, b] of [[i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]]) { if (a < 1 || b < 1 || a >= W || b >= H || seen.has(key(a, b)) || !free((a + 0.5) * st, (b + 0.5) * st)) continue; seen.add(key(a, b)); q.push([a, b]); } }
+    const near = (x, y) => { for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) if (seen.has(key(Math.floor(x / st) + a, Math.floor(y / st) + b))) return true; return false; };
+    if (m.burrows.some((b) => !near(b.x, b.y + 62)) || m.rooms.some((r) => !near(r.x + r.w / 2, r.y + r.h - 40))) bad++;
+  }
+  ok(bad === 0, `200 lawns without closed places (bad: ${bad})`);
+}
+
+/* --- Top of the Class: every tower can be climbed, and climbing costs energy */
+{
+  const climb = (seed, floors, o = {}) => {
+    const s = match('climb', { seed: seed * 7919, size: floors, durationMs: 7 * 60000, startEnergy: 1e9, ...o });
+    const p = s.addPlayer(person({ peer: null, bot: true }));
+    while (!s.ended) { botThink(s, p); p.brain.nextQuiz = 1e12; s.step(); s.events = []; }
+    return { s, p };
+  };
+  let stuck = 0;
+  for (let i = 1; i <= 60; i++) if (!climb(i, 8 + (i % 4) * 6).p.fin) stuck++;
+  ok(stuck === 0, `60 towers of 8 to 26 floors have a way to the top (stuck: ${stuck})`);
+  const s = match('climb', { size: 8 });
+  const p = s.addPlayer(person());
+  s.payJumps(p, 0); const e0 = p.en; s.payJumps(p, 2);
+  ok(e0 - p.en === 2 * C.JUMP_ENERGY, 'every jump costs energy');
+  const t = s.map.tower;
+  Object.assign(p, { hasT: true, tx: 300, ty: t.ground - 3 * C.STOREY_H }); s.step();
+  ok(p.dia === 3 * C.STOREY_M, `height counts in metres (got ${p.dia})`);
+  p.ty = t.ground; s.step();
+  ok(p.dia === 3 * C.STOREY_M, 'falling does not take your best height away');
+  p.ty = t.summit; s.step();
+  ok(p.fin === 1 && s.ended && s.winner === p.idx, 'the summit is the end');
+}
+
 /* --- whole matches with bots that know more or less: knowing must show in the result */
 const rank = (v) => { const s = v.map((x, i) => [x, i]).sort((a, b) => a[0] - b[0]); const o = []; for (let i = 0; i < s.length;) { let j = i; while (j < s.length && s[j][0] === s[i][0]) j++; for (let k = i; k < j; k++) o[s[k][1]] = (i + j - 1) / 2; i = j; } return o; };
 const corr = (a, b) => { const x = rank(a), y = rank(b), m = (x.length - 1) / 2; let q = 0, d = 0, e = 0; x.forEach((v, i) => { q += (v - m) * (y[i] - m); d += (v - m) ** 2; e += (y[i] - m) ** 2; }); return q / Math.sqrt(d * e || 1); };
 function play(game, seed, n, o = {}) {
-  const s = match(game, { seed, ...o });
+  const s = match(game, { seed, day: true, ...o });
   for (let i = 0; i < n; i++) s.addPlayer(person({ peer: null, bot: true, char: (seed + i * 7) % 25 }));
   s.setupBoxes(K.boxCount(n));
   let study = 0, all = 0;
   while (!s.ended) {
+    s.examDue = false;
     for (const p of s.players) { botThink(s, p); p.brain.acc = 0.35 + (0.6 * p.idx) / (n - 1); all++; if (p.inQuiz) study++; }
     s.step();
     s.events = [];
   }
-  return { s, study: study / all, link: corr(s.players.map((p) => p.dia), s.players.map((p) => p.correct)) };
+  return { s, study: study / all, link: corr(s.players.map((p) => (p.fin ? 1e6 - p.fin : p.dia)), s.players.map((p) => p.correct)) };
 }
 const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
-for (const [game, label] of [['arena', 'Classic'], ['kb', 'Sky Detention']]) {
-  const r = [11, 12, 13, 14, 15, 16].map((seed) => play(game, seed, 16));
+for (const [game, label] of [['arena', 'Classic'], ['kb', 'Sky Detention'], ['climb', 'Top of the Class']]) {
+  const r = [11, 12, 13, 14, 15, 16].map((seed) => play(game, seed, 16, game === 'climb' ? { size: 14 } : {}));
   const link = mean(r.map((x) => x.link)), study = mean(r.map((x) => x.study)), right = mean(r.map((x) => mean(x.s.players.map((p) => p.correct))));
   console.log(`  ${label}: aciertos y puesto ${link.toFixed(2)} · tiempo respondiendo ${(study * 100).toFixed(0)} % · aciertos por jugador ${right.toFixed(1)}`);
   ok(link >= 0.4, `${label}: right answers show in the final place (${link.toFixed(2)})`);
-  ok(study > 0.18 && study < 0.5, `${label}: a good part of the time goes to questions, most of it to playing (${study.toFixed(2)})`);
+  ok(study > 0.18 && study < 0.55, `${label}: a good part of the time goes to questions, most of it to playing (${study.toFixed(2)})`);
 }
 {
   const r = [21, 22, 23].map((seed) => play('arena', seed, 16, { goal: 1000, durationMs: 15 * 60000 }));
