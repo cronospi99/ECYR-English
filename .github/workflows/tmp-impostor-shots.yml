@@ -1,0 +1,27 @@
+name: tmp impostor shots
+on:
+  push:
+    branches: ['tmp/impostor-shots']
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: (npm run typecheck > typecheck.txt 2>&1 || true) & (npm run test:impostor > unit.txt 2>&1 || true) & (timeout 80 node scripts/tmp-net.mjs > net.txt 2>&1 || true) & wait
+      - run: npx vite build
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test e2e/impostor.spec.ts --retries=0 --workers=2 2>&1 | tee test-results-log.txt
+        continue-on-error: true
+      - if: always()
+        run: |
+          mkdir -p /tmp/out test-results; cp -r test-results/impostor/. /tmp/out/ || true
+          find test-results -name '*.png' -path '*retry*' -o -name 'test-failed*.png' | while read f; do cp "$f" "/tmp/out/fail-$(echo "$f" | md5sum | cut -c1-6).png"; done
+          cp test-results-log.txt /tmp/out/log.txt || true; cp typecheck.txt unit.txt net.txt /tmp/out/ || true
+          cd /tmp/out && git init -q && git checkout -q -b s && git add -A && git -c user.name=ci -c user.email=ci@example.com commit -qm shots
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" s:refs/heads/shots/impostor
