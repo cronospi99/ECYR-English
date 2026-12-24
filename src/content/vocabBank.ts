@@ -8,7 +8,8 @@
  *  - Fast Match and Taxi are not JSON in the app: `scripts/build-bank-snapshots.mjs` writes
  *    `fastmatch-words.json` and `taxi-places.json` (committed).
  */
-import { loadAdjectives, loadAdverbs, loadLinking } from './library';
+// Original files only: the extra vocabulary must not change what existing lessons teach.
+import { loadBaseAdjectives, loadBaseAdverbs, loadBaseLinking } from './library';
 import { loadAcademicVerbs, loadPhrasalExamples, loadPhrasalVerbs } from './levels';
 import { loadVisualTopics } from './vocabVisual';
 import {
@@ -76,9 +77,9 @@ export const loadVerbLevels = (): Promise<Record<string, Cefr>> =>
 /** The raw data of one source (loaded once). */
 async function loadRaw(name: keyof RawSources): Promise<Partial<RawSources>> {
   switch (name) {
-    case 'adjectives': return { adjectives: { categories: await loadAdjectives() } };
-    case 'adverbs': return { adverbs: { types: await loadAdverbs() } };
-    case 'linking': return { linking: { categories: await loadLinking() } };
+    case 'adjectives': return { adjectives: { categories: await loadBaseAdjectives() } };
+    case 'adverbs': return { adverbs: { types: await loadBaseAdverbs() } };
+    case 'linking': return { linking: { categories: await loadBaseLinking() } };
     case 'phrasal': return { phrasal: await loadPhrasalVerbs() };
     case 'phrasalExamples': return { phrasalExamples: await loadPhrasalExamples() };
     case 'verbLab': return { verbLab: (await verbLab['./generated/verb-lab.json']!()).default };

@@ -125,6 +125,54 @@ export interface AdjectiveCategory {
   items: { w: string; es: string; emoji: string; opp?: string; ex: string; level: CefrLevel; comp?: string }[];
 }
 
+export interface IdiomCategory {
+  id: string;
+  en: string;
+  es: string;
+  emoji: string;
+  color: string;
+  tip_es: string;
+  items: {
+    w: string;
+    def: string;
+    es: string;
+    lit_es: string;
+    ex: string;
+    emoji: string;
+    level: CefrLevel;
+    register: 'informal' | 'neutral' | 'formal';
+    variety?: 'UK' | 'US';
+    note_es?: string;
+    /** Future illustration: a vocabArt key or a public path ("/visuals/…"). */
+    art?: string;
+  }[];
+}
+
+export interface PrepositionType {
+  id: string;
+  en: string;
+  es: string;
+  emoji: string;
+  color: string;
+  rule_es: string;
+  tip_es?: string;
+  items: {
+    w: string;
+    es: string;
+    ex: string;
+    level: CefrLevel;
+    /** Drawing id of PrepositionScene. */
+    scene?: string;
+    emoji?: string;
+    head?: string;
+    note_es?: string;
+    wrong?: string;
+    right?: string;
+    art?: string;
+  }[];
+  contrasts?: { title: string; rows: { p: string; use_es: string; ex: string }[] }[];
+}
+
 // ----------------------------------------------------------------- loaders --
 
 type Mod<T> = { default: T };
@@ -153,9 +201,45 @@ async function vocabFile<T>(name: string, pick: (d: never) => T, empty: T): Prom
   const load = vocab[`./generated/vocab-${name}.json`];
   return load ? pick((await load()).default as never) : empty;
 }
-export const loadLinking = () => once('vocab-linking', () => vocabFile<LinkingCategory[]>('linking', (d: { categories: LinkingCategory[] }) => d.categories, []));
-export const loadAdverbs = () => once('vocab-adverbs', () => vocabFile<AdverbType[]>('adverbs', (d: { types: AdverbType[] }) => d.types, []));
-export const loadAdjectives = () => once('vocab-adjectives', () => vocabFile<AdjectiveCategory[]>('adjectives', (d: { categories: AdjectiveCategory[] }) => d.categories, []));
+
+type VocabGroup = { id: string; items: { level: CefrLevel }[]; contrasts?: unknown[] };
+
+/**
+ * `base` plus every numbered `vocab-<name>-<n>.json`: a group that already exists gets the new
+ * items (sorted by level), a new one goes at the end.
+ */
+async function vocabGroups<G extends VocabGroup>(name: string, prop: 'categories' | 'types', base: G[] = []): Promise<G[]> {
+  const re = new RegExp(`^\\./generated/vocab-${name}-\\d+\\.json$`);
+  const keys = Object.keys(vocab)
+    .filter((k) => re.test(k))
+    .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+  const files = await Promise.all(keys.map(async (k) => (await vocab[k]!()).default as Record<string, G[]>));
+  const out = new Map<string, G>(base.map((g) => [g.id, { ...g }]));
+  const grown = new Set<string>();
+  for (const g of files.flatMap((f) => f[prop] ?? [])) {
+    const prev = out.get(g.id);
+    if (!prev) {
+      out.set(g.id, { ...g, items: [...(g.items ?? [])] });
+      grown.add(g.id);
+      continue;
+    }
+    const contrasts = [...(prev.contrasts ?? []), ...(g.contrasts ?? [])];
+    out.set(g.id, { ...g, ...prev, items: [...prev.items, ...(g.items ?? [])], ...(contrasts.length ? { contrasts } : {}) });
+    grown.add(g.id);
+  }
+  return [...out.values()].map((g) => (grown.has(g.id) ? { ...g, items: [...g.items].sort(byLevel) } : g));
+}
+
+// The *Base* loaders are the original files only: the Vocabulary Bank lessons point into them by
+// category/level/offset, so they must not grow (see vocabBank.ts).
+export const loadBaseLinking = () => once('vocab-linking', () => vocabFile<LinkingCategory[]>('linking', (d: { categories: LinkingCategory[] }) => d.categories, []));
+export const loadBaseAdverbs = () => once('vocab-adverbs', () => vocabFile<AdverbType[]>('adverbs', (d: { types: AdverbType[] }) => d.types, []));
+export const loadBaseAdjectives = () => once('vocab-adjectives', () => vocabFile<AdjectiveCategory[]>('adjectives', (d: { categories: AdjectiveCategory[] }) => d.categories, []));
+export const loadLinking = () => once('vocab-linking-all', async () => vocabGroups('linking-more', 'categories', await loadBaseLinking()));
+export const loadAdverbs = () => once('vocab-adverbs-all', async () => vocabGroups('adverbs-more', 'types', await loadBaseAdverbs()));
+export const loadAdjectives = () => once('vocab-adjectives-all', async () => vocabGroups('adjectives-more', 'categories', await loadBaseAdjectives()));
+export const loadIdioms = () => once('vocab-idioms', () => vocabGroups<IdiomCategory>('idioms', 'categories'));
+export const loadPrepositions = () => once('vocab-prepositions', () => vocabGroups<PrepositionType>('prepositions', 'types'));
 
 // --------------------------------------------------------------- checking --
 

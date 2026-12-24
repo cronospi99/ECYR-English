@@ -125,6 +125,9 @@ function firstOpenShift(): number {
 }
 const bridge = (): Bridge | undefined => (window as unknown as { ECYRBridge?: Bridge }).ECYRBridge;
 
+/** Highlights by day: a breath of warmth, not cream. */
+const DAY_GAIN = new THREE.Color('#fffaf0');
+
 export class TaxiMode {
   active = false;
   private world: TaxiWorld | null = null;
@@ -1841,11 +1844,14 @@ export class TaxiMode {
     environment.apply(sky);
     engine.post.setMood(sky.night);
     setNightGlow(sky.night);
-    // the retro grade: Sega-blue sky, saturated paint, warm sun
+    // the grade: an arcade's clean blues and saturated paint under a warm sun, with the shadows
+    // open enough to see into (Dec 2026: it used to turn every sunlit wall and street to sand)
     const u = engine.post.grade.uniforms as Record<string, { value: number }>;
     // (by night it cools and calms down, so the neon reads instead of a tea-coloured haze)
     const nt = Math.max(0, Math.min(1, sky.night));
-    u.uSaturation.value = 1.28 - 0.16 * nt; u.uContrast.value = 1.16 + 0.04 * nt; u.uWarmth.value = 0.08 - 0.13 * nt;
+    u.uSaturation.value = 1.17 - 0.05 * nt; u.uContrast.value = 1.06 + 0.12 * nt; u.uWarmth.value = 0.012 - 0.06 * nt;
+    u.uVignette.value = 0.2 + 0.12 * nt;
+    (engine.post.grade.uniforms.uGain.value as THREE.Color).lerp(DAY_GAIN, 1 - nt);
 
     // 3-2-1-GO: the city runs, the cab waits
     if (!this.paused && this.countdown > 0) {

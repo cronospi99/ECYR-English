@@ -30,7 +30,7 @@ LINES_TS = REPO / "scripts/da-world-overlay/src/taxi/voiceLines.ts"
 SR = 24000
 THREADS = 2
 # Bump when the processing changes, so that cached clips are rebuilt.
-ENGINE_VERSION = "1"
+ENGINE_VERSION = "2"
 
 # voice = weighted blend of Kokoro styles; pitch in semitones; formant "shifted"
 # moves the vocal tract with the pitch (sounds younger / older).
@@ -108,12 +108,19 @@ def tidy(text: str) -> str:
     return re.sub(r"[A-Za-z]+", word, text)
 
 
-def split_interjection(spoken: str):
+def split_interjection(line: dict):
+    """-> (interjection kind or None, words left for the voice to read).
+
+    The subtitle decides the sound ("Aaah!" screams even if `say` reads "Ah!").
+    """
+    text, say = line["text"], line.get("say")
     for pattern, kind, *_ in INTERJECTIONS:
-        match = re.match(rf"\s*(?:{pattern})[\s.!,?]*", spoken, re.I)
+        match = re.match(rf"\s*(?:{pattern})[\s.!,?]*", text, re.I)
         if match:
-            return kind, spoken[match.end():].strip()
-    return None, spoken
+            if say:  # drop the first clause of `say`, its version of the sound
+                return kind, re.sub(r"^\s*[^.!?,]*[.!?,]+", "", say).strip()
+            return kind, text[match.end():].strip()
+    return None, say or text
 
 
 # --------------------------------------------------------------------- dsp
@@ -287,7 +294,7 @@ class Synth:
 
     def line(self, line: dict) -> np.ndarray:
         persona, emotion, intensity = line["persona"], line["emotion"], line["intensity"]
-        kind, rest = split_interjection(line.get("say") or line["text"])
+        kind, rest = split_interjection(line)
         parts = []
         if kind:
             s = self.sound(persona, kind)
@@ -330,7 +337,7 @@ def clip_for(synth_of, cache: Path, persona: str, line: dict | None, nv: str | N
                inter=[i[:5] for i in INTERJECTIONS])
     if nv:
         return cached(cache, {**key, "nv": nv}, lambda: synth_of().nonverbal(persona, nv))
-    key["line"] = [line.get("say") or line["text"], line["emotion"], line["intensity"]]
+    key["line"] = [line["text"], line.get("say"), line["emotion"], line["intensity"]]
     return cached(cache, key, lambda: synth_of().line(line))
 
 
@@ -368,7 +375,7 @@ def check(asr_dir: Path, lines: list[dict], clips: dict[str, np.ndarray], report
         stream.accept_waveform(16000, resample_poly(audio, 2, 3).astype(np.float32))
         rec.decode_stream(stream)
         heard = stream.result.text.strip()
-        kind, rest = split_interjection(line.get("say") or line["text"])
+        kind, rest = split_interjection(line)
         expected, got = words(tidy(rest)), words(heard)
         # A leading scream or sigh may be transcribed as anything, or skipped.
         options = [got] + ([got[1:], got[2:]] if kind else [])

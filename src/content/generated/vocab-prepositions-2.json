@@ -10,7 +10,7 @@
 {"w":"with","es":"con (instrumento)","ex":"The chef cut the bread with a sharp knife.","level":"A1","emoji":"🔪"},
 {"w":"without","es":"sin","ex":"My uncle always drinks his coffee without sugar.","level":"A1","emoji":"☕"},
 {"w":"by","es":"por (medio de envío o contacto)","ex":"We will send your tickets by email.","level":"A2","emoji":"📧"},
-{"w":"in","es":"a, en (material con que se escribe)","ex":"Please fill in the form in black ink.","level":"B1","emoji":"🖊️","wrong":"with black ink on the form (menos natural)","right":"in black ink"},
+{"w":"in","es":"a, en (material con que se escribe)","ex":"Please fill in the form in black ink.","level":"B1","emoji":"🖊️"},
 {"w":"by","es":"por (agente en pasiva)","ex":"This famous picture was painted by Picasso.","level":"A2","emoji":"🎨","wrong":"painted for Picasso (autor)","right":"painted by Picasso"},
 {"w":"in","es":"en, con (tono de voz)","ex":"The teacher told us the news in a loud voice.","level":"B1","emoji":"📢","wrong":"with a loud voice","right":"in a loud voice"},
 {"w":"in","es":"en (efectivo)","ex":"The market seller only wants to be paid in cash.","level":"B1","emoji":"💵"},

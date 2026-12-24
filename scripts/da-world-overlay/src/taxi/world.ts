@@ -294,8 +294,8 @@ function shapeSign(cell: number, rows: number, second: boolean, poly: [number, n
  * ------------------------------------------------------------------ */
 
 const SKY = {
-  top: new TColor('#3f9bff'), bottom: new TColor('#bfe4ff'), fog: new TColor('#cfe8fb'), sun: new TColor('#fff1d6'),
-  hemiSky: new TColor('#bfe4ff'), hemiGround: new TColor('#e3cf9e'),
+  top: new TColor('#3f9bff'), bottom: new TColor('#bfe4ff'), fog: new TColor('#d3e6f2'), sun: new TColor('#fff0dc'),
+  hemiSky: new TColor('#bfe4ff'), hemiGround: new TColor('#b9b0a2'),
 };
 void TMesh; void WATER_Y; void COAST_CURB;
 
@@ -684,9 +684,9 @@ export class TaxiWorld {
     const k = 1 - s.night / 0.25;
     s.top.lerp(SKY.top, k); s.bottom.lerp(SKY.bottom, k); s.fog.lerp(SKY.fog, k);
     s.sun.lerp(SKY.sun, k);
-    s.sunIntensity += (3.0 - s.sunIntensity) * k;
+    s.sunIntensity += (2.7 - s.sunIntensity) * k;
     s.hemiSky.lerp(SKY.hemiSky, k); s.hemiGround.lerp(SKY.hemiGround, k);
-    s.hemiIntensity += (0.9 - s.hemiIntensity) * k;
+    s.hemiIntensity += (1.05 - s.hemiIntensity) * k;
     s.envIntensity += (0.7 - s.envIntensity) * k;
     s.ambient *= 1 - 0.6 * k;
     s.dirX += (-0.5 - s.dirX) * k; s.dirY += (0.75 - s.dirY) * k; s.dirZ += (0.4 - s.dirZ) * k;
@@ -777,7 +777,7 @@ export class TaxiWorld {
     // the street surface says where you are: brick in the old town, stone setts in the market
     // quarter, concrete slabs by the docks and the airport, grooved concrete on the steep hill
     // streets (as in San Francisco), asphalt everywhere else
-    const BRICK = rgb('#b0765c'), CONC = rgb('#c4beb2'), SETTS = rgb('#9c958c'), SLAB = rgb('#aeaca6');
+    const BRICK = rgb('#b0765c'), CONC = rgb('#8d8b87'), SETTS = rgb('#8e8880'), SLAB = rgb('#918f8b');
     const road = (x0: number, x1: number, z0: number, z1: number): void => {
       if (x1 - x0 < 0.01 || z1 - z0 < 0.01) return;
       const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;

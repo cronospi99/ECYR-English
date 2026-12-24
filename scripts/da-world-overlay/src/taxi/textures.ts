@@ -1,7 +1,7 @@
 /**
  * Taxi Rush — procedural textures for the city.
  *
- * One 1024x512 atlas of 128px cells holds every wall, window, shopfront, roof
+ * One atlas of 8x4 cells (128 px each; 256 px on the high tiers, see setCityDetail) holds every wall, window, shopfront, roof
  * and a few solid cells for props. A second canvas with the same layout is the
  * emissive map: the lit windows. The whole city (buildings, lamp posts, trees,
  * traffic-light steel) is drawn with ONE material that uses this pair, so the
@@ -23,6 +23,18 @@ const CELL_PX = 128;
 const COLS = 8, ROWS = 4;
 const W = CELL_PX * COLS, H = CELL_PX * ROWS;
 
+/**
+ * How much the city's materials do (ECYR, Dec 2026). Set once, before the city is built:
+ *   0 low:    the plain atlas;
+ *   1 medium: rooms behind the windows, wear on the streets;
+ *   2 high:   the same with a sharper atlas (256 px cells: the lettering on doors reads).
+ */
+let detail = 0;
+export function setCityDetail(quality: string): void {
+  detail = quality === 'low' ? 0 : quality === 'medium' ? 1 : 2;
+  for (const m of [material, ground]) if (m) m.needsUpdate = true;
+}
+
 /** [column, row] of every cell; `a`/`b` variants differ only in which windows are lit. */
 export const CELL = {
   officeStripA: [0, 0], officeStripB: [1, 0],
@@ -42,6 +54,9 @@ export const CELL = {
   stripes: [4, 2],
   pitch: [5, 2],
   planks: [6, 2],
+  shopC: [0, 3], shopD: [1, 3],
+  loftA: [2, 3], loftB: [3, 3],
+  ribA: [4, 3], ribB: [5, 3],
 } as const;
 export type CellName = keyof typeof CELL;
 
@@ -60,10 +75,12 @@ const LIT = ['#ffd58a', '#ffe7b0', '#ffc46b', '#fff0c8', '#b7dcff'];
 
 function makeAtlas(): { map: CanvasTexture; emissive: CanvasTexture } {
   const cv = document.createElement('canvas');
-  cv.width = W; cv.height = H;
+  const S = detail > 1 ? 2 : 1;
+  cv.width = W * S; cv.height = H * S;
   const ev = document.createElement('canvas');
-  ev.width = W; ev.height = H;
+  ev.width = W; ev.height = H; // (only the lit panes: it never needs to be sharp)
   const c = cv.getContext('2d')!;
+  c.scale(S, S);
   const e = ev.getContext('2d')!;
   e.fillStyle = '#000'; e.fillRect(0, 0, W, H);
   const rand = mulberry32(777);
@@ -128,6 +145,55 @@ function makeAtlas(): { map: CanvasTexture; emissive: CanvasTexture } {
     pane(x + 8, y + 46, 76, 72, rand() < lit); frame(x + 8, y + 46, 76, 72);
     c.fillStyle = '#6c4b34'; c.fillRect(x + 94, y + 46, 26, 82);
     pane(x + 98, y + 52, 18, 40, rand() < lit);
+    // a card in the door and one in the window: words a learner meets on every street
+    card(x + 99, y + 62, 16, 9, name === 'shopA' ? 'OPEN' : 'PULL', '#ffffff', '#b3261e');
+    if (name === 'shopB') card(x + 14, y + 98, 30, 14, 'SALE', '#b3261e', '#ffffff');
+  };
+  const card = (x: number, y: number, w: number, h: number, text: string, bg: string, fg: string): void => {
+    c.fillStyle = bg; c.fillRect(x, y, w, h);
+    c.fillStyle = fg; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = `800 ${h * 0.78}px Arial,sans-serif`;
+    c.fillText(text, x + w / 2, y + h / 2 + 0.5, w - 2);
+  };
+  /** Two more shopfronts: a painted timber front with small panes, and a wide modern one. */
+  const shopTimber = (lit: number): void => {
+    const [x, y] = cellAt('shopC');
+    fill('shopC', WALL);
+    c.fillStyle = '#2f4f45'; c.fillRect(x, y + 8, CELL_PX, 120);
+    c.fillStyle = '#3d6457'; c.fillRect(x + 3, y + 11, CELL_PX - 6, 22);
+    for (let q = 0; q < 3; q++) for (let r = 0; r < 2; r++) pane(x + 8 + q * 26, y + 42 + r * 32, 24, 30, rand() < lit);
+    c.fillStyle = '#27423a'; c.fillRect(x + 8, y + 108, 76, 16);
+    c.fillStyle = '#6b2f2a'; c.fillRect(x + 92, y + 40, 28, 88);
+    pane(x + 97, y + 46, 18, 44, rand() < lit);
+    card(x + 98, y + 60, 16, 9, 'OPEN', '#ffffff', '#1f6b3a');
+    c.fillStyle = '#d8b84a'; c.fillRect(x + 95, y + 96, 3, 7);
+  };
+  const shopWide = (lit: number): void => {
+    const [x, y] = cellAt('shopD');
+    fill('shopD', '#cfcac0');
+    c.fillStyle = '#2b2f36'; c.fillRect(x, y + 10, CELL_PX, 22); c.fillRect(x, y + 122, CELL_PX, 6);
+    pane(x + 4, y + 36, 58, 86, rand() < lit); pane(x + 66, y + 36, 27, 86, true); pane(x + 97, y + 36, 27, 86, true);
+    c.fillStyle = '#2b2f36'; c.fillRect(x + 62, y + 32, 4, 90); c.fillRect(x + 93, y + 32, 4, 90);
+    c.fillStyle = '#c9ced4'; c.fillRect(x + 89, y + 76, 2, 18); c.fillRect(x + 99, y + 76, 2, 18);
+    card(x + 70, y + 58, 19, 10, 'PUSH', '#2b2f36', '#ffffff');
+    card(x + 10, y + 100, 46, 14, 'NEW IN!', '#ffcf3a', '#23262c');
+  };
+  /** Warehouse lofts: big gridded windows under a flat arch. */
+  const loft = (name: CellName, lit: number): void => {
+    const [x, y] = cellAt(name);
+    fill(name, WALL); speckle(x, y, CELL_PX, CELL_PX, 30);
+    c.fillStyle = '#c9c1b0'; c.fillRect(x + 12, y + 14, 104, 9); c.fillRect(x + 10, y + 110, 108, 6);
+    c.fillStyle = '#34383d'; c.fillRect(x + 16, y + 23, 96, 87);
+    const on = rand() < lit;
+    for (let q = 0; q < 4; q++) for (let r = 0; r < 3; r++) pane(x + 18.5 + q * 23.2, y + 25.5 + r * 28.2, 21, 26, on && rand() < 0.85);
+  };
+  /** Curtain wall with fins: glass from floor to floor between bright ribs. */
+  const rib = (name: CellName, lit: number): void => {
+    const [x, y] = cellAt(name);
+    fill(name, '#dedbd2');
+    for (let i = 0; i < 3; i++) pane(x + 5 + i * 41.5, y + 4, 34, 98, rand() < lit);
+    c.fillStyle = '#8b98a3'; c.fillRect(x, y + 104, CELL_PX, 20);
+    c.fillStyle = '#f4f2ec'; for (let i = 0; i < 3; i++) c.fillRect(x + i * 41.5, y, 4, CELL_PX);
   };
   const ind = (name: CellName, lit: number): void => {
     const [x, y] = cellAt(name);
@@ -142,6 +208,9 @@ function makeAtlas(): { map: CanvasTexture; emissive: CanvasTexture } {
   resi('resiA', 0.45); resi('resiB', 0.3);
   tall('tallA', 0.45); tall('tallB', 0.3);
   shop('shopA', 0.8); shop('shopB', 0.55);
+  shopTimber(0.8); shopWide(0.8);
+  loft('loftA', 0.5); loft('loftB', 0.3);
+  rib('ribA', 0.5); rib('ribB', 0.35);
   ind('indA', 0.4); ind('indB', 0.25);
 
   { // roller shutter + wall
@@ -204,6 +273,69 @@ function makeAtlas(): { map: CanvasTexture; emissive: CanvasTexture } {
   return { map, emissive };
 }
 
+/**
+ * Rooms behind the glass, without a triangle more (interior mapping): the view ray is followed
+ * into a box the size of the bay, and what it meets (back wall, side walls, floor, ceiling, a
+ * piece of furniture, a blind, or shelves full of goods in a shop) is computed on the spot.
+ * The bay's size in metres comes from the derivatives of the atlas coordinate, so it works for
+ * any bay without another attribute; it fades to plain glass where a room would be a few pixels.
+ */
+const ROOMS = /* glsl */ `
+  vec2 txDq; vec2 txDp;
+  void txMeasure() {
+    vec3 n = normalize( vDwSN ); vec3 t = vec3( n.z, 0.0, -n.x );
+    vec2 g = vMapUv * vec2( 8.0, 4.0 ), p = vec2( dot( vDwSW, t ), vDwSW.y );
+    txDq = abs( dFdx( g ) ) + abs( dFdy( g ) ); txDp = abs( dFdx( p ) ) + abs( dFdy( p ) );
+  }
+  vec3 txRoom( out float shop ) {
+    vec3 n = normalize( vDwSN ); vec3 t = vec3( n.z, 0.0, -n.x );
+    vec3 V = normalize( vDwSW - cameraPosition );
+    vec2 g = vMapUv * vec2( 8.0, 4.0 ), cell = floor( g ), q = fract( g );
+    vec2 S = clamp( txDp / max( txDq, vec2( 1e-6 ) ), vec2( 1.2 ), vec2( 7.0 ) );
+    shop = cell.x < 1.5 && ( abs( cell.y - 2.0 ) < 0.5 || cell.y < 0.5 ) ? 1.0 : 0.0;
+    vec3 c = vDwSW - t * ( q.x - 0.5 ) * S.x - vec3( 0.0, ( q.y - 0.5 ) * S.y, 0.0 );
+    float h1 = 0.5 + 0.5 * sin( dot( c, vec3( 2.9, 1.7, 2.3 ) ) ), h2 = 0.5 + 0.5 * sin( dot( c, vec3( 1.3, 3.1, 1.9 ) ) + 1.7 );
+    float D = shop > 0.5 ? 4.2 : 3.2;
+    vec2 p = q * S;
+    vec3 d = vec3( dot( V, t ), V.y, max( 1e-3, -dot( V, n ) ) );
+    float tx = abs( d.x ) < 1e-4 ? 1e4 : ( ( d.x > 0.0 ? S.x : 0.0 ) - p.x ) / d.x;
+    float ty = abs( d.y ) < 1e-4 ? 1e4 : ( ( d.y > 0.0 ? S.y : 0.0 ) - p.y ) / d.y;
+    float tz = D / d.z, tm = min( tz, min( tx, ty ) );
+    vec3 h = vec3( p + d.xy * tm, d.z * tm );
+    vec3 wall = mix( vec3( 0.62, 0.50, 0.36 ), vec3( 0.42, 0.50, 0.52 ), h1 );
+    vec3 col;
+    if ( tm == tz ) {
+      col = wall * 0.75;
+      if ( shop > 0.5 ) {
+        // shelves of coloured goods
+        float row = h.y / 0.52; vec2 id = vec2( floor( h.x / 0.21 ), floor( row ) );
+        vec3 goods = 0.45 + 0.4 * cos( vec3( 0.0, 2.1, 4.2 ) + dot( id, vec2( 2.4, 5.1 ) ) + h1 * 6.0 );
+        float in1 = step( 0.12, fract( row ) ) * step( fract( row ), 0.72 ) * step( 0.1, fract( h.x / 0.21 ) ) * step( h.y, 2.6 );
+        col = mix( wall * 0.45, goods, in1 );
+      } else {
+        vec2 a = abs( h.xy - S * vec2( 0.28 + 0.4 * h2, 0.58 ) ) - vec2( 0.34, 0.26 );
+        if ( max( a.x, a.y ) < 0.0 ) col = max( a.x, a.y ) > -0.05 ? vec3( 0.12 ) : 0.3 + 0.3 * cos( vec3( 0.0, 1.7, 3.6 ) + h1 * 9.0 + h.y * 3.0 );
+      }
+    } else if ( tm == ty ) {
+      col = d.y > 0.0 ? wall * 1.15 + 1.6 * smoothstep( 0.42, 0.3, length( h.xz - vec2( S.x * 0.5, D * 0.45 ) ) ) : vec3( 0.21, 0.13, 0.08 ) * ( 0.8 + 0.4 * step( 0.5, fract( h.x * 2.2 ) ) );
+    } else col = wall * 0.55;
+    col *= mix( 1.0, 0.5, h.z / D );
+    // one piece of furniture half way in (a counter in a shop)
+    float tf = D * 0.42 / d.z;
+    if ( tf < tm ) {
+      vec2 f = p + d.xy * tf;
+      float top = shop > 0.5 ? 0.95 : 0.55 + 0.6 * h2, a = S.x * ( shop > 0.5 ? 0.12 : 0.5 * h1 ), b = a + S.x * 0.45;
+      if ( f.y < top && f.x > a && f.x < b ) col = mix( vec3( 0.2, 0.11, 0.06 ), vec3( 0.1, 0.13, 0.17 ), h1 ) * ( f.y > top - 0.07 ? 2.2 : 1.0 );
+    }
+    // a blind part of the way down
+    if ( shop < 0.5 && h2 > 0.45 ) {
+      float edge = 1.0 - 0.62 * h1;
+      if ( q.y > edge ) col = vec3( 0.55, 0.52, 0.45 ) * ( 0.8 + 0.2 * step( 0.4, fract( p.y * 11.0 ) ) );
+    }
+    return col;
+  }
+`;
+
 let material: MeshStandardMaterial | null = null;
 
 /**
@@ -254,9 +386,25 @@ export function cityMaterial(): MeshStandardMaterial {
         metalnessFactor = mix(metalnessFactor, 0.55, dwGlass);
         roughnessFactor = mix(roughnessFactor, 0.07, dwGlass);`,
       );
+    if (detail > 0) {
+      shader.fragmentShader = shader.fragmentShader
+        // glass is glass whatever colour the building is painted
+        .replace('#include <color_fragment>', '#include <color_fragment>\n        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.20, 0.27, 0.32), dwGlass);\n        txMeasure();')
+        .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        if (dwGlass > 0.5) {
+          float k = 1.0 - smoothstep(34.0, 62.0, length(vViewPosition));
+          if (k > 0.0) {
+            float shop; vec3 room = txRoom(shop);
+            float night = clamp(emissive.r, 0.0, 1.0);
+            // by day the rooms are dimmer than the street; by night only the lit ones show
+            totalEmissiveRadiance = mix(totalEmissiveRadiance, totalEmissiveRadiance * (0.25 + room * 1.7) + room * (1.0 - night) * mix(0.16, 0.34, shop), k);
+          }
+        }`);
+    }
     injectSurface(shader, 'dwCityLayer', '0.85');
+    if (detail > 0) shader.fragmentShader = shader.fragmentShader.replace('\nvoid main() {', ROOMS + '\nvoid main() {');
   };
-  material.customProgramCacheKey = () => 'taxi-city-pbr';
+  material.customProgramCacheKey = () => 'taxi-city-pbr' + (detail > 0 ? '-rooms' : '');
   registerGlow('window', material);
   return material;
 }
@@ -281,8 +429,33 @@ export function groundMaterial(): MeshStandardMaterial {
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvTxLayer = aLayer;');
     shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vTxLayer;');
     injectSurface(shader, 'vTxLayer', '1.0');
+    if (detail > 0) {
+      // years of use: tar patches, oil and tyre polish on the roads, damp stains on the pavement
+      shader.fragmentShader = shader.fragmentShader
+        .replace('\nvoid main() {', `
+          float txH( vec2 p ) { p = fract( p * vec2( 0.1031, 0.1130 ) ); p += dot( p, p.yx + 33.33 ); return fract( ( p.x + p.y ) * p.x ); }
+          float txN( vec2 p ) { vec2 i = floor( p ), f = fract( p ); f = f * f * ( 3.0 - 2.0 * f ); return mix( mix( txH( i ), txH( i + vec2( 1.0, 0.0 ) ), f.x ), mix( txH( i + vec2( 0.0, 1.0 ) ), txH( i + vec2( 1.0 ) ), f.x ), f.y ); }
+          void main() {`)
+        .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+          if ( vTxLayer > -0.5 && ( vTxLayer < 1.5 || vTxLayer > 2.5 ) ) {
+            float far = 1.0 - smoothstep( 40.0, 95.0, length( vViewPosition ) );
+            float big = txN( vDwSW.xz * 0.21 ), mid = txN( vDwSW.xz * 0.9 + 7.0 );
+            float road = vTxLayer < 0.5 || vTxLayer > 2.5 ? 1.0 : 0.0;
+            diffuseColor.rgb *= 1.0 - far * ( 0.20 * smoothstep( 0.35, 0.8, big ) + 0.12 * smoothstep( 0.55, 0.9, mid ) );
+            // a repair: an L of fresher, darker tar now and then
+            vec2 cell = floor( vDwSW.xz / 5.3 ), in5 = fract( vDwSW.xz / 5.3 );
+            float r = txH( cell + 3.1 );
+            if ( road > 0.5 && r > 0.8 ) {
+              vec2 e = min( in5, vec2( 0.32 + r * 0.5, 0.75 ) - in5 );
+              float patchK = smoothstep( 0.0, 0.012, min( e.x, e.y ) );
+              diffuseColor.rgb *= 1.0 - 0.24 * patchK * far;
+              roughnessFactor -= 0.12 * patchK * far;
+            }
+            roughnessFactor = clamp( roughnessFactor - 0.16 * road * smoothstep( 0.62, 0.85, big ), 0.05, 1.0 );
+          }`);
+    }
   };
-  m.customProgramCacheKey = () => 'taxi-ground';
+  m.customProgramCacheKey = () => 'taxi-ground' + (detail > 0 ? '-worn' : '');
   ground = m;
   return m;
 }

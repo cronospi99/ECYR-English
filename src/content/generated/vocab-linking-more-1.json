@@ -92,7 +92,7 @@
 {"id":"time","items":[
 {"w":"Nowadays","es":"Hoy en día","ex":"Nowadays, most people pay with their phones.","pos":"both","register":"neutral","level":"A2","note_es":"Con presente. No se dice 'nowadays days'."},
 {"w":"In the end","es":"Al final","ex":"We argued about the film, but in the end we agreed.","pos":"both","register":"neutral","level":"B1","note_es":"'In the end' = finalmente; 'at the end of' = al final de algo."},
-{"w":"Just as","es":"Justo cuando","ex":"Just as I sat down to eat, the doorbell rang.","pos":"both","register":"neutral","level":"B2","note_es":"+ sujeto y verbo. No confundir con 'just as... as' (tan... como)."},
+{"w":"Just then","es":"Justo entonces","ex":"I was about to give up; just then, the phone rang.","pos":"both","register":"neutral","level":"B1","note_es":"Se usa en relatos en pasado. No confundir con 'just now' (hace un momento)."},
 {"w":"In the meantime","es":"Mientras tanto","ex":"Dinner will be ready at eight; in the meantime, have some bread.","pos":"start","register":"neutral","level":"B2","note_es":"Con coma. No va seguido de 'that'."},
 {"w":"The moment","es":"En cuanto","ex":"I'll text you the moment the results are published.","pos":"mid","register":"neutral","level":"B2","note_es":"+ sujeto y verbo en presente, sin 'will'."},
 {"w":"Every time","es":"Cada vez que","ex":"Every time I visit my aunt, she bakes a cake.","pos":"both","register":"neutral","level":"A2","note_es":"+ sujeto y verbo, sin 'that'."},

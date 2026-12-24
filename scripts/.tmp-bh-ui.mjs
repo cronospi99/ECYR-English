@@ -11,9 +11,11 @@ const SHOTS = process.env.SHOTS ?? '';
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  FAIL', m); } };
 if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
+// para correr solo una parte: ONLY=free|travel|cards y VP=desktop|mobile
+const pick = (part, list) => (process.env.ONLY && process.env.ONLY !== part ? [] : list.filter(([n]) => !process.env.VP || n === process.env.VP));
 const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
 
-for (const [name, vp] of [['desktop', { width: 1440, height: 900 }], ['mobile', { width: 390, height: 844 }]]) {
+for (const [name, vp] of pick('free', [['desktop', { width: 1440, height: 900 }], ['mobile', { width: 390, height: 844 }]])) {
   const ctx = await browser.newContext({ viewport: vp, ...(name === 'mobile' ? { isMobile: true, hasTouch: true } : {}) });
   const page = await ctx.newPage();
   const errors = [];
@@ -108,7 +110,7 @@ async function waitGlobe(page, mode = '3d') {
   await page.waitForTimeout(mode === '3d' ? 3500 : 800); // hi-res map + focus animation
 }
 
-for (const [name, vp] of [['desktop', { width: 1440, height: 900 }], ['mobile', { width: 390, height: 844 }]]) {
+for (const [name, vp] of pick('travel', [['desktop', { width: 1440, height: 900 }], ['mobile', { width: 390, height: 844 }]])) {
   const touch = name === 'mobile';
   const msg = `[travel ${name}]`;
   const newCtx = async (flat = false) => {
@@ -275,7 +277,7 @@ for (const [name, vp] of [['desktop', { width: 1440, height: 900 }], ['mobile', 
 }
 
 // ============================================================ country cards: flag, consultation and tutorial
-for (const [name, vp] of [['desktop', { width: 1366, height: 768 }], ['mobile', { width: 390, height: 844 }]]) {
+for (const [name, vp] of pick('cards', [['desktop', { width: 1366, height: 768 }], ['mobile', { width: 390, height: 844 }]])) {
   const touch = name === 'mobile', msg = `[cards ${name}]`;
   const ctx = await browser.newContext({ viewport: vp, ...(touch ? { isMobile: true, hasTouch: true } : {}) });
   const page = await ctx.newPage();

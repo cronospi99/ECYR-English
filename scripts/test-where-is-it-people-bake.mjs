@@ -5,7 +5,7 @@
  *     direcciones (cm, base64). También con la cabeza girada a los lados.
  *   · seats[escena|mueble|plaza][personaje]: cómo se sienta ahí de verdad (z, bajada de cadera, pies): probado con la
  *     malla contra el mueble y todo lo que tiene alrededor. Quien no cabe bien no aparece.
- * Uso: node scripts/test-where-is-it-people-bake.mjs   (al cambiar people/scenes.ts, people/seat.ts o los modelos)
+ * Uso: node scripts/test-where-is-it-people-bake.mjs [--seats]   (--seats: solo los asientos, si los modelos no cambiaron; al cambiar people/scenes.ts, people/seat.ts o los modelos)
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -32,14 +32,17 @@ function look(c, a) {
   return () => { if (c.lookSaved) { c.neck.quaternion.copy(c.lookSaved[0]); c.head.quaternion.copy(c.lookSaved[1]); } c.lookSaved = null; c.lookGoal = c.lookCur = 0; };
 }
 
+const old = process.argv.includes('--seats') && fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
+const only = process.env.IDS?.split(',');
 const env = {}, seats = {};
 const scenes = PEOPLE_ROOMS.map((id) => { const s = peopleScene(id), so = buildSolids(s); return { s, shapes: so.near.map(shape) }; });
-const cast = CATALOG.map((c) => c.id);
+const cast = CATALOG.map((c) => c.id).filter((i) => !only || only.includes(i));
 const t0 = Date.now();
 for (const id of cast) {
   const c = newCharacter(await template(id));
   env[id] = {};
-  for (const clip of CLIPS) {
+  if (old) env[id] = { ...old.env[id] };
+  else for (const clip of only ? [] : CLIPS) {
     const dur = c.template.clips.get(clip)?.duration;
     if (!dur) continue;
     const e = blank(), n = Math.max(16, Math.round(dur * 4));
@@ -65,6 +68,8 @@ for (const id of cast) {
     if (!v) { sp.fit = { drop: dropCm / 100, push: 0 }; v = [0.3, 4.1, 7.7].map((t) => { pose('sit', t); return skinned(c, { dense: true }); }); drops.set(dropCm, v); }
     return v;
   };
+  // the hips' underside alone, to know that the person really rests on the seat
+  const hips = (p) => { const o = []; for (let i = 0; i < p.length; i += 3) if (Math.abs(p[i]) < 0.2 && p[i + 2] > -0.16 && p[i + 2] < 0.14 && p[i + 1] > 0.3 && p[i + 1] < 0.75) o.push(p[i], p[i + 1], p[i + 2]); return Float32Array.from(o); };
   const sitEnv = blank();
   let anySeat = false;
   for (const { s, shapes } of scenes) {
@@ -87,11 +92,8 @@ for (const id of cast) {
             const cl = clouds(dropCm);
             const d = deepest(cl[0], own, x, 0, z, 0.016);
             if (d.d > 0.016) continue;
-            // is it really resting on it? the hips' underside must touch the seat: a finger lower and it sinks
-            const lower = deepest(clouds(dropCm + 1), own, x, 0, z);
-            if (up === -30) break;
-            const rest = lower.at && Math.abs(lower.at[2] - z) < 0.16 && Math.abs(lower.at[0] - x) < 0.24;
-            if (!rest) break;
+            // is it really resting on it? the hips' underside must touch the seat: 2 cm lower and it sinks
+            if (up === -30 || !deepest(hips(clouds(dropCm + 2)[0]), own, x, 0, z).d) break;
             best = { z, drop: dropCm / 100 };
             break;
           }
@@ -126,6 +128,7 @@ for (const id of cast) {
   if (anySeat) env[id].seat = pack(sitEnv);
   console.log(id, `bajo ${under.toFixed(2)} espalda ${back.toFixed(2)}`, ((Date.now() - t0) / 1000).toFixed(0) + ' s');
 }
+if (only) { console.log(JSON.stringify(seats).slice(0, 600)); process.exit(); }
 fs.writeFileSync(OUT, JSON.stringify({ env, seats }));
 console.log('→', OUT, (fs.statSync(OUT).size / 1024).toFixed(0), 'KB');
 for (const [k, v] of Object.entries(seats)) console.log(k, Object.keys(v).length, Object.keys(v).join(' '));

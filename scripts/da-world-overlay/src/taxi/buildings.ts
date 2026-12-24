@@ -46,6 +46,8 @@ interface Look {
   groundH: number;
   upper: [CellName, CellName];
   ground: 'shop' | 'hall' | 'house' | 'plain';
+  /** Which pair of shopfronts. */
+  shops: [CellName, CellName];
   bayW: number;
   tint: RGB;
   roof: RGB;
@@ -70,14 +72,14 @@ const range = (r: () => number, a: number, b: number): number => a + Math.floor(
 function lookFor(lot: Lot, r: () => number): Look {
   const z = lot.zone;
   const base: Look = {
-    floors: 3, floorH: 3, groundH: 3.4, upper: ['resiA', 'resiB'], ground: 'plain', bayW: 2.2,
+    floors: 3, floorH: 3, groundH: 3.4, upper: ['resiA', 'resiB'], ground: 'plain', shops: ['shopA', 'shopB'], bayW: 2.2,
     tint: rgb(pick(r, WARM)), roof: rgb(pick(r, GRAVEL)), tiers: 1, gable: false,
   };
   const shopZone = z === 'centre' || z === 'downtown' || z === 'market' || z === 'oldtown' || z === 'harbour';
   switch (lot.kind) {
     case 'tower': {
       base.floors = z === 'downtown' ? range(r, 10, 18) : z === 'centre' ? range(r, 7, 12) : range(r, 6, 10);
-      base.upper = r() < 0.5 ? ['officeStripA', 'officeStripB'] : ['officeGridA', 'officeGridB'];
+      { const v = r(); base.upper = v < 0.36 ? ['officeStripA', 'officeStripB'] : v < 0.68 ? ['officeGridA', 'officeGridB'] : ['ribA', 'ribB']; }
       base.tint = rgb(pick(r, COOL));
       base.groundH = 3.8;
       base.bayW = 2.0;
@@ -87,9 +89,9 @@ function lookFor(lot: Lot, r: () => number): Look {
     }
     case 'block': {
       base.floors = z === 'centre' ? range(r, 3, 7) : z === 'downtown' ? range(r, 4, 8) : range(r, 3, 5);
-      const kinds: [CellName, CellName][] = z === 'oldtown' ? [['tallA', 'tallB']]
-        : z === 'downtown' ? [['officeGridA', 'officeGridB'], ['officeStripA', 'officeStripB']]
-          : z === 'centre' ? [['resiA', 'resiB'], ['officeGridA', 'officeGridB'], ['tallA', 'tallB']]
+      const kinds: [CellName, CellName][] = z === 'oldtown' ? [['tallA', 'tallB'], ['loftA', 'loftB']]
+        : z === 'downtown' ? [['officeGridA', 'officeGridB'], ['officeStripA', 'officeStripB'], ['loftA', 'loftB'], ['ribA', 'ribB']]
+          : z === 'centre' ? [['resiA', 'resiB'], ['officeGridA', 'officeGridB'], ['tallA', 'tallB'], ['loftA', 'loftB']]
             : [['resiA', 'resiB'], ['officeGridA', 'officeGridB']];
       base.upper = pick(r, kinds);
       base.tint = rgb(pick(r, z === 'oldtown' || z === 'campus' ? BRICK.concat(WARM) : z === 'downtown' ? COOL.concat(WARM) : z === 'market' ? PASTEL.concat(WARM) : WARM.concat(COOL, PASTEL)));
@@ -132,6 +134,11 @@ function lookFor(lot: Lot, r: () => number): Look {
     base.tiers = 1;
   }
   if (lot.shop && base.ground === 'plain') base.ground = 'shop';
+  // the shopfronts go with the quarter: painted timber in the old streets, plate glass downtown
+  {
+    const v = (lot.seed >>> 3) % 3, old = z === 'oldtown' || z === 'market' || z === 'coast' || z === 'campus';
+    base.shops = v === 0 ? ['shopA', 'shopB'] : old ? (v === 1 ? ['shopC', 'shopB'] : ['shopC', 'shopA']) : v === 1 ? ['shopD', 'shopB'] : ['shopD', 'shopC'];
+  }
   switch (lot.icon) {
     case 'hospital':
       base.floors = Math.min(6, Math.max(4, base.floors)); base.tint = rgb('#eef2f5'); base.upper = ['officeGridA', 'officeGridB']; base.gable = false; base.tiers = 1; base.ground = 'shop';
@@ -184,7 +191,7 @@ function walls(m: Mesher, t: Rect, y: number, floors: number, look: Look, r: () 
       const uvFor = (i: number): [number, number, number, number] => {
         let c: CellName;
         if (!ground) c = upper();
-        else if (look.ground === 'shop') c = isFront ? (i % 2 ? 'shopB' : 'shopA') : upper();
+        else if (look.ground === 'shop') c = isFront ? look.shops[i % 2] : upper();
         else if (look.ground === 'hall') c = isFront && i === shutterBay % bays ? 'shutter' : i % 2 ? 'indB' : 'indA';
         else if (look.ground === 'house') c = isFront && i === 0 ? 'door' : upper();
         else c = upper();
@@ -424,7 +431,7 @@ function emitLandmark(m: Mesher, lot: Lot, r: () => number): void {
   }
   const front: '+z' | '-z' = lot.face === 'up' ? '-z' : '+z';
   const look: Look = {
-    floors: 1, floorH: 4.4, groundH: 4.4, upper: ['indA', 'indB'], ground: 'hall', bayW: 3,
+    floors: 1, floorH: 4.4, groundH: 4.4, upper: ['indA', 'indB'], ground: 'hall', shops: ['shopA', 'shopB'], bayW: 3,
     tint: rgb(lot.landmark === 'airport' ? '#a8c3d8' : '#d8bf8a'), roof: rgb('#8f9aa3'), tiers: 1, gable: false,
   };
   const y = walls(m, t, GROUND, 1, look, r, front, true, false);

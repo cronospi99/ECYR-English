@@ -1,8 +1,9 @@
 /* Preposiciones de lugar: escenas casi estáticas. */
-import { Arrow, BoxBack, BoxFront, Cat, Crate, DEEP, FACE, Floor, House, KEY, LINE, Measure, SIDE, SOFT, Spot, Table, Tree, type Scene } from './pieces';
+import type { ReactNode } from 'react';
+import {Arrow, BoxBack, BoxFront, Cat, Crate, DEEP, FACE, Floor, House, KEY, LINE, Measure, SIDE, SOFT, Spot, Table, Tree, type Scene } from './pieces';
 
 /** Respiración mínima para que la escena no parezca congelada. */
-function Idle({ play, children }: { play: boolean; children: React.ReactNode }) {
+function Idle({ play, children }: { play: boolean; children: ReactNode }) {
   return (
     <g>
       {play && <animateTransform attributeName="transform" type="translate" values="0 0;0 -1.5;0 0" dur="3.5s" repeatCount="indefinite" />}
@@ -29,7 +30,7 @@ export const PLACE: Record<string, Scene> = {
       <Floor />
       <BoxBack x={45} y={72} w={70} />
       <Idle play={p}>
-        <Cat x={80} y={93} />
+        <Cat x={80} y={86} />
       </Idle>
       <BoxFront x={45} y={72} w={70} h={30} />
     </>
@@ -164,9 +165,7 @@ export const PLACE: Record<string, Scene> = {
     <>
       <Floor />
       <Table x={58} y={76} w={44} />
-      <g style={{ filter: 'grayscale(1)' }}>
-        <Cat x={30} y={101} flip />
-      </g>
+      <Cat x={30} y={101} flip grey />
       <Cat x={130} y={101} />
       <Measure from={[47, 62]} to={[113, 62]} />
     </>

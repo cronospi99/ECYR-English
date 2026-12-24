@@ -371,7 +371,7 @@ export function buildClassicCab(look: ClassicLook): ClassicCab {
   const paint = new THREE.MeshPhysicalMaterial({ color: look.color, metalness: 0.15, roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.2 });
   const { map, orm } = paletteTextures(look.stripe, look.number);
   const palette = new THREE.MeshStandardMaterial({ map, roughnessMap: orm, metalnessMap: orm, roughness: 1, metalness: 1 });
-  const glass = new THREE.MeshStandardMaterial({ color: '#9bd3ff', metalness: 0.1, roughness: 0.05, transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 1.5 });
+  const glass = new THREE.MeshStandardMaterial({ color: '#a9c4d2', metalness: 0.1, roughness: 0.05, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 1.5 });
   const lampTex = lampTexture(look.roof);
   const lamps = new THREE.MeshStandardMaterial({ map: lampTex, emissiveMap: lampTex, emissive: new THREE.Color('#ffffff'), emissiveIntensity: 0.6, roughness: 0.25 });
   const tail = new THREE.MeshStandardMaterial({ color: '#d3202b', emissive: new THREE.Color('#ff2030'), emissiveIntensity: 0.6, roughness: 0.25 });

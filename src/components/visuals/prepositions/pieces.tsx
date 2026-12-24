@@ -18,12 +18,14 @@ export const KEY = 'var(--blue)';
 export const SOFT = 'color-mix(in srgb, var(--blue) 22%, var(--card))';
 
 /** El gatito. (x, y) es el punto donde apoya; mide unos 33 × s de alto. */
-export function Cat({ x, y, s = 1, flip = false, tilt = 0 }: { x: number; y: number; s?: number; flip?: boolean; tilt?: number }) {
+export function Cat({ x, y, s = 1, flip = false, tilt = 0, grey = false }: { x: number; y: number; s?: number; flip?: boolean; tilt?: number; grey?: boolean }) {
+  const fur = grey ? DEEP : 'var(--orange)';
+  const ink = grey ? LINE : 'var(--orange-ink)';
   return (
     <g transform={`translate(${x} ${y}) rotate(${tilt}) scale(${flip ? -s : s} ${s})`}>
-      <path d="M7 -4 C19 -2 20 -12 15 -18" fill="none" stroke="var(--orange-ink)" strokeWidth={6} />
-      <path d="M7 -4 C19 -2 20 -12 15 -18" fill="none" stroke="var(--orange)" strokeWidth={3} />
-      <g fill="var(--orange)" stroke="var(--orange-ink)" strokeWidth={1.6}>
+      <path d="M7 -4 C19 -2 20 -12 15 -18" fill="none" stroke={ink} strokeWidth={6} />
+      <path d="M7 -4 C19 -2 20 -12 15 -18" fill="none" stroke={fur} strokeWidth={3} />
+      <g fill={fur} stroke={ink} strokeWidth={1.6}>
         <ellipse cx={0} cy={-8} rx={10} ry={8} />
         <path d="M-9 -23 L-9 -33 L-1 -28 L1 -28 L9 -33 L9 -23 Z" />
         <circle cx={0} cy={-20} r={9.5} />
@@ -37,7 +39,7 @@ export function Cat({ x, y, s = 1, flip = false, tilt = 0 }: { x: number; y: num
         <circle cx={3.3} cy={-20.7} r={1.5} />
         <path d="M-1.6 -17.4 h3.2 L0 -15.6 Z" />
       </g>
-      <path d="M-4 -1 v-3 M4 -1 v-3" stroke="var(--orange-ink)" strokeWidth={1.6} />
+      <path d="M-4 -1 v-3 M4 -1 v-3" stroke={ink} strokeWidth={1.6} />
     </g>
   );
 }

@@ -136,13 +136,24 @@ export const loadJeopardy = () =>
 export const loadTravelGuides = () =>
   memo<TravelGuide[]>('travel', () => import('./generated/travel-guides.json'));
 type VerbExamples = Record<string, { base?: string; past?: string; part?: string }>;
-/** The Verb Lab bank plus the everyday verbs added later (verb-lab-extra.json: watch, call, decide…). */
+type VerbFileData = { verbs: VerbLabData['verbs']; examples: VerbExamples };
+const moreVerbs = import.meta.glob<{ default: unknown }>('./generated/verb-lab-more-*.json');
+/** verb-lab-extra first, then the numbered files. */
+const loadExtraVerbFiles = () =>
+  Promise.all([
+    import('./generated/verb-lab-extra.json'),
+    ...Object.keys(moreVerbs)
+      .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
+      .map((k) => moreVerbs[k]!()),
+  ]).then((mods) => mods.map((m) => m.default as VerbFileData));
+/** The Verb Lab bank plus the verbs added later (verb-lab-extra.json and verb-lab-more-<n>.json). */
 export const loadVerbLab = () =>
   memo<VerbLabData>('verblab', () =>
-    Promise.all([import('./generated/verb-lab.json'), import('./generated/verb-lab-extra.json')]).then(([bank, extra]) => {
+    Promise.all([import('./generated/verb-lab.json'), loadExtraVerbFiles()]).then(([bank, extra]) => {
       const b = bank.default as unknown as VerbLabData;
-      const x = extra.default as unknown as { verbs: VerbLabData['verbs'] };
-      return { default: { ...b, verbs: [...b.verbs, ...x.verbs].sort((p, q) => p.en.localeCompare(q.en)) } };
+      const seen = new Set(b.verbs.map((v) => v.en));
+      const added = extra.flatMap((f) => f.verbs).filter((v) => !seen.has(v.en) && !!seen.add(v.en));
+      return { default: { ...b, verbs: [...b.verbs, ...added].sort((p, q) => p.en.localeCompare(q.en)) } };
     }),
   );
 /** The C1 academic verb bank (also flagged `c1` in the Verb Lab list). */
@@ -153,7 +164,7 @@ export const loadPhrasalExamples = () =>
   memo<Record<string, string[]>>('pv-examples', () => import('./generated/phrasal-examples.json') as Promise<{ default: Record<string, string[]> }>);
 export const loadVerbExamples = () =>
   memo<VerbExamples>('verb-examples', () =>
-    Promise.all([import('./generated/verb-examples.json'), import('./generated/verb-lab-extra.json')]).then(([ex, extra]) => ({
-      default: { ...(ex.default as VerbExamples), ...((extra.default as unknown as { examples: VerbExamples }).examples) },
+    Promise.all([import('./generated/verb-examples.json'), loadExtraVerbFiles()]).then(([ex, extra]) => ({
+      default: Object.assign({}, ex.default as VerbExamples, ...extra.map((f) => f.examples)) as VerbExamples,
     })),
   );
