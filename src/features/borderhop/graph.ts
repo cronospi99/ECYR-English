@@ -6,6 +6,7 @@ import { feature, neighbors } from 'topojson-client';
 import { geoArea, geoCentroid, geoContains, geoDistance } from 'd3-geo';
 import type { GeometryCollection, Topology } from 'topojson-specification';
 import type { Feature, Geometry, MultiPolygon, Polygon } from 'geojson';
+import { fixCrimea } from './crimea';
 import { COUNTRIES, type CountryInfo } from './data/countries';
 import { EXTRA_LINKS, LAND_EXTRA, linkKey, MODAL_ONLY, NOT_PLAYABLE, SHAPE_CODE } from './data/links';
 
@@ -39,7 +40,8 @@ export function playableCode(name: string, id: unknown): string | null {
   return code && BY_CODE.has(code) && !NOT_PLAYABLE.has(code) ? code : null;
 }
 
-export function buildWorld(topo: Topology): World {
+export function buildWorld(source: Topology): World {
+  const topo = fixCrimea(source);
   const coll = topo.objects.countries as GeometryCollection<{ name: string }>;
   const geoms = coll.geometries;
   const codeOf = geoms.map((g) => playableCode((g.properties as { name?: string } | undefined)?.name ?? '', g.id));

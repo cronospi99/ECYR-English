@@ -18,7 +18,7 @@ export const CHALLENGE_POINTS = 2;
 
 const RIBBON: Record<'green' | 'yellow' | 'gray', [string, string, string]> = {
   green: ['✓', 'Best route!', '¡Ruta óptima!'],
-  yellow: ['↝', 'Connected, longer way', 'Conectado, ruta más larga'],
+  yellow: ['↝', 'Connected, longer route', 'Conectado, ruta más larga'],
   gray: ['✕', 'Not connected yet', 'Aún sin conectar'],
 };
 
@@ -116,7 +116,7 @@ export function CountryCard({ world, known, code, name, mark, student, fact, cha
             ) : null}
             <div className="bx-next">
               {student && done && pts > 0 && <span className="bx-plus" data-testid="bh-plus">+{pts} {student}</span>}
-              {!done && <span className="bx-small">{challenge?.kind === 'choice' ? t('Touch the answer the student says.', 'Toca la respuesta que diga el estudiante.') : t('Listen to the student, then mark it.', 'Escucha al estudiante y márcalo.')}</span>}
+              {!done && <span className="bx-small">{challenge?.kind === 'choice' ? t('Tap the answer the student says.', 'Toca la respuesta que diga el estudiante.') : t('Listen, then mark the answer.', 'Escucha al estudiante y márcalo.')}</span>}
               <button ref={next} type="button" className={cn('ev-btn', done ? 'red' : 'ghost')} onClick={onNext} data-testid="bh-next">
                 {won ? t('See the result', 'Ver el resultado') : done ? t('Next turn', 'Siguiente turno') : t('Skip', 'Saltar')}
               </button>

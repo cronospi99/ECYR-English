@@ -11,7 +11,7 @@ import { BY_CODE, type World } from './graph';
 import { CardHead, DataGrid, Famous, FoodWeather, FunFact, Neighbours, Sentence, useCountryInfo } from './Info';
 
 const STATUS: Record<Mark, [string, string]> = {
-  start: ['Start', 'Salida'], end: ['Destination', 'Llegada'], green: ['Best route', 'Ruta óptima'], yellow: ['Longer way', 'Ruta más larga'], gray: ['Not connected', 'Sin conectar'],
+  start: ['Start', 'Salida'], end: ['Destination', 'Llegada'], green: ['Best route', 'Ruta óptima'], yellow: ['Longer route', 'Ruta más larga'], gray: ['Not connected', 'Sin conectar'],
 };
 
 export function ConsultCard({ world, code, mark, order, known, onGo, onClose }: {

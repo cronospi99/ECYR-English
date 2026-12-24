@@ -175,7 +175,7 @@ function Side({ c, id, w, h }: { c: Clock; id: string; w: number; h: number }) {
           ))}
         </div>
         <div className="flex flex-wrap justify-center gap-x-4 gap-y-1" style={{ fontSize: 20 }}>
-          {(['green', 'yellow', 'gray'] as const).map((mk) => <span key={mk} className="inline-flex items-center gap-1.5"><Dot mk={mk} />{mk === 'green' ? t('Best route', 'Ruta óptima') : mk === 'yellow' ? t('Longer way', 'Más larga') : t('Not connected', 'Sin conectar')}</span>)}
+          {(['green', 'yellow', 'gray'] as const).map((mk) => <span key={mk} className="inline-flex items-center gap-1.5"><Dot mk={mk} />{mk === 'green' ? t('Best route', 'Ruta óptima') : mk === 'yellow' ? t('Longer route', 'Más larga') : t('Not connected', 'Sin conectar')}</span>)}
         </div>
       </Panel>
     );
@@ -233,7 +233,7 @@ function Side({ c, id, w, h }: { c: Clock; id: string; w: number; h: number }) {
       <div className="flex flex-wrap items-center justify-center gap-2">
         {['Colombia', 'Brazil', 'France', 'Spain'].map((n, i) => <Pill key={n} style={{ fontSize: 23, minHeight: 46, padding: '2px 14px', ...pop(c.b('win', 0, 0.6 + i * 0.12, 0.8 + i * 0.12)) }}>{n}</Pill>)}
       </div>
-      <div style={{ fontSize: 26, ...appear(c.b('win', 1, 0.2, 0.6), { y: 16 }) }}>{t('Fewer countries = more points', 'Menos países = más puntos')}</div>
+      <div style={{ fontSize: 26, ...appear(c.b('win', 1, 0.2, 0.6), { y: 16 }) }}>{t('Fewer countries = better class score', 'Menos países = mejor puntaje de la clase')}</div>
     </Panel>
   );
 }

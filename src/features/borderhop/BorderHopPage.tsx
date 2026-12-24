@@ -24,6 +24,7 @@ import { Hoppy, WHEEL_COLS } from './art';
 import { ConsultCard } from './ConsultCard';
 import { CHALLENGE_POINTS, CountryCard, ROUTE_POINTS } from './CountryCard';
 import { loadInfo } from './Info';
+import { withArticle } from './infoText';
 import { buildWorld, BY_CODE, isSeaLink, type World } from './graph';
 import { COUNTRIES, type Continent } from './data/countries';
 import { CONTINENTS, LONG_FROM, PRESET_MIN_BETWEEN, PRESET_ROUTES, randomPreset, XLONG_FROM } from './data/routes';
@@ -265,7 +266,7 @@ function Menu(p: MenuProps) {
             </ol>
             <ul className="bx-legend">
               <li><Dot mark="green" />{t('Best route', 'Ruta óptima')} <b>+{ROUTE_POINTS.green}</b></li>
-              <li><Dot mark="yellow" />{t('Connected, longer way', 'Conectado, ruta más larga')} <b>+{ROUTE_POINTS.yellow}</b></li>
+              <li><Dot mark="yellow" />{t('Connected, longer route', 'Conectado, ruta más larga')} <b>+{ROUTE_POINTS.yellow}</b></li>
               <li><Dot mark="gray" />{t('Not connected yet', 'Aún sin conectar')} <b>+0</b></li>
               <li><span aria-hidden style={{ fontSize: 20 }}><AppIcon name="star" variant="toon" style={{ color: 'var(--yellow)' }} /></span>{t('Challenge right', 'Reto correcto')} <b>+{CHALLENGE_POINTS}</b></li>
             </ul>
@@ -391,7 +392,7 @@ function FreePicker({ world, route, setRoute, between: n }: { world: World | nul
   return (
     <section className="bx-sec bx-free" aria-labelledby="bx-free" data-testid="bh-free">
       <h2 id="bx-free"><span className="ic" aria-hidden><AppIcon name="compass" variant="toon" style={{ color: 'var(--blue)' }} /></span>{t('Free mode: your route', 'Modo libre: tu ruta')}</h2>
-      <p>{t('Pick the continent first, then the country. There is no guess limit: the game ends when you arrive or give up.', 'Primero el continente, luego el país. No hay límite de intentos: la partida termina al llegar o al rendirse.')}</p>
+      <p>{t('Pick the continent first, then the country. You have unlimited tries: the game ends when you arrive or give up.', 'Primero el continente, luego el país. No hay límite de intentos: la partida termina al llegar o al rendirse.')}</p>
       <div className="bx-fields">
         {side('start', 'bx-from', t('From', 'Salida'), 'start')}
         <button type="button" className="bx-swap" onClick={swap} aria-label={t('Swap the countries', 'Cambiar de lado')} data-testid="bh-swap"><ArrowLeftRight size={26} aria-hidden /></button>
@@ -552,7 +553,7 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
     addPoints(who, ROUTE_POINTS[mark === 'green' || mark === 'yellow' ? mark : 'gray']);
     const info = world.countries.get(c);
     const fact = info?.facts.length ? info.facts[Math.floor(Math.random() * info.facts.length)]! : null;
-    const challenge = makeChallenge(name(c), c, foci, Math.random, lastCh.current);
+    const challenge = makeChallenge(withArticle(name(c)), c, foci, Math.random, lastCh.current);
     if (challenge) lastCh.current = challenge.id;
     setPending(true);
     if (sfxEnabled()) sfx('ball');
@@ -652,7 +653,7 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
             <b>{t(`Best route: ${puzzle.optimal} in between`, `Ruta óptima: ${puzzle.optimal} en medio`)}</b>
           </div>
         ) : (
-          <div className="bx-left" data-testid="bh-left" role="img" aria-label={t(`Guesses left: ${Math.max(0, left)} of ${puzzle.maxGuesses}`, `Intentos: quedan ${Math.max(0, left)} de ${puzzle.maxGuesses}`)}>
+          <div className="bx-left" data-testid="bh-left" role="img" aria-label={t(`Tries left: ${Math.max(0, left)} of ${puzzle.maxGuesses}`, `Intentos: quedan ${Math.max(0, left)} de ${puzzle.maxGuesses}`)}>
             {Array.from({ length: puzzle.maxGuesses }, (_, i) => <i key={i} className={cn(i < guesses.length && 'used')} />)}
             <b>{Math.max(0, left)}</b>
           </div>
@@ -660,7 +661,7 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
       </div>
       <div className="bx-legend-bar" aria-hidden>
         <span><Dot mark="start" />{t('Start', 'Salida')}</span><span><Dot mark="end" />{t('Destination', 'Llegada')}</span>
-        <span><Dot mark="green" />{t('Best route', 'Ruta óptima')}</span><span><Dot mark="yellow" />{t('Longer way', 'Ruta más larga')}</span><span><Dot mark="gray" />{t('Not connected', 'Sin conectar')}</span>
+        <span><Dot mark="green" />{t('Best route', 'Ruta óptima')}</span><span><Dot mark="yellow" />{t('Longer route', 'Ruta más larga')}</span><span><Dot mark="gray" />{t('Not connected', 'Sin conectar')}</span>
       </div>
 
       <aside className={cn('bx-side', more && 'more')} data-testid="bh-side">
@@ -769,7 +770,7 @@ function EndOverlay({ world, puzzle, guesses, hints, won, route, best, ranking, 
       <div className="dim" />
       {won && <div className="rays" aria-hidden />}
       <div className="in bx-end">
-        <h1 id="bx-end" className={cn(!won && 'lost')}>{won ? (perfect ? t('PERFECT ROUTE!', '¡RUTA PERFECTA!') : t('ROUTE COMPLETE!', '¡RUTA LISTA!')) : isFree(puzzle) ? t('ROUTE REVEALED', 'RUTA REVELADA') : t('OUT OF GUESSES', 'SIN INTENTOS')}</h1>
+        <h1 id="bx-end" className={cn(!won && 'lost')}>{won ? (perfect ? t('PERFECT ROUTE!', '¡RUTA PERFECTA!') : t('ROUTE COMPLETE!', '¡RUTA LISTA!')) : isFree(puzzle) ? t('ROUTE REVEALED', 'RUTA REVELADA') : t('OUT OF TRIES', 'SIN INTENTOS')}</h1>
         {won && route && <><p className="bx-chain-lbl">{t('Your route', 'Su ruta')}</p>{chain(route)}</>}
         <p className="bx-chain-lbl">{t(`A best route (${puzzle.optimal} countries between)`, `Una ruta óptima (${puzzle.optimal} países en medio)`)}</p>
         {chain(best)}

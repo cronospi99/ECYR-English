@@ -161,7 +161,7 @@ const GENS: Gen[] = [
   },
   // too + adj + to
   (c, L, rnd) => {
-    const s = `${c}: ${fill(CLIMATES[L.climate].too, c)}`;
+    const s = `${cap(c)}: ${fill(CLIMATES[L.climate].too, c)}`;
     return { id: 'too', focus: ['intensifiers', 'weather'], kind: 'choice', label: 'Choose the right word', prompt: s, options: shuffle(['too', 'very', 'really'], rnd), answer: 'too', example: s.replace('___', 'too'),
       tip: 'Too + adjetivo + to… = demasiado, tanto que no se puede. Very y really solo dan fuerza, no dicen que sea imposible.' };
   },

@@ -56,42 +56,66 @@ const CAPITAL = {
   BI: 'Gitega (Bujumbura is the largest city)',
   CI: 'Yamoussoukro (Abidjan is the largest city)',
   GQ: 'Ciudad de la Paz (before 2026: Malabo)',
-  IL: 'Jerusalem (not all countries recognise it)',
+  IL: 'Jerusalem (many countries do not recognize it)',
   MM: 'Naypyidaw',
   MN: 'Ulaanbaatar',
   NL: 'Amsterdam (the government works in The Hague)',
-  PS: 'Ramallah is the government centre; East Jerusalem is claimed as capital',
-  SZ: 'Mbabane (Lobamba is the royal and parliament city)',
+  PS: 'The government works in Ramallah; East Jerusalem is the claimed capital',
+  SZ: 'Mbabane (the king and parliament are in Lobamba)',
   LK: 'Sri Jayawardenepura Kotte (Colombo is the business capital)',
   ZA: 'Pretoria, Cape Town and Bloemfontein',
   EH: 'Laayoune (the status of the territory is disputed)',
   MY: 'Kuala Lumpur (the government works in Putrajaya)',
   TZ: 'Dodoma (Dar es Salaam is the largest city)',
   US: 'Washington, D.C.',
-  YE: "Sana'a (the recognised government works in Aden)",
+  YE: "Sana'a (the recognized government works in Aden)",
+  LU: 'Luxembourg City',
 };
 // countries-list gives the languages spoken; these are the official (or working) ones that people learn about first.
 const LANGUAGES = {
-  AF: ['Pashto', 'Dari'], AM: ['Armenian'], AR: ['Spanish'], BF: ['Mooré', 'French'], BI: ['Kirundi', 'French', 'English'],
-  BO: ['Spanish', 'Quechua', 'Aymara'], BW: ['English', 'Setswana'], BZ: ['English'], CD: ['French', 'Lingala', 'Swahili'],
-  CG: ['French'], CN: ['Mandarin Chinese'], CY: ['Greek', 'Turkish'], DZ: ['Arabic', 'Tamazight'], ER: ['Tigrinya', 'Arabic', 'English'],
-  ES: ['Spanish'], ET: ['Amharic', 'Oromo'], GN: ['French'], HT: ['Haitian Creole', 'French'], IE: ['English', 'Irish'],
+  AF: ['Pashto', 'Dari'], AM: ['Armenian'], AR: ['Spanish'], BF: ['Mooré', 'French', 'Dioula'], BI: ['Kirundi', 'French', 'English'],
+  BO: ['Spanish', 'Quechua', 'Aymara'], BW: ['Setswana', 'English'], BZ: ['English', 'Spanish', 'Belize Kriol'], CD: ['French', 'Lingala', 'Swahili'],
+  CG: ['French', 'Lingala', 'Kituba'], CN: ['Mandarin Chinese'], CY: ['Greek', 'Turkish'], DZ: ['Arabic', 'Tamazight'], ER: ['Tigrinya', 'Arabic', 'English'],
+  ES: ['Spanish'], ET: ['Amharic', 'Oromo'], GN: ['French', 'Fula', 'Malinke', 'Susu'], HT: ['Haitian Creole', 'French'], IE: ['English', 'Irish'],
   IL: ['Hebrew', 'Arabic'], IN: ['Hindi', 'English'], IR: ['Persian'], LS: ['Sesotho', 'English'], ML: ['Bambara', 'French'],
-  MA: ['Arabic', 'Tamazight'], ME: ['Montenegrin'], NA: ['English'], NE: ['Hausa', 'French'], NO: ['Norwegian'], NZ: ['English', 'Māori'],
-  PG: ['Tok Pisin', 'English', 'Hiri Motu'], PH: ['Filipino', 'English'], PE: ['Spanish', 'Quechua', 'Aymara'], PK: ['Urdu', 'English'],
-  RW: ['Kinyarwanda', 'English', 'French', 'Swahili'], SO: ['Somali', 'Arabic'], SZ: ['English', 'siSwati'], TW: ['Mandarin Chinese'],
-  TL: ['Portuguese', 'Tetum'], UG: ['English', 'Swahili'], EH: ['Arabic', 'Spanish'], ZA: ['isiZulu', 'isiXhosa', 'Afrikaans', 'English'],
-  ZW: ['English', 'Shona', 'Ndebele'], CH: ['German', 'French', 'Italian', 'Romansh'], KE: ['Swahili', 'English'], MW: ['English', 'Chichewa'],
+  MA: ['Arabic', 'Tamazight'], ME: ['Montenegrin', 'Serbian'], NA: ['English', 'Oshiwambo', 'Afrikaans'], NE: ['Hausa', 'French'], NO: ['Norwegian'], NZ: ['English', 'Māori'],
+  PG: ['Tok Pisin', 'English', 'Hiri Motu'], PH: ['Filipino', 'English'], PE: ['Spanish', 'Quechua', 'Aymara'], PK: ['Urdu', 'Punjabi', 'English'],
+  RW: ['Kinyarwanda', 'English', 'French', 'Swahili'], SO: ['Somali', 'Arabic'], SZ: ['siSwati', 'English'], TW: ['Mandarin Chinese'],
+  TL: ['Tetum', 'Portuguese'], UG: ['English', 'Luganda', 'Swahili'], EH: ['Arabic'], ZA: ['isiZulu', 'isiXhosa', 'Afrikaans', 'English'],
+  ZW: ['English', 'Shona', 'Ndebele'], CH: ['German', 'French', 'Italian', 'Romansh'], KE: ['Swahili', 'English'], MW: ['Chichewa', 'English'],
   MG: ['Malagasy', 'French'], LU: ['Luxembourgish', 'French', 'German'], BD: ['Bengali'], PA: ['Spanish'], UZ: ['Uzbek'], TM: ['Turkmen'],
-  TJ: ['Tajik'], KH: ['Khmer'], LA: ['Lao'], LK: ['Sinhala', 'Tamil'], GQ: ['Spanish', 'French', 'Portuguese'], AO: ['Portuguese'], SR: ['Dutch'], MD: ['Romanian'], KZ: ['Kazakh', 'Russian'],
+  TJ: ['Tajik'], KH: ['Khmer'], LA: ['Lao'], LK: ['Sinhala', 'Tamil'], GQ: ['Spanish', 'Fang', 'French', 'Portuguese'], AO: ['Portuguese'], SR: ['Dutch', 'Sranan Tongo'], MD: ['Romanian'], KZ: ['Kazakh', 'Russian'],
+  BJ: ['French', 'Fon'],
+  CM: ['French', 'English'],
+  CF: ['Sango', 'French'],
+  CI: ['French', 'Dioula'],
+  DJ: ['Somali', 'Afar', 'French', 'Arabic'],
+  GA: ['French', 'Fang'],
+  GM: ['English', 'Mandinka', 'Wolof'],
+  GH: ['English', 'Twi'],
+  GW: ['Kriol', 'Portuguese'],
+  GY: ['English', 'Guyanese Creole'],
+  JM: ['English', 'Jamaican Patois'],
+  LR: ['English', 'Kpelle'],
+  MK: ['Macedonian', 'Albanian'],
+  MZ: ['Portuguese', 'Makhuwa'],
+  NG: ['English', 'Hausa', 'Yoruba', 'Igbo'],
+  SL: ['Krio', 'English'],
+  SN: ['Wolof', 'French'],
+  SS: ['English', 'Juba Arabic', 'Dinka'],
+  TG: ['French', 'Ewe'],
+  ZM: ['English', 'Bemba', 'Nyanja'],
 };
 /** More official languages than the ones listed. */
-const MORE_LANGUAGES = new Set(['ZA', 'ZW', 'BO', 'PE']);
+const MORE_LANGUAGES = new Set(['ZA', 'ZW', 'BO', 'PE', 'IN', 'ET', 'CD', 'PG', 'ER', 'BJ', 'CM', 'CI', 'GA', 'GM', 'GH', 'GW', 'LR', 'MZ', 'NA', 'PK', 'SL', 'SN', 'SR', 'SS', 'TG', 'UG', 'ZM']);
 const NATIONALITY = {
   AE: 'Emirati', AR: 'Argentinian', BA: 'Bosnian', BT: 'Bhutanese', BF: 'Burkinabe', BW: 'Botswanan', CD: 'Congolese', CG: 'Congolese',
   DJ: 'Djiboutian', DO: 'Dominican', EC: 'Ecuadorian', EH: 'Sahrawi', GL: 'Greenlandic', KZ: 'Kazakh', LS: 'Basotho', NP: 'Nepali',
   NZ: 'New Zealander', PG: 'Papua New Guinean', PR: 'Puerto Rican', PS: 'Palestinian', SK: 'Slovak', SR: 'Surinamese', SS: 'South Sudanese',
   TM: 'Turkmen', UZ: 'Uzbek', YE: 'Yemeni', XK: 'Kosovar', NE: 'Nigerien', MM: 'Burmese', SZ: 'Swazi',
+  LU: 'Luxembourgish',
+  GW: 'Bissau-Guinean',
+  TL: 'Timorese',
 };
 /** Shown instead of the first currency code of countries-list, or with a friendlier name. */
 const CURRENCY = {
@@ -100,9 +124,22 @@ const CURRENCY = {
   SV: 'US Dollar', PS: 'Israeli New Shekel (also Jordanian Dinar)', LS: 'Lesotho Loti and South African Rand', NA: 'Namibian Dollar and South African Rand',
   CD: 'Congolese Franc', HT: 'Haitian Gourde', KH: 'Cambodian Riel',
 };
-const REGION = { 'Middle Africa': 'Central Africa', Caribbean: 'the Caribbean' };
+const REGION = {
+  'Middle Africa': 'Central Africa', 'Western Africa': 'West Africa', 'Eastern Africa': 'East Africa', 'Northern Africa': 'North Africa',
+  'Northern America': 'North America', 'Southern Asia': 'South Asia', 'Eastern Asia': 'East Asia', 'South-Eastern Asia': 'Southeast Asia',
+  Caribbean: 'The Caribbean', 'Australia and New Zealand': 'Oceania', Melanesia: 'Oceania',
+};
+/** Countries where the UN subregion is not what a class expects. */
+const REGION_OF = { MX: 'North America', CY: 'Eastern Mediterranean', IR: 'Western Asia', ZM: 'Southern Africa', ZW: 'Southern Africa', MW: 'Southern Africa', MZ: 'Southern Africa' };
 /** The map draws the line of control, not an agreed border: no size for these two. */
-const NO_AREA = new Set(['MA', 'EH']);
+const NO_AREA = new Set(['MA', 'EH', 'IL', 'PS']);
+/** Textbook figures where the polygon differs (UA: internationally recognised borders, Crimea included). km². */
+const AREA = { UA: 6e5, SA: 2.1e6, LY: 1.8e6, CN: 9.6e6, US: 9.5e6 };
+const POPULATION = { ER: 'about 3.5 million' };
+/** NE already counts the whole island of Cyprus in the population: N. Cyprus only adds area. */
+const AREA_ONLY = new Set(['N. Cyprus']);
+/** English writes the unit of a currency in lower case: "Colombian peso", "US dollar". */
+const lowerUnit = (c) => c?.replace(/(?<=\S )(New Shekel|Convertible Mark|\p{Lu}\p{L}+)(?=$| and | \(|\))/gu, (m) => m.toLowerCase());
 /** Map shapes that belong to the same playable country (as SHAPE_CODE in data/links.ts). */
 const ALSO = { 196: ['N. Cyprus'], 706: ['Somaliland'] };
 
@@ -134,18 +171,18 @@ for (const { code, name } of list) {
   const main = shapes.sort((a, b) => b.properties.POP_EST - a.properties.POP_EST)[0];
   const extra = earth.filter((f) => ALSO[Number(code)]?.includes(f.properties.NAME));
   const parts = main ? [main, ...extra] : [];
-  const pop = parts.reduce((s, f) => s + f.properties.POP_EST, 0);
-  const area = NO_AREA.has(iso) ? 0 : parts.reduce((s, f) => s + km2(f.geometry), 0);
+  const pop = parts.reduce((s, f) => s + (AREA_ONLY.has(f.properties.NAME) ? 0 : f.properties.POP_EST), 0);
+  const area = NO_AREA.has(iso) ? 0 : AREA[iso] ?? parts.reduce((s, f) => s + km2(f.geometry), 0);
   const cur = c?.currency?.[0];
   const langs = LANGUAGES[iso] ?? c?.languages.map((l) => languages[l]?.name).filter(Boolean);
   const e = {
     iso: iso.toLowerCase(),
     capital: CAPITAL[iso] ?? c?.capital,
-    region: main ? REGION[main.properties.SUBREGION] ?? main.properties.SUBREGION : undefined,
+    region: REGION_OF[iso] ?? (main ? REGION[main.properties.SUBREGION] ?? main.properties.SUBREGION : undefined),
     languages: langs?.length ? langs : undefined,
     moreLanguages: MORE_LANGUAGES.has(iso) || undefined,
-    currency: CURRENCY[iso] ?? CURRENCY[cur] ?? currencies[cur]?.name,
-    population: pop > 0 ? about(pop) : undefined,
+    currency: lowerUnit(CURRENCY[iso] ?? CURRENCY[cur] ?? currencies[cur]?.name),
+    population: POPULATION[iso] ?? (pop > 0 ? about(pop) : undefined),
     size: area > 0 ? size(area) : undefined,
     area: area > 0 ? about(area, ' km²') : undefined,
     nationality: NATIONALITY[iso] ?? nationalities[iso],

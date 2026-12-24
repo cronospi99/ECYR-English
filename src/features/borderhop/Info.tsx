@@ -9,7 +9,7 @@ import { t } from '@/lib/gameLang';
 import { speak } from '@/lib/speech';
 import type { CountryFacts } from './data/countryInfo';
 import type { World } from './graph';
-import { modelSentence, neighboursOf } from './infoText';
+import { modelSentence, neighboursOf, withArticle } from './infoText';
 import { CLIMATES, countryLang, type FoodKind } from './language';
 
 type InfoTable = Readonly<Record<string, CountryFacts>>;
@@ -31,7 +31,7 @@ export const flagUrl = (iso: string) => `/modules/borderhop/flags/${iso}.svg`;
 export function Flag({ iso, name }: { iso: string; name: string }) {
   return (
     <span className="bx-flag" data-testid="bh-flag">
-      <img src={flagUrl(iso)} width={640} height={480} alt={t(`Flag of ${name}`, `Bandera de ${name}`)} decoding="async" />
+      <img src={flagUrl(iso)} width={640} height={480} alt={t(`Flag of ${withArticle(name)}`, `Bandera de ${name}`)} decoding="async" />
     </span>
   );
 }
@@ -51,7 +51,7 @@ export function DataGrid({ info }: { info: CountryFacts }) {
     ['capital', 'pin', 'Capital', 'Capital', info.capital],
     ['language', 'chat', (info.languages?.length ?? 0) > 1 ? 'Languages' : 'Language', (info.languages?.length ?? 0) > 1 ? 'Idiomas' : 'Idioma', info.languages && info.languages.join(', ') + (info.moreLanguages ? ' and more' : '')],
     ['currency', 'bank', 'Money', 'Moneda', info.currency],
-    ['people', 'team', 'People', 'Población', info.population],
+    ['people', 'team', 'People (2019)', 'Población (2019)', info.population],
     ['size', 'map', 'Size', 'Superficie', info.size && `${info.size}: ${info.area}`],
     ['nationality', 'flag', 'Nationality', 'Gentilicio', info.nationality],
   ];
@@ -118,7 +118,7 @@ export function Neighbours({ world, code, known }: { world: World; code: string;
       <div className="bx-chips" data-kind={kind}>
         <small>{label}</small>
         {shown.map((c) => <span key={c} className="chip">{world.countries.get(c)?.name ?? c}</span>)}
-        {hidden > 0 && <span className="chip more" data-testid="bh-more-neighbours">{shown.length ? `+${hidden} more` : `${hidden} to discover`}</span>}
+        {hidden > 0 && <span className="chip more" data-testid="bh-more-neighbours">{shown.length ? t(`+${hidden} more`, `+${hidden} más`) : t(`${hidden} to discover`, `${hidden} por descubrir`)}</span>}
       </div>
     );
   };
@@ -126,9 +126,9 @@ export function Neighbours({ world, code, known }: { world: World; code: string;
     <div className="bx-box bx-neigh" data-testid="bh-neighbours">
       <Ic name="link" color="var(--blue)" />
       <span>
-        {n.land.length > 0 && group(n.land, t('Neighbours', 'Vecinos'), 'land')}
+        {n.land.length > 0 && group(n.land, t('Neighbors', 'Vecinos'), 'land')}
         {n.sea.length > 0 && group(n.sea, t('By sea', 'Por mar'), 'sea')}
-        {!n.land.length && !n.sea.length && <small>{t('No neighbours on this map', 'Sin vecinos en este mapa')}</small>}
+        {!n.land.length && !n.sea.length && <small>{t('No neighbors on this map', 'Sin vecinos en este mapa')}</small>}
       </span>
     </div>
   );
@@ -153,7 +153,7 @@ export function CardHead({ name, info, id, sub, children }: { name: string; info
       <div className="who">
         <div className="cn" id={id}>{name}</div>
         <div className="by">
-          {[info?.region, info?.capital && `${t('Capital', 'Capital')}: ${info.capital.replace(/ \(.*\)$| is the .*$/, '')}`].filter(Boolean).join(' · ')}
+          {[info?.region, info?.capital && !/[(;]/.test(info.capital) && `${t('Capital', 'Capital')}: ${info.capital}`].filter(Boolean).join(' · ')}
           {sub && <span className="said">{sub}</span>}
         </div>
       </div>

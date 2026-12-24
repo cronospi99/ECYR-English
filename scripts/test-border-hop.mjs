@@ -258,7 +258,7 @@ ok(co.dish === 'ajiaco' && co.climate === 'TR', 'Colombia: ajiaco, tropical');
 {
   const { COUNTRY_INFO } = await jiti.import(path.join(ROOT, 'src/features/borderhop/data/countryInfo.ts'));
   const TX = await jiti.import(path.join(ROOT, 'src/features/borderhop/infoText.ts'));
-  const NO_AREA = ['Morocco', 'Western Sahara']; // line of control, not an agreed border: the row is left out
+  const NO_AREA = ['Morocco', 'Western Sahara', 'Israel', 'Palestine']; // line of control or disputed, not an agreed border: the row is left out
   ok(Object.keys(COUNTRY_INFO).length === 166, `166 country cards (${Object.keys(COUNTRY_INFO).length})`);
   const flags = new Set();
   for (const c of COUNTRIES) {
@@ -284,6 +284,22 @@ ok(co.dish === 'ajiaco' && co.climate === 'TR', 'Colombia: ajiaco, tropical');
   // the flag only exists inside an open card: nothing on the planet, the lists, the hints or the tooltip draws one
   const src = (f) => fs.readFileSync(path.join(ROOT, 'src/features/borderhop', f), 'utf8');
   ok(['BorderHopPage.tsx', 'GlobeView.tsx', 'globe.ts', 'Wheel.tsx'].every((f) => !/flagUrl|<Flag iso|modules\/borderhop\/flags/.test(src(f))), 'no flags outside the cards');
+}
+
+// --- Crimea belongs to Ukraine on both maps, and neighbours stay the same
+{
+  const { fixCrimea, CRIMEA } = await jiti.import(path.join(ROOT, 'src/features/borderhop/crimea.ts'));
+  const { feature, neighbors } = await import('topojson-client');
+  const { geoContains } = await import('d3-geo');
+  for (const res of ['110m', '50m']) {
+    const raw = JSON.parse(fs.readFileSync(path.join(ROOT, `public/vendor/countries-${res}.json`), 'utf8'));
+    const fixed = fixCrimea(raw);
+    const who = (tp, pt) => tp.objects.countries.geometries.filter((g) => geoContains(feature(tp, g), pt)).map((g) => g.properties.name).join();
+    ok(who(fixed, CRIMEA) === 'Ukraine' && who(fixed, [37.6, 55.75]) === 'Russia' && who(fixed, [30.5, 50.45]) === 'Ukraine', `${res}: Crimea is Ukraine (${who(fixed, CRIMEA)})`);
+    const near = (tp) => neighbors(tp.objects.countries.geometries).map((l) => [...l].sort((a, b) => a - b).join()).join(';');
+    ok(near(fixed) === near(raw), `${res}: same neighbours`);
+  }
+  ok(G_BH.countryAt(world, ...CRIMEA) === '804', 'a tap on Crimea opens Ukraine');
 }
 
 console.log(`border-hop: ${pass} ok, ${fail} fail`);

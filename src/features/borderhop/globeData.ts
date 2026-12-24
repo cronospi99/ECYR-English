@@ -5,6 +5,7 @@
 import { feature, mesh } from 'topojson-client';
 import type { GeometryCollection, Topology } from 'topojson-specification';
 import type { Geometry } from 'geojson';
+import { fixCrimea } from './crimea';
 import { ringsOf, segments, tessellate } from './globeMesh';
 
 export interface PlanetData {
@@ -27,7 +28,8 @@ export interface PlanetData {
  * @param merge nombre de forma → clave del país al que se une (p. ej. "N. Cyprus" → "196"): la frontera
  *   entre dos formas del mismo país no se dibuja.
  */
-export function buildPlanet(topo: Topology, merge: Record<string, string> = {}): PlanetData {
+export function buildPlanet(source: Topology, merge: Record<string, string> = {}): PlanetData {
+  const topo = fixCrimea(source);
   const coll = topo.objects.countries as GeometryCollection<{ name: string }>;
   const fc = feature(topo, coll);
   const names = coll.geometries.map((g) => (g.properties as { name?: string } | undefined)?.name ?? '');
