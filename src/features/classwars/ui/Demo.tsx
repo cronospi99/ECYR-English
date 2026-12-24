@@ -3,7 +3,7 @@
    without any network. */
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Eye, Swords } from 'lucide-react';
 import { useAuth } from '@/store/auth';
 import { makeCode, makeId } from '@/lib/relay';
 import { cn } from '@/lib/cn';
@@ -40,6 +40,7 @@ export function DemoScreen() {
   const up = (p: Partial<DemoSet>) => setSet((o) => { const n = { ...o, ...p }; try { localStorage.setItem(DEMO_KEY, JSON.stringify(n)); } catch { /* ignore */ } return n; });
   const [showSet, setShowSet] = useState(false);
   const [run, setRun] = useState(0);
+  const [watch, setWatch] = useState(false);
   const [pair, setPair] = useState<{ host: HostSession; client: ClientSession } | null>(null);
   const [, force] = useState(0);
 
@@ -82,9 +83,16 @@ export function DemoScreen() {
   }, [run]);
 
   if (run && pair) {
-    const { client } = pair;
-    if (client.phase === 'playing') return <GameView client={client} onExit={() => setRun(0)} />;
-    if (client.phase === 'ended') return <Podium game={client.game} winnerTeam={client.winnerTeam} results={client.results} myIdx={client.myIdx} saved={t('Demo: card points are not saved.', 'Demo: los puntos de carta no se guardan.')} onAgain={() => setRun((r) => r + 1)} againLabel={t('Play again', 'Jugar otra vez')} onExit={() => setRun(0)} exitLabel={t('Menu', 'Menú')} />;
+    const { client, host } = pair;
+    if (client.phase === 'playing') return (
+      <div className="relative h-full w-full">
+        {watch ? <GameView key="w" host={host} onExit={() => setRun(0)} /> : <GameView key="p" client={client} onExit={() => setRun(0)} />}
+        <button type="button" onClick={() => setWatch(!watch)} className="absolute left-1/2 z-40 hidden -translate-x-1/2 items-center gap-2 rounded-full bg-[#141a3f]/85 px-4 py-2 text-[13px] font-extrabold text-white shadow-lg hover:bg-[#141a3f] lg:flex" style={{ bottom: watch ? 14 : 118 }}>
+          {watch ? <><Swords size={16} /> {t('Back to playing', 'Volver a jugar')}</> : <><Eye size={16} /> {t('See the projector', 'Ver el proyector')}</>}
+        </button>
+      </div>
+    );
+    if (client.phase === 'ended') return <Podium game={client.game} winnerTeam={client.winnerTeam} results={client.results} myIdx={client.myIdx} report={host.report} source={host.cfg.source} saved={t('Demo: card points are not saved.', 'Demo: los puntos de carta no se guardan.')} onAgain={() => setRun((r) => r + 1)} againLabel={t('Play again', 'Jugar otra vez')} onExit={() => setRun(0)} exitLabel={t('Menu', 'Menú')} />;
     return <div className="grid h-full place-items-center"><Loading text={t('Getting the field ready…', 'Preparando el campo…')} /></div>;
   }
   if (run) return <div className="grid h-full place-items-center"><Loading text={t('Getting the field ready…', 'Preparando el campo…')} /></div>;

@@ -53,6 +53,26 @@ for (const mode of ['Classic', 'Top of the Class', 'Splash Recess', 'Sky Detenti
   });
 }
 
+test('Class Wars: vista del proyector desde el demo @projector', async ({ page }, info) => {
+  test.skip(info.project.name === 'phone', 'solo en pantallas grandes');
+  test.setTimeout(60_000);
+  const errors = await guard(page);
+  await open(page, '/classwars/demo');
+  await page.getByRole('button', { name: 'Play!' }).click();
+  await page.getByRole('button', { name: 'See the projector' }).click({ timeout: 30_000 });
+  await page.getByRole('button', { name: 'One more minute' }).click();
+  await expect(page.getByText('Your teacher added time.')).toBeVisible();
+  await page.getByRole('button', { name: 'Players', exact: true }).click();
+  await expect(page.getByRole('button', { name: /^Send .* out$/ })).toBeVisible();
+  await shot(page, info, 'projector');
+  page.on('dialog', (d) => void d.accept());
+  await page.getByRole('button', { name: 'End game' }).click();
+  await expect(page.getByText('Game over!')).toBeVisible();
+  await page.getByRole('button', { name: 'Class report' }).click();
+  await expect(page.getByRole('dialog', { name: 'Class report' })).toBeVisible();
+  await expectHealthy(page, errors);
+});
+
 test('Class Wars: la página del docente abre', async ({ page }) => {
   const errors = await guard(page);
   await open(page, '/classwars/crear');
