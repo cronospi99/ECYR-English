@@ -90,7 +90,7 @@ export function Panel({ className, children }: { className?: string; children: R
 
 /** The unit of a player's number: diamonds, painted blocks, launches or metres. */
 export function ScoreIcon({ game, size }: { game: Game; size: number }) {
-  return game === 'paint' ? <GameIcon k="brush" size={size} /> : game === 'kb' ? <GameIcon k="launch" size={size} /> : game === 'climb' ? <GameIcon k="flag" size={size} /> : <Diamond size={size} />;
+  return game === 'paint' ? <GameIcon k="brush" size={size} /> : game === 'kb' ? <GameIcon k="launch" size={size} /> : game === 'climb' ? <span className="font-black opacity-80" style={{ fontSize: size * 0.9 }}>m</span> : <Diamond size={size} />;
 }
 
 export function Diamond({ size = 22, className }: { size?: number; className?: string }) {

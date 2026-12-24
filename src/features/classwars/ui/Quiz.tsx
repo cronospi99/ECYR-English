@@ -44,7 +44,7 @@ export function QuizOverlay({ client, onClose, tab, setTab }: { client: ClientSe
       </div>
       <div className={cn('mx-3 mb-2 flex shrink-0 items-center gap-2 rounded-xl px-3 py-1.5 text-[12.5px] font-bold sm:mx-5', combat ? 'bg-[#ff4d5e]/25 text-[#ffb3ba]' : 'bg-[#30d158]/15 text-[#9df0b4]')}>
         {combat ? <ShieldAlert size={15} /> : <Shield size={15} />}
-        {combat ? t('In combat! You can be hit while answering (3 s without fighting to be safe).', '¡En combate! Eres vulnerable mientras respondes (3 s sin pelear para estar a salvo).') : t('You are safe in your study bubble. Every correct answer recharges energy, gives 2 box keys and heals +5.', 'Estás a salvo en tu burbuja de estudio. Cada acierto recarga energía, da 2 llaves para las cajas y cura +5.')}
+        {combat ? t('In combat! You can be hit while answering (3 s without fighting to be safe).', '¡En combate! Eres vulnerable mientras respondes (3 s sin pelear para estar a salvo).') : client.game === 'climb' || client.game === 'paint' ? t('Take your time: nobody can touch you here. Every correct answer recharges energy and gives 2 box keys.', 'Tómate tu tiempo: aquí nadie te toca. Cada acierto recarga energía y da 2 llaves para las cajas.') : t('You are safe in your study bubble. Every correct answer recharges energy, gives 2 box keys and heals +5.', 'Estás a salvo en tu burbuja de estudio. Cada acierto recarga energía, da 2 llaves para las cajas y cura +5.')}
       </div>
       {tab === 'q' ? <Questions client={client} /> : <Shop client={client} en={en} />}
     </div>

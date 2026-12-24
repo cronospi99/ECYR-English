@@ -3,6 +3,7 @@
    sets (Supabase table class_wars_sets, migration 20). */
 import { supabase } from '@/lib/supabase';
 import { t } from '../i18n';
+import { shuffle } from './shuffle';
 
 export interface Q { q: string; o: string[]; a: number }
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
@@ -52,22 +53,7 @@ export function savedPick(): Pick | null {
 }
 export function savePick(p: Pick) { try { localStorage.setItem(PICK_KEY, JSON.stringify(p)); } catch { /* ignore */ } }
 
-export function shuffle<T>(arr: T[], rand = Math.random): T[] {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-/** Shuffle the options of each question (answer index follows). */
-export function shuffleOptions(qs: Q[]): Q[] {
-  return qs.map((x) => {
-    const order = shuffle(x.o.map((_, i) => i));
-    return { q: x.q, o: order.map((i) => x.o[i]), a: order.indexOf(x.a) };
-  });
-}
+export { seeded, shuffle, shuffleOptions } from './shuffle';
 
 /* ------------------------------------------------------------ custom sets */
 export interface QSet { id: string; title: string; level: string; items: Q[]; updated_at?: string }

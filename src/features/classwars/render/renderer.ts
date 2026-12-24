@@ -307,7 +307,7 @@ export class Renderer {
     let tx = this.cam.x, ty = this.cam.y, tz = this.baseZoom;
     const tower = this.map?.tower;
     if (this.mode === 'follow' && me && tower) {
-      tx = me.x; ty = me.y - 110; // a bit more of what is above
+      tx = me.x; ty = me.y - 70; // a bit more of what is above
     } else if (this.mode === 'auto' && tower && players.length) {
       // the tower on the projector: whoever is highest
       const top = players.filter((p) => !(p.flags & FLAG.away)).reduce((a, p) => (p.y < a.y ? p : a), players[0]);
@@ -345,7 +345,7 @@ export class Renderer {
     const m = open ? 260 : kb ? 0 : 60; // the knockback stage shows some sky around it
     if (hw * 2 < MW + m * 2) this.cam.x = clamp(this.cam.x, hw - m, MW - hw + m);
     else this.cam.x = MW / 2;
-    if (hh * 2 < MH + m * 2) this.cam.y = clamp(this.cam.y, hh - m, MH - hh + (open ? 40 : m));
+    if (hh * 2 < MH + m * 2) this.cam.y = clamp(this.cam.y, hh - m, MH - hh + (open ? 40 : this.map?.tower ? 170 : m));
     else this.cam.y = MH / 2;
   }
 

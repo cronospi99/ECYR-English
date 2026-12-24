@@ -8,14 +8,16 @@ import { cn } from '@/lib/cn';
 import type { Result } from '../game/host';
 import { sfx } from '../render/audio';
 import { Btn, GameIcon, ScoreIcon, Toon } from './kit';
+import { ReportButton } from './Report';
+import type { Report } from '../game/learn';
 import { t, tx } from '../i18n';
 import { TEAM_COLORS, TEAM_NAMES, type Game } from '../game/constants';
 
 const RANK_ES = { bronze: 'Bronce', silver: 'Plata', gold: 'Oro', diamond: 'Diamante' } as const;
 const RANK_EN = { bronze: 'Bronze', silver: 'Silver', gold: 'Gold', diamond: 'Diamond' } as const;
 
-export function Podium({ game = 'arena', winnerTeam = -1, results, myIdx = -1, saved, onAgain, onExit, againLabel = t('New game', 'Nueva partida'), exitLabel = t('Leave', 'Salir') }: {
-  game?: Game; winnerTeam?: number; results: Result[]; myIdx?: number; saved?: string; onAgain?: () => void; onExit: () => void; againLabel?: string; exitLabel?: string;
+export function Podium({ game = 'arena', winnerTeam = -1, results, myIdx = -1, saved, report, source = '', onAgain, onExit, againLabel = t('New game', 'Nueva partida'), exitLabel = t('Leave', 'Salir') }: {
+  game?: Game; winnerTeam?: number; results: Result[]; myIdx?: number; saved?: string; report?: Report | null; source?: string; onAgain?: () => void; onExit: () => void; againLabel?: string; exitLabel?: string;
 }) {
   const conf = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -120,7 +122,8 @@ export function Podium({ game = 'arena', winnerTeam = -1, results, myIdx = -1, s
         )}
         {saved && <p className="mt-3 text-center text-[13px] font-semibold text-white/55">{saved}</p>}
       </div>
-      <div className="absolute inset-x-0 bottom-0 z-20 flex justify-center gap-3 bg-gradient-to-t from-[#0e1230] to-transparent px-4 pt-8 pb-[max(16px,env(safe-area-inset-bottom))]">
+      <div className="absolute inset-x-0 bottom-0 z-20 flex flex-wrap justify-center gap-3 bg-gradient-to-t from-[#0e1230] to-transparent px-4 pt-8 pb-[max(16px,env(safe-area-inset-bottom))]">
+        {report && report.players.length > 0 && <ReportButton report={report} source={source} />}
         {onAgain && <Btn big tone="green" onClick={onAgain}>{againLabel}</Btn>}
         <Btn big tone="ghost" onClick={onExit}>{exitLabel}</Btn>
       </div>

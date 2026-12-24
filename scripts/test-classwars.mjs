@@ -14,6 +14,8 @@ const D = await load('defs.ts');
 const M = await load('map.ts');
 const C = await load('climb.ts');
 const { planDay } = await load('day.ts');
+const L = await load('learn.ts');
+const Q = await load('shuffle.ts');
 
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  FAIL', m); } };
@@ -269,6 +271,68 @@ for (const [game, label] of [['arena', 'Classic'], ['kb', 'Sky Detention'], ['cl
   const r = [21, 22, 23].map((seed) => play('arena', seed, 16, { goal: 1000, durationMs: 15 * 60000 }));
   ok(r.every((x) => x.s.winner >= 0 && x.s.players[x.s.winner].correct >= 10), 'Race: the winner answered at least 10');
   console.log('  Race a 1.000: minutos', r.map((x) => (x.s.now / 60000).toFixed(1)).join(', '));
+}
+
+/* --- a match survives a reload: saved as text, picked up by a new simulation */
+for (const game of ['arena', 'paint', 'kb', 'climb']) {
+  const o = { game, seed: 21, size: game === 'climb' ? 12 : 1, day: true, durationMs: 4 * 60000 };
+  const a = match(game, o);
+  const kid = a.addPlayer(person({ uid: 'u1', name: 'Ana' }));
+  for (let i = 0; i < 6; i++) a.addPlayer(person({ peer: null, bot: true, name: 'B' + i }));
+  a.setupBoxes(12);
+  a.answer(kid, true); a.now += 1; a.buy(kid, 'en');
+  for (let t = 0; t < 80 * 30; t++) { for (const p of a.players) if (p.bot) botThink(a, p); a.step(); }
+  a.addTime(60000);
+  const saved = JSON.parse(JSON.stringify({ settings: a.settings, dump: a.dump() }));
+  const b = new Sim(21, saved.settings);
+  b.restore(saved.dump);
+  const view = (s) => JSON.stringify([s.now, s.remainingMs, s.teamCells, s.fins, s.wanted, s.full().boxes, s.full().paint, s.full().locks, s.players.map((p) => [p.name, Math.round(p.x), Math.round(p.y), p.dia, Math.round(p.en), p.keys, p.correct, p.ups, p.team, p.fin])]);
+  ok(view(a) === view(b), `${game}: the saved match comes back the same`);
+  b.rand = K.rng(3);
+  for (let t = 0; t < 400 * 30 && !b.ended; t++) { if (b.examDue) b.examDone([], false); for (const p of b.players) if (p.bot) botThink(b, p); b.step(); }
+  ok(b.ended && b.players.every((p) => Number.isFinite(p.x) && Number.isFinite(p.en)), `${game}: and it can be played to the end`);
+}
+
+/* --- sent out by the teacher */
+{
+  const s = match('arena');
+  const p = s.addPlayer(person()), q = s.addPlayer(person());
+  p.dia = 300; q.dia = 100;
+  s.expel(p); run(s, 1000);
+  ok(p.out && !p.connected && p.dia === 0 && q.connected, 'a player sent out leaves the board');
+}
+
+/* --- questions: what the class misses, who needs help, and what comes next */
+{
+  const qs = Array.from({ length: 40 }, (_, i) => ({ q: 'Q' + i, o: ['a', 'b', 'c'], a: 0 }));
+  const st = new Map();
+  for (let i = 0; i < 4; i++) L.note(st, qs[1], i < 3 ? 1 : 0, i); // three of four miss it, always with "b"
+  for (let i = 0; i < 4; i++) L.note(st, qs[2], 0, i);
+  L.note(st, qs[3], 2, 0); L.note(st, qs[3], 0, 0);
+  const people = [{ idx: 0, name: 'Ana', correct: 1, wrong: 4 }, { idx: 1, name: 'Beto', correct: 6, wrong: 1 }, { idx: 2, name: '=Cami;', correct: 5, wrong: 1 }, { idx: 3, name: 'Dani', correct: 1, wrong: 0 }];
+  const r = L.makeReport(people, st.values());
+  ok(r.questions[0].q === 'Q1' && r.questions[0].pct === 25 && r.questions[0].trap === 'b' && r.questions[0].names.join() === 'Ana,Beto,=Cami;', 'the report puts the most missed question first, with its usual mistake');
+  ok(r.questions.at(-1).q === 'Q2' && r.questions.at(-1).pct === 100, 'and the one nobody missed last');
+  ok(r.players[0].name === 'Ana' && r.players[0].help === 'low' && r.players.find((p) => p.name === 'Dani').help === 'few', 'it points out who needs a hand');
+  ok(r.pct === Math.round((13 / 19) * 100) && r.answers === 19, 'group result');
+  const csv = L.reportCsv(r, true);
+  ok(csv.includes('"\'=Cami;"') && csv.includes('Q1;a;4;3;25;b'), 'the file for Excel is safe and complete');
+  const order = qs.map((_, i) => i), hard = (i) => L.hardness(qs[i], st, {});
+  const strong = [...order], weak = [...order], same = [...order];
+  L.choose(strong, 0, 8, 1, hard); L.choose(weak, 0, 8, -1, hard); L.choose(same, 0, 8, 0, hard);
+  ok(strong[0] === 1 && weak[0] === 2 && same.join() === order.join(), 'who is flying gets the hard ones first, who struggles the easy ones');
+  ok([strong, weak].every((x) => [...x].sort((a, b) => a - b).join() === order.join()), 'no question is lost on the way');
+  const last = []; for (let i = 0; i < 8; i++) L.remember(last, true);
+  ok(L.mood(last) === 1 && L.mood([0, 1, 0, 1, 0]) === -1 && L.mood([1, 1]) === 0, 'the level follows the last answers');
+  const a = Q.shuffleOptions(qs, Q.seeded(9)), b = Q.shuffleOptions(qs, Q.seeded(9));
+  ok(JSON.stringify(a) === JSON.stringify(b) && a.some((x) => x.a !== 0), 'after a reload the options come in the same order');
+}
+
+/* --- nobody starts over the void in Sky Detention */
+{
+  let bad = 0;
+  for (let sd = 1; sd <= 80; sd++) for (const size of [0, 1, 2, 3]) { const m = M.generateMap(sd * 13, 9, 'kb', size); for (const b of m.burrows) if (!m.plats.some((p) => !p.mv && p.y > b.y && b.x > p.x + 20 && b.x < p.x + p.w - 20)) bad++; }
+  ok(bad === 0, `every start in Sky Detention has a floor below (${bad} do not)`);
 }
 
 console.log(`Class Wars: ${pass} pruebas bien, ${fail} mal`);

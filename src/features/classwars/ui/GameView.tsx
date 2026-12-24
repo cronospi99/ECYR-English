@@ -3,7 +3,7 @@
    mode, by the projector (HostSession). */
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { BookOpen, Loader2, LogOut, Map as MapIcon, Music, Pause, Play, Square, Users, Volume2, VolumeX, Crosshair } from 'lucide-react';
+import { BookOpen, Loader2, LogOut, Map as MapIcon, Music, Pause, Play, Square, Users, Volume2, VolumeX, Crosshair, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { TEACHERS } from '@/features/cards/teachers';
 import type { ClientSession, RenderSource, RP } from '../game/client';
@@ -20,7 +20,7 @@ import { BUCKET_STREAK } from '../game/constants';
 import { ExamOverlay } from './Exam';
 import { Renderer, type CamMode } from '../render/renderer';
 import { isMuted, isMusicOn, playMusic, setMuted, setMusicOn, sfx, unlockAudio } from '../render/audio';
-import { Btn, Diamond, GameIcon, ScoreIcon, fmtTime, useMobile } from './kit';
+import { Btn, Diamond, GameIcon, ScoreIcon, Toon, fmtTime, useMobile } from './kit';
 import type { IconKey } from '../game/icons';
 import { QuizOverlay } from './Quiz';
 import { AppIcon } from '@/components/icons';
@@ -100,9 +100,14 @@ export const GameView = memo(function GameView({ client, host, onExit, code, goa
   const keys = useRef(new Set<string>());
   const annId = useRef(0);
 
+  const [people, setPeople] = useState(false);
+
   const spectator = !client;
   const game: Game = client?.game ?? host?.sim?.game ?? 'arena';
   const kb = game === 'kb', paint = game === 'paint', climb = game === 'climb', side = kb || paint || climb;
+
+  // the tower's minimap is a tall column: how high everybody is
+  const mini = climb ? (spectator ? [92, 260] : mobile ? [44, 124] : [64, 176]) : spectator ? [220, 165] : mobile ? [120, 90] : [168, 126];
 
   // Source + render loop.
   useEffect(() => {
@@ -488,14 +493,17 @@ export const GameView = memo(function GameView({ client, host, onExit, code, goa
           {spectator && (
             <>
               <button type="button" aria-label={t('Camera', 'Cámara')} title={cam === 'auto' ? t('Whole map', 'Ver mapa completo') : t('Follow the action', 'Seguir la acción')} onClick={() => setCam(cam === 'auto' ? 'map' : 'auto')} className="grid h-10 w-10 place-items-center rounded-xl bg-[#141a3f]/80 text-white hover:bg-[#141a3f]">{cam === 'auto' ? <MapIcon size={19} /> : <Crosshair size={19} />}</button>
+              <button type="button" aria-label={t('Players', 'Jugadores')} title={t('Players', 'Jugadores')} aria-expanded={people} onClick={() => setPeople(!people)} className={cn('grid h-10 w-10 place-items-center rounded-xl text-white', people ? 'bg-[#ffd23f] text-[#2a1d00]' : 'bg-[#141a3f]/80 hover:bg-[#141a3f]')}><Users size={19} /></button>
+              <button type="button" aria-label={t('One more minute', 'Un minuto más')} title={t('One more minute', 'Un minuto más')} onClick={() => host!.addMinute()} className="grid h-10 place-items-center rounded-xl bg-[#141a3f]/80 px-2.5 text-[14px] font-black text-white hover:bg-[#141a3f]">+1′</button>
               <button type="button" aria-label={hud?.paused ? t('Resume', 'Reanudar') : t('Pause', 'Pausar')} onClick={() => host!.setPaused(!hud?.paused)} className="grid h-10 w-10 place-items-center rounded-xl bg-[#141a3f]/80 text-white hover:bg-[#141a3f]">{hud?.paused ? <Play size={19} /> : <Pause size={19} />}</button>
               <button type="button" aria-label={t('End game', 'Terminar partida')} onClick={() => { if (confirm(t('End the game now?', '¿Terminar la partida ahora?'))) host!.endNow(); }} className="grid h-10 w-10 place-items-center rounded-xl bg-[#ff4d5e]/85 text-white hover:bg-[#ff4d5e]"><Square size={17} /></button>
             </>
           )}
           {client && <button type="button" aria-label={t('Leave', 'Salir')} onClick={() => { if (confirm(t('Leave the game?', '¿Salir de la partida?'))) onExit(); }} className="grid h-10 w-10 place-items-center rounded-xl bg-[#141a3f]/80 text-white hover:bg-[#141a3f]"><LogOut size={18} /></button>}
         </div>
-        {!kb && <canvas ref={miniRef} width={spectator ? 220 : mobile ? 120 : 168} height={spectator ? 165 : mobile ? 90 : 126} className="rounded-xl border-2 border-white/25 shadow-lg" style={{ width: spectator ? 220 : mobile ? 120 : 168, height: spectator ? 165 : mobile ? 90 : 126 }} />}
-        {hud && (!mobile || spectator) && (
+        {!kb && <canvas ref={miniRef} width={mini[0]} height={mini[1]} className="rounded-xl border-2 border-white/25 shadow-lg" style={{ width: mini[0], height: mini[1] }} />}
+        {spectator && people && <PlayersPanel host={host!} />}
+        {hud && (!mobile || spectator) && !people && (
           <div className="pointer-events-none w-[220px] overflow-hidden rounded-2xl border-2 border-white/10 bg-[#141a3f]/95 shadow-lg">
             {hud.board.slice(0, spectator ? 8 : 5).map((b, i) => (
               <div key={b.idx} className={cn('flex items-center gap-2 px-2.5 py-1 text-[13.5px] font-extrabold', me && b.idx === me.idx && 'bg-[#ffd23f]/25', !b.alive && 'opacity-50')}>
@@ -658,8 +666,8 @@ export const GameView = memo(function GameView({ client, host, onExit, code, goa
         <div className="absolute bottom-24 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[#ff9f0a] px-4 py-1.5 text-[13px] font-extrabold text-[#2a1d00]">{t('Reconnecting…', 'Reconectando…')}</div>
       )}
       {client && me && hud && !mobile && !quiz && performance.now() - startAt < 30000 && (
-        <div className="pointer-events-none absolute bottom-[max(14px,env(safe-area-inset-bottom))] right-3 max-w-[calc(50%-150px)] text-right text-[11.5px] leading-snug font-semibold text-white/70 drop-shadow">
-          {climb ? t('A/D move · W or Space jump, twice in the air · S drop through a ledge · red cubes bounce', 'A/D moverse · W o Espacio saltar, dos veces en el aire · S bajar por una repisa · los cubos rebotan') : kb ? t('A/D move (walk off an edge to go down) · W or Space jump, twice in the air · click to shoot', 'A/D moverse (para bajar, sal por el borde) · W o Espacio saltar, dos veces en el aire · clic disparar') : side ? t('A/D move · W or Space jump (twice in the air) · S drop down · aim with the mouse · click to shoot', 'A/D moverse · W o Espacio saltar (dos veces en el aire) · S bajar · apunta con el mouse · clic disparar') : t('WASD move · aim with the mouse · click to shoot · right click to walk', 'WASD moverse · apunta con el mouse · clic disparar · clic derecho caminar')}<br />{kb ? t('E power · Q questions · B upgrade your blaster · the higher their %, the farther they fly!', 'E poder · Q preguntas · B mejorar el bláster · ¡cuanto más % tengan, más lejos vuelan!') : paint ? t('E power · Q questions · stand on blocks to paint them your colour! Boxes give extra jumps.', 'E poder · Q preguntas · ¡párate en los bloques para pintarlos! Las cajas dan saltos extra.') : t('E power · R borrowed power · Q questions · B upgrades', 'E poder · R poder prestado · Q preguntas · B mejoras')}<br /><span className="text-[#ffe14d]">{t('Every step and shot costs energy · answer to recharge and get box keys', 'Cada paso y disparo gasta energía · responde para recargar y ganar llaves')}</span>
+        <div className="pointer-events-none absolute bottom-[max(14px,env(safe-area-inset-bottom))] right-3 max-w-[calc(50%-150px)] rounded-xl bg-[#141a3f]/60 px-3 py-1.5 text-right text-[11.5px] leading-snug font-semibold text-white/85">
+          {climb ? t('A/D move · W or Space jump, twice in the air · S drop through a ledge · red cubes bounce', 'A/D moverse · W o Espacio saltar, dos veces en el aire · S bajar por una repisa · los cubos rebotan') : kb ? t('A/D move (walk off an edge to go down) · W or Space jump, twice in the air · click to shoot', 'A/D moverse (para bajar, sal por el borde) · W o Espacio saltar, dos veces en el aire · clic disparar') : side ? t('A/D move · W or Space jump (twice in the air) · S drop down · aim with the mouse · click to shoot', 'A/D moverse · W o Espacio saltar (dos veces en el aire) · S bajar · apunta con el mouse · clic disparar') : t('WASD move · aim with the mouse · click to shoot · right click to walk', 'WASD moverse · apunta con el mouse · clic disparar · clic derecho caminar')}<br />{kb ? t('E power · Q questions · B upgrade your blaster · the higher their %, the farther they fly!', 'E poder · Q preguntas · B mejorar el bláster · ¡cuanto más % tengan, más lejos vuelan!') : paint ? t('E power · Q questions · stand on blocks to paint them your colour! Boxes give extra jumps.', 'E poder · Q preguntas · ¡párate en los bloques para pintarlos! Las cajas dan saltos extra.') : climb ? t('Q questions · B upgrades · every floor is safe ground', 'Q preguntas · B mejoras · cada piso es terreno seguro') : t('E power · R borrowed power · Q questions · B upgrades', 'E poder · R poder prestado · Q preguntas · B mejoras')}<br /><span className="text-[#ffe14d]">{climb ? t('Every step and jump costs energy · answer to recharge and get box keys', 'Cada paso y salto gasta energía · responde para recargar y ganar llaves') : t('Every step and shot costs energy · answer to recharge and get box keys', 'Cada paso y disparo gasta energía · responde para recargar y ganar llaves')}</span>
         </div>
       )}
     </div>
@@ -837,6 +845,31 @@ function TeamBar({ cells, wide }: { cells: number[]; wide: boolean }) {
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+/** The teacher's list during the match: who is here, who is answering and how it is going, and a way to send somebody out. */
+function PlayersPanel({ host }: { host: HostSession }) {
+  const [, tick] = useState(0);
+  useEffect(() => { const i = setInterval(() => tick((n) => n + 1), 700); return () => clearInterval(i); }, []);
+  const list = (host.sim?.players ?? []).filter((p) => !p.bot && !p.out).sort((a, b) => Number(b.connected) - Number(a.connected) || a.correct + a.wrong - (b.correct + b.wrong));
+  return (
+    <div className="cw-scroll max-h-[46vh] w-[310px] overflow-y-auto rounded-2xl border-2 border-white/10 bg-[#141a3f]/95 p-2 shadow-lg">
+      {list.length === 0 && <p className="p-3 text-center text-[13.5px] font-bold text-white/65">{t('No students in this match yet.', 'Aún no hay estudiantes en esta partida.')}</p>}
+      {list.map((p) => {
+        const n = p.correct + p.wrong;
+        return (
+          <div key={p.idx} className={cn('flex items-center gap-2 rounded-xl px-2 py-1.5', !p.connected && 'opacity-55')}>
+            <span className="h-7 w-7 shrink-0 overflow-hidden rounded-full border-2 border-white/30 bg-[#2b377d]"><Toon ci={p.char} size={34} className="-mt-0.5 -ml-1" /></span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-[13.5px] font-extrabold">{p.name}</span>
+              <span className="block text-[11.5px] font-bold text-white/60">{!p.connected ? t('Disconnected', 'Desconectado') : p.inQuiz ? t('Answering', 'Respondiendo') : t('Playing', 'Jugando')} · {n ? t(`${p.correct} of ${n} right`, `${p.correct} de ${n} bien`) : t('no answers yet', 'sin respuestas')}</span>
+            </span>
+            <button type="button" aria-label={t(`Send ${p.name} out`, `Sacar a ${p.name}`)} title={t('Send out', 'Sacar')} onClick={() => { if (confirm(t(`Send ${p.name} out of this match? They cannot come back until the next one.`, `¿Sacar a ${p.name} de esta partida? No podrá volver hasta la próxima.`))) host.expel(p.idx); }} className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/10 hover:bg-[#ff4d5e]"><X size={15} /></button>
+          </div>
+        );
+      })}
     </div>
   );
 }

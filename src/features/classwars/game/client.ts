@@ -258,7 +258,7 @@ export class ClientSession implements RenderSource {
     if (this.snaps.length > 30) this.snaps.shift();
     const mine = p.get(this.myIdx);
     if (mine) {
-      if (this.me.fv === -1) { this.me.x = mine[1]; this.me.y = mine[2]; this.me.fv = 0; this.body = newBody(mine[1], mine[2]); }
+      if (this.me.fv === -1) { this.me.x = mine[1]; this.me.y = mine[2]; this.me.fv = 0; this.body = newBody(mine[1], mine[2]); if (this.game === 'kb') { standOn(this.body, PED_MS / 1000); Object.assign(this.vis.st(this.myIdx), { spawnAt: local, spawnX: mine[1], spawnY: mine[2] }); } }
       this.me.alive = !!(mine[7] & FLAG.alive);
     }
     this.handleOwnEvents(d.e);

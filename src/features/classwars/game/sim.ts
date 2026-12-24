@@ -210,6 +210,8 @@ export class Sim {
     if (this.side) {
       p.y = p.py = p.ty = b.y;
       if (o.bot || !o.peer) p.body = newBody(p.x, p.y);
+      // Sky Detention: everybody starts on a pedestal that vanishes, like after a launch
+      if (this.game === 'kb') { p.pedUntil = this.now + PED_MS + 500; if (p.body) standOn(p.body, PED_MS / 1000); }
     }
     this.players.push(p);
     if (this.now > 45000) this.catchUp(p);
@@ -486,6 +488,37 @@ export class Sim {
     this.settings.durationMs += ms;
     for (const e of this.agenda) if (e.k === 'bell') { if (this.day === e) this.day = null; e.at += ms; e.told = e.begun = false; }
     this.ev(['mt', ms], true);
+  }
+
+  /** The teacher sends somebody out: they leave the board and cannot come back in this match. */
+  expel(p: SimPlayer) {
+    p.out = true; p.connected = false; p.attackHeld = false; p.dia = 0; p.loot = 0; p.fin = 0;
+    this.setQuiz(p, false);
+  }
+
+  /** Everything a match needs to go on after the teacher's page reloads (plain JSON). The map is not
+      here: it comes out of the seed again. Shots in the air are dropped. */
+  dump() {
+    return {
+      now: this.now, tick: this.tick, nextId: this.nextId, dur: this.settings.durationMs, winnerTeam: this.winnerTeam, overtime: this.overtime,
+      players: this.players.map((p) => ({ ...p, body: null, ghost: null })),
+      gems: [...this.gems.values()], boxes: [...this.boxes.values()], zones: this.zones,
+      paint: this.paint ? rle(this.paint) : null, teamCells: this.teamCells,
+      agenda: this.agenda, day: this.day ? this.agenda.indexOf(this.day) : -1, examDue: this.examDue, fins: this.fins, lastCall: this.lastCall, wanted: this.wanted,
+      locks: this.locks.map((l) => [l.team, l.until, l.rest]),
+    };
+  }
+  /** Put a saved match into a simulation just made with the same seed and settings. */
+  restore(d: ReturnType<Sim['dump']>) {
+    this.now = d.now; this.tick = d.tick; this.nextId = d.nextId; this.settings.durationMs = d.dur; this.winnerTeam = d.winnerTeam; this.overtime = d.overtime;
+    this.players = d.players.map((p) => ({ ...p, body: this.side && (p.bot || !p.peer) ? newBody(p.x, p.y) : null, pendingShot: false, attackHeld: false }));
+    this.gems = new Map(d.gems.map((g) => [g.id, g]));
+    this.boxes = new Map(d.boxes.map((b) => [b.id, b]));
+    this.zones = d.zones;
+    if (this.paint && d.paint) unrle(d.paint, this.paint);
+    this.teamCells = d.teamCells;
+    this.agenda = d.agenda; this.day = d.agenda[d.day] ?? null; this.examDue = d.examDue; this.fins = d.fins; this.lastCall = d.lastCall; this.wanted = d.wanted;
+    d.locks.forEach(([team, until, rest], i) => { if (this.locks[i]) Object.assign(this.locks[i], { team, until, rest }); });
   }
 
   /** The clock ran out: level teams get one overtime, otherwise the match is over. */

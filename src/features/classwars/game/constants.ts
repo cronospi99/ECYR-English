@@ -37,9 +37,9 @@ export const KB_OUT = { x: 160, top: 1000, bottom: 200 } as const;
 
 /** Bot difficulty presets (the teacher picks one per match). */
 export const BOT_LEVELS = [
-  { id: 'easy', aggro: 0.12, range: 300, aimErr: 0.75, acc: [0.45, 0.65], dmg: 0.55, fire: 0.45, speed: 0.78, power: 0.006 },
-  { id: 'normal', aggro: 0.35, range: 400, aimErr: 0.42, acc: [0.55, 0.8], dmg: 0.8, fire: 0.75, speed: 0.9, power: 0.015 },
-  { id: 'hard', aggro: 0.65, range: 460, aimErr: 0.2, acc: [0.65, 0.92], dmg: 1, fire: 1, speed: 1, power: 0.03 },
+  { id: 'easy', aggro: 0.12, range: 300, aimErr: 0.75, acc: [0.45, 0.65], dmg: 0.55, fire: 0.45, speed: 0.78, power: 0.006, rest: [900, 2300] },
+  { id: 'normal', aggro: 0.35, range: 400, aimErr: 0.42, acc: [0.55, 0.8], dmg: 0.8, fire: 0.75, speed: 0.9, power: 0.015, rest: [400, 1300] },
+  { id: 'hard', aggro: 0.65, range: 460, aimErr: 0.2, acc: [0.65, 0.92], dmg: 1, fire: 1, speed: 1, power: 0.03, rest: [80, 500] },
 ] as const;
 
 /** Host simulation rate (fixed step) and snapshot cadence. */

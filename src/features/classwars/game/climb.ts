@@ -17,7 +17,7 @@ export const STOREY_M = 50;
 export const SUMMIT_BONUS = [30, 20, 10] as const;
 export const SUMMIT_ENDS = 3;
 /** Energy a jump costs (walking costs the same as in the other modes). */
-export const JUMP_ENERGY = 120;
+export const JUMP_ENERGY = 180;
 export const BOUNCE_V = 1180;
 export const CLIMB_MAX_JUMPS = 2;
 
@@ -27,7 +27,7 @@ export type StoreyKind = 'reception' | 'study' | 'classroom' | 'library' | 'cine
 export interface Tower { floors: number; ground: number; summit: number; kinds: StoreyKind[] }
 
 /** How many storeys a match of these minutes gets (a good climber needs about 25 s for each). */
-export const climbFloors = (minutes: number) => Math.max(8, Math.min(28, Math.round(4 + minutes * 2)));
+export const climbFloors = (minutes: number) => Math.max(8, Math.min(28, Math.round(4 + minutes * 2.4)));
 export const storeyOf = (t: Tower, y: number) => Math.max(0, Math.min(t.floors, Math.floor((t.ground - y + 2) / STOREY_H)));
 export const metres = (t: Tower, y: number) => Math.max(0, Math.min(t.floors * STOREY_M, Math.floor(((t.ground - y) / STOREY_H) * STOREY_M)));
 
@@ -125,6 +125,12 @@ export function climbThink(sim: Sim, p: SimPlayer) {
   const mul = Math.max(0.4, sim.speedMul(p));
   const on = body.ground ? support(m, p.x, p.y, sim.now) : null;
   const boing = body.boing === body.t ? support(m, p.x, p.y, sim.now) : null; // just thrown up by a soft one
+  // looks where to go next before jumping again, as people do (longer for the easy ones)
+  if (on) {
+    const i = m.plats.indexOf(on);
+    if (b.at !== i) { b.at = i; b.rest = sim.now + sim.bot.rest[0] + R() * (sim.bot.rest[1] - sim.bot.rest[0]); }
+    if (sim.now < b.rest) { p.mx = 0; b.plan = Math.max(b.plan ?? 0, b.rest + 3000); return; }
+  }
   const from = on ?? boing;
   if (from && (boing || b.nx === undefined || sim.now > b.plan || m.plats[b.nx] === from || (sim.now > b.plan - 3000 && platAt(m.plats[b.nx], sim.now).y > p.y - 20))) {
     // the same ledge failed a couple of times: leave it for a while

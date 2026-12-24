@@ -4,21 +4,23 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import qrcode from 'qrcode-generator';
-import { ArrowLeft, Bot, Clock, Gamepad2, ListChecks, Play, Trophy, Users, X, Pencil, Eye, Swords, Zap } from 'lucide-react';
+import { ArrowLeft, BarChart3, Bot, Clock, Gamepad2, ListChecks, Play, Trophy, Users, X, Pencil, Eye, Swords, Zap } from 'lucide-react';
 import { ANSWER_ENERGY, ANSWER_RANGE, BOT_LEVELS, ENERGY_RANGE, STEP_ENERGY, START_ENERGY, TEAM_COLORS, BASE_SPEED, GAME_NAMES, stepCost, type Game } from '../game/constants';
 import { num, t } from '../i18n';
 import { useAuth } from '@/store/auth';
 import { makeCode, makeId, relayConfigured } from '@/lib/relay';
 import { cn } from '@/lib/cn';
 import { TEACHERS } from '@/features/cards/teachers';
-import { HostSession } from '../game/host';
+import { HostSession, type HostConfig } from '../game/host';
+import { clearMatch, savedMatch } from '../game/save';
 import { ClientSession } from '../game/client';
 import { LEVELS, curriculumQuestions, listSets, loadBank, shuffleOptions, type Level, type Pick as QPick, type QSet } from '../game/questions';
 import { POWERS } from '../game/defs';
 import { CharacterPicker } from './CharacterPicker';
 import { GameView } from './GameView';
 import { Podium } from './Podium';
-import { Btn, GameIcon, Loading, Panel, Toon, useSessionKey } from './kit';
+import { ReportHistory } from './Report';
+import { Btn, GameIcon, Loading, Panel, Toon, fmtTime, useSessionKey } from './kit';
 import type { IconKey } from '../game/icons';
 
 type Mode = 'classic' | 'race' | 'climb' | 'paint' | 'kb';
@@ -67,12 +69,23 @@ export function HostApp() {
 
   if (!ready || (session && !profile && !waited)) return <Center><Loading /></Center>;
   if (profile?.role !== 'teacher') return <TeachersOnly />;
-  if (!host || !cfg) return <SetupScreen onCreate={async (s, questions, label) => {
+  // an unfinished match of this teacher (the page was reloaded or closed): go on where it was
+  const resume = () => {
+    const m = savedMatch(profile.id);
+    if (!m) return;
+    const h = HostSession.resume(m.cfg, m.state);
+    const s = setupOf(m.cfg, m.state.sim.players.find((p) => !p.bot && p.uid === profile.id)?.char);
+    setHost(h);
+    setCfg(s);
+    if (import.meta.env.DEV) (window as unknown as { __cwHost: unknown }).__cwHost = h;
+    if (s.teacherPlays) setMe(new ClientSession(m.cfg.code, 'teacher-' + makeId().slice(0, 8), (profile.full_name ?? 'Profe').split(' ')[0], s.teacherChar, profile.id));
+  };
+  if (!host || !cfg) return <SetupScreen owner={profile.id} onResume={resume} onCreate={async (s, questions, label) => {
     const code = makeCode();
     const h = new HostSession({
       code, matchId: crypto.randomUUID?.() ?? makeId() + makeId(), durationMin: s.minutes, startEnergy: s.energy, answerEnergy: s.answer, goal: s.mode === 'race' ? s.goal : 0, maxPlayers: s.maxPlayers,
       questions, source: label, bots: s.bots, demo: false, hostName: profile.full_name ?? 'Profe',
-      game: MODE_GAME[s.mode], teams: s.teams, botLevel: s.botLevel, perStudent: s.source === 'curriculum' && s.perStudent, day: s.day,
+      game: MODE_GAME[s.mode], teams: s.teams, botLevel: s.botLevel, perStudent: s.source === 'curriculum' && s.perStudent, day: s.day, owner: profile.id,
     });
     setHost(h);
     setCfg(s);
@@ -89,6 +102,12 @@ export function HostApp() {
     if (import.meta.env.DEV) (window as unknown as { __cwHost: unknown }).__cwHost = h;
     if (me) setTimeout(() => me.hello(), 400);
   }} onExit={() => { host.close(); me?.close(); setHost(null); setMe(null); setCfg(null); }} />;
+}
+
+/** The screens around a resumed match only need these few choices back. */
+function setupOf(c: HostConfig, myChar?: number): Setup {
+  const mode: Mode = c.game === 'arena' || !c.game ? (c.goal ? 'race' : 'classic') : c.game;
+  return { ...DEFAULT, mode, teams: c.teams ?? 2, botLevel: c.botLevel ?? 0, perStudent: !!c.perStudent, minutes: c.durationMin, energy: c.startEnergy, answer: c.answerEnergy ?? ANSWER_ENERGY, goal: c.goal || DEFAULT.goal, maxPlayers: c.maxPlayers, bots: c.bots, day: c.day ?? true, teacherPlays: myChar !== undefined, teacherChar: myChar ?? 0 };
 }
 
 function Center({ children }: { children: React.ReactNode }) {
@@ -112,7 +131,7 @@ function TeachersOnly() {
 }
 
 /* ------------------------------------------------------------------ setup */
-function SetupScreen({ onCreate }: { onCreate: (s: Setup, q: { q: string; o: string[]; a: number }[], label: string) => Promise<void> }) {
+function SetupScreen({ onCreate, onResume, owner }: { owner: string; onResume: () => void; onCreate: (s: Setup, q: { q: string; o: string[]; a: number }[], label: string) => Promise<void> }) {
   const [s, set] = useState<Setup>(() => {
     try {
       const v: Setup = { ...DEFAULT, ...JSON.parse(localStorage.getItem('cw:setup') || '{}') };
@@ -135,6 +154,8 @@ function SetupScreen({ onCreate }: { onCreate: (s: Setup, q: { q: string; o: str
   const [busy, setBusy] = useState(false);
   const [picking, setPicking] = useState(false);
   const live = relayConfigured();
+  const [history, setHistory] = useState(false);
+  const [old, setOld] = useState(() => savedMatch(owner));
 
   useEffect(() => { try { localStorage.setItem('cw:setup', JSON.stringify(s)); } catch { /* ignore */ } }, [s]);
   useEffect(() => { void loadBank(s.level).then((b) => setUnits(b.units)); }, [s.level]);
@@ -168,8 +189,21 @@ function SetupScreen({ onCreate }: { onCreate: (s: Setup, q: { q: string; o: str
         <div className="mb-4 flex items-center gap-3">
           <Link to="/classwars" className="grid h-10 w-10 place-items-center rounded-full bg-white/10 hover:bg-white/20" aria-label={t('Back', 'Volver')}><ArrowLeft /></Link>
           <h1 className="cw-title text-[28px] sm:text-[34px]">{t('New game', 'Nueva partida')}</h1>
+          <button type="button" onClick={() => setHistory(true)} className="ml-auto flex h-10 items-center gap-2 rounded-xl bg-white/10 px-3 text-[14px] font-extrabold hover:bg-white/18"><BarChart3 size={17} /> {t('Past reports', 'Reportes anteriores')}</button>
+          {history && <ReportHistory owner={owner} onClose={() => setHistory(false)} />}
         </div>
         {!live && <RelayNotice />}
+        {old && live && (
+          <div className="mb-4 flex flex-wrap items-center gap-3 rounded-[22px] border-[3px] border-[#ffd23f]/70 bg-[#ffd23f]/12 p-4">
+            <GameIcon k="clock" size={34} />
+            <div className="min-w-[200px] flex-1">
+              <div className="text-[17px] font-black">{t('You have a match in progress', 'Tienes una partida sin terminar')}</div>
+              <div className="text-[13.5px] font-semibold text-white/75">{t(`Code ${old.cfg.code} · ${old.state.sim.players.filter((p) => !p.bot).length} students · ${fmtTime(old.state.sim.dur - old.state.sim.now)} left. It comes back paused, and their phones join by themselves.`, `Código ${old.cfg.code} · ${old.state.sim.players.filter((p) => !p.bot).length} estudiantes · quedan ${fmtTime(old.state.sim.dur - old.state.sim.now)}. Vuelve en pausa y los celulares entran solos.`)}</div>
+            </div>
+            <Btn tone="yellow" onClick={onResume}><Play size={17} fill="currentColor" /> {t('Resume', 'Reanudar')}</Btn>
+            <button type="button" onClick={() => { clearMatch(); setOld(null); }} className="rounded-xl px-3 py-2 text-[14px] font-extrabold text-white/70 hover:bg-white/10">{t('Discard', 'Descartar')}</button>
+          </div>
+        )}
         <div className="grid gap-4 md:grid-cols-2">
           <Panel className="p-4">
             <H icon={<Trophy size={18} />}>{t('Mode', 'Modo')}</H>
@@ -297,7 +331,7 @@ function HostLive({ host, me, cfg, onRematch, onExit }: { host: HostSession; me:
   if (host.phase === 'lobby') return <Lobby host={host} url={url} cfg={cfg} onExit={() => { onExit(); nav('/classwars'); }} />;
   if (host.phase === 'ended') {
     const saved = host.saved === 'saved' ? t('Card points saved.', 'Puntos de carta guardados.') : host.saved === 'saving' ? t('Saving points…', 'Guardando puntos…') : host.saved === 'error' ? t('Could not save the card points.', 'No se pudieron guardar los puntos de carta.') : '';
-    return <Podium game={host.sim?.game} winnerTeam={host.sim?.winnerTeam} results={host.results} myIdx={me ? me.myIdx : -1} saved={saved} onAgain={onRematch} againLabel={t('Rematch (same code)', 'Revancha (mismo código)')} onExit={() => { onExit(); nav('/classwars'); }} />;
+    return <Podium game={host.sim?.game} winnerTeam={host.sim?.winnerTeam} results={host.results} myIdx={me ? me.myIdx : -1} saved={saved} report={host.report} source={host.cfg.source} onAgain={onRematch} againLabel={t('Rematch (same code)', 'Revancha (mismo código)')} onExit={() => { onExit(); nav('/classwars'); }} />;
   }
   const playing = me && me.phase === 'playing' && view === 'play';
   return (
