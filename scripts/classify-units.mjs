@@ -28,7 +28,7 @@ const expand = (s) => {
 };
 export const COMPILED = Object.fromEntries(Object.entries(DETECTORS).map(([k, list]) => [k, list.map((d) => ({ ...d, re: d.list.map(expand) }))]));
 // Structures that turn up in every text prove little: they only win when nothing else does.
-const GENERIC = { 'C2-1:0': 0.3, 'C1-3:0': 0, 'C1-10:0': 0.75, 'C1-7:0': 0.6, 'A1-3:2': 0.55, 'A1-1:0': 0.85, 'B2-3:0': 0.8 };
+const GENERIC = { 'C2-1:0': 0.3, 'C1-3:0': 0, 'C1-10:0': 0.75, 'C1-7:0': 0.6, 'A1-3:2': 0.55, 'A1-1:0': 0.85, 'B2-3:0': 0.8, 'A2-9:0': 0.3 };
 const weight = (key, i) => GENERIC[`${key}:${i}`] ?? 1;
 const straight = (s) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
 
@@ -60,12 +60,13 @@ export function matches(point, chunks) {
         const lead = m[0].length - m[0].replace(/^[\s.!?;:,"]+/, '').length;
         const a = m.index + lead;
         const b = m.index + m[0].length;
-        if (b > a && !point.reject?.test(chunk.slice(a, b)) && !skipped.some(([x, y]) => a >= x && a < y) && !spans.some(([x, y]) => a < y && b > x)) spans.push([a, b, k === 0]);
+        if (b > a && !point.reject?.test(chunk.slice(a, b)) && !skipped.some(([x, y]) => a >= x && a < y) && !spans.some(([x, y]) => a < y && b > x)) spans.push([a, b, k === 0, k]);
       }
     });
     spans.sort((x, y) => x[0] - y[0]);
-    for (const [a, b, core] of spans) out.push([c, a, b, core]);
+    for (const [a, b, core, k] of spans) out.push([c, a, b, core, k]);
   });
+  if (point.flags.includes('t') && new Set(out.map((m) => m[4])).size < point.re.length) return [];
   const core = out.filter((m) => m[3]);
   if (point.flags.includes('c') && !core.length) return [];
   if (point.flags.includes('d') && core.length < 2) {
@@ -75,13 +76,14 @@ export function matches(point, chunks) {
   return out;
 }
 
-/** The whole sentence(s) around a match; a very long one is cut at its commas. */
+/** The whole sentence(s) around a match; a very long one is cut at its commas, and the cut is marked "…". */
 function quote(chunk, a, b) {
   const all = sentences(chunk);
   const first = all.find(([, y]) => a < y) ?? [0, chunk.length];
   const last = all.find(([, y]) => b <= y) ?? first;
   let [from] = first;
   let [, to] = last;
+  const [head, tail] = [from, to];
   if (to - from > 200) {
     const s = straight(chunk);
     const cuts = [from, ...[...s.slice(from, to).matchAll(/[,;:—] /g)].map((m) => from + m.index + 2), to];
@@ -89,7 +91,8 @@ function quote(chunk, a, b) {
     const end = cuts.find((x) => x >= b && x - start > 80) ?? to;
     [from, to] = [start, end];
   }
-  return chunk.slice(from, to).trim().replace(/[,;:—]$/, '');
+  const text = chunk.slice(from, to).trim();
+  return `${from > head ? '…' : ''}${to < tail ? text.replace(/[,;:—]$/, '') + '…' : text}`;
 }
 
 const bare = (q) => straight(q).toLowerCase().replace(/[^a-z0-9 ]+/g, '').trim();
@@ -105,23 +108,34 @@ function echoes(x, q, hit, next) {
 /** The different sentences that hold the matches (an echo of a sentence does not count again). */
 export function places(found, chunks) {
   const seen = [];
-  for (const [c, a, b, core] of found) {
+  for (const [c, a, b, core, k] of found) {
     const q = quote(chunks[c], a, b);
     const n = bare(q);
     const hit = chunks[c].slice(a, b);
     const next = /^\s*([A-Za-z0-9']+)/.exec(chunks[c].slice(b))?.[1].toLowerCase() ?? ''; // "at three| forty"
     const same = seen.find((x) => x.n === n || x.n.includes(n) || (n.includes(x.n) && x.n.length > 12) || echoes(x, q, hit, next));
-    if (same) same.core ||= core;
-    else seen.push({ q, n, core, hit: bare(hit), next, at: seen.length });
+    if (same) {
+      same.core ||= core;
+      same.kinds.add(k);
+    } else seen.push({ q, n, core, kinds: new Set([k]), hit: bare(hit), next, at: seen.length });
   }
   return seen;
 }
 
-/** Up to three quotes: the core pattern first, whole readable sentences before fragments. */
-function evidence(where) {
-  const rank = (x) => (x.core ? 0 : 4) + (x.q.length < 30 ? 2 : 0) + (x.q.length > 170 ? 1 : 0) + (/^[a-z]/.test(x.q) ? 1 : 0);
-  return [...where]
-    .sort((x, y) => rank(x) - rank(y) || x.at - y.at)
+/** Up to three quotes: whole readable sentences and the core pattern first. */
+export function evidence(where, flags = '') {
+  const rank = (x) => (x.q.includes('…') ? 8 : 0) + (x.core ? 0 : 4) + (x.q.length < 30 ? 2 : 0) + (x.q.length > 170 ? 1 : 0) + (/^[a-z]/.test(x.q) ? 1 : 0);
+  let best = [...where].sort((x, y) => rank(x) - rank(y) || x.at - y.at);
+  if (flags.includes('t')) {
+    // One sentence for each time first.
+    const picked = [];
+    for (const k of [0, 1, 2]) {
+      const x = best.find((y) => y.kinds.has(k) && !picked.includes(y));
+      if (x && !picked.some((y) => y.kinds.has(k))) picked.push(x);
+    }
+    best = [...picked, ...best.filter((x) => !picked.includes(x))];
+  }
+  return best
     .slice(0, 3)
     .sort((x, y) => x.at - y.at)
     .map((x) => x.q);
@@ -244,7 +258,7 @@ export function classify() {
     const list = [...new Set(grammar)];
     if (how === 'auto' && list.length) for (const x of cand.best) if (list.length < 3 && !list.includes(x.i) && x.c >= x.need && weight(key, x.i) > 0.6) list.push(x.i);
     // Own grammar is only ever quoted by hand: without a review entry its quotes are pending.
-    let quotes = ev.length ? (literal ? ev : [...new Set(ev.map((q) => widen(t, q)))]) : list.length ? evidence(t.points[key][list[0]].where) : [];
+    let quotes = ev.length ? (literal ? ev : [...new Set(ev.map((q) => widen(t, q)))]) : list.length ? evidence(t.points[key][list[0]].where, t.points[key][list[0]].p.flags) : [];
     // Nothing to go on: the sentence closest to the unit's topic, to be reviewed by hand.
     const blind = list.length > 0 && !quotes.length;
     if (blind) quotes = [topicQuote(key, t.chunks)];

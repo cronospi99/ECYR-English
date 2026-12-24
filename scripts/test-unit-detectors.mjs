@@ -1,5 +1,5 @@
 /** Regression cases for the grammar detectors, taken from the audits:  node scripts/test-unit-detectors.mjs */
-import { COMPILED, matches, places } from './classify-units.mjs';
+import { COMPILED, evidence, matches, places } from './classify-units.mjs';
 
 const uses = (point, ...chunks) => {
   const [key, i] = point.split(':');
@@ -28,6 +28,26 @@ const cases = [
   ['B2-6:1', ["I've been talking to the owner.", "We've been waiting for months."], 2],
   ['A1-2:2', ['Boarding is at three forty.', 'Gate twelve at three forty.'], 1],
   ['A1-2:2', ['I get up at seven.', 'School starts at nine.'], 2],
+  // third audit
+  ['B1-14:0', ['The bridge was built in 1930.', 'It has been closed twice and it is being painted.'], 0],
+  ['B1-14:0', ['The honey is collected by hand.', 'It can be stored for years.'], 2],
+  ['A2-6:1', ['How can I help you?', 'Would you like popcorn?'], 0],
+  ['A2-6:1', ['Could you spell your name?', 'Can I pay by card?'], 2],
+  ['A2-9:0', ['I was shy then.', 'Now I speak a lot.'], 0],
+  ['A2-9:0', ['I was shy then.', 'Now I speak a lot.', 'Next year I am going to teach.'], 3],
+  ['A2-4:1', ['From next Monday there are new bins.', 'It was my first half marathon.'], 0],
+  ['A2-4:1', ['First, wash your bottles.', 'Then put them in the bin.'], 2],
+  ['C2-6:1', ['Were such funding to be found, the wall would need care.'], 1],
+  ['C1-12:0', ['Should these steps not be taken, we fear the worst.'], 1],
+  ['C1-12:0', ['Had the sea wall at Cliff Road not been reinforced, the house would be on the beach.'], 1],
+  ['C2-6:2', ['It would need care for as long as anyone wished to stay.'], 0],
+  ['C2-6:2', ['We can do it, provided we begin now.'], 1],
+  ['B1-4:0', ['It was nine when the Wi-Fi stopped.'], 0],
+  ['C2-2:0', ['Here is what I was trying to decide.'], 0],
+  ['C1-2:1', ['Here is what I was trying to decide.'], 0],
+  ['C2-2:0', ['What I need is a proper solution.'], 1],
+  ['B2-9:1', ["I wasn't used to having free evenings."], 0],
+  ['A1-2:0', ['How many legs does a spider have?', 'Where do penguins live?'], 2],
 ];
 let failed = 0;
 for (const [point, chunks, want] of cases) {
@@ -35,4 +55,10 @@ for (const [point, chunks, want] of cases) {
   if (got !== want) failed++;
   console.log(`${got === want ? 'ok  ' : 'FAIL'} ${point} ${got}/${want} ${chunks.join(' ')}`);
 }
+// A very long sentence is never cut silently, and a whole one is preferred.
+const long = `We were walking along the old railway line, ${'past fields and farms and small quiet stations, '.repeat(4)}when the rain started.`;
+const quoted = evidence(places(matches(COMPILED['B1-4'][0], [long, 'I was reading.']), [long, 'I was reading.']));
+const marked = quoted.every((q) => long === q || q === 'I was reading.' || q.includes('…'));
+if (!marked) failed++;
+console.log(`${marked ? 'ok  ' : 'FAIL'} a cut quote carries "…": ${quoted.join(' | ')}`);
 process.exit(failed ? 1 : 0);
