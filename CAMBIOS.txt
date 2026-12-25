@@ -40,6 +40,8 @@ Sin pasos en Supabase.
     televisión de los años 60, con ruleta de verdad, palabra en fichas,
     podio con telón y logo nuevo. Reglas, palabras y herramientas de
     dibujo siguen igual.
+  • Pass the Doodle y You Draw ya tienen su portada en la página de juegos
+    y en Favoritos, nítida también en pantallas de alta resolución.
   • Class Board: el temporizador ya no se queda pegado y siempre se
     puede reiniciar.
   • Impostor y Border Hop tienen tutorial.
