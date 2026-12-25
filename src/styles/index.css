@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* la skill de .claude trae juegos de ejemplo: que Tailwind no los lea buscando clases */
+@source not '../../.claude';
 
 @custom-variant dark (&:where(.dark, .dark *));
 

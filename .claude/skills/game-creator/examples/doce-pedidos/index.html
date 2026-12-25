@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doce Pedidos</title>
+<meta name="claude:search" content="Doce Pedidos es un juego 3D de un repartidor en moto que cruza una ciudad de noche bajo la lluvia. Se esquiva el tráfico, se rozan autos para cargar turbo y se entregan doce cenas antes de que se enfríen. Calle mojada con reflejos, letreros de neón, topes y rampas. Juego de carreras y reflejos, tipo endless runner, para teclado, control o celular.">
+<style>
+@font-face{font-family:Bungee;src:url(https://cdn.jsdelivr.net/npm/@fontsource/bungee@5.3.1/files/bungee-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:500;src:url(https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5.3.1/files/barlow-condensed-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5.3.1/files/barlow-condensed-latin-700-normal.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--paper:#fff3df;--coral:#ff5a36;--night:#06131b}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--night);color:var(--paper);font:500 20px/1.25 "Barlow Condensed","Arial Narrow",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+.hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 3px #000a,0 0 18px #000a}
+.hud button{pointer-events:auto;font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-width:44px;min-height:44px}
+.hud button:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+#title{position:absolute;left:clamp(20px,5.5vw,88px);bottom:clamp(22px,7vh,72px);max-width:min(560px,88vw);transition:opacity .4s,transform .5s}
+#title::before{content:"";position:absolute;inset:-70px -130px -110px -120px;z-index:-1;background:radial-gradient(closest-side,#03090ed9,#03090e00)}
+#title h1{margin:0;font:400 clamp(46px,7.6vw,104px)/.88 Bungee,Impact,sans-serif;letter-spacing:-.02em}
+#text{margin:16px 0 18px;font-size:clamp(20px,2vw,26px);max-width:24em;text-wrap:balance}
+#go{background:var(--coral)!important;color:#1c0703!important;text-shadow:none!important;padding:12px 26px!important;font:400 20px/1 Bungee,Impact,sans-serif!important;border-radius:6px}
+#keys{margin:16px 0 0;font-size:18px;max-width:27em;opacity:.92}
+.hud::before{content:"";position:absolute;inset:0 0 auto;height:150px;background:linear-gradient(#03090ecc,#03090e00)}
+.off{opacity:0;visibility:hidden;transform:translateY(10px)}
+#play{transition:opacity .4s}
+#heat,#cash{position:absolute;top:max(16px,env(safe-area-inset-top))}
+#heat{left:clamp(16px,2.6vw,40px);width:min(300px,42vw)}#cash{right:clamp(16px,2.6vw,40px);text-align:right}
+.big{font:400 clamp(28px,3.4vw,44px)/1 Bungee,Impact,sans-serif;font-variant-numeric:tabular-nums}
+.bar{height:10px;margin-top:8px;background:#0009;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;width:100%;transform-origin:0 0;background:var(--coral);border-radius:5px}
+small{display:block;font-size:18px;margin-top:5px}
+#next{position:absolute;top:max(16px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;font:400 clamp(20px,2.2vw,28px)/1 Bungee,Impact,sans-serif;white-space:nowrap}
+#next svg{width:34px;height:34px;fill:var(--coral)}
+#say{position:absolute;left:50%;top:21%;transform:translateX(-50%);font:400 clamp(20px,2.8vw,36px)/1.05 Bungee,Impact,sans-serif;text-align:center;width:92vw;opacity:0;transition:opacity .25s}
+#turbo{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(260px,40vw);text-align:center;font-size:18px}#turbo i{background:#7fe3e0}
+#mute{position:absolute;right:clamp(8px,2vw,32px);bottom:12px;font-size:18px!important;padding:0 10px!important}
+#boost{position:absolute;right:20px;bottom:74px;width:92px;height:92px;border-radius:50%!important;background:#7fe3e0!important;color:#042022!important;text-shadow:none!important;font:400 15px/1 Bungee,Impact,sans-serif!important;touch-action:none;display:none}
+.touch #boost{display:block}.touch #turbo{left:16px;transform:none;width:54vw;text-align:left}
+@media(max-width:640px){#next{top:92px}#say{top:27%}#cash small,#heat small{font-size:16px}}
+#wait{position:fixed;inset:0;display:grid;place-items:center;background:var(--night);transition:opacity .8s;font:400 20px/1.3 Bungee,Impact,sans-serif;text-align:center;padding:24px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="Doce Pedidos, juego de reparto en moto"></canvas>
+<div class="hud">
+  <div id="play" class="off">
+    <div id="heat"><div class="big"><span id="deg">78</span>°</div><div class="bar"><i id="heatbar"></i></div><small>calor del pedido</small></div>
+    <div id="next"><svg id="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3l9 9-9 9v-6H2V9h11z"/></svg><span id="dist">400 m</span></div>
+    <div id="cash"><div class="big">$<span id="money">0</span></div><small><span id="done">0</span> de 12 entregas</small></div>
+    <div id="turbo"><div class="bar"><i id="turbobar"></i></div><span id="turbotext">roza autos para cargar turbo</span></div>
+    <button id="boost">Turbo</button>
+  </div>
+  <div id="say" role="status"></div>
+  <div id="title"><h1 id="name">Doce Pedidos</h1><p id="text">Cruza la ciudad bajo la lluvia y entrega doce cenas antes de que se enfríen.</p><button id="go">Arrancar</button><p id="keys">Flechas o A y D para inclinarte. Abajo frena. Espacio suelta el turbo.</p></div>
+  <button id="mute" aria-pressed="false">Sonido sí</button>
+</div>
+<div id="wait">Encendiendo la ciudad</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type="module">
+import('./game.js').catch(e => { console.error(e); document.getElementById('wait').textContent = 'Este navegador no pudo iniciar la imagen 3D. Prueba con Chrome, Edge, Safari o Firefox actualizado.'; });
+</script>
+</body>
+</html>
