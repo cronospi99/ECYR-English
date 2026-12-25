@@ -10,12 +10,12 @@ for (const [n, w, h, d] of V) test(`capturas ${n}`, async ({ browser }, info) =>
   const sec = p.getByRole('heading', { name: 'Live with your class' }).locator('xpath=..');
   await p.getByRole('img', { name: 'You Draw', exact: true }).scrollIntoViewIfNeeded(); await p.waitForTimeout(1200);
   console.log(n, await p.getByRole('img', { name: 'You Draw', exact: true }).evaluate((i: HTMLImageElement) => `${i.currentSrc} ${i.clientWidth}x${i.clientHeight}`));
-  await sec.screenshot({ path: `test-results/shots/${n}-seccion.png` });
+  out(`${n}-seccion`, await sec.locator('.grid').last().screenshot({ type: 'jpeg', quality: 82 }));
   await p.getByRole('button', { name: 'Add Pass the Doodle to favorites' }).click();
   await p.getByRole('button', { name: 'Add You Draw to favorites' }).click();
   await p.waitForTimeout(800);
   const fav = p.getByTestId('favorites'); await fav.scrollIntoViewIfNeeded();
   if (n === 'cel') await fav.locator('ul').evaluate((u) => { u.scrollLeft = u.scrollWidth; });
-  await p.waitForTimeout(1200); await fav.screenshot({ path: `test-results/shots/${n}-favoritos.png` });
+  await p.waitForTimeout(1200); out(`${n}-favoritos`, await fav.screenshot({ type: 'jpeg', quality: 82 }));
   await c.close();
 });
