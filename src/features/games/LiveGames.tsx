@@ -2,9 +2,6 @@ import { Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { AppIcon } from '@/components/icons';
-import { MASCOT_CSS, Mascot } from '@/components/doodlelab/Mascot';
-import { Logo as DoodleLogo } from '@/features/doodle/ui/Logo';
-import { Logo as YouDrawLogo, Mark as YouDrawMark } from '@/features/youdraw/Logo';
 import { EventsCardArt } from '@/features/events/menu/CardArt';
 import { GameLangToggle } from '@/components/GameLangToggle';
 import { t, useGameLang, type Tx } from '@/lib/gameLang';
@@ -18,8 +15,21 @@ const TITLE = 'block text-[26px] leading-none font-black tracking-tight [text-sh
 /** Translated text that follows the games-language toggle (safe to build outside render). */
 function Tt({ x }: { x: Tx }) { useGameLang(); return <>{t(...x)}</>; }
 
-/** The live multiplayer games (projector + phones) and the shared character cards: each with its own logo. */
-const LIVE: { to: string; name: string; cover?: string; art?: ReactNode; logo: ReactNode; sub: Tx; from: string; to2: string }[] = [
+/** Cover art of a card, with the name of the game drawn in it. `src` is 960 px wide; `src2x` is the original size, for sharp screens. */
+interface Poster { src: string; src2x: string; w2x: number; h: number; pos?: string }
+
+function PosterImg({ p, name, sizes }: { p: Poster; name: string; sizes: string }) {
+  return (
+    <img
+      src={p.src} srcSet={`${p.src} 960w, ${p.src2x} ${p.w2x}w`} sizes={sizes} width={960} height={p.h} alt={name}
+      loading="lazy" decoding="async" draggable={false}
+      className="block aspect-video h-auto w-full object-cover select-none" style={{ objectPosition: p.pos }}
+    />
+  );
+}
+
+/** The live multiplayer games (projector + phones) and the shared character cards: each with its own logo or cover. */
+const LIVE: { to: string; name: string; poster?: Poster; art?: ReactNode; logo?: ReactNode; sub: Tx; from: string; to2: string }[] = [
   {
     to: '/classwars',
     name: 'Class Wars',
@@ -62,24 +72,6 @@ const LIVE: { to: string; name: string; cover?: string; art?: ReactNode; logo: R
     to2: '#3b4349',
   },
   {
-    to: '/doodle',
-    name: 'Pass the Doodle',
-    art: <Mascot pose="draw" size={64} />,
-    logo: <DoodleLogo className="block h-auto w-[190px] max-w-full" />,
-    sub: ['Write, draw, describe… and laugh', 'Escribe, dibuja, describe… y ríe'],
-    from: '#0b2a3f',
-    to2: '#2b7894',
-  },
-  {
-    to: '/youdraw',
-    name: 'You Draw',
-    art: <YouDrawMark size={58} />,
-    logo: <YouDrawLogo className="block h-auto w-[186px] max-w-full" />,
-    sub: ['One draws, everyone guesses', 'Uno dibuja, todos adivinan'],
-    from: '#0f4158',
-    to2: '#a5331a',
-  },
-  {
     to: '/games/cards',
     name: 'Teacher cards',
     art: <span className="text-[38px] text-[#fff2a8]"><AppIcon name="cards" size={38} /></span>,
@@ -88,10 +80,27 @@ const LIVE: { to: string; name: string; cover?: string; art?: ReactNode; logo: R
     from: '#5b3a12',
     to2: '#c99d00',
   },
+  {
+    to: '/doodle',
+    name: 'Pass the Doodle',
+    poster: { src: '/covers/pass-the-doodle.webp', src2x: '/covers/pass-the-doodle-2x.webp', w2x: 1672, h: 540 },
+    sub: ['Write, draw, describe… and laugh', 'Escribe, dibuja, describe… y ríe'],
+    from: '#0b2a3f',
+    to2: '#2b7894',
+  },
+  {
+    to: '/youdraw',
+    name: 'You Draw',
+    // 16:10 art in a 16:9 frame: only the bottom edge (the audience) is trimmed, never the title.
+    poster: { src: '/covers/you-draw.webp', src2x: '/covers/you-draw-2x.webp', w2x: 1586, h: 600, pos: 'top' },
+    sub: ['One draws, everyone guesses', 'Uno dibuja, todos adivinan'],
+    from: '#0f4158',
+    to2: '#a5331a',
+  },
 ];
 
 /** Everything that can sit in the favorites bar. */
-interface Fav { id: string; to: string; name: string; kicker?: Tx; logo: ReactNode; sub: Tx; bg: string; cover?: string; art?: ReactNode }
+interface Fav { id: string; to: string; name: string; kicker?: Tx; logo?: ReactNode; sub: Tx; bg: string; cover?: string; poster?: Poster; art?: ReactNode }
 
 const BIG_WORD = `${WORD} text-[30px] xl:text-[28px] 2xl:text-[32px]`;
 const SOLO3D: Fav[] = [
@@ -112,7 +121,7 @@ const SOLO3D: Fav[] = [
 ];
 const FAVS: Fav[] = [
   ...SOLO3D,
-  ...LIVE.map((g): Fav => ({ id: g.to, to: g.to, name: g.name, logo: g.logo, sub: g.sub, art: g.art, cover: g.cover, bg: `linear-gradient(135deg, ${g.from}, ${g.to2})` })),
+  ...LIVE.map((g): Fav => ({ id: g.to, to: g.to, name: g.name, logo: g.logo, sub: g.sub, art: g.art, poster: g.poster, bg: `linear-gradient(135deg, ${g.from}, ${g.to2})` })),
   ...MODULES.map((g): Fav => ({
     id: g.slug, to: `/play/${g.slug}`, name: g.title, cover: g.cover,
     logo: <span className={`${WORD} text-[26px]`}>{g.title}</span>,
@@ -140,6 +149,15 @@ function FavoritesBar() {
         <ul className="no-scrollbar -mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pb-2">
           {items.map((f) => (
             <li key={f.id} data-testid="fav-card" className="relative min-w-0 shrink-0 basis-[86%] snap-start sm:basis-[calc(50%-8px)] xl:basis-[calc(25%-12px)]">
+              {f.poster ? (
+              <Link to={f.to} className="group relative flex h-full min-h-[168px] flex-col overflow-hidden rounded-card text-white shadow-card transition-transform active:scale-[0.99]" style={{ background: f.bg }}>
+                <PosterImg p={f.poster} name={f.name} sizes="(min-width:1280px) 330px, (min-width:640px) 50vw, 86vw" />
+                <span className="flex flex-1 items-center justify-between gap-3 px-5 py-3">
+                  <span className="min-w-0 text-[14px] leading-snug font-semibold text-white">{t(...f.sub)}</span>
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#2fd27a] text-[#062a15] shadow-[0_5px_0_#16924d]"><ChevronRight size={28} /></span>
+                </span>
+              </Link>
+              ) : (
               <Link to={f.to} className="group relative flex h-full min-h-[168px] flex-col justify-between gap-3 overflow-hidden rounded-card p-5 pr-16 text-white shadow-card transition-transform active:scale-[0.99]" style={{ background: f.bg }}>
                 {f.cover && <img loading="lazy" decoding="async" src={f.cover} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover opacity-30" draggable={false} />}
                 <span aria-hidden className="absolute -right-8 -bottom-16 h-52 w-52 rounded-full bg-white/15 transition-transform group-hover:scale-110" />
@@ -151,6 +169,7 @@ function FavoritesBar() {
                 </span>
                 <span className="relative grid h-12 w-12 shrink-0 place-items-center self-end rounded-full bg-[#2fd27a] text-[#062a15] shadow-[0_5px_0_#16924d]"><ChevronRight size={28} /></span>
               </Link>
+              )}
               <FavoriteButton id={f.id} name={f.name} className="top-2 right-2" />
             </li>
           ))}
@@ -175,7 +194,6 @@ export function LiveGames() {
   const soloOff = SOLO3D.filter((f) => !ids.includes(f.id));
   return (
     <section className="mb-8">
-      <style>{MASCOT_CSS}</style>
       <FavoritesNotice />
       <div className="mb-3 flex items-center justify-end gap-2 px-1 text-[13px] font-semibold text-label-2">{t('Games language', 'Idioma de los juegos')} <GameLangToggle dark={false} /></div>
       <FavoritesBar />
@@ -197,14 +215,23 @@ export function LiveGames() {
       )}
       <h2 className="text-title-2 mb-3 px-1">{t('Live with your class', 'En vivo con tu clase')}</h2>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {LIVE.map((g) => (
+        {LIVE.map((g) => g.poster ? (
+          <LinkCard
+            key={g.to}
+            f={{ to: g.to, id: g.to, name: g.name }}
+            className="block overflow-hidden rounded-card text-white shadow-card transition-transform active:scale-[0.99]"
+            style={{ background: `linear-gradient(135deg, ${g.from}, ${g.to2})` }}
+          >
+            <PosterImg p={g.poster} name={g.name} sizes="(min-width:1280px) 430px, (min-width:640px) 50vw, 100vw" />
+            <span className="block px-5 py-3.5 text-[14px] leading-snug font-semibold text-white">{t(...g.sub)}</span>
+          </LinkCard>
+        ) : (
           <LinkCard
             key={g.to}
             f={{ to: g.to, id: g.to, name: g.name }}
             className="group relative flex min-h-[112px] items-center gap-4 overflow-hidden rounded-card p-5 pr-16 text-white shadow-card transition-transform active:scale-[0.99]"
             style={{ background: `linear-gradient(135deg, ${g.from}, ${g.to2})` }}
           >
-            {g.cover && <img loading="lazy" decoding="async" src={g.cover} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover opacity-30" draggable={false} />}
             {g.art && <span className="grid h-16 w-16 shrink-0 place-items-center rounded-[18px] bg-white/12 shadow-[inset_0_0_0_1.5px_rgb(255_255_255/0.15)]">{g.art}</span>}
             <span className="relative min-w-0 flex-1">
               {g.logo}
