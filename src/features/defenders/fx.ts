@@ -580,9 +580,9 @@ export class Fx {
    */
   ooze(from: THREE.Vector3, to: THREE.Vector3, color: number) {
     const hot = HOT(color, 2.4), n = Math.round(11 * this.detail) + 3;
-    this.flash(from.clone().setY(1.1), color, 2.4, 0.4, 2.6);
+    this.flash(from.clone().setY(1.0), color, 1.3, 0.3, 1.1);
     this.floorRing(from, color, 2.6, 0.7);
-    this.light(from.clone().setY(1.2), color, 18, 0.5);
+    this.light(from.clone().setY(1.2), color, 7, 0.5);
     for (let i = 0; i < n; i++) {
       const pool = (this.pools.goo ||= []);
       const m = (pool.pop() as THREE.Mesh<THREE.SphereGeometry, THREE.MeshBasicMaterial>) || new THREE.Mesh(this.gooGeo, new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false, fog: false }));

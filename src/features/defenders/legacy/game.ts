@@ -647,15 +647,44 @@ export class Game {
       ty += (f - low) * d * half / Math.cos(pitch) * 0.9;
     }
     this._placeLogo(a);
-    this._camBase = cam.position.clone();
+    // turning the yard: how far it may go, and how much the camera backs off so the board still fits
+    const max = this.turnMax = THREE.MathUtils.lerp(0.24, 0.32, k), T = this.turn || (this.turn = { cur: 0, to: 0 });
+    T.to = THREE.MathUtils.clamp(T.to, -max, max); T.cur = THREE.MathUtils.clamp(T.cur, -max, max);
+    this._rig = { cx, ty, d, pitch, back: 0 };
+    const fits = () => [-1, 1].every((s) => {
+      this._orbit(s * max);
+      return [[xL, 2.5], [xL, -2.5], [xR, 2.5], [xR, -2.5]].every(([x, z]) => Math.abs(_v.set(x, 0, z).project(cam).x) < 0.985)
+        && [-1, 1].every((e) => _v.set(e * COLS / 2, 0, 2.5).project(cam).y > low - THREE.MathUtils.lerp(0.09, 0.15, k));   // the front row stays clear of the cards
+    });
+    while (this._rig.back < 0.5 && !fits()) this._rig.back += 0.02;
+    this._orbit(0);
     // pixels one world unit takes at distance 1, for everything drawn as points
     const px = this.renderer.domElement.height / (2 * half);
     if (this.fx) this.fx.pointScale.value = px;
     if (this.scenery) this.scenery.px.value = px;
+    this._fitBackdrop();
+    this._orbit(T.cur);
+  }
+
+  /** Puts the camera at `angle` round the middle of the board (0 = straight on). */
+  _orbit(angle) {
+    const { cx, ty, d, pitch, back } = this._rig, cam = this.camera, q = angle / this.turnMax, D = d * (1 + back * q * q);
+    cam.position.set(cx + Math.sin(angle) * Math.cos(pitch) * D, ty + Math.sin(pitch) * D, -0.55 + Math.cos(angle) * Math.cos(pitch) * D);
+    cam.lookAt(cx, ty, -0.55); cam.updateMatrixWorld();
+    (this._camBase ||= new THREE.Vector3()).copy(cam.position);
     // collected ideas fly to the counter in the top left corner
     const home = _v.set(-0.93, 0.92, 0.5).unproject(cam).sub(cam.position).normalize();
-    this._sunHome = cam.position.clone().addScaledVector(home, 7);
-    this._fitBackdrop();
+    (this._sunHome ||= new THREE.Vector3()).copy(cam.position).addScaledVector(home, 7);
+  }
+
+  /** The yard follows the finger with some weight: it eases in and out and never whips round. */
+  _updateTurn(dt) {
+    const T = this.turn, gap = T.to - T.cur;
+    if (Math.abs(gap) < 1e-4) return;
+    const top = 0.55 * dt;   // radians a second at most
+    T.cur += THREE.MathUtils.clamp(gap * (1 - Math.exp(-dt * 6)), -top, top);
+    if (Math.abs(T.to - T.cur) < 1e-3) T.cur = T.to;
+    this._orbit(T.cur);
   }
 
   /** On tall screens the title floats in the sky, facing the player, above the level buttons. */
@@ -710,12 +739,17 @@ export class Game {
     if (!wall || !cam) return;
     cam.updateMatrixWorld();
     const at = (nx, ny, z) => { const v = new THREE.Vector3(nx, ny, 0.5).unproject(cam).sub(cam.position); return cam.position.clone().addScaledVector(v, (z - cam.position.z) / v.z); };
-    const tl = at(-1, 1, BACKDROP_Z), tr = at(1, 1, BACKDROP_Z), bl = at(-1, -1, GROUND_EDGE_Z), br = at(1, -1, GROUND_EDGE_Z);
-    const tB = (BACKDROP_Z - cam.position.z) / (GROUND_EDGE_Z - cam.position.z), spread = (x) => cam.position.x + tB * (x - cam.position.x);
-    const x0 = Math.min(tl.x, spread(bl.x)) - 1, x1 = Math.max(tr.x, spread(br.x)) + 1, y0 = -0.6, y1 = Math.max(tl.y, 1) + 0.8;
+    let x0 = 0, x1 = 0, y1 = 1;
+    for (const a of [-this.turnMax, this.turnMax, 0]) {      // it has to cover the turned views too; the moon is placed for the straight one
+      this._orbit(a);
+      const tl = at(-1, 1, BACKDROP_Z), tr = at(1, 1, BACKDROP_Z), bl = at(-1, -1, GROUND_EDGE_Z), br = at(1, -1, GROUND_EDGE_Z);
+      const tB = (BACKDROP_Z - cam.position.z) / (GROUND_EDGE_Z - cam.position.z), spread = (x) => cam.position.x + tB * (x - cam.position.x);
+      x0 = Math.min(x0, tl.x, spread(bl.x)); x1 = Math.max(x1, tr.x, spread(br.x)); y1 = Math.max(y1, tl.y, tr.y);
+      if (a === 0) this.scenery?.frameSky(tl.x, tr.x, Math.max(tl.y, 1), THREE.MathUtils.lerp(1.6, 1, THREE.MathUtils.clamp((cam.aspect - 0.5) / 0.8, 0, 1)));
+    }
+    x0 -= 1; x1 += 1; y1 += 0.8; const y0 = -0.6;
     wall.scale.set(x1 - x0, y1 - y0, 1);
     wall.position.set((x0 + x1) / 2, (y0 + y1) / 2, BACKDROP_Z);
-    this.scenery?.frameSky(tl.x, tr.x, Math.max(tl.y, 1), THREE.MathUtils.lerp(1.6, 1, THREE.MathUtils.clamp((cam.aspect - 0.5) / 0.8, 0, 1)));
   }
 
   // Leaving the game (the React screen unmounts): stop the loop and free the GPU.
@@ -868,6 +902,7 @@ export class Game {
     this.diff = DIFFICULTIES[this.diffId];
     this._clearEntities();
     this.setTitleVisible(false);
+    this._straighten();
     this.sunAmount = this.mode === 'classic' ? this.diff.sun : 0;
     this.grid = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
     this.plants = []; this.zombies = []; this.projectiles = []; this.suns = [];
@@ -1051,13 +1086,55 @@ export class Game {
     this._clearEntities();
     this.plants = []; this.zombies = []; this.projectiles = []; this.suns = [];
     this.mowers = []; this.leaving = [];
+    this._straighten();
     this.setTitleVisible(true);
   }
 
   /* ============================ INPUT ============================ */
   _bindInput() {
-    this.canvas.addEventListener('pointermove', (e) => this._onMove(e));
-    this.canvas.addEventListener('pointerdown', (e) => this._onClick(e));
+    // A tap acts when it is lifted; a sideways drag turns the yard instead and never plants anything.
+    const c = this.canvas, held = this._held = new Map();
+    c.addEventListener('pointerdown', (e) => {
+      if (this.state !== 'playing') return;
+      const p = { x: e.clientX, y: e.clientY, from: 0, drag: false, done: this._pickSun(e) };
+      held.set(e.pointerId, p);
+      try { c.setPointerCapture(e.pointerId); } catch { }
+      if (!p.done && e.pointerType !== 'mouse') this._onMove(e);       // a finger sees the tile it is on before letting go
+    });
+    c.addEventListener('pointermove', (e) => {
+      const p = held.get(e.pointerId);
+      if (!p || p.done) { this._onMove(e); return; }
+      const dx = e.clientX - p.x, dy = e.clientY - p.y;
+      if (!p.drag && Math.abs(dx) > (e.pointerType === 'mouse' ? 8 : 14) && Math.abs(dx) > Math.abs(dy) * 1.2 && ![...held.values()].some((o) => o.drag)) {
+        p.drag = true; p.x = e.clientX; p.from = this.turn.to;
+        this.highlight.visible = false; this._setGhost(null); c.style.cursor = 'grabbing';
+      }
+      if (!p.drag) { this._onMove(e); return; }
+      if (this.state !== 'playing') return;
+      // a drag across the whole screen goes from one end to the other
+      this.turn.to = THREE.MathUtils.clamp(p.from - (e.clientX - p.x) / Math.max(c.clientWidth, 1) * this.turnMax * 2.4, -this.turnMax, this.turnMax);
+    });
+    const lift = (e, act) => {
+      const p = held.get(e.pointerId);
+      if (!p) return;
+      held.delete(e.pointerId);
+      if (p.drag) { c.style.cursor = ''; if (Math.abs(this.turn.to) < this.turnMax * 0.1) this.turn.to = 0; this._turned(); return; }   // near the middle it settles straight
+      if (e.pointerType !== 'mouse') this.highlight.visible = false;
+      if (act && !p.done) this._onClick(e);
+    };
+    c.addEventListener('pointerup', (e) => lift(e, true));
+    c.addEventListener('pointercancel', (e) => lift(e, false));
+  }
+
+  /** Back to the straight view, at once. */
+  _straighten() { this._held?.clear(); this.canvas.style.cursor = ''; if (this.turn) { this.turn.cur = this.turn.to = 0; this._orbit(0); } }
+
+  /** The hint about turning is said once per device, and never to someone who already did it. */
+  _turned() { this._turnTip = true; try { localStorage.setItem('ld:turn-tip', '1'); } catch { } }
+  _tellTurn() {
+    if (this._turnTip ??= !!localStorage.getItem('ld:turn-tip')) return;
+    this._turned();
+    this.hooks.onStreak('👆 Drag left or right to turn the yard');
   }
 
   _ray(e) {
@@ -1102,21 +1179,22 @@ export class Game {
     this._ghost.mesh.userData.tick(0, 'idle', 0, 0);
   }
 
-  async _onClick(e) {
-    if (this.state !== 'playing') return;
+  /** Ideas come first, in every mode: they are collected as soon as they are touched. */
+  _pickSun(e) {
     this._ray(e);
-
-    // soles primero (todos los modos)
     const sunMeshes = this.suns.filter(s => !s.collected).map(s => s.mesh);
     const hitSun = this.raycaster.intersectObjects(sunMeshes, true)[0];
     if (hitSun) {
       let obj = hitSun.object;
       while (obj.parent && !this.suns.some(s => s.mesh === obj)) obj = obj.parent;
       const sun = this.suns.find(s => s.mesh === obj);
-      if (sun) { this._collectSun(sun); return; }
+      if (sun) { this._collectSun(sun); return true; }
     }
+    return false;
+  }
 
-    if (this.mode !== 'classic') return;
+  async _onClick(e) {
+    if (this.state !== 'playing' || this.mode !== 'classic') return;
 
     // ----- modo clásico -----
     if (this.shovelMode) {
@@ -1516,10 +1594,8 @@ export class Game {
     const gate = x === null && this.scenery?.active ? this.scenery.gateMouth() : null;
     if (gate) {
       const to = mesh.position.clone();
-      emerge = { t: 0, dur: 0.95, from: gate.pos, to, color: gate.color, drip: 0 };
-      mesh.position.copy(gate.pos); mesh.scale.setScalar(0.05);
-      this.fx.ooze(gate.pos, to, gate.color);
-      this.scenery.pulseGate();
+      emerge = { t: 0, dur: 1.25, gate, to, color: gate.color, drip: 0, out: false };
+      mesh.position.copy(gate.inside); mesh.scale.setScalar(0.6);
     } else if (x === null) this.fx.pop(_v.set(COLS / 2 + 1.9, 0.9, rowZ(r) * 0.35), 0xb48cff, 1);
     // Endurecimiento de oleadas centrales: pico (+40 %) en la oleada del medio.
     let midMul = 1;
@@ -1578,7 +1654,7 @@ export class Game {
       this._updateLeaving(dt);
       this._updateCooldowns(dt);
       this._updateBars();
-      if ((this._tipT = (this._tipT || 0) - dt) <= 0) { this._tipT = 0.5; this._evoTip(); }
+      if ((this._tipT = (this._tipT || 0) - dt) <= 0) { this._tipT = 0.5; if (this.time > 2.5) this._tellTurn(); this._evoTip(); }
     } else if (this.state === 'won') {
       // the last ones finish leaving, and the class celebrates over the board
       this._updateZombies(rawDt); this._updateProjectiles(rawDt); this._updateLeaving(rawDt); this._updateSuns(rawDt);
@@ -1590,6 +1666,7 @@ export class Game {
         this.fx.pop(_v, c, 1.2); this.fx.burst(_v, c, 26, 1.1);
       }
     }
+    if (this.state === 'playing' || this.state === 'won') this._updateTurn(rawDt);
     this.scenery?.update(rawDt);
     if (this.fx) {
       this.fx.update(rawDt * (this.state === 'playing' ? this.speed : 1));
@@ -2063,15 +2140,19 @@ export class Game {
         continue;
       }
       if (z.emerge) {
-        // out of the liquid: a hop from the gate to its lane, growing, dripping neon
-        const e = z.emerge; e.t += dt;
-        const u = Math.min(1, e.t / e.dur), k = u * u * (3 - 2 * u);
-        z.mesh.position.lerpVectors(e.from, e.to, k);
-        z.mesh.position.y = Math.sin(u * Math.PI) * 0.55;
-        z.mesh.scale.setScalar(u < 0.7 ? 0.05 + (u / 0.7) * 1.1 : 1.15 - ((u - 0.7) / 0.3) * 0.15);
-        mat.color.set(e.color).lerp(_white, k * k);
+        // through the liquid: it walks out of the mouth, breaks the surface, then hops to its lane, dripping neon
+        const e = z.emerge, IN = 0.48; e.t += dt;
+        const u = Math.min(1, e.t / e.dur), k = Math.max(0, (u - IN) / (1 - IN)), h = k * k * (3 - 2 * k);
+        if (u < IN) z.mesh.position.lerpVectors(e.gate.inside, e.gate.pos, u / IN);
+        else { z.mesh.position.lerpVectors(e.gate.pos, e.to, h); z.mesh.position.y = e.gate.pos.y * (1 - h) + Math.sin(k * Math.PI) * 0.42; }
+        z.mesh.scale.setScalar(u < IN ? 0.6 + (u / IN) * 0.22 : k < 0.75 ? 0.82 + (k / 0.75) * 0.28 : 1.1 - ((k - 0.75) / 0.25) * 0.1);
+        mat.color.set(e.color).lerp(_white, u * u);
         z.mesh.userData.tick?.(dt * 1.6, 'walk', 0, 0);
-        if ((e.drip -= dt) <= 0) { e.drip = 0.07; this.fx.drip(z.mesh.position.clone().setY(z.mesh.position.y + z.def.h * 0.6 * u), e.color); }
+        if (!e.out && z.mesh.position.x < e.gate.sheet + 0.34) {      // its face touches the surface
+          e.out = true; this.scenery?.pulseGate();
+          this.fx.ooze(_v.set(e.gate.sheet - 0.1, 0, e.gate.pos.z), e.to, e.color);
+        }
+        if (e.out && (e.drip -= dt) <= 0) { e.drip = 0.07; this.fx.drip(z.mesh.position.clone().setY(z.mesh.position.y + z.def.h * 0.6), e.color); }
         if (u >= 1) { z.emerge = null; z.dripUntil = this.time + 1.1; z.mesh.scale.setScalar(1); }
         continue;
       }
