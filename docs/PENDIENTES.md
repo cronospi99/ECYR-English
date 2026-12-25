@@ -56,7 +56,9 @@ de punta a punta 17/17, cámara 5/5.
 | Recorrido | Pico de draws | Pico de triángulos | Tope |
 |---|---|---|---|
 | Celular, calidad baja | 82 | 171.000 | 110 / 200.000 |
-| Computador, calidad media (antes de unir las voces; falta repetirla) | 125 | 339.000 | 180 / 450.000 |
+| Computador, calidad media | 124 | 330.000 | 180 / 450.000 |
+
+Sin shaders preparados en ruta ni errores en ninguno de los dos.
 
 **Falta**
 1. En celular vertical, el subtítulo de las voces pisa la flecha de dirección (`taxi/caption.ts` y `ui.css.ts`).
