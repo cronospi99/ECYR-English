@@ -5,11 +5,10 @@ import { makeId } from '@/lib/relay';
 import { savedPet } from '@/features/games/pet';
 import { t } from '@/features/classwars/i18n';
 import { DoodleClient, type DoodleHost } from '../game';
-import { savedName, useSub } from '../hooks';
-import { wipe, type Wipe } from '../fx/overlay';
+import { savedName, useSub } from '@/components/doodlelab/hooks';
+import { wipe, type Wipe } from '@/components/doodlelab/fx/overlay';
 import { sfx } from '../fx/sfx';
-import { useSky } from '../sky';
-import { Mascot } from '../Mascot';
+import { Hold } from '@/components/doodlelab/ui/Hold';
 import { CrewLobby } from './Lobby';
 import { TaskScreen } from './Task';
 import { Watching } from './Watching';
@@ -32,21 +31,6 @@ export function PlayRoute() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [code]);
   return client ? <PlayScreen client={client} code={code.toUpperCase()} /> : null;
-}
-
-/** Full-screen "please wait" with Pío on the jetpack. */
-export function Hold({ text, sub, pose = 'fly' }: { text: string; sub?: string; pose?: 'fly' | 'think' | 'party' }) {
-  useSky('deep');
-  return (
-    <div className="dd-page grid place-items-center">
-      <div className="flex max-w-[460px] flex-col items-center gap-3 text-center" role="status">
-        <svg viewBox="-130 -130 260 260" className="absolute w-[min(92vw,460px)] -translate-y-6" aria-hidden><g fill="none" stroke="#4fa9c4" strokeOpacity=".5" strokeWidth="2">{[0, 60, 120].map((r) => <g key={r} transform={`rotate(${r}) scale(1 .36)`}><circle r="122" /></g>)}</g></svg>
-        <Mascot pose={pose} size={190} className="relative" />
-        <div className="dd-h relative text-[32px]">{text}</div>
-        {sub && <div className="relative rounded-2xl bg-[#061c2c]/70 px-4 py-2 text-[18px] font-medium">{sub}</div>}
-      </div>
-    </div>
-  );
 }
 
 export function PlayScreen({ client, code, host }: { client: DoodleClient; code: string; host?: DoodleHost }) {

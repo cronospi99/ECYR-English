@@ -1,6 +1,7 @@
 /* The sign: six enamel letter plates on a steel frame, a script boomerang and a spinning star. */
 import type { CSSProperties } from 'react';
-import { LETTERS, SCRIPT } from './logoPaths';
+import { LETTERS, SCRIPT } from '@/components/doodlelab/ui/logoPaths';
+import { STAR } from '@/components/doodlelab/ui/star';
 
 const INK = '#0b2a3f';
 const PLATES: { l: keyof typeof LETTERS; bg: string; fg: string; y: number; p: string }[] = [
@@ -11,10 +12,6 @@ const PLATES: { l: keyof typeof LETTERS; bg: string; fg: string; y: number; p: s
   { l: 'L', bg: '#e6b454', fg: INK, y: 8, p: '-46 -66 46 -56 50 64 -52 58' },
   { l: 'E', bg: '#f7eedd', fg: '#b63a1e', y: -2, p: '-50 -60 52 -70 46 58 -44 68' },
 ];
-/** Eight-point atomic star, radius 1. */
-const star = (n: number, a: number, b: number) => Array.from({ length: n * 2 }, (_, i) => { const r = i % 2 ? b : i % 4 ? a * 0.62 : a, t = (i / (n * 2)) * Math.PI * 2 - Math.PI / 2; return `${(Math.cos(t) * r).toFixed(2)} ${(Math.sin(t) * r).toFixed(2)}`; }).join(' ');
-export const STAR = star(8, 50, 9);
-
 export function Logo({ className, style }: { className?: string; style?: CSSProperties }) {
   return (
     <svg viewBox="0 0 700 300" className={`dd-logo ${className ?? ''}`} style={style} role="img" aria-label="Pass the Doodle">

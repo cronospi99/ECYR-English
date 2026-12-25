@@ -1,10 +1,10 @@
-/* Pass the Doodle — "Doodle Lab": a 1960s space studio. Petrol skies, warm cream, atomic orange and
-   brushed brass; geometric Jost for reading, extended Michroma for instrument labels.
-   Everything is prefixed dd- (the sheet stays loaded after leaving the game). */
+/* "Doodle Lab": the look shared by the drawing games of the studio (Pass the Doodle, You Draw). A 1960s
+   space age of petrol skies, warm cream, atomic orange and brushed brass; geometric Jost for reading,
+   extended Michroma for instrument labels. Each game keeps its own scenes in its own sheet.
+   Everything is prefixed dd- (the sheet stays loaded after leaving a game). */
 @font-face{font-family:'DD Jost';src:url('/modules/doodle/fonts/jost-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'DD Michroma';src:url('/modules/doodle/fonts/michroma-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
 
-@property --dd-a{syntax:'<angle>';inherits:false;initial-value:0deg}
 
 /* In the components layer so Tailwind utilities on an element can still adjust it. */
 @layer components{
@@ -46,7 +46,8 @@
 .dd-round:disabled{opacity:.35;pointer-events:none}
 .dd-round-ink{color:var(--ink);background:rgba(11,42,63,.08);box-shadow:inset 0 0 0 2px rgba(11,42,63,.28)}
 .dd-seg{display:inline-flex;padding:3px;border-radius:999px;background:rgba(6,28,44,.72);box-shadow:inset 0 0 0 1.5px rgba(244,233,211,.28)}
-.dd-seg button{min-height:38px;min-width:44px;padding:0 13px;border:0;border-radius:999px;background:none;color:var(--cream);font-weight:700;font-size:14px;cursor:pointer;transition:background .2s,color .2s}
+.dd-seg button{position:relative;min-height:38px;min-width:44px;padding:0 13px;border:0;border-radius:999px;background:none;color:var(--cream);font-weight:700;font-size:14px;cursor:pointer;transition:background .2s,color .2s}
+.dd-seg button::after{content:'';position:absolute;inset:-3px 0}
 .dd-seg button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
 
 /* ------------------------------------------------------------ cream enamel panel (the cabinet of a TV set) */
@@ -113,11 +114,6 @@
   .dd-home>.top{grid-column:1/3}
   .dd-steps{grid-column:1/3;grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;gap:clamp(14px,1.700vw,30px)}
 }
-@keyframes dd-leader{from{--dd-a:0deg}to{--dd-a:360deg}}
-.dd-telegram{position:relative;color:var(--ink);background:linear-gradient(90deg,transparent 13px,rgba(238,108,43,.45) 13px 14.500px,transparent 14.500px),var(--paper);padding:13px 22px 14px 30px;border-radius:8px;box-shadow:0 2px 0 #cdb98f,0 14px 26px -12px rgba(3,16,26,.75);
-  -webkit-mask:radial-gradient(circle at 0 50%,transparent 4px,#000 4.500px) 0 0/100% 15px;mask:radial-gradient(circle at 0 50%,transparent 4px,#000 4.500px) 0 0/100% 15px}
-.dd-sheet{background:repeating-linear-gradient(180deg,transparent 0 calc(1.25em - 1.5px),rgba(47,134,166,.28) calc(1.25em - 1.5px) 1.25em) 0 13px,var(--paper);line-height:1.25}
-.dd-waiting{background:radial-gradient(rgba(79,169,196,.2) 1.800px,transparent 2.200px) 0 0/15px 15px,linear-gradient(170deg,#11506b,#0b2a3f 62%)}
 .dd-tv-screen{container-type:size}
 .dd-fit .dd-tv-screen{container-type:normal}
 .dd-tabs{scrollbar-width:none}
@@ -133,23 +129,5 @@
 .dd-pet button[class*='bg-white'][class*='text-']{color:var(--cream)}
 .dd-pet button.bg-white{color:var(--ink)!important;background:var(--cream)}
 .dd-pet .ring-3{--tw-ring-color:var(--orange)!important}
-
-/* ------------------------------------------------------------ drawing board: same shared tool, dressed for the lab */
-.dd-board{--bg:#fffbf2;--card:#fffbf2;--label:#0b2a3f;--label-2:#36525f;--label-3:#7c8c93;--blue:#11506b;--fill:rgba(11,42,63,.16);--fill-2:rgba(11,42,63,.075);--separator:rgba(11,42,63,.25);--red:#c23b1c;--brand-from:#ee6c2b;--brand-to:#ee6c2b}
-.dd-board>div>.bg-card{background:none;box-shadow:none;padding:0;border-radius:0}
-.dd-board .brand-gradient{color:#1c0d04;border-radius:999px;font-weight:800;box-shadow:inset 0 1.5px 0 #ffc6a3,0 4px 0 #a84312;font-size:19px}
-.dd-board [role=group] button{border-radius:50%}
-/* phones: paper first, tools under it, next to the thumb */
-.dd-board>div>.contents>div{order:0;border-radius:18px}
-.dd-board>div>.bg-card{order:1}
-.dd-board>div>.justify-end{order:2}
-@media (min-width:900px) and (orientation:landscape){
-  .dd-board>div{display:grid;grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:auto 1fr;gap:0 18px}
-  .dd-board>div>.contents>div{grid-column:1;grid-row:1/3}
-  .dd-board>div>.bg-card{grid-column:2;grid-row:1;gap:12px}
-  .dd-board>div>.justify-end{grid-column:2;grid-row:2;align-self:end}
-  .dd-board>div>.justify-end button{width:100%;height:58px}
-  .dd-board>div>.contents>div{margin-left:0;margin-right:auto}
-}
 
 .dd-calm .dd-unroll,.dd-calm .dd-rise,.dd-calm .dd-pop,.dd-calm .dd-drift,.dd-calm .dd-spin,.dd-calm .dd-logo *,.dd-calm .dd-flap i,.dd-calm .pio *,.dd-calm .dd-anim{animation:none!important}

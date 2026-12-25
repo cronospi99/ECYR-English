@@ -2,9 +2,9 @@ import { Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { AppIcon } from '@/components/icons';
-import { MASCOT_CSS, Mascot } from '@/features/doodle/Mascot';
+import { MASCOT_CSS, Mascot } from '@/components/doodlelab/Mascot';
 import { Logo as DoodleLogo } from '@/features/doodle/ui/Logo';
-import { Logo } from '@/features/youdraw/Logo';
+import { Logo as YouDrawLogo, Mark as YouDrawMark } from '@/features/youdraw/Logo';
 import { EventsCardArt } from '@/features/events/menu/CardArt';
 import { GameLangToggle } from '@/components/GameLangToggle';
 import { t, useGameLang, type Tx } from '@/lib/gameLang';
@@ -73,11 +73,11 @@ const LIVE: { to: string; name: string; cover?: string; art?: ReactNode; logo: R
   {
     to: '/youdraw',
     name: 'You Draw',
-    art: <Logo size={56} />,
-    logo: <span className={`${TITLE} text-white`}>You Draw</span>,
+    art: <YouDrawMark size={58} />,
+    logo: <YouDrawLogo className="block h-auto w-[186px] max-w-full" />,
     sub: ['One draws, everyone guesses', 'Uno dibuja, todos adivinan'],
-    from: '#221a55',
-    to2: '#ff4757',
+    from: '#0f4158',
+    to2: '#a5331a',
   },
   {
     to: '/games/cards',

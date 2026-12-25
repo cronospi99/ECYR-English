@@ -5,10 +5,10 @@ import { cn } from '@/lib/cn';
 import { PetFace } from '@/features/games/PetAvatar';
 import { t } from '@/features/classwars/i18n';
 import type { DoodleClient } from '../game';
-import { useViewport, useWide } from '../hooks';
+import { useViewport, useWide } from '@/components/doodlelab/hooks';
 import { sfx } from '../fx/sfx';
-import { KIND, KindIcon } from '../ui/kit';
-import { Mascot } from '../Mascot';
+import { KIND, KindIcon } from '../ui/steps';
+import { Mascot } from '@/components/doodlelab/Mascot';
 
 export function Album({ client }: { client: DoodleClient }) {
   const wide = useWide(), { w } = useViewport();

@@ -3,14 +3,15 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { t } from '@/features/classwars/i18n';
 import { kindOf, type DoodleClient, type DoodleHost } from '../game';
-import { useCalm, useSub, useViewport, useWide } from '../hooks';
+import { useCalm, useSub, useViewport, useWide } from '@/components/doodlelab/hooks';
 import { sfx } from '../fx/sfx';
-import { useSky } from '../sky';
-import { Capsule, DOODLES, TubePath } from '../ui/Tube';
-import { CrewGrid, Hull } from '../ui/Crew';
-import { StepRail } from '../ui/kit';
+import { useSky } from '@/components/doodlelab/sky';
+import { Capsule, DOODLES, TubePath } from '@/components/doodlelab/ui/Tube';
+import { CrewGrid } from '@/components/doodlelab/ui/Crew';
+import { Hull } from '../ui/Hull';
+import { StepRail } from '../ui/steps';
 import { AtomTimer } from '../ui/Timer';
-import { Mascot } from '../Mascot';
+import { Mascot } from '@/components/doodlelab/Mascot';
 
 /** Every time somebody hands in, a capsule crosses the screen. */
 function Post({ n }: { n: number }) {

@@ -17,6 +17,10 @@ Sin pasos en Supabase.
     años 60, un loro astronauta de anfitrión, cápsulas que viajan por
     tubos al entregar y la historia revelada en un televisor retro.
     Las reglas y los códigos de sala siguen igual.
+  • You Draw tiene el mismo estilo que Pass the Doodle: un plató de
+    televisión de los años 60, con ruleta de verdad, palabra en fichas,
+    podio con telón y logo nuevo. Reglas, palabras y herramientas de
+    dibujo siguen igual.
   • Class Board: el temporizador ya no se queda pegado y siempre se
     puede reiniciar.
   • Impostor y Border Hop tienen tutorial.

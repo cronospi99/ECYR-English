@@ -7,16 +7,17 @@ import { cn } from '@/lib/cn';
 import { PetFace } from '@/features/games/PetAvatar';
 import { t } from '@/features/classwars/i18n';
 import type { DoodleClient, Shown } from '../game';
-import { useCalm, useWide } from '../hooks';
-import { confetti } from '../fx/overlay';
+import { useCalm, useWide } from '@/components/doodlelab/hooks';
+import { confetti } from '@/components/doodlelab/fx/overlay';
 import { HalftoneImage } from '../fx/Halftone';
 import { sfx } from '../fx/sfx';
-import { useSky } from '../sky';
-import { KIND, KindIcon, Teletype, TvSet } from '../ui/kit';
-import { Capsule, TubePath } from '../ui/Tube';
-import { Mascot } from '../Mascot';
+import { useSky } from '@/components/doodlelab/sky';
+import { Teletype, TvSet } from '@/components/doodlelab/ui/kit';
+import { KIND, KindIcon } from '../ui/steps';
+import { Capsule, TubePath } from '@/components/doodlelab/ui/Tube';
+import { Mascot } from '@/components/doodlelab/Mascot';
 import { Album } from './Album';
-import { Hold } from './Play';
+import { Hold } from '@/components/doodlelab/ui/Hold';
 
 const size = (s: string): string => { const l = s.length; return `clamp(17px,${l < 24 ? 9.4 : l < 42 ? 8 : l < 66 ? 7 : l < 94 ? 6.2 : 5.5}cqw,15cqh)`; };
 
@@ -27,7 +28,7 @@ export function Shot({ it, play }: { it: Shown; play: boolean }) {
   const s = it.v ?? t('(no answer)', '(sin respuesta)');
   return (
     <div className="grid h-full place-items-center px-[6%] py-[4%] text-center" style={{ backgroundImage: 'radial-gradient(rgba(17,80,107,.13) 1.500px,transparent 1.800px)', backgroundSize: '13px 13px' }}>
-      <Teletype text={s} play={play && !!it.v} className={cn('dd-h block max-w-full [overflow-wrap:anywhere]', !it.v && 'text-[#36525f]')} style={{ fontSize: size(s), lineHeight: 1.1 }} />
+      <Teletype text={s} play={play && !!it.v} onKey={sfx.key} className={cn('dd-h block max-w-full [overflow-wrap:anywhere]', !it.v && 'text-[#36525f]')} style={{ fontSize: size(s), lineHeight: 1.1 }} />
     </div>
   );
 }

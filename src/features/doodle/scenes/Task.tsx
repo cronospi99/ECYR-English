@@ -6,12 +6,13 @@ import { cn } from '@/lib/cn';
 import { DrawingBoard } from '@/components/draw/DrawingBoard';
 import { t } from '@/features/classwars/i18n';
 import { IDEAS, MAX_DRAWING, TEXT_MAX, type DoodleClient } from '../game';
-import { useWide } from '../hooks';
+import { useWide } from '@/components/doodlelab/hooks';
 import { buzz, sfx } from '../fx/sfx';
-import { useSky } from '../sky';
-import { Btn, KIND, KindIcon, StepRail } from '../ui/kit';
+import { useSky } from '@/components/doodlelab/sky';
+import { Btn } from '@/components/doodlelab/ui/kit';
+import { KIND, KindIcon, StepRail } from '../ui/steps';
 import { AtomTimer } from '../ui/Timer';
-import { Mascot } from '../Mascot';
+import { Mascot } from '@/components/doodlelab/Mascot';
 import { Waiting } from './Waiting';
 
 /** The sentence that arrived by tube. */

@@ -3,12 +3,13 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { relayConfigured } from '@/lib/relay';
 import { MusicCredit } from '@/features/games/music';
-import { setLang, t, useLang } from '@/features/classwars/i18n';
-import { useCalm, useMedia, useWide } from '../hooks';
-import { KIND, KindIcon } from '../ui/kit';
+import { t } from '@/features/classwars/i18n';
+import { useCalm, useMedia, useWide } from '@/components/doodlelab/hooks';
+import { LangSeg } from '@/components/doodlelab/ui/kit';
+import { KIND, KindIcon } from '../ui/steps';
 import { Logo } from '../ui/Logo';
-import { Mascot, PencilRocket } from '../Mascot';
-import { Convoy, TubePath } from '../ui/Tube';
+import { Mascot, PencilRocket } from '@/components/doodlelab/Mascot';
+import { Convoy, TubePath } from '@/components/doodlelab/ui/Tube';
 import { CityLayer } from './Skyline';
 
 function Planet() {
@@ -47,7 +48,6 @@ const PATH_T = 'M900 40C690 40 770 250 540 258S260 120 -80 190';
 const PATH_M = 'M470 96C330 96 400 224 250 236S70 150 -60 190';
 
 export function Home() {
-  const lang = useLang();
   const nav = useNavigate();
   const calm = useCalm(), wide = useWide(), tab = useMedia('(min-width: 640px)'), fine = useMedia('(pointer: fine)');
   const ref = useRef<HTMLDivElement>(null);
@@ -97,9 +97,7 @@ export function Home() {
         <div className="dd-home">
           <div className="top flex w-full items-center justify-between">
             <Link to="/games" className="dd-round" aria-label={t('Back', 'Volver')}><ArrowLeft /></Link>
-            <div className="dd-seg">
-              {(['en', 'es'] as const).map((l) => <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)}>{l.toUpperCase()}</button>)}
-            </div>
+            <LangSeg />
           </div>
           <div className="flex w-full flex-col items-center gap-[clamp(10px,2vh,24px)] self-center lg:items-start">
             <h1 className="m-0 w-full"><Logo className="mx-auto block h-auto w-[min(100%,calc(48vh*2.33))] max-w-[420px] min-[900px]:mx-0 min-[900px]:max-w-[860px]" /></h1>

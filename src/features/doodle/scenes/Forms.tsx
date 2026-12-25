@@ -1,43 +1,16 @@
 /* Crew paperwork: the boarding pass (join) and the flight plan (create). */
-import { useEffect, useState, type ReactNode } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '@/store/auth';
 import { makeCode, makeId, relayConfigured } from '@/lib/relay';
-import { PetMaker } from '@/features/games/PetAvatar';
 import { savedPet, storePet } from '@/features/games/pet';
 import { t } from '@/features/classwars/i18n';
 import { DoodleClient, DoodleHost } from '../game';
-import { savedName, store } from '../hooks';
-import { Mascot, type Pose } from '../Mascot';
-import { Btn } from '../ui/kit';
+import { store } from '@/components/doodlelab/hooks';
+import { Mascot } from '@/components/doodlelab/Mascot';
+import { Btn } from '@/components/doodlelab/ui/kit';
+import { firstName, Identity, Pass } from '@/components/doodlelab/ui/Pass';
 import { HostScreen } from './HostScreen';
-
-function Pass({ title, pose, children }: { title: string; pose: Pose; children: ReactNode }) {
-  return (
-    <div className="dd-page grid place-items-center">
-      <div className="dd-panel dd-unroll my-auto w-full max-w-[440px] landscape:min-[820px]:max-w-[860px]">
-        <div className="relative flex items-end gap-3 overflow-hidden rounded-t-[30px] bg-[#11506b] px-5 pt-4 text-[#f4e9d3]" style={{ backgroundImage: 'radial-gradient(rgba(207,233,236,.22) 1.600px,transparent 1.900px)', backgroundSize: '11px 11px' }}>
-          <Link to="/doodle" className="dd-round mb-4" aria-label={t('Back', 'Volver')}><ArrowLeft /></Link>
-          <h1 className="dd-h m-0 mb-4 flex-1 text-[34px]">{title}</h1>
-          <div className="-mb-7 shrink-0"><Mascot pose={pose} size={112} /></div>
-        </div>
-        <div className="h-[7px] bg-[repeating-linear-gradient(90deg,#ee6c2b_0_38px,#d9a441_38px_52px,#0b2a3f_52px_58px)]" />
-        {children}
-      </div>
-    </div>
-  );
-}
-
-function Identity({ name, setName, av, setAv }: { name: string; setName: (s: string) => void; av: number; setAv: (n: number) => void }) {
-  return (
-    <div className="flex flex-col gap-3">
-      <input value={name} onChange={(e) => setName(e.target.value.slice(0, 20))} placeholder={t('Your name', 'Tu nombre')} aria-label={t('Your name', 'Tu nombre')} className="dd-field" />
-      <div className="dd-in dd-pet"><PetMaker av={av} onChange={setAv} dark /></div>
-    </div>
-  );
-}
-const firstName = (full?: string | null) => savedName() || (full ?? '').split(' ')[0] || '';
 
 export function Join() {
   const { code: param } = useParams();
@@ -49,7 +22,7 @@ export function Join() {
   const ok = /^[A-Z0-9]{4,8}$/.test(code) && name.trim().length >= 2;
   const go = () => { if (!ok) return; store('dd:name', name.trim()); storePet(av); nav(`/doodle/play/${code}`); };
   return (
-    <Pass title={t('Join', 'Unirme')} pose="idle">
+    <Pass back="/doodle" title={t('Join', 'Unirme')} pose="idle">
       <div className="grid gap-x-7 gap-y-4 p-5 landscape:min-[820px]:grid-cols-2">
         <div className="flex flex-col">
           <label htmlFor="dd-code" className="mb-1.5 text-[16px] font-bold">{t('Room code', 'Código de la sala')}</label>
@@ -83,7 +56,7 @@ export function Create() {
     setRoom({ host, me });
   };
   return (
-    <Pass title={t('New room', 'Nueva sala')} pose="draw">
+    <Pass back="/doodle" title={t('New room', 'Nueva sala')} pose="draw">
       <div className="grid gap-x-7 gap-y-4 p-5 landscape:min-[820px]:grid-cols-2">
         <div className="flex flex-col">
           <label className="flex cursor-pointer items-start gap-3 rounded-[18px] bg-[#fffbf2] p-3.5 shadow-[inset_0_0_0_2px_#d8c59c]">

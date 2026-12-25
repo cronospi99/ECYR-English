@@ -1,8 +1,9 @@
 /* The sky behind every screen, on ONE 2D canvas. The costly part (gradient + halftone shading) is
-   baked once per size; each frame only blits it and draws drifting stars and a ribbon of dotted
-   comic-book energy. Loops at 30 fps, 20 on phones (home only), and paints a single still frame while
-   people write or draw, with reduced motion, or in a hidden tab. */
-export type SkyMode = 'dawn' | 'deep' | 'lab';
+   baked once per size; each frame only blits it and draws what moves: drifting stars and a ribbon of
+   dotted comic-book energy (dawn, deep), slow studio rays (stage) or broadcast rings (signal). Loops at
+   30 fps, 20 on phones (home only), and paints a single still frame while people write or draw (lab,
+   studio), with reduced motion, or in a hidden tab. */
+export type SkyMode = 'dawn' | 'deep' | 'lab' | 'stage' | 'signal' | 'studio';
 
 interface Star { x: number; y: number; r: number; v: number }
 interface Dot { u: number; off: number; r: number; ph: number }
@@ -43,7 +44,8 @@ export class Cosmos {
     this.resize();
   }
   private get lite() { return Math.min(innerWidth, innerHeight) < 600; }
-  private get fps() { return this.calm || this.mode === 'lab' ? 0 : this.lite ? (this.mode === 'dawn' ? 20 : 0) : 30; }
+  private get still() { return this.mode === 'lab' || this.mode === 'studio'; }
+  private get fps() { return this.calm || this.still ? 0 : this.lite ? (this.mode === 'dawn' || this.mode === 'stage' ? 20 : 0) : 30; }
 
   setMode(m: SkyMode) { if (m === this.mode) return; this.mode = m; this.bake(); this.wake(); }
   dispose() { cancelAnimationFrame(this.raf); this.raf = 0; this.ro.disconnect(); document.removeEventListener('visibilitychange', this.wake); this.base.width = this.base.height = this.cv.width = this.cv.height = 0; }
@@ -77,6 +79,8 @@ export class Cosmos {
       g.fillStyle = s; g.fillRect(0, 0, w, h);
       halftone(g, w, h, cell, 'rgba(79,169,196,.26)', (x, y) => { const d = Math.abs(Math.hypot((x - 0.5) * 1.15, y - 0.45) - 0.46); return Math.max(0, 0.62 - d * 5); });
       halftone(g, w, h, cell * 1.2, 'rgba(4,16,26,.55)', (x, y) => Math.max(0, Math.hypot((x - 0.5) * 1.05, y - 0.42) * 1.9 - 0.92));
+    } else if (mode === 'stage' || mode === 'signal' || mode === 'studio') {
+      this.bakeStudio(g, cell);
     } else {
       const s = g.createLinearGradient(0, 0, w * 0.3, h);
       s.addColorStop(0, '#0d3a52'); s.addColorStop(1, '#0b2a3f');
@@ -87,6 +91,38 @@ export class Cosmos {
       g.strokeStyle = 'rgba(207,233,236,.09)'; g.lineWidth = Math.max(2, w / 700);
       for (const r of [0.34, 0.42, 0.5]) { g.beginPath(); g.ellipse(w * 0.92, h * 0.16, w * r, w * r * 0.34, -0.42, 0, 6.2832); g.stroke(); }
     }
+  }
+
+  /** Where the studio light comes from (the TV set on the cover, the middle elsewhere). */
+  private get focus(): [number, number] { const { w, h } = this; return this.mode === 'stage' ? (h > w ? [w * 0.5, h * 0.4] : [w * 0.71, h * 0.43]) : [w * 0.5, h * 0.44]; }
+  private bakeStudio(g: CanvasRenderingContext2D, cell: number) {
+    const { w, h, mode } = this, [fx, fy] = this.focus, far = Math.hypot(w, h) * (mode === 'stage' ? 0.78 : 0.62);
+    const s = g.createRadialGradient(fx, fy, 0, fx, fy, far);
+    if (mode === 'stage') { s.addColorStop(0, '#3a93a3'); s.addColorStop(0.3, '#1b6a80'); s.addColorStop(0.62, '#0f4559'); s.addColorStop(1, '#08202f'); }
+    else if (mode === 'signal') { s.addColorStop(0, '#1b6a7c'); s.addColorStop(0.45, '#104658'); s.addColorStop(1, '#071f2c'); }
+    else { s.addColorStop(0, '#12495b'); s.addColorStop(1, '#0a2836'); }
+    g.fillStyle = s; g.fillRect(0, 0, w, h);
+    if (mode === 'studio') this.rays(g, 0.1, 'rgba(207,233,236,.035)');
+    halftone(g, w, h, cell * 1.2, 'rgba(4,18,28,.5)', (x, y) => Math.max(0, Math.hypot((x - fx / w) * 1.05, y - fy / h) * 1.7 - (mode === 'stage' ? 0.86 : 0.74)));
+  }
+  /** Alternate rays from the focus, like the opening card of an old TV show. */
+  private rays(g: CanvasRenderingContext2D, turn: number, color: string) {
+    const [fx, fy] = this.focus, R = Math.hypot(this.w, this.h), N = 18;
+    g.fillStyle = color; g.beginPath();
+    for (let i = 0; i < N; i++) { const a = turn + (i / N) * 6.2832, b = a + 3.1416 / N; g.moveTo(fx, fy); g.lineTo(fx + Math.cos(a) * R, fy + Math.sin(a) * R); g.lineTo(fx + Math.cos(b) * R, fy + Math.sin(b) * R); }
+    g.fill();
+  }
+  /** Broadcast rings made of beads that leave the focus and fade. */
+  private rings(g: CanvasRenderingContext2D, color: string, alpha: number) {
+    const { w, h, t } = this, [fx, fy] = this.focus, N = 6, R = Math.hypot(w, h) * 0.56, m = Math.min(w, h);
+    g.strokeStyle = color; g.lineCap = 'round';
+    for (let i = 0; i < N; i++) {
+      const u = ((i + t * 0.16) % N) / N, r = m * 0.12 + u * R, d = m * 0.017 * (1 - u * 0.55);
+      g.globalAlpha = alpha * Math.min(1, u * 5) * (1 - u) ** 1.2; g.lineWidth = d;
+      g.setLineDash([0.01, (6.2832 * r) / Math.round((6.2832 * r) / (d * 2.1))]);
+      g.beginPath(); g.arc(fx, fy, r, 0, 6.2832); g.stroke();
+    }
+    g.setLineDash([]); g.globalAlpha = 1;
   }
 
   private wake = () => {
@@ -107,7 +143,9 @@ export class Cosmos {
     const { g, w, h, t, mode } = this;
     this.frames++;
     g.drawImage(this.base, 0, 0);
-    if (mode === 'lab') return;
+    if (this.still) return;
+    if (mode === 'stage') { this.rays(g, t * 0.035, 'rgba(244,233,211,.085)'); return; }
+    if (mode === 'signal') { this.rings(g, '#8fcbd8', 0.42); return; }
     const k = Math.min(w, h) / 1000 + 0.45, low = mode === 'dawn' ? 0.5 : 1;
     g.fillStyle = '#f4e9d3';
     for (const s of this.stars) {

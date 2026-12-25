@@ -5,12 +5,12 @@ import { motion } from 'motion/react';
 import { Pencil } from 'lucide-react';
 import { t } from '@/features/classwars/i18n';
 import type { DoodleClient } from '../game';
-import { useCalm, useLeft, useWide } from '../hooks';
-import { Capsule, Convoy, TubePath } from '../ui/Tube';
-import { CrewGrid } from '../ui/Crew';
-import { Btn } from '../ui/kit';
+import { useCalm, useLeft, useWide } from '@/components/doodlelab/hooks';
+import { Capsule, Convoy, TubePath } from '@/components/doodlelab/ui/Tube';
+import { CrewGrid } from '@/components/doodlelab/ui/Crew';
+import { Btn } from '@/components/doodlelab/ui/kit';
 import { AtomTimer } from '../ui/Timer';
-import { Mascot } from '../Mascot';
+import { Mascot } from '@/components/doodlelab/Mascot';
 
 const T = 1.35;
 /** The tube comes down, swallows the capsule with a recoil and goes back up. The mouth and the brass

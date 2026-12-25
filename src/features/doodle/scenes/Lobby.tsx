@@ -5,13 +5,14 @@ import { PetMaker } from '@/features/games/PetAvatar';
 import { storePet } from '@/features/games/pet';
 import { t } from '@/features/classwars/i18n';
 import type { DoodleClient, DoodleHost, LobbyP } from '../game';
-import { useViewport, useWide } from '../hooks';
+import { useViewport, useWide } from '@/components/doodlelab/hooks';
 import { sfx } from '../fx/sfx';
-import { useSky } from '../sky';
-import { CrewGrid, Hull } from '../ui/Crew';
-import { FlapCode, Port, TvSet } from '../ui/kit';
+import { useSky } from '@/components/doodlelab/sky';
+import { CrewGrid } from '@/components/doodlelab/ui/Crew';
+import { Hull } from '../ui/Hull';
+import { FlapCode, Port, TvSet } from '@/components/doodlelab/ui/kit';
 import { Logo } from '../ui/Logo';
-import { Mascot } from '../Mascot';
+import { Mascot } from '@/components/doodlelab/Mascot';
 
 function useJoinSound(n: number) {
   const was = useRef(n);

@@ -1,0 +1,29 @@
+/* Pass the Doodle: what only this game uses (the shared look is in components/doodlelab/theme.css). */
+@property --dd-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+
+@layer components{
+@keyframes dd-leader{from{--dd-a:0deg}to{--dd-a:360deg}}
+.dd-telegram{position:relative;color:var(--ink);background:linear-gradient(90deg,transparent 13px,rgba(238,108,43,.45) 13px 14.500px,transparent 14.500px),var(--paper);padding:13px 22px 14px 30px;border-radius:8px;box-shadow:0 2px 0 #cdb98f,0 14px 26px -12px rgba(3,16,26,.75);
+  -webkit-mask:radial-gradient(circle at 0 50%,transparent 4px,#000 4.500px) 0 0/100% 15px;mask:radial-gradient(circle at 0 50%,transparent 4px,#000 4.500px) 0 0/100% 15px}
+.dd-sheet{background:repeating-linear-gradient(180deg,transparent 0 calc(1.25em - 1.5px),rgba(47,134,166,.28) calc(1.25em - 1.5px) 1.25em) 0 13px,var(--paper);line-height:1.25}
+.dd-waiting{background:radial-gradient(rgba(79,169,196,.2) 1.800px,transparent 2.200px) 0 0/15px 15px,linear-gradient(170deg,#11506b,#0b2a3f 62%)}
+}
+
+/* Outside the layer on purpose: it must win over the utilities inside the shared board. */
+/* ------------------------------------------------------------ drawing board: same shared tool, dressed for the lab */
+.dd-board{--bg:#fffbf2;--card:#fffbf2;--label:#0b2a3f;--label-2:#36525f;--label-3:#7c8c93;--blue:#11506b;--fill:rgba(11,42,63,.16);--fill-2:rgba(11,42,63,.075);--separator:rgba(11,42,63,.25);--red:#c23b1c;--brand-from:#ee6c2b;--brand-to:#ee6c2b}
+.dd-board>div>.bg-card{background:none;box-shadow:none;padding:0;border-radius:0}
+.dd-board .brand-gradient{color:#1c0d04;border-radius:999px;font-weight:800;box-shadow:inset 0 1.5px 0 #ffc6a3,0 4px 0 #a84312;font-size:19px}
+.dd-board [role=group] button{border-radius:50%}
+/* phones: paper first, tools under it, next to the thumb */
+.dd-board>div>.contents>div{order:0;border-radius:18px}
+.dd-board>div>.bg-card{order:1}
+.dd-board>div>.justify-end{order:2}
+@media (min-width:900px) and (orientation:landscape){
+  .dd-board>div{display:grid;grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:auto 1fr;gap:0 18px}
+  .dd-board>div>.contents>div{grid-column:1;grid-row:1/3}
+  .dd-board>div>.bg-card{grid-column:2;grid-row:1;gap:12px}
+  .dd-board>div>.justify-end{grid-column:2;grid-row:2;align-self:end}
+  .dd-board>div>.justify-end button{width:100%;height:58px}
+  .dd-board>div>.contents>div{margin-left:0;margin-right:auto}
+}
