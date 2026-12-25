@@ -319,6 +319,7 @@ export const MARKUP = `<canvas id="game-canvas"></canvas>
         <li>🚁 <strong>Drone Riders</strong> fly over everything. Only <b>Coach Volley</b> can bring them down — they only appear if he is in your team.</li>
         <li>🔥 <strong>Streak:</strong> every 3 right answers in a row earns bonus ideas.</li>
         <li>🏫 Don't let the distractions reach the school. The <strong>flying books</strong> are your last defence (one per lane).</li>
+        <li>👆 <strong>Drag left or right</strong> over the yard to turn it and see it from another side.</li>
         <li>↩️ Use <strong>Remove</strong> to send a defender home and free the tile.</li>
         <li>⭐ Earn up to 3 stars per unit based on your English accuracy.</li>
         <li>📚 <strong>Book Blitz:</strong> no defenders — each right answer launches a flying book down the most crowded lane. Three in a row sweeps all five.</li>

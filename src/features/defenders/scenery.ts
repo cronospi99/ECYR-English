@@ -278,6 +278,9 @@ interface Hooks {
   ground: THREE.Mesh; board: THREE.Mesh; stones: THREE.Mesh[]; hemi: THREE.HemisphereLight; sun: THREE.DirectionalLight;
 }
 
+/** The way in: in front of the liquid, behind it, and the x of its surface. */
+export interface Gate { pos: THREE.Vector3; inside: THREE.Vector3; sheet: number; color: number }
+
 export class Scenery {
   readonly group = new THREE.Group();
   private mats = new Map<string, { mud: Maps; cobble: Maps; slab: Maps; env: THREE.Texture }>();
@@ -290,7 +293,7 @@ export class Scenery {
   private doorLight = new THREE.PointLight(0xffffff, 0, 7, 1.7);
   private mood: Mood | null = null;
   private veil: THREE.ShaderMaterial | null = null;
-  private gate: { pos: THREE.Vector3; color: number } | null = null;
+  private gate: Gate | null = null;
   private gatePulse = 0;
   private beams: THREE.Mesh[] = [];
   private flashes: THREE.Sprite[] = [];
@@ -397,8 +400,10 @@ export class Scenery {
 
     const b = compose(id, r, new THREE.Color(m.ground[1]).getHex());
     ironFence(b.near, -5.75, 14, north, r, k.stone);
-    // the gate stands a little south of the middle lane and turns towards the audience
-    const gx = this.cols / 2 + 2.3, gz = 0.45, yaw = -Math.PI / 2 + 0.42, size = 0.8;
+    ironFence(b.near, 14.2, 21, north, rng(5), k.stone);                                 // only seen with the yard turned
+    // the gate stands a little south of the middle lane, square on to the arena: its mouth looks
+    // straight down the lanes whatever the angle the yard is seen from
+    const gx = this.cols / 2 + 2.35, gz = 0.45, yaw = -Math.PI / 2, size = 0.84, sheet = 0.16 * size;
     b.near.at([gx, 0, gz], [0, yaw, 0], size, () => gateStone(b.near, r, k));
     for (const s of [-1, 1]) { const p = new THREE.Vector3(s * 1.42 * size, 1.0 * size, 0.3 * size).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw); b.fires.push({ p: [gx + p.x, p.y, gz + p.z], k: 0.42 }); }
 
@@ -416,12 +421,12 @@ export class Scenery {
     const shape = new THREE.Shape(GATE.map((p) => new THREE.Vector2(p[0], p[1])));
     const veil = liquid(shape, m.neon, time);
     this.veil = veil.material as THREE.ShaderMaterial;
-    veil.position.set(gx, 0, gz); veil.rotation.y = yaw; veil.scale.setScalar(size);
+    veil.position.set(gx - sheet, 0, gz); veil.rotation.y = yaw; veil.scale.setScalar(size);
     const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: soft(), color: m.neon, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
-    glow.position.set(gx - 0.2, 1.4, gz + 0.1); glow.scale.set(4.6, 5, 1);
+    glow.position.set(gx - 0.2, 1.4, gz); glow.scale.set(4.6, 5, 1);
     g.add(veil, glow);
-    this.gate = { pos: new THREE.Vector3(gx - 0.3, 0, gz + 0.1), color: m.neon };
-    this.gateLight.color.set(m.neon); this.gateLight.position.set(gx - 0.9, 1.4, gz + 0.5);
+    this.gate = { pos: new THREE.Vector3(gx - 0.75, 0.2, gz), inside: new THREE.Vector3(gx + 0.42, 0.2, gz), sheet: gx - sheet, color: m.neon };
+    this.gateLight.color.set(m.neon); this.gateLight.position.set(gx - 0.95, 1.4, gz + 0.2);
     this.doorLight.color.set(k.lit); this.doorLight.position.set(...b.door);
     const f0 = b.fires[0]?.p ?? [4, 0, north - 1];
     this.fireLight.color.set(m.embers); this.fireLight.position.set(f0[0], f0[1] + 0.8, f0[2] + 0.5);
@@ -461,9 +466,13 @@ export class Scenery {
   }
 
   /** Where the horde climbs out (null when the classic set is on). */
-  gateMouth(): { pos: THREE.Vector3; color: number } | null { return this.active && this.gate ? { pos: this.gate.pos.clone(), color: this.gate.color } : null; }
-  /** The liquid in the gate boils over for a moment. */
-  pulseGate(): void { this.gatePulse = 1; }
+  gateMouth(): Gate | null { return this.active && this.gate ? { ...this.gate, pos: this.gate.pos.clone(), inside: this.gate.inside.clone() } : null; }
+  /** Someone breaks through the liquid: it boils over and rings run out from where they came. */
+  pulseGate(): void {
+    this.gatePulse = 1;
+    const h = this.veil?.uniforms.hits!.value as THREE.Vector3[] | undefined;
+    if (h) { const o = h.reduce((a, b) => (b.z > a.z ? b : a)); o.set((Math.random() - 0.5) * 0.3, 1.15 + Math.random() * 0.3, 0); }   // the oldest ring gives way
+  }
 
   update(dt: number): void {
     const m = this.mood;
@@ -474,8 +483,8 @@ export class Scenery {
     // neon hum and the odd flicker
     const hum = 0.9 + Math.sin(t * 31) * 0.04 + (Math.sin(t * 2.3) > 0.985 ? -0.5 : 0);
     this.gatePulse = Math.max(0, this.gatePulse - dt * 1.6);
-    this.gateLight.intensity = 13 * hum + this.gatePulse * 40;
-    if (this.veil) this.veil.uniforms.pulse!.value = this.gatePulse;
+    this.gateLight.intensity = 13 * hum + this.gatePulse * 12;
+    if (this.veil) { this.veil.uniforms.pulse!.value = this.gatePulse; for (const h of this.veil.uniforms.hits!.value as THREE.Vector3[]) h.z += dt; }
     this.fireLight.intensity = 7 + Math.sin(t * 13) * 1.6 + Math.sin(t * 7.1) * 1.2;
     this.doorLight.intensity = 3.4 + Math.sin(t * 7.3) * 0.3;
     for (const s of this.signs) {
