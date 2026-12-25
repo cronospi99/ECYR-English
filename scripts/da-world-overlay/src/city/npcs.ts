@@ -98,6 +98,8 @@ export class Npcs {
   private readonly blobs = new Blobs(48);
   /** The sun draws shadows at all on this tier. */
   shadows = true;
+  /** The governor's share of the distances at which a citizen gets a body and a real shadow. */
+  reach = 1;
 
   /**
    * @param detective The open case, in Family Detective. The crowd needs it
@@ -201,7 +203,7 @@ export class Npcs {
       const dx = playerX - npc.x;
       const dz = playerZ - npc.y;
       const distSq = dx * dx + dz * dz;
-      view.character.stream(Math.sqrt(distSq));
+      view.character.stream(Math.sqrt(distSq), 40 * this.reach, 52 * this.reach);
       if (distSq > SIM_RANGE * SIM_RANGE) continue;
 
       let speed01 = 0;
@@ -226,7 +228,7 @@ export class Npcs {
       }
 
       const dist = Math.sqrt(distSq);
-      view.shadow = this.shadows && dist < SHADOW_RANGE + (view.shadow ? 1.5 : 0);
+      view.shadow = this.shadows && dist < SHADOW_RANGE * this.reach + (view.shadow ? 1.5 : 0);
       if (!view.character.setShadow(view.shadow) && view.character.ready) this.blobs.add(npc.x, CURB + 0.035, npc.y, 0.8, 0.8);
       // Turn to greet the player. That beats any amount of walking animation
       // as a signal that this person is waiting to be spoken to.

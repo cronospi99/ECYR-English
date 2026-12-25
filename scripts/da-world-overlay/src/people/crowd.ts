@@ -20,7 +20,7 @@ import { waistPlane } from './rbmaterial';
 import { reach, turn } from './pose';
 
 export type CrowdClip = 'idle' | 'walk' | 'run' | 'phone' | 'wave' | 'talk' | 'leap';
-interface Baked { row: number; frames: number; duration: number; loop: boolean; speed: number }
+export interface Baked { row: number; frames: number; duration: number; loop: boolean; speed: number }
 
 /** Frames a second in the texture (linear filtering fills in the rest). */
 const FPS: Record<CrowdClip, number> = { idle: 5, walk: 20, run: 20, phone: 5, wave: 12, talk: 8, leap: 24 };
@@ -62,13 +62,12 @@ const TOPS = ['#e2516a', '#3fa7d6', '#f2c14e', '#7bc96f', '#8f5be8', '#f08a3c', 
 const BOTTOMS = ['#2d3a5a', '#3b3b40', '#6b5a44', '#4a5d7a', '#8a8577', '#20262f'].map((c) => new THREE.Color(c));
 export const TOP_COLOURS = TOPS.length, BOTTOM_COLOURS = BOTTOMS.length;
 
-const VERT_PARS = /* glsl */ `
+/** Skinning from the texture of bones (also for the class: people/classcrowd.ts). */
+export const BONES_GLSL = /* glsl */ `
   attribute vec4 skinIndex; attribute vec4 skinWeight;
   attribute vec4 aAnim;   // row now, row fading out, how much of it, head turn
-  attribute vec4 aTop; attribute vec4 aBottom;
   uniform sampler2D uBones; uniform vec4 uBonesSize; // 1/width, 1/height, neck bone, head bone
-  uniform vec4 rbPlane; uniform vec3 uNeck;
-  varying float vRbUp; varying vec4 vTop; varying vec4 vBottom;
+  uniform vec3 uNeck;
   mat4 rbBone( float b, float row ) {
     float x = b * 3.0; float y = ( row + 0.5 ) * uBonesSize.y;
     vec4 a = texture2D( uBones, vec2( ( x + 0.5 ) * uBonesSize.x, y ) );
@@ -85,6 +84,26 @@ const VERT_PARS = /* glsl */ `
     #endif
     return m;
   }
+`;
+/** The pose of this vertex: `rbM`, and how much it turns with the head (`rbHead`, `rbY`). */
+export const POSE_GLSL = /* glsl */ `
+        mat4 rbM = rbSkin( aAnim.x );
+        if ( aAnim.z > 0.004 ) rbM = rbM * ( 1.0 - aAnim.z ) + rbSkin( aAnim.y ) * aAnim.z;
+        float rbHead = ( abs( skinIndex.x - uBonesSize.w ) < 0.5 ? skinWeight.x : 0.0 ) + ( abs( skinIndex.y - uBonesSize.w ) < 0.5 ? skinWeight.y : 0.0 )
+          + 0.5 * ( ( abs( skinIndex.x - uBonesSize.z ) < 0.5 ? skinWeight.x : 0.0 ) + ( abs( skinIndex.y - uBonesSize.z ) < 0.5 ? skinWeight.y : 0.0 ) );
+        float rbA = aAnim.w * min( 1.0, rbHead ); float rbS = sin( rbA ), rbC = cos( rbA );
+        mat3 rbY = mat3( rbC, 0.0, -rbS, 0.0, 1.0, 0.0, rbS, 0.0, rbC );`;
+export const NORMAL_GLSL = /* glsl */ `
+        vec3 objectNormal = rbY * ( mat3( rbM ) * normal );
+        #ifdef USE_TANGENT
+          vec3 objectTangent = vec3( tangent.xyz );
+        #endif`;
+export const PLACE_GLSL = /* glsl */ `
+        vec3 transformed = ( rbM * vec4( position, 1.0 ) ).xyz;
+        if ( rbHead > 0.0 && abs( aAnim.w ) > 0.01 ) { vec3 rbP = ( rbM * vec4( uNeck, 1.0 ) ).xyz; transformed = rbP + rbY * ( transformed - rbP ); }`;
+const VERT_PARS = BONES_GLSL + /* glsl */ `
+  attribute vec4 aTop; attribute vec4 aBottom; uniform vec4 rbPlane;
+  varying float vRbUp; varying vec4 vTop; varying vec4 vBottom;
 `;
 
 function material(tpl: Template, src: THREE.MeshStandardMaterial, tex: THREE.DataTexture, plane: THREE.Vector4, neck: number, head: number, neckAt: THREE.Vector3, far: boolean): THREE.MeshStandardMaterial {
@@ -103,27 +122,13 @@ function material(tpl: Template, src: THREE.MeshStandardMaterial, tex: THREE.Dat
     if (far) s.defines = { ...(s.defines ?? {}), RB_FAR: '' };
     s.vertexShader = s.vertexShader
       .replace('void main() {', VERT_PARS + '\nvoid main() {')
-      .replace('#include <beginnormal_vertex>', `
-        mat4 rbM = rbSkin( aAnim.x );
-        if ( aAnim.z > 0.004 ) rbM = rbM * ( 1.0 - aAnim.z ) + rbSkin( aAnim.y ) * aAnim.z;
-        float rbHead = ( abs( skinIndex.x - uBonesSize.w ) < 0.5 ? skinWeight.x : 0.0 ) + ( abs( skinIndex.y - uBonesSize.w ) < 0.5 ? skinWeight.y : 0.0 )
-          + 0.5 * ( ( abs( skinIndex.x - uBonesSize.z ) < 0.5 ? skinWeight.x : 0.0 ) + ( abs( skinIndex.y - uBonesSize.z ) < 0.5 ? skinWeight.y : 0.0 ) );
-        float rbA = aAnim.w * min( 1.0, rbHead ); float rbS = sin( rbA ), rbC = cos( rbA );
-        mat3 rbY = mat3( rbC, 0.0, -rbS, 0.0, 1.0, 0.0, rbS, 0.0, rbC );
-        vec3 objectNormal = rbY * ( mat3( rbM ) * normal );
-        #ifdef USE_TANGENT
-          vec3 objectTangent = vec3( tangent.xyz );
-        #endif`)
-      .replace('#include <begin_vertex>', `
-        vec3 transformed = ( rbM * vec4( position, 1.0 ) ).xyz;
-        if ( rbHead > 0.0 && abs( aAnim.w ) > 0.01 ) { vec3 rbP = ( rbM * vec4( uNeck, 1.0 ) ).xyz; transformed = rbP + rbY * ( transformed - rbP ); }
-        vRbUp = dot( position, rbPlane.xyz ) - rbPlane.w; vTop = aTop; vBottom = aBottom;`);
+      .replace('#include <beginnormal_vertex>', POSE_GLSL + NORMAL_GLSL)
+      .replace('#include <begin_vertex>', PLACE_GLSL + ' vRbUp = dot( position, rbPlane.xyz ) - rbPlane.w; vTop = aTop; vBottom = aBottom;');
     s.fragmentShader = s.fragmentShader
       .replace('void main() {', 'uniform sampler2D rbMask; varying float vRbUp; varying vec4 vTop; varying vec4 vBottom;\nvoid main() {')
       .replace('#include <map_fragment>', `#include <map_fragment>
         {
-          if ( vMapUv.y > 0.5 && vMapUv.x < 0.5 ) diffuseColor.rgb = max( vec3( 0.0 ), ( diffuseColor.rgb - 0.2159 * ( 1.0 - diffuseColor.a ) ) / max( diffuseColor.a, 0.3 ) );
-          else if ( vMapUv.x < 0.5 ) {
+          if ( vMapUv.x < 0.5 && vMapUv.y <= 0.5 ) {
             float cloth = texture2D( rbMask, vMapUv ).r;
             float l = dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) );
             float shade = clamp( 0.3 + 1.7 * sqrt( l ), 0.32, 1.25 );
@@ -144,7 +149,7 @@ function floats(a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute, siz
 }
 
 /** Everything of the light model in one geometry (metres in the bind pose), and its index. */
-function mergeBody(meshes: THREE.SkinnedMesh[]): { geo: THREE.BufferGeometry; index: Uint32Array; pos: Float32Array } {
+export function mergeBody(meshes: THREE.SkinnedMesh[]): { geo: THREE.BufferGeometry; index: Uint32Array; pos: Float32Array } {
   let nv = 0, ni = 0;
   for (const m of meshes) { nv += m.geometry.getAttribute('position').count; ni += m.geometry.index!.count; }
   const pos = new Float32Array(nv * 3), nor = new Int8Array(nv * 4), uv = new Float32Array(nv * 2), si = new Uint8Array(nv * 4), sw = new Uint8Array(nv * 4), idx = new Uint32Array(ni);
@@ -175,7 +180,7 @@ function mergeBody(meshes: THREE.SkinnedMesh[]): { geo: THREE.BufferGeometry; in
 const nap = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
 
 /** Play every clip on the skeleton and write its bones: rows = frames, three texels per bone. */
-async function bake(tpl: Template): Promise<{ tex: THREE.DataTexture; clips: Map<CrowdClip, Baked>; mesh: THREE.SkinnedMesh }> {
+export async function bake(tpl: Template, only: readonly CrowdClip[] = Object.keys(FPS) as CrowdClip[]): Promise<{ tex: THREE.DataTexture; clips: Map<CrowdClip, Baked>; mesh: THREE.SkinnedMesh }> {
   const root = new THREE.Group();
   const body = cloneSkinned(tpl.scene);
   root.add(body);
@@ -187,7 +192,7 @@ async function bake(tpl: Template): Promise<{ tex: THREE.DataTexture; clips: Map
   const clips = new Map<CrowdClip, Baked>();
   const plan: { name: CrowdClip; frames: number; duration: number; loop: boolean; src: string }[] = [];
   let rows = 0;
-  for (const name of Object.keys(FPS) as CrowdClip[]) {
+  for (const name of only) {
     const src = name === 'leap' ? 'run' : name;
     const clip = tpl.clips.get(src);
     if (!clip) continue;

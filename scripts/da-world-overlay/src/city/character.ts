@@ -18,7 +18,7 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 import { mat } from './palette';
 import type { Outfit } from './npcData';
 import { Human, figureFor, humansAllowed, humansReady, loadHumans, onHumansReady, type Figure, type SeatPose } from './humans';
-import { acquirePerson, onRocketboxFail, releasePerson, rocketboxLite, rocketboxOK } from '../people/rocketbox';
+import { acquirePerson, onRocketboxFail, releasePerson, rocketboxLite, rocketboxOK, warmPerson } from '../people/rocketbox';
 import { RbPerson, type Emotion, type Gesture } from '../people/person';
 import { bodyFor } from '../people/cast';
 
@@ -198,11 +198,14 @@ export class Character {
     if (this.held && this.held.id === pick.id && this.held.lite === lite) return;
     if (this.coming) return;
     const want = (this.coming = { id: pick.id, lite });
-    acquirePerson(pick.id, lite).then((tpl) => {
+    acquirePerson(pick.id, lite).then(async (tpl) => {
+      let p: RbPerson | null = null;
+      // (its shaders are built before it is seen, not in the frame that first draws it)
+      if (!this.disposed && this.wanted) { p = new RbPerson(tpl, { dye: pick.dye, outfit: this.colors.outfit, shirt: this.colors.shirt, shadows: this.opts.shadows }); await warmPerson(p.root); }
       this.coming = null;
-      if (this.disposed || !this.wanted) { releasePerson(want.id, want.lite); return; }
+      if (!p || this.disposed || !this.wanted) { p?.dispose(); releasePerson(want.id, want.lite); return; }
       const old = this.person;
-      const p = (this.person = new RbPerson(tpl, { dye: pick.dye, outfit: this.colors.outfit, shirt: this.colors.shirt, shadows: this.opts.shadows }));
+      this.person = p;
       if (this.held) releasePerson(this.held.id, this.held.lite);
       this.held = want;
       old?.dispose();

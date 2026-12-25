@@ -32,6 +32,7 @@ import { TaxiTraffic, type TrafficCar } from './traffic';
 import { Pedestrians, CROWD_TIERS } from './pedestrians';
 import { Reactions } from './reactions';
 import { castPassenger } from '../people/cast';
+import { warmPeople } from '../people/warm';
 import { Tram, newTramHit } from './tram';
 import { FrameGovernor } from './governor';
 import { loadCarPack } from '../city/carpack';
@@ -42,6 +43,7 @@ import { Gps } from './gps';
 import { TaxiAudio } from './audio';
 import { SkidMarks } from './effects';
 import { ArcadeFx } from './fx';
+import { FareMarks, destinationMark } from './faremarks';
 import { SHIFTS, loadCareer, saveShift, shiftOpen, starsFor, rateDelivery, CLOCK_BONUS, TIP_MULT, type Shift } from './career';
 import { TAXI_CSS } from './ui.css';
 import { CAMERA_FAR } from '../world/environment';
@@ -161,7 +163,9 @@ export class TaxiMode {
   private car = new CarBody();
   private model: TaxiModel | null = null;
   private arrow: THREE.Group;
-  private destMarker: THREE.Group;
+  private destMarker: THREE.Mesh;
+  /** The rings and beams of whoever waits: one draw for all of them. */
+  private readonly fareMarks = new FareMarks();
   private passengerMarks = new Map<number, { g: THREE.Group; person: Character; hailT: number }>();
   /** Who each passenger is, from the pavement to the back seat and out again. */
   private readonly casting = new Map<number, CharacterColors>();
@@ -271,12 +275,7 @@ export class TaxiMode {
     this.arrow.visible = false;
 
     // the destination: a glowing column and a ring on the ground
-    this.destMarker = new THREE.Group();
-    const col = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 14, 32, 1, true), new THREE.MeshBasicMaterial({ color: '#7dff6a', transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false }));
-    col.position.y = 7;
-    const ring = new THREE.Mesh(new THREE.RingGeometry(2.2, 2.9, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#7dff6a', transparent: true, opacity: 0.85, depthWrite: false }));
-    ring.position.y = 0.25;
-    this.destMarker.add(col, ring);
+    this.destMarker = destinationMark();
     this.destMarker.visible = false;
 
     addEventListener('keydown', (e) => {
@@ -684,7 +683,7 @@ export class TaxiMode {
     this.walkers?.setVisible(true);
     this.tram?.setVisible(true);
     this.lastTramCrash = -9;
-    scene.add(this.arrow, this.destMarker, this.skids.mesh, this.fx.group, this.fx.speedLines);
+    scene.add(this.arrow, this.destMarker, this.fareMarks.mesh, this.skids.mesh, this.fx.group, this.fx.speedLines);
     this.fx.reset(); this.camRoll = 0;
     this.skids.clear();
     if (this.model) { scene.remove(this.model.group); this.model.dispose(); }
@@ -735,6 +734,9 @@ export class TaxiMode {
     // every shader of the city, the traffic and the smoke before the countdown is over
     if (!this.smoke.points.parent) { scene.add(this.smoke.points); this.smoke.setViewportHeight(window.innerHeight); }
     void this.deps.engine.precompile();
+    // (and those of the passengers, who are not here yet)
+    const first = this.passengers.find((p) => !p.taker);
+    if (first) void warmPeople(this.castOf(first).body!, { top: '#7a3b2a', hair: '#2a1c17' }, false);
   }
 
   /**
@@ -752,7 +754,7 @@ export class TaxiMode {
     this.street?.setVisible(false);
     this.walkers?.setVisible(false);
     this.tram?.setVisible(false);
-    scene.remove(this.arrow, this.destMarker, this.skids.mesh, this.fx.group, this.fx.speedLines);
+    scene.remove(this.arrow, this.destMarker, this.fareMarks.mesh, this.skids.mesh, this.fx.group, this.fx.speedLines);
     this.fx.reset();
     this.smoke.points.parent?.remove(this.smoke.points);
     if (this.model) { scene.remove(this.model.group); this.model.dispose(); this.model = null; }
@@ -1192,19 +1194,13 @@ export class TaxiMode {
       const g = new THREE.Group();
       const person = new Character(this.castOf(p), 0.95, { stream: true, shadows: false });
       person.group.position.y = 0.16;
-      const col = this.fareColor(p);
-      const ring = new THREE.Mesh(new THREE.RingGeometry(2.4, 3.1, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.9, depthWrite: false }));
-      ring.position.y = 0.22;
-      const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 9, 16, 1, true), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide }));
-      beam.position.y = 4.5;
-      const blob = new THREE.Mesh(new THREE.RingGeometry(0, 0.5, 20).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#000000', transparent: true, opacity: 0.3, depthWrite: false }));
-      blob.position.y = 0.18;
-      g.add(person.group, ring, beam, blob);
+      g.add(person.group);
       g.position.set(p.x, this.world ? this.world.groundAt(p.x, p.z) : 0, p.z);
       scene.add(g);
       person.group.rotation.y = Math.atan2(this.car.x - p.x, this.car.z - p.z);
       this.passengerMarks.set(p.id, { g, person, hailT: 1 });
     }
+    this.fareMarks.set(this.passengers.filter((p) => !p.taker).map((p) => ({ x: p.x, y: this.world ? this.world.groundAt(p.x, p.z) : 0, z: p.z, color: this.fareColor(p) })));
   }
 
   /** Who this passenger is: a job that fits the trip when there is one, and nobody's twin. */
@@ -1260,17 +1256,10 @@ export class TaxiMode {
   }
   private clearLeavers(): void { for (const l of this.leavers) { l.person.group.removeFromParent(); l.person.dispose(); } this.leavers.length = 0; }
 
-  /** Take a waiting passenger's marker out of the scene and free what it owned. */
+  /** Take a waiting passenger out of the scene and free what they owned (their ring and beam: `fareMarks`). */
   private dropMark(m: { g: THREE.Group; person: Character }): void {
     m.g.parent?.remove(m.g);
     m.person.dispose();
-    m.g.traverse((o) => {
-      const mesh = o as THREE.Mesh;
-      // the person's own pieces were freed above; the ring and the beam are ours
-      if (mesh.isMesh && (mesh.material as THREE.Material).type === 'MeshBasicMaterial' && (mesh.geometry.type === 'RingGeometry' || mesh.geometry.type === 'CylinderGeometry')) {
-        mesh.geometry.dispose(); (mesh.material as THREE.Material).dispose();
-      }
-    });
   }
 
   private nearestWaiting(): Passenger | null {

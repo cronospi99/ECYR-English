@@ -54,7 +54,8 @@ export class ShadowCache {
   aim(at: THREE.Vector3, dir: THREE.Vector3): void {
     const shadow = this.sun.shadow, size = shadow.mapSize.x;
     if (!this.renderer.shadowMap.enabled || !this.sun.castShadow) { this.place(at, dir); this.rest(); return; }
-    if (!shadow.autoUpdate && !shadow.needsUpdate) return; // the governor has stopped the shadows
+    // the governor has stopped the shadows: the light only has to shine from the right side
+    if (!shadow.autoUpdate && !shadow.needsUpdate) { this.place(at, dir); this.rest(); return; }
     if (this.maps[0]?.width !== size) {
       for (const m of this.maps) m.dispose();
       this.maps = [0, 1].map(() => {

@@ -21,7 +21,7 @@ import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { SeatPose } from '../city/humans';
-import { cleanHair, dyed, waistPlane, type Dye } from './rbmaterial';
+import { dyed, waistPlane, type Dye } from './rbmaterial';
 import { clothesMask, personInfo, rocketboxPlain, type Template } from './rocketbox';
 import { reach, turn } from './pose';
 
@@ -61,7 +61,6 @@ const RoundedBox = (w: number, h: number, d: number) => new RoundedBoxGeometry(w
 /** Measured once per template: how big the head is (rig units, about the head bone). */
 interface Head { top: number; w: number; front: number; back: number; eyes: number }
 const heads = new Map<string, Head>();
-const patched = new WeakSet<THREE.Material>();
 
 /** The material of the things worn, shared by everybody (by how they shine, in steps of a tenth). */
 const wardrobes = new Map<string, THREE.MeshStandardMaterial>();
@@ -119,6 +118,8 @@ export class RbPerson {
   /** What casts a shadow when shadows are on (see `setShadow`). */
   private readonly casters: THREE.Mesh[] = [];
   private shadowOn = true;
+  /** What they wear on top, bone by bone (the class draws everybody's in one go: people/classcrowd.ts). */
+  readonly worn: { bone: THREE.Bone; holder: THREE.Object3D; mesh: THREE.Mesh }[] = [];
 
   constructor(private readonly tpl: Template, opts: PersonOptions = {}) {
     this.id = tpl.id;
@@ -135,7 +136,6 @@ export class RbPerson {
       if (!mesh.isSkinnedMesh) return;
       const src = mesh.material as THREE.MeshStandardMaterial;
       const cards = src.alphaTest > 0;
-      if (cards && !patched.has(src)) { patched.add(src); cleanHair(src); src.needsUpdate = true; }
       if (opts.dye && Object.values(opts.dye).some(Boolean)) {
         let m = dyes.get(src);
         if (!m) {
@@ -514,6 +514,7 @@ export class RbPerson {
       worn.castShadow = o.shadows !== false && o.outfit !== 'glasses';
       if (worn.castShadow) this.casters.push(worn);
       holder.add(worn);
+      this.worn.push({ bone: holder.parent as THREE.Bone, holder, mesh: worn });
     }
   }
 

@@ -47,6 +47,12 @@ Sin pasos en Supabase.
     cambiar de aspecto. En Taxi Rush, los autos oscuros ya se distinguen de
     noche. Corregido: los compañeros de clase no tenían cuerpo, y al abrir
     Taxi Rush desde Da World se veían dos ciudades encimadas.
+  • Fase 3 (segunda parte): Taxi Rush y las clases en vivo de Da World
+    también se dibujan con muchos menos objetos, y Da World a pie baja la
+    calidad solo si el equipo no alcanza, sin tirones.
+  • Personajes realistas corregidos en Da World, Taxi Rush, Where Is It?,
+    Find Them! y Wear Them!: sin mechones grises en el pelo, sin caras
+    deformadas, y de cerca parpadean y sonríen.
   • Medidor de rendimiento: abrir /modules/da-world/taxi.html?perf=1 o
     /modules/da-world/index.html?perf=1, tocar "Run test (60 s)" y luego
     "Copy JSON". No incluye datos personales.

@@ -394,7 +394,7 @@ function shuffle<T>(a: T[], rand: () => number): T[] {
  * far: the same buildings as plain boxes beyond it · detail: furniture, signs,
  * awnings, signals and facade extras up to DETAIL_R.
  */
-type ChunkKind = 'keep' | 'near' | 'far' | 'detail';
+type ChunkKind = 'keep' | 'near' | 'far' | 'detail' | 'signs';
 const LOD_BASE = { detail: 75, near: 120 };
 
 export class TaxiWorld {
@@ -721,6 +721,8 @@ export class TaxiWorld {
       switch (c.kind) {
         case 'keep': c.mesh.visible = d - c.r < radius; break;
         case 'detail': c.mesh.visible = d - half < LOD.detail; break;
+        // (big cells: by their edge, so that none shows up later than it used to)
+        case 'signs': c.mesh.visible = d - c.r < LOD.detail; break;
         case 'near': c.mesh.visible = d < LOD.near; break;
         default: c.mesh.visible = d >= LOD.near && d < radius + half;
       }
@@ -750,8 +752,10 @@ export class TaxiWorld {
 
   private track(layer: Layer, kind: ChunkKind): void {
     for (const mesh of layer.flush(this.group)) {
-      const c = layer.centre.get(mesh)!;
-      this.chunks.push({ mesh, x: c[0], z: c[1], r: mesh.geometry.boundingSphere!.radius, kind });
+      // what is never swapped goes by where it really is (its cells may be big ones); the levels of
+      // detail of a cell have to agree with each other, so they all go by the cell's middle
+      const s = mesh.geometry.boundingSphere!, c = layer.centre.get(mesh)!;
+      this.chunks.push({ mesh, x: kind === 'keep' ? s.center.x : c[0], z: kind === 'keep' ? s.center.z : c[1], r: s.radius, kind });
     }
   }
 
@@ -777,7 +781,7 @@ export class TaxiWorld {
     const rand = mulberry32(2026);
     this.group.add(this.ramps.mesh);
     this.group.add(this.tows.mesh);
-    const ground = new Layer(groundMaterial(), false, true);
+    const ground = new Layer(groundMaterial(), false, true, CELL * 2);
     // the same atlas material in four layers: LOD switches whole layers of a cell on and off
     const near = new Layer(cityMaterial(), true);
     const far = new Layer(cityMaterial(), false);
@@ -1043,11 +1047,11 @@ export class TaxiWorld {
       sgeos.push(shapeSign(stopCell, rows, yieldSign, poly, 0.8, qx, qh + CURB + 2.35, qz - 0.06, Math.PI));
       sgeos.push(shapeSign(stopCell, rows, yieldSign, poly, 0.8, px, ph + CURB + 2.35, pz + 0.06, 0));
     }
-    for (const merged of mergeByCell(sgeos, 400)) {
+    for (const merged of mergeByCell(sgeos, 1600, CELL * 2)) {
       const mesh = new Mesh(merged, signMat);
       mesh.matrixAutoUpdate = false;
       this.group.add(mesh);
-      this.addChunk(mesh, 'detail');
+      this.addChunk(mesh, 'signs');
     }
     sgeos.forEach((g) => g.dispose());
 

@@ -1,4 +1,5 @@
 /** Operaciones sobre el documento glTF de un personaje: morphs, huesos, UVs y LOD. */
+import { joinPrimitives } from '@gltf-transform/functions';
 import { FACIAL, FINGER_SEGMENT, MORPHS } from '../characters.mjs';
 
 /** Sustituye los 175 morph targets de Rocketbox por los combinados de MORPHS (parpadeo, sonrisa, sorpresa). */
@@ -32,6 +33,21 @@ export function reduceMorphs(doc, mesh, channelNames) {
   }
   mesh.setWeights(plan.map(() => 0));
   mesh.setExtras({ ...mesh.getExtras(), targetNames: plan.map((p) => p.name) });
+}
+
+/**
+ * Une primitivas sin perder los gestos: `joinPrimitives` de glTF-Transform descarta los morph targets (la cara no
+ * parpadeaba ni sonreía, solo las pestañas), así que viajan como atributos y vuelven a su sitio después.
+ */
+export function joinKeepingMorphs(doc, prims) {
+  const names = prims[0].listTargets().map((t) => t.getName()), tag = (i) => `_MORPH_${i}`;
+  for (const p of prims) p.listTargets().forEach((t, i) => p.setAttribute(tag(i), t.getAttribute('POSITION')));
+  const out = joinPrimitives(prims);
+  names.forEach((name, i) => {
+    out.addTarget(doc.createPrimitiveTarget(name).setAttribute('POSITION', out.getAttribute(tag(i))));
+    out.setAttribute(tag(i), null);
+  });
+  return out;
 }
 
 /** Quita atributos que no se usan (color de vértice blanco, tangentes: three las deriva). */

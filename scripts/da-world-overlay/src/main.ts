@@ -6,11 +6,14 @@ import { Input, isTyping } from "./core/input";
 import { chooseQuality } from "./core/gpu";
 import { rememberQuality, QUALITY } from "./core/quality";
 import { setRealHumans } from "./city/humans";
-import { enableRocketbox } from "./people/rocketbox";
+import { enableRocketbox, setPersonWarmup } from "./people/rocketbox";
+import { CITIZENS } from "./people/cast";
+import { warmPeople } from "./people/warm";
 import { loadCarPack } from "./city/carpack";
 import { setFleetDetail } from "./city/fleet";
 import { setSignDetail } from "./city/signs";
 import { setTownDetail } from "./city/town";
+import { WalkGovernor } from "./game/walkgovernor";
 import { loadSurfaces, setSurfaceAnisotropy } from "./city/surfaces";
 import { BUILDING_BY_ID, type Building } from "./city/buildings";
 import { City, TREE_SPOTS } from "./city/city";
@@ -140,6 +143,7 @@ async function boot(): Promise<void> {
   const engine = new Engine(container!, quality);
   (window as unknown as Record<string, unknown>).__engine = engine;
   enableRocketbox(engine.renderer, quality === "low" ? "plain" : quality === "medium" ? "lite" : "full");
+  setPersonWarmup((root) => engine.precompileForGood(root));
   const environment = createEnvironment(engine.scene, engine.renderer);
   environment.setShadowQuality(QUALITY[quality].shadowMap, QUALITY[quality].shadowRadius);
   environment.setReflections(QUALITY[quality].reflections);
@@ -652,6 +656,14 @@ async function boot(): Promise<void> {
   /** `?perf=1`: the test walk passes many doors; none of them counts as visited. */
   let measuring = false;
 
+  // Dec 2026: the same governor Taxi Rush has, for a machine that turns out slower than it said
+  const tierOf = (): "low" | "medium" | "high" => { const n = engine.quality.name; return n === "low" || n === "medium" ? n : "high"; };
+  const governor = new WalkGovernor(engine, environment, (reach) => {
+    traffic.drawRadius = 110 * reach;
+    classmates.setDetail(tierOf(), reach);
+  });
+  governor.reset();
+
   engine.onUpdate((dt, elapsed) => {
     input.update();
     if (taxi?.active) {
@@ -675,12 +687,14 @@ async function boot(): Promise<void> {
     rig.update(dt, input, player.position, player.body.facing, input.isMoving, input.sprint);
     if (!paused) player.update(dt, input, rig.yaw, rig.isManual);
 
+    governor.tick(paused);
     environment.follow(elapsed, player.position);
-    city.town.update(engine.camera.position);
-    npcs.shadows = traffic.shadows = engine.renderer.shadowMap.enabled;
+    city.town.update(engine.camera.position, governor.reach);
+    npcs.shadows = traffic.shadows = classmates.shadows = engine.renderer.shadowMap.enabled && environment.sun.shadow.autoUpdate;
+    npcs.reach = governor.reach;
     traffic.update(dt, elapsed, player.position.x, player.position.z);
     npcs.update(dt, elapsed, player.position.x, player.position.z, player.position.y);
-    classmates.update(dt, player.position.x, player.position.z);
+    classmates.update(dt, player.position.x, player.position.z, engine.camera);
     if (!paused) net.move(player.position.x, player.position.z, player.body.facing);
     city.update(elapsed, hintTarget());
 
@@ -1131,8 +1145,9 @@ async function boot(): Promise<void> {
     },
     onQuality: (name, auto) => {
       engine.setQuality(name);
-      environment.setShadowQuality(QUALITY[name].shadowMap, QUALITY[name].shadowRadius);
       environment.setReflections(QUALITY[name].reflections);
+      setTownDetail(tierOf());
+      governor.reset(); // (the shadows, the resolution and the distances of the new tier)
       setSurfaceAnisotropy(QUALITY[name].anisotropy);
       setTextureAnisotropy(QUALITY[name].anisotropy);
       rememberQuality(auto ? null : name);
@@ -1157,7 +1172,7 @@ async function boot(): Promise<void> {
       classmates.group.visible = visible;
       ui.style.display = visible ? "" : "none";
       input.enabled = visible;
-      if (!visible) menu.hide();
+      if (!visible) menu.hide(); else governor.restart(); // (the taxi has had the knobs)
     },
     speak: (text) => speech.speak(text),
     session: () => net,
@@ -1232,7 +1247,11 @@ async function boot(): Promise<void> {
 
   engine.start();
   // Dec 2026: the lamps of the night too, or their shaders are built in the middle of a dusk walk
-  requestAnimationFrame(() => void engine.precompile());
+  requestAnimationFrame(() => void engine.precompileForGood());
+  // (and those of the citizens, with somebody who is about to be loaded anyway)
+  const { x: hereX, z: hereZ } = player.position;
+  const closest = npcs.npcs.reduce((a, b) => (Math.hypot(a.x - hereX, a.y - hereZ) <= Math.hypot(b.x - hereX, b.y - hereZ) ? a : b));
+  void warmPeople(CITIZENS[closest.name]?.body ?? "male-adult-01", { top: "#7a3b2a", bottom: "#2d3a5a", hair: "#2a1c17", skin: "#cf9f82" });
   checkMissions();
 
   // ECYR: what the platform is told at the end of a session.
@@ -1299,6 +1318,7 @@ async function boot(): Promise<void> {
     },
     ecyrSlot: () => ecyrSlot,
     classmates,
+    governor,
     classmatesGroup: classmates.group,
     // The room, for the QR smoke test and for poking at a lesson that is
     // misbehaving. Getters, because both are replaced when a room changes.
@@ -1406,8 +1426,8 @@ async function boot(): Promise<void> {
     const { startPerf } = await perf, { testWalk } = await import("./game/testwalk");
     const w = (window as unknown as { __world: { goTo(x: number, z: number, f: number): void; setHour(h: number): void } }).__world;
     startPerf(engine, "Da World", testWalk({
-      play: () => { measuring = true; menu.hide(); syncInput(); },
-      rest: () => { measuring = false; dayNight.setHours(state.clock); menu.show(); syncInput(); },
+      play: () => { governor.reset(); governor.off = true; measuring = true; menu.hide(); syncInput(); },
+      rest: () => { governor.off = false; governor.restart(); measuring = false; dayNight.setHours(state.clock); menu.show(); syncInput(); },
       goTo: w.goTo, setHour: w.setHour,
       // (the camera follows by itself, as in play)
       place: (x, z, facing) => { player.body.position.x = x; player.body.position.z = z; player.body.facing = facing; player.body.velocity.set(Math.sin(facing) * 0.05, 0, Math.cos(facing) * 0.05); rig.resetBehind(facing); },

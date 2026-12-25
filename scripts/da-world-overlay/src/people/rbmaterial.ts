@@ -11,9 +11,8 @@
  *   skin     the lit part of the head and of the bare body
  *   hair     the dark part of the head's texture, and the hair cards
  *
- * The hair cards also get their edges cleaned: the atlas is grey where nothing is drawn, and
- * mip-mapping mixes that grey into the strands (white streaks at a distance). The amount of
- * grey is known from the alpha, so it can be taken out again.
+ * The hair cards need no clean-up: the atlas carries their transparency, with the colour of each
+ * lock spread under what is see-through (ROCKETBOX_VERSION 4 and later).
  */
 import * as THREE from 'three';
 
@@ -26,20 +25,17 @@ export interface Dye {
 }
 
 /** The average skin of the head textures, by the catalogue's skin index (linear luminance reference). */
-const SKIN_REF = ['#d9ab92', '#cf9f82', '#b98863', '#8f6348', '#4a332a'].map((c) => new THREE.Color(c));
+export const SKIN_REF = ['#d9ab92', '#cf9f82', '#b98863', '#8f6348', '#4a332a'].map((c) => new THREE.Color(c));
+
+/**
+ * How far down its head texture the scalp goes. Below 0.32 there are only necks and collars, except in
+ * the body with long hair of the class, who keeps the back of her hair there: undyed, half the crown
+ * stayed black.
+ */
+export const scalpLow = (src: THREE.Material): number => (/female-adult-08/.test(src.name) ? 1 : 0);
+export const SCALP_GLSL = /* glsl */ `float rbScalp( vec2 q, float low ) { return max( step( q.y, 0.32 ), low * max( step( q.y, 0.36 ), step( 0.64, q.x ) ) ); }`;
 
 const lum = (c: THREE.Color): number => c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722;
-
-const CLEAN = /* glsl */ `
-  // the grey of the empty atlas (0.5 sRGB), out of the blended strand
-  diffuseColor.rgb = max( vec3( 0.0 ), ( diffuseColor.rgb - 0.2159 * ( 1.0 - diffuseColor.a ) ) / max( diffuseColor.a, 0.3 ) );
-`;
-
-/** The hair cards of a template: only the clean-up (shared by everybody who is not dyed). */
-export function cleanHair(m: THREE.MeshStandardMaterial): void {
-  m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n' + CLEAN); };
-  m.customProgramCacheKey = () => 'rb-hair';
-}
 
 /**
  * A dyed copy of one of a template's two materials.
@@ -56,7 +52,7 @@ export function dyed(src: THREE.MeshStandardMaterial, hairCards: boolean, dye: D
       Object.assign(s.uniforms, u);
       s.fragmentShader = s.fragmentShader
         .replace('void main() {', 'uniform vec3 rbHair; uniform vec2 rbHairK;\nvoid main() {')
-        .replace('#include <map_fragment>', `#include <map_fragment>\n${CLEAN}
+        .replace('#include <map_fragment>', `#include <map_fragment>
           { float l = dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) );
             diffuseColor.rgb = mix( diffuseColor.rgb, rbHair * clamp( 0.35 + 0.65 * l / rbHairK.y, 0.35, 1.7 ), rbHairK.x ); }`);
     };
@@ -71,6 +67,7 @@ export function dyed(src: THREE.MeshStandardMaterial, hairCards: boolean, dye: D
     rbOn: { value: new THREE.Vector4(on(dye.top), on(dye.bottom), on(dye.hair), on(dye.skin)) },
     rbRef: { value: new THREE.Vector2(lum(ref), hr) },
     rbPlane: { value: plane },
+    rbLow: { value: scalpLow(src) },
     rbMask: { value: mask },
   };
   m.onBeforeCompile = (s) => {
@@ -79,7 +76,7 @@ export function dyed(src: THREE.MeshStandardMaterial, hairCards: boolean, dye: D
       .replace('void main() {', 'uniform vec4 rbPlane; varying float vRbUp;\nvoid main() {')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\n vRbUp = dot( position, rbPlane.xyz ) - rbPlane.w;');
     s.fragmentShader = s.fragmentShader
-      .replace('void main() {', `uniform vec3 rbTop, rbBottom, rbHair, rbSkin; uniform vec4 rbOn; uniform vec2 rbRef; uniform sampler2D rbMask; varying float vRbUp;\nvoid main() {`)
+      .replace('void main() {', `uniform vec3 rbTop, rbBottom, rbHair, rbSkin; uniform vec4 rbOn; uniform vec2 rbRef; uniform sampler2D rbMask; uniform float rbLow; varying float vRbUp;\n${SCALP_GLSL}\nvoid main() {`)
       .replace('#include <map_fragment>', `#include <map_fragment>
         {
           vec3 c = diffuseColor.rgb;
@@ -96,7 +93,7 @@ export function dyed(src: THREE.MeshStandardMaterial, hairCards: boolean, dye: D
           float lit = smoothstep( 0.1, 0.27, l / rbRef.x ); // (lips and lids are skin: only hair is darker than this)
           float bare = ( head * ( 1.0 - eyes ) + body * ( 1.0 - cloth ) ) * lit;
           c = mix( c, c * rbSkin, bare * rbOn.w );
-          float scalp = head * ( 1.0 - eyes ) * ( 1.0 - lit ) * step( vMapUv.y, 0.32 );
+          float scalp = head * ( 1.0 - eyes ) * ( 1.0 - lit ) * rbScalp( vMapUv, rbLow );
           c = mix( c, rbHair * clamp( 0.35 + 0.65 * l / rbRef.y, 0.35, 1.7 ), scalp * rbOn.z );
           diffuseColor.rgb = c;
         }`);

@@ -11,6 +11,8 @@ export const CHARACTERS = [
   { id: 'male-adult-01', src: 'Adults/Male_Adult_01', gender: 'm', label: 'Man', role: 'adult' },
   { id: 'medical-female-01', src: 'Professions/Medical_Female_01', gender: 'f', label: 'Doctor', role: 'doctor' },
   { id: 'police-male-01', src: 'Professions/Police_Male_01', gender: 'm', label: 'Police officer', role: 'police' },
+  // `lod1Head`: triángulos de la cabeza en el LOD1 si no son los normales (el obrero reparte entre casco, orejeras y herramientas)
+  // `alphaMesh`: su parte transparente es la rejilla de una visera, no pelo (ver lib/atlas.mjs)
   // segunda tanda: más variedad para multitudes (adultos, niños y profesiones con vocabulario útil)
   { id: 'female-adult-03', src: 'Adults/Female_Adult_03', gender: 'f', label: 'Woman', role: 'adult' },
   { id: 'female-adult-05', src: 'Adults/Female_Adult_05', gender: 'f', label: 'Woman', role: 'adult' },
@@ -26,7 +28,7 @@ export const CHARACTERS = [
   { id: 'female-child-01', src: 'Children/Female_Child_01', gender: 'f', label: 'Girl', role: 'child' },
   { id: 'male-child-01', src: 'Children/Male_Child_01', gender: 'm', label: 'Boy', role: 'child' },
   { id: 'chef-female-01', src: 'Professions/Chef_Female_01', gender: 'f', label: 'Chef', role: 'chef' },
-  { id: 'construction-male-01', src: 'Professions/Construction_Male_01', gender: 'm', label: 'Construction worker', role: 'construction' },
+  { id: 'construction-male-01', src: 'Professions/Construction_Male_01', gender: 'm', label: 'Construction worker', role: 'construction', lod1Head: 640, alphaMesh: true },
   { id: 'fire-male-01', src: 'Professions/Fire_Male_01', gender: 'm', label: 'Firefighter', role: 'firefighter' },
   { id: 'gardener-male-01', src: 'Professions/Gardener_Male_01', gender: 'm', label: 'Gardener', role: 'gardener' },
   { id: 'business-female-01', src: 'Professions/Business_Female_01', gender: 'f', label: 'Businesswoman', role: 'business' },
@@ -56,6 +58,8 @@ export const CELLS = {
   tools: [512, 768, 256, 256],
 };
 export const ALPHA_PARTS = new Set(['opacity']);
+/** Recorte de la transparencia del pelo (alphaCutoff / alphaTest): con MASK no hace falta ordenar ni mezclar. */
+export const HAIR_CUTOFF = 0.42;
 
 /** Morph targets que se conservan: nombre final → canales de Rocketbox (sufijo) y peso. */
 export const MORPHS = {

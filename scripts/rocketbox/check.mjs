@@ -6,6 +6,7 @@
  * - Pies que no patinan: al caminar a la velocidad del clip (speed × proporción de cadera), el pie apoyado
  *   debe quedarse quieto en el mundo. Se mide su velocidad media mientras toca el suelo (cm/s).
  * - Altura del asiento en la pose "sit" (para ajustar la banca de la escena).
+ * - ROCKETBOX_OUT=<carpeta>: comprueba los modelos de esa carpeta en vez de los de public/.
  * - Con --uv: dibuja las UV de cada personaje sobre su atlas de color en .cache/rocketbox/uv-<id>.png.
  */
 import { readdirSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -21,7 +22,7 @@ import { CHARACTERS } from './characters.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '../..');
-const DIR = join(ROOT, 'public/models/rocketbox');
+const DIR = process.env.ROCKETBOX_OUT ? resolve(process.env.ROCKETBOX_OUT) : join(ROOT, 'public/models/rocketbox');
 const OUT = join(ROOT, '.cache/rocketbox');
 const wantUV = process.argv.includes('--uv');
 await MeshoptDecoder.ready;

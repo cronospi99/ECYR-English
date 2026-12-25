@@ -20,7 +20,7 @@ import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 
 /** Same number as ROCKETBOX_VERSION in the platform's src/lib/characters/library.ts. */
-export const ROCKETBOX_VERSION = '3';
+export const ROCKETBOX_VERSION = '4';
 const MODELS = '/models/rocketbox/';
 const BASIS = '/vendor/basis/';
 
@@ -106,6 +106,10 @@ export function enableRocketbox(r: THREE.WebGLRenderer, detail: 'full' | 'lite' 
   enabled = true;
   anims().catch(() => {});
 }
+/** Builds the shaders of a body before it is shown (Engine.precompile): set by whoever owns the engine. */
+let warm: ((root: THREE.Object3D) => Promise<unknown>) | null = null;
+export function setPersonWarmup(fn: (root: THREE.Object3D) => Promise<unknown>): void { warm = fn; }
+export const warmPerson = (root: THREE.Object3D): Promise<unknown> => (warm ? warm(root) : Promise.resolve());
 /** The people can be used (or are still expected to arrive). */
 export const rocketboxOK = (): boolean => enabled && !failed;
 export const rocketboxLite = (): boolean => liteOnly;

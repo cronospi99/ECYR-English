@@ -29,12 +29,12 @@ import { cellUV, type CellName } from './textures';
  * whatever is behind the camera or past the fog is skipped.
  */
 export const CELL = 44;
-export function mergeByCell(geos: BufferGeometry[], cap = 600): BufferGeometry[] {
+export function mergeByCell(geos: BufferGeometry[], cap = 600, size = CELL): BufferGeometry[] {
   const cells = new Map<string, BufferGeometry[]>();
   for (const g of geos) {
     if (!g.boundingBox) g.computeBoundingBox();
     const b = g.boundingBox!;
-    const key = Math.floor((b.min.x + b.max.x) / 2 / CELL) + ',' + Math.floor((b.min.z + b.max.z) / 2 / CELL);
+    const key = Math.floor((b.min.x + b.max.x) / 2 / size) + ',' + Math.floor((b.min.z + b.max.z) / 2 / size);
     let l = cells.get(key);
     if (!l) cells.set(key, (l = []));
     l.push(g);
@@ -282,11 +282,12 @@ export class Layer {
   readonly built = new Map<Mesher, Mesh>();
   /** Centre of the map cell each mesh covers. */
   readonly centre = new Map<Mesh, [number, number]>();
-  constructor(readonly material: Material, private readonly castShadow = false, private readonly layered = false) {}
+  /** `size`: the cell's side. What is flat and light (the ground) does better in fewer, bigger ones. */
+  constructor(readonly material: Material, private readonly castShadow = false, private readonly layered = false, private readonly size = CELL) {}
 
   /** The cell's mesher; `layer` picks the ground surface for what is drawn next. */
   at(x: number, z: number, layer?: number): Mesher {
-    const key = Math.floor(x / CELL) + ',' + Math.floor(z / CELL);
+    const key = Math.floor(x / this.size) + ',' + Math.floor(z / this.size);
     let m = this.cells.get(key);
     if (!m) { m = new Mesher(); m.layered = this.layered; this.cells.set(key, m); }
     if (layer !== undefined) m.layer = layer;
@@ -304,7 +305,7 @@ export class Layer {
       parent.add(mesh);
       this.built.set(m, mesh);
       const [ci, cj] = key.split(',').map(Number);
-      this.centre.set(mesh, [(ci + 0.5) * CELL, (cj + 0.5) * CELL]);
+      this.centre.set(mesh, [(ci + 0.5) * this.size, (cj + 0.5) * this.size]);
       out.push(mesh);
     }
     this.cells.clear();

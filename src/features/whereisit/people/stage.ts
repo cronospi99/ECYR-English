@@ -7,7 +7,7 @@
  * la ve la luz); el resto ligeros. En media o inferior todos ligeros y sin mapa de sombras: solo la sombra de contacto.
  */
 import * as T from 'three/webgpu';
-import { float, max, sRGBTransferEOTF, sRGBTransferOETF, texture, uniform, vec3, vec4 } from 'three/tsl';
+import { uniform } from 'three/tsl';
 import { CharacterLibrary, type Character } from '@/lib/characters';
 import { Builder } from '../gfx/mesh';
 import { blobMaterial } from '../gfx/materials';
@@ -59,26 +59,10 @@ export function phoneInHand(c: Character, geo: T.BufferGeometry, mat: T.Material
   return mesh;
 }
 
-/** How far the hair of each character is from the grey of its sheet (0-1); dark hair is the default. */
-const HAIR: Record<string, number> = { 'female-adult-01': 0.24, 'female-adult-14': 0.24, 'male-adult-03': 0.13, 'male-adult-06': 0.27 };
-/**
- * Hair of the library's characters. Their sheets lost the transparency: between the locks there is plain grey (128)
- * that was drawn as grey bands on the head. That grey is what is see-through, and what is left of it in the edges of
- * each lock is taken out of its colour.
- */
-function hairMaterial(id: string, src: T.MeshStandardMaterial): T.MeshStandardNodeMaterial {
-  const m = new T.MeshStandardNodeMaterial({ side: T.DoubleSide, roughness: 0.8, metalness: 0, normalMap: src.normalMap, alphaTest: 0.42 });
-  const grey = vec3(128 / 255), seen = vec3(sRGBTransferOETF(texture(src.map!).rgb) as never), away = seen.sub(grey).toVar(), d = away.abs();
-  const a = max(max(d.x, d.y), d.z).div(HAIR[id] ?? 0.3).clamp(0, 1).toVar();
-  m.colorNode = vec4(vec3(sRGBTransferEOTF(grey.add(away.div(max(a, float(0.4)))).clamp(0, 1)) as never), a);
-  return m;
-}
-
 export class PeopleStage {
   readonly group = new T.Group();
   private lib: CharacterLibrary | null = null;
   private pool = new Map<string, Character>();
-  private hair: T.Material[] = [];
   private actors: Actor[] = [];
   private key = '';
   private mood = 0;
@@ -119,17 +103,12 @@ export class PeopleStage {
       st.lib = lib;
       for (const id of ids) {
         const c = lib.create(id, { lodDistance: 99 });
-        let hair: T.Material | null = null;
-        const visor: T.Object3D[] = [];
-        c.model.traverse((x) => {
-          const k = x as T.SkinnedMesh, m = k.material as T.MeshStandardMaterial | undefined;
-          if (!m?.alphaTest || !m.map) return;
-          // the builder has no hair cards there but a welding visor over his face: he works without it
-          if (id === 'construction-male-01') { visor.push(k); return; }
-          if (!hair) { hair = hairMaterial(id, m); st.hair.push(hair); }
-          k.material = hair;
-        });
-        visor.forEach((k) => k.removeFromParent());
+        // the builder has no hair cards but a mesh visor over his face: he works without it
+        if (id === 'construction-male-01') {
+          const visor: T.Object3D[] = [];
+          c.model.traverse((x) => { if (((x as T.SkinnedMesh).material as T.Material | undefined)?.alphaTest) visor.push(x); });
+          visor.forEach((k) => k.removeFromParent());
+        }
         st.pool.set(id, c);
       }
     } catch (e) { st.dispose(); throw e; }
@@ -325,7 +304,6 @@ export class PeopleStage {
     this.lib?.dispose();
     this.pool.clear();
     this.blob?.geometry.dispose();
-    this.hair.forEach((m) => m.dispose());
     this.blobMat.dispose(); this.markMat.dispose(); this.phoneMat.dispose(); this.phoneGeo.dispose();
     Object.values(this.markGeo).forEach((g) => g.dispose());
     this.group.removeFromParent();

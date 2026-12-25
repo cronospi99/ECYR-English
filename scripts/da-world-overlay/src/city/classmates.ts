@@ -1,6 +1,11 @@
-import { CanvasTexture, Group, SRGBColorSpace, Sprite, SpriteMaterial } from "three";
+import { Group, type Camera } from "three";
 import { Character, PERSON_HEIGHT, PERSON_SCALE } from "./character";
 import { CURB } from "./city";
+import { NameTags, type Tag } from "./nametags";
+import { interiorUniforms } from "./pbr";
+import { Blobs } from "../world/blobs";
+import { ClassCrowd, type ClassDetail, type Kid } from "../people/classcrowd";
+import { rocketboxLite, rocketboxOK } from "../people/rocketbox";
 import { mulberry32 } from "../core/rng";
 import { CharacterModel } from "../game/characterModel";
 import type { Outfit } from "./npcData";
@@ -25,6 +30,12 @@ import type { Peer } from "../net/protocol";
  * every classmate is eased towards the last thing the server said rather than
  * snapped to it. The alternative is a room full of people teleporting, which
  * looks broken even though the data is perfect.
+ *
+ * Dec 2026: the bodies are one instanced crowd (people/classcrowd.ts) and the
+ * names one picture (nametags.ts), so thirty students cost about as much as
+ * three did. On the tiers that have faces that move, whoever comes within a few
+ * metres steps out of the crowd and gets their full model. If the people cannot
+ * be had at all, everybody gets the older bodies one by one, as before.
  */
 
 /** How fast a classmate catches up with where the server last put them. */
@@ -43,41 +54,6 @@ function turnTowards(from: number, to: number, dt: number): number {
   return from + delta * Math.min(1, 10 * dt);
 }
 
-function nameTag(name: string, teacher: boolean): Sprite {
-  const cv = document.createElement("canvas");
-  cv.width = 512;
-  cv.height = 96;
-  const c = cv.getContext("2d")!;
-
-  c.fillStyle = teacher ? "rgba(217, 143, 90, 0.94)" : "rgba(255, 246, 227, 0.94)";
-  const r = 26;
-  c.beginPath();
-  c.moveTo(10 + r, 10);
-  c.arcTo(502, 10, 502, 86, r);
-  c.arcTo(502, 86, 10, 86, r);
-  c.arcTo(10, 86, 10, 10, r);
-  c.arcTo(10, 10, 502, 10, r);
-  c.closePath();
-  c.fill();
-  c.lineWidth = 5;
-  c.strokeStyle = teacher ? "#8d3f2e" : "#b5a997";
-  c.stroke();
-
-  c.fillStyle = teacher ? "#fff8ec" : "#6f6a63";
-  c.font = '600 44px ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif';
-  c.textAlign = "center";
-  c.textBaseline = "middle";
-  c.fillText(teacher ? `👩‍🏫 ${name}` : name, 256, 50, 470);
-
-  const tex = new CanvasTexture(cv);
-  tex.colorSpace = SRGBColorSpace;
-  const sprite = new Sprite(new SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
-  sprite.scale.set(1.5, 0.28, 1);
-  sprite.renderOrder = 8;
-  sprite.position.y = PERSON_HEIGHT + 0.3;
-  return sprite;
-}
-
 /** Clothes dealt from a name, so a student looks the same on every screen. */
 function colours(name: string): { shirt: string; pants: string; skin: string; hair: string } {
   let seed = 0;
@@ -92,14 +68,23 @@ function colours(name: string): { shirt: string; pants: string; skin: string; ha
   };
 }
 
+/** How many of the full models at once, and how close they have to be. */
+const FULL = 5, FULL_NEAR = 6.5, FULL_FAR = 9;
+/** Most people in a class that can be drawn (the protocol stops at twelve). */
+const MOST = 40;
+const DETAIL: Record<"low" | "medium" | "high", ClassDetail> = { low: { near: 4, dist: 6 }, medium: { near: 10, dist: 11 }, high: { near: MOST, dist: 40 } };
+
 interface View {
   peer: Peer;
-  /** The low-poly person: worn, or standing in until the robot lands. */
-  character: Character;
-  /** The rigged robot, once it has loaded, for classmates who chose one. */
+  /** Their place in the crowd. */
+  kid: Kid | null;
+  /** A model of their own: next to you, or when there is no crowd to be in. */
+  character: Character | null;
+  /** The rigged robot, only without a crowd. */
   robot: CharacterModel | null;
-  tag: Sprite;
+  tag: Tag | null;
   group: Group;
+  far: number;
   /** Where the server last said they were; the body eases towards it. */
   target: { x: number; z: number; facing: number };
 }
@@ -107,38 +92,58 @@ interface View {
 export class Classmates {
   readonly group = new Group();
   private readonly views = new Map<string, View>();
+  private readonly list: View[] = [];
+  private crowd: ClassCrowd | null = null;
+  private tags: NameTags | null = null;
+  private readonly blobs = new Blobs(MOST);
+  /** The sun draws shadows at all on this tier. */
+  shadows = true;
+  private detail: ClassDetail = { ...DETAIL.medium };
+
+  constructor() { this.group.add(this.blobs.mesh); }
+
+  /** What a quality tier can afford; `k` is the governor's share of it. */
+  setDetail(tier: "low" | "medium" | "high", k = 1): void {
+    const d = DETAIL[tier];
+    this.detail.near = Math.max(3, Math.round(d.near * k)); this.detail.dist = Math.max(DETAIL.low.dist, d.dist * k);
+  }
+
+  private looks(peer: Peer) {
+    const look = peer.look;
+    return look
+      ? { shirt: look.shirt, pants: look.pants, skin: look.skin, hair: look.hair, outfit: look.outfit as Outfit, kind: look.kind as string }
+      : { ...colours(peer.name), outfit: (peer.role === "teacher" ? "glasses" : "backpack") as Outfit };
+  }
 
   add(peer: Peer): void {
     if (this.views.has(peer.id)) return;
     const holder = new Group();
-    const look = peer.look;
-    const character = new Character(
-      look
-        ? { shirt: look.shirt, pants: look.pants, skin: look.skin, hair: look.hair, outfit: look.outfit as Outfit, kind: look.kind }
-        : { ...colours(peer.name), outfit: peer.role === "teacher" ? "glasses" : "backpack" },
-      PERSON_SCALE,
-      { stream: true },
-    );
-    const tag = nameTag(peer.name, peer.role === "teacher");
-    holder.add(character.group, tag);
     holder.position.set(peer.x, CURB, peer.z);
+    holder.rotation.y = 0;
     this.group.add(holder);
-    const view: View = {
-      peer,
-      character,
-      robot: null,
-      tag,
-      group: holder,
-      target: { x: peer.x, z: peer.z, facing: peer.facing },
-    };
-    this.views.set(peer.id, view);
+    if (!this.tags) { this.tags = new NameTags(MOST); this.group.add(this.tags.mesh); }
+    const view: View = { peer, kid: null, character: null, robot: null, tag: this.tags.add(peer.name, peer.role === "teacher"), group: holder, far: 0, target: { x: peer.x, z: peer.z, facing: peer.facing } };
+    this.views.set(peer.id, view); this.list.push(view);
+    if (rocketboxOK() && this.views.size <= MOST) this.join(view); else this.alone(view);
+  }
 
+  /** Into the crowd. */
+  private join(view: View): void {
+    if (!this.crowd) { this.crowd = new ClassCrowd(MOST, this.detail); this.group.add(this.crowd.group); }
+    const kid = (view.kid = this.crowd.add(this.looks(view.peer)));
+    kid.yaw = view.peer.facing; kid.x = view.peer.x; kid.y = CURB; kid.z = view.peer.z;
+  }
+
+  /** A body each, from the older ones. */
+  private alone(view: View): void {
+    view.character = new Character(this.looks(view.peer), PERSON_SCALE, { stream: true });
+    view.group.add(view.character.group);
     // The robot arrives late and may never arrive at all; the person it
     // replaces is already walking around, so nothing has to wait for it.
-    if (look?.kind === "robot") {
-      void CharacterModel.load(look.shirt)
+    if (view.peer.look?.kind === "robot") {
+      void CharacterModel.load(view.peer.look.shirt)
         .then((robot) => {
-          if (this.views.get(peer.id) !== view) return;
+          if (this.views.get(view.peer.id) !== view || !view.character) return;
           view.robot = robot;
           view.group.remove(view.character.group);
           view.group.add(robot.object);
@@ -154,10 +159,11 @@ export class Classmates {
     if (!view) return;
     this.group.remove(view.group);
     view.robot?.dispose();
-    view.character.dispose();
-    view.tag.material.map?.dispose();
-    view.tag.material.dispose();
-    this.views.delete(id);
+    view.character?.dispose();
+    if (view.kid) this.crowd?.remove(view.kid);
+    this.tags?.remove(view.tag);
+    this.views.delete(id); this.list.splice(this.list.indexOf(view), 1);
+    if (!this.list.length) { this.crowd?.dispose(); this.crowd = null; this.tags?.dispose(); this.tags = null; this.blobs.begin(0); this.blobs.end(); }
   }
 
   clear(): void {
@@ -188,32 +194,49 @@ export class Classmates {
     }
   }
 
-  update(dt: number, playerX: number, playerZ: number): void {
-    const ease = Math.min(1, SMOOTHING * dt);
-    for (const view of this.views.values()) {
-      const position = view.group.position;
+  update(dt: number, playerX: number, playerZ: number, camera: Camera): void {
+    if (!this.list.length) return;
+    // the files of the people could not be had after all: a body each, from the older ones
+    if (this.crowd && !rocketboxOK()) { for (const v of this.list) { v.kid = null; if (!v.character) this.alone(v); } this.crowd.dispose(); this.crowd = null; }
+    const ease = Math.min(1, SMOOTHING * dt), full = !rocketboxLite();
+    camera.updateMatrixWorld();
+    const e = camera.matrixWorld.elements;
+    this.blobs.begin(interiorUniforms.uDwNight.value);
+    let whole = 0;
+    if (full) for (const v of this.list) if (v.kid && v.character) whole++;
+    for (const view of this.list) {
+      const position = view.group.position, kid = view.kid, tag = view.tag;
       const dx = view.target.x - position.x;
       const dz = view.target.z - position.z;
-
-      // Dec 2026: their body is only loaded when told how far they are, and nobody told it:
-      // the class was a set of name tags in the air
-      const far = Math.hypot(position.x - playerX, position.z - playerZ);
-      view.character.stream(far);
-      if (far > SIM_RANGE) {
-        view.group.visible = false;
-        continue;
-      }
-      view.group.visible = true;
-      view.character.setShadow(far < 20);
+      const far = (view.far = Math.hypot(position.x - playerX, position.z - playerZ));
+      const inRange = far <= SIM_RANGE;
+      view.group.visible = inRange;
+      if (tag) tag.d = inRange ? Math.hypot(position.x - e[12], position.z - e[14]) : -1;
+      if (!inRange) { if (kid) kid.hidden = true; view.character?.stream(far); continue; }
 
       position.x += dx * ease;
       position.z += dz * ease;
       position.y = CURB;
+      if (tag) { tag.x = position.x; tag.y = CURB + PERSON_HEIGHT + 0.3; tag.z = position.z; }
 
       // The walk cycle is driven by how fast they are actually closing on the
       // target, so somebody standing still stands still and somebody running
       // across a junction runs.
-      const speed = Math.hypot(dx, dz) / Math.max(dt, 1e-4);
+      const speed = Math.hypot(dx, dz) / Math.max(dt, 1e-4), speed01 = Math.min(1, speed / WALK_CYCLE_SPEED);
+      if (kid) {
+        kid.x = position.x; kid.y = CURB; kid.z = position.z;
+        kid.yaw = turnTowards(kid.yaw, view.target.facing, dt);
+        kid.speed01 += (speed01 - kid.speed01) * (1 - Math.exp(-dt * 10)); kid.speed = speed;
+        // next to you: the model with a face that moves, where the tier has it
+        if (full && view.peer.look?.kind !== "robot") {
+          if (!view.character && far < FULL_NEAR && whole < FULL) {
+            whole++; view.character = new Character(this.looks(view.peer), PERSON_SCALE, { stream: true });
+            view.character.group.rotation.y = kid.yaw; view.group.add(view.character.group);
+          } else if (view.character && far > FULL_FAR) { view.group.remove(view.character.group); view.character.dispose(); view.character = null; whole--; }
+        }
+        kid.hidden = !!view.character?.ready;
+        if (!this.shadows && !kid.hidden && kid.rig) this.blobs.add(position.x, CURB + 0.035, position.z, 0.8, 0.8);
+      }
       if (view.robot) {
         // A classmate has no physics here — only where they were and where
         // they are going — so the state is read off that closing speed.
@@ -223,10 +246,15 @@ export class Classmates {
           view.target.facing,
           dt,
         );
-      } else {
-        view.character.update(dt, Math.min(1, speed / WALK_CYCLE_SPEED));
+      } else if (view.character) {
+        view.character.stream(far);
+        if (!view.character.setShadow(this.shadows && far < 20) && view.character.ready) this.blobs.add(position.x, CURB + 0.035, position.z, 0.8, 0.8);
+        view.character.update(dt, speed01);
         view.character.faceTowards(view.target.facing, dt);
       }
     }
+    this.crowd?.draw(dt, camera, this.shadows);
+    this.tags?.draw();
+    this.blobs.end();
   }
 }

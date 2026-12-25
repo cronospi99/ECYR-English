@@ -6,7 +6,7 @@ import { QUALITY } from "../core/quality";
 import { loadCarPack } from "../city/carpack";
 import { setFleetDetail } from "../city/fleet";
 import { setRealHumans } from "../city/humans";
-import { enableRocketbox } from "../people/rocketbox";
+import { enableRocketbox, setPersonWarmup } from "../people/rocketbox";
 import { setCityDetail } from "./textures";
 import { loadSurfaces, setSurfaceAnisotropy } from "../city/surfaces";
 import { DayNight } from "../city/daynight";
@@ -58,6 +58,7 @@ async function boot(): Promise<void> {
   const engine = new Engine(container!, quality);
   (window as unknown as Record<string, unknown>).__engine = engine;
   enableRocketbox(engine.renderer, quality === "low" ? "plain" : "full");
+  setPersonWarmup((root) => engine.precompileForGood(root));
   // A lost GPU context (iOS does this to background tabs): stop drawing until it is back;
   // three.js re-uploads every geometry and texture on the first frame after restoration.
   engine.canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); engine.stop(); }, false);

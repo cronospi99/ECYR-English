@@ -13,7 +13,7 @@
         "drawCalls": 2
       },
       "lod1": {
-        "triangles": 2435,
+        "triangles": 2493,
         "drawCalls": 2
       },
       "joints": 32,
@@ -56,15 +56,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 703080,
-      "liteBytes": 239824,
+      "bytes": 739352,
+      "liteBytes": 251688,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 137684,
+          "bytes": 169012,
           "gpu": 1398101
         },
         {
@@ -78,7 +78,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 73003,
+          "bytes": 73091,
           "gpu": 699051
         }
       ],
@@ -99,7 +99,7 @@
         "drawCalls": 2
       },
       "lod1": {
-        "triangles": 2436,
+        "triangles": 2494,
         "drawCalls": 2
       },
       "joints": 32,
@@ -142,15 +142,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 652848,
-      "liteBytes": 228580,
+      "bytes": 687984,
+      "liteBytes": 238380,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 139769,
+          "bytes": 170008,
           "gpu": 1398101
         },
         {
@@ -164,7 +164,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 72989,
+          "bytes": 72836,
           "gpu": 699051
         }
       ],
@@ -181,11 +181,11 @@
       "liteFile": "medical-female-01.lite.glb",
       "trianglesRaw": 8328,
       "lod0": {
-        "triangles": 7776,
+        "triangles": 7780,
         "drawCalls": 2
       },
       "lod1": {
-        "triangles": 2436,
+        "triangles": 2493,
         "drawCalls": 2
       },
       "joints": 32,
@@ -228,15 +228,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 683744,
-      "liteBytes": 228940,
+      "bytes": 716300,
+      "liteBytes": 240268,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 134082,
+          "bytes": 161142,
           "gpu": 1398101
         },
         {
@@ -250,7 +250,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 67776,
+          "bytes": 67790,
           "gpu": 699051
         }
       ],
@@ -267,11 +267,11 @@
       "liteFile": "police-male-01.lite.glb",
       "trianglesRaw": 8687,
       "lod0": {
-        "triangles": 7759,
+        "triangles": 7779,
         "drawCalls": 1
       },
       "lod1": {
-        "triangles": 2424,
+        "triangles": 2494,
         "drawCalls": 1
       },
       "joints": 32,
@@ -314,15 +314,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 832292,
-      "liteBytes": 268476,
+      "bytes": 836704,
+      "liteBytes": 268728,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 131819,
+          "bytes": 131467,
           "gpu": 1398101
         },
         {
@@ -336,7 +336,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 76333,
+          "bytes": 76332,
           "gpu": 699051
         }
       ],
@@ -353,11 +353,11 @@
       "liteFile": "female-adult-03.lite.glb",
       "trianglesRaw": 9208,
       "lod0": {
-        "triangles": 7788,
+        "triangles": 7780,
         "drawCalls": 2
       },
       "lod1": {
-        "triangles": 2439,
+        "triangles": 2494,
         "drawCalls": 2
       },
       "joints": 32,
@@ -400,15 +400,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 735100,
-      "liteBytes": 245804,
+      "bytes": 767880,
+      "liteBytes": 256244,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 142348,
+          "bytes": 172474,
           "gpu": 1398101
         },
         {
@@ -422,7 +422,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 72259,
+          "bytes": 72367,
           "gpu": 699051
         }
       ],
@@ -439,11 +439,11 @@
       "liteFile": "female-adult-05.lite.glb",
       "trianglesRaw": 8288,
       "lod0": {
-        "triangles": 7786,
+        "triangles": 7780,
         "drawCalls": 2
       },
       "lod1": {
-        "triangles": 2443,
+        "triangles": 2495,
         "drawCalls": 2
       },
       "joints": 32,
@@ -486,15 +486,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 689152,
-      "liteBytes": 236316,
+      "bytes": 718504,
+      "liteBytes": 242956,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 146739,
+          "bytes": 174225,
           "gpu": 1398101
         },
         {
@@ -508,7 +508,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 71255,
+          "bytes": 71120,
           "gpu": 699051
         }
       ],
@@ -525,11 +525,11 @@
       "liteFile": "female-adult-08.lite.glb",
       "trianglesRaw": 8276,
       "lod0": {
-        "triangles": 7782,
+        "triangles": 7780,
         "drawCalls": 2
       },
       "lod1": {
-        "triangles": 2435,
+        "triangles": 2494,
         "drawCalls": 2
       },
       "joints": 32,
@@ -572,15 +572,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 742168,
-      "liteBytes": 237280,
+      "bytes": 774572,
+      "liteBytes": 248184,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 137286,
+          "bytes": 164699,
           "gpu": 1398101
         },
         {
@@ -594,7 +594,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 75165,
+          "bytes": 75337,
           "gpu": 699051
         }
       ],
@@ -611,11 +611,11 @@
       "liteFile": "female-adult-11.lite.glb",
       "trianglesRaw": 8896,
       "lod0": {
-        "triangles": 7776,
+        "triangles": 7780,
         "drawCalls": 2
       },
       "lod1": {
-        "triangles": 2436,
+        "triangles": 2493,
         "drawCalls": 2
       },
       "joints": 32,
@@ -658,15 +658,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 725420,
-      "liteBytes": 241164,
+      "bytes": 754548,
+      "liteBytes": 247424,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 134872,
+          "bytes": 160407,
           "gpu": 1398101
         },
         {
@@ -680,7 +680,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 80977,
+          "bytes": 80787,
           "gpu": 699051
         }
       ],
@@ -697,11 +697,11 @@
       "liteFile": "female-adult-14.lite.glb",
       "trianglesRaw": 8724,
       "lod0": {
-        "triangles": 7784,
+        "triangles": 7780,
         "drawCalls": 2
       },
       "lod1": {
-        "triangles": 2438,
+        "triangles": 2494,
         "drawCalls": 2
       },
       "joints": 32,
@@ -744,15 +744,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 744544,
-      "liteBytes": 242136,
+      "bytes": 778980,
+      "liteBytes": 253524,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 141354,
+          "bytes": 172246,
           "gpu": 1398101
         },
         {
@@ -766,7 +766,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 71070,
+          "bytes": 70876,
           "gpu": 699051
         }
       ],
@@ -787,7 +787,7 @@
         "drawCalls": 2
       },
       "lod1": {
-        "triangles": 2431,
+        "triangles": 2493,
         "drawCalls": 2
       },
       "joints": 32,
@@ -830,15 +830,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 650632,
-      "liteBytes": 218612,
+      "bytes": 703944,
+      "liteBytes": 232096,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 136461,
+          "bytes": 183309,
           "gpu": 1398101
         },
         {
@@ -852,7 +852,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 62287,
+          "bytes": 62259,
           "gpu": 699051
         }
       ],
@@ -873,7 +873,7 @@
         "drawCalls": 2
       },
       "lod1": {
-        "triangles": 2436,
+        "triangles": 2494,
         "drawCalls": 2
       },
       "joints": 32,
@@ -916,15 +916,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 673168,
-      "liteBytes": 226284,
+      "bytes": 714524,
+      "liteBytes": 237128,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 142291,
+          "bytes": 178437,
           "gpu": 1398101
         },
         {
@@ -959,7 +959,7 @@
         "drawCalls": 2
       },
       "lod1": {
-        "triangles": 2433,
+        "triangles": 2493,
         "drawCalls": 2
       },
       "joints": 32,
@@ -1002,15 +1002,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 679904,
-      "liteBytes": 233328,
+      "bytes": 715216,
+      "liteBytes": 244088,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 138038,
+          "bytes": 167905,
           "gpu": 1398101
         },
         {
@@ -1024,7 +1024,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 76334,
+          "bytes": 76299,
           "gpu": 699051
         }
       ],
@@ -1045,7 +1045,7 @@
         "drawCalls": 1
       },
       "lod1": {
-        "triangles": 2423,
+        "triangles": 2493,
         "drawCalls": 1
       },
       "joints": 32,
@@ -1088,15 +1088,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 643484,
-      "liteBytes": 215176,
+      "bytes": 649588,
+      "liteBytes": 217676,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 111099,
+          "bytes": 111760,
           "gpu": 1398101
         },
         {
@@ -1110,7 +1110,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 70490,
+          "bytes": 70460,
           "gpu": 699051
         }
       ],
@@ -1131,7 +1131,7 @@
         "drawCalls": 1
       },
       "lod1": {
-        "triangles": 2424,
+        "triangles": 2493,
         "drawCalls": 1
       },
       "joints": 32,
@@ -1174,15 +1174,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 615004,
-      "liteBytes": 207304,
+      "bytes": 621948,
+      "liteBytes": 209024,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 105363,
+          "bytes": 106685,
           "gpu": 1398101
         },
         {
@@ -1196,7 +1196,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 66181,
+          "bytes": 66176,
           "gpu": 699051
         }
       ],
@@ -1217,7 +1217,7 @@
         "drawCalls": 1
       },
       "lod1": {
-        "triangles": 2424,
+        "triangles": 2493,
         "drawCalls": 1
       },
       "joints": 32,
@@ -1260,15 +1260,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 555520,
-      "liteBytes": 190996,
+      "bytes": 562848,
+      "liteBytes": 193152,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 85435,
+          "bytes": 87796,
           "gpu": 1398101
         },
         {
@@ -1282,7 +1282,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 62902,
+          "bytes": 62800,
           "gpu": 699051
         }
       ],
@@ -1303,7 +1303,7 @@
         "drawCalls": 1
       },
       "lod1": {
-        "triangles": 2425,
+        "triangles": 2493,
         "drawCalls": 1
       },
       "joints": 33,
@@ -1347,15 +1347,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 634856,
-      "liteBytes": 211048,
+      "bytes": 642332,
+      "liteBytes": 213956,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 107632,
+          "bytes": 109776,
           "gpu": 1398101
         },
         {
@@ -1369,7 +1369,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 58890,
+          "bytes": 58776,
           "gpu": 699051
         }
       ],
@@ -1390,7 +1390,7 @@
         "drawCalls": 1
       },
       "lod1": {
-        "triangles": 2425,
+        "triangles": 2494,
         "drawCalls": 1
       },
       "joints": 32,
@@ -1433,15 +1433,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 603628,
-      "liteBytes": 202300,
+      "bytes": 611480,
+      "liteBytes": 206376,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 103394,
+          "bytes": 105576,
           "gpu": 1398101
         },
         {
@@ -1455,7 +1455,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 55134,
+          "bytes": 55268,
           "gpu": 699051
         }
       ],
@@ -1476,7 +1476,7 @@
         "drawCalls": 1
       },
       "lod1": {
-        "triangles": 2424,
+        "triangles": 2494,
         "drawCalls": 1
       },
       "joints": 32,
@@ -1519,15 +1519,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 641040,
-      "liteBytes": 213956,
+      "bytes": 647700,
+      "liteBytes": 215996,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 99805,
+          "bytes": 101014,
           "gpu": 1398101
         },
         {
@@ -1541,7 +1541,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 49765,
+          "bytes": 49786,
           "gpu": 699051
         }
       ],
@@ -1558,11 +1558,11 @@
       "liteFile": "construction-male-01.lite.glb",
       "trianglesRaw": 10260,
       "lod0": {
-        "triangles": 7762,
+        "triangles": 7780,
         "drawCalls": 2
       },
       "lod1": {
-        "triangles": 2428,
+        "triangles": 2494,
         "drawCalls": 2
       },
       "joints": 32,
@@ -1605,15 +1605,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 1047932,
-      "liteBytes": 331780,
+      "bytes": 1079516,
+      "liteBytes": 339852,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 187261,
+          "bytes": 215657,
           "gpu": 1398101
         },
         {
@@ -1627,7 +1627,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 108425,
+          "bytes": 108471,
           "gpu": 699051
         }
       ],
@@ -1644,11 +1644,11 @@
       "liteFile": "fire-male-01.lite.glb",
       "trianglesRaw": 8551,
       "lod0": {
-        "triangles": 7759,
+        "triangles": 7779,
         "drawCalls": 1
       },
       "lod1": {
-        "triangles": 2425,
+        "triangles": 2493,
         "drawCalls": 1
       },
       "joints": 32,
@@ -1691,15 +1691,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 771240,
-      "liteBytes": 259980,
+      "bytes": 778624,
+      "liteBytes": 260268,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 125867,
+          "bytes": 126973,
           "gpu": 1398101
         },
         {
@@ -1713,7 +1713,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 68272,
+          "bytes": 68362,
           "gpu": 699051
         }
       ],
@@ -1734,7 +1734,7 @@
         "drawCalls": 2
       },
       "lod1": {
-        "triangles": 2435,
+        "triangles": 2493,
         "drawCalls": 2
       },
       "joints": 32,
@@ -1777,15 +1777,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 645940,
-      "liteBytes": 230240,
+      "bytes": 681224,
+      "liteBytes": 237940,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 135640,
+          "bytes": 165781,
           "gpu": 1398101
         },
         {
@@ -1799,7 +1799,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 70370,
+          "bytes": 70565,
           "gpu": 699051
         }
       ],
@@ -1816,11 +1816,11 @@
       "liteFile": "business-female-01.lite.glb",
       "trianglesRaw": 8966,
       "lod0": {
-        "triangles": 7778,
+        "triangles": 7780,
         "drawCalls": 2
       },
       "lod1": {
-        "triangles": 2437,
+        "triangles": 2494,
         "drawCalls": 2
       },
       "joints": 32,
@@ -1863,15 +1863,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 717140,
-      "liteBytes": 239888,
+      "bytes": 746028,
+      "liteBytes": 250056,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 132251,
+          "bytes": 157995,
           "gpu": 1398101
         },
         {
@@ -1885,7 +1885,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 77766,
+          "bytes": 77642,
           "gpu": 699051
         }
       ],
@@ -1906,7 +1906,7 @@
         "drawCalls": 2
       },
       "lod1": {
-        "triangles": 2430,
+        "triangles": 2493,
         "drawCalls": 2
       },
       "joints": 32,
@@ -1949,15 +1949,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 623044,
-      "liteBytes": 217820,
+      "bytes": 651404,
+      "liteBytes": 225772,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 118709,
+          "bytes": 141694,
           "gpu": 1398101
         },
         {
@@ -1971,7 +1971,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 57934,
+          "bytes": 57779,
           "gpu": 699051
         }
       ],
@@ -1992,7 +1992,7 @@
         "drawCalls": 1
       },
       "lod1": {
-        "triangles": 2425,
+        "triangles": 2494,
         "drawCalls": 1
       },
       "joints": 32,
@@ -2035,15 +2035,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 651384,
-      "liteBytes": 214552,
+      "bytes": 659788,
+      "liteBytes": 216940,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 108515,
+          "bytes": 110618,
           "gpu": 1398101
         },
         {
@@ -2057,7 +2057,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 79940,
+          "bytes": 79751,
           "gpu": 699051
         }
       ],
@@ -2078,7 +2078,7 @@
         "drawCalls": 1
       },
       "lod1": {
-        "triangles": 2423,
+        "triangles": 2493,
         "drawCalls": 1
       },
       "joints": 33,
@@ -2122,15 +2122,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 558792,
-      "liteBytes": 185884,
+      "bytes": 566528,
+      "liteBytes": 187820,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 83321,
+          "bytes": 85056,
           "gpu": 1398101
         },
         {
@@ -2144,7 +2144,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 54942,
+          "bytes": 55052,
           "gpu": 699051
         }
       ],
@@ -2165,7 +2165,7 @@
         "drawCalls": 2
       },
       "lod1": {
-        "triangles": 2436,
+        "triangles": 2494,
         "drawCalls": 2
       },
       "joints": 32,
@@ -2208,15 +2208,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 689108,
-      "liteBytes": 231236,
+      "bytes": 721988,
+      "liteBytes": 241232,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 143428,
+          "bytes": 171049,
           "gpu": 1398101
         },
         {
@@ -2230,7 +2230,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 64396,
+          "bytes": 64300,
           "gpu": 699051
         }
       ],
@@ -2251,7 +2251,7 @@
         "drawCalls": 1
       },
       "lod1": {
-        "triangles": 2425,
+        "triangles": 2493,
         "drawCalls": 1
       },
       "joints": 32,
@@ -2294,15 +2294,15 @@
         "smile",
         "surprise"
       ],
-      "bytes": 628268,
-      "liteBytes": 207260,
+      "bytes": 635808,
+      "liteBytes": 209592,
       "withinBudget": true,
       "textures": [
         {
           "role": "color",
           "w": 1024,
           "h": 1024,
-          "bytes": 104244,
+          "bytes": 106272,
           "gpu": 1398101
         },
         {
@@ -2316,7 +2316,7 @@
           "role": "orm",
           "w": 1024,
           "h": 1024,
-          "bytes": 70562,
+          "bytes": 70567,
           "gpu": 699051
         }
       ],
@@ -2331,7 +2331,7 @@
     "license": "MIT",
     "generatedBy": "scripts/rocketbox/convert.mjs"
   },
-  "generatedAt": "2026-12-16T23:51:21.963Z",
+  "generatedAt": "2026-12-25T02:06:07.960Z",
   "animations": {
     "file": "animations.glb",
     "bytes": 1485204,

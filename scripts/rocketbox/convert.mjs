@@ -7,7 +7,8 @@
  * Por personaje (FBX facial de Rocketbox):
  *   FBX → glTF (FBX2glTF) → limpieza (atributos, 175 morphs → parpadeo/sonrisa/sorpresa, poda de huesos
  *   de dedos y cara, ≤ 4 influencias) → atlas 1024 (color RGBA, normal, ORM) → 2 primitivas (opaca + alfa)
- *   → LOD0 ≤ 8000 triángulos y LOD1 ≤ 2500 (meshoptimizer) → KTX2 (ETC1S color/ORM, UASTC normal, mipmaps)
+ *   → LOD0 ≤ 8000 triángulos (la cabeza no se toca) y LOD1 ≤ 2500 con cupo propio para la cara (lib/simplify.mjs)
+ *   → KTX2 (ETC1S color/ORM, UASTC normal, mipmaps)
  *   → EXT_meshopt_compression con cuantización.
  * Salida en public/models/rocketbox/:
  *   <id>.glb        LOD0 + LOD1 con atlas 1024 (≤ 1,5 MB)
@@ -15,6 +16,7 @@
  *   animations.glb  clips compartidos f_* / m_* (mismo esqueleto)
  *   manifest.json   métricas (triángulos, draw calls, pesos, memoria de texturas) y metadatos de clips
  *   LICENSE.md      licencia MIT de Microsoft Rocketbox
+ * ROCKETBOX_OUT=<carpeta> escribe ahí en vez de en public/ (para comparar antes de instalar).
  * Las fuentes se descargan (solo las carpetas necesarias) en .cache/rocketbox/ (ignorado por git).
  */
 import { execFileSync } from 'node:child_process';
@@ -23,15 +25,16 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Document, NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS, EXTMeshoptCompression, KHRTextureBasisu } from '@gltf-transform/extensions';
-import { cloneDocument, dedup, joinPrimitives, meshopt, prune, resample, simplifyPrimitive, weld } from '@gltf-transform/functions';
+import { cloneDocument, dedup, meshopt, prune, resample, weld } from '@gltf-transform/functions';
 import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import sharp from 'sharp';
 import { encodeToKTX2 } from 'ktx2-encoder';
-import { ALPHA_PARTS, CHARACTERS, CLIPS, ROCKETBOX_COMMIT, ROCKETBOX_REPO } from './characters.mjs';
+import { ALPHA_PARTS, CHARACTERS, CLIPS, HAIR_CUTOFF, ROCKETBOX_COMMIT, ROCKETBOX_REPO } from './characters.mjs';
 import { fetchRocketbox, isLfsPointer } from './lib/fetch.mjs';
 import { blendshapeChannels } from './lib/fbx-blendshapes.mjs';
-import { buildAtlas, halve } from './lib/atlas.mjs';
-import { deepClonePrimitive, pruneSkeleton, reduceMorphs, remapUVs, stripAttributes, triangles } from './lib/mesh.mjs';
+import { buildAtlas } from './lib/atlas.mjs';
+import { deepClonePrimitive, joinKeepingMorphs, pruneSkeleton, reduceMorphs, remapUVs, stripAttributes, triangles } from './lib/mesh.mjs';
+import { lod0, lod1 as makeLod1 } from './lib/simplify.mjs';
 import { appendClip } from './lib/anims.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -39,10 +42,11 @@ const ROOT = resolve(HERE, '../..');
 const CACHE = join(ROOT, '.cache/rocketbox');
 const SRC = process.env.ROCKETBOX_SRC ? resolve(process.env.ROCKETBOX_SRC) : join(CACHE, 'src'); // ROCKETBOX_SRC: clon ya descargado
 const TMP = join(CACHE, 'tmp');
-const OUT = join(ROOT, 'public/models/rocketbox');
+const PUBLIC = join(ROOT, 'public/models/rocketbox');
+const OUT = process.env.ROCKETBOX_OUT ? resolve(process.env.ROCKETBOX_OUT) : PUBLIC;
 const FBX2GLTF = join(HERE, 'node_modules/fbx2gltf/bin', process.platform === 'win32' ? 'Windows_NT/FBX2glTF.exe' : `${process.platform === 'darwin' ? 'Darwin' : 'Linux'}/FBX2glTF`);
 
-const LOD0_MAX = 8000, LOD1_MAX = 2500, BUDGET = 1.5 * 1024 * 1024;
+const LOD0_MAX = 8000, LOD0_TARGET = 7780, LOD1_MAX = 2500, LOD1_TARGET = 2495, BUDGET = 1.5 * 1024 * 1024;
 
 await MeshoptEncoder.ready;
 await MeshoptDecoder.ready;
@@ -114,7 +118,8 @@ async function compressAndWrite(doc, file) {
 }
 
 // ───────────────────────── 3. personajes ─────────────────────────
-const manifest = existsSync(join(OUT, 'manifest.json')) ? JSON.parse(readFileSync(join(OUT, 'manifest.json'), 'utf8')) : { characters: {} };
+const known = [OUT, PUBLIC].map((d) => join(d, 'manifest.json')).find(existsSync);
+const manifest = known ? JSON.parse(readFileSync(known, 'utf8')) : { characters: {} };
 manifest.source = { repo: ROCKETBOX_REPO, commit, license: 'MIT', generatedBy: 'scripts/rocketbox/convert.mjs' };
 const keepJointsByGender = { f: new Set(), m: new Set() };
 const hipsByGender = { f: [], m: [] };
@@ -151,7 +156,11 @@ for (const c of chars) {
   const partOf = (p) => (p.getMaterial()?.getName() ?? '').replace(/^[a-z]+\d+_(?:[A-Z]_)?/, '');
   const prefix = (prims[0].getMaterial()?.getName() ?? '').split('_')[0];
   const parts = prims.map(partOf);
-  const atlas = await buildAtlas(join(dir, 'Textures'), prefix, parts);
+  const uvs = Object.fromEntries(prims.map((p, i) => {
+    const uv = p.getAttribute('TEXCOORD_0').getArray(), ix = p.getIndices().getArray();
+    return [parts[i], Float32Array.from({ length: ix.length * 2 }, (_, k) => uv[ix[k >> 1] * 2 + (k & 1)])];
+  }));
+  const atlas = await buildAtlas(join(dir, 'Textures'), prefix, parts, uvs, { mesh: c.alphaMesh });
   const mkTex = (png, role, nm) => doc.createTexture(nm).setImage(png).setMimeType('image/png').setExtras({ role });
   const texColor = mkTex(atlas.color, 'color', `${c.id}_color`);
   const texNormal = mkTex(atlas.normal, 'normal', `${c.id}_normal`);
@@ -160,36 +169,28 @@ for (const c of chars) {
     .setMetallicRoughnessTexture(texOrm).setMetallicFactor(1).setRoughnessFactor(1)
     .setExtras({ clothMask: 'metallicRoughnessTexture.r' });
   const matAlpha = doc.createMaterial(`${c.id}_hair`).setBaseColorTexture(texColor).setNormalTexture(texNormal)
-    .setMetallicFactor(0).setRoughnessFactor(0.7).setAlphaMode('MASK').setAlphaCutoff(0.42).setDoubleSided(true);
+    .setMetallicFactor(0).setRoughnessFactor(0.7).setAlphaMode('MASK').setAlphaCutoff(HAIR_CUTOFF).setDoubleSided(true);
   const opaque = prims.filter((p, i) => !ALPHA_PARTS.has(parts[i]));
   const alpha = prims.filter((p, i) => ALPHA_PARTS.has(parts[i]));
   prims.forEach((p, i) => {
     remapUVs(doc, p, atlas.regions[parts[i]]);
     p.setMaterial(ALPHA_PARTS.has(parts[i]) ? matAlpha : matSkin);
   });
-  const joined = [joinPrimitives(opaque), ...(alpha.length > 1 ? [joinPrimitives(alpha)] : alpha)];
+  const joined = [joinKeepingMorphs(doc, opaque), ...(alpha.length > 1 ? [joinKeepingMorphs(doc, alpha)] : alpha)];
   for (const p of prims) mesh.removePrimitive(p);
   for (const p of joined) mesh.addPrimitive(p);
   for (const m of root.listMaterials()) if (m !== matSkin && m !== matAlpha) m.dispose();
   await doc.transform(weld(), prune({ keepAttributes: true, keepExtras: true }));
 
-  // LOD0 (≤ 8000) y LOD1 (≤ 2500)
+  // LOD0 (≤ 8000) y LOD1 (≤ 2500), los dos a partir de la malla original
   const [op0, al0] = mesh.listPrimitives();
   const rawTris = triangles(mesh.listPrimitives());
-  const fit = (prim, target) => {
-    const n = triangles([prim]);
-    if (n <= target) return;
-    simplifyPrimitive(prim, { simplifier: MeshoptSimplifier, ratio: (target / n) * 0.97, error: 0.02, lockBorder: false });
-  };
-  fit(op0, (c.lod0 ?? LOD0_MAX) - (al0 ? triangles([al0]) : 0));
   const lod1 = doc.createMesh(`${c.id}_LOD1`);
-  const op1 = deepClonePrimitive(doc, op0);
+  const op1 = deepClonePrimitive(doc, op0), al1 = al0 ? deepClonePrimitive(doc, al0) : null;
   lod1.addPrimitive(op1);
-  const al1 = al0 ? deepClonePrimitive(doc, al0) : null;
   if (al1) lod1.addPrimitive(al1);
-  const al1Target = al1 ? Math.min(triangles([al1]), 380) : 0;
-  if (al1) fit(al1, al1Target);
-  fit(op1, LOD1_MAX - (al1 ? triangles([al1]) : 0));
+  makeLod1(doc, op1, al1, LOD1_TARGET, c.lod1Head);
+  lod0(doc, op0, (c.lod0 ?? LOD0_TARGET) - (al0 ? triangles([al0]) : 0));
   mesh.setName(`${c.id}_LOD0`);
   meshNode.setName(`${c.id}_LOD0`);
   const lod1Node = doc.createNode(`${c.id}_LOD1`).setMesh(lod1).setSkin(skin);
@@ -205,7 +206,7 @@ for (const c of chars) {
   const lite = cloneDocument(doc);
   const liteRoot = lite.getRoot();
   for (const n of liteRoot.listNodes()) if (n.getName() === `${c.id}_LOD0`) { n.getMesh()?.dispose(); n.dispose(); }
-  for (const t of liteRoot.listTextures()) t.setImage(await halve(t.getImage()));
+  for (const t of liteRoot.listTextures()) t.setImage(atlas.lite[t.getExtras().role]);
 
   const texMem = await encodeTextures(doc);
   const bytes = await compressAndWrite(doc, join(OUT, `${c.id}.glb`));
@@ -260,9 +261,11 @@ writeFileSync(join(OUT, 'LICENSE.md'), `# Microsoft Rocketbox\n\nLos personajes 
 manifest.generatedAt = new Date().toISOString();
 writeFileSync(join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
 // transcodificador Basis para KTX2Loader (sin CDN)
-const basisDir = join(ROOT, 'public/vendor/basis');
-mkdirSync(basisDir, { recursive: true });
-for (const f of ['basis_transcoder.js', 'basis_transcoder.wasm']) copyFileSync(join(ROOT, 'node_modules/three/examples/jsm/libs/basis', f), join(basisDir, f));
-if (!existsSync(join(basisDir, 'LICENSE.txt'))) writeFileSync(join(basisDir, 'LICENSE.txt'), 'Basis Universal transcoder (Binomial LLC), Apache License 2.0 — copiado de three/examples/jsm/libs/basis.\nhttps://github.com/BinomialLLC/basis_universal/blob/master/LICENSE\n');
+if (OUT === PUBLIC) {
+  const basisDir = join(ROOT, 'public/vendor/basis');
+  mkdirSync(basisDir, { recursive: true });
+  for (const f of ['basis_transcoder.js', 'basis_transcoder.wasm']) copyFileSync(join(ROOT, 'node_modules/three/examples/jsm/libs/basis', f), join(basisDir, f));
+  if (!existsSync(join(basisDir, 'LICENSE.txt'))) writeFileSync(join(basisDir, 'LICENSE.txt'), 'Basis Universal transcoder (Binomial LLC), Apache License 2.0 — copiado de three/examples/jsm/libs/basis.\nhttps://github.com/BinomialLLC/basis_universal/blob/master/LICENSE\n');
+}
 rmSync(TMP, { recursive: true, force: true });
 console.log('\n✓ listo:', OUT);

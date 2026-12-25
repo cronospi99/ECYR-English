@@ -30,7 +30,7 @@ const FAR = { low: [22, 46], medium: [32, 64], high: [60, 110] } as const;
 /** How far each light model may stray from the real one, as a share of its size: always about a pixel. */
 const STRAY = [0.012, 0.03];
 let detail: keyof typeof FAR = 'medium';
-/** Before the city is built. */
+/** Any time (the city looks it up as it goes). */
 export function setTownDetail(d: keyof typeof FAR): void { detail = d; }
 
 /** A thing ready to be put in the city: every vertex once, and two ways of joining them. */
@@ -258,11 +258,12 @@ export class Town {
   }
 
   /** Before each frame, with the camera already in its place: the blocks further off go light. */
-  update(eye: THREE.Vector3): void {
-    const F = FAR[detail];
+  /** `reach`: the governor's share of the distances. Never nearer than 25 m: closer the change would show. */
+  update(eye: THREE.Vector3, reach = 1): void {
+    const f0 = Math.max(17.5, FAR[detail][0] * reach), f1 = Math.max(f0 + 8, FAR[detail][1] * reach);
     for (let i = 0; i < this.cells.length; i++) {
       const g = this.cells[i].geometry, d = g.boundingBox!.distanceToPoint(eye), was = this.level[i], s = this.starts[i];
-      const now = d > F[1] - (was === 2 ? 2 : 0) ? 2 : d > F[0] - (was >= 1 ? 2 : 0) ? 1 : 0;
+      const now = d > f1 - (was === 2 ? 2 : 0) ? 2 : d > f0 - (was >= 1 ? 0.5 : 0) ? 1 : 0;
       if (now === was) continue;
       this.level[i] = now;
       g.setDrawRange(s[now], s[now + 1] - s[now]);

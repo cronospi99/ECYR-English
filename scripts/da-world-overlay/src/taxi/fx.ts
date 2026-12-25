@@ -61,7 +61,7 @@ export class ArcadeFx {
     cone.translate(0, 0.5, 0); // base at the pipe (y = 0), tip at y = 1
     cone.rotateX(-Math.PI / 2); // tip towards -z (behind the cab)
     this.flameMat = new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, forceSinglePass: true,
       uniforms: graded({ uTime: { value: 0 }, uLevel: { value: 0 } }),
       vertexShader: /* glsl */ `
         uniform float uTime; uniform float uLevel;

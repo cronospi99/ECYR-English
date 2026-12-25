@@ -4,7 +4,7 @@
  * (los FBX y texturas se sirven por Git LFS; sin él llegarían solo los punteros).
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, mkdirSync, openSync, readdirSync, readSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const git = (cwd, ...args) => execFileSync('git', args, { cwd, stdio: ['ignore', 'pipe', 'inherit'], env: { ...process.env, GIT_LFS_SKIP_SMUDGE: '1' } }).toString().trim();
@@ -15,8 +15,15 @@ function hasLfs() {
 
 /** ¿Es un puntero de Git LFS en vez del archivo real? */
 export function isLfsPointer(file) {
-  const head = readFileSync(file).subarray(0, 64).toString('latin1');
-  return head.startsWith('version https://git-lfs.github.com/spec/');
+  const fd = openSync(file, 'r'), head = Buffer.alloc(64);
+  try { readSync(fd, head, 0, 64, 0); } finally { closeSync(fd); }
+  return head.toString('latin1').startsWith('version https://git-lfs.github.com/spec/');
+}
+
+/** Archivos que hay ya en disco para una de las rutas pedidas (carpeta terminada en "/" o archivo). */
+function filesOf(p) {
+  if (!existsSync(p)) return [];
+  return statSync(p).isDirectory() ? readdirSync(p, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => join(e.parentPath ?? e.path, e.name)) : [p];
 }
 
 export function fetchRocketbox({ dir, repo, commit, paths }) {
@@ -37,6 +44,9 @@ export function fetchRocketbox({ dir, repo, commit, paths }) {
   } else {
     git(dir, 'read-tree', '-mu', 'HEAD');
   }
+  // solo si de verdad han llegado punteros: en un clon parcial `git lfs pull` pide el tamaño de TODOS los archivos
+  // del repo y acaba descargándolo entero (decenas de GB)
+  if (!paths.some((p) => filesOf(join(dir, p)).some(isLfsPointer))) return git(dir, 'rev-parse', 'HEAD');
   if (hasLfs()) {
     try {
       execFileSync('git', ['lfs', 'pull', '--include', paths.join(','), '--exclude', ''], { cwd: dir, stdio: 'inherit' });

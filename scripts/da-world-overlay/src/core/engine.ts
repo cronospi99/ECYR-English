@@ -103,11 +103,69 @@ export class Engine {
   precompile(root: THREE.Object3D = this.scene): Promise<unknown> {
     const r = this.renderer, before = r.getRenderTarget();
     r.setRenderTarget(this.post.target);
-    let done: Promise<unknown> = Promise.resolve();
-    try { done = r.compileAsync(root, this.camera, this.scene).catch(() => {}); } catch { /* the first frame will do it */ }
+    let left = new Set<THREE.Material>();
+    try { left = r.compile(root, this.camera, this.scene) as unknown as Set<THREE.Material>; } catch { /* the first frame will do it */ }
+    if (r.shadowMap.enabled) this.compileShadows(root, left);
     r.setRenderTarget(before);
-    return done;
+    // the same wait as three's `compileAsync`, which throws if a material is let go meanwhile (a
+    // passenger who leaves, a lost context): here that one simply stops counting
+    return new Promise((done) => {
+      const look = (): void => {
+        left.forEach((m) => { const p = (r.properties.get(m) as { currentProgram?: { isReady(): boolean } }).currentProgram; if (!p || p.isReady()) left.delete(m); });
+        if (left.size) setTimeout(look, 10); else done(undefined);
+      };
+      setTimeout(look, 0);
+    });
   }
+
+  /**
+   * The same for what they cast on the sun's map, which `compile` knows nothing about: somebody with
+   * a face that moves is a program of its own there too. Each caster wears for a moment the material
+   * the shadow pass would give it (three's `getDepthMaterial`), one of each kind, and gets its own back.
+   */
+  private compileShadows(root: THREE.Object3D, left: Set<THREE.Material>): void {
+    const r = this.renderer, kinds = new Set<string>(), worn: [THREE.Mesh, THREE.Material | THREE.Material[]][] = [];
+    const side = { [THREE.FrontSide]: THREE.BackSide, [THREE.BackSide]: THREE.FrontSide, [THREE.DoubleSide]: THREE.DoubleSide } as Record<number, THREE.Side>;
+    root.traverse((o) => {
+      const mesh = o as THREE.Mesh & { isSkinnedMesh?: boolean; isInstancedMesh?: boolean; isBatchedMesh?: boolean; instanceColor?: unknown };
+      if (!mesh.isMesh || !mesh.castShadow || Array.isArray(mesh.material)) return;
+      const m = mesh.material as THREE.MeshStandardMaterial, own = mesh.customDepthMaterial as THREE.MeshDepthMaterial | undefined, s = m.shadowSide ?? side[m.side];
+      const kind = [own?.uuid ?? '', s, !!m.map, m.alphaTest > 0, mesh.isSkinnedMesh, mesh.isInstancedMesh, mesh.isBatchedMesh, !!mesh.instanceColor, Object.keys(mesh.geometry.morphAttributes).join(), mesh.geometry.morphAttributes.position?.length ?? 0, mesh.geometry.hasAttribute('normal'), mesh.geometry.hasAttribute('uv1')].join();
+      if (kinds.has(kind)) return;
+      kinds.add(kind);
+      const d = own ?? this.shades.get(kind) ?? new THREE.MeshDepthMaterial();
+      d.side = s; d.map = m.map; d.alphaTest = m.alphaTest;
+      if (!own) this.shades.set(kind, d); // (kept: its program goes with it)
+      worn.push([mesh, m]); mesh.material = d;
+    });
+    if (!worn.length) return;
+    r.setRenderTarget((this.blank ??= new THREE.WebGLRenderTarget(1, 1)));
+    // only the casters: everything else already has its programs, for another target; and with no
+    // fog, as the shadow pass goes (it is part of what tells two programs apart)
+    const fog = this.scene.fog; this.scene.fog = null;
+    try { for (const [mesh] of worn) { const kids = mesh.children; mesh.children = []; try { (r.compile(mesh, this.camera, this.scene) as unknown as Set<THREE.Material>).forEach((m) => left.add(m)); } finally { mesh.children = kids; } } } catch { /* the first frame will do it */ }
+    this.scene.fog = fog;
+    for (const [mesh, m] of worn) mesh.material = m;
+  }
+  private readonly shades = new Map<string, THREE.MeshDepthMaterial>();
+  private blank: THREE.WebGLRenderTarget | null = null;
+
+  /**
+   * The same for somebody who may be gone before the next of their kind arrives (Dec 2026): three.js
+   * throws a program away with the last material that used it, and it would be built again later, in
+   * the middle of the game. Those of `root` stay for good; they are a handful, and shared.
+   */
+  async precompileForGood(root: THREE.Object3D = this.scene): Promise<void> {
+    await this.precompile(root);
+    root.traverse((o) => {
+      const m = (o as THREE.Mesh).material;
+      for (const x of m ? [m].flat() : []) {
+        const own = (this.renderer.properties.get(x) as { programs?: Map<string, { usedTimes: number }> }).programs;
+        own?.forEach((p) => { if (!this.held.has(p)) { this.held.add(p); p.usedTimes++; } });
+      }
+    });
+  }
+  private readonly held = new WeakSet<object>();
 
   /** The graphics settings in force. */
   get quality(): QualityTier {
