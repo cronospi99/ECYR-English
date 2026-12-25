@@ -263,8 +263,9 @@ function useLabelsClear(frame: RefObject<HTMLDivElement | null>, z: number) {
     const labels = [...f.querySelectorAll<HTMLElement>('[data-wii-label]')];
     labels.forEach((l) => { l.style.transform = ''; });
     const box = f.getBoundingClientRect();
-    const zoomed = z > 1.01, out = (r: DOMRect) => { const x = (r.left + r.right) / 2, y = (r.top + r.bottom) / 2; return x < box.left || x > box.right || y < box.top || y > box.bottom; };
-    const avoid = [...(f.closest('[data-wii-area]') ?? f).querySelectorAll<HTMLElement>('[data-wii-avoid]'), ...(zoomed ? f.closest('.wp')?.querySelectorAll<HTMLElement>(HUD) ?? [] : [])].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 2);
+    // enlarged, or looking at the answer: the pieces of the screen may stand over the room
+    const zoomed = z > 1.01 || !!f.closest('.wp-done'), out = (r: DOMRect) => { const x = (r.left + r.right) / 2, y = (r.top + r.bottom) / 2; return x < box.left || x > box.right || y < box.top || y > box.bottom; };
+    const avoid = [...(f.closest('[data-wii-area]') ?? f).querySelectorAll<HTMLElement>('[data-wii-avoid]'), ...(f.closest('.wp')?.querySelectorAll<HTMLElement>(zoomed ? HUD : '.wp-count') ?? [])].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 2);
     for (const l of labels) l.style.visibility = zoomed && out(l.getBoundingClientRect()) ? 'hidden' : '';
     if (!avoid.length) return;
     const pad = 3;

@@ -35,15 +35,15 @@ export function Layout({ item, title, round, onQuit, note, tray, side, scene, pe
       const A = a.getBoundingClientRect(), S = b.getBoundingClientRect();
       if (A.width < 40 || S.width < 40 || S.height < 40) return;
       const w = Math.floor(Math.min(S.width, S.height * ASPECT)), h = Math.floor(w / ASPECT), spare = S.height - h;
-      const tall = getComputedStyle(b).getPropertyValue('--tall').trim() === '1', strip = tall && A.width < 700 && spare >= STRIP;
+      const tall = getComputedStyle(b).getPropertyValue('--tall').trim() === '1', up = Number(getComputedStyle(b).getPropertyValue('--up')) || 0, strip = tall && A.width < 700 && spare >= STRIP;
       const x = Math.round(S.left - A.left + (S.width - w) / 2), y = Math.round(S.top - A.top + (tall ? Math.min(people ? 26 : Infinity, Math.max(0, spare - (strip ? STRIP : 0)) / 2) : spare / 2));
       const top = Math.round(S.top - A.top), beside = tall && A.width >= 700;
       const deck = tall && !people ? S.bottom - A.top + 24 : A.height;
       const n: Spots = {
         room: { x, y, w, h }, h: Math.ceil(deck),
         // upright: in the strip under the room, or beside the trail when that row is wide; a small phone has no free spot
-        cam: strip ? { top: y + h + 8, right: 10 } : beside ? { top: top - 50, right: 18 } : tall ? null : { top, right: 'max(16px, env(safe-area-inset-right))' },
-        tip: strip ? { top: y + h + 14, left: 10 } : beside ? { top: top - 44, left: 18 } : tall ? null : { top: top + 56, right: 'max(16px, env(safe-area-inset-right))' },
+        cam: strip ? { top: y + h + 8, right: 10 } : beside ? { top: top - 50, right: 18 } : tall ? null : { top: top - up, right: 'max(16px, env(safe-area-inset-right))' },
+        tip: strip ? { top: y + h + 14, left: 10 } : beside ? { top: top - 44, left: 18 } : tall ? null : { top: top + 56 - up, right: 'max(16px, env(safe-area-inset-right))' },
         turn: strip && A.width < 600,
       };
       // only a real change renders, so a resize can never feed itself

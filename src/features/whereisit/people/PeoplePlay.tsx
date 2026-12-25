@@ -126,17 +126,18 @@ export function PeoplePlay({ plan, round, title, hush, onLoad, onSeen, onFail, o
 
   const sides = !!item && /(to|on) the (left|right)\b/.test([item.text, ...item.options.map((o) => o.text)].join(' '));
   const wrong = item?.kind === 'where' && done && chosen !== null && chosen !== item.answer ? item.options[chosen] : null;
+  const wordy = (wrong?.text.length ?? 0) + (feedback?.msg.length ?? 0) + (feedback?.tip?.length ?? 0) > 150;
   const side = done && item ? (
     <>
-      {wrong && <ToyButton disabled className="wp-opt bad" icon={<span className="n" aria-hidden>{'ABCD'[chosen!]}</span>}>{wrong.text}</ToyButton>}
-      <ResultNote className="col" testId="wii-feedback" ok={feedback.ok} message={feedback.msg} tip={feedback.tip} />
+      {wrong && <ToyButton disabled className={cn('wp-opt bad', wordy && 'longs')} icon={<span className="n" aria-hidden>{'ABCD'[chosen!]}</span>}>{wrong.text}</ToyButton>}
+      <ResultNote className={cn('col', wordy && 'longs')} testId="wii-feedback" ok={feedback.ok} message={feedback.msg} tip={feedback.tip} />
       <div className="wp-row">
         <button type="button" className="ty-btn ty-ear" data-testid="wii-listen-answer" aria-label={t('Listen to the answer', 'Escuchar la respuesta')} title={t('Listen to the answer', 'Escuchar la respuesta')} onClick={() => say(item.full)}><span className="ty-face"><Volume2 size={26} strokeWidth={2.75} aria-hidden /></span></button>
         <NextButton key={index} last={index + 1 >= round.items.length} onNext={onNext} />
       </div>
     </>
   ) : item?.kind === 'where' ? (
-    <div className="wp-opts" role="group" aria-label={t('Options', 'Opciones')}>
+    <div className={cn('wp-opts', item.options.reduce((n, o) => n + o.text.length, 0) > 220 && 'longs')} role="group" aria-label={t('Options', 'Opciones')}>
       {item.options.map((o, i) => (
         <ToyButton key={`${item.id}-${i}`} testId={`wii-opt-${i}`} disabled={!live} onClick={() => choose(i)} className="wp-opt" data={{ correct: i === item.answer ? '1' : '0' }} icon={<span className="n" aria-hidden>{'ABCD'[i]}</span>}>{o.text}</ToyButton>
       ))}
@@ -148,8 +149,8 @@ export function PeoplePlay({ plan, round, title, hush, onLoad, onSeen, onFail, o
   return (
     <Layout people item={item?.id ?? 'loading'} title={title} round={round} onQuit={onQuit} done={done} side={side}
       note={(
-        <SayCard key={live ? item.id : 'wait'} className={noteSize(text)} disabled={!live} onListen={() => item && say(item.text)} listenTestId="wii-listen"
-          text={<span data-testid="wii-question" data-kind={item?.kind}>{text}</span>} sub={sides ? <span data-testid="wii-sides">{t('Left and right are as you see them on the screen.', 'La izquierda y la derecha son las que ves en la pantalla.')}</span> : undefined} />
+        <SayCard key={live ? item.id : 'wait'} className={cn(noteSize(text), sides && 'sub')} disabled={!live} onListen={() => item && say(item.text)} listenTestId="wii-listen"
+          text={<span data-testid="wii-question" data-kind={item?.kind}>{text}</span>} sub={sides ? <span data-testid="wii-sides">{t('Left and right are as you see them', 'La izquierda y la derecha son las que ves')}<span className="wp-far">{t(' on the screen', ' en la pantalla')}</span>.</span> : undefined} />
       )}
       scene={(frame, cam, tip) => (
         <div className="absolute inset-0" data-testid="wii-people" data-ready={live && !veil ? '1' : '0'} data-arr={shown}>

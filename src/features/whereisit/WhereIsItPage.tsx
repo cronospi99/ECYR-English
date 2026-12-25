@@ -350,7 +350,7 @@ function Follow({ round, title, settled, onSettle, onResult, onNext, onQuit, onF
           return (
             <div key={o.id} data-tray={free ? o.id : undefined} data-cell={o.id} className={cn('wp-cell', free && !drag && 'grab', lifted && 'out', used && 'used')}
               {...(free || drag?.id === o.id ? { onPointerDown: begin(o.id), onPointerMove: move(o.id), onPointerUp: end(o.id), onPointerCancel: cancel(o.id) } : {})}>
-              <i><ObjIcon def={o} /></i><b className={o.word.length > 9 ? 'l' : undefined}>{o.word}</b>
+              <i><ObjIcon def={o} /></i><b className={cn(o.word.length > 9 && 'l', o.word.split(' ').some((w) => w.length > 6) && 'w')}>{o.word}</b>
               {used && <span className="ok" aria-label={t('Done', 'Listo')}><Check size={13} strokeWidth={4.5} /></span>}
             </div>
           );

@@ -102,7 +102,8 @@ async function place(page, sc, wrong) {
   const id = await page.locator('[data-item]').getAttribute('data-item'), item = E.DATA.items.find((i) => i.id === id), done = {};
   for (const s of E.stepsOf(item)) {
     const def = sc.objects.find((o) => o.id === s.object), want = E.anchorsForRelation(sc, s.relation, s.anchors), B = want.map((k) => E.anchorBox(sc, k) ?? done[k]);
-    const p = wrong ? { x: 0.45, y: 0.01, z: 9 } : R.place(s.relation, def, B, sc.anchors.filter((a) => !want.includes(a.id)).map((a) => E.anchorBox(sc, a.id)));
+    const far = { x: 0.45, y: 0.01, z: 9, w: def.w, h: def.h }; // up in the corner, unless the back of the room is the right place
+    const p = wrong ? (R.check(s.relation, far, B) ? { ...far, y: 0.95, z: 0 } : far) : R.place(s.relation, def, B, sc.anchors.filter((a) => !want.includes(a.id)).map((a) => E.anchorBox(sc, a.id)));
     done[s.object] = { x: p.x, y: p.y, w: def.w, h: def.h, z: p.z };
     await dragTo(page, s.object, done[s.object]);
     if (!wrong && p.z < Math.max(...B.map((b) => b.z))) await page.getByTestId('wii-back').click();
