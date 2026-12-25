@@ -1,0 +1,8 @@
+HARNESS page.screenshot: Timeout 240000ms exceeded.
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  - fonts loaded
+
+    at shot (/home/runner/work/ECYR-English/ECYR-English/ld-shots.mjs:53:189)
+    at async file:///home/runner/work/ECYR-English/ECYR-English/ld-shots.mjs:78:50
