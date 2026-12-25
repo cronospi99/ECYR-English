@@ -1,0 +1,66 @@
+{
+ "pc": {
+  "calls": 195,
+  "triangles": 539210,
+  "points": 1720,
+  "callsNoShadow": 195,
+  "trisNoShadow": 539210,
+  "drawMs": 3542.5,
+  "objects": 687,
+  "mem0": {
+   "geo": 133,
+   "tex": 59,
+   "prog": 44
+  },
+  "updMs": {
+   "med": 0.1,
+   "p95": 0.6,
+   "p99": 2.5,
+   "max": 7.3
+  },
+  "hudMutationsPerSec": 24.7,
+  "hudMutationsPerFrame": 0.41,
+  "allocMBperMin": 0,
+  "shaderHitches": 0,
+  "hitchAt": [],
+  "killed": 35,
+  "state": "playing",
+  "mem1": {
+   "geo": 150,
+   "tex": 88,
+   "prog": 44
+  }
+ },
+ "celular": {
+  "calls": 196,
+  "triangles": 539211,
+  "points": 1720,
+  "callsNoShadow": 154,
+  "trisNoShadow": 426544,
+  "drawMs": 3207,
+  "objects": 687,
+  "mem0": {
+   "geo": 133,
+   "tex": 59,
+   "prog": 44
+  },
+  "updMs": {
+   "med": 0.1,
+   "p95": 0.6,
+   "p99": 1.6,
+   "max": 4.4
+  },
+  "hudMutationsPerSec": 24.7,
+  "hudMutationsPerFrame": 0.41,
+  "allocMBperMin": 0,
+  "shaderHitches": 0,
+  "hitchAt": [],
+  "killed": 35,
+  "state": "playing",
+  "mem1": {
+   "geo": 150,
+   "tex": 89,
+   "prog": 44
+  }
+ }
+}
