@@ -50,7 +50,7 @@ import { GROUND, emitBuilding, type Kind, type Lot, type Zone } from './building
 import { emitIcon, iconFor, planLot, signHeight } from './icons';
 import { furnishBlock } from './furniture';
 import { GROUND_LAYER as GL, cityDetail, cityMaterial, groundMaterial, lensMaterial } from './textures';
-import { ARC, BAND, COAST, CURB as COAST_CURB, Plants, SPOT, WATER_Y, coastDrivable, coastPoint, coastS, coastU, seaTime, type CoastPt } from './coast';
+import { ARC, BAND, COAST, CURB as COAST_CURB, Plants, SPOT, WATER_Y, coastDrivable, coastPoint, coastS, coastU, railOpen, seaTime, type CoastPt } from './coast';
 import { Halos } from '../world/halos';
 import { buildCoast, COAST_PLACES, CORNER_FOUNTAIN } from './coastBuild';
 import type { SkySample } from '../city/daynight';
@@ -397,6 +397,10 @@ function shuffle<T>(a: T[], rand: () => number): T[] {
 type ChunkKind = 'keep' | 'near' | 'far' | 'detail' | 'signs';
 const LOD_BASE = { detail: 75, near: 120 };
 
+/** What lies ahead on the route to a target (TaxiWorld.ahead). */
+export interface RouteAhead { left: number; side: -1 | 0 | 1; metres: number; x: number; z: number; behind: boolean }
+export const newRouteAhead = (): RouteAhead => ({ left: 0, side: 0, metres: 99, x: 0, z: 0, behind: false });
+
 export class TaxiWorld {
   readonly group = new Group();
   readonly places: Place[] = [];
@@ -488,6 +492,9 @@ export class TaxiWorld {
     return this.tows.solidTop(x, z);
   }
 
+  /** By the sea the edges of the road are curves cut in squares, not the straight fronts of the blocks. */
+  curved(x: number, z: number): boolean { return coastS(x, z) > -14; }
+
   /** Can a car be here? Roads and pavements yes; buildings, parks and the sea no. */
   drivable(x: number, z: number): boolean {
     const tx = Math.floor(x), tz = Math.floor(z);
@@ -523,7 +530,8 @@ export class TaxiWorld {
   private adj: { to: number; w: number }[][] = [];
   /** Shortest distance from every junction to the current target (cached per target). */
   private distTo: Float64Array = new Float64Array(0);
-  private distKey = '';
+  private distX = NaN;
+  private distZ = NaN;
   /** The link the current target stands on, and where along it. */
   private tLink = -1;
   /** Where the target's street passes nearest to it, and how far the target stands off it (the pier). */
@@ -571,30 +579,33 @@ export class TaxiWorld {
     }
   }
 
-  /** Closest point on a link to (x, z): squared distance, and the share t along it from `a`. */
+  /** Closest point on a link to (x, z): squared distance, and the share t along it from `a`. (One object, reused: this runs for every link, every frame.) */
   private onLink(L: { a: number; b: number; len: number }, x: number, z: number): { d2: number; t: number } {
-    const A = this.route[L.a], B = this.route[L.b];
+    const A = this.route[L.a], B = this.route[L.b], out = this.onL;
     const ex = B.x - A.x, ez = B.z - A.z, l2 = ex * ex + ez * ez || 1;
     const t = Math.max(0, Math.min(1, ((x - A.x) * ex + (z - A.z) * ez) / l2));
     const px = A.x + ex * t - x, pz = A.z + ez * t - z;
-    return { d2: px * px + pz * pz, t };
+    out.d2 = px * px + pz * pz; out.t = t;
+    return out;
   }
+  private readonly onL = { d2: 0, t: 0 };
 
   private nearestLink(x: number, z: number): { i: number; t: number } {
-    let bi = 0, bt = 0, bd = Infinity;
+    const out = this.nearL;
+    let bd = Infinity;
     for (let i = 0; i < this.links.length; i++) {
       const r = this.onLink(this.links[i], x, z);
-      if (r.d2 < bd) { bd = r.d2; bi = i; bt = r.t; }
+      if (r.d2 < bd) { bd = r.d2; out.i = i; out.t = r.t; }
     }
-    return { i: bi, t: bt };
+    return out;
   }
+  private readonly nearL = { i: 0, t: 0 };
 
   /** Dijkstra from the target outwards (a few hundred junctions: instant), once per target. */
   private prepareTarget(tx: number, tz: number): void {
-    const key = tx.toFixed(1) + ',' + tz.toFixed(1);
-    if (key === this.distKey) return;
+    if (Math.abs(tx - this.distX) < 0.05 && Math.abs(tz - this.distZ) < 0.05) return;
     if (!this.links.length) this.buildLinks();
-    this.distKey = key;
+    this.distX = tx; this.distZ = tz;
     const n = this.route.length;
     const dist = this.distTo.length === n ? this.distTo : (this.distTo = new Float64Array(n));
     dist.fill(Infinity);
@@ -619,12 +630,75 @@ export class TaxiWorld {
   }
 
   /**
+   * The same route, for whoever drives it: metres left to the target, and the first corner on the
+   * way (where it is, how far, which side: -1 left, 1 right, 0 none in the next few streets).
+   * Fills `out`; nothing is allocated.
+   */
+  ahead(x: number, z: number, heading: number, tx: number, tz: number, out: RouteAhead): RouteAhead {
+    this.prepareTarget(tx, tz);
+    const here = this.nearestLink(x, z), hi = here.i, L = this.links[hi], dist = this.distTo;
+    out.side = 0; out.metres = 99; out.behind = false;
+    const fx = Math.sin(heading), fz = Math.cos(heading);
+    if (hi === this.tLink) { out.left = Math.hypot(tx - x, tz - z); return out; }
+    const A = this.route[L.a], B = this.route[L.b];
+    const la = Math.hypot(A.x - x, A.z - z) + dist[L.a], lb = Math.hypot(B.x - x, B.z - z) + dist[L.b];
+    let e = la <= lb ? L.a : L.b;
+    out.left = Math.min(la, lb);
+    const E = this.route[e], o = e === L.a ? B : A;
+    let dx = E.x - o.x, dz = E.z - o.z, l = Math.hypot(dx, dz) || 1;
+    dx /= l; dz /= l;
+    if (dx * fx + dz * fz < 0) { out.behind = true; return out; }
+    let gone = Math.max(0, (E.x - x) * dx + (E.z - z) * dz);
+    const T = this.links[this.tLink];
+    for (let i = 0; i < 5; i++) {
+      const N = this.route[e];
+      let nx: number, nz: number, to = -1;
+      const viaA = e === T.a ? Math.hypot(this.tPx - N.x, this.tPz - N.z) : e === T.b ? Math.hypot(this.tPx - N.x, this.tPz - N.z) : Infinity;
+      if (viaA <= dist[e] + 0.5) { nx = this.tPx - N.x; nz = this.tPz - N.z; }
+      else {
+        let bd = Infinity;
+        for (const q of this.adj[e]) { const v = q.w + dist[q.to]; if (v < bd) { bd = v; to = q.to; } }
+        if (to < 0) return out;
+        nx = this.route[to].x - N.x; nz = this.route[to].z - N.z;
+      }
+      l = Math.hypot(nx, nz);
+      if (l < 1.5) return out;
+      nx /= l; nz /= l;
+      if (nx * dx + nz * dz < 0.76) { out.side = dx * nz - dz * nx > 0 ? 1 : -1; out.metres = gone; out.x = N.x; out.z = N.z; return out; }
+      if (to < 0) return out;
+      gone += l; dx = nx; dz = nz; e = to;
+    }
+    return out;
+  }
+
+  /** On the beach (or the pier) and going to town: the railing only opens here and there, so first to the nearest way through it. */
+  private offTheSand(x: number, z: number, tx: number, tz: number): { x: number; z: number } | null {
+    const s = coastS(x, z);
+    if (s < BAND.rail - 0.6) return null;
+    const u = coastU(x, z), P = SPOT.pier, onPier = (q: number, w: number): boolean => w > BAND.rail && Math.abs(q - P.u) <= (w > SPOT.pierPlaza.s0 - 1 ? 10 : P.half);
+    const tu = coastU(tx, tz), ts = coastS(tx, tz), there = onPier(tu, ts);
+    if (onPier(u, s)) { if (there) return null; } else if (ts > BAND.rail + 1.5 && !there) return { x: tx, z: tz }; // (both on the sand)
+    let gap: number = P.u;
+    if (!onPier(u, s)) {
+      let d = 0;
+      for (; d < 60; d++) { let found = false; for (const q of [u + d, u - d]) if (railOpen(q - 1.4) && railOpen(q + 1.4)) { const a = coastPoint(q, BAND.rail + 0.1), b = coastPoint(q, BAND.rail + 4); if (this.drivable(a.x, a.z) && this.drivable(b.x, b.z)) { gap = q; found = true; break; } } if (found) break; }
+      if (d >= 60) return null;
+      // along the sand until it is in front of it
+      if (Math.abs(u - gap) > 1.6 ) { const p = coastPoint(gap, BAND.rail + 4.5); if (Math.hypot(p.x - x, p.z - z) > 2.2) return { x: p.x, z: p.z }; }
+    }
+    const p = coastPoint(gap, BAND.side - 1);
+    return { x: p.x, z: p.z };
+  }
+
+  /**
    * Where the arrow should point to get from (x,z) to the target: the next junction on the
    * shortest drivable route, turning early (a few metres before the junction) so the arrow
    * tells the driver which way to go in time, and the target itself on its own street.
    */
   waypoint(x: number, z: number, heading: number, tx: number, tz: number): { x: number; z: number } {
     if (Math.hypot(tx - x, tz - z) < 14) return { x: tx, z: tz };
+    const out = this.offTheSand(x, z, tx, tz);
+    if (out) return out;
     this.prepareTarget(tx, tz);
     const dist = this.distTo;
     const here = this.nearestLink(x, z);

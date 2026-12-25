@@ -39,6 +39,10 @@ Sin pasos en Supabase.
     gramática que practica cada texto. Hay 127 textos nuevos (71 lecturas
     y 56 audios): todos los temas de gramática del curso tienen al menos
     una lectura y un audio.
+  • Taxi Rush es mucho más fácil de conducir: el taxi ayuda en las esquinas
+    y a seguir el carril, rozar un muro ya no lo frena en seco y nunca queda
+    atascado. En Customize se elige conducción fácil o normal. En el celular
+    hay una barra de dirección, y los avisos ya no se enciman.
   • Taxi Rush: grabadas las voces del conductor y los cinco pasajeros.
     Todavía no suenan en el juego.
   • Da World y Taxi Rush, Fase 1 de rendimiento: el juego elige la calidad

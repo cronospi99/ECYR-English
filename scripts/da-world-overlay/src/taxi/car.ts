@@ -16,6 +16,9 @@ import { buildSportCar, loadSportCar, onSportCar, type DriverSeat, type SportCar
 import { buildClassicCab, type ClassicCab } from './classiccab';
 import type { Emotion, Gesture } from '../people/person';
 import type { Cast, Who } from './reactions';
+import { DRIFT, ENGINE, HANDLING, RESCUE, type DriveLevel, type Handling } from './tuning';
+import { ROAD_W } from './grid';
+import { DriveAssist, len, newStreet, streetAt, wrapAngle } from './assist';
 
 export type Stripe = 'checker' | 'stripe' | 'flames' | 'none';
 export type Rims = 'chrome' | 'black' | 'gold';
@@ -360,6 +363,8 @@ export interface Solid {
   groundAt?(x: number, z: number): number;
   /** Height of a jump ramp alone (the cab launches off its lip); 0 off the ramps. */
   rampAt?(x: number, z: number): number;
+  /** Is the edge of the road here a curve (Ocean Drive's bend)? */
+  curved?(x: number, z: number): boolean;
   /** World height of something solid standing at (x, z) (a parked tow truck); -Infinity where nothing is. */
   solidTop?(x: number, z: number): number;
 }
@@ -370,32 +375,41 @@ export interface DriveEvents {
   dash: boolean;
   /** A drift kick (brake tap → gas at speed while steering) fired. */
   kick: boolean;
+  /** The push out of a slide that was held long enough: its strength, m/s (0 = none). */
+  slingshot: number;
   /** Left the ground off a ramp. */
   launch: boolean;
   /** Touched down: 0 = nothing, else the landing strength (0..1.5). */
   land: number;
-  /** Airtime of the jump that just landed, seconds. */
+  /** Airtime of the jump that just landed, seconds, and how high above the street it got. */
   air: number;
-  /** Freed from a wedge by the unstick helper. */
+  height: number;
+  /** Speed into a wall this frame (m/s; 0 = none), and whether the cab only brushed along it. */
+  impact: number;
+  graze: boolean;
+  /** Wedged, and being steered back onto the street (once, when it starts). */
   unstuck: boolean;
 }
 
 /** Top speeds (world units / s ≈ m/s); the HUD shows ×5.4 as km/h for an arcade feel. */
 export const TOP_SPEED = 25, TOP_BOOST = 34;
-const ACCEL = 17, ACCEL_BOOST = 24, BRAKE = 34, REVERSE = 10, TOP_REVERSE = 9;
-const GRAVITY = 24;
 /** Coming over a crest the cab flies a little floatier (arcade hang time). */
 const CREST_GRAVITY = 17;
 /** The street's climb rate must drop faster than this (m/s²) for the cab to leave it. */
 const CREST_G = 15;
-/** ...and the cab must be going at least this fast (m/s). */
-const CREST_MIN_SPEED = 13;
 /** A tap of the brake counts towards a dash or a kick for this long after it is released. */
 const TAP_WINDOW = 0.32;
 const DASH_SPEED = 11, DASH_TIME = 0.55;
 const KICK_TIME = 0.7;
 const STEP = 0.45; // longest move per collision sub-step (no tunnelling through a kerb)
+/** Directions looked at to find out which way a wall faces. */
+const PROBES = 12, PROBE_X = Array.from({ length: PROBES }, (_, i) => Math.sin((i / PROBES) * Math.PI * 2)), PROBE_Z = Array.from({ length: PROBES }, (_, i) => Math.cos((i / PROBES) * Math.PI * 2));
 
+/**
+ * The cab as a body on the map. The numbers are in tuning.ts; the hands-off help is in assist.ts.
+ * It runs in steps of at most a sixtieth of a second whatever the frame rate, and everything that
+ * fades does so by the clock, so a slow phone and a fast screen drive the same car.
+ */
 export class CarBody {
   x = 0;
   z = 0;
@@ -408,23 +422,55 @@ export class CarBody {
   /** Velocity in world space. */
   vx = 0;
   vz = 0;
+  /** Where the front wheels are (-1..1, left negative): it takes a moment to follow the keys. */
   steer = 0;
   boostFuel = 1;
   /** Seconds since the last bump, for the camera shake and the "crash" sound. */
   bump = 0;
   drifting = false;
+  /** Seconds the present slide has lasted. */
+  slideT = 0;
+  /** The tyres are scrubbing speed off in a corner (marks on the road, brake lights). */
+  scrubbing = false;
   airborne = false;
-  /** >0 while a Crazy Dash is still pushing past the top speed. */
+  /** >0 while a Crazy Dash (or the push out of a slide) is still going past the top speed. */
   dashT = 0;
   /** >0 while a drift kick holds the rear loose. */
   kickT = 0;
-  readonly events: DriveEvents = { dash: false, kick: false, launch: false, land: 0, air: 0, unstuck: false };
+  readonly events: DriveEvents = { dash: false, kick: false, slingshot: 0, launch: false, land: 0, air: 0, height: 0, impact: 0, graze: false, unstuck: false };
+  /** Easy or normal (tuning.ts). */
+  set level(l: DriveLevel) { this.H = HANDLING[l]; }
+  get level(): DriveLevel { return this.H === HANDLING.normal ? 'normal' : 'easy'; }
+  private H: Handling = HANDLING.easy;
+  readonly assist = new DriveAssist();
+  /** On rails (the ?perf=1 route): nobody at the wheel, nothing to help. */
+  onRails = false;
+  /** >0 after a knock: the engine pulls harder until the speed is back. */
+  comeback = 0;
   private t = 0;
   private brakeUpAt = -9;
+  private brakeDownAt = -9;
+  /** How fast the cab was going when the brake went down. */
+  private brakeSpeed = 0;
   private wasBrake = false;
   private wasThrottle = false;
+  /** Seconds at rest with the brake held (reverse waits for it). */
+  private restT = 0;
   private stuckT = 0;
+  private anchorX = 0;
+  private anchorZ = 0;
+  /** >0 while the rescue steers the cab back: where it was, and where it is being taken. */
+  private glideT = 0;
+  private readonly from = { x: 0, z: 0, yaw: 0 };
+  private readonly to = { x: 0, z: 0, yaw: 0 };
+  /** The last rescue. */
+  private savedAt = -99;
+  private savedX = 0;
+  private savedZ = 0;
+  /** How much of the slide was meant (handbrake or kick). */
+  private looseT = 0;
   private airT = 0;
+  private topY = 0;
   private lastGround = 0;
   private lastRamp = 0;
   /** How fast the street under the cab rose last frame (m/s): coming over a crest it drops away. */
@@ -433,6 +479,10 @@ export class CarBody {
   private crestFly = false;
   private rise = 0;
   private peak = 0;
+  /** The way out of the last wall touched. */
+  private nx = 0;
+  private nz = 0;
+  private readonly result = { hit: false };
 
   /** Height above the street under the cab. */
   get air(): number { return this.y - this.ground; }
@@ -441,32 +491,59 @@ export class CarBody {
     return this.vx * Math.sin(this.yaw) + this.vz * Math.cos(this.yaw);
   }
 
+  /** In the air off the top of a hill (not a ramp). */
+  get offHill(): boolean { return this.crestFly; }
+
+  /** Which side of the cab the last wall touched is on: +1 left, -1 right. */
+  get wallSide(): 1 | -1 { return this.nz * Math.sin(this.yaw) - this.nx * Math.cos(this.yaw) >= 0 ? 1 : -1; }
+
+  /** Another car has been sent flying: the cab pays a fifth of its speed and gets it back quickly. */
+  knocked(): void { this.vx *= 0.8; this.vz *= 0.8; this.comeback = this.H.comeback; this.dashT = 0; }
+
+  /** Being steered back onto the street after getting wedged. */
+  get rescued(): boolean { return this.glideT > 0; }
+
   /** Drop everything that belongs to a previous run (a new shift). */
   reset(x: number, z: number, yaw: number): void {
     this.x = x; this.z = z; this.yaw = yaw; this.y = 0; this.vy = 0;
     this.vx = 0; this.vz = 0; this.steer = 0; this.boostFuel = 1; this.bump = 9;
-    this.drifting = false; this.airborne = false; this.dashT = 0; this.kickT = 0;
-    this.t = 0; this.brakeUpAt = -9; this.wasBrake = false; this.wasThrottle = false; this.stuckT = 0; this.airT = 0; this.lastGround = 0; this.rise = 0; this.peak = 0;
+    this.drifting = false; this.slideT = 0; this.looseT = 0; this.scrubbing = false; this.airborne = false; this.dashT = 0; this.kickT = 0; this.comeback = 0;
+    this.t = 0; this.brakeUpAt = -9; this.brakeDownAt = -9; this.wasBrake = false; this.wasThrottle = false; this.restT = 0; this.stuckT = 0; this.glideT = 0; this.savedAt = -99; this.anchorX = x; this.anchorZ = z;
+    this.airT = 0; this.topY = 0; this.lastGround = 0; this.rise = 0; this.peak = 0;
     this.lastRamp = 0; this.lastRate = 0; this.ground = 0; this.settled = false; this.crestFly = false;
+    this.assist.reset();
   }
   /** False until the first frame has read the street under the cab (after a reset). */
   private settled = false;
 
+  /** One frame, cut into steps the simulation is stable at. */
   update(dt: number, inp: DriveInput, world: Solid): { hit: boolean } {
-    const ev = this.events;
-    ev.dash = false; ev.kick = false; ev.launch = false; ev.land = 0; ev.air = 0; ev.unstuck = false;
-    if (!(dt > 0)) return { hit: false };
+    const ev = this.events, r = this.result;
+    ev.dash = false; ev.kick = false; ev.slingshot = 0; ev.launch = false; ev.land = 0; ev.air = 0; ev.height = 0; ev.impact = 0; ev.graze = false; ev.unstuck = false;
+    r.hit = false;
+    if (!(dt > 0)) return r;
+    const n = Math.max(1, Math.ceil(dt / ENGINE.step - 0.01)), h = dt / n;
+    for (let i = 0; i < n; i++) if (this.step(h, inp, world)) r.hit = true;
+    if (r.hit) this.bump = 0;
+    this.bump += dt;
+    return r;
+  }
+
+  private step(dt: number, inp: DriveInput, world: Solid): boolean {
+    const ev = this.events, H = this.H;
     this.t += dt;
     let fwd = this.speed;
     if (!Number.isFinite(fwd) || !Number.isFinite(this.vx) || !Number.isFinite(this.vz)) { this.vx = 0; this.vz = 0; fwd = 0; }
+    if (this.glideT > 0) { this.glide(dt, world); return false; }
     const fwd0 = fwd;
     const grounded = !this.airborne;
 
-    // the arcade gear shift: a quick brake tap, then the gas
+    // the arcade gear shift: a quick brake tap, then the gas (a long brake for a corner is not a tap)
     const throttleDown = inp.throttle > 0 && !this.wasThrottle;
-    if (this.wasBrake && !(inp.brake > 0)) this.brakeUpAt = this.t;
+    if (inp.brake > 0 && !this.wasBrake) { this.brakeDownAt = this.t; this.brakeSpeed = fwd; }
+    if (this.wasBrake && !(inp.brake > 0) && this.t - this.brakeDownAt <= H.dashTap) this.brakeUpAt = this.t;
     if (throttleDown && grounded && this.t - this.brakeUpAt < TAP_WINDOW) {
-      if (fwd > -2 && fwd < 12) {
+      if (fwd > -2 && fwd < 12 && this.brakeSpeed < H.dashBelow) {
         fwd = Math.max(fwd, 0) + DASH_SPEED; this.dashT = DASH_TIME; ev.dash = true;
       } else if (fwd >= 12 && Math.abs(inp.steer) > 0.3) {
         this.kickT = KICK_TIME; ev.kick = true;
@@ -477,23 +554,38 @@ export class CarBody {
     this.wasThrottle = inp.throttle > 0;
     if (this.dashT > 0) this.dashT -= dt;
     if (this.kickT > 0) this.kickT -= dt;
+    if (this.comeback > 0) this.comeback -= dt;
 
     const boosting = inp.boost && this.boostFuel > 0.02 && inp.throttle > 0;
     const top = boosting ? TOP_BOOST : TOP_SPEED;
     if (boosting) this.boostFuel = Math.max(0, this.boostFuel - dt * 0.32);
     else this.boostFuel = Math.min(1, this.boostFuel + dt * (this.drifting ? 0.22 : 0.12));
 
-    if (grounded) {
+    const loose = inp.handbrake || this.kickT > 0;
+    // over the top of a hill the wheel and the brake still answer (easy): the hop never eats a corner
+    const rolling = grounded || (this.crestFly && H.assist && (Math.abs(inp.steer) > 0.3 || inp.brake > 0));
+    if (rolling) {
       if (inp.throttle > 0) {
-        if (fwd < 0) fwd += BRAKE * inp.throttle * dt;
+        if (fwd < 0) fwd = Math.min(0.5, fwd + ENGINE.brake * inp.throttle * dt);
         else {
           // strong off the line, easing in near the top: snappy but not twitchy
-          const a = (boosting ? ACCEL_BOOST : ACCEL) * (1 - 0.55 * Math.min(1, fwd / top));
+          const a = (boosting ? ENGINE.accelBoost : ENGINE.accel) * (1 - 0.55 * Math.min(1, fwd / top)) * (this.comeback > 0 ? 1 + H.comebackPush : 1);
           fwd += a * inp.throttle * dt;
         }
       }
-      if (inp.brake > 0) fwd -= (fwd > 0.5 ? BRAKE : REVERSE) * inp.brake * dt;
-      if (!inp.throttle && !inp.brake) fwd *= Math.pow(0.6, dt);
+      if (H.assist && !this.onRails && inp.throttle > 0 && !boosting && this.dashT <= 0 && !loose) {
+        const ease = this.assist.easeTo;
+        if (fwd > ease) fwd = Math.max(ease, fwd - 30 * dt);
+      }
+      if (inp.brake > 0) {
+        // the brake stops the cab; only held on at rest does it become the reverse
+        if (fwd > 0) { fwd = Math.max(0, fwd - ENGINE.brake * inp.brake * dt); this.restT = 0; }
+        else if (fwd < -0.3 || (this.restT += dt) > ENGINE.reverseWait) fwd -= ENGINE.reverse * inp.brake * dt;
+      } else this.restT = ENGINE.reverseWait; // (a fresh press from rest reverses at once)
+      if (!inp.throttle && !inp.brake) {
+        const drag = (ENGINE.coast + ENGINE.coastShare * Math.abs(fwd)) * dt;
+        fwd = Math.abs(fwd) <= drag ? 0 : fwd - Math.sign(fwd) * drag;
+      }
       // hills: climbing costs speed, going down gives it (softened: an arcade cab, and a parked
       // cab does not roll away)
       if (world.groundAt && (Math.abs(fwd) > 1.5 || inp.throttle > 0)) {
@@ -501,85 +593,218 @@ export class CarBody {
         const grade = (world.groundAt(this.x + hx, this.z + hz) - world.groundAt(this.x - hx, this.z - hz)) / 2.4;
         if (grade !== 0) fwd -= 9.8 * 0.55 * grade * dt;
       }
+      // the wheel hard over at speed: the tyres scrub it off, so the corner fits in the street
+      const over = this.assist.cornering ? H.scrubCorner : (Math.abs(this.steer) - 0.55) / 0.45;
+      this.scrubbing = over > 0 && !loose && fwd > H.cornerSpeed;
+      if (this.scrubbing) fwd = Math.max(H.cornerSpeed, fwd - H.scrub * over * dt);
       // past the top speed (a dash, the end of a boost, a ramp run-off): bleed it off, never a wall
       const cap = top + (this.dashT > 0 ? DASH_SPEED : 0);
       if (fwd > cap) fwd = Math.max(cap, fwd - 26 * dt);
-      fwd = Math.max(-TOP_REVERSE, fwd);
+      fwd = Math.max(-ENGINE.topReverse, fwd);
     }
 
-    // steering: sharp at low speed, calmer at full tilt, never a spin on the spot
-    this.steer += (inp.steer - this.steer) * Math.min(1, dt * 9);
-    const loose = inp.handbrake || this.kickT > 0;
+    // the wheel: a key takes a moment to turn it all the way (longer at speed, so a tap is a small
+    // correction), and it comes back faster than it goes
+    {
+      const going = Math.abs(inp.steer) > Math.abs(this.steer) && inp.steer * this.steer >= 0;
+      const secs = going ? H.wheelSlow + (H.wheelFast - H.wheelSlow) * Math.min(1, Math.abs(fwd) / TOP_SPEED) : H.wheelBack, most = dt / secs, d = inp.steer - this.steer;
+      this.steer = Math.abs(d) <= most ? inp.steer : this.steer + Math.sign(d) * most;
+    }
+    const oldX = Math.sin(this.yaw), oldZ = Math.cos(this.yaw);
+    const slip = this.vx * oldZ - this.vz * oldX; // sideways, + to the left
     const grip = Math.min(1, Math.abs(fwd) / 4.5);
-    const turn = (loose ? 3.4 : 2.45) * (1 - Math.min(0.42, Math.abs(fwd) / 75)) * (grounded ? 1 : 0.35);
-    const oldYaw = this.yaw;
-    this.yaw -= this.steer * turn * grip * Math.sign(fwd || 1) * dt;
-    // turning would put a corner into a wall: keep the old heading
-    if (!this.fits(world, this.x, this.z, this.yaw)) this.yaw = oldYaw;
+    const pace = 1 - Math.min(H.turnLoss, Math.max(0, Math.abs(fwd) - H.turnFrom) / H.turnFade);
+    const most = (loose && grounded ? DRIFT.turn : H.turn) * pace * grip * (rolling ? 1 : 0.35);
+    let w = -this.steer * most * Math.sign(fwd || 1);
+    // a slide swings only so far round: it never becomes a spin
+    if (loose && grounded) { const a = Math.atan2(Math.abs(slip), Math.max(1, fwd)); if (a > H.slideMax && w * slip < 0) w *= Math.max(0, 1 - (a - H.slideMax) * 3); }
+    if (H.assist && !this.onRails && rolling) w = this.assist.turn(dt, w, most, inp.steer, fwd, this, world, loose || inp.brake > 0);
+    else this.assist.cornering = false;
+    if (w !== 0) this.turnTo(world, this.yaw + w * dt);
 
     // velocity bends towards the heading; a loose rear lets it slide (the drift)
     const nfx = Math.sin(this.yaw), nfz = Math.cos(this.yaw);
-    if (grounded) {
+    if (rolling) {
       // split the velocity along the new heading: the engine and brakes change the forward
       // part, the tyres eat the sideways part (slowly with the handbrake or a kick: the drift)
       const nrx = nfz, nrz = -nfx;
       let vf = this.vx * nfx + this.vz * nfz;
       let vl = this.vx * nrx + this.vz * nrz;
       vf += fwd - fwd0;
-      const g = inp.handbrake ? 1.5 : this.kickT > 0 ? 2.2 : 9;
-      const lost = vl * Math.min(1, g * dt);
+      const g = inp.handbrake ? DRIFT.grip : this.kickT > 0 ? DRIFT.kickGrip : H.grip;
+      const lost = vl * (1 - Math.exp(-g * dt));
       vl -= lost;
       // a slide keeps most of its pace: part of the sideways speed turns into forward speed
-      if (Math.sign(vf) >= 0) vf += Math.abs(lost) * 0.45;
+      if (vf >= 0 && !(inp.brake > 0)) vf += Math.abs(lost) * 0.45;
       if (inp.handbrake) { const f = Math.pow(0.72, dt); vf *= f; vl *= f; }
       this.vx = nfx * vf + nrx * vl;
       this.vz = nfz * vf + nrz * vl;
     }
     const lateral = Math.abs(this.vx * nfz - this.vz * nfx);
-    this.drifting = grounded && lateral > 3 && Math.abs(fwd) > 8;
-
-    // move in short sub-steps, sliding along walls
-    let hit = false;
-    const dist = Math.hypot(this.vx, this.vz) * dt;
-    const n = Math.max(1, Math.ceil(dist / STEP));
-    const sx = (this.vx * dt) / n, sz = (this.vz * dt) / n;
-    const ox = this.x, oz = this.z;
-    for (let i = 0; i < n; i++) {
-      const nx = this.x + sx, nz = this.z + sz;
-      if (this.fits(world, nx, nz, this.yaw)) { this.x = nx; this.z = nz; continue; }
-      if (sx !== 0 && this.fits(world, nx, this.z, this.yaw)) {
-        this.x = nx;
-        if (Math.abs(this.vz) > 4) hit = true;
-        this.vz *= -0.12; this.vx *= 0.985;
-      } else if (sz !== 0 && this.fits(world, this.x, nz, this.yaw)) {
-        this.z = nz;
-        if (Math.abs(this.vx) > 4) hit = true;
-        this.vx *= -0.12; this.vz *= 0.985;
-      } else {
-        if (Math.hypot(this.vx, this.vz) > 4) hit = true;
-        this.vx *= -0.25; this.vz *= -0.25; this.dashT = 0;
+    // (once sliding it is the pace that counts, however far round the nose is)
+    const pacey = this.slideT > 0.2 ? len(this.vx, this.vz) : Math.abs(fwd);
+    this.drifting = grounded && pacey > DRIFT.minSpeed && lateral > (loose || (this.drifting && this.slideT > 0.2) ? DRIFT.from : DRIFT.fromGrip);
+    if (this.drifting) { this.slideT += dt; if (loose) this.looseT += dt; }
+    else {
+      // out of a slide worth the name: it pays back a push (when the handbrake is let go, not before)
+      if (this.looseT > DRIFT.boostFrom && inp.throttle > 0 && grounded && !loose) {
+        const push = Math.min(DRIFT.boostMax, this.looseT * DRIFT.boost);
+        this.vx += nfx * push; this.vz += nfz * push; this.dashT = Math.max(this.dashT, DRIFT.boostTime); ev.slingshot = push;
       }
-      break;
+      this.slideT = 0; if (!loose) this.looseT = 0;
     }
 
-    // ramps, hills and jumps
+    const ox = this.x, oz = this.z;
+    const hit = this.move(dt, inp, world);
+    this.fly(dt, world, ox, oz, Math.abs(inp.steer) > 0.3 || inp.brake > 0);
+    this.watchStuck(dt, inp, world);
+    return hit;
+  }
+
+  /** Turn the nose; if a corner of the cab would go into a wall, ease the cab off it. */
+  private turnTo(world: Solid, yaw: number): boolean {
+    if (this.fits(world, this.x, this.z, yaw)) { this.yaw = yaw; return true; }
+    if (!this.clear(world, this.x, this.z, yaw)) return false;
+    this.x = this.outX; this.z = this.outZ; this.yaw = yaw;
+    return true;
+  }
+
+  /**
+   * The shortest way out of a wall for a cab at this pose: the free spot goes to (outX, outZ) and
+   * the direction to (nx, nz). Clipping the corner of a building by a finger's width is then a
+   * finger's width to the side, not a head-on crash. False when there is none close by.
+   */
+  private clear(world: Solid, x: number, z: number, yaw: number): boolean {
+    this.wallNormal(world, x, z, yaw);
+    const px = this.nx, pz = this.nz, square = Math.abs(px) < 0.12 || Math.abs(pz) < 0.12, curved = world.curved?.(x, z) ?? false;
+    for (let s = 0.05; s < 0.7; s *= 1.7) {
+      let best = 1e9, bx = 0, bz = 0;
+      for (let i = curved || square ? -1 : 0; i < 4; i++) {
+        if (curved && i >= 0 && best < 1e9) break;
+        const nx = i < 0 ? px : i === 0 ? 1 : i === 1 ? -1 : 0, nz = i < 0 ? pz : i === 2 ? 1 : i === 3 ? -1 : 0;
+        if (!this.fits(world, x + nx * s, z + nz * s, yaw)) continue;
+        const against = Math.max(0, -(this.vx * nx + this.vz * nz)); // what it would cost
+        if (against < best) { best = against; bx = nx; bz = nz; }
+      }
+      if (best < 1e9) { this.nx = bx; this.nz = bz; this.outX = x + bx * s; this.outZ = z + bz * s; return true; }
+    }
+    this.nx = px; this.nz = pz;
+    return false;
+  }
+  private outX = 0;
+  private outZ = 0;
+
+  /**
+   * Move in short sub-steps. A wall takes the part of the speed that goes into it and leaves the
+   * rest: the cab slides along, and its nose comes round to run with the wall. True when it was a
+   * real knock.
+   */
+  private move(dt: number, inp: DriveInput, world: Solid): boolean {
+    const H = this.H, ev = this.events, n = Math.max(1, Math.ceil((len(this.vx, this.vz) * dt) / STEP)), h = dt / n;
+    let hit = false, touched = false;
+    for (let i = 0; i < n; i++) {
+      if (this.fits(world, this.x + this.vx * h, this.z + this.vz * h, this.yaw)) { this.x += this.vx * h; this.z += this.vz * h; continue; }
+      const out = this.clear(world, this.x + this.vx * h, this.z + this.vz * h, this.yaw);
+      const sp = len(this.vx, this.vz), vn = this.vx * this.nx + this.vz * this.nz;
+      if (out) { this.x = this.outX; this.z = this.outZ; }
+      if (vn < 0) {
+        const into = -vn, first = this.t - this.wallAt > 0.25;
+        // a knock gives a little back; a brush gives nothing
+        const back = into > 6 ? 1.18 : 1;
+        this.vx -= back * vn * this.nx; this.vz -= back * vn * this.nz;
+        const keep = first ? 1 - Math.min(H.grazeMax, into * H.graze) : Math.exp(-0.5 * h);
+        this.vx *= keep; this.vz *= keep;
+        if (into > ev.impact) { ev.impact = into; ev.graze = into < sp * 0.5; }
+        if (into > 4) { hit = true; this.dashT = 0; this.looseT = 0; this.comeback = H.comeback; }
+      }
+      this.wallAt = this.t; touched = true;
+      if (!out) {
+        // nose and tail both against something: the speed goes, and turning (or the rescue) gets it out
+        const k = Math.exp(-14 * h); this.vx *= k; this.vz *= k;
+      }
+    }
+    // the nose comes round to run along the wall (backing up, the tail does): the way it was
+    // sliding, or the way it is being steered, or where there is more room
+    if (touched || this.t - this.wallAt < 0.3) {
+      const back = this.speed < -0.3 || (inp.brake > 0 && !(inp.throttle > 0)), q = back ? -1 : 1;
+      const fx = Math.sin(this.yaw) * q, fz = Math.cos(this.yaw) * q, into = -(fx * this.nx + fz * this.nz);
+      if (into > 0.02 && (inp.throttle > 0 || inp.brake > 0) && (!back || Math.abs(this.speed) < ENGINE.topReverse + 1)) {
+        const tx = -this.nz, tz = this.nx; // along the wall, one way
+        let side = fx * tx + fz * tz;
+        if (Math.abs(side) < 0.5) side = Math.abs(inp.steer) > 0.2 ? -inp.steer * (tx * fz - tz * fx) : this.openSide(world, tx, tz);
+        const s = side >= 0 ? q : -q, d = wrapAngle(Math.atan2(tx * s, tz * s) - this.yaw), most = (into > 0.8 ? 4.2 : 5.5) * dt;
+        this.turnTo(world, this.yaw + Math.max(-most, Math.min(most, d)));
+      }
+    }
+    return hit;
+  }
+  private wallAt = -9;
+
+  /** Which way along a wall there is more room. */
+  private openSide(world: Solid, tx: number, tz: number): number {
+    const x = this.x + this.nx * 0.8, z = this.z + this.nz * 0.8;
+    for (let a = 1.5; a < 24; a += 1.5) {
+      const p = world.drivable(x + tx * a, z + tz * a), m = world.drivable(x - tx * a, z - tz * a);
+      if (p !== m) return p ? 1 : -1;
+    }
+    return 1;
+  }
+
+  /** The way out of whatever stands at this pose, as a unit vector in (nx, nz). */
+  private wallNormal(world: Solid, x: number, z: number, yaw: number): void {
+    const fx = Math.sin(yaw), fz = Math.cos(yaw);
+    let sx = 0, sz = 0;
+    for (let i = 0; i < 6; i++) {
+      const a = i < 2 ? 1.2 : i < 4 ? 0 : -1.2, b = i & 1 ? -0.55 : 0.55;
+      const px = x + fx * a + fz * b, pz = z + fz * a - fx * b;
+      if (this.open(world, px, pz)) continue;
+      for (let k = 0; k < PROBES; k++) {
+        const c = PROBE_X[k], d = PROBE_Z[k];
+        if (this.open(world, px + c * 0.8, pz + d * 0.8)) { sx += c; sz += d; }
+        if (this.open(world, px + c * 1.6, pz + d * 1.6)) { sx += c * 0.5; sz += d * 0.5; }
+      }
+    }
+    const l = len(sx, sz);
+    if (l > 0.3) {
+      this.nx = sx / l; this.nz = sz / l;
+      // the city's walls run north-south or east-west: do not let a doorway tilt them
+      if (Math.abs(this.nx) > 0.94) { this.nx = Math.sign(this.nx); this.nz = 0; } else if (Math.abs(this.nz) > 0.94) { this.nz = Math.sign(this.nz); this.nx = 0; }
+      return;
+    }
+    const v = len(this.vx, this.vz);
+    if (v > 0.2) { this.nx = -this.vx / v; this.nz = -this.vz / v; } else { this.nx = -fx; this.nz = -fz; }
+  }
+
+  private open(world: Solid, x: number, z: number): boolean {
+    return world.drivable(x, z) && !(world.solidTop && world.solidTop(x, z) > this.y + 0.6);
+  }
+
+  /** Ramps, hills and jumps. */
+  private fly(dt: number, world: Solid, ox: number, oz: number, asked: boolean): void {
+    const ev = this.events;
     const ground = world.groundAt ? world.groundAt(this.x, this.z) : 0;
     const ramp = world.rampAt ? world.rampAt(this.x, this.z) : ground;
     // how fast the street rises under the cab right now: the slope a moment ahead, times the speed
     const LOOK = 0.05;
     const rate = world.groundAt ? (world.groundAt(this.x + this.vx * LOOK, this.z + this.vz * LOOK) - ground) / LOOK : 0;
-    const jumped = Math.hypot(this.x - ox, this.z - oz) > Math.max(3, Math.hypot(this.vx, this.vz) * dt * 2); // put somewhere (unstuck)
+    const jumped = len(this.x - ox, this.z - oz) > Math.max(3, len(this.vx, this.vz) * dt * 2); // put somewhere (unstuck)
     if (!this.settled || jumped) { this.lastGround = ground; this.lastRamp = ramp; this.lastRate = rate; this.settled = true; }
     this.ground = ground;
     if (this.airborne) {
-      this.vy -= (this.crestFly ? CREST_GRAVITY : GRAVITY) * dt;
+      this.vy -= (this.crestFly ? CREST_GRAVITY * (asked ? ENGINE.dive : 1) : ENGINE.gravity) * dt;
       this.y += this.vy * dt;
       this.airT += dt;
+      this.topY = Math.max(this.topY, this.y - ground);
       if (this.y <= ground) {
         ev.land = Math.min(1.5, Math.max(0.2, (rate - this.vy) / 9));
         if (ev.land < 0.35 && this.airT < 0.3) ev.land = 0; // a little hop over a crest: no thump
-        ev.air = this.airT;
+        ev.air = this.airT; ev.height = this.topY;
         this.y = ground; this.vy = 0; this.airborne = false; this.airT = 0; this.crestFly = false;
+        // the tyres bite straight: it lands going where it points, as near as makes no difference
+        if (this.H.assist) {
+          const fx = Math.sin(this.yaw), fz = Math.cos(this.yaw), f = this.vx * fx + this.vz * fz;
+          if (f > 0) { this.vx += (fx * f - this.vx) * 0.6; this.vz += (fz * f - this.vz) * 0.6; }
+        }
       }
     } else {
       // leaving a ramp's lip at speed (the surface drops away faster than it would fall)
@@ -590,9 +815,9 @@ export class CarBody {
         // off the lip with the ramp's own climb rate, plus an arcade kick
         this.airborne = true; this.airT = 0; this.crestFly = false;
         this.vy = Math.min(11, Math.max(3.5, Math.max(this.rise, Math.abs(this.speed) * 0.26) * 1.2));
-        this.y = this.lastGround;
+        this.y = this.lastGround; this.topY = Math.max(0, this.y - ground);
         ev.launch = true;
-      } else if (crest > CREST_G * dt && Math.abs(this.speed) > CREST_MIN_SPEED && ramp === 0) {
+      } else if (crest > CREST_G * dt && Math.abs(this.speed) > this.H.crestSpeed && ramp === 0 && !(asked && this.H.assist)) {
         // over the top of a steep San Francisco street: the road falls away faster than the
         // cab would (its climb rate drops faster than CREST_G), so it flies, carrying the climb
         // it had plus an arcade kick that grows with the speed and with how sharp the crest is
@@ -600,7 +825,7 @@ export class CarBody {
         const drop = this.lastRate - this.rateAhead(world, ground, 0.22);
         this.airborne = true; this.airT = 0; this.crestFly = true;
         this.vy = Math.min(12, Math.max(0, this.lastRate) * 1.1 + Math.max(0, drop) * 0.35 + Math.max(0, sp - 14) * 0.18);
-        this.y = Math.max(ground, this.lastGround);
+        this.y = Math.max(ground, this.lastGround); this.topY = 0;
         ev.launch = this.vy > 4;
       } else this.y = ground;
       if (ramp <= 0.01) { this.rise = 0; this.peak = 0; } else this.peak = Math.max(this.peak, ramp);
@@ -608,22 +833,69 @@ export class CarBody {
     this.lastGround = ground;
     this.lastRamp = ramp;
     this.lastRate = rate;
-
-    // wedged (pressing on but going nowhere): ease out to the nearest open spot
-    const moved = Math.hypot(this.x - ox, this.z - oz);
-    if ((inp.throttle > 0 || inp.brake > 0) && moved < 0.01 * Math.max(1, dt * 60)) this.stuckT += dt;
-    else this.stuckT = Math.max(0, this.stuckT - dt * 2);
-    if (this.stuckT > 1.1 || !this.fits(world, this.x, this.z, this.yaw)) { if (this.unstick(world)) ev.unstuck = true; this.stuckT = 0; }
-
-    if (hit) this.bump = 0;
-    this.bump += dt;
-    return { hit };
   }
 
   /** Average climb rate of the street over the next `t` seconds at the present speed (m/s). */
   private rateAhead(world: Solid, ground: number, t: number): number {
     if (!world.groundAt) return 0;
     return (world.groundAt(this.x + this.vx * t, this.z + this.vz * t) - ground) / t;
+  }
+
+  /**
+   * Pushing on and going nowhere (whatever holds it: a wall, a corner, a tow truck): after a
+   * moment the cab is steered back onto the street, facing along it.
+   */
+  private watchStuck(dt: number, inp: DriveInput, world: Solid): void {
+    if (this.airborne) { this.anchorX = this.x; this.anchorZ = this.z; this.stuckT = 0; return; }
+    const wedged = !this.fits(world, this.x, this.z, this.yaw);
+    if (len(this.x - this.anchorX, this.z - this.anchorZ) > RESCUE.move) { this.anchorX = this.x; this.anchorZ = this.z; this.stuckT = 0; }
+    // (at rest with the brake on is parked, not stuck, until the reverse has had its turn)
+    else if (inp.throttle > 0 || (inp.brake > 0 && this.restT > ENGINE.reverseWait)) this.stuckT += dt;
+    else this.stuckT = Math.max(0, this.stuckT - dt * 2);
+    if (wedged && this.unstick(world)) { this.events.unstuck = true; this.stuckT = 0; return; }
+    if (this.stuckT < RESCUE.after) return;
+    this.stuckT = 0;
+    const again = this.t - this.savedAt < RESCUE.again && len(this.x - this.savedX, this.z - this.savedZ) < RESCUE.near;
+    if (!(again && this.rescuePose(world, true)) && !this.rescuePose(world, false)) return;
+    this.savedAt = this.t; this.savedX = this.x; this.savedZ = this.z;
+    this.events.unstuck = true;
+    this.from.x = this.x; this.from.z = this.z; this.from.yaw = this.yaw;
+    this.glideT = RESCUE.glide; this.vx = 0; this.vz = 0; this.dashT = 0; this.kickT = 0; this.steer = 0;
+  }
+
+  /** Where to put a stuck cab: a clear stretch of street near it, facing along it (the way it was facing, more or less). */
+  private rescuePose(world: Solid, street: boolean): boolean {
+    const st = newStreet(), best = this.to;
+    let score = 1e9;
+    for (let r = 2; r <= (street ? RESCUE.far : 10); r += 1) for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2, x = this.x + Math.sin(a) * r, z = this.z + Math.cos(a) * r;
+      streetAt(x, z, this.yaw, st);
+      if (street && (!st.kind || Math.abs(st.off) > ROAD_W / 2)) continue;
+      for (let q = 0; q < 4; q++) {
+        const yaw = (st.kind ? st.yaw : this.yaw) + q * Math.PI / 2;
+        if (!this.fits(world, x, z, yaw)) continue;
+        // room to drive off, not too far, not on a truck, the nose turned as little as it takes
+        const fx = Math.sin(yaw), fz = Math.cos(yaw);
+        let room = 0; for (let m = 2; m <= 14; m += 2) { if (!this.open(world, x + fx * m, z + fz * m)) break; room = m; }
+        const c = r * 0.5 + (14 - room) * 0.8 + (q === 0 ? 0 : q === 2 ? 4 : 1.5) + (world.rampAt && world.rampAt(x, z) > 0 ? 20 : 0) + (st.kind ? Math.abs(st.off) * 0.35 : 3);
+        if (c < score) { score = c; best.x = x; best.z = z; best.yaw = yaw; }
+      }
+    }
+    if (score < 1e8) return true;
+    return false;
+  }
+
+  /** Taking a wedged cab back to the street: half a second, smooth, over whatever held it. */
+  private glide(dt: number, world: Solid): void {
+    this.glideT = Math.max(0, this.glideT - dt);
+    const u = 1 - this.glideT / RESCUE.glide, k = u * u * (3 - 2 * u), a = this.from, b = this.to;
+    this.x = a.x + (b.x - a.x) * k; this.z = a.z + (b.z - a.z) * k; this.yaw = a.yaw + wrapAngle(b.yaw - a.yaw) * k;
+    this.ground = world.groundAt ? world.groundAt(this.x, this.z) : 0;
+    this.y = this.ground; this.vy = 0; this.airborne = false; this.settled = false; this.drifting = false; this.slideT = 0;
+    if (this.glideT <= 0) {
+      const out = 4; this.vx = Math.sin(this.yaw) * out; this.vz = Math.cos(this.yaw) * out;
+      this.anchorX = this.x; this.anchorZ = this.z; this.comeback = this.H.comeback; this.restT = 0;
+    }
   }
 
   /** Front, middle and back of the car, both sides. */
@@ -665,7 +937,7 @@ export class CarBody {
   /** Bounce off another car (a circle). Never into a wall: a push that would is cancelled. */
   push(ox: number, oz: number, r: number): boolean {
     if (this.y - this.ground > 1.4) return false; // flying over it
-    const dx = this.x - ox, dz = this.z - oz, d = Math.hypot(dx, dz);
+    const dx = this.x - ox, dz = this.z - oz, d = len(dx, dz);
     if (!(d <= r) || d < 0.001) return false;
     const nx = dx / d, nz = dz / d;
     const px = this.x, pz = this.z;

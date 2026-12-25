@@ -143,8 +143,7 @@ export class Pedestrians {
   /** Deal a walker onto a block near the taxi (ahead of it when `ahead` is given). */
   private spawn(k: Walker, tx: number, tz: number, minD: number, fx: number, fz: number, ahead: boolean): void {
     const cand = this.cand, candW = this.candW;
-    cand.length = 0; candW.length = 0;
-    let total = 0;
+    let total = 0, m = 0; // (`m` of them are in use: emptying an array throws its memory away)
     for (let i = 0; i < this.walks.length; i++) {
       const w = this.walks[i];
       const cx = (w.x0 + w.x1) / 2, cz = (w.z0 + w.z1) / 2;
@@ -152,11 +151,11 @@ export class Pedestrians {
       if (d > RANGE - 10 || d < minD) continue;
       if (ahead && dx * fx + dz * fz < -8) continue;
       const wt = w.busy * w.busy;
-      cand.push(i); candW.push(wt); total += wt;
+      cand[m] = i; candW[m] = wt; m++; total += wt;
     }
-    if (!cand.length) { k.live = false; return; }
+    if (!m) { k.live = false; return; }
     let r = this.rand() * total, pick = cand[0];
-    for (let i = 0; i < cand.length; i++) { r -= candW[i]; if (r <= 0) { pick = cand[i]; break; } }
+    for (let i = 0; i < m; i++) { r -= candW[i]; if (r <= 0) { pick = cand[i]; break; } }
     k.walk = pick;
     k.p = this.rand() * this.perimeter(this.walks[pick]);
     k.dodge = 0; k.wave = 0; k.look = 0;
@@ -165,11 +164,16 @@ export class Pedestrians {
     this.place(k);
   }
 
+  /** The nearest walker about the cab's path: metres ahead of it (99: nobody), and on which side (+1 left). */
+  nearAhead = 99;
+  nearSide: 1 | -1 = 1;
+
   update(dt: number, taxi: { x: number; z: number; yaw: number; speed: number }, time: number): void {
     if (!this.walks.length) return;
     const tx = taxi.x, tz = taxi.z, fx = Math.sin(taxi.yaw), fz = Math.cos(taxi.yaw);
     const sp = Math.abs(taxi.speed);
     let spawns = this.filled ? 4 : this.walkers.length;
+    this.nearAhead = 99;
     for (let i = 0; i < this.walkers.length; i++) {
       const k = this.walkers[i];
       if (k.live) {
@@ -186,6 +190,7 @@ export class Pedestrians {
       // a cab coming at them: jump clear, sideways from its path
       const rx = k.x - tx, rz = k.z - tz;
       const along = rx * fx + rz * fz, side = rx * fz - rz * fx;
+      if (along > 0 && along < this.nearAhead && Math.abs(side) < 2.9) { this.nearAhead = along; this.nearSide = side >= 0 ? 1 : -1; }
       if (k.dodge <= 0 && sp > 3 && along > -1 && along < 2.5 + sp * 0.32 && Math.abs(side) < 2.4) {
         const sg = side >= 0 ? 1 : -1;
         k.dodge = DODGE_T; k.dx = fz * sg; k.dz = -fx * sg; k.wave = 0;

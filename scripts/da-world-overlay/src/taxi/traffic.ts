@@ -65,6 +65,9 @@ const SPAWN_GAP = 9;
 /** Only cars this close cast a shadow (the sun's map covers about ±44 around the taxi). */
 const SHADOW_NEAR = 42;
 
+/** How far ahead (m) a car sees the taxi coming across and stops for it. */
+const YIELD = 9;
+
 /** Render layer of the traffic (the game camera enables it; see boot.ts). */
 export const TRAFFIC_LAYER = 1;
 
@@ -220,8 +223,7 @@ export class TaxiTraffic {
    */
   private spawn(c: Car, tx: number, tz: number, minD: number, ahead: { x: number; z: number } | null): boolean {
     const cand = this.cand, w = this.candW, lo = this.candLo, hi = this.candHi;
-    cand.length = 0; w.length = 0; lo.length = 0; hi.length = 0;
-    let total = 0;
+    let total = 0, m = 0; // (`m` of them are in use: emptying an array throws its memory away)
     for (const l of this.lanes) {
       const lat = Math.abs(l.axis === 'h' ? l.at - tz : l.axis === 'v' ? l.at - tx : l.at - coastS(tx, tz));
       if (lat > LATERAL) continue;
@@ -232,14 +234,14 @@ export class TaxiTraffic {
       // the street the taxi is on, and the avenues it is about to cross, carry most of the cars
       const q = lat / 14;
       const weight = (b - a) * l.weight / (1 + q * q);
-      cand.push(l); w.push(weight); lo.push(a); hi.push(b);
+      cand[m] = l; w[m] = weight; lo[m] = a; hi[m] = b; m++;
       total += weight;
     }
     if (!total) return false;
     const p = this.tmpP;
     for (let attempt = 0; attempt < 8; attempt++) {
       let r = this.rand() * total, i = 0;
-      while (i < cand.length - 1 && r > w[i]) { r -= w[i]; i++; }
+      while (i < m - 1 && r > w[i]) { r -= w[i]; i++; }
       const l = cand[i];
       const pos = lo[i] + this.rand() * (hi[i] - lo[i]);
       this.laneXZ(l, pos, p);
@@ -292,10 +294,10 @@ export class TaxiTraffic {
     car.flying = true;
   }
 
-  update(dt: number, taxi: { x: number; z: number; yaw?: number }): void {
+  update(dt: number, taxi: { x: number; z: number; yaw?: number; vx?: number; vz?: number }): void {
     const fleet = this.fleet;
     if (!fleet) return;
-    const tx = taxi.x, tz = taxi.z;
+    const tx = taxi.x, tz = taxi.z, vx = taxi.vx ?? 0, vz = taxi.vz ?? 0;
     const limit = Math.ceil(this.cars.length * this.share * this.crowd);
     const fwd = this.tmpF;
     if (taxi.yaw !== undefined) { fwd.x = Math.sin(taxi.yaw); fwd.z = Math.cos(taxi.yaw); }
@@ -349,7 +351,13 @@ export class TaxiTraffic {
         // the taxi in front: brake (and honk, in spirit)
         const dx = tx - c.x, dz = tz - c.z;
         const along = dx * fx + dz * fz, side = Math.abs(dx * fz - dz * fx);
-        if (along > 0 && along < c.len / 2 + 5 && side < 1.8) want = 0;
+        // (from further off when it comes at them down the wrong side: Dec 2026)
+        if (along > 0 && side < 1.8 && along < c.len / 2 + 5 + Math.max(0, -(vx * fx + vz * fz)) * 0.8) want = 0;
+        // the taxi about to cross the road ahead: let it through (Dec 2026: beginners look at the arrow, not at the side streets)
+        else if (along > c.len / 2 + 1.6 && along < c.len / 2 + YIELD && side < 24) {
+          const vl = (vx * fz - vz * fx) * Math.sign(dx * fz - dz * fx); // how fast it goes away from this lane
+          if (vl < -5 && side + vl * 1.7 < 1.8 && Math.abs(vx * fx + vz * fz) < -vl) want = 0;
+        }
         // the tram across the road ahead: give way (it runs down the middle, so a car in the
         // lane beside it, 2.25 m off its centre line, never waits for it)
         for (let b = 0; b < this.blockers.length && want > 0; b++) {

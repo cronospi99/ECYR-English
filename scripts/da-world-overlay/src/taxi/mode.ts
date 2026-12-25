@@ -31,6 +31,12 @@ import { loadSportCar } from './sportcar';
 import { TaxiTraffic, type TrafficCar } from './traffic';
 import { Pedestrians, CROWD_TIERS } from './pedestrians';
 import { Reactions } from './reactions';
+import { TaxiEvents } from './events';
+import { Watch, newRide } from './watch';
+import { CRASH, NEAR, TOUCH, contact, knock } from './contact';
+import { Hands, KEYS } from './pad';
+import { Notices, RANK, fitText, type Rank } from './notices';
+import { CAMERA, FARE, loadLevel, saveLevel, type DriveLevel } from './tuning';
 import { castPassenger } from '../people/cast';
 import { warmPeople } from '../people/warm';
 import { Tram, newTramHit } from './tram';
@@ -62,6 +68,8 @@ const TAXI_FAR = 175;
 
 /** Seconds of green lights after a red-light question (ECYR: fewer questions, more flow). */
 const QUIZ_GAP = 24;
+/** Another car hit faster than this (m/s) is a hard crash. */
+const HARD_CAR = 18;
 
 export interface TaxiDeps {
   engine: Engine;
@@ -146,6 +154,11 @@ export class TaxiMode {
   private fx = new ArcadeFx();
   /** Camera roll into a slide (radians, smoothed). */
   private camRoll = 0;
+  /** How far the camera looks into the bend (radians, smoothed), and the cab's yaw a frame ago. */
+  private camLead = 0;
+  private camYaw = 0;
+  /** The device asks for less movement: no shake, no roll. */
+  private readonly calm = matchMedia('(prefers-reduced-motion: reduce)');
   private street: TaxiTraffic | null = null;
   /** People on the pavements (ECYR). */
   private walkers: Pedestrians | null = null;
@@ -170,11 +183,18 @@ export class TaxiMode {
   /** Who each passenger is, from the pavement to the back seat and out again. */
   private readonly casting = new Map<number, CharacterColors>();
   /** Passengers who have got out: they thank the driver and walk to the door. */
-  private leavers: { person: Character; x: number; z: number; tx: number; tz: number; t: number; happy: boolean }[] = [];
-  /** Everything the driver and the passenger react to goes through here (and voices hook on here). */
-  readonly reactions = new Reactions();
-  private keys = new Set<string>();
-  private touch = { l: false, r: false, gas: false, brake: false, drift: false, boost: false };
+  private leavers: { person: Character; x: number; z: number; tx: number; tz: number; t: number; happy: boolean; /** What they have said so far (1: about the tip, 2: goodbye). */ told: number; fare: number; tip: number }[] = [];
+  /** Everything that happens, said once (events.ts); who feels what about it (reactions.ts: the voices hook on there). */
+  readonly events = new TaxiEvents();
+  readonly reactions = new Reactions(this.events);
+  /** The eyes on the ride: they find out most of what `events` tells. */
+  private readonly watch = new Watch(this.events);
+  private readonly ride = newRide();
+  /** Keyboard, touch and gamepad. */
+  private readonly hands = new Hands();
+  private notices!: Notices;
+  /** Easy or normal driving, as chosen in the garage (a class always drives easy). */
+  private level: DriveLevel = loadLevel();
   private paused = false;
   private governor: FrameGovernor;
   private passengers: Passenger[] = [];
@@ -216,7 +236,6 @@ export class TaxiMode {
   private gpsLineId = '';
   private gpsVoice = (() => { try { return localStorage.getItem('taxi.gpsVoice') !== '0'; } catch { return true; } })();
   private lastSpeakAt = -99;
-  private bestRoute = Infinity;
   private lastReact = -99;
   private shownMoney = 0;
   private hudCache = new Map<string, string>();
@@ -239,8 +258,14 @@ export class TaxiMode {
   private lastPick = -9;
   private lastDashCombo = -9;
   private mapT = 0;
-  private mapBottom = 0;
   private sayH = 0;
+  /** The speech bubble stays below this (px): the map and the panels beside it. */
+  private bubbleTop = 0;
+  private sayW = 0;
+  /** The red light the driver has already been warned about. */
+  private lightTold = -1;
+  /** How fast the cab came to the red light it is stopped at. */
+  private redSpeed = 0;
   private landShake = 0;
   private readonly tmpA = new THREE.Vector3();
   private readonly tmpB = new THREE.Vector3();
@@ -257,6 +282,14 @@ export class TaxiMode {
     this.root = el('div', 'tx');
     this.root.style.display = 'none';
     document.body.appendChild(this.root);
+    this.notices = new Notices(this.root, () => [this.hudEls.txMap, this.hudEls.txTl, this.hudEls.txCombo, this.hudEls.txTime, this.hudEls.txClock, this.hudEls.txEarn, this.hudEls.txGpsL, this.hudEls.txGpsS]);
+    this.hands.onHorn = () => { if (this.active && !this.paused) this.horn(); };
+    this.hands.onStart = () => { if (this.active && !this.paused) this.confirmExit(); };
+    // the wrong way: the passenger says so
+    this.events.on('wrongWay', () => this.react('wrongTurn'));
+    this.events.on('wrongTurn', () => this.react('wrongTurn'));
+    // a brush along a wall: a few sparks, no crash
+    this.events.on('scrape', (e) => { const c = this.car, a = c.yaw + e.data.side * 0.9; this.smoke.sparks(c.x + Math.sin(a) * 1.1, c.z + Math.cos(a) * 1.1, 5, c.y); });
 
     // the arrow over the cab
     this.arrow = new THREE.Group();
@@ -282,18 +315,19 @@ export class TaxiMode {
       this.audio.unlock();
       if (!this.active || this.paused) return;
       const k = e.key.toLowerCase();
-      if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' ', 'w', 'a', 's', 'd', 'shift', 'h'].includes(k)) e.preventDefault();
-      this.keys.add(k);
-      if (k === 'h') this.audio.play('horn');
+      if (KEYS.includes(k)) e.preventDefault();
+      this.hands.keys.add(k);
+      if (k === 'h' && !e.repeat) this.horn();
     });
-    addEventListener('keyup', (e) => this.keys.delete(e.key.toLowerCase()));
-    addEventListener('blur', () => this.keys.clear());
+    addEventListener('keyup', (e) => this.hands.keys.delete(e.key.toLowerCase()));
+    addEventListener('blur', () => this.hands.release(true));
     // a hidden tab: silence (and the touch buttons let go); back: sound again
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) { this.audio.pause(); this.keys.clear(); for (const k of Object.keys(this.touch) as (keyof TaxiMode['touch'])[]) this.touch[k] = false; }
+      if (document.hidden) { this.audio.pause(); this.hands.release(); }
       else this.audio.resume();
     });
-    addEventListener('resize', () => { this.mapBottom = 0; });
+    addEventListener('resize', () => this.fitHud());
+    document.fonts?.addEventListener?.('loadingdone', () => this.fitHud()); // (the real letters are wider)
 
     // a class room starting a shift pulls everybody in
     extListeners.add((from, d) => this.onNet(from, d as Record<string, unknown>));
@@ -446,6 +480,7 @@ export class TaxiMode {
         ${this.custOpen ? `<div class="tx-cust"><div class="tx-card">
           <h2>Customize</h2><button class="tx-cust-x" data-cust="0" aria-label="Close">✕</button>
           <div class="tx-row"><span class="tx-lbl">Fare clock (free ride)</span>${(['relaxed', 'normal', 'crazy'] as const).map((p) => chip('pace', p, p === this.settings.pace, p === 'relaxed' ? '🐢 Relaxed' : p === 'normal' ? '🚕 Normal' : '🔥 Crazy')).join('')}</div>
+          ${inRoom ? '' : `<div class="tx-row"><span class="tx-lbl">Driving · Conducción</span>${chip('drive', 'easy', this.level === 'easy', '🙂 Easy · Fácil')}${chip('drive', 'normal', this.level === 'normal', '🏁 Normal')}<small class="tx-hint">${this.level === 'easy' ? 'The cab helps you in the corners and keeps its lane · Te ayuda en las esquinas y a seguir tu carril' : 'No help: you do all the driving · Sin ayudas: manejas tú'}</small></div>`}
           <div class="tx-row"><span class="tx-lbl">Graphics</span>${(['auto', 'low', 'medium', 'high', 'ultra'] as const).map((v) => chip('gfx', v, v === (readStored() ?? 'auto'), v === 'auto' ? `Auto (${autoTier()})` : v)).join('')}</div>
           <div class="tx-row"><span class="tx-lbl">Cab</span>${(['classic', 'sport'] as const).map((v) => chip('body', v, v === (this.look.body ?? 'classic'), v === 'classic' ? '🚕 Classic' : '🏎️ Sport')).join('')}</div>
           <div class="tx-row"><span class="tx-lbl">Livery</span>${(['checker', 'stripe', 'flames', 'none'] as const).map((v) => chip('stripe', v, v === this.look.stripe, v)).join('')}</div>
@@ -455,7 +490,7 @@ export class TaxiMode {
           <div class="tx-row"><span class="tx-lbl">Hair</span>${DRIVER_HAIR.map((c) => sw('hair', c, c === this.look.driver.hair)).join('')}</div>
           <div class="tx-row"><span class="tx-lbl">Shirt</span>${DRIVER_SHIRTS.map((c) => sw('shirt', c, c === this.look.driver.shirt)).join('')}</div>
           <div class="tx-row"><span class="tx-lbl">Style</span>${DRIVER_OUTFITS.map((o) => chip('outfit', o ?? '', o === this.look.driver.outfit, o === 'cap' ? '🧢 Cap' : o === 'hat' ? '👒 Hat' : o === 'glasses' ? '🕶️ Shades' : 'None')).join('')}</div>
-          <div class="tx-note">Drive: <b>W A S D</b> or arrows · <b>Space</b> drift · <b>Shift</b> turbo · <b>H</b> horn. Tap the brake, then the gas, for a <b>Crazy Dash</b>. Jump the ramps on the beach and the tow trucks' ramps in the streets, fly over the tops of the hills at full speed, and watch out for the tram! On a phone, use the buttons on screen.</div>
+          <div class="tx-note">Drive: <b>W A S D</b> or arrows · <b>Space</b> drift · <b>Shift</b> turbo · <b>H</b> horn. Tap the brake, then the gas, for a <b>Crazy Dash</b>. Jump the ramps on the beach and the tow trucks' ramps in the streets, fly over the tops of the hills at full speed, and watch out for the tram! On a phone, steer with the bar on the left and use the buttons on the right. A <b>gamepad</b> works too: stick to steer, <b>A</b> gas, <b>B</b> brake, <b>X</b> drift, <b>Y</b> turbo.</div>
         </div></div>` : ''}
       </div>`;
     this.root.appendChild(s);
@@ -470,13 +505,14 @@ export class TaxiMode {
       const d = b.dataset;
       this.audio.unlock();
       if (d.cust !== undefined) this.custOpen = d.cust === '1';
-      else if (d.shift !== undefined) { const id = Number(d.shift); if (id === 0 || shiftOpen(id)) this.settings.shift = id; else { this.callout('WIN A STAR ON THE SHIFT BEFORE', '#ff8a3d'); return; } }
+      else if (d.shift !== undefined) { const id = Number(d.shift); if (id === 0 || shiftOpen(id)) this.settings.shift = id; else { this.callout('WIN A STAR ON THE SHIFT BEFORE', '#ff8a3d', RANK.alert); return; } }
       else if (d.goal) this.settings.goal = Number(d.goal);
       else if (d.gfx) {
         // most of a tier is decided while the city is built: start again with the new one
         rememberQuality(d.gfx === 'auto' ? null : d.gfx as QualityName); saveLook(this.look);
         const u = new URL(location.href); u.searchParams.delete('q'); location.replace(u.href); return;
       }
+      else if (d.drive) { this.level = d.drive === 'normal' ? 'normal' : 'easy'; saveLevel(this.level); }
       else if (d.pace) this.settings.pace = d.pace as Settings['pace'];
       else if (d.paint) this.look.color = d.paint;
       else if (d.body) this.look.body = d.body as TaxiLook['body'];
@@ -557,6 +593,7 @@ export class TaxiMode {
       if (now - last < 32) return;
       const step = Math.min(0.1, (now - last) / 1000 || 1 / 30);
       last = now;
+      this.hands.menus(this.root, now);
       t += step * 0.7;
       // the garage turns the cab on its stand; the title screen has it cruising down the road
       p.disc.visible = !this.previewDrive;
@@ -648,7 +685,7 @@ export class TaxiMode {
     this.world = new TaxiWorld();
     scene.add(this.world.group);
     this.walkers = new Pedestrians(this.world.walks, CROWD_TIERS[this.deps.engine.quality.name] ?? CROWD_TIERS.medium, this.deps.engine.camera);
-    this.walkers.onDodge = (x, z) => { this.reactions.emit('dodge', { side: this.sideOf(x, z) }); };
+    this.walkers.onDodge = (x, z) => { this.events.emit('dodge', { side: this.sideOf(x, z) }); };
     scene.add(this.walkers.group);
     this.walkers.onBody = () => { if (this.walkers) void this.deps.engine.precompile(this.walkers.group); };
     this.tram = new Tram();
@@ -691,7 +728,7 @@ export class TaxiMode {
     if (this.look.body === 'sport') this.signHalo.points.position.set(0, 1.3, -0.12); else this.signHalo.points.position.set(0, 1.7, -1.3);
     this.signHalo.points.updateMatrix();
     this.model.group.add(this.signHalo.points);
-    this.reactions.reset();
+    this.events.reset(); this.watch.reset(); this.reactions.reset(); this.notices.clear(); this.lightTold = -1;
     this.reactions.attach(this.model);
     this.clearLeavers();
     this.casting.clear();
@@ -699,13 +736,16 @@ export class TaxiMode {
     // start on Ocean Drive, by the taxi rank; everything from the last shift is dropped
     this.car.reset(TAXI_START.x, TAXI_START.z, TAXI_START.yaw);
     this.car.solid = this.world;
+    // a class drives easy, all of it, so that everybody plays the same
+    this.car.level = sess.connected || this.liveG ? 'easy' : this.level;
+    this.car.onRails = !!this.rail;
+    this.camLead = 0; this.camYaw = this.car.yaw;
     this.street?.clearArea(TAXI_START.x, TAXI_START.z, 22);
     this.money = 0; this.delivered = 0; this.teamDelivered = 0; this.missed = 0; this.asked = 0; this.correct = 0; this.time = 0;
     this.carrying = null; this.destKnown = false; this.passengers = []; this.ranRed.clear(); this.lastQuiz.clear(); this.lastAnyQuiz = -99;
     this.combo = 0; this.comboTime = 0; this.comboLabel = ''; this.driftTick = 0; this.driftTime = 0; this.fareTime = 0; this.fareGiven = 1;
-    this.lastReact = -99; this.lastSpeakAt = -99; this.bestRoute = Infinity; this.lastPick = -9; this.lastDashCombo = -9; this.landShake = 0;
-    this.keys.clear();
-    for (const k of Object.keys(this.touch) as (keyof TaxiMode['touch'])[]) this.touch[k] = false;
+    this.lastReact = -99; this.lastSpeakAt = -99; this.lastPick = -9; this.lastDashCombo = -9; this.landShake = 0;
+    this.hands.release();
     this.say?.remove(); this.say = null; this.sayTimer = 0;
     for (const m of this.passengerMarks.values()) this.dropMark(m);
     this.passengerMarks.clear();
@@ -718,7 +758,7 @@ export class TaxiMode {
     this.audio.start();
     // 3-2-1-GO: the city is drawn and the traffic rolls, the cab waits
     this.countdown = this.rail ? 0 : 3.2; this.lastCount = -1;
-    this.callout(this.shift ? `SHIFT ${this.shift.id} · ${this.shift.name.toUpperCase()}` : this.liveG ? 'DRIVE! EARN THE MOST $' : `DELIVER ${this.settings.goal}!`, '#7fd8ff');
+    this.callout(this.shift ? `SHIFT ${this.shift.id} · ${this.shift.name.toUpperCase()}` : this.liveG ? 'DRIVE! EARN THE MOST $' : `DELIVER ${this.settings.goal}!`, '#7fd8ff', RANK.money);
     if (this.liveG) this.liveBegin(this.liveG);
     if (this.isAuthority()) this.topUpPassengers();
     if (!this.rail) bridge()?.start({ mode: sess.connected || this.liveG ? 'class' : 'solo', meta: { gameMode: 'taxi', passengers: this.settings.goal, pace: this.settings.pace, shift: this.shift?.id ?? 0 } });
@@ -764,7 +804,7 @@ export class TaxiMode {
     this.passengerMarks.clear();
     for (const r of this.remotes.values()) { scene.remove(r.body); r.model?.dispose(); }
     this.remotes.clear();
-    this.say?.remove(); this.say = null;
+    this.say?.remove(); this.say = null; this.notices.clear();
     this.deps.engine.post.setSpeedBlur(0);
     this.retroGrade(false);
     this.hud = null; this.mapCanvas = null;
@@ -803,7 +843,7 @@ export class TaxiMode {
     this.root.innerHTML = '';
     const h = el('div', 'tx-hud');
     h.innerHTML = `
-      <div class="tx-tl"><div class="tx-arrow" id="txArrow"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L94 60 L64 52 L64 96 L36 96 L36 52 L6 60 Z"/></svg></div>
+      <div class="tx-tl" id="txTl"><div class="tx-arrow" id="txArrow"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L94 60 L64 52 L64 96 L36 96 L36 52 L6 60 Z"/></svg></div>
         <div class="tx-info"><div class="tx-k" id="txDK">PASSENGER</div><div class="tx-dn" id="txDN"></div><div class="tx-fare" id="txFare"></div><div class="tx-prog" id="txProg"></div></div></div>
       <div class="tx-tc" id="txMapBox"><canvas id="txMap" width="440" height="300"></canvas></div>
       <div class="tx-tr"><div class="tx-time" id="txTime"><span id="txTimeV">-</span><i class="tx-bonus" id="txBonus"></i></div>
@@ -820,46 +860,42 @@ export class TaxiMode {
     this.hud = h;
     h.querySelector('[data-home]')!.addEventListener('click', () => this.confirmExit());
     const mb = h.querySelector('[data-music]') as HTMLButtonElement;
-    mb.addEventListener('click', () => { this.audio.unlock(); this.audio.setMusic(!this.audio.musicOn); mb.classList.toggle('off', !this.audio.musicOn); this.callout(this.audio.musicOn ? 'MUSIC ON' : 'MUSIC OFF', '#7fd8ff'); });
+    mb.addEventListener('click', () => { this.audio.unlock(); this.audio.setMusic(!this.audio.musicOn); mb.classList.toggle('off', !this.audio.musicOn); this.callout(this.audio.musicOn ? 'MUSIC ON' : 'MUSIC OFF', '#7fd8ff', RANK.info); });
     this.hudEls = {};
-    for (const id of ['txMap', 'txArrow', 'txDK', 'txDN', 'txFare', 'txProg', 'txTime', 'txTimeV', 'txBonus', 'txEarn', 'txGps', 'txGpsL', 'txGpsS', 'txMates', 'txCombo', 'txSpeed', 'txBoost', 'txClock']) this.hudEls[id] = h.querySelector('#' + (id === 'txMap' ? 'txMapBox' : id)) as HTMLElement;
+    for (const id of ['txMap', 'txArrow', 'txDK', 'txDN', 'txFare', 'txProg', 'txTime', 'txTimeV', 'txBonus', 'txEarn', 'txGps', 'txGpsL', 'txGpsS', 'txMates', 'txCombo', 'txSpeed', 'txBoost', 'txClock', 'txTl']) this.hudEls[id] = h.querySelector('#' + (id === 'txMap' ? 'txMapBox' : id)) as HTMLElement;
     this.hudCache.clear();
     this.gps.reset(); this.gpsLineId = ''; this.shownMoney = this.money;
     h.querySelector('#txGps')!.addEventListener('click', () => {
       this.gpsVoice = !this.gpsVoice;
       try { localStorage.setItem('taxi.gpsVoice', this.gpsVoice ? '1' : '0'); } catch { /* ignore */ }
       if (!this.gpsVoice) window.speechSynthesis?.cancel();
-      this.callout(this.gpsVoice ? 'GPS VOICE ON' : 'GPS VOICE OFF', '#7fd8ff');
+      this.callout(this.gpsVoice ? 'GPS VOICE ON' : 'GPS VOICE OFF', '#7fd8ff', RANK.info);
     });
     this.mapCanvas = h.querySelector('#txMap');
     this.mapBase = this.drawMapBase();
-    this.mapBottom = 0; this.mapT = 1;
-    if (isTouchDevice()) this.buildTouch(h.querySelector('#txTouch')!);
+    this.mapT = 1;
+    if (isTouchDevice()) this.hands.buildTouch(h.querySelector('#txTouch')!, () => this.audio.unlock());
+    this.fitHud();
   }
 
-  private buildTouch(host: HTMLElement): void {
-    const pads: [keyof TaxiMode['touch'], string, string, string][] = [
-      ['l', '◀', 'pl', 'Steer left'], ['r', '▶', 'pr', 'Steer right'],
-      ['brake', 'R', 'pv rv', 'Brake / reverse'], ['gas', 'D', 'pd d', 'Accelerate'],
-      ['drift', 'DRIFT', 'small pdr', 'Drift (handbrake)'], ['boost', 'TURBO', 'small pbo', 'Turbo'],
-    ];
-    for (const [k, label, cls, aria] of pads) {
-      const b = el('button', 'tx-pad ' + cls, label);
-      b.setAttribute('aria-label', aria);
-      const active = new Set<number>();
-      const set = () => { const v = active.size > 0; this.touch[k] = v; b.classList.toggle('on', v); };
-      b.addEventListener('pointerdown', (e) => { e.preventDefault(); this.audio.unlock(); active.add(e.pointerId); try { b.setPointerCapture(e.pointerId); } catch { /* ignore */ } set(); });
-      const up = (e: PointerEvent) => { active.delete(e.pointerId); set(); };
-      b.addEventListener('pointerup', up);
-      b.addEventListener('pointercancel', up);
-      b.addEventListener('lostpointercapture', up);
-      b.addEventListener('contextmenu', (e) => e.preventDefault());
-      host.appendChild(b);
-    }
+  /** The labels have changed (or the screen has): make the words fit, and put what hangs below them in its place. */
+  private fitHud(): void {
+    const E = this.hudEls;
+    if (!this.hud?.isConnected || !E.txDN) return;
+    fitText(E.txDN, 2, 11); fitText(E.txGpsL, 2, 12);
+    const tl = E.txTl.getBoundingClientRect(), tr = E.txGps.getBoundingClientRect(), map = E.txMap.getBoundingClientRect();
+    // upright phones have the clock and the GPS under the name; everybody else, beside it
+    E.txCombo.style.top = `${Math.round((tr.left < innerWidth * 0.3 ? Math.max(tl.bottom, tr.bottom) : tl.bottom) + 10)}px`;
+    const x0 = innerWidth / 2 - 130, x1 = innerWidth / 2 + 130;
+    this.bubbleTop = 0;
+    for (const r of [tl, tr, map]) if (r.right > x0 && r.left < x1) this.bubbleTop = Math.max(this.bubbleTop, r.bottom);
+    this.notices.place();
   }
+
+  private horn(): void { this.audio.play('horn'); this.events.emit('horn', {}); }
 
   /** Something on screen holds the game still (a card); release() lets it go. */
-  private hold(): void { this.holds++; this.paused = true; this.keys.clear(); }
+  private hold(): void { this.holds++; this.paused = true; this.hands.release(true); }
   private release(): void { this.holds = Math.max(0, this.holds - 1); this.paused = this.holds > 0 || this.shiftOver; }
 
   private confirmExit(): void {
@@ -878,13 +914,8 @@ export class TaxiMode {
     });
   }
 
-  private callout(text: string, color = '#ffd21f'): void {
-    if (!this.root) return;
-    const c = el('div', 'tx-call big outline', esc(text));
-    c.style.color = color;
-    this.root.appendChild(c);
-    setTimeout(() => c.remove(), 1500);
-  }
+  /** Big words over the road, one at a time (notices.ts). */
+  private callout(text: string, color = '#ffd21f', rank: Rank = RANK.feat): void { this.notices.show(text, color, rank); }
 
   /** A speech bubble anchored over the passenger (follows the cab) or over a fixed spot (they have got out). */
   private bubble(text: string, secs = 2.8, follow = true): void {
@@ -893,23 +924,22 @@ export class TaxiMode {
     this.root.appendChild(this.say);
     this.sayTimer = secs;
     this.sayFollow = follow;
-    this.sayAnchor.set(this.car.x, 1.9, this.car.z);
-    this.sayH = this.say.offsetHeight;
+    this.sayAnchor.set(this.car.x, this.car.y + 1.9, this.car.z);
+    this.sayH = this.say.offsetHeight; this.sayW = this.say.offsetWidth;
     this.placeBubble();
   }
 
   private placeBubble(): void {
     const b = this.say; if (!b) return;
-    if (this.sayFollow) this.sayAnchor.set(this.car.x, 1.9, this.car.z);
+    if (this.sayFollow) this.sayAnchor.set(this.car.x, this.car.y + 1.9, this.car.z);
     const cam = this.deps.engine.camera;
     const v = this.sayProj.copy(this.sayAnchor).project(cam);
     const behind = v.z > 1 || Math.abs(v.x) > 1.2 || Math.abs(v.y) > 1.2;
     b.style.opacity = behind ? '0' : this.sayTimer < 0.25 ? String(Math.max(0, this.sayTimer / 0.25)) : '1';
     const w = innerWidth, h = innerHeight;
-    const x = Math.max(8, Math.min(w - 8, (v.x * 0.5 + 0.5) * w)), y = (-v.y * 0.5 + 0.5) * h;
-    // never over the minimap: sit just below it if the cab is high on the screen
-    if (!this.mapBottom && this.hudEls.txMap) this.mapBottom = this.hudEls.txMap.getBoundingClientRect().bottom;
-    const yy = Math.max(y, this.mapBottom + this.sayH + 16);
+    const half = this.sayW / 2 + 8, x = Math.max(half, Math.min(w - half, (v.x * 0.5 + 0.5) * w)), y = (-v.y * 0.5 + 0.5) * h;
+    // never over the map, the panels or the big words: just below them if the cab is high on the screen
+    const yy = Math.max(y, Math.max(this.bubbleTop, this.notices.bottom) + this.sayH + 16);
     b.style.transform = `translate(${x.toFixed(1)}px, ${yy.toFixed(1)}px) translate(-50%, -100%)`;
   }
 
@@ -921,10 +951,11 @@ export class TaxiMode {
     this.bubble(esc(r.text), secs, follow);
   }
 
-  private setText(id: string, v: string): void {
-    if (this.hudCache.get(id) === v) return;
+  private setText(id: string, v: string): boolean {
+    if (this.hudCache.get(id) === v) return false;
     this.hudCache.set(id, v);
     const e = this.hudEls[id]; if (e) e.textContent = v;
+    return true;
   }
   private setHtml(id: string, v: string): void {
     if (this.hudCache.get(id) === v) return;
@@ -950,19 +981,21 @@ export class TaxiMode {
     }
     E.txArrow.classList.toggle('pick', !dest);
     const dm = tgt ? Math.round(Math.hypot(tgt.x - this.car.x, tgt.z - this.car.z) * 1.5) : 0;
+    let name = false;
     if (dest) {
       this.setText('txDK', 'DESTINATION');
-      this.setText('txDN', dest.emoji + ' ' + dest.name);
+      name = this.setText('txDN', dest.emoji + ' ' + dest.name);
       this.setText('txFare', `FARE $${this.fareOf(this.carrying!)} · ${dm} m`);
     } else if (this.carrying) {
       this.setText('txDK', 'PASSENGER ABOARD');
-      this.setText('txDN', 'Where to?');
+      name = this.setText('txDN', 'Where to?');
       this.setText('txFare', '');
     } else {
       this.setText('txDK', 'NEXT FARE');
-      this.setText('txDN', wait ? 'Pick up a passenger' : 'Looking for fares…');
+      name = this.setText('txDN', wait ? 'Pick up a passenger' : 'Looking for fares…');
       this.setText('txFare', wait ? `${dm} m · follow the arrow` : '');
     }
+    if (name) this.fitHud();
     this.setText('txProg', this.liveG ? `🧍 ${done}  ✅ ${this.correct}/${this.asked}` : `🧍 ${done}/${this.settings.goal}  ✅ ${this.correct}/${this.asked}`);
     // top right: time, earnings (counting up), the GPS under them
     const live = !!(this.carrying && this.destKnown);
@@ -1015,7 +1048,7 @@ export class TaxiMode {
   private updateGps(live: boolean): void {
     const E = this.hudEls, w = this.world!;
     if (!live || !this.carrying) {
-      if (this.gpsLineId) { this.gpsLineId = ''; this.gps.reset(); E.txGps.classList.remove('on'); }
+      if (this.gpsLineId) { this.gpsLineId = ''; this.gps.reset(); E.txGps.classList.remove('on'); E.txGpsL.textContent = ''; E.txGpsS.textContent = ''; this.fitHud(); }
       return;
     }
     const d = w.places[this.carrying.dest];
@@ -1026,6 +1059,7 @@ export class TaxiMode {
     E.txGpsS.textContent = line.es ?? '';
     E.txGps.classList.remove('on'); void E.txGps.offsetWidth; E.txGps.classList.add('on');
     E.txGps.dataset.key = line.key;
+    this.fitHud();
     // optional voice: never over another utterance, never faster than every few seconds
     const syn = window.speechSynthesis;
     if (this.gpsVoice && syn && !syn.speaking && this.time - this.lastSpeakAt > 3.5) { this.lastSpeakAt = this.time; this.deps.speak(line.text); }
@@ -1221,7 +1255,7 @@ export class TaxiMode {
   }
 
   /** The passengers get out on the side of the door they were going to, and walk to it. */
-  private letOut(place: { x: number; z: number } | null, happy: boolean): void {
+  private letOut(place: { x: number; z: number } | null, happy: boolean, fare = 0, tip = 0): void {
     const car = this.car, people = this.model?.takeRiders() ?? [];
     const lx = Math.cos(car.yaw), lz = -Math.sin(car.yaw); // the cab's left
     const to = place ?? { x: car.x + lx * 6, z: car.z + lz * 6 };
@@ -1233,7 +1267,7 @@ export class TaxiMode {
       person.group.rotation.set(0, Math.atan2(car.x - x, car.z - z), 0);
       this.deps.engine.scene.add(person.group);
       if (happy) { person.setEmotion('happy', 1, 3); person.gesture(i ? 'cheer' : 'wave'); } else { person.setEmotion('angry', 1, 3); person.gesture('headShake'); }
-      this.leavers.push({ person, x, z, tx: to.x + i * 0.8, tz: to.z, t: 0, happy });
+      this.leavers.push({ person, x, z, tx: to.x + i * 0.8, tz: to.z, t: 0, happy, told: i ? 2 : 0, fare, tip });
     });
   }
 
@@ -1242,6 +1276,9 @@ export class TaxiMode {
       const l = this.leavers[i];
       l.t += dt;
       const dx = l.tx - l.x, dz = l.tz - l.z, d = Math.hypot(dx, dz), walking = l.t > 1.7;
+      // (one thing at a time: the thanks on arriving, then the tip, then goodbye)
+      if (l.told < 1 && l.t > 1) { l.told = 1; if (l.happy && l.tip >= l.fare * 0.35) this.events.emit('tip', { tip: l.tip }); else if (l.happy && l.tip < l.fare * 0.15) this.events.emit('noTip', { tip: l.tip }); }
+      if (l.told < 2 && walking) { l.told = 2; this.events.emit('goodbye', { happy: l.happy }); }
       if (l.t > 6.5 || (walking && d < 0.5)) { l.person.group.removeFromParent(); l.person.dispose(); this.leavers.splice(i, 1); continue; }
       if (walking) {
         const v = Math.min(d, dt * 1.5);
@@ -1272,7 +1309,7 @@ export class TaxiMode {
     if (this.carrying || !this.world) return;
     for (const p of this.passengers) {
       if (p.taker) continue;
-      if (Math.hypot(p.x - this.car.x, p.z - this.car.z) < 4.2 && Math.abs(this.car.speed) < 5) {
+      if (Math.hypot(p.x - this.car.x, p.z - this.car.z) < FARE.pickRadius && Math.abs(this.car.speed) < FARE.pickSpeed && !this.car.airborne) {
         if (this.isAuthority()) { p.taker = this.myId(); this.syncPassengers(); this.board(p); }
         else if (this.time - this.lastPick > 1) { this.lastPick = this.time; this.deps.session().ext({ k: 'pick', id: p.id }); } // once a second, not every frame
         return;
@@ -1292,7 +1329,7 @@ export class TaxiMode {
     const me = this.castOf(p);
     const friend = p.look % 3 === 0 ? { ...me, body: castPassenger(p.look * 7 + 3, '', new Set([me.body ?? ''])) } : null;
     this.model?.boardPassengers(friend ? [me, friend] : [me]);
-    this.reactions.emit('pickup', { count: friend ? 2 : 1 });
+    this.events.emit('pickup', { count: friend ? 2 : 1 });
     this.reactions.chat('rider', p.clue.length / 14);
     const places = this.world.places;
     const right = places[p.dest];
@@ -1313,14 +1350,14 @@ export class TaxiMode {
       topic: 'places in the city',
       onDone: (ok) => {
         this.destKnown = true;
-        this.reactions.emit('answer', { ok });
-        if (ok) { this.money += 5; this.callout('+$5 GOOD ENGLISH!', '#7dff6a'); }
+        this.events.emit('answer', { ok, what: 'place' });
+        if (ok) { this.money += 5; this.callout('+$5 GOOD ENGLISH!', '#7dff6a', RANK.money); }
         const line = pick(PICKUP_LINES, p.id * 17 + this.delivered).text.replace('{place}', right.name);
         this.bubble(`🧳 ${esc(line)}`, 4.2);
         this.deps.speak(line);
-        this.reactions.emit('destination', { place: right.name, seconds: line.length / 14 });
+        this.events.emit('destination', { place: right.name, seconds: line.length / 14 });
         this.lastSpeakAt = this.time;
-        this.bestRoute = Infinity; this.gps.reset(); this.gpsLineId = '';
+        this.gps.reset(); this.gpsLineId = '';
       },
     });
   }
@@ -1337,13 +1374,14 @@ export class TaxiMode {
     this.money += fare + tip;
     this.delivered++;
     this.audio.play('cash');
-    this.callout(rating === 'SPEEDY' ? `SPEEDY! +$${fare + tip}` : rating === 'GOOD' ? `GOOD! +$${fare + tip}` : `+$${fare + tip}`, rating === 'SLOW' ? '#ffd21f' : '#7dff6a');
+    this.callout(rating === 'SPEEDY' ? `SPEEDY! +$${fare + tip}` : rating === 'GOOD' ? `GOOD! +$${fare + tip}` : `+$${fare + tip}`, rating === 'SLOW' ? '#ffd21f' : '#7dff6a', RANK.money);
     if (this.shift) { const b = CLOCK_BONUS[rating]; this.clock += b; this.flashBonus(`+${b}s`); }
     this.smoke.sparks(this.car.x, this.car.z, 22, this.car.ground);
     this.sayFollow = false;
     this.react('onTime', 2.6, false, true);
-    this.reactions.emit(rating === 'SPEEDY' ? 'arriveFast' : rating === 'GOOD' ? 'arrive' : 'arriveLate', { fare, tip });
-    this.letOut(dest, true);
+    this.events.emit(rating === 'SPEEDY' ? 'arriveFast' : rating === 'GOOD' ? 'arriveOk' : 'arriveLate', { fare, tip, left: this.fareTime });
+    this.car.vx *= 0.5; this.car.vz *= 0.5; // (they get out: the cab eases off by itself)
+    this.letOut(dest, true, fare, tip);
     this.carrying = null;
     this.driftTime = 0;
     const s = this.deps.session();
@@ -1357,11 +1395,11 @@ export class TaxiMode {
     if (!this.carrying) return;
     const p = this.carrying;
     this.carrying = null;
-    this.reactions.emit('tooLate', {});
+    this.events.emit('tooLate', {});
     this.letOut(null, false);
     this.missed++;
     this.audio.play('wrong');
-    this.callout('TOO LATE!', '#ff4a3d');
+    this.callout('TOO LATE!', '#ff4a3d', RANK.alert);
     this.react('late', 2.6, false, true);
     const s = this.deps.session();
     if (s.connected && !this.isAuthority()) s.ext({ k: 'lost', id: p.id });
@@ -1394,12 +1432,15 @@ export class TaxiMode {
       // Reaching a red ❓ light: the cab stops dead and the question comes up.
       const towards = (dx * this.car.vx + dz * this.car.vz) / (d * Math.max(sp, 1e-3));
       const last = this.lastQuiz.get(L.id) ?? -99;
+      if (d < 34 && d > 9 && towards > 0.9 && sp > 5 && this.lightTold !== L.id && this.time - last > 2 && this.events.emit('lightNear', { metres: d })) this.lightTold = L.id;
       if (d < 9 && (towards > 0.2 || sp < 1) && this.time - last > 2) {
         this.lastQuiz.set(L.id, this.time);
         this.lastAnyQuiz = this.time;
+        this.redSpeed = sp;
         this.car.vx = 0; this.car.vz = 0;
         this.audio.play('red');
-        this.reactions.emit('redLight', {});
+        this.lightTold = -1;
+        this.events.emit('redStop', {});
         this.smoke.puff(this.car.x, this.car.z, this.car.yaw, 1, this.car.ground);
         this.smoke.puff(this.car.x, this.car.z, this.car.yaw, 1, this.car.ground);
         this.lightQuestion(L);
@@ -1421,16 +1462,18 @@ export class TaxiMode {
       explain: esc(q.e),
       topic: q.topic,
       onDone: (ok) => {
+        this.events.emit('answer', { ok, what: 'light' });
         if (ok) {
           L.red = false; L.cleared = true; L.timer = 8; L.hold = 0;
           this.money += 10;
           if (this.carrying) { this.fareTime += 4; this.flashBonus('+4s'); }
-          this.callout(this.carrying ? 'GREEN! +$10 +4s' : 'GREEN! +$10', '#7dff6a');
+          this.callout(this.carrying ? 'GREEN! +$10 +4s' : 'GREEN! +$10', '#7dff6a', RANK.money);
         } else {
           // a wrong answer costs money, and the light still lets the cab through
           L.red = false; L.cleared = true; L.timer = 8; L.hold = 0;
           this.money = Math.max(0, this.money - 5);
-          this.callout('−$5 · GO!', '#ff4a3d');
+          this.callout('−$5 · GO!', '#ff4a3d', RANK.money);
+          this.events.emit('redLight', { speed: this.redSpeed });
         }
       },
     });
@@ -1481,7 +1524,7 @@ export class TaxiMode {
     this.shiftOver = true;
     this.paused = true;
     if (this.goalTimer) { clearTimeout(this.goalTimer); this.goalTimer = 0; }
-    this.keys.clear();
+    this.hands.release(); this.notices.clear();
     this.audio.engine(0, 0);
     this.deps.engine.post.setSpeedBlur(0);
     this.root.querySelectorAll('.tx-modal').forEach((m) => m.remove());
@@ -1622,12 +1665,12 @@ export class TaxiMode {
     this.shiftOver = true;
     this.paused = true;
     if (this.goalTimer) { clearTimeout(this.goalTimer); this.goalTimer = 0; }
-    this.keys.clear();
+    this.hands.release(); this.notices.clear();
     this.audio.engine(0, 0);
     this.deps.engine.post.setSpeedBlur(0);
     this.root.querySelectorAll('.tx-modal').forEach((m) => m.remove());
     if (this.carrying) { this.model?.alight(false); this.carrying = null; }
-    this.callout("TIME'S UP!", '#ff5a3d');
+    this.callout("TIME'S UP!", '#ff5a3d', RANK.alert);
     this.audio.play('star');
     this.finishReport(false);
     this.liveReport('fin');
@@ -1751,8 +1794,8 @@ export class TaxiMode {
    * ================================================================ */
 
   private updateAmbient(dt: number): void {
-    this.street?.update(dt, { x: this.car.x, z: this.car.z, yaw: this.car.yaw });
-    this.walkers?.update(dt, { x: this.car.x, z: this.car.z, yaw: this.car.yaw, speed: this.car.speed }, this.time);
+    this.street?.update(dt, this.car);
+    this.walkers?.update(dt, this.car, this.time);
     const tram = this.tram;
     if (tram) {
       tram.update(dt, this.car, this.street?.cars ?? []);
@@ -1773,13 +1816,13 @@ export class TaxiMode {
     this.audio.play('crash');
     this.smoke.sparks(h.x, h.z, Math.min(40, 10 + Math.round(cs * 1.6)), h.y + 0.8);
     this.landShake = Math.max(this.landShake, Math.min(0.75, 0.2 + cs * 0.025));
-    if (cs < 10) return;
+    if (cs < 10) { this.events.emit('crash', { what: 'tram', speed: cs }); return; }
     tram.knock(h.tram, cs, h.lat);
     if (this.time - this.lastTramCrash > 2.5) { this.callout('TRAM CRASH!', '#ff8a3d'); this.flash(); }
     this.lastTramCrash = this.time;
     this.model?.land(Math.min(1.5, cs / 14));
-    this.combo = 0; this.comboTime = 0;
-    this.reactions.emit('crash', { what: 'tram', speed: cs });
+    this.dropCombo('crash');
+    this.events.emit('crashHard', { what: 'tram', speed: cs });
     if (this.carrying && this.destKnown) this.react('crash');
   }
 
@@ -1789,48 +1832,43 @@ export class TaxiMode {
    * miss, CRAZY THROUGH, worth a tip that grows with every one in a row.
    * Drifting with a fare aboard counts too. A crash ends the combo.
    */
-  private trafficChaos(dt: number): void {
+  private trafficChaos(dt: number, gas: boolean): void {
     this.chaosSp = Math.hypot(this.car.vx, this.car.vz);
-    const sp = this.chaosSp;
     const street = this.street;
-    if (street) for (const c of street.cars) this.chaosHit(c, 0);
+    if (street) for (const c of street.cars) this.chaosHit(c, 0, dt, gas);
     const tr = this.deps.traffic;
-    if (tr?.cars && tr.knock) for (const c of tr.cars()) this.chaosHit(c, 1);
+    if (tr?.cars && tr.knock) for (const c of tr.cars()) this.chaosHit(c, 1, dt, gas);
     // drifting with a passenger: a tip for every second of it
-    if (this.car.drifting && this.carrying && sp > 9) {
+    if (this.car.drifting && this.carrying && this.chaosSp > 9) {
       this.driftTick += dt;
-      if (this.driftTick > 1.5) { this.driftTick = 0; this.bumpCombo('CRAZY DRIFT'); this.reactions.emit('drift', { seconds: this.driftTime }); }
+      if (this.driftTick > 1.5) { this.driftTick = 0; this.bumpCombo('CRAZY DRIFT'); }
     } else this.driftTick = 0;
-    if (this.comboTime > 0) { this.comboTime -= dt; if (this.comboTime <= 0) this.combo = 0; }
+    if (this.comboTime > 0) { this.comboTime -= dt; if (this.comboTime <= 0) this.dropCombo('time'); }
   }
 
-  /** One car against the cab. kind 0 = the taxi game's own street traffic, 1 = the walking city's (no per-frame closures). */
-  private chaosHit(c: StreetCar & Partial<TrafficCar>, kind: 0 | 1): void {
-    if (c.flying) return;
-    const dx = this.car.x - c.x, dz = this.car.z - c.z;
-    if (Math.abs(dx) > 7 || Math.abs(dz) > 7) return;
-    const sp = this.chaosSp;
-    const sn = Math.sin(c.yaw), co = Math.cos(c.yaw);
-    const lx = dx * co - dz * sn, lz = dx * sn + dz * co;
-    const hx = c.wid / 2 + 0.62, hz = c.len / 2 + 1.0;
-    if (Math.abs(lx) < hx && Math.abs(lz) < hz) {
-      if (sp > 7) {
-        const kvx = this.car.vx * 1.1, kvz = this.car.vz * 1.1;
-        if (kind === 0) this.street!.knock(c as TrafficCar, kvx, kvz);
-        else { const tr = this.deps.traffic!; tr.knock!(c, kvx, kvz); }
-        this.car.vx *= 0.8; this.car.vz *= 0.8;
-        this.audio.play('crash');
-        this.smoke.sparks((this.car.x + c.x) / 2, (this.car.z + c.z) / 2, 18, this.car.ground);
-        if (this.combo > 1) this.callout('CRASH! COMBO LOST', '#ff8a3d');
-        this.combo = 0; this.comboTime = 0;
-        this.reactions.emit('crash', { what: 'car', speed: sp });
-        if (this.carrying && this.destKnown) this.react('crash');
-      } else if (this.car.push(c.x, c.z, Math.min(hx, hz) + 0.4) && sp > 4) this.audio.play('crash');
-    } else if (sp > 13 && Math.abs(lx) < hx + 1.5 && Math.abs(lz) < hz + 0.6 && this.time - c.grazed > 2) {
-      c.grazed = this.time;
+  /** One car against the cab (contact.ts). kind 0 = the taxi game's own street traffic, 1 = the walking city's (no per-frame closures). */
+  private chaosHit(c: StreetCar & Partial<TrafficCar>, kind: 0 | 1, dt: number, gas: boolean): void {
+    const sp = this.chaosSp, what = contact(this.car, c, this.time, dt, gas);
+    if (what === CRASH) {
+      if (kind === 0) this.street!.knock(c as TrafficCar, knock.x, knock.z);
+      else this.deps.traffic!.knock!(c, knock.x, knock.z);
+      this.audio.play('crash');
+      this.smoke.sparks((this.car.x + c.x) / 2, (this.car.z + c.z) / 2, 18, this.car.ground);
+      if (this.combo > 1) this.callout('CRASH! COMBO LOST', '#ff8a3d');
+      this.dropCombo('crash');
+      this.events.emit(sp > HARD_CAR ? 'crashHard' : 'crash', { what: 'car', speed: sp });
+      if (this.carrying && this.destKnown && sp > 6) this.react('crash');
+    } else if (what === TOUCH) { if (sp > 4) this.audio.play('crash'); }
+    else if (what === NEAR) {
       this.bumpCombo('CRAZY THROUGH');
-      this.reactions.emit('nearMiss', { side: this.sideOf(c.x, c.z), combo: this.combo });
+      this.events.emit('nearMiss', { side: this.sideOf(c.x, c.z), speed: sp, combo: this.combo });
     }
+  }
+
+  /** The combo is over: somebody was hit, or nothing has happened for three seconds. */
+  private dropCombo(why: 'crash' | 'time'): void {
+    if (this.combo > 1) this.events.emit('comboLost', { count: this.combo, why });
+    this.combo = 0; this.comboTime = 0;
   }
 
   /** Which side of the cab something is on: +1 left, -1 right. */
@@ -1844,6 +1882,7 @@ export class TaxiMode {
     this.comboLabel = label;
     this.money += Math.min(5, this.combo);
     this.audio.play('combo', Math.min(8, this.combo));
+    if (this.combo > 1) this.events.emit('comboUp', { label, count: this.combo });
     const box = this.hudEls.txCombo ?? (this.root?.querySelector('#txCombo') as HTMLElement | null);
     if (box) { box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop'); }
   }
@@ -1910,25 +1949,27 @@ export class TaxiMode {
         const before = this.clock;
         this.clock -= dt;
         if (this.clock <= 10 && Math.ceil(this.clock) !== Math.ceil(before) && this.clock > 0) this.audio.play('tick');
-        if (this.clock <= 0) { this.clock = 0; if (!this.goalTimer) { this.callout('TIME UP!', '#ff5a3d'); this.results(false, 'TIME UP'); } }
+        if (this.clock <= 0) { this.clock = 0; if (!this.goalTimer) { this.callout('TIME UP!', '#ff5a3d', RANK.alert); this.results(false, 'TIME UP'); } }
       }
+      this.events.time = this.time;
+      if (this.street) car.assist.cars = this.street.cars;
       const { hit } = car.update(dt, inp, this.world);
       if (this.rail) this.rail(dt, car);
-      const ev = car.events;
-      if (hit && this.chaosSp > 5) this.reactions.emit('crash', { what: 'wall', speed: this.chaosSp });
-      if (hit) { this.audio.play('crash'); if (this.carrying && this.destKnown && Math.abs(car.speed) > 6) this.react('crash'); }
+      const ev = car.events, lit = inp.boost && car.boostFuel > 0.02;
+      this.chaosSp = Math.hypot(car.vx, car.vz);
+      if (!this.rail) this.lookAround(dt, lit, inp.brake > 0);
+      const knocked = hit && !(ev.graze && ev.impact < 7);
+      if (knocked) { this.audio.play('crash'); if (this.carrying && this.destKnown && Math.abs(car.speed) > 6) this.react('crash'); }
       if (ev.dash) {
-        this.reactions.emit('dash', { speed: car.speed });
-        this.audio.play('dash'); this.callout('CRAZY DASH!'); this.flash();
+        this.audio.play('dash'); if (!this.carrying) this.callout('CRAZY DASH!'); this.flash();
         this.fx.shock(car.x - Math.sin(car.yaw) * 1.6, car.z - Math.cos(car.yaw) * 1.6, 0.6, car.ground);
         if (this.carrying && this.time - this.lastDashCombo > 2) { this.lastDashCombo = this.time; this.bumpCombo('CRAZY DASH'); }
       }
+      if (ev.slingshot > 3) { this.audio.play('dash'); this.fx.shock(car.x - Math.sin(car.yaw) * 1.6, car.z - Math.cos(car.yaw) * 1.6, 0.3 + ev.slingshot * 0.05, car.ground); }
       if (ev.kick) { this.audio.play('kick'); this.smoke.puff(car.x, car.z, car.yaw, 1, car.ground); }
-      if (ev.launch) this.reactions.emit('jump', { speed: car.speed, vy: car.vy });
       if (ev.launch) { this.audio.play('launch'); this.callout('AIR!', '#7de0ff'); }
       if (ev.land) {
         this.model.land(ev.land);
-        this.reactions.emit('land', { strength: ev.land, air: ev.air });
         this.audio.play('land');
         this.landShake = Math.min(0.55, 0.15 + ev.land * 0.25);
         if (ev.land > 0.5) this.fx.shock(car.x, car.z, ev.land, car.ground);
@@ -1937,41 +1978,27 @@ export class TaxiMode {
       }
       if (this.deps.traffic && !this.deps.traffic.cars) for (const p of this.deps.traffic.carPositions()) if (car.push(p.x, p.z, 1.9) && Math.hypot(car.vx, car.vz) > 6) this.audio.play('crash');
       this.updateAmbient(dt);
-      if (!this.rail) { this.trafficChaos(dt); this.tramCrash(); }
-      // what the people in the cab make of the driving itself
-      if (car.drifting && !this.wasDrifting) this.reactions.emit('drift', { seconds: 0 });
-      this.wasDrifting = car.drifting;
-      const lit = inp.boost && car.boostFuel > 0.02;
-      if (lit && !this.wasBoosting && car.speed > 4) this.reactions.emit('boost', { speed: car.speed });
-      this.wasBoosting = lit;
-      if (inp.brake > 0 && !this.wasBraking && car.speed > 15) this.reactions.emit('brake', { speed: car.speed });
-      this.wasBraking = inp.brake > 0;
+      if (!this.rail) { this.trafficChaos(dt, inp.throttle > 0); this.tramCrash(); }
       this.reactions.update(dt);
       if (car.drifting) { this.driftTime += dt; if (Math.floor(this.driftTime * 2) !== Math.floor((this.driftTime - dt) * 2)) this.audio.play('drift'); }
       // tyre smoke when drifting, spinning away from a stop or braking hard; sparks on a hit; marks on the road
       {
         const spd = Math.hypot(car.vx, car.vz);
         const onGround = !car.airborne;
-        const amt = !onGround ? 0 : car.drifting ? 0.9 : inp.throttle > 0 && spd < 5 ? 0.3 : inp.brake > 0 && car.speed > 9 ? 0.45 : 0;
+        const amt = !onGround ? 0 : car.drifting ? 0.9 : inp.throttle > 0 && spd < 5 ? 0.3 : inp.brake > 0 && car.speed > 9 ? 0.45 : car.scrubbing && spd > 14 ? 0.3 : 0;
         if (!this.smoke.points.parent) { engine.scene.add(this.smoke.points); this.smoke.setViewportHeight(window.innerHeight); }
         if (amt > 0) this.smoke.puff(car.x, car.z, car.yaw, amt, car.y);
-        if (hit) this.smoke.sparks(car.x + Math.sin(car.yaw) * 1.5, car.z + Math.cos(car.yaw) * 1.5, 14, car.y);
-        this.skids.track(car.x, car.z, car.ground, car.yaw, onGround && (car.drifting || car.kickT > 0 || (inp.brake > 0 && car.speed > 12)));
-        const boosting = inp.boost && car.boostFuel > 0.02;
+        if (knocked) this.smoke.sparks(car.x + Math.sin(car.yaw) * 1.5, car.z + Math.cos(car.yaw) * 1.5, 14, car.y);
+        this.skids.track(car.x, car.z, car.ground, car.yaw, onGround && (car.drifting || car.kickT > 0 || (inp.brake > 0 && car.speed > 12) || (car.scrubbing && spd > 13)));
+        const boosting = lit;
         engine.post.setSpeedBlur(boosting || car.dashT > 0 ? 0.9 : Math.max(0, (spd - 20) / 45));
       }
       if (this.carrying && !this.shiftOver) {
         this.fareTime -= dt;
         const dest = this.world.places[this.carrying.dest];
-        if (Math.hypot(dest.x - car.x, dest.z - car.z) < 5.5 && Math.abs(car.speed) < 6 && !car.airborne) this.deliver();
+        if (Math.hypot(dest.x - car.x, dest.z - car.z) < FARE.dropRadius && Math.abs(car.speed) < FARE.dropSpeed && !car.airborne) this.deliver();
         else if (this.fareTime <= 0) this.failFare();
-        else if (this.fareTime < 5.5 && Math.ceil(this.fareTime) !== Math.ceil(this.fareTime + dt)) { this.audio.play('tick'); this.reactions.emit('hurry', { left: this.fareTime }); }
-        else if (this.destKnown) {
-          // driving away from the door for a good while: the passenger notices
-          const md = Math.abs(dest.x - car.x) + Math.abs(dest.z - car.z);
-          if (md < this.bestRoute) this.bestRoute = md;
-          else if (md > this.bestRoute + 34 && Math.abs(car.speed) > 6) { this.bestRoute = md; this.reactions.emit('wrongWay', { metres: md }); this.react('wrongTurn'); }
-        }
+        else if (this.fareTime < 5.5 && Math.ceil(this.fareTime) !== Math.ceil(this.fareTime + dt)) this.audio.play('tick');
       } else if (!this.carrying && !this.shiftOver && !this.rail) this.tryPickup();
       if (!this.rail) this.checkLights();
       this.sendCar();
@@ -1997,7 +2024,7 @@ export class TaxiMode {
     }
     g.rotation.x += (pitchT - g.rotation.x) * Math.min(1, dt * 10);
     // roll, pitch, springs and steering are the model's own (smoothed, still when parked)
-    this.model.animate(car.speed, car.steer, dt, inp.brake > 0 && car.speed > 0.5, sky.night, car.drifting);
+    this.model.animate(car.speed, car.steer, dt, (inp.brake > 0 && car.speed > 0.5) || car.scrubbing, sky.night, car.drifting);
 
     // the arrow (and the waypoint the HUD arrow reads: worked out once a frame)
     const target = this.carrying ? (this.destKnown ? this.world.places[this.carrying.dest] : null) : this.nearestWaiting();
@@ -2053,29 +2080,38 @@ export class TaxiMode {
     const fx = Math.sin(car.yaw), fz = Math.cos(car.yaw);
     // ECYR hills: the camera rides the street (smoothed, so a crest doesn't jolt it) and never
     // dips under the hill behind the cab
-    this.camGround += (car.ground - this.camGround) * Math.min(1, dt * 6);
+    this.camGround += (car.ground - this.camGround) * ease(6, dt);
     if (Math.abs(car.ground - this.camGround) > 12) this.camGround = car.ground;
-    const air = Math.max(0, car.air);
+    const air = Math.max(0, car.air), calm = this.calm.matches;
+    // it looks into the bend as the cab turns, and a touch towards the arrow's corner before it
+    {
+      let turned = car.yaw - this.camYaw; if (turned > Math.PI) turned -= Math.PI * 2; else if (turned < -Math.PI) turned += Math.PI * 2;
+      this.camYaw = car.yaw;
+      const near = car.assist.turnIn, corner = sp > 4 && near < CAMERA.cornerFrom ? -this.watch.route.side * CAMERA.corner * (1 - near / CAMERA.cornerFrom) : 0;
+      const bend = dt > 0 ? Math.max(-CAMERA.leadMax, Math.min(CAMERA.leadMax, (turned / dt) * CAMERA.lead)) : 0;
+      this.camLead += ((sp > 1 ? bend + corner : 0) - this.camLead) * ease(5, dt);
+    }
     const back = 7.4 + sp * 0.11, up = this.camGround + 3.3 + sp * 0.03 + air * 0.6;
     const want = this.tmpA.set(car.x - fx * back, up, car.z - fz * back);
-    this.camPos.lerp(want, Math.min(1, dt * 5));
+    this.camPos.lerp(want, ease(CAMERA.follow, dt));
     const camFloor = this.world.groundAt(this.camPos.x, this.camPos.z) + 1.6;
     if (this.camPos.y < camFloor) this.camPos.y = camFloor;
-    const look = this.tmpB.set(car.x + fx * 4, this.camGround + 1.1 + air * 0.8, car.z + fz * 4);
-    this.camLook.lerp(look, Math.min(1, dt * 7));
+    const lx = Math.sin(car.yaw + this.camLead), lz = Math.cos(car.yaw + this.camLead), far = 4 + sp * 0.06;
+    const look = this.tmpB.set(car.x + lx * far, this.camGround + 1.1 + air * 0.8, car.z + lz * far);
+    this.camLook.lerp(look, ease(CAMERA.look, dt));
     if (this.landShake > 0) this.landShake = Math.max(0, this.landShake - dt * 1.6);
-    const shake = (car.bump < 0.25 ? (0.25 - car.bump) * 0.9 : 0) + this.landShake;
-    cam.position.set(this.camPos.x + (Math.random() - 0.5) * shake, this.camPos.y + (Math.random() - 0.5) * shake, this.camPos.z);
+    const shake = calm ? 0 : ((car.bump < 0.25 ? (0.25 - car.bump) * 0.9 : 0) + this.landShake) * CAMERA.shake;
+    cam.position.set(this.camPos.x + Math.sin(elapsed * 61) * 0.5 * shake, this.camPos.y + Math.sin(elapsed * 83 + 1) * 0.5 * shake, this.camPos.z);
     cam.lookAt(this.camLook);
     // lean into a slide, the way arcade racers sell a drift (a few degrees, smoothed)
     {
       const vl = car.vx * fz - car.vz * fx;
-      const want = car.airborne ? 0 : Math.max(-1, Math.min(1, vl / 14)) * (car.drifting ? 0.075 : 0.03);
-      this.camRoll += (want - this.camRoll) * Math.min(1, dt * 4);
+      const want = car.airborne || calm ? 0 : Math.max(-1, Math.min(1, vl / 14)) * (car.drifting ? CAMERA.rollDrift : CAMERA.roll);
+      this.camRoll += (want - this.camRoll) * ease(4, dt);
       if (Math.abs(this.camRoll) > 1e-4) cam.rotateZ(this.camRoll);
     }
     const fov = cabFov(sp, (inp.boost && car.boostFuel > 0.02) || car.dashT > 0) + (car.dashT > 0 ? 4 : 0);
-    if (Math.abs(cam.fov - fov) > 0.05) { cam.fov += (fov - cam.fov) * Math.min(1, dt * 4); cam.updateProjectionMatrix(); }
+    if (Math.abs(cam.fov - fov) > 0.05) { cam.fov += (fov - cam.fov) * ease(4, dt); cam.updateProjectionMatrix(); }
     environment.follow(elapsed, this.tmpC.set(car.x, car.ground, car.z));
     cam.updateMatrixWorld();
     this.fx.update(dt, {
@@ -2090,29 +2126,34 @@ export class TaxiMode {
     this.updateHud(dt);
   }
 
-  private wasDrifting = false;
-  private wasBoosting = false;
-  private wasBraking = false;
   /** The roof sign's own glow by night (it used to be the bloom's). */
   private readonly signHalo = new Halos([0, 0, 0, 3.2], '#ffc83a', 0.85);
   private readonly idleInput: DriveInput = { throttle: 0, brake: 0, steer: 0, handbrake: false, boost: false };
   private lastCount = -1;
 
+  /** What watch.ts needs to know of the ride this frame. */
+  private lookAround(dt: number, turbo: boolean, brake: boolean): void {
+    const r = this.ride, p = this.carrying, w = this.world!, wait = p ? null : this.nearestWaiting(), dest = p && this.destKnown ? w.places[p.dest] : null;
+    r.target = dest ?? wait;
+    r.fare = dest ? p!.id : 0; r.place = dest ? dest.name : ''; r.fareLeft = this.fareTime; r.fetching = wait ? wait.id : 0;
+    r.turbo = turbo; r.brake = brake; r.traffic = this.street ? this.street.cars : null;
+    r.personAhead = this.walkers ? this.walkers.nearAhead : 99; r.personSide = this.walkers ? this.walkers.nearSide : 1;
+    this.watch.update(dt, this.car, r, w);
+  }
+
+  private readonly railInput: DriveInput = { throttle: 1, brake: 0, steer: 0, handbrake: false, boost: false };
   private input(): DriveInput {
-    if (this.paused) return { throttle: 0, brake: 0, steer: 0, handbrake: false, boost: false };
-    if (this.rail) return { throttle: 1, brake: 0, steer: 0, handbrake: false, boost: false };
-    const k = this.keys, t = this.touch;
-    const up = k.has('w') || k.has('arrowup') || t.gas;
-    const down = k.has('s') || k.has('arrowdown') || t.brake;
-    const left = k.has('a') || k.has('arrowleft') || t.l;
-    const right = k.has('d') || k.has('arrowright') || t.r;
-    return { throttle: up ? 1 : 0, brake: down ? 1 : 0, steer: (right ? 1 : 0) - (left ? 1 : 0), handbrake: k.has(' ') || t.drift, boost: k.has('shift') || t.boost };
+    if (this.paused) { this.hands.menus(this.root, performance.now()); return this.idleInput; }
+    return this.rail ? this.railInput : this.hands.read();
   }
 }
 
 function isTouchDevice(): boolean {
   return matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 }
+
+/** How much of the way there after `dt` seconds, at `rate` per second: the same at any frame rate. */
+function ease(rate: number, dt: number): number { return 1 - Math.exp(-rate * dt); }
 
 function fmt(t: number): string {
   const m = Math.floor(t / 60), s = Math.floor(t % 60);
