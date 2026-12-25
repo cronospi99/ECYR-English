@@ -1,0 +1,81 @@
+/* Wear Them! (wt-): la persona sobre su tarima de feria y el armario con la ropa colgada. Solo se animan transform y opacity. */
+.wt{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column}
+.wt-bg{z-index:0}
+.wt>.ty-top{flex:none}
+.wt .ty-track{height:40px;filter:drop-shadow(0 3px 0 rgb(20 35 79/.25))}
+.wt-load{position:absolute;inset:0;z-index:4}
+.wt-main{position:relative;z-index:1;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(56vw,860px));gap:24px;padding:4px max(28px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(28px,env(safe-area-inset-left))}
+/* llega a los bordes de la pantalla: al acercarse, el cuerpo sale por abajo sin un corte a la vista */
+.wt-hero{position:relative;min-width:0;min-height:0;margin:0 -12px calc(-20px - env(safe-area-inset-bottom)) calc(-1*max(28px,env(safe-area-inset-left)))}
+.wt-podium{position:absolute;left:50%;bottom:-1.5%;width:min(94%,430px);height:15%;transform:translateX(-50%);transition:transform .45s var(--out),opacity .3s ease}
+/* al acercarse a una prenda ya no se ven los pies: la tarima baja con ellos */
+.wt-hero[data-zoom] .wt-podium{opacity:0;transform:translate(-50%,60%)}
+.wt-wait{position:absolute;left:34%;right:34%;top:14%;bottom:8%;border-radius:40% 40% 14% 14%;background:rgb(255 255 255/.55);animation:wt-breathe 1.2s ease-in-out infinite alternate}
+@keyframes wt-breathe{from{opacity:.55}to{opacity:1}}
+.wt-pct{position:absolute;left:30%;right:30%;bottom:10px;height:14px;overflow:hidden;border-radius:8px;background:#fff;border:3px solid var(--ink)}.wt-pct>i{display:block;height:100%;background:var(--sun);transform-origin:0 50%}
+.wt-lost{position:absolute;left:50%;top:50%;width:min(320px,90%);transform:translate(-50%,-50%);padding:18px 18px 24px;text-align:center;background:var(--bad-bg);color:var(--bad-ink);border:var(--line) solid var(--ink);border-radius:var(--r2);box-shadow:0 var(--lift) 0 var(--ink)}.wt-lost p{margin:0 0 14px;font-size:max(17px,var(--f-min));font-weight:800;line-height:1.3}
+.wt-side{min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.wt-say{flex:none;display:flex;align-items:center;gap:14px}.wt-say .ty-say{flex:1;width:auto;max-width:none;margin:0}
+.wt-say .ty-say.ticket::before,.wt-say .ty-say.ticket::after{display:none}
+.wt-say .ty-round[aria-pressed="true"]>span{background:var(--sun)}
+/* armario: dos barras y la ropa colgada de ellas */
+.wt-closet{flex:0 1 auto;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:0;padding:0 14px 16px;overflow:hidden;background:repeating-linear-gradient(90deg,#f3d9a6 0 58px,#ecce95 58px 60px);border:12px solid var(--wood);border-radius:20px;outline:var(--line) solid var(--ink);box-shadow:inset 0 0 0 var(--line) var(--ink),inset 0 22px 0 rgb(20 35 79/.12),0 calc(var(--lift) + 4px) 0 var(--ink);margin:var(--line) var(--line) calc(var(--line) + var(--lift))}
+.wt-peg{position:relative;min-width:0;min-height:0;padding:44px 8px 0;display:flex}
+.wt-peg::before{content:"";position:absolute;top:18px;left:-20px;right:-20px;height:11px;background:linear-gradient(180deg,#fff 0 3px,#c3cbd8 3px);border-block:3px solid var(--ink)}
+.wt-c{position:relative;flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;padding:8px;color:var(--ink);background:#fff;border:var(--line) solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink);cursor:pointer;transform-origin:50% -26px;transition:transform .16s var(--out),background-color .15s ease}
+.wt-c::before{content:"";position:absolute;left:50%;top:-35px;width:30px;height:34px;margin-left:-15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 34' fill='none' stroke='%2314234f' stroke-width='4.500' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 9c0-9 14-9 14 0 0 6-7 6-7 13M2 32l13-10 13 10'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (hover:hover){.wt-c:hover:not(:disabled){transform:rotate(-2.5deg)}}
+.wt-c:active:not(:disabled){transform:translateY(3px)}
+.wt-c:disabled{cursor:default}
+.wt-g{flex:1;min-height:0;width:100%;aspect-ratio:1.12;display:grid;place-items:center}
+.wt-ico{display:block;width:100%;height:100%;min-height:0;object-fit:contain;transform:scale(1.16)}.wt-g{position:relative}.wt-g>.wt-ico{position:absolute;inset:0}
+.wt-ico-t{padding:0 4px;font-size:max(15px,var(--f-min));font-weight:800;line-height:1.15;text-align:center}
+.wt-ico-w{width:62%;height:66%;border-radius:16px;background:#e6e9f1;animation:wt-breathe .9s ease-in-out infinite alternate}
+.wt-l{flex:none;width:100%;margin-top:4px;padding-top:4px;border-top:3px solid var(--ink);font-family:var(--display);font-weight:400;font-size:clamp(14px,1.35vw,21px);line-height:1.05;text-align:center;text-wrap:balance}
+.wt-c.ok{background:var(--sun);animation:wt-yes .5s var(--out)}
+.wt-c.bad{background:#e4ddcf}.wt-c.bad .wt-ico{opacity:.4}
+.wt-c.no{animation:ty-shake .42s ease-in-out}
+.ty-tick.x{background:#8e1b1b}
+@keyframes wt-yes{25%{transform:rotate(-7deg)}55%{transform:rotate(5deg)}80%{transform:rotate(-2deg)}}
+.wt-tip{align-self:center;flex:none;margin:0;min-height:46px;display:grid;align-content:center;padding:8px 22px;border-radius:13px;background:var(--paper);border:var(--line) solid var(--ink);box-shadow:0 4px 0 var(--ink);font-size:max(16px,calc(var(--f-min)*1.06));line-height:1.2;font-weight:800;text-align:center}
+.wt-tip b{font-weight:900}.wt-tip[data-tone="ok"]{background:var(--ok-bg);color:var(--ok-ink)}.wt-tip[data-tone="bad"]{background:var(--bad-bg);color:var(--bad-ink)}.wt-tip[data-tone="show"]{background:var(--hint)}
+/* lista de lo que se puso */
+.wt-card{display:flex;flex-direction:column;gap:16px;min-height:0;padding:22px 24px calc(20px + var(--lift));background:var(--paper);border:var(--line) solid var(--ink);border-radius:var(--r3);box-shadow:0 var(--lift) 0 var(--ink);animation:ty-rise .32s var(--out) both}
+.wt-card .ty-h{font-size:var(--f-main)}
+.wt-card ul{margin:0;padding:0;list-style:none;flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;border:3px solid var(--ink);border-radius:16px;background:#fff}
+.wt-card li{display:flex;align-items:center;gap:12px;padding:5px 12px 5px 7px;font-size:var(--f-opt);line-height:1.2;font-weight:800}.wt-card li+li{border-top:3px dotted var(--ink)}.wt-card li>span{flex:1}
+.wt-card li button{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--sun);border:3px solid var(--ink);color:var(--ink);cursor:pointer}.wt-star{flex:none;color:#c98a00}
+.wt-card>.ty-btn{flex:none}
+
+@media (min-width:1700px) and (min-height:900px){.wt-main{gap:40px;padding-inline:56px}.wt-side{gap:28px}.wt-podium{width:min(86%,600px)}.wt-peg{padding:50px 12px 0}}
+/* pantallas de computador bajitas: el armario manda en alto */
+@media (min-aspect-ratio:1/1){.wt-closet{flex:0 1 min(60dvh,calc(min(56vw,860px)*.74))}.wt-g{aspect-ratio:auto}}
+@media (max-aspect-ratio:1/1){
+  .wt-main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:14px;padding-inline:max(22px,env(safe-area-inset-left))}
+  /* alto fijo: que aparezcan los nombres en las tarjetas no mueve a la persona */
+  .wt-closet{height:clamp(300px,38dvh,470px)}.wt-g{aspect-ratio:auto}
+  .wt-hero{margin:0 0 -12px}.wt-podium{width:min(70%,400px);bottom:0}
+}
+@media (max-width:599px){
+  /* los banderines bajan a su propia línea, sobre el cielo */
+  .wt .ty-top-mid{position:absolute;left:0;right:0;top:100%}.wt .ty-top-mid+*{margin-left:auto}.wt .ty-track{height:34px}
+  .wt-closet{height:clamp(214px,33dvh,300px)}
+  .wt-main{gap:10px;padding:26px 10px calc(10px + env(safe-area-inset-bottom))}
+  .wt-side{gap:11px}.wt-say{gap:9px}.wt-say .ty-say{padding:7px 12px 7px 8px}
+  .wt-podium{width:62%;height:13%;bottom:1%}
+  .wt-closet{padding:0 6px 10px;border-width:8px;border-radius:16px}.wt-peg{padding:32px 5px 0}.wt-peg::before{top:11px;height:9px}
+  .wt-c{padding:5px;border-radius:12px;box-shadow:0 4px 0 var(--ink)}.wt-c::before{top:-27px;width:22px;height:26px;margin-left:-11px}
+  .wt-l{font-size:14px;margin-top:2px;padding-top:2px;border-top-width:2px}.wt-tip{min-height:38px;padding:5px 14px;font-size:15px}
+  .wt-card{gap:12px;padding:14px 14px calc(14px + var(--lift))}
+}
+@media (max-height:480px){
+  .wt .ty-track{height:28px}
+  .wt-main{grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:12px;padding:0 max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+  .wt-hero{margin:0 -4px calc(-8px - env(safe-area-inset-bottom)) calc(-1*max(12px,env(safe-area-inset-left)))}
+  .wt-side{gap:9px;justify-content:flex-start}.wt-say{gap:9px}.wt-say .ty-say{padding:3px 12px 3px 5px}.wt-say .ty-say-t{font-size:18px;line-height:1.1}.wt-say .ty-ear{width:44px;height:44px}
+  .wt-closet{flex:1 1 0;padding:0 6px 7px;border-width:6px;border-radius:14px;margin-bottom:calc(var(--line) + 5px)}.wt-peg{padding:22px 5px 0}.wt-peg::before{top:5px;height:8px;border-width:2px}
+  .wt-c{padding:3px;border-radius:11px;border-width:2.5px;box-shadow:0 3px 0 var(--ink)}.wt-c::before{top:-20px;width:17px;height:20px;margin-left:-8px}.wt-l{font-size:14px;margin-top:1px;padding-top:1px;border-top-width:2px;line-height:1}
+  .wt-tip{min-height:32px;padding:3px 14px;font-size:14px;box-shadow:0 3px 0 var(--ink)}
+  .wt-card{gap:9px;padding:10px 14px calc(8px + var(--lift))}.wt-card .ty-h{font-size:22px}.wt-card li{font-size:16px;padding-block:2px}.wt-card .ty-s-xl .ty-face{min-height:46px;font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){.wt-c,.wt-podium{transition:none}.wt-c.ok,.wt-c.no,.wt-card,.wt-wait,.wt-ico-w{animation:none}}

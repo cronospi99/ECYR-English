@@ -6,7 +6,7 @@
  */
 import type { CharacterInfo, CharacterRole } from '@/lib/characters';
 import type { Action, Agent } from './crowd';
-import type { Place } from './world/types';
+import type { MapSpec, Place } from './world/types';
 
 type Noun = 'woman' | 'man' | 'girl' | 'boy' | CharacterRole;
 
@@ -62,8 +62,9 @@ export interface Question {
   desc: Description;
   en: string;
   es: string;
-  /** Solo la parte "the woman who…", para el título. */
+  /** Solo la parte "the woman who…" / "la mujer que…", para el acierto. */
   enShort: string;
+  esShort: string;
   difficulty: number;
 }
 
@@ -78,6 +79,32 @@ function nounFits(n: Noun, i: CharacterInfo): boolean {
 function fits(d: Description, a: Agent): boolean {
   return nounFits(d.noun, a.info) && a.action === d.action && (d.place === null || a.place === d.place);
 }
+
+/**
+ * Acciones que de lejos se ven casi igual: quien espera de pie también mira alrededor o parece escuchar, y en una
+ * pareja que conversa los dos "están hablando". Si dos personas solo se diferencian en esto, la pista no vale.
+ */
+const LOOKALIKE: Partial<Record<Action, readonly Action[]>> = {
+  waiting: ['lookingAround', 'listening'],
+  lookingAround: ['waiting', 'listening'],
+  listening: ['waiting', 'lookingAround', 'talking'],
+  talking: ['listening'],
+};
+/** A esta distancia (m) de un sitio con nombre, cualquiera diría que la persona está allí. */
+const NEAR_PLACE = 2.1;
+
+/** ¿Un estudiante podría decir, con razón, que la persona `b` es la de la pista? (más amplio que `fits`). */
+function couldBe(d: Description, b: Agent, map: MapInfo): boolean {
+  if (!nounFits(d.noun, b.info)) return false;
+  if (b.action !== d.action && !LOOKALIKE[d.action]?.includes(b.action)) return false;
+  if (d.place === null || b.place === d.place) return true;
+  // sentados: el asiento manda (quien está en el sillón no está "en el sofá", aunque queden cerca)
+  if (b.action === 'sitting' || b.moving) return false;
+  return [...map.spots, ...map.pairs.flat()].some((s) => s.place === d.place && Math.hypot(s.x - b.x, s.z - b.z) < NEAR_PLACE);
+}
+
+/** Lo que las preguntas necesitan saber del escenario. */
+export type MapInfo = Pick<MapSpec, 'places' | 'spots' | 'pairs'>;
 
 function nounText(n: Noun, gender: 'f' | 'm', indefinite: boolean) {
   if (n in BASIC) { const b = BASIC[n as keyof typeof BASIC]; return { en: indefinite ? b.enA : `the ${b.en}`, es: indefinite ? b.esA : b.es }; }
@@ -136,17 +163,17 @@ function difficultyOf(d: Description, a: Agent): number {
  * Arma `count` preguntas para la multitud dada, de fácil a difícil, sin repetir persona.
  * `used` son índices que ya se preguntaron (no se repiten en el mismo mapa).
  */
-export function makeQuestions(agents: Agent[], places: Place[], count: number, rand: () => number, used = new Set<number>()): Question[] {
+export function makeQuestions(agents: Agent[], map: MapInfo, count: number, rand: () => number, used = new Set<number>()): Question[] {
   const pool: Question[] = [];
   for (const a of agents) {
     if (used.has(a.idx)) continue;
     for (const d of candidates(a)) {
-      const matches = agents.filter((b) => fits(d, b));
-      if (matches.length !== 1) continue;
-      const t = describe(d, a.info.gender, places);
+      if (agents.some((b) => b !== a && couldBe(d, b, map))) continue;
+      const t = describe(d, a.info.gender, map.places);
       pool.push({
         target: a.idx, desc: d, difficulty: difficultyOf(d, a) + rand() * 0.6,
         enShort: t.en,
+        esShort: t.es,
         en: `Find ${t.en}.`,
         es: `${encuentra(t.es)}.`,
       });
@@ -178,3 +205,5 @@ export function makeQuestions(agents: Agent[], places: Place[], count: number, r
 
 /** Para las pruebas: ¿cuántas personas encajan con la descripción? */
 export const countMatches = (d: Description, agents: Agent[]) => agents.filter((a) => fits(d, a)).length;
+/** Para las pruebas: ¿cuántas personas podrían pasar por la de la pista a simple vista? */
+export const countCouldBe = (d: Description, agents: Agent[], map: MapInfo) => agents.filter((a) => couldBe(d, a, map)).length;

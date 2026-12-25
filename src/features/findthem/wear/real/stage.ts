@@ -12,7 +12,7 @@ import { attribute, float, floor, fract, mix, normalMap, positionView, smoothste
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { CharacterLibrary, type Character } from '@/lib/characters';
 import { indexBody, section, type BodyIndex } from '@/lib/characters/garments';
-import type { Traits } from '../../traits';
+import type { Traits } from '../traits';
 import { disposeBody, outfit, type Garment } from './outfit3d';
 import { makeFabric, type FabricMaterial } from './fabrics';
 
@@ -110,6 +110,8 @@ export class WearStage {
   /** Fotogramas dibujados (pruebas). */
   frames = 0;
   onLost: (() => void) | null = null;
+  /** Se perdió la GPU: este escenario ya no dibuja. */
+  lost = false;
   private gripped = new WeakSet<Person>();
 
   private constructor(r: T.WebGPURenderer, private o: StageOptions) {
@@ -198,7 +200,8 @@ export class WearStage {
     el.addEventListener('pointermove', this.onMove);
     el.addEventListener('pointerup', this.onUp);
     el.addEventListener('pointercancel', this.onUp);
-    el.addEventListener('webglcontextlost', this.onContextLost, false);
+    // three avisa aquí tanto si se pierde el contexto WebGL como el dispositivo WebGPU
+    (r as unknown as { onDeviceLost: (i: { api: string; message?: string }) => void }).onDeviceLost = this.deviceLost;
     document.addEventListener('visibilitychange', this.onVis);
     r.setAnimationLoop(this.tick);
   }
@@ -477,7 +480,8 @@ export class WearStage {
 
   // ───────────────────────────── arrastrar para girar ─────────────────────────────
   private onDown = (e: PointerEvent) => {
-    if (this.dragging) return;
+    // otro dedo no roba el giro; un toque nuevo sí reemplaza a uno que el sistema cortó sin avisar
+    if (this.dragging && !e.isPrimary) return;
     this.dragging = { id: e.pointerId, x: e.clientX, t: performance.now() };
     this.yawV = 0;
     this.renderer.domElement.style.cursor = 'grabbing';
@@ -485,6 +489,8 @@ export class WearStage {
   private onMove = (e: PointerEvent) => {
     const d = this.dragging;
     if (!d || d.id !== e.pointerId) return;
+    // el botón se soltó fuera del lienzo sin que llegara el aviso: se acabó el arrastre
+    if (e.pointerType === 'mouse' && e.buttons === 0) { this.onUp(e); return; }
     const dx = e.clientX - d.x;
     if (Math.abs(dx) > 2 && !this.renderer.domElement.hasPointerCapture(e.pointerId)) {
       try { this.renderer.domElement.setPointerCapture(e.pointerId); } catch { /* sin captura */ }
@@ -602,7 +608,13 @@ export class WearStage {
     this.visible = document.visibilityState !== 'hidden';
     if (this.visible) this.clock.reset?.();
   };
-  private onContextLost = (e: Event) => { e.preventDefault(); this.onLost?.(); };
+  private deviceLost = (info: { api: string; message?: string }) => {
+    if (this.disposed || this.lost) return;
+    this.lost = true;
+    console.warn(`[wear] ${info.api} perdido: ${info.message ?? ''}`);
+    this.renderer.setAnimationLoop(null);
+    this.onLost?.();
+  };
 
   // ───────────────────────────── pruebas (scripts/test-wear-them.mjs) ─────────────────────────────
   private frozen = false;
@@ -788,7 +800,6 @@ export class WearStage {
       el.removeEventListener('pointermove', this.onMove);
       el.removeEventListener('pointerup', this.onUp);
       el.removeEventListener('pointercancel', this.onUp);
-      el.removeEventListener('webglcontextlost', this.onContextLost);
     });
     this.onLost = null;
     for (const p of this.people.values()) {

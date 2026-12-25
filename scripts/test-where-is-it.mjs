@@ -129,7 +129,7 @@ N('on', onT, []); // no anchors
   ok(findTip(tips, 'among', 'between') === 'tip3', 'tip dash');
   ok(findTip(tips, 'in', 'on') === undefined, 'no tip');
 }
-// 6) content: every follow item solvable, every describe item consistent
+// 6) content: every item solvable, and the place the correction shows is right too
 {
   const fs = await import('node:fs');
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/content/generated/where-is-it.json'), 'utf8'));
@@ -146,39 +146,29 @@ N('on', onT, []); // no anchors
       if (s.anchors.some((a) => !bx(a))) bad.push(`${it.id}: unknown anchor in ${s.anchors}`);
       if (!RELATIONS.includes(s.relation)) bad.push(`${it.id}: unknown relation ${s.relation}`);
     }
-    if (it.mode === 'follow') {
-      // group steps by object: all of an object's steps must hold at once
-      for (const oid of new Set(steps.map((s) => s.object))) {
-        const def = sc.objects.find((o) => o.id === oid); const mine = steps.filter((s) => s.object === oid);
-        if (!def || mine.some((s) => s.anchors.some((a) => !bx(a)))) continue;
-        let found = false;
-        for (let x = 0; x <= 1 - def.w + 1e-9 && !found; x += 0.01) for (let y = 0; y <= 1 - def.h + 1e-9 && !found; y += 0.01) {
-          const snapped = snapDrop({ x, y, w: def.w, h: def.h, z: 0 }, sc.anchors.map((a, i) => ({ anchor: boxes[i], surface: a.surface, container: a.container })));
-          for (const layer of ['auto', 'back']) {
-            const o = { ...snapped, z: depthFor(snapped, boxes, layer) };
-            if (mine.every((s) => check(s.relation, o, s.anchors.map(bx)))) { found = true; break; }
-          }
+    // group steps by object: all of an object's steps must hold at once
+    for (const oid of new Set(steps.map((s) => s.object))) {
+      const def = sc.objects.find((o) => o.id === oid); const mine = steps.filter((s) => s.object === oid);
+      if (!def || mine.some((s) => s.anchors.some((a) => !bx(a)))) continue;
+      let found = false;
+      for (let x = 0; x <= 1 - def.w + 1e-9 && !found; x += 0.01) for (let y = 0; y <= 1 - def.h + 1e-9 && !found; y += 0.01) {
+        const snapped = snapDrop({ x, y, w: def.w, h: def.h, z: 0 }, sc.anchors.map((a, i) => ({ anchor: boxes[i], surface: a.surface, container: a.container })));
+        for (const layer of ['auto', 'back']) {
+          const o = { ...snapped, z: depthFor(snapped, boxes, layer) };
+          if (mine.every((s) => check(s.relation, o, s.anchors.map(bx)))) { found = true; break; }
         }
-        if (!found) bad.push(`${it.id} [${it.level}] UNSOLVABLE follow: ${oid} ${mine.map((s) => s.relation + ' ' + s.anchors).join(' + ')}`);
       }
-    } else {
-      const def = sc.objects.find((o) => o.id === it.object);
-      const A = eng.anchorsForRelation(sc, it.relation, it.anchors).map(bx);
-      const ids = eng.anchorsForRelation(sc, it.relation, it.anchors);
-      const others = sc.anchors.filter((a) => !ids.includes(a.id)).map((a) => bx(a.id));
-      const pl = place(it.relation, def, A, others);
-      const hid = others.filter((q) => { const c = ({ x: pl.x, y: pl.y, w: def.w, h: def.h }); const ox = Math.max(0, Math.min(c.x + c.w, q.x + q.w) - Math.max(c.x, q.x)), oy = Math.max(0, Math.min(c.y + c.h, q.y + q.h) - Math.max(c.y, q.y)); return (ox * oy) / (c.w * c.h) >= 0.05; });
-      if (hid.length) bad.push(`${it.id} [${it.level}] describe: placement of "${it.relation}" overlaps a non-target anchor`);
-      const o = { x: pl.x, y: pl.y, w: def.w, h: def.h, z: pl.z };
-      if (!check(it.relation, o, A)) bad.push(`${it.id} [${it.level}] describe: placing "${it.relation}" ${it.anchors} fails its own check`);
-      const { options, correct } = eng.optionsFor(sc, it);
-      if (options[correct].relation !== it.relation) bad.push(`${it.id}: keyed option "${options[correct].label}" is not relation "${it.relation}"`);
-      options.forEach((op, i) => { if (i !== correct && op.relation && check(op.relation, o, eng.anchorsForRelation(sc, op.relation, it.anchors).map(bx))) bad.push(`${it.id} [${it.level}] describe AMBIGUOUS: distractor "${op.label}" also true at the placement`); });
+      if (!found) bad.push(`${it.id} [${it.level}] UNSOLVABLE: ${oid} ${mine.map((s) => s.relation + ' ' + s.anchors).join(' + ')}`);
+    }
+    // where the object slides to after a mistake must satisfy the relation it teaches
+    for (const s of steps) {
+      const def = sc.objects.find((o) => o.id === s.object), ids = eng.anchorsForRelation(sc, s.relation, s.anchors);
+      const pl = place(s.relation, def, ids.map(bx), sc.anchors.filter((a) => !ids.includes(a.id)).map((a) => bx(a.id)));
+      if (!check(s.relation, { x: pl.x, y: pl.y, w: def.w, h: def.h, z: pl.z }, ids.map(bx))) bad.push(`${it.id} [${it.level}]: placing "${s.relation}" ${s.anchors} fails its own check`);
     }
   }
   bad.forEach((m) => console.log('  CONTENT', m));
-  if (process.argv.includes('--strict')) ok(!bad.length, `${bad.length} content problems`);
-  else console.log(`  (${bad.length} content warnings; use --strict to fail on them)`);
+  ok(!bad.length, `todas las preguntas tienen solución y la corrección que se enseña cumple su propia frase (${bad.length} con problemas)`);
 }
 
 // 4) shared team-mode (QR) rules, still used by Find Them! and Live Quiz (Where Is It? has no team mode)

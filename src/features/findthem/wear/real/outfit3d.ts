@@ -6,7 +6,7 @@
  * solo crea o quita lo que cambia. Las geometrías se guardan por personaje (se reutilizan entre rondas).
  */
 import * as T from 'three';
-import type { Traits, WearColor } from '../../traits';
+import type { Traits, WearColor } from '../traits';
 import {
   Z, clearOver, relaxEdge, skinnedFromBody, trimHidden, beanie, mitten, scarf, collar, edgeRib, lathe, merge, radialProfile, rigid, ring, roundedBox, section, shell, skirt, tube,
   type BodyIndex, type Constraint,

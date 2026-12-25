@@ -1,5 +1,5 @@
 import raw from '@/content/generated/where-is-it.json';
-import { check, isRelation, place, RELATIONS, ROOM, type Box, type Relation } from './relations';
+import { ROOM, check, depthFor, snapDrop, type Box } from './relations';
 import { logical } from './logic';
 import type { World } from './gfx/layout';
 
@@ -13,12 +13,12 @@ export interface SceneDef {
 export interface Step { object: string; relation: string; anchors: string[] }
 export interface ItemDef extends Step {
   id: string; scene: string; level: string; mode: Mode;
-  text?: string; options?: string[]; answer?: string | number; steps?: Step[];
+  text?: string; steps?: Step[];
 }
 interface Data { scenes: SceneDef[]; items: ItemDef[]; tips_es?: Record<string, string> }
 export const DATA = raw as unknown as Data;
 export const LEVELS = ['A1', 'A2', 'B1', 'B2'] as const;
-export type Mode = 'follow' | 'describe' | 'people';
+export type Mode = 'follow' | 'people';
 export const ROUND_LENGTH = 10;
 
 export const sceneOf = (id: string) => DATA.scenes.find((s) => s.id === id);
@@ -36,8 +36,8 @@ export const ROOMS = DATA.scenes.map((s) => s.id);
  * the chosen level first, then the nearest easier levels, then harder ones, and no anchor used more than twice when
  * there is a choice. Without a room (old mixed mode): the chosen level first, then easier levels, then anything left.
  */
-export function buildRound(level: string, mode: Mode, n = ROUND_LENGTH, scene?: string | null): ItemDef[] {
-  const valid = DATA.items.filter((i) => i.mode === mode && sceneOf(i.scene) && (!scene || i.scene === scene) && itemIsLogical(i));
+export function buildRound(level: string, n = ROUND_LENGTH, scene?: string | null): ItemDef[] {
+  const valid = DATA.items.filter((i) => sceneOf(i.scene) && (!scene || i.scene === scene) && itemIsLogical(i));
   const rank = (l: string) => LEVELS.indexOf(l as (typeof LEVELS)[number]);
   const target = rank(level);
   if (!scene) {
@@ -65,17 +65,17 @@ export function buildRound(level: string, mode: Mode, n = ROUND_LENGTH, scene?: 
   take(2, false); take(99, false); take(99, true);
   return shuffle(picked);
 }
-export const countFor = (level: string, mode: Mode) => DATA.items.filter((i) => i.mode === mode && i.level === level && itemIsLogical(i)).length;
 /** False for an item whose answer would teach an illogical placement ("the teddy bear is in the armchair"). It stays in
  *  the content but is never shown. */
 export const itemIsLogical = (it: ItemDef) => stepsOf(it).every((s) => logical(it.scene, s.object, s.relation, s.anchors[0]));
 
 // --- round state (pure, so a team mode can reuse it later) ---------------------------------------
-export interface RoundState { items: ItemDef[]; index: number; score: number; streak: number; best: number; correct: number; done: boolean }
-export const newRound = (items: ItemDef[]): RoundState => ({ items, index: 0, score: 0, streak: 0, best: 0, correct: 0, done: false });
+export interface RoundState { items: ItemDef[]; index: number; score: number; streak: number; best: number; correct: number; done: boolean; /** right or wrong, question by question */ results: boolean[] }
+export const newRound = (items: ItemDef[]): RoundState => ({ items, index: 0, score: 0, streak: 0, best: 0, correct: 0, done: false, results: [] });
 export function recordResult(s: RoundState, ok: boolean): RoundState {
+  if (s.results.length > s.index) return s; // one answer per question
   const streak = ok ? s.streak + 1 : 0;
-  return { ...s, streak, best: Math.max(s.best, streak), correct: s.correct + (ok ? 1 : 0), score: s.score + (ok ? 10 + (streak >= 3 ? 5 : 0) : 0) };
+  return { ...s, results: [...s.results, ok], streak, best: Math.max(s.best, streak), correct: s.correct + (ok ? 1 : 0), score: s.score + (ok ? 10 + (streak >= 3 ? 5 : 0) : 0) };
 }
 export const nextItem = (s: RoundState): RoundState => (s.index + 1 >= s.items.length ? { ...s, done: true } : { ...s, index: s.index + 1 });
 
@@ -100,93 +100,35 @@ export function instruction(scene: SceneDef, s: Step): string {
   return `Put the ${scene.objects.find((o) => o.id === s.object)?.word ?? s.object} ${s.relation} ${anchorPhrase(scene, s.anchors, s.relation)}.`;
 }
 /** Object words that take "are" (a pair of things). */
-export const PLURAL = new Set(['scissors', 'glasses', 'slippers', 'socks', 'shoes']);
+const PLURAL = new Set(['scissors', 'glasses', 'slippers', 'socks', 'shoes']);
 export const sentence = (scene: SceneDef, obj: string, relation: string, ids: string[]) => {
   const w = scene.objects.find((o) => o.id === obj)?.word ?? obj;
   return `The ${w} ${PLURAL.has(w) ? 'are' : 'is'} ${relation} ${anchorPhrase(scene, ids, relation)}.`;
 };
 
-/** Anchor ids a relation needs (between: 2, among: 3), borrowing other anchors of the scene when the item has fewer. */
+/**
+ * Where a dropped object ends up. The magnet (surfaces, containers) helps, but it must never spoil a drop that was
+ * already right: in front of the wardrobe is not inside it. `boxOf` gives the other loose objects of the item.
+ */
+export function dropBox(scene: SceneDef, steps: Step[], id: string, raw: Box, layer: Layer, boxOf: (id: string) => Box | null): { box: Box; hint?: { rel: string; anchors: string[] } } {
+  const own = scene.anchors.map((a) => ({ anchor: anchorBox(scene, a.id)!, surface: a.surface, container: a.container })), all = own.map((a) => a.anchor);
+  const box = snapDrop(raw, own), mine = steps.filter((s) => s.object === id);
+  const holds = (b: Box) => mine.length > 0 && mine.every((s) => {
+    const A = s.anchors.map((k) => anchorBox(scene, k) ?? boxOf(k));
+    return A.every(Boolean) && check(s.relation, { ...b, z: depthFor(b, all, layer) }, A as Box[]);
+  });
+  if (holds(box) || !holds(raw)) return { box };
+  return { box: raw, hint: { rel: mine[0]!.relation, anchors: anchorsForRelation(scene, mine[0]!.relation, mine[0]!.anchors) } };
+}
+
+/** Anchor ids a relation needs (between: 2, among: 3, opposite: the thing and the gap), borrowing other anchors of the scene when the item has fewer. */
 export function anchorsForRelation(scene: SceneDef, relation: string, ids: string[]): string[] {
+  // opposite the bank, across the zebra crossing: what lies in between counts too
+  if (['opposite', 'across from', 'facing'].includes(relation)) return ids.slice(0, 2);
   const need = relation === 'between' || relation === 'on either side of' ? 2 : relation === 'among' || relation === 'amid' ? 3 : 1;
   if (ids.length >= need) return need === 1 ? ids.slice(0, 1) : ids;
   const extra = scene.anchors.filter((a) => !ids.includes(a.id)).map((a) => a.id);
   return [...ids, ...extra].slice(0, need);
-}
-
-const CONFUSABLE: Record<string, string[]> = {
-  in: ['on', 'under', 'next to', 'behind'], on: ['in', 'above', 'under', 'next to'], under: ['on', 'behind', 'below', 'in'],
-  'next to': ['near', 'between', 'in front of', 'behind'], behind: ['in front of', 'under', 'next to', 'in'],
-  'in front of': ['behind', 'opposite', 'next to', 'near'], between: ['among', 'next to', 'near', 'opposite'],
-  near: ['next to', 'opposite', 'by', 'between'], opposite: ['in front of', 'next to', 'near', 'across from'],
-  above: ['over', 'on', 'below', 'under'], below: ['under', 'above', 'beneath', 'on'],
-  amid: ['between', 'among', 'near', 'in'],
-  over: ['above', 'on', 'under', 'across from'], among: ['between', 'near', 'next to', 'in'],
-};
-export const relationIn = (text: string): Relation | null => {
-  // "the desk on the left" is the name of a piece, not a relation
-  const t = text.toLowerCase().replace(/\bat the front of\b/g, 'FRONTOF').replace(/ on the (left|right)\b/g, '');
-  let best: Relation | null = null;
-  for (const r of RELATIONS) if (new RegExp(`(^|[^a-z])${r}([^a-z]|$)`).test(t) && (!best || r.length > best.length)) best = r;
-  return best;
-};
-export interface Option { label: string; relation: Relation | null }
-export function optionsFor(scene: SceneDef, it: ItemDef): { options: Option[]; correct: number } {
-  const base = it.options?.length ? it.options : null;
-  let opts: Option[];
-  if (base) {
-    opts = base.map((o) => (isRelation(o.toLowerCase()) ? { label: sentence(scene, it.object, o.toLowerCase(), anchorsForRelation(scene, o.toLowerCase(), it.anchors)), relation: o.toLowerCase() as Relation } : { label: o, relation: relationIn(o) }));
-  } else {
-    const rels = shuffle(CONFUSABLE[it.relation] ?? ['in', 'on', 'under', 'behind', 'next to']).filter((r) => r !== it.relation).slice(0, 3);
-    opts = shuffle([it.relation, ...rels]).map((r) => ({ label: sentence(scene, it.object, r, anchorsForRelation(scene, r, it.anchors)), relation: r as Relation }));
-  }
-  const norm = (s: string) => s.toLowerCase().replace(/[^a-z ]/g, '').trim();
-  let correct = -1;
-  const keyed = typeof it.answer === 'number' ? it.answer : -1;
-  // swap any wrong option that is illogical in real life for a logical wrong one about the same furniture
-  const used = new Set(opts.map((o) => o.relation));
-  opts = opts.map((o, i) => {
-    if (i === keyed || o.relation === it.relation || !o.relation || logical(scene.id, it.object, o.relation, anchorOf(scene, o.label) ?? it.anchors[0])) return o;
-    const alt = (SWAP[it.relation] ?? SWAP_ANY).concat(SWAP_ANY).find((r) => !used.has(r as Relation) && r !== it.relation && logical(scene.id, it.object, r, it.anchors[0]) && wrongAt(scene, it, r));
-    if (!alt) return o;
-    used.add(alt as Relation);
-    return { label: sentence(scene, it.object, alt, anchorsForRelation(scene, alt, it.anchors)), relation: alt as Relation };
-  });
-  if (typeof it.answer === 'number') correct = it.answer;
-  else if (typeof it.answer === 'string') {
-    const a = it.answer;
-    correct = opts.findIndex((o) => norm(o.label) === norm(a));
-    if (correct < 0) { const r = isRelation(a.toLowerCase()) ? a.toLowerCase() : relationIn(a); correct = opts.findIndex((o) => o.relation === r); }
-  }
-  if (correct < 0) correct = opts.findIndex((o) => o.relation === it.relation);
-  return { options: opts, correct: Math.max(0, correct) };
-}
-
-/** Logical wrong options to try, by the correct relation (each is false where the correct one is true). */
-const SWAP: Record<string, string[]> = {
-  in: ['next to', 'in front of', 'on', 'under'], inside: ['next to', 'in front of', 'on'], within: ['next to', 'in front of'],
-  on: ['under', 'next to', 'in front of', 'in'], 'on top of': ['under', 'next to', 'in front of'],
-  under: ['on', 'next to', 'in front of'], beneath: ['on', 'next to', 'in front of'], underneath: ['on top of', 'next to', 'in front of'],
-  below: ['next to', 'in front of', 'opposite'], behind: ['in front of', 'next to', 'on'], 'in front of': ['behind', 'next to'],
-};
-const SWAP_ANY = ['next to', 'in front of', 'behind', 'opposite'];
-/** True when relation r is false where the item's object sits (so a swapped-in wrong option stays wrong). */
-function wrongAt(scene: SceneDef, it: ItemDef, r: string): boolean {
-  const def = scene.objects.find((o) => o.id === it.object);
-  if (!def || !isRelation(r)) return false;
-  const ids = anchorsForRelation(scene, it.relation, it.anchors);
-  const A = ids.map((i) => anchorBox(scene, i)).filter((b): b is Box => !!b);
-  const others = scene.anchors.filter((a) => !ids.includes(a.id)).map((a) => anchorBox(scene, a.id) as Box);
-  const pl = place(it.relation, def, A, others);
-  const B = anchorsForRelation(scene, r, it.anchors).map((i) => anchorBox(scene, i)).filter((b): b is Box => !!b);
-  return !check(r, { x: pl.x, y: pl.y, w: def.w, h: def.h, z: pl.z }, B);
-}
-/** The anchor a hand-written option talks about (its last "the <word>"). */
-function anchorOf(scene: SceneDef, label: string): string | undefined {
-  const t = label.toLowerCase();
-  let best: AnchorDef | undefined; let at = -1;
-  for (const a of scene.anchors) { const i = t.lastIndexOf(`the ${a.word.toLowerCase()}`); if (i > at || (i === at && i >= 0 && best && a.word.length > best.word.length)) { at = i; best = a; } }
-  return at >= 0 ? best?.id : undefined;
 }
 
 export type Layer = 'auto' | 'back' | 'front';

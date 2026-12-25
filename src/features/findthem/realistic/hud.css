@@ -1,0 +1,65 @@
+/* La partida con la piel de la feria (fh-): la escena llega a todos los bordes y nada tapa el centro. */
+.fh{position:absolute;inset:0;overflow:hidden;background:#bfe6ff}
+.fh-awn{position:absolute;inset:0 0 auto;z-index:1;height:15px;pointer-events:none;background:repeating-linear-gradient(90deg,#c62f3a 0 32px,#fff4dc 32px 64px);border-bottom:3px solid var(--ink)}
+.fh .ty-track{filter:drop-shadow(0 3px 0 rgb(20 35 79/.25))}.fh .ty-top-mid{justify-content:flex-start;padding-left:6px}
+.fh-say{position:absolute;z-index:5;left:0;right:0;top:calc(20px + env(safe-area-inset-top));margin:auto;width:fit-content;max-width:min(820px,calc(100vw - 660px));pointer-events:none}
+.fh-say .ty-say{--notch:transparent;pointer-events:auto;margin:0}
+.fh-say .ty-say::before,.fh-say .ty-say::after{display:none}
+.fh-foot{position:absolute;z-index:5;inset:auto 0 0;display:flex;align-items:flex-end;gap:16px;pointer-events:none;padding:0 max(16px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.fh-foot>*>*{pointer-events:auto}
+.fh-msg{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:16px;padding-left:120px}
+.fh-msg .ty-res{max-width:640px;pointer-events:none}.fh-msg>div{pointer-events:none}
+.fh-msg .ty-res-m p+p{font-weight:700}
+.fh-closer{background:var(--hint);animation:ty-rise .32s var(--out) both}.fh-closer>svg{flex:none}
+.fh-cam{flex:none;display:grid;grid-template-columns:1fr auto;align-items:end;gap:14px 12px}
+.fh-drag{grid-column:1/-1;justify-self:end;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:15px;background:var(--paper);color:var(--ink);border:var(--line) solid var(--ink);box-shadow:0 4px 0 var(--ink);font-size:16px;font-weight:800;cursor:pointer}
+.fh-drag[aria-pressed="true"]{background:var(--sun)}
+.fh-pad{justify-self:end;display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:var(--paper);border:var(--line) solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.fh-pad button{width:48px;height:48px;display:grid;place-items:center;padding:0;border:0;border-top:3px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.fh-pad button:first-child{border-top:0}.fh-pad svg{width:23px;height:23px;stroke-width:2.75;transition:transform .12s linear}
+.fh-pad button[aria-pressed="true"],.fh-pad button[aria-expanded="true"],.fh-pad button:active{background:var(--sun)}
+.ty .fh-pad button:focus-visible{outline-offset:-6px}
+@media (hover:hover){.fh-pad button:hover{background:#ffe9a8}.fh-pad button[aria-pressed="true"]:hover{background:var(--sun)}}
+.fh-pad .fh-more{display:none}
+.fh-stats{position:absolute;z-index:8;left:8px;bottom:8px;max-width:70%;padding:4px 8px;border-radius:8px;background:rgb(0 0 0/.72);color:#fff;font:11px/1.3 ui-monospace,monospace;pointer-events:none}
+/* cartel de madera hacia el siguiente lugar */
+.fh-post{margin-top:16px;font-size:max(16px,var(--f-min));font-weight:800}
+.fh-sign{position:relative;width:min(100%,430px);margin:8px auto 0;display:flex;align-items:center;gap:14px;padding:8px 42px 8px 8px;color:#fff;text-align:left}
+.fh-sign::before{content:"";position:absolute;inset:0;z-index:0;background:var(--ink);clip-path:polygon(0 0,calc(100% - 30px) 0,100% 50%,calc(100% - 30px) 100%,0 100%)}
+.fh-sign::after{content:"";position:absolute;inset:4px;z-index:0;background:linear-gradient(180deg,#a9642f 0 6px,var(--wood) 6px);clip-path:polygon(0 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,0 100%)}
+.fh-sign>*{position:relative;z-index:1}.fh-sign>svg:first-child{flex:none;width:112px;height:80px;border-radius:9px;border:3px solid var(--ink);overflow:hidden}.fh-sign b{flex:1;font-family:var(--display);font-weight:400;font-size:24px;line-height:1.05}.fh-sign>svg:last-child{flex:none;color:var(--sun)}
+.fh-tour{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+.fh-tour li{border:3px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--paper)}.fh-tour svg{display:block;width:100%;height:56px}.fh-tour b{display:block;padding:4px 0;border-top:3px solid var(--ink);font-family:var(--display);font-weight:400;font-size:18px;line-height:1;white-space:nowrap}
+/* armando el siguiente lugar: ya se ve su cartel a pantalla completa */
+.fh-next{position:absolute;inset:0;z-index:4;display:grid;place-items:end center;padding-bottom:max(12px,calc(9dvh - 20px));animation:ty-fade .16s linear both}
+.fh-next>svg{position:absolute;inset:0;width:100%;height:100%}
+.fh-next>p{position:relative;padding:14px 28px 16px;border-radius:16px;background:var(--paper);border:var(--line) solid var(--ink);box-shadow:0 var(--lift) 0 var(--ink);font-size:var(--f-main);text-align:center}
+
+/* pantallas medianas: el boleto baja a su propia fila si no cabe entre los botones */
+@media (max-width:1199px) and (min-height:481px){
+  .fh-say{top:calc(92px + env(safe-area-inset-top));max-width:min(820px,calc(100vw - 32px))}
+  .fh-msg{padding-left:0}
+}
+@media (max-width:599px){
+  .fh-awn{height:9px}
+  .fh .ty-top-mid{padding:0;justify-content:center}.fh .ty-track{height:32px}
+  .fh-say{top:calc(68px + env(safe-area-inset-top));width:auto;max-width:none;left:10px;right:10px}.fh-say .ty-say{width:100%;max-width:none}
+  /* una sola fila de cámara abajo; los mensajes van encima, a todo el ancho, y no tapan ni mueven los botones */
+  .fh-foot{flex-direction:column;align-items:stretch;gap:13px;padding-inline:10px;padding-bottom:calc(13px + env(safe-area-inset-bottom))}
+  .fh-msg{flex:none;gap:13px}.fh-msg>div{width:100%}.fh-msg .ty-res{flex-wrap:nowrap}
+  .fh-cam{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 8px}.fh-drag{min-height:50px;padding:0 13px;font-size:14px;border-radius:14px}
+  .fh-pad{flex-direction:row;border-radius:14px}.fh-pad button{width:44px;height:44px;border-top:0;border-left:3px solid var(--ink)}.fh-pad button:first-child{border-left:0}
+  .fh-pad .fh-more{display:grid}.fh-view{display:none}/* al abrir la brújula, los de girar salen en su propia fila y los demás no se mueven */
+  .fh-cam[data-open] .fh-view{display:flex;order:-2;margin-left:auto}.fh-cam[data-open]::before{content:"";order:-1;flex:0 0 100%;margin-top:-12px}
+  .fh-sign{gap:10px;padding-right:36px}.fh-sign>svg:first-child{width:84px;height:62px}.fh-sign b{font-size:20px}
+  .fh-tour{grid-template-columns:repeat(3,minmax(0,1fr))}.fh-tour svg{height:50px}
+}
+@media (max-height:480px){
+  .fh-awn{height:8px}
+  .fh-say{top:calc(12px + env(safe-area-inset-top));right:40px;max-width:calc(100vw - 470px)}.fh-say .ty-say{padding:4px 14px 4px 5px;gap:9px}.fh-say .ty-say-t{font-size:16px;line-height:1.12;padding-left:10px}.fh-say .ty-say-t small{font-size:14px;line-height:1.15}.fh-say .ty-ear{width:44px;height:44px}
+  .fh .ty-track{height:28px}.fh .ty-top-mid{max-width:84px;padding-left:0}.fh>.ty-top>.ty-top-mid+*{margin-left:auto}
+  .fh-foot{gap:12px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}.fh-msg{padding-left:100px;gap:9px}.fh-msg .ty-res{flex-wrap:nowrap;padding:7px 12px}.fh-msg .ty-seal{width:42px;height:42px}
+  .fh-cam{gap:8px}.fh-drag{min-height:44px;padding:0 12px;font-size:14px}.fh-pad{border-radius:13px}.fh-pad button{width:44px;height:44px;border-top-width:2px}
+  .fh-post{margin-top:6px}.fh-sign{margin-top:3px}.fh-sign>svg:first-child{width:62px;height:46px}.fh-tour{margin-top:9px}.fh-tour svg{height:38px}.fh-tour li b{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.fh-closer{animation:none}}

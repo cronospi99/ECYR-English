@@ -18,6 +18,8 @@ type FsDoc = Document & { webkitFullscreenElement?: Element | null; webkitExitFu
 type FsEl = HTMLElement & { webkitRequestFullscreen?: () => Promise<void> | void };
 
 let ownFullscreen = false;
+let asking = false; // una petición a la vez: la segunda se rechaza y borraba que la abrió el juego
+let leave = false; // se salió del juego antes de que la petición terminara: al llegar se cierra
 
 export function fullscreenSupported(): boolean {
   if (typeof document === 'undefined') return false;
@@ -32,13 +34,17 @@ export function isFullscreen(): boolean {
 
 /** Pide la pantalla completa del documento. Llamar dentro de un toque o clic del usuario. */
 export function enterFullscreen(): void {
-  if (!fullscreenSupported() || isFullscreen()) return;
+  leave = false;
+  if (asking || !fullscreenSupported() || isFullscreen()) return;
   const el = document.documentElement as FsEl;
   try {
     const p = el.requestFullscreen ? el.requestFullscreen({ navigationUI: 'hide' }) : el.webkitRequestFullscreen?.();
     ownFullscreen = true;
-    if (p && typeof (p as Promise<void>).catch === 'function') (p as Promise<void>).catch(() => { ownFullscreen = false; });
-  } catch { ownFullscreen = false; }
+    if (p && typeof (p as Promise<void>).then === 'function') {
+      asking = true;
+      (p as Promise<void>).then(() => { asking = false; if (leave) { leave = false; exitFullscreen(); } }, () => { asking = false; leave = false; ownFullscreen = false; });
+    }
+  } catch { asking = false; ownFullscreen = false; }
 }
 export function exitFullscreen(): void {
   if (!isFullscreen()) return;
@@ -62,7 +68,7 @@ export function useFullscreenState(): boolean {
 }
 
 /** Bloquea el scroll del documento mientras el juego está abierto. */
-function useScrollLock(on: boolean) {
+export function useScrollLock(on: boolean) {
   useEffect(() => {
     if (!on) return;
     const html = document.documentElement;
@@ -84,7 +90,7 @@ export function useGameFullscreen(on = true) {
     if (!on) return;
     // si el toque que abrió el juego no alcanzó a pedirla, se intenta otra vez (sigue dentro de la activación)
     enterFullscreen();
-    return () => { if (ownFullscreen) exitFullscreen(); };
+    return () => { if (asking) leave = true; else if (ownFullscreen) exitFullscreen(); };
   }, [on]);
 }
 

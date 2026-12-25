@@ -97,9 +97,10 @@ async function borderHop(page: Page, info: TestInfo, tag: string) {
 
 async function whereIsIt(page: Page, info: TestInfo, tag: string) {
   const errors = await guard(page);
-  await open(page, '/games/where-is-it?scene=living-room&wii3d=0');
+  await open(page, '/games/where-is-it?scene=living-room');
   await page.getByTestId('wii-start').click();
   await expect(page.getByTestId('wii-stage')).toBeVisible();
+  for (const id of ['wii-enter', 'wii-loading']) await expect(page.getByTestId(id)).toHaveCount(0, { timeout: 120_000 });
   await page.waitForTimeout(800);
   await expectImmersive(page, 'wii-stage');
   for (const id of ['wii-hud', 'wii-text', 'wii-check', 'wii-back', 'wii-quit']) await expectInView(page, id);
@@ -112,39 +113,48 @@ async function whereIsIt(page: Page, info: TestInfo, tag: string) {
   await page.getByTestId('wii-quit').click();
   await expect(page.getByTestId('wii-stage')).toHaveCount(0);
   await expect(page.getByTestId('wii-start')).toBeVisible();
-  // modo describir: las opciones también quedan dentro
-  await page.getByTestId('mode-describe').click();
+  // modo de buscar personas: la pregunta también queda dentro
+  await page.getByTestId('mode-people').click();
   await page.getByTestId('wii-start').click();
-  await expect(page.getByTestId('wii-opt-0')).toBeVisible();
+  await expect(page.locator('[data-testid="wii-people"][data-ready="1"]')).toBeVisible({ timeout: 120_000 });
+  await expect(page.getByTestId('wii-enter')).toHaveCount(0, { timeout: 120_000 });
   await expectImmersive(page, 'wii-stage');
   await expectInView(page, 'wii-question');
-  await shot(page, info, `${tag}-where-is-it-describe`);
+  await shot(page, info, `${tag}-where-is-it-people`);
   await expectHealthy(page, errors);
 }
 
 async function findThem(page: Page, info: TestInfo, tag: string) {
   const errors = await guard(page);
-  await open(page, '/games/find-them?seed=4242&level=A2');
-  await page.getByTestId('mode-who').click();
-  await page.getByTestId('ft-diff-range').fill('1');
-  await page.getByTestId('ft-start').click();
-  await expect(page.getByTestId('ft-stage')).toBeVisible();
-  await expect(page.getByTestId('ft-loading')).toHaveCount(0, { timeout: 120_000 });
+  await open(page, '/games/find-them/realistic');
+  await page.getByTestId('rb-map-park').click();
+  await page.getByTestId('rb-start').click();
+  await expect(page.getByTestId('rb-stage')).toBeVisible();
+  await expect(page.getByTestId('rb-prompt')).toBeVisible({ timeout: 120_000 });
   await page.waitForTimeout(1200);
-  await expectImmersive(page, 'ft-stage');
-  for (const id of ['ft-hud', 'ft-desc-card', 'ft-giveup', 'ft-quit', 'ft-zoom']) await expectInView(page, id);
+  await expectImmersive(page, 'rb-stage');
+  // en celular vertical los botones de girar se abren con la brújula
+  if (await page.getByTestId('rb-compass').isVisible()) await page.getByTestId('rb-compass').click();
+  for (const id of ['rb-prompt', 'rb-score', 'rb-exit', 'rb-drag-mode', 'rb-view']) await expectInView(page, id);
   // la multitud ocupa toda la pantalla
-  const crowd = await page.getByTestId('ft-viewport').boundingBox();
+  const crowd = await page.getByTestId('rb-canvas').locator('canvas').boundingBox();
   const vp = page.viewportSize()!;
   expect(Math.abs(crowd!.width - vp.width)).toBeLessThanOrEqual(1);
   expect(Math.abs(crowd!.height - vp.height)).toBeLessThanOrEqual(1);
-  // los botones de zoom se ven (icono oscuro sobre fondo claro o al revés)
-  const zoom = await page.getByTestId('ft-zoom').locator('button').first().evaluate((b) => [getComputedStyle(b).color, getComputedStyle(b).backgroundColor]);
-  expect(zoom[0], 'el icono del zoom no es del mismo color que su fondo').not.toBe(zoom[1]);
+  // los botones de la cámara se ven (icono claro sobre fondo oscuro o al revés)
+  const tilt = await page.getByTestId('rb-view').evaluate((b) => [getComputedStyle(b).color, getComputedStyle(b).backgroundColor]);
+  expect(tilt[0], 'el icono de la cámara no es del mismo color que su fondo').not.toBe(tilt[1]);
   await shot(page, info, `${tag}-find-them`);
-  await page.getByTestId('ft-giveup').click();
-  await expectInView(page, 'ft-next');
-  await shot(page, info, `${tag}-find-them-over`);
+  // dos fallos: aparece la pista, y su botón también cabe
+  const target = Number(await page.getByTestId('rb-prompt').getAttribute('data-target'));
+  for (const n of [1, 2]) {
+    await page.evaluate(`(() => { const s = window.__ecyrRocketbox.scene, a = s.agents.filter((x) => x.idx !== ${target})[${n}]; s.onTap({ hit: a, exact: true, near: [a], small: false }); })()`);
+    await expect(page.getByTestId('rb-msg')).toContainText('Try again');
+    await page.waitForTimeout(300);
+  }
+  for (const id of ['rb-hint', 'rb-msg', 'rb-view']) await expectInView(page, id);
+  await page.getByTestId('rb-hint').click();
+  await shot(page, info, `${tag}-find-them-hint`);
   await expectHealthy(page, errors);
 }
 

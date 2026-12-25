@@ -66,11 +66,12 @@ async function main() {
       page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 300)); });
       page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
       await page.goto(`${base}/games/find-them/realistic?adaptive=0&stats=1&webgl=1${mode === 'look' ? '&mode=look' : ''}`);
-      await page.waitForSelector('[data-testid=rb-menu]');
+      await page.waitForSelector('[data-testid=ft-menu]');
       if (size.name === 'desktop' && map === MAPS[0]) await shot(page, `${mode}-menu.png`);
-      const checked = await page.getAttribute(`[data-testid=rb-mode-${mode}]`, 'aria-checked');
+      const checked = await page.getAttribute(`[data-testid=${mode === 'look' ? 'ft-realistic-look' : 'ft-realistic'}]`, 'aria-checked');
       ok(checked === 'true', `${tag}: el menú marca el modo ${mode}`);
       await page.click(`[data-testid=rb-map-${map}]`);
+      await page.click('[data-testid=rb-start]');
       await page.waitForFunction(() => !!window.__ecyrRocketbox || !!document.querySelector('[data-testid=rb-error]') || !!document.querySelector('[data-testid=rb-nogpu]'), null, { timeout: 240000 });
       if (await page.$('[data-testid=rb-error], [data-testid=rb-nogpu]')) {
         ok(false, `${tag}: la escena no arrancó (${await page.textContent('[data-testid=rb-error-detail]').catch(() => '')})`);

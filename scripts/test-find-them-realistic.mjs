@@ -7,7 +7,7 @@
  * Para cada backend (WebGPU y WebGL2 con ?webgl=1) y tamaño (1440×900 y 390×844):
  * 0 errores de consola; multitud grande (≥ 34 personas, 56 en equipos normales) sin traspasarse ni atravesar objetos; costo de la
  * multitud acotado (LOD); tocar al correcto y a uno equivocado; capturas en .cache/rocketbox/shots/.
- * Además: recorrer los 5 mapas (memoria de la GPU estable), 5 ciclos entrar/salir (motores creados = liberados,
+ * Además: recorrer los 6 mapas (memoria de la GPU estable), 5 ciclos entrar/salir (motores creados = liberados,
  * caché vacía) y prefers-reduced-motion.
  */
 import { spawn } from 'node:child_process';
@@ -87,7 +87,7 @@ async function main() {
       ok(pr.missing.length === 0, `${tag}: ${pr.need} personas con objeto en la mano, sin faltantes${pr.missing.length ? ' → ' + pr.missing.join(', ') : ''}`);
       ok(pr.sitting > 0, `${tag}: hay gente sentada en las bancas (${pr.sitting})`);
       const cost = await page.evaluate(() => window.__ecyrRocketbox.scene.measureCharacterCost());
-      ok(cost.triangles <= 900000, `${tag}: multitud ${cost.drawCalls} draw calls, ${cost.triangles} triángulos (≤ 900k)`);
+      ok(cost.triangles > 0 && cost.triangles <= 900000, `${tag}: multitud ${cost.drawCalls} draw calls, ${cost.triangles} triángulos (≤ 900k)`);
       await page.screenshot({ path: path.join(SHOTS, `${tag}.png`) });
       // tocar a uno equivocado y luego al correcto
       const target = Number(await page.getAttribute('[data-testid=rb-prompt]', 'data-target'));
@@ -113,18 +113,18 @@ async function main() {
       }
       ok(errors.length === 0, `${tag}: 0 errores de consola${errors.length ? ' → ' + errors.slice(0, 3).join(' | ') : ''}`);
       if (backend.name === BACKENDS[0].name && size.name === 'desktop') {
-        const cycles = await page.evaluate(() => window.__ecyrRocketbox.scene.cycleMaps(['park', 'fair', 'amusement', 'hospital', 'school', 'park', 'fair']));
+        const cycles = await page.evaluate(() => window.__ecyrRocketbox.scene.cycleMaps(['park', 'fair', 'amusement', 'hospital', 'school', 'livingRoom', 'park', 'fair']));
         // el mismo mapa por segunda vez no debe tener más geometrías (± las de objetos que se subieron por primera vez)
-        const grow = Math.max(cycles[5].geometries - cycles[0].geometries, cycles[6].geometries - cycles[1].geometries);
+        const grow = Math.max(cycles[6].geometries - cycles[0].geometries, cycles[7].geometries - cycles[1].geometries);
         ok(grow <= 4, `mapas: memoria estable al repetir (${cycles.map((c) => `${c.map}:${c.geometries}`).join(', ')})`);
         // 5 veces entrar y salir
         for (let i = 0; i < 5; i++) {
           await page.click('[data-testid=rb-exit]');
-          await page.waitForSelector('[data-testid=rb-menu]');
+          await page.waitForSelector('[data-testid=ft-menu]');
           await play(page);
         }
         await page.click('[data-testid=rb-exit]');
-        await page.waitForSelector('[data-testid=rb-menu]');
+        await page.waitForSelector('[data-testid=ft-menu]');
         await sleep(300);
         const dbg = await page.evaluate(() => ({ c: window.__ecyrRocketboxDebug?.counts(), k: window.__ecyrRocketboxDebug?.cache() }));
         ok(dbg.c && dbg.c.created === dbg.c.disposed, `entrar/salir ×6: motores creados ${dbg.c?.created} = liberados ${dbg.c?.disposed}`);

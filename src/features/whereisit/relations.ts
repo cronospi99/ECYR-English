@@ -201,6 +201,9 @@ export function snapDrop(o: Box, anchors: Placed[]): Box {
   return best ? best.box : o;
 }
 
+/** Middle of the free space between two things side by side (their centres' midpoint may fall inside the wider one). */
+const midGap = (a: Box, b: Box) => { const [l, r] = a.x < b.x ? [a, b] : [b, a]; return right(l) <= r.x ? (right(l) + r.x) / 2 : (cx(a) + cx(b)) / 2; };
+
 /** A position that satisfies `relation` (used to show what a preposition means). Returns x, y (top-left) and z. */
 function placeBase(relation: Relation | string, size: { w: number; h: number }, anchors: Box[]): { x: number; y: number; z: number } {
   const { w, h } = size;
@@ -232,7 +235,7 @@ function placeBase(relation: Relation | string, size: { w: number; h: number }, 
     case 'behind': return out(right(a) - w * 0.55 + w <= 1 ? right(a) - w * 0.55 : a.x - w * 0.45, bottom(a) - h - 0.02, a.z - 0.5);
     case 'in front of': return out(cx(a) - w / 2, bottom(a) - h + 0.05, a.z + 0.5);
     case 'between':
-    case 'on either side of': return b ? out((cx(a) + cx(b)) / 2 - w / 2, (bottom(a) + bottom(b)) / 2 - h, Math.max(a.z, b.z) + 0.5) : out(cx(a) - w / 2, base);
+    case 'on either side of': return b ? out(midGap(a, b) - w / 2, (bottom(a) + bottom(b)) / 2 - h, Math.max(a.z, b.z) + 0.5) : out(cx(a) - w / 2, base);
     case 'among':
     case 'amid': {
       const mx = anchors.reduce((s, x) => s + cx(x), 0) / anchors.length;
@@ -267,6 +270,9 @@ function placeBase(relation: Relation | string, size: { w: number; h: number }, 
   }
 }
 
+/** What stands on the ground next to something stays on the ground: it never climbs over a neighbour to be seen better. */
+const GROUND = new Set(['next to', 'beside', 'alongside', 'adjacent to', 'by', 'near', 'at', 'against', 'outside', 'between', 'on either side of', 'in front of']);
+
 /**
  * Like placeBase, but moves the object to the nearest spot that still satisfies the relation without covering
  * any of the `others` (anchors that are not part of the item), so the picture never hides an unrelated thing.
@@ -289,6 +295,7 @@ export function place(relation: Relation | string, size: { w: number; h: number 
   if (!others.length || cover(base) < 0.05) return base;
   let best = base, bestC = cover(base) * 10 + 1;
   for (let x = 0; x <= 1 - size.w; x += 0.01) for (let y = 0; y <= 1 - size.h; y += 0.01) {
+    if (GROUND.has(relation) && y < base.y - 0.04) continue;
     const p = { x, y, z: base.z };
     const c = cover(p);
     if (c >= 0.05) continue;

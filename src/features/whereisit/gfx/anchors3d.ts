@@ -34,6 +34,8 @@ const BOOKS = [0x8c3b32, 0x2f4a66, 0x4d6b4f, 0xc9a35a, 0x5b4a6b, 0x3f6f6a, 0xa86
 export type Ctx = { b: Builder; W: number; H: number; D: number; S: number; f: Frame; kind: Kind; r: () => number };
 
 // --------------------------------------------------------------------------------------------- wall things
+/** Colours that change from room to room (set by env3d.ts before the furniture is built). */
+export const ACCENT = { curtain: 0xe4dac9 };
 function window_({ b, W, H, D, kind }: Ctx) {
   const t = Math.min(W, H) * 0.07;
   const frameM = paint(WHITE, 0.45);
@@ -49,7 +51,7 @@ function window_({ b, W, H, D, kind }: Ctx) {
   b.box(W * 1.12, t * 0.9, D + 0.12, { y: -t * 0.3, z: -D / 2 + 0.06 }, paint(WHITE, 0.4), 0.01);
   if (kind === 'room') {
     // curtains with folds
-    const cm = fabric(0xe4dac9);
+    const cm = fabric(ACCENT.curtain);
     for (const s of [-1, 1]) {
       for (let i = 0; i < 4; i++) b.cyl(t * 0.9, t * 1.1, H * 1.12, { x: s * (W / 2 + t * 0.6 + i * t * 1.2), y: H / 2 + H * 0.02, z: 0.06, sz: 0.6 }, cm, 10);
     }
@@ -119,8 +121,8 @@ function door({ b, W, H, D }: Ctx) {
 
 // --------------------------------------------------------------------------------------------- living room
 function sofa({ b, W, H, D, S, f }: Ctx, single = false) {
-  const col = single ? 0xc39a4a : 0x6b7b8c;
-  const fb = fabric(col), fb2 = fabric(single ? 0xb48c40 : 0x607183);
+  const col = single ? 0xe5a93c : 0x3f74c9;
+  const fb = fabric(col), fb2 = fabric(single ? 0xd3952c : 0x3563b3);
   const leg = H * 0.1, arm = Math.min(W * 0.14, 0.24), back = Math.min(D * 0.3, 0.3);
   for (const x of [-1, 1]) for (const z of [-1, 1]) b.cylB(0.025, 0.018, leg, { x: x * (W / 2 - arm / 2), z: -D / 2 + z * (D / 2 - 0.08) }, wood(0x4a2d18), 8);
   const cushionH = Math.min(0.16, S * 0.22);
@@ -133,8 +135,8 @@ function sofa({ b, W, H, D, S, f }: Ctx, single = false) {
   for (let i = 0; i < n; i++) b.box(cw - 0.03, (bt - S) * 0.95, back * 0.7, { x: -W / 2 + arm + cw * (i + 0.5), y: S + (bt - S) * 0.45, z: -D + back + 0.02, rx: -0.12 }, fb, 0.06);
   for (const s of [-1, 1]) b.boxB(arm, S + 0.08 - leg, D, { x: s * (W / 2 - arm / 2), y: leg, z: -D / 2 }, fb2, 0.07);
   if (!single && !f.human) {
-    b.box(0.3, 0.3, 0.1, { x: -W / 2 + arm + 0.22, y: S + 0.13, z: -D + back + 0.1, rz: 0.25, rx: -0.2 }, fabric(0xe7dcc8), 0.04);
-    b.box(0.28, 0.28, 0.1, { x: W / 2 - arm - 0.22, y: S + 0.12, z: -D + back + 0.1, rz: -0.2, rx: -0.2 }, fabric(0xb86b4b), 0.04);
+    b.box(0.3, 0.3, 0.1, { x: -W / 2 + arm + 0.22, y: S + 0.13, z: -D + back + 0.1, rz: 0.25, rx: -0.2 }, fabric(0xffc93f), 0.04);
+    b.box(0.28, 0.28, 0.1, { x: W / 2 - arm - 0.22, y: S + 0.12, z: -D + back + 0.1, rz: -0.2, rx: -0.2 }, fabric(0xe2553f), 0.04);
   }
 }
 

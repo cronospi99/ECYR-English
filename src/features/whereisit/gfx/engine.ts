@@ -5,7 +5,7 @@
  * Ciclo de vida: acquire()/release() por vista; sin vistas durante 4 s → dispose() completo (geometrías,
  * materiales, mapa de entorno, sombras, renderer). Cambiar de escena libera la anterior. Render bajo demanda:
  * el bucle solo corre mientras algo se mueve (caídas, arcos, arrastre, pulso, objetos flotando).
- * Pérdida del dispositivo / contexto: las vistas vuelven a la escena 2D y se reintenta al montar de nuevo.
+ * Pérdida del dispositivo / contexto: se avisa a las vistas y la escena se vuelve a montar sola (Scene.tsx, use3D).
  *
  * Calidad (quality.ts): low / medium / high / ultra fijan pixel ratio, MSAA, sombras, oclusión ambiental, sombreado
  * de superficies, mapa de entorno, densidad de geometría y sub-pasos de física. Se detecta al crear el motor, se
@@ -32,9 +32,9 @@ import {
   type DeviceInfo, type Profile, type QualityPref, type Tier,
 } from './quality';
 
-export interface ViewObj { def: ObjectDef; x: number; y: number; z: number; hidden?: boolean; pulse?: boolean; selected?: boolean; glide?: boolean; flip?: boolean; hint?: Hint }
+export interface ViewObj { def: ObjectDef; x: number; y: number; z: number; hidden?: boolean; selected?: boolean; glide?: boolean; hint?: Hint }
 /** The object being dragged: its drop box (already snapped) and whether the pointer is over the scene. */
-export interface HeldObj { def: ObjectDef; x: number; y: number; z: number; inside: boolean }
+export interface HeldObj { def: ObjectDef; x: number; y: number; z: number; inside: boolean; hint?: Hint }
 
 interface Obj {
   id: string; type: ObjType; def: ObjectDef;
@@ -43,7 +43,7 @@ interface Obj {
   geos: T.BufferGeometry[]; solid: T.BufferGeometry;
   /** the outline's shell: the solid with welded, smoothed normals so the halo hugs the shape in one piece */
   hull: T.BufferGeometry | null;
-  pulse: boolean; selected: boolean; phase: number; key: string; visible: boolean;
+  selected: boolean; phase: number; key: string; visible: boolean;
 }
 interface Front { mesh: T.Mesh; u: T.UniformNode<'float', number>; cur: number }
 /** A container's doors and drawers: one mesh per part, turned on its hinge (or slid out, axis 'z') by `cur` (0 shut … 1 open).
@@ -172,6 +172,11 @@ export class Engine {
   private world: World | null = null;
   private sceneKey = '';
   private host: HTMLElement | null = null;
+  /** where the 16:10 room sits inside the canvas (CSS pixels); the canvas goes on past it and shows more wall and floor */
+  private frame: [number, number, number, number] | null = null;
+  private zoomWin: [number, number, number] = [1, 0, 0];
+  /** the sky's gradient belongs to the room's rectangle, not to the canvas: v = y * scale + offset */
+  private skyU = { k: uniform(1), o: uniform(0) };
   private ro: ResizeObserver | null = null;
   private raf = 0;
   private last = 0;
@@ -182,7 +187,7 @@ export class Engine {
   private people: PeopleStage | null = null;
   stats = { drawCalls: 0, triangles: 0, frames: 0, ms: 0 };
 
-  /** Runs once after the next frame is on screen (the view swaps the 2D picture for the canvas then). */
+  /** Runs once after the next frame is on screen (the loading curtain lifts then). */
   afterFrame(cb: () => void) { this.frameCbs.push(cb); this.invalidate(); }
 
   private constructor(r: T.WebGPURenderer, dev: DeviceInfo, start: { tier: Tier; ceil: Tier; auto: boolean; why: string }) {
@@ -287,11 +292,11 @@ export class Engine {
     return true;
   }
 
-  /** Pixel ratio for a canvas of w × h CSS pixels: the tier's cap, within its pixel budget, never under its floor. */
+  /** Pixel ratio for a canvas of w × h CSS pixels: the tier's cap, within its pixel budget, never under its floor (which gives way on a very large canvas). */
   private dprFor(w: number, h: number) {
     const p = this.prof, dev = window.devicePixelRatio || 1;
-    const budget = Math.sqrt((p.maxMP * 1e6) / Math.max(1, w * h));
-    return Math.max(Math.min(p.dprMin, dev), Math.min(p.dpr, dev, budget));
+    const fits = (mp: number) => Math.sqrt((mp * 1e6) / Math.max(1, w * h)), budget = fits(p.maxMP);
+    return Math.max(Math.min(p.dprMin, dev, p.floorMP ? fits(p.floorMP) : Infinity), Math.min(p.dpr, dev, budget));
   }
 
   /** Applies a profile in place: everything but MSAA and the soft-shadow filter (fixed per renderer). */
@@ -471,6 +476,7 @@ export class Engine {
     if (this.canvas.parentElement) this.canvas.remove();
     this.host = null;
     this.resetOrbit();
+    this.frame = null; this.zoomWin = [1, 0, 0];
     this.camera.clearViewOffset();
     cancelAnimationFrame(this.raf);
     this.raf = 0;
@@ -481,9 +487,29 @@ export class Engine {
     const dpr = this.dprFor(w, h);
     if (Math.abs(this.renderer.getPixelRatio() - dpr) > 1e-3) this.renderer.setPixelRatio(dpr);
     this.renderer.setSize(w, h, false);
-    this.camera.aspect = w / h;
-    this.camera.updateProjectionMatrix();
+    this.fitView();
     this.invalidate();
+  }
+  /** The room's rectangle in the canvas (null: it fills it). */
+  setFrame(x: number, y: number, w: number, h: number) {
+    const f = this.frame;
+    if (f && f[0] === x && f[1] === y && f[2] === w && f[3] === h) return;
+    this.frame = w > 0 && h > 0 ? [x, y, w, h] : null;
+    this.fitView();
+    this.invalidate();
+  }
+  /**
+   * Camera for the canvas: the field of view belongs to the room's rectangle (so the DOM layers and the drops keep
+   * matching it) and a view offset adds what the canvas shows around it. In units of the room's height.
+   */
+  private fitView() {
+    if (!this.host) return;
+    const W = Math.max(1, this.host.clientWidth), H = Math.max(1, this.host.clientHeight), A = W / H;
+    const [fx, fy, fw, fh] = this.frame ?? [0, 0, W, H], [z, zx, zy] = this.zoomWin, a = fw / fh;
+    const u = 1 / (z * fh);
+    this.skyU.k.value = H / fh; this.skyU.o.value = -fy / fh;
+    // three takes the proportions from the full size given here: the canvas' own, with the room centred in it
+    this.camera.setViewOffset(A, 1, (A - a) / 2 + zx * a - fx * u, zy - fy * u, W * u, H * u);
   }
 
   // ------------------------------------------------------------------------------------------- scene
@@ -631,7 +657,7 @@ export class Engine {
       this.scene.fog = null;
     } else {
       this.scene.background = null;
-      this.scene.backgroundNode = mix(color(look.sky[0]), color(look.sky[1]), smoothstep(float(0.0), float(0.6), screenUV.y));
+      this.scene.backgroundNode = mix(color(look.sky[0]), color(look.sky[1]), smoothstep(float(0.0), float(0.6), screenUV.y.mul(this.skyU.k).add(this.skyU.o)));
       this.scene.fog = look.fog ? new T.Fog(look.fog.color, look.fog.near, look.fog.far) : null;
     }
   }
@@ -670,7 +696,7 @@ export class Engine {
     if (!this.lost) this.applyProfile(this.prof);
     this.sun.shadow.needsUpdate = true;
   }
-  /** The person under a point of the view (0…1). */
+  /** The person under a point of the canvas (0…1). */
   pickPerson(sx: number, sy: number): number | null {
     const c = this.canvas;
     return this.people?.pick(sx, sy, this.camera, c.clientWidth || 1, c.clientHeight || 1) ?? null;
@@ -678,7 +704,13 @@ export class Engine {
   hidePeople(v: boolean) { if (this.people) { this.people.group.visible = !v; this.people.shadowDirty = true; } }
   get hasPeople() { return !!this.people; }
   /** Debug / test. */
-  peopleInfo() { return this.people ? { ...this.people.info(), boxes: this.people.boxes(this.camera) } : null; }
+  peopleInfo() {
+    if (!this.people) return null;
+    // what each one covers, as shares of the room's rectangle
+    const W = this.host?.clientWidth || 1, H = this.host?.clientHeight || 1, [fx, fy, fw, fh] = this.frame ?? [0, 0, W, H];
+    const X = (v: number) => (v * W - fx) / fw, Y = (v: number) => (v * H - fy) / fh;
+    return { ...this.people.info(), boxes: this.people.boxes(this.camera).map((b) => ({ ...b, x0: X(b.x0), x1: X(b.x1), y0: Y(b.y0), y1: Y(b.y1), toe: Y(b.toe) })) };
+  }
 
   private clearScene() {
     this.dropPeople();
@@ -729,7 +761,7 @@ export class Engine {
     return {
       id: def.id, type, def, group, meshes, ghost, blob, blobU, geos, solid, hull: null,
       body: newBody({ x: 0, y: 0, z: 0, s: 1, support: 'floor' }), yaw: sideways ? -2.76 : -0.35,
-      pulse: false, selected: false, phase: Math.random() * 6, key: '', visible: true,
+      selected: false, phase: Math.random() * 6, key: '', visible: true,
     };
   }
 
@@ -775,14 +807,13 @@ export class Engine {
     let o = this.objs.get(v.def.id);
     const fresh = !o;
     if (!o) { o = this.makeObj(v.def); this.objs.set(v.def.id, o); }
-    o.pulse = !!v.pulse;
     o.selected = !!v.selected;
     const sideways = SIDEWAYS.has(o.type);
-    o.yaw = sideways ? (v.flip ? -0.38 : -2.76) : v.flip ? 0.9 : -0.35;
+    o.yaw = sideways ? -2.76 : -0.35;
     if (held) {
       o.visible = held.inside;
       if (!held.inside) return;
-      const r = this.restFor(v.def, held.x, held.y, held.z);
+      const r = this.restFor(v.def, held.x, held.y, held.z, held.hint);
       const lift = r.s * 0.45;
       if (fresh) o.body = newBody(r, [r.x, r.y + lift, r.z]);
       o.body.target = r;
@@ -838,14 +869,12 @@ export class Engine {
       let y = b.p[1];
       const floating = tg.support === 'air' || tg.support === 'water';
       if (floating && !this.reduced && b.mode !== 'held') { y += Math.sin(this.clock * 2.2 + o.phase) * s * (tg.support === 'water' ? 0.02 : 0.035); moving = true; bobbing = true; }
-      let pul = 1;
-      if (o.pulse && !this.reduced) { pul = 1 + Math.sin(this.clock * 7) * 0.05; moving = true; }
       o.group.visible = o.visible;
       o.blob.visible = o.visible;
       o.group.position.set(b.p[0], y, b.p[2]);
       o.group.rotation.set(b.tx, o.yaw + (tg.support === 'water' && !this.reduced ? Math.sin(this.clock * 0.7 + o.phase) * 0.3 : 0), b.tz, 'YXZ');
-      const sxz = s * pul / Math.sqrt(Math.max(0.6, b.sq));
-      o.group.scale.set(sxz, s * pul * b.sq, sxz);
+      const sxz = s / Math.sqrt(Math.max(0.6, b.sq));
+      o.group.scale.set(sxz, s * b.sq, sxz);
       // contact shadow on the support it will land on
       const dims = DIMS[o.type];
       const groundY = tg.support === 'air' ? 0.012 : tg.y + 0.012;
@@ -853,10 +882,9 @@ export class Engine {
       o.blob.position.set(b.p[0], groundY, b.p[2]);
       o.blob.scale.set(s * Math.max(dims.w, 0.5) * 1.15, 1, s * Math.max(dims.d, 0.45) * 1.3);
       o.blobU.value = (tg.support === 'air' ? 0.25 : 0.6) * Math.max(0.15, 1 - h / (s * 1.5)) * (this.prof.objShadow ? 0.75 : 1);
-      if (o.pulse || o.selected) haloOn = o;
+      if (o.selected) haloOn = o;
     }
-    // halo (selection / pulse); hidden parts of a pulsing object glow yellow through the furniture
-    this.ghostU.value.setHex(haloOn?.pulse ? 0xffd23f : 0xffffff);
+    // halo around the selected object
     if (haloOn) {
       if (this.halo.parent !== haloOn.group) {
         this.halo.removeFromParent(); haloOn.group.add(this.halo);
@@ -864,10 +892,9 @@ export class Engine {
         this.halo.geometry = haloOn.hull;
       }
       this.halo.visible = haloOn.visible;
-      this.haloU.color.value.setHex(haloOn.selected && !haloOn.pulse ? 0x2f7df0 : 0xffc400);
-      const k = this.reduced ? 1 : 0.5 + 0.5 * Math.sin(this.clock * 7);
-      this.haloU.alpha.value = haloOn.pulse ? 0.45 + 0.45 * k : 0.85;
-      this.haloU.width.value = haloOn.pulse ? 0.03 + 0.03 * k : 0.028;
+      this.haloU.color.value.setHex(0x2f7df0);
+      this.haloU.alpha.value = 0.85;
+      this.haloU.width.value = 0.028;
     } else if (this.halo.visible) { this.halo.visible = false; this.halo.removeFromParent(); }
     // container fronts fade while something is inside
     for (const [id, f] of this.fronts) {
@@ -937,11 +964,11 @@ export class Engine {
     this.chained = moving && !this.compiling;
   };
 
-  /** Nothing left to settle (pulses and the gentle bob of floating things do not count). */
+  /** Nothing left to settle (the gentle bob of floating things does not count). */
   get idle() {
     return !this.compiling && !this.gov.probing(performance.now()) && !this.thumbJobs && !this.frameCbs.length && this.stats.frames > 0 && [...this.objs.values()].every((o) => {
       const b = o.body, t = b.target;
-      return b.mode === 'rest' || (b.mode === 'hover' && Math.hypot(b.p[0] - t.x, b.p[1] - t.y, b.p[2] - t.z) < t.s * 0.01) || (b.mode === 'fall' && o.pulse && Math.hypot(b.p[0] - t.x, b.p[1] - t.y, b.p[2] - t.z) < t.s * 0.01 && Math.abs(b.v[1]) < t.s * 0.05);
+      return b.mode === 'rest' || (b.mode === 'hover' && Math.hypot(b.p[0] - t.x, b.p[1] - t.y, b.p[2] - t.z) < t.s * 0.01);
     }) && [...this.fronts.values()].every((f) => f.cur === 1 || f.cur === 0.2) && [...this.doors.values()].every((d) => d.parts.every((p) => p.cur === 0 || p.cur === 1)) && !this.orb.drag && !this.orb.vy && !this.orb.vp && !this.orb.home;
   }
 
@@ -983,7 +1010,7 @@ export class Engine {
   /** Drag by (dx, dy) pixels of the host. */
   orbitBy(dx: number, dy: number) {
     if (!this.world || !this.host) return;
-    const o = this.orb, k = 2.4 / Math.max(320, this.host.clientWidth);
+    const o = this.orb, k = 2.4 / Math.max(320, this.frame?.[2] ?? this.host.clientWidth);
     const [ly, lp0, lp1] = o.lim;
     if (!o.drag) { o.rawY = o.yaw; o.rawP = o.pit; }
     o.drag = true; o.home = false;
@@ -1000,7 +1027,7 @@ export class Engine {
     const o = this.orb;
     o.drag = false;
     if (vx !== undefined && vy !== undefined && this.host) {
-      const k = 2.4 / Math.max(320, this.host.clientWidth);
+      const k = 2.4 / Math.max(320, this.frame?.[2] ?? this.host.clientWidth);
       o.vy = -vx * k; o.vp = vy * k;
     }
     if (this.reduced) { o.vy = o.vp = 0; }
@@ -1022,12 +1049,8 @@ export class Engine {
    * matches the DOM layers that Scene.tsx scales with the same window.
    */
   setZoom(z: number, x: number, y: number) {
-    if (z <= 1.0005) this.camera.clearViewOffset();
-    else {
-      // in units of the picture's height: three takes the camera's proportions from the full size given here
-      const a = this.host ? Math.max(1, this.host.clientWidth) / Math.max(1, this.host.clientHeight) : this.camera.aspect;
-      this.camera.setViewOffset(a, 1, x * a, y, a / z, 1 / z);
-    }
+    this.zoomWin = z <= 1.0005 ? [1, 0, 0] : [z, x, y];
+    this.fitView();
     this.invalidate();
   }
   private stepOrbit(dt: number): boolean {
@@ -1056,7 +1079,7 @@ export class Engine {
     return !!(o.vy || o.vp || o.home);
   }
   /**
-   * Tap at a host point (0…1): the container under it whose doors / drawers can open, nearest first. Works from any
+   * Tap at a point of the canvas (0…1): the container under it whose doors / drawers can open, nearest first. Works from any
    * angle the view was turned to.
    */
   pick(sx: number, sy: number): string | null {
@@ -1123,7 +1146,7 @@ export class Engine {
     }).finally(() => { this.thumbJobs--; });
   }
   private async renderThumb(def: ObjectDef): Promise<string> {
-    const N = 96;
+    const N = 128;
     const sc = new T.Scene();
     sc.environment = this.envTex;
     sc.environmentIntensity = 0.7;
@@ -1178,7 +1201,16 @@ export class Engine {
     }
     ctx.putImageData(img, 0, 0);
     this.invalidate();
-    return c.toDataURL('image/png');
+    // small things (glasses, a key) fill the picture too: crop it to what was drawn
+    let x0 = N, y0 = N, x1 = 0, y1 = 0;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (img.data[(y * N + x) * 4 + 3]! > 24) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x + 1); y1 = Math.max(y1, y + 1); }
+    if (x1 <= x0) return c.toDataURL('image/png');
+    const k = Math.min(N, Math.max(x1 - x0, y1 - y0) + 4), out = document.createElement('canvas');
+    out.width = out.height = N;
+    const o = out.getContext('2d')!;
+    o.imageSmoothingQuality = 'high';
+    o.drawImage(c, (x0 + x1 - k) / 2, (y0 + y1 - k) / 2, k, k, 0, 0, N, N);
+    return out.toDataURL('image/png');
   }
 
   dispose() {

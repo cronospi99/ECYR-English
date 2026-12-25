@@ -5,7 +5,7 @@
  *            que nadie se sale del cuadro ni queda bajo los botones;
  *   play   → partidas completas por la interfaz (aciertos y fallos en los dos tipos de pregunta) y su progreso;
  *   leaks  → entra y sale 5 veces: texturas y geometrías vuelven a su sitio;   budget → draw calls y triángulos;
- *   no3d   → sin 3D el modo no aparece y el resto sigue.
+ *   no3d   → sin 3D sale el aviso, con salida a Juegos.
  * Uso: NODE_PATH=$(npm root -g) WII_URL=http://localhost:5406 node scripts/test-where-is-it-people-ui.mjs [parte] [escenas]
  */
 import fs from 'node:fs';
@@ -31,7 +31,7 @@ async function open(size, query = '', opts = {}) {
   page.on('console', (m) => { if (m.type() === 'error' && !IGNORE.test(m.text())) errors.push(m.text().slice(0, 300)); });
   page.on('pageerror', (e) => errors.push(`pageerror ${String(e).slice(0, 300)}`));
   await page.goto(`${URL_}/games/where-is-it${query}`, { waitUntil: 'domcontentloaded' });
-  await page.getByTestId('wii-menu').waitFor({ timeout: 60000 });
+  await page.getByTestId(opts.wait ?? 'wii-menu').waitFor({ timeout: 60000 });
   return { ctx, page };
 }
 const stats = (page) => page.evaluate(() => window.__wii3d?.stats() ?? null);
@@ -126,7 +126,7 @@ if (part === 'play') {
     // the camera moves in on the answer: that person stays whole, head to shoes
     await page.waitForTimeout(500); await still(page);
     { const q = await people(page), who = await page.evaluate(() => window.__wii3d.stats().people.marks ?? []); for (const [i] of who) { const b = q.list.find((o) => o.i === i); near = Math.min(near, (b.y0 - q.scene.y) / q.scene.h, (q.scene.y + q.scene.h - b.toe) / q.scene.h, (b.x0 - q.scene.x) / q.scene.w, (q.scene.x + q.scene.w - b.x1) / q.scene.w); } seenMarks += who.length; }
-    const good = (await fb.getAttribute('class')).includes('d8f8e4');
+    const good = (await fb.getAttribute('data-ok')) === '1';
     if (good !== !wrong) ok(false, `pregunta ${n + 1} (${kind}) «${text}»: se esperaba ${wrong ? 'fallo' : 'acierto'}`);
     if (good) right++;
     if (!(await page.getByTestId('wii-listen-answer').isVisible())) ok(false, 'falta escuchar la respuesta');
@@ -181,11 +181,11 @@ if (part === 'budget') {
 }
 
 if (part === 'no3d') {
-  const { ctx, page } = await open('laptop', '?wii3d=0');
-  ok((await page.getByTestId('mode-people').count()) === 0 && (await page.getByTestId('wii-people-off').isVisible()), 'sin 3D el modo no aparece y se explica');
-  await page.getByTestId('wii-start').click();
-  await page.getByTestId('wii-check').waitFor({ timeout: 10000 });
-  ok(true, 'los otros modos siguen');
+  const { ctx, page } = await open('laptop', '?wii3d=0', { wait: 'wii-no3d' });
+  ok((await page.getByTestId('mode-people').count()) === 0 && (await page.getByTestId('wii-start').count()) === 0, 'sin 3D sale el aviso en lugar del menú');
+  await page.getByTestId('wii-no3d-back').click();
+  await page.waitForURL('**/games');
+  ok(true, 'el botón lleva a Juegos');
   await ctx.close();
 }
 ok(!errors.length, `errores de consola: ${errors.length}${errors.length ? ` ${errors.slice(0, 4).join(' | ')}` : ''}`);

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Find Them! realista — prueba determinista de la multitud SIN render (Node + jiti, sin navegador ni GPU).
- *   node scripts/test-findthem-avoidance.mjs            (5 escenarios × 3 semillas × calidad normal y ligera, 60 s)
+ *   node scripts/test-findthem-avoidance.mjs            (6 escenarios × 3 semillas × calidad normal y ligera, 60 s)
  *   AV_SECONDS=120 AV_SEEDS=4,5,6,7 node scripts/test-findthem-avoidance.mjs
  *
  * Arma cada escenario real (maps.ts, con un lienzo 2D de mentira para las texturas), reparte la gente con el mismo

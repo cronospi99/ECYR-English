@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Star } from 'lucide-react';
 import { useProgress } from '@/store/progress';
+import { cn } from '@/lib/cn';
 
 interface Reward {
   id: string;
@@ -14,7 +15,8 @@ interface Reward {
  * best learning apps. It only reacts to activities recorded on this device just now,
  * so a sync from another device never shows it. Announced politely to screen readers.
  */
-export function RewardToast() {
+/* `bare`: full-screen games have no sidebar to leave room for */
+export function RewardToast({ bare = false }: { bare?: boolean } = {}) {
   const [reward, setReward] = useState<Reward | null>(null);
   const timer = useRef<number | undefined>(undefined);
 
@@ -34,7 +36,7 @@ export function RewardToast() {
   }, []);
 
   return (
-    <div aria-live="polite" className="pointer-events-none fixed inset-x-0 top-[max(12px,env(safe-area-inset-top))] z-[60] flex justify-center lg:pl-[264px]">
+    <div aria-live="polite" className={cn('pointer-events-none fixed inset-x-0 top-[max(12px,env(safe-area-inset-top))] z-[60] flex justify-center', !bare && 'lg:pl-[264px]')}>
       <AnimatePresence>
         {reward && (
           <motion.div

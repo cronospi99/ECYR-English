@@ -3,7 +3,7 @@
  * `fallback`; cuando el 3D está listo aparece con un fundido suave.
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import type { Traits } from '../../traits';
+import type { Traits } from '../traits';
 import { castFor, WearStage, type Focus, type Who } from './stage';
 
 interface Props {
@@ -19,13 +19,17 @@ interface Props {
   fallback: ReactNode;
   /** Avisa cuando el 3D está listo (true) o no se pudo (false). */
   onState?: (ok: boolean) => void;
+  /** Descarga del personaje, de 0 a 1. */
+  onProgress?: (f: number) => void;
   /** Entrega el escenario cuando está listo (los iconos de las tarjetas usan sus mismos cuerpos). */
   onStage?: (s: WearStage | null) => void;
 }
 
 type St = 'loading' | 'ready' | 'failed';
+/** Veces que se vuelve a montar solo si el dispositivo pierde la GPU, antes de ofrecer "Reintentar". */
+const MAX_REBOOTS = 3;
 
-export function RealHero({ who, traits, focus, seed, cheer, oops, label, fallback, onState, onStage }: Props) {
+export function RealHero({ who, traits, focus, seed, cheer, oops, label, fallback, onState, onProgress, onStage }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const stage = useRef<WearStage | null>(null);
   const shown = useRef<Who | null>(null);
@@ -36,6 +40,8 @@ export function RealHero({ who, traits, focus, seed, cheer, oops, label, fallbac
   const seed0 = useRef(seed);
   const notify = useRef(onState);
   notify.current = onState;
+  const load = useRef(onProgress);
+  load.current = onProgress;
   const give = useRef(onStage);
   give.current = onStage;
 
@@ -44,6 +50,8 @@ export function RealHero({ who, traits, focus, seed, cheer, oops, label, fallbac
     const el = box.current;
     if (!el) return;
     let live = true;
+    let lost = 0;
+    let unwait: (() => void) | null = null;
     const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     const small = Math.min(window.innerWidth, window.innerHeight) < 600 || (navigator.hardwareConcurrency || 8) <= 4;
     const s0 = seed0.current;
@@ -55,24 +63,31 @@ export function RealHero({ who, traits, focus, seed, cheer, oops, label, fallbac
       lite: small,
       reducedMotion: reduced,
       forceWebGL,
-      onProgress: (f) => live && setPct(f),
+      onProgress: (f) => { if (live) { setPct(f); load.current?.(f); } },
     }).then(async (s) => {
       if (!live) { s.dispose(); return; }
       try { await s.prepare(latest.current.who, latest.current.traits); } catch (e) { s.dispose(); throw e; }
       if (!live) { s.dispose(); return; }
+      if (s.lost) { s.dispose(); throw new Error('GPU perdida al preparar'); }
       stage.current = s;
       const l = latest.current;
       s.dress(l.who, l.traits);
       s.setFocus(l.focus);
       shown.current = l.who;
+      // el navegador quitó la GPU (celular en segundo plano, controlador reiniciado): se monta otra vez, siempre
+      // con WebGL2, cuando la página vuelva a verse
       s.onLost = () => {
-        if (!live || s.backend !== 'WebGPU' || forceWebGL) { setSt('failed'); notify.current?.(false); return; }
-        console.warn('[wear] WebGPU perdido: se vuelve a montar con WebGL2');
+        if (!live) return;
         give.current?.(null);
         if (stage.current === s) stage.current = null;
         s.dispose();
+        if (++lost > MAX_REBOOTS) { setSt('failed'); notify.current?.(false); return; }
+        console.warn('[wear] GPU perdida: se vuelve a montar con WebGL2');
         setSt('loading');
-        boot(true);
+        if (!document.hidden) { boot(true); return; }
+        const onShow = () => { if (!document.hidden) { unwait?.(); boot(true); } };
+        document.addEventListener('visibilitychange', onShow);
+        unwait = () => { document.removeEventListener('visibilitychange', onShow); unwait = null; };
       };
       if (typeof window !== 'undefined') (window as unknown as { __wearStage?: WearStage }).__wearStage = s;
       setSt('ready');
@@ -94,6 +109,7 @@ export function RealHero({ who, traits, focus, seed, cheer, oops, label, fallbac
     boot(false);
     return () => {
       live = false;
+      unwait?.();
       if (stage.current) give.current?.(null);
       stage.current?.dispose();
       stage.current = null;
@@ -118,9 +134,7 @@ export function RealHero({ who, traits, focus, seed, cheer, oops, label, fallbac
       {st !== 'ready' && <div className="absolute inset-0">{fallback}</div>}
       <div ref={box} className="absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none" style={{ opacity: st === 'ready' ? 1 : 0, visibility: st === 'failed' ? 'hidden' : 'visible' }} />
       {st === 'loading' && pct > 0 && pct < 1 && (
-        <div className="pointer-events-none absolute inset-x-[30%] bottom-2 h-1.5 overflow-hidden rounded-full bg-white/25" aria-hidden>
-          <div className="h-full rounded-full bg-white/80 transition-[width] duration-200" style={{ width: `${Math.round(pct * 100)}%` }} />
-        </div>
+        <div className="wt-pct" aria-hidden><i style={{ transform: `scaleX(${pct})` }} /></div>
       )}
     </div>
   );

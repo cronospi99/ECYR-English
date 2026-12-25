@@ -43,9 +43,9 @@ export const MODULES: ModuleEntry[] = [
   {
     slug: 'where-is-it',
     title: 'Where Is It?',
-    subtitle: 'Prepositions of place · Drag, describe, learn',
+    subtitle: 'Prepositions of place · Drag, find, learn',
     description:
-      'Follow spoken and written instructions by dragging objects into a lively scene (put the cat under the table, between the sofa and the lamp), or look at a pulsing object and choose the right sentence. If you are wrong, the game shows where your preposition really is. 10-item rounds, streaks and tips in Spanish for confusing pairs (in front of / opposite, above / over).',
+      'Follow spoken and written instructions by dragging objects into a lively scene (put the cat under the table, between the sofa and the lamp), or find the people: tap the right person, or say where they are. If you are wrong, the game shows where your preposition really is. 10-item rounds, streaks and tips in Spanish for confusing pairs (in front of / opposite, above / over).',
     kind: 'game',
     src: '/games/where-is-it',
     cover: '/covers/where-is-it.webp?v=2',
@@ -77,15 +77,15 @@ export const MODULES: ModuleEntry[] = [
   {
     slug: 'find-them',
     title: 'Find Them!',
-    subtitle: 'Describe people · Find them in the crowd',
+    subtitle: 'Find people in the crowd · Dress them',
     description:
-      'Listen to a description (She\'s tall and slim, with curly red hair, glasses and a striped scarf) and tap the right person in a busy park, station, festival or beach. Three modes: Who is it? with timer and streak, Describe to find for pairs, and Guess who with yes/no questions. Wrong taps show what does not match, and a glossary gives the Spanish for every word.',
+      'Look around a 3D crowd in six places, from the park to a birthday party, and tap the person you hear about. Three games: What are they doing? (Find the woman who is taking a photo near the fountain), What do they look like? (height, hair, glasses, hats and clothes) and Wear Them!, where you listen and dress a person for each season.',
     kind: 'game',
     src: '/games/find-them',
     cover: '/covers/find-them.webp?v=2',
-    levels: ['A1', 'A2', 'B1', 'B2', 'C1'],
-    skills: ['vocabulary', 'listening', 'speaking'],
-    topics: ['Describing people'],
+    levels: ['A1', 'A2'],
+    skills: ['vocabulary', 'listening', 'grammar'],
+    topics: ['Describing people', 'Clothes', 'Present continuous'],
     mode: 'both',
     minutes: 10,
     accent: 'var(--teal)',

@@ -12,14 +12,6 @@ const LEVEL = {};
 const lv = { A1:['in','on','under','next to','behind','in front of','between'], A2:['near','opposite','above','below','inside','outside','at','by'], B1:['among','beside','beneath','on top of','against','across from','in the middle of','in the corner of'], B2:['over','underneath','alongside','adjacent to','facing','beyond','within','at the back of','on either side of'] };
 for (const k in lv) lv[k].forEach(r => LEVEL[r] = k);
 
-// Distractor relations (always false for the correct placement)
-const D = {
-  'in':['on','behind'],'on':['under','behind'],'under':['on','in front of'],'next to':['on','in front of'],'behind':['in front of','on'],'in front of':['behind','on'],
-  'near':['far from','on'],'opposite':['next to','behind'],'above':['below','on'],'below':['above','on top of'],'inside':['outside','on'],'outside':['inside','on'],'at':['in','under'],'by':['in','under'],
-  'beside':['on','behind'],'beneath':['above','on top of'],'on top of':['under','in front of'],'against':['far from','on top of'],'across from':['next to','behind'],'in the middle of':['in the corner of','outside'],'in the corner of':['in the middle of','outside'],
-  'over':['under','next to'],'underneath':['on top of','beside'],'alongside':['across from','on top of'],'adjacent to':['far from','on top of'],'facing':['behind','under'],'beyond':['in front of','next to'],'within':['outside','behind'],'at the back of':['at the front of','in the corner of']
-};
-
 // Art is square with transparent padding: DIMS holds each drawing's opaque bounding box (fractions) so a box can match its picture exactly.
 const DIMS = JSON.parse(fs.readFileSync(path.join(__dirname, 'where-is-it-art-dims.json'), 'utf8'));
 const r3 = v => Math.round(v * 1000) / 1000;
@@ -34,7 +26,6 @@ const O = (id, word, art, emoji) => {
   return { id, word, art, crop: DIMS[art], w, h: r3(w * 16 / (10 * aspect(art))) };
 };
 
-const PL = new Set(['scissors', 'glasses', 'slippers', 'socks', 'shoes']); // plural object words take "are"
 const scenes = [];
 const itemsAll = [];
 
@@ -44,7 +35,6 @@ function build(s) {
   const phr = a => a === 'room' ? s.room : 'the ' + wordOf[a];
   let n = 0; const id = () => `${s.p}-${String(++n).padStart(2, '0')}`;
   scenes.push({ id: s.id, title: s.title, title_es: s.title_es, levels: ['A1','A2','B1','B2'], anchors: s.anchors, objects: s.objects });
-  const be = o => PL.has(objWord[o]) ? 'are' : 'is';
   const GAPR = ['opposite', 'across from', 'facing'];
   const gapText = (r, g) => r === 'across from' ? `on the other side of ${g}` : `across ${g}`;
   for (const f of s.follow) {
@@ -69,33 +59,6 @@ function build(s) {
       t = `Put the ${objWord[steps[0].object]} ${steps[0].relation} ${phr(steps[0].anchors[0])}, ${steps[1].relation} ${phr(steps[1].anchors[0])}.`;
     else t = `Put the ${objWord[steps[0].object]} ${steps[0].relation} ${phr(steps[0].anchors[0])} and the ${objWord[steps[1].object]} ${steps[1].relation} ${phr(steps[1].anchors[0])}.`;
     itemsAll.push({ id: id(), scene: s.id, level: L, mode: 'follow', text: t, steps });
-  }
-  // Describe also uses every single-object Follow placement (same sentence, two wrong options), so a Describe round
-  // can show the 10 different objects of the room too. Hand-written describe lines win; `noDescribe` drops a few.
-  const seenD = new Set(s.describe.map(d => d.split('|').slice(0, 4).join('|')));
-  const derived = s.follow.filter(f => {
-    const [, , r] = f.split('|');
-    return D[r] && !seenD.has(f.split('|').slice(0, 4).join('|')) && !(s.noDescribe || []).includes(f);
-  }).map(f => { const [L, o, r, a, extra] = f.split('|'); return [L, o, r, a, '', extra || ''].join('|'); });
-  let c = 0;
-  for (const d of [...s.describe, ...derived]) {
-    const [L, o, r, a, over, extra] = d.split('|'); const an = a.split(',');
-    const S = (rel, anchors) => {
-      const b = be(o);
-      if (rel === 'between') return `The ${objWord[o]} ${b} between ${phr(anchors[0])} and ${phr(anchors[1])}.`;
-      if (rel === 'among') return `The ${objWord[o]} ${b} among ${extra}.`;
-      if (rel === 'facing' && anchors.length > 1) return `The ${objWord[o]} ${b} across ${extra || phr(anchors[1])}, facing ${phr(anchors[0])}.`;
-      if (GAPR.includes(rel) && anchors.length > 1) return `The ${objWord[o]} ${b} ${rel} ${phr(anchors[0])}, ${gapText(rel, extra || phr(anchors[1]))}.`;
-      return `The ${objWord[o]} ${b} ${rel} ${phr(anchors[0])}.`;
-    };
-    const correct = S(r, an);
-    let dis;
-    if (r === 'between') dis = [S('behind', [an[0]]), S('under', [an[1]])];
-    else if (r === 'among') dis = [S('on', [an[0]]), S('under', [an[1]])];
-    else { const rels = over ? over.split('/') : D[r]; dis = rels.map(x => S(x, [an[0]])); }
-    const ans = (c * 2 + 1) % 3; c++;
-    const options = [...dis]; options.splice(ans, 0, correct);
-    itemsAll.push({ id: id(), scene: s.id, level: L, mode: 'describe', object: o, relation: r, anchors: an, options, answer: ans });
   }
 }
 
@@ -122,12 +85,7 @@ build({ p: 'lr', id: 'living-room', title: 'Living room', title_es: 'Sala', room
     'A2|key|inside|chest','A2|book|inside|bookshelf','A2|ball|inside|box','A2|teddy|inside|box','A2|dog|near|sofa','A2|cat|by|armchair','A2|hat|below|picture','A2|glasses|inside|chest',
     'B1|book|on top of|bookshelf','B1|cat|beside|armchair','B1|dog|against|sofa','B1|ball|in the middle of|room','B1|teddy|in the corner of|room','B1|cup|on top of|table','B1|glasses|on top of|chest','B1|key|in the corner of|box','B1|ball|beneath|table',
     'B2|dog|underneath|table','B2|dog|alongside|sofa','B2|dog|facing|tv','B2|key|within|chest','B2|cat|at the back of|room','B2|ball|within|box','B2|book|within|bookshelf','B2|glasses|within|chest','B2|teddy|on either side of|armchair,sofa'],
-  noDescribe: ['A1|cup|on|table','A1|phone|on|table','A1|hat|on|armchair','B1|cup|on top of|table','B1|key|in the corner of|box'],
-  steps: ['A1|cup:on:table;teddy:on:sofa'],
-  describe: ['A1|cat|under|table','A1|ball|in|box','A1|dog|in front of|tv','A1|teddy|on|sofa',
-    'A2|key|inside|chest','A2|book|inside|bookshelf','A2|dog|near|sofa','A2|hat|below|picture',
-    'B1|cat|beside|armchair','B1|book|on top of|bookshelf','B1|ball|in the middle of|room','B1|glasses|on top of|chest',
-    'B2|dog|underneath|table','B2|dog|facing|tv','B2|dog|alongside|sofa','B2|cat|at the back of|room'] });
+  steps: ['A1|cup:on:table;teddy:on:sofa'] });
 
 // ---------- BATHROOM (the cabinet, the washing machine and the shower open in 3D)
 build({ p: 'ba', id: 'bathroom', title: 'Bathroom', title_es: 'Baño', room: 'the bathroom',
@@ -147,9 +105,7 @@ build({ p: 'ba', id: 'bathroom', title: 'Bathroom', title_es: 'Baño', room: 'th
     'A2|duck|inside|bathtub','A2|socks|inside|washer','A2|shampoo|inside|shower','A2|toothbrush|inside|cabinet','A2|soap|below|mirror','A2|slippers|near|shower','A2|cat|by|toilet','A2|socks|near|bin','A2|glasses|inside|cabinet',
     'B1|shampoo|on top of|washer','B1|soap|on top of|sink','B1|slippers|beside|toilet','B1|cat|in the corner of|room','B1|duck|in the middle of|bathtub','B1|toiletroll|on top of|toilet','B1|sponge|in the corner of|bathtub','B1|cat|beside|bin',
     'B2|duck|within|bathtub','B2|socks|within|washer','B2|shampoo|within|shower','B2|toothbrush|within|cabinet','B2|slippers|alongside|toilet','B2|cat|adjacent to|toilet','B2|glasses|within|cabinet','B2|sponge|at the back of|bathtub'],
-  noDescribe: ['B1|sponge|in the corner of|bathtub'],
-  steps: ['A1|duck:in:bathtub;soap:on:sink'],
-  describe: [] });
+  steps: ['A1|duck:in:bathtub;soap:on:sink'] });
 
 // ---------- BEDROOM (the wardrobe opens; the bedside table and the chest of drawers have drawers that slide out in 3D)
 build({ p: 'bd', id: 'bedroom', title: 'Bedroom', title_es: 'Cuarto', room: 'the bedroom',
@@ -170,8 +126,7 @@ build({ p: 'bd', id: 'bedroom', title: 'Bedroom', title_es: 'Cuarto', room: 'the
     'A2|shoes|inside|wardrobe','A2|socks|inside|chest','A2|watch|inside|nightstand','A2|ball|inside|box','A2|teddy|inside|box','A2|slippers|near|bed','A2|cat|by|bed','A2|teddy|below|window','A2|backpack|inside|wardrobe',
     'B1|teddy|on top of|bed','B1|book|on top of|chest','B1|cat|in the corner of|room','B1|ball|in the middle of|room','B1|shoes|beside|bed','B1|backpack|against|desk','B1|watch|on top of|nightstand','B1|slippers|beneath|bed','B1|phone|on top of|chest',
     'B2|shoes|underneath|bed','B2|socks|within|chest','B2|watch|within|nightstand','B2|shoes|within|wardrobe','B2|teddy|within|box','B2|slippers|alongside|bed','B2|backpack|adjacent to|desk','B2|cat|at the back of|room'],
-  steps: ['A1|teddy:on:bed;shoes:in:wardrobe'],
-  describe: [] });
+  steps: ['A1|teddy:on:bed;shoes:in:wardrobe'] });
 
 // ---------- PARK
 build({ p: 'pk', id: 'park', title: 'Park', title_es: 'Parque', room: 'the park',
@@ -192,12 +147,7 @@ build({ p: 'pk', id: 'park', title: 'Park', title_es: 'Parque', room: 'the park'
     'A2|dog|near|pond','A2|kite|above|small-tree','A2|duck|by|pond','A2|cat|near|flower-bed','A2|bicycle|near|kiosk','A2|umbrella|by|bench','A2|hat|outside|kiosk','A2|backpack|at|picnic-table','A2|basket|near|big-tree','A2|ball|opposite|bench,pond',
     'B1|dog|beside|pond','B1|cat|beneath|big-tree','B1|hat|on top of|slide','B1|bicycle|against|small-tree','B1|basket|across from|bench,pond','B1|ball|in the middle of|room','B1|duck|in the middle of|pond','B1|backpack|beside|bench','B1|umbrella|against|bench','B1|kite|in the corner of|room',
     'B2|kite|over|pond','B2|cat|underneath|picnic-table','B2|bicycle|alongside|pond','B2|backpack|adjacent to|swings','B2|dog|facing|kiosk','B2|ball|beyond|pond','B2|duck|within|pond','B2|basket|on either side of|bench,bin','B2|hat|underneath|big-tree','B2|umbrella|adjacent to|bench'],
-  noDescribe: ['A2|backpack|at|picnic-table'],
-  steps: ['B1|ball:on:slide;cat:under:picnic-table'],
-  describe: ['A1|duck|in|pond|next to/behind','A1|ball|under|big-tree','A1|dog|next to|bench','A1|bicycle|in front of|kiosk',
-    'A2|kite|above|small-tree','A2|dog|near|pond','A2|ball|opposite|bench,pond','A2|umbrella|outside|kiosk',
-    'B1|dog|beside|pond','B1|cat|beneath|big-tree','B1|hat|on top of|slide','B1|duck|in the middle of|pond',
-    'B2|kite|over|pond','B2|ball|beyond|pond','B2|duck|within|pond','B2|dog|facing|kiosk'] });
+  steps: ['B1|ball:on:slide;cat:under:picnic-table'] });
 
 // ---------- YARD (the shed door, the kennel and the tent: things go inside; the paddling pool has water)
 build({ p: 'yd', id: 'yard', title: 'Yard', title_es: 'Patio', room: 'the yard',
@@ -217,8 +167,7 @@ build({ p: 'yd', id: 'yard', title: 'Yard', title_es: 'Patio', room: 'the yard',
     'A2|dog|inside|kennel','A2|bicycle|inside|shed','A2|frog|inside|pool','A2|kite|above|kennel','A2|kite|above|fence','A2|dog|near|pool','A2|cat|by|bench','A2|hen|near|fence','A2|bucket|by|pool','A2|ball|outside|tent',
     'B1|cat|beneath|tree','B1|bicycle|against|fence','B1|ball|in the middle of|room','B1|rabbit|in the corner of|room','B1|frog|in the middle of|pool','B1|dog|beside|bench','B1|bucket|on top of|bench','B1|cat|on top of|kennel','B1|bicycle|against|tree',
     'B2|kite|over|pool','B2|frog|within|pool','B2|dog|within|kennel','B2|rabbit|alongside|tent','B2|bicycle|adjacent to|shed','B2|rabbit|underneath|tree','B2|bone|within|kennel','B2|kite|over|flower-bed'],
-  steps: ['A1|dog:in:kennel;ball:in:pool'],
-  describe: [] });
+  steps: ['A1|dog:in:kennel;ball:in:pool'] });
 
 // ---------- CLASSROOM
 build({ p: 'cl', id: 'classroom', title: 'Classroom', title_es: 'Aula', room: 'the classroom',
@@ -240,12 +189,7 @@ build({ p: 'cl', id: 'classroom', title: 'Classroom', title_es: 'Aula', room: 't
     'A2|pencil|inside|cupboard','A2|book|below|whiteboard','A2|backpack|outside|cupboard','A2|ball|near|door','A2|umbrella|by|door','A2|scissors|inside|cupboard','A2|cap|below|clock','A2|ruler|inside|cupboard','A2|backpack|at|door',
     'B1|backpack|against|bookshelf','B1|ball|on top of|cupboard','B1|book|on top of|bookshelf','B1|scissors|in the corner of|cupboard','B1|umbrella|in the corner of|room','B1|apple|on top of|tdesk','B1|glasses|on top of|rdesk','B1|backpack|beneath|tdesk','B1|cap|on top of|cupboard',
     'B2|backpack|underneath|ldesk','B2|ruler|within|cupboard','B2|umbrella|adjacent to|door','B2|ball|on either side of|ldesk,rdesk','B2|pencil|within|cupboard','B2|book|within|bookshelf','B2|scissors|at the back of|cupboard'],
-  noDescribe: ['B1|book|on top of|bookshelf','B1|scissors|in the corner of|cupboard','B2|scissors|at the back of|cupboard'],
-  steps: ['A1|book:on:tdesk;backpack:under:ldesk'],
-  describe: ['A1|pencil|on|ldesk','A1|backpack|under|rdesk','A1|apple|on|tdesk','A1|umbrella|next to|door',
-    'A2|scissors|inside|cupboard','A2|ball|near|door','A2|book|below|whiteboard','A2|backpack|at|door|on/behind',
-    'B1|backpack|against|bookshelf','B1|ball|on top of|cupboard','B1|backpack|beneath|tdesk','B1|umbrella|in the corner of|room',
-    'B2|ruler|within|cupboard','B2|backpack|underneath|ldesk','B2|umbrella|adjacent to|door','B2|book|within|bookshelf'] });
+  steps: ['A1|book:on:tdesk;backpack:under:ldesk'] });
 
 // ---------- OFFICE (the filing cabinet has drawers that slide out in 3D)
 build({ p: 'of', id: 'office', title: 'Office', title_es: 'Oficina', room: 'the office',
@@ -267,9 +211,7 @@ build({ p: 'of', id: 'office', title: 'Office', title_es: 'Oficina', room: 'the 
     'A2|letter|inside|filing','A2|key|inside|filing','A2|scissors|inside|filing','A2|book|inside|bookshelf','A2|umbrella|by|door','A2|umbrella|near|door','A2|glasses|below|whiteboard','A2|laptop|below|whiteboard','A2|letter|inside|bin',
     'B1|laptop|on top of|desk','B1|letter|on top of|printer','B1|book|on top of|bookshelf','B1|coffee|on top of|filing','B1|umbrella|in the corner of|room','B1|umbrella|against|bookshelf','B1|glasses|on top of|desk','B1|umbrella|beside|plant',
     'B2|letter|within|filing','B2|key|within|filing','B2|scissors|within|filing','B2|book|within|bookshelf','B2|umbrella|adjacent to|door','B2|pencil|within|filing','B2|umbrella|alongside|sofa','B2|letter|within|bin'],
-  noDescribe: ['B1|book|on top of|bookshelf'],
-  steps: ['A1|laptop:on:desk;letter:in:filing'],
-  describe: [] });
+  steps: ['A1|laptop:on:desk;letter:in:filing'] });
 
 // ---------- KITCHEN (only food and kitchen things; the fridge, cupboard and bin open in 3D)
 build({ p: 'k', id: 'kitchen', title: 'Kitchen', title_es: 'Cocina', room: 'the kitchen',
@@ -291,11 +233,7 @@ build({ p: 'k', id: 'kitchen', title: 'Kitchen', title_es: 'Cocina', room: 'the 
     'A2|milk|inside|fridge','A2|egg|inside|fridge','A2|cheese|inside|fridge','A2|apple|inside|fridge','A2|plate|inside|cupboard','A2|bread|inside|cupboard','A2|spoon|inside|sink','A2|cup|below|cupboard','A2|banana|below|cupboard','A2|kettle|below|cupboard',
     'B1|kettle|on top of|cooker','B1|plate|on top of|table','B1|bread|on top of|counter','B1|apple|on top of|table','B1|milk|in the middle of|fridge','B1|egg|in the corner of|fridge','B1|cheese|in the corner of|fridge','B1|cup|in the corner of|cupboard','B1|spoon|in the middle of|sink','B1|banana|on top of|counter',
     'B2|milk|within|fridge','B2|egg|within|fridge','B2|cheese|at the back of|fridge','B2|apple|within|fridge','B2|plate|within|cupboard','B2|cup|within|cupboard','B2|bread|within|cupboard','B2|spoon|within|sink','B2|kettle|within|cupboard','B2|banana|within|cupboard'],
-  steps: ['A1|milk:in:fridge;bread:on:counter'],
-  describe: ['A1|milk|in|fridge','A1|plate|on|table','A1|kettle|on|cooker','A1|spoon|in|sink',
-    'A2|egg|inside|fridge','A2|bread|inside|cupboard','A2|cup|below|cupboard','A2|cheese|inside|fridge',
-    'B1|kettle|on top of|cooker','B1|milk|in the middle of|fridge','B1|cup|in the corner of|cupboard','B1|apple|on top of|table',
-    'B2|cheese|at the back of|fridge','B2|plate|within|cupboard','B2|spoon|within|sink','B2|egg|within|fridge'] });
+  steps: ['A1|milk:in:fridge;bread:on:counter'] });
 
 // ---------- STREET
 build({ p: 'st', id: 'street', title: 'Street', title_es: 'Calle', room: 'the street',
@@ -318,12 +256,7 @@ build({ p: 'st', id: 'street', title: 'Street', title_es: 'Calle', room: 'the st
     'A2|car|near|bus-stop','A2|car|opposite|bank,crosswalk|the road','A2|dog|at|bus-stop','A2|bicycle|by|traffic-light','A2|umbrella|outside|cafe','A2|letter|inside|post-office','A2|book|inside|library','A2|bread|inside|bakery','A2|coffee|inside|cafe','A2|suitcase|outside|hotel','A2|backpack|outside|school',
     'B1|bicycle|beside|school','B1|bicycle|against|bank','B1|car|across from|supermarket,crosswalk|the road','B1|dog|beside|bus-stop','B1|suitcase|beside|hotel','B1|coffee|in the corner of|cafe','B1|book|in the middle of|library','B1|letter|in the middle of|post-office','B1|bread|in the corner of|bakery','B1|backpack|against|bus-stop','B1|umbrella|beneath|traffic-light',
     'B2|car|beyond|crosswalk','B2|car|facing|school,crosswalk|the road','B2|bicycle|alongside|post-office','B2|car|adjacent to|bakery','B2|book|within|library','B2|letter|within|post-office','B2|bread|within|bakery','B2|coffee|at the back of|cafe','B2|suitcase|at the back of|hotel','B2|backpack|on either side of|street-light,traffic-light','B2|umbrella|underneath|street-light','B2|dog|adjacent to|bus-stop'],
-  noDescribe: ['B1|coffee|in the corner of|cafe','B1|bread|in the corner of|bakery'],
-  steps: ['A2|dog:at:bus-stop;car:near:bus-stop'],
-  describe: ['A1|dog|in front of|bank','A1|bicycle|next to|bakery','A1|suitcase|next to|hotel','A1|coffee|in|cafe',
-    'A2|car|opposite|bank,crosswalk||the road','A2|dog|at|bus-stop|behind/on','A2|letter|inside|post-office','A2|umbrella|outside|school',
-    'B1|bicycle|beside|school','B1|car|across from|supermarket,crosswalk||the road','B1|bicycle|against|bank','B1|book|in the middle of|library',
-    'B2|car|beyond|crosswalk','B2|car|facing|school,crosswalk||the road','B2|bicycle|alongside|post-office','B2|car|adjacent to|bakery'] });
+  steps: ['A2|dog:at:bus-stop;car:near:bus-stop'] });
 
 const tips_es = {
   'in front of vs opposite': '"In front of" es delante de la parte delantera de algo (puede haber espacio). "Opposite" o "across from" es al otro lado de algo que queda en medio, como una calle o una mesa: The bank is opposite the hotel. Ojo: «enfrente de» suele ser opposite; «delante de» es in front of.',
@@ -361,12 +294,11 @@ for (const it of itemsAll) {
     chk(r.anchors.length >= arity(r.relation), it.id + ' arity');
     if (!it.steps) chk(it.level === LEVEL[r.relation], it.id + ` level ${it.level} vs ${LEVEL[r.relation]} for ${r.relation}`);
   }
-  chk(it.mode === 'describe' || it.text, it.id + ' text');
-  if (it.mode === 'describe') { chk(it.options.length === 3 && new Set(it.options).size === 3 && it.options.every(Boolean), it.id + ' options'); chk(it.answer >= 0 && it.answer < 3, it.id + ' ans'); }
+  chk(it.text, it.id + ' text');
   const k = `${it.scene}|${it.mode}`; counts[k] = (counts[k] || 0) + 1;
   counts[it.level] = (counts[it.level] || 0) + 1;
 }
-for (const s of scenes) { chk(counts[s.id + '|follow'] >= 24, s.id + ' follow'); chk(counts[s.id + '|describe'] >= 16, s.id + ' describe'); }
+for (const s of scenes) chk(counts[s.id + '|follow'] >= 24, s.id + ' follow');
 if (errs.length) { console.log(errs.join('\n')); process.exit(1); }
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify({ version: 1, scenes, items: itemsAll, tips_es }, null, 1));

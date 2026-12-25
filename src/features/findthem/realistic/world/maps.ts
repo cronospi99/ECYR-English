@@ -1,5 +1,6 @@
 /**
- * Los cinco escenarios de Find Them! realista: parque, feria, parque de diversiones, hospital y colegio.
+ * Los escenarios de Find Them! realista: parque, feria, parque de diversiones, hospital y colegio (la fiesta de
+ * cumpleaños está en room.ts).
  * Cada uno arma su geometría con el Kit (materiales compartidos, todo fundido por material), sus obstáculos,
  * el área por donde se puede caminar, los sitios para personas quietas y los lugares que usan las preguntas.
  */
@@ -12,9 +13,9 @@ import { Trees, type TreeKind } from './trees';
 import * as TX from './tex';
 import type { MapSpec, Place, Spot } from './types';
 import { livingRoom } from './room';
+import { MAP_ORDER, type MapId } from '../places';
 
-export type MapId = 'park' | 'fair' | 'amusement' | 'hospital' | 'school' | 'livingRoom';
-export const MAP_ORDER: MapId[] = ['park', 'fair', 'amusement', 'hospital', 'school', 'livingRoom'];
+export { MAP_ORDER, type MapId };
 
 const circleArea = (cx: number, cz: number, r: number): Area => ({
   bounds: [cx - r, cx + r, cz - r, cz + r],

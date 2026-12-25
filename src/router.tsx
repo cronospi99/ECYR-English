@@ -70,11 +70,7 @@ export const router = createBrowserRouter([
       // Earth Modals Explorer is now the "Travel rules" mode of Border Hop
       { path: 'play/earth-modals', element: <Navigate to="/border-hop?mode=travel" replace /> },
       { path: 'games/earth-modals', element: <Navigate to="/border-hop?mode=travel" replace /> },
-      { path: 'games/where-is-it', element: page(() => import('./features/whereisit/WhereIsItPage')) },
       { path: 'games/cards', element: page(() => import('./features/cards/CardsPage')) },
-      { path: 'games/find-them', element: page(() => import('./features/findthem/FindThemPage')) },
-      { path: 'games/find-them/gallery', element: page(() => import('./features/findthem/Gallery')) },
-      { path: 'games/find-them/realistic', element: page(() => import('./features/findthem/realistic/RealisticPage')) },
       { path: 'ielts/:mod?', element: page(() => import('./features/ielts/IeltsPage')) },
       { path: 'toefl/:task?', element: page(() => import('./features/toefl/ToeflPage')) },
       { path: 'itep/:task?', element: page(() => import('./features/itep/ItepPage')) },
@@ -104,7 +100,9 @@ export const router = createBrowserRouter([
   // Team games' host screens are shown on the projector: no sidebar or tab bar.
   // Where Is It? no longer has a team (QR) mode: old links go back to the game.
   { path: 'games/where-is-it/live', element: <Navigate to="/games/where-is-it" replace /> },
-  { path: 'games/find-them/live', element: page(() => import('./features/findthem/TeamGame')), errorElement: <RouteError /> },
+  // Find Them! no longer has a team mode or a gallery of drawn people.
+  { path: 'games/find-them/live', element: <Navigate to="/games/find-them" replace /> },
+  { path: 'games/find-them/gallery', element: <Navigate to="/games/find-them" replace /> },
   // Live classroom games: own screens, nested routes inside each app.
   { path: 'classwars/*', element: page(() => import('./features/classwars/ClassWarsApp')), errorElement: <RouteError /> },
   { path: 'impostor/*', element: page(() => import('./features/impostor/ImpostorApp')), errorElement: <RouteError /> },
@@ -119,6 +117,9 @@ export const router = createBrowserRouter([
   { path: 'racers/*', element: page(() => import('./features/racers/RacersApp')), errorElement: <RouteError /> },
   { path: 'taxi/*', element: page(() => import('./features/taxilive/TaxiLiveApp')), errorElement: <RouteError /> },
   { path: 'defenders/*', element: page(() => import('./features/defenders/DefendersApp')), errorElement: <RouteError /> },
+  { path: 'games/where-is-it', element: page(() => import('./features/whereisit/WhereIsItPage')), errorElement: <RouteError /> },
+  { path: 'games/find-them', element: page(() => import('./features/findthem/FindThemPage')), errorElement: <RouteError /> },
+  { path: 'games/find-them/realistic', element: page(() => import('./features/findthem/realistic/RealisticPage')), errorElement: <RouteError /> },
   { path: 'border-hop', element: page(() => import('./features/borderhop/BorderHopPage')), errorElement: <RouteError /> },
   { path: 'roulette/*', element: page(() => import('./features/roulette/RouletteApp')), errorElement: <RouteError /> },
   { path: 'toons3d', element: page(() => import('./features/toons3d/GalleryPage')), errorElement: <RouteError /> },

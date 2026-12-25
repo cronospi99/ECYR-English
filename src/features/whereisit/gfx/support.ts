@@ -11,7 +11,7 @@ export const fxParam = (): string | null => {
 export const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let can: boolean | null = null;
-/** WebGPU, or at least WebGL2 for the WebGPURenderer fallback backend. `?wii3d=0` forces the 2D scene. */
+/** WebGPU, or at least WebGL2 for the WebGPURenderer fallback backend. `?wii3d=0` pretends there is none (tests). */
 export function can3D(): boolean {
   if (can !== null) return can;
   if (typeof window === 'undefined' || typeof document === 'undefined') return (can = false);
@@ -28,12 +28,6 @@ export function can3D(): boolean {
   } catch { /* ignore */ }
   return (can = 'gpu' in navigator);
 }
-/** After a failed start the page keeps the 2D scene for the rest of the session. */
-export const disable3D = () => { can = false; warm = false; };
-let warm = false;
-/** True once a 3D frame has been shown: later scenes start hidden-2D to avoid flashing the 2D picture. */
-export const is3DWarm = () => warm && can !== false;
-export const set3DWarm = (v: boolean) => { warm = v; };
 
 // --- 3D thumbnails of the loose objects (tray, drag ghost) ------------------------------------------
 const thumbs = new Map<string, string>();

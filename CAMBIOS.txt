@@ -32,6 +32,17 @@ Sin pasos en Supabase.
     Se toca a la persona descrita o se elige la frase correcta. También se
     corrigió la imagen deformada después del zoom, y ahora dice "kennel",
     "bedside table" y "the chair on the right".
+  • Where Is It? y Find Them! son ahora a pantalla completa y con interfaz
+    nueva: una casa de muñecas que enciende la luz del cuarto elegido y una
+    feria con noria para elegir el lugar. La partida ocupa toda la pantalla,
+    con colores más vivos, y se puede cambiar EN/ES en cualquier momento.
+  • Where Is It?: se quitaron el modo "Describe it" y el dibujo plano
+    antiguo. Corregidas 10 instrucciones que marcaban mal un objeto bien
+    puesto. Sin gráficos 3D sale un aviso claro.
+  • Find Them!: se quitaron los modos clásicos (lección de la unidad 9,
+    niveles, Guess Who, galería y equipos por QR). Quedan "What are they
+    doing?", "What do they look like?" y Wear Them!. Las tarjetas de ropa
+    ya no tienen respuestas ambiguas.
   • Vocabulary: pestañas nuevas de Prepositions e Idioms, conectores con
     buscador y filtros, más adjetivos y adverbios, y Verb Lab con 2.026
     verbos. Las escenas de las preposiciones son dibujos SVG.

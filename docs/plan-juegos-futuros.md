@@ -43,6 +43,9 @@ El alumno usa **todas** las preposiciones de lugar de forma precisa y escucha la
 
 ## 2. "Find Them!": buscar personajes por sus rasgos físicos
 
+> Plan original (2026), solo como referencia. El juego actual son tres modos con personas 3D realistas: qué hacen,
+> cómo son y Wear Them! (ver `docs/rocketbox.md`). Los personajes de dibujo y los equipos con QR se retiraron.
+
 Inspirado en los juegos de periódico de "busca al personaje entre la multitud". Será un juego **original**: personajes, estilo y nombre propios. No copiará personajes, ropa ni escenas de ningún libro o marca existente.
 
 ### Objetivo pedagógico

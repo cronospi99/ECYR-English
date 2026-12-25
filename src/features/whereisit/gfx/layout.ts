@@ -277,7 +277,7 @@ export interface Rest {
 }
 /** Model proportions: width and depth for a height of 1. */
 export interface Dims { w: number; d: number }
-/** Optional hint: the relation the picture must show (Describe / team rounds / the correction). */
+/** Optional hint: the relation the picture must show (the correction). */
 export interface Hint { rel: string; anchors: string[] }
 
 const right = (b: Box) => b.x + b.w;
@@ -368,9 +368,18 @@ export function solve(w: World, o: Box, dims: Dims, hint?: Hint): Rest {
     const footZf = f.zf - ((1 - f.foot) * (f.zf - f.zb)) / 2, footZb = f.zb + ((1 - f.foot) * (f.zf - f.zb)) / 2;
     const inX = p[0] > footX0 - r * 0.6 && p[0] < footX1 + r * 0.6;
     const behindFront = p[2] < footZf + r;
+    if (inX && hinted(f) && f.clear > 0 && !f.solid && /^(under|beneath|underneath)$/.test(rel ?? '')) {
+      // the correction "under the table": on the floor between its legs, not a hand above it just in front
+      maxS = Math.min(maxS, f.clear * 0.88);
+      const rr = Math.min(r, (maxS * dims.d) / 2);
+      p = [p[0], 0, clampN(p[2], footZb + rr, Math.max(footZb + rr, footZf - rr * 0.7))];
+      support = 'under'; anchor = f.id;
+      continue;
+    }
     const front = o.z > f.z2d || (hinted(f) && rel === 'in front of');
     const twoD = vOverlap(o, f.box) > 0.01 && hFrac(o, f.box) > 0.05;
-    const aboveIt = !twoD && hFrac(o, f.box) >= 0.3 && by <= f.box.y + 0.02 && by >= f.box.y - 0.2 && f.mount === 'floor' && f.solid;
+    // (a correction beside something else is simply farther back, not hovering over this one)
+    const aboveIt = !twoD && (!rel || hinted(f)) && hFrac(o, f.box) >= 0.3 && by <= f.box.y + 0.02 && by >= f.box.y - 0.2 && f.mount === 'floor' && f.solid;
     // drawn in front of it in 2D but its floor spot is hidden behind / inside it → stand (or float) right in front
     if (inX && behindFront && front && f.mount !== 'wall' && (twoD || aboveIt)) {
       if (aboveIt && p[2] < f.zb) return air(w, o, dims, (f.zf + f.zb) / 2);

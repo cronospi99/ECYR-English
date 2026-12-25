@@ -1,12 +1,10 @@
-# Personajes Rocketbox (fase 1: prueba en Find Them!)
+# Personajes Rocketbox
 
 Personajes realistas de [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (MIT, aviso en
 `public/models/rocketbox/LICENSE.md`), animados y comprimidos para celulares escolares de gama media.
 
-- Prueba jugable: `/games/find-them/realistic` (botón "Personajes realistas (beta)" en el menú de Find Them!).
-  Find Them! clásico dibuja sprites 2D, así que la prueba es un modo 3D aparte en tiempo real (WebGPURenderer
-  con respaldo WebGL2, como Where Is It 3D). No da XP. `?stats=1` muestra draw calls, triángulos y FPS;
-  `?webgl=1` fuerza WebGL2; `?lite=1` fuerza la versión liviana.
+- Se juega en `/games/find-them/realistic` (WebGPURenderer con respaldo WebGL2) y en Wear Them!. No da XP.
+  `?stats=1` muestra draw calls, triángulos y FPS; `?webgl=1` fuerza WebGL2; `?lite=1` fuerza la versión liviana.
 - Módulo reutilizable: `src/lib/characters/` (`CharacterLibrary`, `Character`, cargador con KTX2 + meshopt).
 
 ## Cómo se generan
@@ -68,7 +66,6 @@ el pipeline sube la raíz (`SIT_LIFT`) y la banca de la escena quedó a 50 cm.
   test:findthem-realistic` las genera en `.cache/rocketbox/shots/`.
 - El uniforme del policía trae de origen un parche con una bandera extranjera.
 - El atlas deja libre cerca de un cuarto (el pelo usa la mitad inferior izquierda); se puede apretar más.
-- La API de rasgos de Find Them! (pelo, ropa por prenda) no se trasladó: aquí solo hay tinte global de ropa.
 
 ## Escalar a los 117 personajes
 
@@ -85,7 +82,7 @@ el pipeline sube la raíz (`SIT_LIFT`) y la banca de la escena quedó a 50 cm.
 ## Segunda etapa (dic 2026)
 
 ### Find Them! realista
-- `src/features/findthem/realistic/world/`: mapas (`maps.ts`, `MAP_ORDER = park, fair, amusement, hospital, school`),
+- `src/features/findthem/realistic/world/`: mapas (`maps.ts`, `MAP_ORDER`, en `places.ts`: park, fair, amusement, hospital, school, livingRoom),
   kit de piezas, árboles, utilería y texturas procedurales del suelo.
 - `crowd.ts`: multitud con separación entre personas y obstáculos (círculos/cajas de cada mapa). `maxPenetration()`
   lo mide en las pruebas.
@@ -108,9 +105,7 @@ el pipeline sube la raíz (`SIT_LIFT`) y la banca de la escena quedó a 50 cm.
 
 ## Tercera etapa (dic 2026)
 
-### Wear Them! con ropa 3D (beta)
-- El Wear Them! de siempre (2D) sigue siendo el principal. La ropa 3D se abre con "Probar ropa 3D (beta)"
-  (`data-testid="wt-main-start-3d"`) o con `?wear3d=1`.
+### Wear Them! con ropa 3D
 - Personajes: `sports-female-01` y `sports-male-01` (LOD0 a 24 000 triángulos). Su traje de baño viene en la
   malla del cuerpo: `stage.ts` lo oculta bajo la ropa y lo recolorea a piel donde podría asomar.
 - Capas sin atravesarse (`garments.ts`): `clearOver` separa una prenda de las de debajo (abrigos sobre
@@ -134,8 +129,7 @@ el pipeline sube la raíz (`SIT_LIFT`) y la banca de la escena quedó a 50 cm.
 
 ## Cuarta etapa (dic 2026)
 
-- Wear Them! (`WearThem.tsx`) solo usa `RealHero` (Rocketbox). El render de personaje y prenda del
-  motor antiguo (`renderHero`, `renderGarment`) se quitó de `gfx/engine.ts`.
+- Wear Them! (`WearThem.tsx`) solo usa `RealHero` (Rocketbox). El motor antiguo de dibujos (`gfx/`) ya no existe.
 - Iconos de prenda: `wear/real/icons.ts` rasteriza en CPU la misma `Garment` que se viste
   (`iconView` fija el ángulo de cada prenda). Vista previa: `scripts/rocketbox/preview-icons.mjs <id>`.
   Imágenes fijas de Wear Words: `scripts/rocketbox/make-word-icons.mjs` → `public/visuals/wear/`.
@@ -158,4 +152,10 @@ el pipeline sube la raíz (`SIT_LIFT`) y la banca de la escena quedó a 50 cm.
 - **La fiesta de cumpleaños** (`world/room.ts`, mapa `livingRoom`): sala de 11 × 8,5 m con muebles detallados,
   18 personas (13 en versión liviana), solo oficios que tienen sentido en una fiesta y paredes que se bajan cuando
   quedan entre la cámara y la sala (`MapSpec.onView`).
+- **A quién se tocó** (`scene.ts → pick`, `pick.ts`): se decide al apoyar el dedo, por el cuerpo visible (malla en
+  la pose del último fotograma) y no por cercanía. Si el dedo tapa a varias personas pequeñas y una es la buscada,
+  la cámara se acerca y se pide tocar otra vez, sin contar fallo.
+- Si el dispositivo pierde la GPU, la página monta la escena otra vez con la misma gente y la misma pregunta.
+- `npm run test:findthem` (navegador): enlaces viejos, salir y «atrás», GPU perdida, toques en los seis lugares y
+  partidas. Se puede partir: `node scripts/test-find-them.mjs --only=taps --maps=park,fair`.
 - Capturas en navegador: `npm run shots:findthem-looks` (RB_MAPS=park,livingRoom) → `.cache/rocketbox/looks/`.

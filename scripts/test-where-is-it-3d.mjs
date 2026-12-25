@@ -11,9 +11,9 @@
  *     caja; la física termina EXACTAMENTE en la pose de reposo (con y sin movimiento reducido).
  *  2. (Navegador) 0 errores de consola; las 5 escenas en 3D con ≤ 250 draw calls; rondas Follow (arrastrar desde la
  *     bandeja, "Detrás", Comprobar) con el mismo veredicto que la lógica 2D calculada aquí con relations.ts; un fallo
- *     a propósito y su corrección en arco; Describe (acierto y fallo); miniaturas 3D en la bandeja; el objeto
+ *     a propósito y su corrección en arco; miniaturas 3D en la bandeja; el objeto
  *     sostenido durante el arrastre; sin fugas (renderers / geometrías / texturas estables al cambiar de escena 5
- *     veces) y el renderer se libera al salir; fallback 2D con ?wii3d=0.
+ *     veces) y el renderer se libera al salir; sin 3D (?wii3d=0) sale el aviso con el botón a Juegos.
  */
 import { spawn } from 'node:child_process';
 import net from 'node:net';
@@ -53,7 +53,7 @@ console.log('1) proyección y física (Node)');
         ok(e < 0.01 || f.y1 <= 0.15, `${sc.id}/${f.id}: el ancla 3D proyecta sobre su caja 2D (error ${e.toFixed(4)})`);
       }
     }
-    // every Describe / correction position: the rest pose lands on (or right by) its 2D box
+    // every correction position: the rest pose lands on (or right by) its 2D box
     for (const it of E.DATA.items.filter((i) => i.scene === sc.id)) {
       for (const st of E.stepsOf(it)) {
         const def = sc.objects.find((o) => o.id === st.object);
@@ -159,6 +159,7 @@ async function startRound(page, base, mode, scene, extra = '') {
   await page.getByTestId(`mode-${mode}`).click();
   await page.getByTestId('wii-start').click();
   await page.getByTestId('wii-scene').waitFor();
+  for (const id of ['wii-enter', 'wii-loading']) await page.getByTestId(id).waitFor({ state: 'detached', timeout: 90000 });
 }
 async function wait3D(page) {
   return page.waitForFunction(() => document.querySelector('[data-testid=wii-scene]')?.getAttribute('data-3d') === '1', null, { timeout: 90000 }).then(() => true, () => false);
@@ -167,12 +168,11 @@ async function wait3D(page) {
 /** Same maths as Follow's drop (WhereIsItPage end()) + verify(), with integer pointer coordinates. */
 function expectFollow(sc, it, drops) {
   const placed = {};
-  const anchorPlaced = sc.anchors.map((a) => ({ anchor: E.anchorBox(sc, a.id), surface: a.surface, container: a.container }));
   for (const d of drops) {
     const def = sc.objects.find((o) => o.id === d.id);
     const x = Math.max(0, Math.min(1 - def.w, (d.px - d.rect.x) / d.rect.width - def.w / 2));
     const y = Math.max(0, Math.min(1 - def.h, (d.py - d.rect.y) / d.rect.height - def.h / 2));
-    const s = R.snapDrop({ x, y, w: def.w, h: def.h, z: 0 }, anchorPlaced);
+    const s = E.dropBox(sc, E.stepsOf(it), d.id, { x, y, w: def.w, h: def.h, z: 0 }, 'auto', (id) => boxOf(id)).box;
     placed[d.id] = { x: s.x, y: s.y, layer: d.back ? 'back' : 'auto' };
   }
   const boxOf = (id) => {
@@ -229,7 +229,7 @@ async function playFollow(page, sc, wrong) {
   await page.getByTestId('wii-check').click({ timeout: 90000 });
   const fb = page.getByTestId('wii-feedback');
   await fb.waitFor();
-  const okUI = (await fb.getAttribute('class')).includes('d8f8e4');
+  const okUI = (await fb.getAttribute('data-ok')) === '1';
   return { it, okUI, expected: expectFollow(sc, it, drops), drops };
 }
 
@@ -241,12 +241,12 @@ try {
   // warm-up: Vite pre-bundles three/webgpu on first use
   {
     const page = await newPage(browser);
-    await startRound(page, base, 'describe', 'park');
+    await startRound(page, base, 'follow', 'park');
     await wait3D(page);
     await page.context().close();
   }
 
-  console.log('2) Follow / Describe en las 5 escenas (3D)');
+  console.log('2) Follow en cada escena (3D)');
   const page = await newPage(browser);
   const perScene = {};
   for (const id of SCENES) {
@@ -286,28 +286,7 @@ try {
     }
   }
 
-  console.log('3) Describe');
-  for (const id of SCENES) {
-    await startRound(page, base, 'describe', id);
-    await wait3D(page);
-    await waitIdle(page);
-    const before = (await stats(page)).objects[0];
-    const wrong = page.locator('[data-testid^=wii-opt-][data-correct="0"]').first();
-    await wrong.click();
-    const fb = page.getByTestId('wii-feedback');
-    await fb.waitFor();
-    ok(!(await fb.getAttribute('class')).includes('d8f8e4'), `${id}: Describe, opción incorrecta → fallo`);
-    await page.waitForTimeout(400);
-    const moved = (await stats(page)).objects[0];
-    ok(!!before && !!moved && moved.target.some((v, i) => Math.abs(v - before.target[i]) > 1e-3) || (before?.target.join() === moved?.target.join()), `${id}: el objeto muestra la opción elegida (${before?.support} → ${moved?.support})`);
-    await page.getByTestId('wii-next').click();
-    await wait3D(page);
-    await waitIdle(page);
-    await page.locator('[data-testid^=wii-opt-][data-correct="1"]').first().click();
-    ok((await page.getByTestId('wii-feedback').getAttribute('class')).includes('d8f8e4'), `${id}: Describe, opción correcta → acierto`);
-  }
-
-  console.log('4) fugas al cambiar de escena (5 veces) y liberación');
+  console.log('3) fugas al cambiar de escena (5 veces) y liberación');
   const seq = [];
   for (const id of [...SCENES, SCENES[0]]) {
     await startRound(page, base, 'follow', id);
@@ -327,15 +306,15 @@ try {
   ok(!gone || (!gone.alive && gone.renderers === 0), `al salir del juego el renderer se libera (${JSON.stringify(gone && { alive: gone.alive, renderers: gone.renderers })})`);
   await page.context().close();
 
-  console.log('5) fallback 2D (?wii3d=0)');
+  console.log('5) equipo sin 3D (?wii3d=0): aviso y salida a Juegos');
   {
     const p2 = await newPage(browser);
-    await startRound(p2, base, 'follow', 'kitchen', '&wii3d=0');
-    await p2.waitForLoadState('networkidle').catch(() => undefined);
-    await p2.waitForTimeout(1500);
-    ok((await p2.getByTestId('wii-scene').getAttribute('data-3d')) === '0' && (await p2.locator('canvas[data-wii3d]').count()) === 0, 'sin 3D: escena DOM/SVG');
-    const r = await playFollow(p2, E.DATA.scenes.find((s) => s.id === 'kitchen'), false);
-    ok(r.okUI === r.expected, `2D: mismo veredicto (UI ${r.okUI}, 2D ${r.expected})`);
+    await p2.goto(`${base}/games/where-is-it?wii3d=0`, { waitUntil: 'domcontentloaded' });
+    await p2.getByTestId('wii-no3d').waitFor();
+    ok((await p2.getByTestId('wii-start').count()) === 0 && (await p2.locator('canvas[data-wii3d]').count()) === 0, 'sin 3D: aviso, sin menú y sin lienzo');
+    await p2.getByTestId('wii-no3d-back').click();
+    await p2.waitForURL('**/games');
+    ok(await p2.getByTestId('wii-no3d').waitFor({ state: 'detached', timeout: 15000 }).then(() => true, () => false), 'sin 3D: el botón lleva a Juegos');
     await p2.context().close();
   }
 
@@ -394,7 +373,7 @@ try {
     await p3.context().close();
     // phone (lite: no shadow map, contact shadows, ≤ 1.5x pixels)
     const p4 = await newPage(browser, { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36' });
-    await startRound(p4, base, 'describe', 'park');
+    await startRound(p4, base, 'follow', 'park');
     await wait3D(p4);
     await waitIdle(p4);
     const sm = await stats(p4);

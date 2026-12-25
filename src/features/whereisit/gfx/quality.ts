@@ -21,6 +21,8 @@ export interface Profile {
   /** pixel ratio cap and pixel budget of the canvas (megapixels); the ratio never goes under `dprMin`. The budget is
    *  what really limits it: a phone's small scene gets a sharp ratio even on 'low', a big desktop window does not */
   dpr: number; maxMP: number; dprMin: number;
+  /** `dprMin` holds only up to this many megapixels: the scene fills the whole screen, so a 1080p one would go well over */
+  floorMP?: number;
   /** MSAA on the colour pass (never on iOS: half-float + MSAA is the unsafe path there; phones keep it on 'low' too,
    *  their tiled GPUs resolve it almost for free) */
   msaa: boolean;
@@ -43,12 +45,12 @@ export interface Profile {
 
 export const PROFILES: Record<Tier, Profile> = {
   low: {
-    tier: 'low', dpr: 2, maxMP: 0.5, dprMin: 0.75, msaa: false,
+    tier: 'low', dpr: 2, maxMP: 0.5, dprMin: 0.75, floorMP: 0.65, msaa: false,
     shadow: 'off', shadowSize: 0, shadowRadius: 0, shadowTaps: 0, ao: false, shading: 0, envSize: 0,
     detail: 0.6, meadow: 0, flowers: 0, objShadow: false, physDt: 1 / 30,
   },
   medium: {
-    tier: 'medium', dpr: 2, maxMP: 1.6, dprMin: 1, msaa: true,
+    tier: 'medium', dpr: 2, maxMP: 1.6, dprMin: 1, floorMP: 1.6, msaa: true,
     shadow: 'static', shadowSize: 1024, shadowRadius: 3, shadowTaps: 5, ao: false, shading: 1, envSize: 128,
     detail: 0.8, meadow: 160, flowers: 1, objShadow: false, physDt: 1 / 60,
   },

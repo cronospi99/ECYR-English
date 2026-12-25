@@ -130,7 +130,7 @@ try {
     for (const tier of TIERS) {
       for (const sc of SCENES) {
         await page.goto(`${base}/games/where-is-it?scene=${sc}&wiiq=${tier}`, { waitUntil: 'domcontentloaded' });
-        await page.getByTestId('mode-describe').click();
+        await page.getByTestId('mode-follow').click();
         await page.getByTestId('wii-start').click();
         const on = await page.waitForFunction(() => document.querySelector('[data-testid=wii-scene]')?.getAttribute('data-3d') === '1', null, { timeout: 120000 }).then(() => true, () => false);
         ok(on, `${dev}/${tier}/${sc}: se dibuja en 3D`);
@@ -148,7 +148,7 @@ try {
     }
     // Auto on SwiftShader: the detection sees a software GPU and stays on 'low'
     await page.goto(`${base}/games/where-is-it?scene=${SCENES[0]}`, { waitUntil: 'domcontentloaded' });
-    await page.getByTestId('mode-describe').click();
+    await page.getByTestId('mode-follow').click();
     await page.getByTestId('wii-start').click();
     await page.waitForFunction(() => document.querySelector('[data-testid=wii-scene]')?.getAttribute('data-3d') === '1', null, { timeout: 120000 }).catch(() => undefined);
     await page.waitForFunction(() => window.__wii3d?.stats().idle, null, { timeout: 120000 }).catch(() => undefined);
@@ -168,14 +168,14 @@ try {
     let withHint = 0;
     for (const sc of SCENES) {
       await page.goto(`${base}/games/where-is-it?scene=${sc}&wiiq=low`, { waitUntil: 'domcontentloaded' });
-      await page.getByTestId('mode-describe').click();
+      await page.getByTestId('mode-follow').click();
       await page.getByTestId('wii-start').click();
       await page.waitForFunction(() => document.querySelector('[data-testid=wii-scene]')?.getAttribute('data-3d') === '1', null, { timeout: 120000 }).catch(() => undefined);
       await page.waitForTimeout(150);
       const res = await page.evaluate(() => {
         const f = document.querySelector('[data-testid=wii-scene]');
         const box = f.getBoundingClientRect();
-        const avoid = [...f.querySelectorAll('[data-wii-avoid]')].map((e) => ({ k: e.getAttribute('data-wii-avoid'), r: e.getBoundingClientRect() })).filter((a) => a.r.width > 0);
+        const avoid = [...f.closest('[data-wii-area]').querySelectorAll('[data-wii-avoid]')].map((e) => ({ k: e.getAttribute('data-wii-avoid'), r: e.getBoundingClientRect() })).filter((a) => a.r.width > 0);
         const bad = [];
         for (const l of f.querySelectorAll('[data-wii-label]')) {
           const r = l.getBoundingClientRect();
@@ -204,7 +204,7 @@ try {
     await page.getByTestId('wii-q-high').click();
     ok((await page.getByTestId('wii-q-high').getAttribute('aria-checked')) === 'true', 'el selector marca la opción elegida');
     ok((await page.evaluate(() => localStorage.getItem('wii:quality'))) === 'high', 'la elección se guarda en localStorage');
-    await page.getByTestId('mode-describe').click();
+    await page.getByTestId('mode-follow').click();
     await page.getByTestId('wii-start').click();
     await page.waitForFunction(() => document.querySelector('[data-testid=wii-scene]')?.getAttribute('data-3d') === '1', null, { timeout: 120000 }).catch(() => undefined);
     await page.waitForFunction(() => window.__wii3d?.stats().idle, null, { timeout: 120000 }).catch(() => undefined);
@@ -216,6 +216,22 @@ try {
       await page.getByTestId('wii-quality').screenshot({ path: path.join(SHOTS, 'menu-quality.png') });
     }
     await page.evaluate(() => localStorage.removeItem('wii:quality'));
+    await ctx.close();
+  }
+
+  console.log('5) píxeles del lienzo a 1920x1080');
+  for (const [tier, max] of [['low', 0.7], ['medium', 1.62]]) {
+    const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
+    await ctx.addInitScript(() => { try { sessionStorage.setItem('ecyr:intro-seen', '1'); } catch { /* */ } });
+    const page = await ctx.newPage();
+    await page.goto(`${base}/games/where-is-it?scene=${SCENES[0]}&wiiq=${tier}`, { waitUntil: 'domcontentloaded' });
+    await page.getByTestId('mode-follow').click();
+    await page.getByTestId('wii-start').click();
+    await page.getByTestId('wii-enter').waitFor({ state: 'detached', timeout: 120000 });
+    await page.waitForFunction(() => window.__wii3d?.stats().idle, null, { timeout: 120000 }).catch(() => undefined);
+    const mp = await page.evaluate(() => { const c = document.querySelector('canvas[data-wii3d]'); return (c.width * c.height) / 1e6; });
+    ok(mp > 0.3 && mp <= max, `${tier}: lienzo de ${mp.toFixed(2)} MP (≤ ${max})`);
+    info(`${tier}: ${mp.toFixed(2)} MP`);
     await ctx.close();
   }
 } finally {

@@ -5,7 +5,7 @@
 import type { Builder, Mat } from './mesh';
 import { P } from './mesh';
 import { hitY, type World } from './layout';
-import { rng } from './anchors3d';
+import { ACCENT, rng } from './anchors3d';
 import { roomDecor } from './decor3d';
 import { GEO } from './quality';
 
@@ -37,24 +37,25 @@ export function buildBackdrop(b: Builder, w: World, sceneId: string): Look {
   return park(b, w);
 }
 
-// real-life finishes: oak boards, porcelain tiles, carpet tiles, vinyl; matte painted walls
+// toy-house finishes: honey wood and glazed tiles, walls painted in the clear colours of the menu's rooms
 const FLOOR: Record<RoomStyle, Mat> = {
-  living: { c: 0xb98b5d, r: 0.5, p: P.planks },
-  kitchen: { c: 0xdcd6cc, r: 0.32, p: P.porcelain },
-  classroom: { c: 0xd2d6cf, r: 0.45, p: P.pavers },
-  bathroom: { c: 0xd3d5d4, r: 0.25, p: P.porcelain },
-  bedroom: { c: 0xc29a6e, r: 0.55, p: P.planks },
-  office: { c: 0x7f868d, r: 0.92, p: P.fabric },
+  living: { c: 0xcf9a63, r: 0.5, p: P.planks },
+  kitchen: { c: 0xf3e6cb, r: 0.32, p: P.porcelain },
+  classroom: { c: 0xdcb27c, r: 0.45, p: P.pavers },
+  bathroom: { c: 0x9ed3e2, r: 0.25, p: P.porcelain },
+  bedroom: { c: 0xc4925f, r: 0.55, p: P.planks },
+  office: { c: 0x6f97cf, r: 0.92, p: P.fabric },
 };
 const WALL: Record<RoomStyle, Mat> = {
-  living: { c: 0xebe2d4, r: 0.92 },
-  kitchen: { c: 0xf1eee7, r: 0.9 },
-  classroom: { c: 0xf1f0ea, r: 0.92 },
-  bathroom: { c: 0xeef1ef, r: 0.85 },
-  bedroom: { c: 0xd9e0e3, r: 0.92 },
-  office: { c: 0xe7e6e2, r: 0.92 },
+  living: { c: 0xffe3b0, r: 0.92 },
+  kitchen: { c: 0xb5e8cb, r: 0.9 },
+  classroom: { c: 0xffeab2, r: 0.92 },
+  bathroom: { c: 0xa6def5, r: 0.85 },
+  bedroom: { c: 0xc6bafa, r: 0.92 },
+  office: { c: 0xb9dcfb, r: 0.92 },
 };
-const TRIM: Mat = { c: 0xf7f5f0, r: 0.45 };
+const CURTAIN: Record<RoomStyle, number> = { living: 0xf58a3a, kitchen: 0xe8604c, classroom: 0x4a90d6, bathroom: 0xfff1cf, bedroom: 0x7b5fc9, office: 0x4f78bd };
+const TRIM: Mat = { c: 0xfffaf0, r: 0.45 };
 
 /** Where the floor meets the back wall at the screen's left / right edge (the side walls stand just outside). */
 function sideX(w: World): number {
@@ -65,6 +66,7 @@ function sideX(w: World): number {
 
 function room(b: Builder, w: World, style: RoomStyle): Look {
   const z0 = w.wallZ, zN = 2;
+  ACCENT.curtain = CURTAIN[style];
   b.quad(36, zN - z0, { y: 0, z: (z0 + zN) / 2 }, FLOOR[style]);
   const wall = WALL[style];
   b.box(36, 8, 0.2, { y: 4, z: z0 - 0.1 }, wall);
@@ -76,14 +78,6 @@ function room(b: Builder, w: World, style: RoomStyle): Look {
   for (const s of [-1, 1]) {
     b.quad(8, len, { x: s * sx, y: 4, z: (z0 + zN) / 2, rz: s * Math.PI / 2 }, shell);
     b.quad(0.13, len, { x: s * (sx - 0.02), y: 0.065, z: (z0 + zN) / 2, rz: s * Math.PI / 2 }, { ...TRIM, b: 'shell' });
-    // a framed print on each side so turning shows something: thin black frame, white mat, muted art (not in people
-    // mode, where the side walls are in view and "the picture" must be one thing)
-    if (w.side) continue;
-    const pz = z0 + len * 0.3;
-    b.quad(0.9, 1.2, { x: s * (sx - 0.015), y: 2.1, z: pz, rz: s * Math.PI / 2 }, { c: 0x26262a, r: 0.5, b: 'shell' });
-    b.quad(0.84, 1.14, { x: s * (sx - 0.02), y: 2.1, z: pz, rz: s * Math.PI / 2 }, { c: 0xf6f4ee, r: 0.85, b: 'shell' });
-    b.quad(0.56, 0.8, { x: s * (sx - 0.025), y: 2.1, z: pz, rz: s * Math.PI / 2 }, { c: [0x8aa3a8, 0xc9a27e][(s + 1) / 2] as number, r: 0.85, b: 'shell' });
-    b.quad(0.56, 0.3, { x: s * (sx - 0.028), y: 1.95, z: pz, rz: s * Math.PI / 2 }, { c: [0x5f7a73, 0xa7745a][(s + 1) / 2] as number, r: 0.85, b: 'shell' });
   }
   const freeWall = (x0: number, x1: number, y0: number, y1: number) =>
     !w.frames.some((f) => (f.mount === 'wall' || f.zb < z0 + 0.8) && f.x0 < x1 && f.x1 > x0 && f.y0 < y1 && Math.max(f.y1, f.top) > y0);
@@ -161,11 +155,11 @@ function room(b: Builder, w: World, style: RoomStyle): Look {
     const bed = w.frames.find((f) => f.type === 'bed');
     if (bed) {
       const cx = (bed.x0 + bed.x1) / 2, cz = bed.zf + 0.35, W = (bed.x1 - bed.x0) * 1.15, D = 0.95;
-      b.box(W, 0.012, D, { x: cx, y: 0.006, z: cz }, { c: 0x9c8e7a, r: 0.95, p: P.fabric }, 0.004);
+      b.box(W, 0.012, D, { x: cx, y: 0.006, z: cz }, { c: 0x4668b8, r: 0.95, p: P.fabric }, 0.004);
       (w.rugs ??= []).push([cx - W / 2, cz - D / 2, cx + W / 2, cz + D / 2, 0.0145]);
-      b.quad(W - 0.1, D - 0.1, { x: cx, y: 0.0125, z: cz }, { c: 0xe2dbcf, r: 0.97, p: P.fabric });
-      b.quad(W - 0.22, D - 0.22, { x: cx, y: 0.0135, z: cz }, { c: 0xb7aa96, r: 0.97, p: P.fabric });
-      b.quad(W - 0.26, D - 0.26, { x: cx, y: 0.0145, z: cz }, { c: 0xe2dbcf, r: 0.97, p: P.fabric });
+      b.quad(W - 0.1, D - 0.1, { x: cx, y: 0.0125, z: cz }, { c: 0xfff0d2, r: 0.97, p: P.fabric });
+      b.quad(W - 0.22, D - 0.22, { x: cx, y: 0.0135, z: cz }, { c: 0x5f86d8, r: 0.97, p: P.fabric });
+      b.quad(W - 0.26, D - 0.26, { x: cx, y: 0.0145, z: cz }, { c: 0xfff0d2, r: 0.97, p: P.fabric });
     }
   }
   if (style === 'office') {
@@ -188,18 +182,19 @@ function room(b: Builder, w: World, style: RoomStyle): Look {
     if (t) {
       const cx = (t.x0 + t.x1) / 2, cz = (t.zf + t.zb) / 2 - 0.2;
       const W = (t.x1 - t.x0) * 2.1, D = (t.zf - t.zb) * 3.2;
-      b.box(W, 0.014, D, { x: cx, y: 0.007, z: cz }, { c: 0x8f7d68, r: 0.97, p: P.fabric }, 0.004);
+      b.box(W, 0.014, D, { x: cx, y: 0.007, z: cz }, { c: 0xb83a2b, r: 0.97, p: P.fabric }, 0.004);
       (w.rugs ??= []).push([cx - W / 2, cz - D / 2, cx + W / 2, cz + D / 2, 0.0165]);
-      b.quad(W - 0.12, D - 0.12, { x: cx, y: 0.0145, z: cz }, { c: 0xd8cdbb, r: 0.97, p: P.fabric });
-      b.quad(W - 0.3, D - 0.3, { x: cx, y: 0.0155, z: cz }, { c: 0xa99780, r: 0.97, p: P.fabric });
-      b.quad(W - 0.36, D - 0.36, { x: cx, y: 0.0165, z: cz }, { c: 0xdcd2c1, r: 0.97, p: P.fabric });
+      b.quad(W - 0.12, D - 0.12, { x: cx, y: 0.0145, z: cz }, { c: 0xd5513c, r: 0.97, p: P.fabric });
+      b.quad(W - 0.3, D - 0.3, { x: cx, y: 0.0155, z: cz }, { c: 0xffe7bd, r: 0.97, p: P.fabric });
+      b.quad(W - 0.36, D - 0.36, { x: cx, y: 0.0165, z: cz }, { c: 0xd5513c, r: 0.97, p: P.fabric });
     }
   }
   roomDecor(b, w, style, z0, sideX(w));
   return {
-    sun: { dir: [-0.55, 1, 0.75], color: 0xfff0d8, intensity: 2.4 },
-    hemi: { sky: 0xfff6e8, ground: 0x9a7a5a, intensity: 1.15 },
-    sky: [0xf7e3bb, 0xf7e3bb], exposure: 1.0,
+    // late sun through the window  and a cream fill
+    sun: { dir: [-0.55, 1, 0.75], color: 0xffecd0, intensity: 2.7 },
+    hemi: { sky: 0xfffaf0, ground: 0xd2b699, intensity: 1.6 },
+    sky: [0xffdf9f, 0xffdf9f], exposure: 1.1,
     env: [0xfbf8f2, WALL[style].c, FLOOR[style].c],
     room: { wallZ: z0, side: sideX(w) },
   };
@@ -210,7 +205,7 @@ function street(b: Builder, w: World): Look {
   const rb = cw ? cw.zb - 0.4 : (hitY(w.cam, 0.5, 0.55, 0)?.[2] ?? w.wallZ + 6);
   const rf = cw ? cw.zf + 0.6 : (hitY(w.cam, 0.5, 0.72, 0)?.[2] ?? rb + 6);
   const back = w.wallZ - 16, near = 4;
-  const pav: Mat = { c: 0xcdc9c0, r: 0.8, p: P.pavers };
+  const pav: Mat = { c: 0xe6d5b4, r: 0.8, p: P.pavers };
   b.quad(140, rb - back, { y: 0, z: (back + rb) / 2 }, pav);
   b.quad(140, rf - rb, { y: -0.01, z: (rb + rf) / 2 }, { c: 0x4d525a, r: 0.85, p: P.asphalt });
   b.quad(140, near - rf, { y: 0, z: (rf + near) / 2 }, pav);
@@ -223,14 +218,14 @@ function street(b: Builder, w: World): Look {
   const sz = w.wallZ - 9;
   for (let x = -70; x < 70;) {
     const bw = 4 + r() * 6, bh = 8 + r() * 16;
-    const c = [0x9fb2c8, 0xaebfd2, 0x8ea3bb, 0xb8c6d6][Math.floor(r() * 4)] as number;
+    const c = [0xa9cdf0, 0xbcd9f5, 0x9cc3ea, 0xc9e1f7][Math.floor(r() * 4)] as number;
     b.boxB(bw, bh, 6, { x: x + bw / 2, z: sz - r() * 5 }, { c, r: 0.9 });
     for (let k = 1; k < bh / 3; k++) b.box(bw * 0.8, 0.5, 0.05, { x: x + bw / 2, y: k * 3, z: sz + 3.02 }, { c: 0xdce7f2, r: 0.3 });
     x += bw + 0.4;
   }
   return {
-    sun: { dir: [0.45, 1, 0.65], color: 0xfff2dc, intensity: 2.7 },
-    hemi: { sky: 0xd5ebff, ground: 0x8c8a82, intensity: 1.2 },
+    sun: { dir: [0.45, 1, 0.65], color: 0xffecce, intensity: 3 },
+    hemi: { sky: 0xe2f1ff, ground: 0xc2ab86, intensity: 1.45 },
     sky: [0x6fb8ee, 0xd9eefc], fog: { color: 0xd9eefc, near: 45, far: 130 }, exposure: 1.0,
     env: [0x6fb8ee, 0xd9eefc, 0xa9a59c],
   };

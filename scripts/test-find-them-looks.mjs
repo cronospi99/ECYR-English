@@ -3,10 +3,12 @@
  * Find Them! realista · modo "What do they look like?" — prueba sin navegador.
  *   node scripts/test-find-them-looks.mjs
  *
- * Para los 5 mapas, varias semillas y las dos calidades: reparte la multitud en modo apariencia (personajes
+ * Para los 6 mapas, varias semillas y las dos calidades: reparte la multitud en modo apariencia (personajes
  * simulados) y comprueba que cada pista encaja con UNA sola persona (los rasgos que no se saben cuentan como
  * "podría ser"), que nunca apunta a un oficio, que hay gorros y gafas de Wear Them! repartidos, que las
- * repeticiones no repiten personaje + color y que el modo de acciones sigue igual (pistas únicas, acciones nuevas).
+ * repeticiones no repiten personaje + color. En el modo de acciones: 4 pistas por mapa, únicas también a simple
+ * vista (nadie más podría pasar por la persona de la pista: ni una acción que se ve igual ni alguien parado junto
+ * al mismo sitio), acciones nuevas y textos en los dos idiomas.
  */
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,7 +34,7 @@ const { Kit } = await jiti.import(path.join(ROOT, 'src/features/findthem/realist
 const { rng } = await jiti.import(path.join(ROOT, 'src/features/findthem/realistic/world/tex.ts'));
 const { populate } = await jiti.import(path.join(ROOT, 'src/features/findthem/realistic/populate.ts'));
 const { makeLookQuestions, countLookMatches, lookFeedback, fitScale, classifyBody, BASE_LOOKS } = await jiti.import(path.join(ROOT, 'src/features/findthem/realistic/looks.ts'));
-const { makeQuestions, countMatches } = await jiti.import(path.join(ROOT, 'src/features/findthem/realistic/questions.ts'));
+const { makeQuestions, countMatches, countCouldBe } = await jiti.import(path.join(ROOT, 'src/features/findthem/realistic/questions.ts'));
 const { ROCKETBOX_CATALOG } = await jiti.import(path.join(ROOT, 'src/lib/characters/catalog.ts'));
 
 const SPEED = { f: { walk: 1.2138, run: 2.7653, stroll: 0.9262 }, m: { walk: 1.0117, run: 2.8797, stroll: 0.6932 } };
@@ -59,7 +61,7 @@ const kit = new Kit({ lite: true, tex: 32, aniso: 1, shadows: false });
 const samples = [];
 const bodies = { h: 0, w: 0 };
 let qTotal = 0, wearers = 0, people = 0, hats = 0, glasses = 0, newActs = 0, doQ = 0;
-const keysSeen = new Map();
+const keysSeen = new Map(), verbs = new Map();
 for (const id of MAP_ORDER) {
   const map = buildMap(id, kit);
   for (const lite of [false, true]) for (let seed = 1; seed <= 12; seed++) {
@@ -122,15 +124,23 @@ for (const id of MAP_ORDER) {
     const crowd2 = populate(map, rng(seed * 7919 + 13), { lite, reducedMotion: false, make: (p) => mockCharacter(p.info), discard: () => {} });
     ok(crowd2.agents.every((a) => a.appearance === null), `${tag}: modo acciones sin apariencia`);
     newActs += crowd2.agents.filter((a) => a.action === 'pointing' || a.action === 'cheering').length;
-    const dq = makeQuestions(crowd2.agents, map.places, 4, R0(seed));
+    const dq = makeQuestions(crowd2.agents, map, 4, R0(seed));
     doQ += dq.length;
+    ok(dq.length === 4 && new Set(dq.map((q) => q.target)).size === 4, `${tag}: 4 pistas de acción de personas distintas (${dq.length})`);
     ok(dq.every((q) => countMatches(q.desc, crowd2.agents) === 1), `${tag}: pistas de acción únicas`);
+    for (const q of dq) {
+      verbs.set(q.desc.action, (verbs.get(q.desc.action) ?? 0) + 1);
+      const n = countCouldBe(q.desc, crowd2.agents, map);
+      ok(n === 1, `${tag}: "${q.en}" podría ser cualquiera de ${n} personas`);
+      ok(/^Find the /.test(q.en) && /^Encuentra (a|al) /.test(q.es) && !/undefined|null/.test(q.en + q.es + q.enShort + q.esShort), `${tag}: textos (${q.en} / ${q.es})`);
+    }
     if (map.crowd) ok(dq.every((q) => !/bench/.test(q.en)), `${tag}: en la sala nadie está "on a bench" (${dq.map((q) => q.en).join(' | ')})`);
   }
 }
 ok(qTotal >= 400, `pistas comprobadas: ${qTotal}`);
 ok(wearers / people > 0.25 && wearers / people < 0.7, `gente con gorro o gafas: ${(100 * wearers / people).toFixed(0)} %`);
 ok(hats > 0 && glasses > 0, `gorros ${hats}, gafas ${glasses}`);
+ok(verbs.size >= 12, `variedad de verbos en las pistas de acción: ${[...verbs].map(([k, v]) => `${k} ${v}`).join(', ')}`);
 ok(newActs > 0, `acciones nuevas (señalar, celebrar) en la multitud: ${newActs}`);
 ok((keysSeen.get('hat') ?? 0) > 0 && (keysSeen.get('sun') ?? 0) + (keysSeen.get('glasses') ?? 0) > 0 && (keysSeen.get('hair') ?? 0) > 0 && (keysSeen.get('top') ?? 0) > 0,
   `variedad de rasgos en las pistas: ${[...keysSeen].map(([k, v]) => `${k} ${v}`).join(', ')}`);

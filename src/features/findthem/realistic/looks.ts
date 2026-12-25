@@ -301,6 +301,7 @@ export interface LookQuestion {
   en: string;
   es: string;
   enShort: string;
+  esShort: string;
   difficulty: number;
 }
 
@@ -351,7 +352,7 @@ export function makeLookQuestions(agents: Agent[], count: number, rand: () => nu
       let d = c.reduce((s, x) => s + x.diff, 0) + (c.length - 1) * 0.8;
       if (noun === 'woman' || noun === 'man') d += 0.6;
       if (a.moving) d += 0.8;
-      pool.push({ target: a.idx, keys: c.map((x) => x.key), groups: c.map((x) => x.group), en: `Find ${t.en}.`, es: `${encuentra(t.es)}.`, enShort: t.en, difficulty: d + rand() * 0.6 });
+      pool.push({ target: a.idx, keys: c.map((x) => x.key), groups: c.map((x) => x.group), en: `Find ${t.en}.`, es: `${encuentra(t.es)}.`, enShort: t.en, esShort: t.es, difficulty: d + rand() * 0.6 });
       break;
     }
   }
@@ -373,7 +374,7 @@ export function makeLookQuestions(agents: Agent[], count: number, rand: () => nu
     const q = pool[best];
     taken.add(q.target);
     for (const g of q.groups) seen.set(g, (seen.get(g) ?? 0) + 1);
-    out.push({ target: q.target, keys: q.keys, en: q.en, es: q.es, enShort: q.enShort, difficulty: q.difficulty });
+    out.push({ target: q.target, keys: q.keys, en: q.en, es: q.es, enShort: q.enShort, esShort: q.esShort, difficulty: q.difficulty });
   }
   return out;
 }

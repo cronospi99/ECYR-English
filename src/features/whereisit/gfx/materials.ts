@@ -466,7 +466,7 @@ export function blobMaterial(strength: UniformNode<'float', number> | number) {
   return m;
 }
 
-/** Outline shell (inverted hull grown along the normals) for the selected / pulsing object. */
+/** Outline shell (inverted hull grown along the normals) for the selected object. */
 export function haloMaterial(color: UniformNode<'color', unknown>, width: UniformNode<'float', number>, alpha: UniformNode<'float', number>) {
   const m = new MeshBasicNodeMaterial();
   m.side = BackSide;

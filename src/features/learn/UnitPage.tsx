@@ -117,8 +117,8 @@ export default function UnitPage() {
           />
         )}
         {tab === 'overview' && meta.id === 'A1' && Number(u.n) === 9 && (
-          <Link to="/games/find-them?unit=a1-9" data-testid="unit9-find-them" className="mt-4 inline-flex h-12 items-center gap-2 rounded-2xl bg-[#ffd23f] px-5 text-[16px] font-black text-[#10204a] shadow-card">
-            <AppIcon name="search" /> Jugar Find Them! (clases 37–38)
+          <Link to="/games/find-them/realistic?mode=look" data-testid="unit9-find-them" className="mt-4 inline-flex h-12 items-center gap-2 rounded-2xl bg-[#ffd23f] px-5 text-[16px] font-black text-[#10204a] shadow-card">
+            <AppIcon name="search" /> Jugar Find Them!: What do they look like?
           </Link>
         )}
         {tab === 'vocab' && (

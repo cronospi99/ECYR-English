@@ -1,45 +1,62 @@
 import { test, expect, type Page, type TestInfo } from '@playwright/test';
 import { guard, open, expectHealthy, expectNoSideScroll } from './helpers';
 
+/** Escena de Find Them! que la página expone para pruebas (src/features/findthem/realistic/Play.tsx). */
+const W = 'window.__ecyrRocketbox';
+
 /**
- * Find Them!: el deslizador de dificultad cambia el tamaño de la multitud, la ronda arranca con la gente
- * en pantalla y la capa de "vida" (pájaros, pelota, hojas) se monta sin errores. Guarda capturas en el informe.
+ * Find Them!: el inicio ofrece los tres juegos, la multitud 3D de un lugar arranca y al tocar a la persona de la
+ * pista responde "Yes!" y pasa a la siguiente pregunta. Guarda capturas en el informe.
  */
-async function playRound(page: Page, info: TestInfo, stars: string, scene: RegExp, tag: string) {
+async function playRound(page: Page, info: TestInfo, mode: 'do' | 'look', place: string, people: number) {
   const errors = await guard(page);
-  await open(page, '/games/find-them?seed=4242&level=B1');
-  await page.getByTestId('mode-who').click();
-  await page.getByTestId('ft-diff-range').fill(stars);
-  const size = Number(await page.getByTestId('ft-diff-size').textContent());
-  expect(size).toBeGreaterThanOrEqual(20);
-  await info.attach(`${tag}-menu`, { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' });
-  await page.getByRole('button', { name: scene }).click();
-  await page.getByTestId('ft-start').click();
-  await expect(page.locator('[data-cid]')).toHaveCount(size, { timeout: 120_000 });
-  await expect(page.getByTestId('ft-loading')).toHaveCount(0, { timeout: 120_000 });
-  await page.waitForTimeout(2500);
-  await info.attach(`${tag}-round`, { body: await page.screenshot(), contentType: 'image/png' });
-  // un toque en la escena (onda de choque) no rompe nada
-  const vp = await page.getByTestId('ft-viewport').boundingBox();
-  if (vp) await page.mouse.click(vp.x + vp.width * 0.5, vp.y + vp.height * 0.8);
-  await page.waitForTimeout(800);
-  await info.attach(`${tag}-tap`, { body: await page.screenshot(), contentType: 'image/png' });
+  await open(page, '/games/find-them');
+  for (const id of ['ft-realistic', 'ft-realistic-look', 'ft-wear-main', 'rb-maps', 'rb-start']) await expect(page.getByTestId(id)).toBeVisible();
+  await info.attach(`${place}-menu`, { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' });
+  await page.getByTestId(mode === 'look' ? 'ft-realistic-look' : 'ft-realistic').click();
+  await page.getByTestId(`rb-map-${place}`).click();
+  await expect(page.getByTestId(`rb-map-${place}`)).toHaveAttribute('aria-checked', 'true');
+  await page.getByTestId('rb-start').click();
+  await expect(page.getByTestId('rb-prompt')).toBeVisible({ timeout: 120_000 });
+  await expect(page.getByTestId('rb-loading')).toHaveCount(0);
+  expect(await page.evaluate(`${W}.scene.agents.length`)).toBeGreaterThanOrEqual(people);
+  await info.attach(`${place}-round`, { body: await page.screenshot(), contentType: 'image/png' });
+  // acercarse a la persona de la pista y tocarla (camina: se prueba unas cuantas veces)
+  const first = await page.getByTestId('rb-prompt').getAttribute('data-target');
+  const yes = page.locator('[data-testid=rb-msg][data-kind=yes]');
+  for (let i = 0; i < 8 && !(await yes.count()); i++) {
+    await page.evaluate(`${W}.scene.focus(${W}.scene.agents[${Number(first)}])`);
+    await page.waitForTimeout(1500);
+    const pt = (await page.evaluate(`${W}.scene.screenPoint(${Number(first)})`)) as { x: number; y: number } | null;
+    if (pt) await page.mouse.click(pt.x, pt.y);
+    await page.waitForTimeout(400);
+  }
+  await expect(yes).toHaveText(/^Yes! That's/);
+  await info.attach(`${place}-yes`, { body: await page.screenshot(), contentType: 'image/png' });
+  await expect(page.getByTestId('rb-score')).toContainText('1');
+  await expect(page.getByTestId('rb-prompt')).not.toHaveAttribute('data-target', first!, { timeout: 20_000 });
   await expectHealthy(page, errors);
   await expectNoSideScroll(page);
-  return size;
 }
 
-test('Find Them: deslizador y ronda con vida en el parque', async ({ page }, info) => {
-  test.setTimeout(180_000);
-  await playRound(page, info, '2', /Park/, 'park');
-  const life = await page.getByTestId('ft-life-back').count();
-  info.annotations.push({ type: 'life', description: String(life) });
+test('Find Them: una pregunta por lo que hacen, en el parque', async ({ page }, info) => {
+  test.setTimeout(240_000);
+  await playRound(page, info, 'do', 'park', 30);
 });
 
-test('Find Them: ronda grande en la playa @projector', async ({ page }, info) => {
+test('Find Them: una pregunta por cómo son, en la feria @projector', async ({ page }, info) => {
   test.setTimeout(240_000);
-  const n = await playRound(page, info, '4', /Beach/, 'beach-projector');
-  expect(n).toBe(84);
+  await playRound(page, info, 'look', 'fair', 50);
+});
+
+test('Find Them: enlaces viejos abren el inicio', async ({ page }) => {
+  const errors = await guard(page);
+  for (const path of ['/games/find-them/live', '/games/find-them/gallery', '/teams/find-them/join/ABCD', '/games/find-them?unit=a1-9']) {
+    await open(page, path);
+    await expect(page.getByTestId('ft-menu')).toBeVisible();
+    expect(new URL(page.url()).pathname).toBe('/games/find-them');
+  }
+  await expectHealthy(page, errors);
 });
 
 test('Where Is It: sin modo por equipos', async ({ page }) => {

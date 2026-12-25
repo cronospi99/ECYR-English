@@ -3,8 +3,7 @@
  * "She is wearing a brown coat." Todo el vocabulario sale del banco de ropa de ECYR (Foundations ·
  * Clothes, `foundations-clothing.json`): cada prenda enlaza su tarjeta (`clothingId`) y su traducción.
  */
-import { mulberry32, type BottomColor, type ClothColor, type Traits, type WearColor } from '../traits';
-import type { WearLayer } from '../gfx/person';
+import { mulberry32, type BottomColor, type ClothColor, type Traits, type WearColor, type WearLayer } from './traits';
 
 export type Season = 'winter' | 'spring' | 'summer' | 'autumn';
 export const SEASONS: readonly Season[] = ['winter', 'spring', 'summer', 'autumn'];
@@ -46,7 +45,7 @@ const TOP_C: readonly ClothColor[] = ['red', 'orange', 'yellow', 'green', 'blue'
 const asCloth = (c: WearColor | null, d: ClothColor = 'blue'): ClothColor => ((TOP_C as readonly string[]).includes(c ?? '') || c === 'white' ? (c as ClothColor) : d);
 const asBottom = (c: WearColor | null): BottomColor => (c === 'beige' ? 'khaki' : (['blue', 'black', 'grey', 'brown', 'navy'] as const).find((x) => x === c) ?? 'blue');
 const topPatch = (top: Traits['top'], sleeveless = false) => (t: Traits, c: WearColor | null): Traits => ({
-  ...t, top, topColor: asCloth(c), topPattern: 'plain', sleeveless: sleeveless || undefined,
+  ...t, top, topColor: asCloth(c), sleeveless: sleeveless || undefined,
   ...(top === 'dress' ? { bottoms: 'none' as const, bottomsColor: null } : t.top === 'dress' ? { bottoms: 'trousers' as const, bottomsColor: 'grey' as const } : {}),
 });
 
@@ -65,7 +64,7 @@ export const ITEMS: Record<string, WearItem> = {
   tshirt: { key: 'tshirt', en: 'T-shirt', es: 'camiseta', art: 'a', clothingId: 'summer-01', slot: 'top', layer: 'top', colors: ['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink'], apply: topPatch('tshirt') },
   tankTop: { key: 'tankTop', en: 'tank top', uk: 'vest', es: 'esqueleto / camiseta sin mangas', art: 'a', clothingId: 'summer-02', slot: 'top', layer: 'top', colors: ['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink', 'black'], apply: topPatch('tshirt', true) },
   dress: { key: 'dress', en: 'dress', es: 'vestido', art: 'a', clothingId: 'spring-12', slot: 'top', layer: 'top', colors: ['red', 'yellow', 'green', 'blue', 'purple', 'pink', 'orange'], fem: true, apply: topPatch('dress') },
-  jeans: { key: 'jeans', en: 'jeans', es: 'jean / bluyín', pl: true, clothingId: 'autumn-15', slot: 'bottoms', layer: 'bottoms', colors: ['blue', 'black', 'navy'], apply: (t, c) => ({ ...t, bottoms: 'jeans', bottomsColor: asBottom(c) }) },
+  jeans: { key: 'jeans', en: 'jeans', es: 'jean / bluyín', pl: true, clothingId: 'autumn-15', slot: 'bottoms', layer: 'bottoms', colors: ['blue', 'black'], apply: (t, c) => ({ ...t, bottoms: 'jeans', bottomsColor: asBottom(c) }) },
   pants: { key: 'pants', en: 'pants', uk: 'trousers', es: 'pantalón', pl: true, slot: 'bottoms', layer: 'bottoms', colors: ['brown', 'black', 'navy', 'beige'], apply: (t, c) => ({ ...t, bottoms: 'trousers', bottomsColor: asBottom(c) }) },
   shorts: { key: 'shorts', en: 'shorts', es: 'shorts / pantaloneta', pl: true, clothingId: 'summer-10', slot: 'bottoms', layer: 'bottoms', colors: ['blue', 'black', 'beige', 'brown', 'navy'], apply: (t, c) => ({ ...t, bottoms: 'shorts', bottomsColor: asBottom(c) }) },
   skirt: { key: 'skirt', en: 'skirt', es: 'falda', art: 'a', clothingId: 'spring-13', slot: 'bottoms', layer: 'bottoms', colors: ['blue', 'black', 'brown', 'navy', 'beige'], fem: true, apply: (t, c) => ({ ...t, bottoms: 'skirt', bottomsColor: asBottom(c) }) },
@@ -73,7 +72,7 @@ export const ITEMS: Record<string, WearItem> = {
   ankleBoots: { key: 'ankleBoots', en: 'ankle boots', es: 'botines', pl: true, clothingId: 'autumn-23', slot: 'feet', layer: 'shoes', colors: ['brown', 'black', 'grey', 'red'], apply: (t, c) => ({ ...t, shoes: 'boots', bootsColor: c ?? 'brown', winterBoots: undefined }) },
   sneakers: { key: 'sneakers', en: 'sneakers', uk: 'trainers', es: 'tenis', pl: true, clothingId: 'spring-23', slot: 'feet', layer: 'shoes', colors: [], apply: (t) => ({ ...t, shoes: 'sneakers', bootsColor: undefined, winterBoots: undefined }) },
   sandals: { key: 'sandals', en: 'sandals', es: 'sandalias', pl: true, clothingId: 'summer-21', slot: 'feet', layer: 'shoes', colors: [], apply: (t) => ({ ...t, shoes: 'sandals', bootsColor: undefined, winterBoots: undefined }) },
-  scarf: { key: 'scarf', en: 'scarf', es: 'bufanda', art: 'a', clothingId: 'winter-13', slot: 'neck', layer: 'scarf', colors: ['red', 'green', 'blue', 'purple', 'yellow', 'orange', 'pink'], apply: (t, c) => ({ ...t, accessories: [...t.accessories.filter((a) => a !== 'scarf'), 'scarf'], accessoryColor: asCloth(c, 'red'), accessoryPattern: 'plain' }) },
+  scarf: { key: 'scarf', en: 'scarf', es: 'bufanda', art: 'a', clothingId: 'winter-13', slot: 'neck', layer: 'scarf', colors: ['red', 'green', 'blue', 'purple', 'yellow', 'orange', 'pink'], apply: (t, c) => ({ ...t, accessories: [...t.accessories.filter((a) => a !== 'scarf'), 'scarf'], accessoryColor: asCloth(c, 'red') }) },
   beanie: { key: 'beanie', en: 'beanie', uk: 'beanie hat', es: 'gorro de lana', art: 'a', clothingId: 'winter-12', slot: 'head', layer: 'hat', colors: ['red', 'green', 'blue', 'purple', 'yellow', 'orange', 'pink', 'black'], apply: (t, c) => ({ ...t, hat: 'beanie', hatColor: asCloth(c, 'red'), earmuffs: undefined }) },
   cap: { key: 'cap', en: 'cap', es: 'gorra', art: 'a', clothingId: 'spring-20', slot: 'head', layer: 'hat', colors: ['red', 'green', 'blue', 'black', 'yellow', 'orange'], apply: (t, c) => ({ ...t, hat: 'cap', hatColor: asCloth(c, 'blue'), earmuffs: undefined }) },
   sunHat: { key: 'sunHat', en: 'sun hat', es: 'sombrero para el sol', art: 'a', clothingId: 'summer-18', slot: 'head', layer: 'hat', colors: ['yellow', 'white', 'pink', 'orange'], apply: (t, c) => ({ ...t, hat: 'sunhat', hatColor: asCloth(c, 'yellow'), earmuffs: undefined }) },
@@ -144,18 +143,11 @@ export const seasonItems = (s: Season): WearItem[] => [...new Set(PLAN[s].flatMa
 
 export type Who = 'man' | 'woman';
 /** Ropa de partida (neutra): camiseta blanca y pantalón gris; el calzado de base cambia en el paso "feet". */
-function baseTraits(who: Who, season: Season, seed: number): Traits {
-  const r = mulberry32(seed);
-  const pick = <T,>(a: readonly T[]): T => a[Math.floor(r() * a.length)] as T;
-  const fem = who === 'woman';
+function baseTraits(who: Who, season: Season): Traits {
   return {
-    gender: fem ? 'female' : 'male', age: 'adult', height: 'average', build: fem ? 'slim' : 'medium',
-    skin: pick(['fair', 'light', 'olive', 'tan', 'brown', 'dark'] as const),
-    hairStyle: fem ? pick(['long', 'ponytail', 'wavy', 'bun', 'curly'] as const) : pick(['short', 'curly', 'short', 'spiky'] as const),
-    hairColor: pick(['black', 'brown', 'blond', 'red', 'brown'] as const), facialHair: fem ? 'none' : pick(['none', 'stubble', 'beard', 'none'] as const), beardColor: null,
-    glasses: 'none', hat: 'none', hatColor: null, top: 'tshirt', topColor: 'white', topPattern: 'plain',
-    bottoms: 'trousers', bottomsColor: 'grey', shoes: season === 'summer' || season === 'autumn' || season === 'winter' ? 'sneakers' : 'sandals',
-    accessories: [], accessoryColor: 'red', accessoryPattern: 'plain', freckles: false, scar: false, tattoo: false, earrings: false, watch: false,
+    gender: who === 'woman' ? 'female' : 'male', glasses: 'none', hat: 'none', hatColor: null, top: 'tshirt', topColor: 'white',
+    bottoms: 'trousers', bottomsColor: 'grey', shoes: season === 'spring' ? 'sandals' : 'sneakers',
+    accessories: [], accessoryColor: 'red', earrings: false, watch: false,
   };
 }
 
@@ -165,8 +157,7 @@ export interface Outfit { who: Who; season: Season; seed: number; steps: Step[];
 export function makeOutfit(season: Season, who: Who, seed: number): Outfit {
   const r = mulberry32(seed ^ 0x5bd1e995);
   const pick = <T,>(a: readonly T[]): T => a[Math.floor(r() * a.length)] as T;
-  const start0 = baseTraits(who, season, seed);
-  const start = { ...start0, beardColor: start0.facialHair === 'none' ? null : start0.hairColor };
+  const start = baseTraits(who, season);
   let cur = start;
   const steps: Step[] = [];
   let dress = false;
@@ -204,6 +195,20 @@ export const COLOR_ES: Record<WearColor, string> = {
   white: 'blanco', black: 'negro', brown: 'café', grey: 'gris', navy: 'azul oscuro', beige: 'beige',
 };
 
+/** Colores que en una tarjeta pequeña se confunden: no salen juntos en la misma prenda. */
+const NEAR_COLORS: readonly (readonly [WearColor, WearColor])[] = [['navy', 'blue'], ['navy', 'black']];
+const looksLike = (a: WearColor | null, b: WearColor | null) => a === b || NEAR_COLORS.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+/**
+ * Palabras generales y prendas que también se llaman así: un impermeable rojo es "a red jacket" y un jean es
+ * "pants". Del mismo color no pueden salir como respuesta equivocada (la pista tendría dos respuestas).
+ */
+const ALSO_CALLED: Record<string, readonly string[]> = {
+  jacket: ['rainJacket', 'downJacket'], coat: ['rainJacket', 'downJacket'], shirt: ['tshirt', 'tankTop'], pants: ['jeans'], glasses: ['sunglasses'],
+};
+/** ¿La frase del paso también describe esta tarjeta? */
+export const alsoTrue = (step: Pick<Step, 'item' | 'color'>, item: WearItem, color: WearColor | null): boolean =>
+  (item.key === step.item.key || !!ALSO_CALLED[step.item.key]?.includes(item.key)) && looksLike(step.color, color);
+
 export interface Choice { item: WearItem; color: WearColor | null; correct: boolean; id: string }
 /** Seis tarjetas: la correcta, la misma prenda en otros colores y otras prendas de la estación. */
 export function choicesFor(step: Step, season: Season, who: Who, seed: number, n = 6): Choice[] {
@@ -211,24 +216,24 @@ export function choicesFor(step: Step, season: Season, who: Who, seed: number, n
   const shuffle = <T,>(a: T[]): T[] => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j] as T, a[i] as T]; } return a; };
   const out: Choice[] = [{ item: step.item, color: step.color, correct: true, id: `${step.item.key}:${step.color}` }];
   const has = (k: string, c: WearColor | null) => out.some((o) => o.item.key === k && o.color === c);
-  const add = (item: WearItem, c: WearColor | null) => { if (out.length < n && !has(item.key, c)) out.push({ item, color: c, correct: false, id: `${item.key}:${c}` }); };
+  const add = (item: WearItem, c: WearColor | null) => { if (out.length < n && !has(item.key, c) && !alsoTrue(step, item, c)) out.push({ item, color: c, correct: false, id: `${item.key}:${c}` }); };
   // misma prenda, otro color (obliga a leer el color)
-  for (const c of shuffle([...step.item.colors]).slice(0, 2)) add(step.item, c);
+  for (const c of shuffle(step.item.colors.filter((x) => !looksLike(step.color, x))).slice(0, 2)) add(step.item, c);
   // misma zona del cuerpo (obliga a leer la prenda), luego el resto de la estación
   const pool = seasonItems(season).filter((it) => who === 'woman' || !it.fem);
   const same = shuffle(pool.filter((it) => it.slot === step.item.slot && it.key !== step.item.key));
   const rest = shuffle(pool.filter((it) => it.slot !== step.item.slot));
   for (const it of [...same, ...rest]) {
-    const cs = it.colors.filter((c) => c !== 'white' || it.slot !== 'top');
-    add(it, cs.length ? (cs[Math.floor(r() * cs.length)] as WearColor) : null);
+    const cs = it.colors.filter((c) => (c !== 'white' || it.slot !== 'top') && !alsoTrue(step, it, c));
+    if (cs.length) add(it, cs[Math.floor(r() * cs.length)] as WearColor);
+    else if (!it.colors.length) add(it, null);
   }
   return shuffle(out);
 }
 
 /** Traits de maniquí para el icono de una prenda (se renderiza solo su capa). */
 export function iconTraits(item: WearItem, color: WearColor | null, who: Who): Traits {
-  const base = baseTraits(who, 'winter', 7);
-  const plain: Traits = { ...base, hairStyle: 'bald', hairColor: null, facialHair: 'none', beardColor: null, earrings: false };
+  const plain = baseTraits(who, 'winter');
   // la corbata solo se ve sobre camisa (el resto de la camisa no sale en el icono: se aísla la capa)
   if (item.key === 'tie' || item.key === 'bowTie') plain.top = 'shirt';
   return item.apply(plain, color);

@@ -1,6 +1,6 @@
 /**
  * Find Them! · mundo realista. Un solo renderer para todos los escenarios (parque, feria, parque de diversiones,
- * hospital y colegio): al cambiar de mapa se suelta la geometría del anterior y se arma la multitud nueva con los
+ * hospital, colegio y la sala de la fiesta): al cambiar de mapa se suelta la geometría del anterior y se arma la multitud nueva con los
  * 26 personajes Microsoft Rocketbox (repetidos con otro color de ropa cuando hacen falta más).
  *
  * Renderer: WebGPURenderer (three/webgpu) con caída automática a WebGL2. Calidad "lite" (móviles modestos o
@@ -11,6 +11,7 @@ import * as T from 'three/webgpu';
 import { float, mix, positionLocal, smoothstep, uniform } from 'three/tsl';
 import { CharacterLibrary, ROCKETBOX_CHARACTERS, cacheStats, type Character } from '@/lib/characters';
 import { ACTION_CLIP, type Agent, type Crowd } from './crowd';
+import { bodyHit } from './pick';
 import { HandProps, IK_ACTIONS } from './handProps';
 import { populate } from './populate';
 import { LookWear } from './wear';
@@ -66,6 +67,27 @@ const PITCH_DEF = 52 * DEG, PITCH_MIN = 12 * DEG, PITCH_MAX = 85 * DEG;
 export const PITCH_LOW = 24 * DEG;
 const wrapPi = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 
+/** ¿Se dibuja? (Raycaster también encuentra lo que está oculto). */
+const shown = (o: T.Object3D | null): boolean => !o || (o.visible && shown(o.parent));
+
+/** Lo que cubre la yema del dedo alrededor del punto de toque (px); con el ratón casi no hay error. */
+const FINGER_PX = 14, MOUSE_PX = 4;
+const slackOf = (e: PointerEvent) => (e.pointerType === 'mouse' ? MOUSE_PX : FINGER_PX);
+/** Alto en pantalla (px) por debajo del cual una persona es demasiado pequeña para acertarle con el dedo. */
+const SMALL_PX = 90;
+
+/** Un toque sobre la escena. */
+export interface Tap {
+  /** A quién se tocó: la persona cuyo cuerpo está bajo el dedo o, si el toque cayó al lado, la más centrada. */
+  hit: Agent;
+  /** El toque dio en el cuerpo de `hit` (no solo cerca). */
+  exact: boolean;
+  /** Todas las personas que tapa la yema del dedo, `hit` incluida. */
+  near: Agent[];
+  /** Se ven tan pequeñas que el dedo tapa a varias: no se puede saber a cuál quería tocar. */
+  small: boolean;
+}
+
 export class FindWorld {
   readonly renderer: T.WebGPURenderer;
   readonly backend: 'WebGPU' | 'WebGL2';
@@ -112,7 +134,9 @@ export class FindWorld {
   // pitch = inclinación (alta = vista aérea, baja = casi a la altura de la gente). g* = metas suavizadas.
   private cam = { x: 0, z: 0, d: 20, gx: 0, gz: 0, gd: 20, yaw: 0, gyaw: 0, pitch: PITCH_DEF, gpitch: PITCH_DEF, maxD: 20 };
   private pointers = new Map<number, { x: number; y: number; sx: number; sy: number }>();
+  private inset = 0;
   private dragged = false;
+  private downTap: Tap | null = null;
   /** Arrastre con botón derecho o central, Ctrl, Shift o Alt (o en modo girar): gira e inclina en vez de mover. */
   private orbitDrag = false;
   private downButton = 0;
@@ -123,8 +147,10 @@ export class FindWorld {
   /** Avisa a la página cuando cambia el giro (para la brújula). */
   onView: ((yawDeg: number, pitchDeg: number) => void) | null = null;
   private lastView = '';
-  /** Toque sin arrastrar: la página decide qué hacer. */
-  onTap: ((agent: Agent | null, x: number, y: number) => void) | null = null;
+  /** Toque sin arrastrar sobre alguien: la página decide qué hacer. */
+  onTap: ((tap: Tap, x: number, y: number) => void) | null = null;
+  /** El navegador quitó la GPU (celular en segundo plano, controlador reiniciado): hay que montar la escena otra vez. */
+  onLost: (() => void) | null = null;
   lost = false;
 
   private constructor(r: T.WebGPURenderer, readonly opts: WorldOptions) {
@@ -135,7 +161,8 @@ export class FindWorld {
     r.toneMappingExposure = 1.05;
     r.shadowMap.enabled = !opts.lite;
     r.shadowMap.type = T.PCFSoftShadowMap;
-    r.domElement.addEventListener('webglcontextlost', this.onLost, false);
+    // three avisa aquí tanto si se pierde el contexto WebGL como el dispositivo WebGPU
+    (r as unknown as { onDeviceLost: (i: { api: string; message?: string }) => void }).onDeviceLost = this.deviceLost;
     const coarse = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
     this.kit = new Kit({ lite: opts.lite, tex: opts.lite ? 512 : coarse ? 768 : 1024, aniso: Math.min(opts.lite ? 4 : 8, r.getMaxAnisotropy?.() ?? 4), shadows: !opts.lite });
     this.props = new HandProps(!opts.lite);
@@ -331,12 +358,23 @@ export class FindWorld {
     const R = this.map ? this.map.view.radius : 14;
     const vf = (this.camera.fov * Math.PI) / 180;
     const hf = 2 * Math.atan(Math.tan(vf / 2) * this.camera.aspect);
-    return Math.max(R / Math.tan(hf / 2), (R * 0.8) / Math.tan(vf / 2)) * 1.02;
+    // alto libre: el boleto con la frase tapa la franja de arriba
+    const H = this.host?.clientHeight || 600, free = H / (H - this.inset);
+    return Math.max(R / Math.tan(hf / 2), ((R * 0.8) / Math.tan(vf / 2)) * free) * 1.02;
+  }
+
+  /** Franja de arriba (px) que tapa el boleto: la escena se centra en lo que queda libre debajo. */
+  setInset(px: number) {
+    const H = this.host?.clientHeight || 600, next = Math.round(Math.min(Math.max(0, px), H * 0.3));
+    if (next === this.inset) return;
+    this.inset = next;
+    this.layout();
   }
 
   resetCamera() {
     const c = this.map?.view.center ?? [0, 0];
     this.cam.maxD = this.overviewDistance();
+    this.clearAir();
     this.cam.gx = this.cam.x = c[0];
     this.cam.gz = this.cam.z = c[1] + 1.2;
     this.cam.gd = this.cam.d = this.cam.maxD;
@@ -345,12 +383,49 @@ export class FindWorld {
     this.applyCamera();
   }
 
-  /** Lleva la cámara hacia una persona (pista). */
+  /** Lleva la cámara hacia una persona (pista); si algo la tapa desde aquí, la rodea hasta que se vea. */
   focus(a: Agent, zoom = 0.55) {
-    this.cam.gx = a.x;
-    this.cam.gz = a.z;
-    this.cam.gd = Math.max(7, this.cam.maxD * zoom);
+    const c = this.cam;
+    c.gx = a.x;
+    c.gz = a.z;
+    c.gd = Math.max(7, Math.min(c.maxD * zoom, 16));
     this.clampCamera();
+    // primero el giro más corto; si ninguno sirve (muy raro), con la vista un poco más alta
+    for (const pitch of [c.gpitch, Math.max(c.gpitch, 62 * DEG)]) for (const turn of [0, 45, -45, 90, -90, 135, -135, 180]) {
+      if (!this.sees(a, c.gyaw + turn * DEG, pitch, c.gd)) continue;
+      c.gyaw += turn * DEG;
+      c.gpitch = pitch;
+      return;
+    }
+  }
+
+  /** ¿Se vería a esta persona (cabeza y pecho) con la cámara mirándola desde ese giro, inclinación y distancia? */
+  sees(a: Agent, yaw: number, pitch: number, d: number): boolean {
+    const map = this.map;
+    if (!map) return true;
+    const h = Math.cos(pitch) * d, root = a.c.root.position;
+    const from = new T.Vector3(a.x + Math.sin(yaw) * h, Math.max(1.9, 0.6 + Math.sin(pitch) * d), a.z + Math.cos(yaw) * h);
+    // las paredes de la sala se bajan según desde dónde se mira
+    const now = this.camera.position;
+    map.onView?.(from.x, from.y, from.z);
+    const size = (a.info.child ? 0.72 : 1) * a.c.heightScale, sit = a.action === 'sitting';
+    const to = new T.Vector3(), dir = new T.Vector3(), ray = new T.Raycaster();
+    let ok = true;
+    for (const y of sit ? [1.15, 0.8] : [1.6, 1.15]) {
+      to.set(root.x, root.y + y * size, root.z);
+      dir.subVectors(to, from);
+      const len = dir.length();
+      ray.set(from, dir.divideScalar(len));
+      ray.near = 0; ray.far = len - 0.35;
+      if (this.agents.some((b) => b !== a && this.bodyInWay(b, from, dir, len - 0.35)) || ray.intersectObject(map.root, true).some((x) => shown(x.object))) { ok = false; break; }
+    }
+    map.onView?.(now.x, now.y, now.z);
+    return ok;
+  }
+
+  private bodyInWay(b: Agent, from: T.Vector3, dir: T.Vector3, far: number): boolean {
+    const p = b.c.root.position, base = new T.Vector3(p.x, 0.1, p.z), top = new T.Vector3(p.x, (b.action === 'sitting' ? 1.3 : 1.7) * (b.info.child ? 0.72 : 1) * b.c.heightScale, p.z), at = new T.Vector3();
+    return new T.Ray(from, dir).distanceSqToSegment(base, top, at) < 0.22 * 0.22 && at.distanceTo(from) < far;
   }
 
   private clampCamera() {
@@ -399,10 +474,15 @@ export class FindWorld {
   }
 
   private onPointerDown = (e: PointerEvent) => {
-    (e.target as Element).setPointerCapture?.(e.pointerId);
+    try { (e.target as Element).setPointerCapture?.(e.pointerId); } catch { /* el puntero ya se soltó */ }
+    // primer dedo de un gesto nuevo: si quedó alguno anotado de un gesto que el sistema cortó sin avisar, sobra
+    // (con un dedo fantasma, cada toque contaba como "dos dedos" y ya no se podía elegir a nadie)
+    if (e.isPrimary) this.pointers.clear();
     this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY });
     if (this.pointers.size === 1) {
       this.dragged = false;
+      // a quién se apuntó: se mira al apoyar el dedo, porque quien corre ya avanzó unos 30 cm al levantarlo
+      this.downTap = e.button === 0 ? this.pick(e.clientX, e.clientY, slackOf(e)) : null;
       this.downButton = e.button;
       const keys = e.pointerType === 'mouse' && (e.ctrlKey || e.shiftKey || e.altKey || e.metaKey);
       const other = e.pointerType === 'mouse' && (e.button === 1 || e.button === 2);
@@ -469,7 +549,11 @@ export class FindWorld {
     this.pointers.delete(e.pointerId);
     this.renderer.domElement.style.cursor = 'grab';
     if (!p || this.pointers.size > 0) return;
-    if (!this.dragged && this.downButton === 0 && e.type === 'pointerup') this.onTap?.(this.pick(e.clientX, e.clientY), e.clientX, e.clientY);
+    if (!this.dragged && this.downButton === 0 && e.type === 'pointerup') {
+      const tap = this.downTap ?? this.pick(e.clientX, e.clientY, slackOf(e));
+      if (tap) this.onTap?.(tap, e.clientX, e.clientY);
+    }
+    this.downTap = null;
     this.orbitDrag = false;
   };
 
@@ -515,32 +599,62 @@ export class FindWorld {
   }
 
   // ───────────────────────────── selección y reacciones ─────────────────────────────
-  /** ¿A quién tocaste? Rayo contra una cápsula vertical por persona (barato, sin recorrer la malla animada). */
-  pick(clientX: number, clientY: number): Agent | null {
+  /**
+   * ¿A quién tocaste? Primero se buscan candidatos con una cápsula por persona (barato) y entre ellos manda el
+   * cuerpo que de verdad está bajo el dedo, con la pose del último fotograma dibujado (ver pick.ts): quien está
+   * detrás o al lado no le gana a quien se ve. Si el toque no dio en ningún cuerpo, la persona más centrada.
+   */
+  pick(clientX: number, clientY: number, slack = MOUSE_PX): Tap | null {
     const rect = this.renderer.domElement.getBoundingClientRect();
     const ndc = new T.Vector2(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
     const ray = new T.Raycaster();
     ray.setFromCamera(ndc, this.camera);
-    let best: Agent | null = null, bestScore = Infinity;
+    const { origin, direction } = ray.ray;
     const a = new T.Vector3(), b = new T.Vector3(), pr = new T.Vector3(), ps = new T.Vector3();
+    // metros que mide un píxel a un metro de la cámara
+    const mpp = (2 * Math.tan((this.camera.fov * Math.PI) / 360)) / Math.max(1, rect.height);
     // de lejos la gente se ve chica: el radio de toque crece con la distancia
     const grow = Math.max(1, this.cam.d / 22);
+    let soft: Agent | null = null, softScore = Infinity, body: Agent | null = null, bodyDist = Infinity;
+    const near: Agent[] = [];
     for (const ag of this.agents) {
-      const sitting = ag.action === 'sitting';
-      const h = ag.info.child ? 0.72 : 1;
-      a.set(ag.c.root.position.x, 0, ag.c.root.position.z);
-      b.copy(a);
-      a.y += (sitting ? 0.35 : 0.12) * h;
-      b.y += (sitting ? 1.3 : 1.72) * h;
-      const d2 = ray.ray.distanceSqToSegment(a, b, pr, ps);
-      const r = (sitting ? 0.48 : 0.38) * grow * (ag.info.child ? 0.85 : 1);
-      if (d2 < r * r) {
-        // lo más centrado primero; a igualdad, lo más cercano a la cámara
-        const score = Math.sqrt(d2) / r + pr.distanceTo(ray.ray.origin) * 0.01;
-        if (score < bestScore) { bestScore = score; best = ag; }
+      if (!ag.c.onScreen) continue;
+      const sitting = ag.action === 'sitting', root = ag.c.root.position;
+      const h = (ag.info.child ? 0.72 : 1) * ag.c.heightScale;
+      a.set(root.x, root.y + (sitting ? 0.35 : 0.12) * h, root.z);
+      b.set(root.x, root.y + (sitting ? 1.3 : 1.72) * h, root.z);
+      // ojo: si el toque cae justo en el eje de la persona, el redondeo da un cuadrado apenas negativo; sin el
+      // max, la raíz era NaN y se descartaba a quien mejor se había tocado ("No" a la persona correcta)
+      const d = Math.sqrt(Math.max(0, ray.ray.distanceSqToSegment(a, b, pr, ps)));
+      const depth = pr.distanceTo(origin);
+      // a quien va andando es más difícil acertarle: un poco más de margen
+      const r = (sitting ? 0.48 : ag.moving ? 0.52 : 0.38) * grow * (ag.info.child ? 0.85 : 1);
+      if (d < r) {
+        const score = d / r + depth * 0.01;
+        if (score < softScore) { softScore = score; soft = ag; }
       }
+      // brazos abiertos, gorro o mochila: el cuerpo puede salirse de la cápsula
+      if (d < 1.1) {
+        const t = bodyHit(ag.c, origin, direction);
+        if (t !== null && t < bodyDist) { bodyDist = t; body = ag; }
+      }
+      // medio ancho del cuerpo (0,2 m) más la yema del dedo
+      if (d < (ag.moving ? 0.34 : 0.2) * h + slack * mpp * depth) near.push(ag);
     }
-    return best;
+    const hit = body ?? soft;
+    if (!hit) return null;
+    if (!near.includes(hit)) near.push(hit);
+    const tall = 1.7 / (mpp * hit.c.root.position.distanceTo(origin));
+    return { hit, exact: !!body, near, small: slack > MOUSE_PX && tall < SMALL_PX };
+  }
+
+  /** Acerca la cámara al punto tocado, para elegir con calma entre gente que se veía muy junta. */
+  zoomTo(who: Agent[]) {
+    if (!who.length) return;
+    this.cam.gx = who.reduce((s, a) => s + a.x, 0) / who.length;
+    this.cam.gz = who.reduce((s, a) => s + a.z, 0) / who.length;
+    this.cam.gd = Math.max(7, Math.min(this.cam.gd * 0.5, 14));
+    this.clampCamera();
   }
 
   /** Marca a alguien con el anillo: dorado al acertar, azul como pista. */
@@ -612,11 +726,22 @@ export class FindWorld {
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.fov = w / h < 0.9 ? 50 : 40;
+    // corre el centro de la imagen media franja hacia abajo (vale igual para la pista y para acercarse)
+    if (this.inset) this.camera.setViewOffset(w, h, 0, -this.inset / 2, w, h); else this.camera.clearViewOffset();
     this.camera.updateProjectionMatrix();
     const atOverview = Math.abs(this.cam.gd - this.cam.maxD) < 0.01;
     this.cam.maxD = this.overviewDistance();
+    this.clearAir();
     if (atOverview) this.cam.gd = this.cam.maxD;
     this.clampCamera();
+  }
+
+  /** La bruma empieza detrás del lugar: en celular vertical la cámara se aleja tanto que lavaba los colores de todo. */
+  private clearAir() {
+    const fog = this.scene.fog as T.Fog | null;
+    if (!fog) return;
+    fog.near = Math.max(38, this.cam.maxD * 1.2);
+    fog.far = fog.near + 112;
   }
 
   private tick = () => {
@@ -734,9 +859,12 @@ export class FindWorld {
     this.renderer.setAnimationLoop(null);
     const frame = async (visible: boolean) => {
       for (const a of this.agents) { a.c.update(0, this.camera, this.frustum); a.c.root.visible = visible && a.c.onScreen; }
+      const R = this.renderer.info.render, d = R.drawCalls, t = R.triangles;
       this.renderer.render(this.scene, this.camera);
+      // se lee ya: el motor pone los contadores en cero en el siguiente fotograma (leídos después daban siempre 0)
+      const cost = { d: R.drawCalls - d, t: R.triangles - t };
       await new Promise((r) => requestAnimationFrame(r));
-      return { d: this.renderer.info.render.drawCalls, t: this.renderer.info.render.triangles };
+      return cost;
     };
     const off = await frame(false);
     const on = await frame(true);
@@ -759,11 +887,18 @@ export class FindWorld {
 
   private isAnimated = (a: Agent) => this.animated[a.idx] === 1;
 
-  private onLost = (e: Event) => { e.preventDefault(); this.lost = true; };
+  private deviceLost = (info: { api: string; message?: string }) => {
+    if (this.disposedFlag || this.lost) return;
+    this.lost = true;
+    console.warn(`[rocketbox] ${info.api} perdido: ${info.message ?? ''}`);
+    this.renderer.setAnimationLoop(null);
+    this.onLost?.();
+  };
 
   dispose() {
     if (this.disposedFlag) return;
     this.disposedFlag = true;
+    this.onTap = this.onLost = this.onView = null;
     this.renderer.setAnimationLoop(null);
     this.ro?.disconnect();
     this.clock.dispose();
@@ -787,7 +922,6 @@ export class FindWorld {
     this.sun.shadow.map?.dispose();
     this.sun.dispose();
     this.hemi.dispose();
-    el.removeEventListener('webglcontextlost', this.onLost);
     el.remove();
     // dispose() del renderer es asíncrono: un fallo al liberar no debe quedar como promesa sin capturar
     void Promise.resolve().then(() => this.renderer.dispose()).catch((e) => console.warn('[rocketbox] dispose', e));

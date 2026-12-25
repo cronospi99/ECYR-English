@@ -12,7 +12,9 @@ export interface ViewHandle {
   update(scene: SceneDef, objs: ViewObj[], held: HeldObj | null): void; release(): void; toggleDoor(anchor: string): boolean;
   /** turn the view by a drag of (dx, dy) pixels; release with the finger's speed (px/s) for inertia */
   orbitBy(dx: number, dy: number): void; orbitRelease(vx?: number, vy?: number): void; home(): void;
-  /** tap at (0…1, 0…1) of the scene: opens / shuts what is there; the anchor it toggled or null */
+  /** where the 16:10 room sits inside the host (CSS pixels): the canvas shows more wall and floor around it */
+  frame(x: number, y: number, w: number, h: number): void;
+  /** tap at (0…1, 0…1) of the host: opens / shuts what is there; the anchor it toggled or null */
   tap(sx: number, sy: number): string | null;
   /** told when the view leaves / comes back to its resting pose */
   onOrbit(cb: (turned: boolean) => void): void;
@@ -23,16 +25,17 @@ export interface ViewHandle {
   people(spec: PeopleSpec): void;
   /** once the next frame is on screen (shaders compiled) */
   afterFrame(cb: () => void): void;
-  /** the person under a point of the visible frame (0…1), with a generous finger area */
+  /** the person under a point of the host (0…1), with a generous finger area */
   pickPerson(sx: number, sy: number): number | null;
 }
 
-interface View { zoom: [number, number, number]; orbit?: (t: boolean) => void; host: HTMLElement; scene: SceneDef | null; objs: ViewObj[]; held: HeldObj | null; onLost: () => void; onReady: () => void; ready: boolean }
+interface View { zoom: [number, number, number]; frame: [number, number, number, number]; orbit?: (t: boolean) => void; host: HTMLElement; scene: SceneDef | null; objs: ViewObj[]; held: HeldObj | null; onLost: () => void; onReady: () => void; ready: boolean }
 const stack: View[] = [];
 
 function show(e: Engine, v: View) {
   e.attach(v.host);
   e.onOrbit = (t) => v.orbit?.(t);
+  e.setFrame(...v.frame);
   e.setZoom(...v.zoom);
   if (!v.scene) return;
   e.setScene(v.scene);
@@ -43,7 +46,7 @@ function show(e: Engine, v: View) {
 
 export async function mountView(host: HTMLElement, onReady: () => void, onLost: () => void): Promise<ViewHandle> {
   const e = await acquire();
-  const v: View = { zoom: [1, 0, 0], host, scene: null, objs: [], held: null, onLost, onReady, ready: false };
+  const v: View = { zoom: [1, 0, 0], frame: [0, 0, 0, 0], host, scene: null, objs: [], held: null, onLost, onReady, ready: false };
   stack.push(v);
   e.onLost = () => [...stack].forEach((x) => x.onLost());
   e.attach(host);
@@ -84,6 +87,7 @@ export async function mountView(host: HTMLElement, onReady: () => void, onLost: 
       return id && e.toggleDoor(id) ? id : null;
     },
     onOrbit(cb) { orbitCb = cb; },
+    frame(x, y, w, h) { v.frame = [x, y, w, h]; if (live()) e.setFrame(x, y, w, h); },
     zoom(z, x, y) { v.zoom = [z, x, y]; if (live()) e.setZoom(z, x, y); },
     release() {
       if (gone) return;
