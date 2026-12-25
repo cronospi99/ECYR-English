@@ -1,0 +1,20 @@
+import { test } from '@playwright/test';
+import { guard } from './helpers';
+const V: [string, number, number, number][] = [['pc', 1440, 900, 1], ['pc2x', 1440, 900, 2], ['laptop', 1280, 720, 1], ['tablet', 820, 1180, 2], ['cel', 390, 844, 3]];
+for (const [n, w, h, d] of V) test(`capturas ${n}`, async ({ browser }, info) => {
+  test.skip(info.project.name !== 'desktop');
+  const c = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: d, isMobile: n === 'cel', hasTouch: n === 'cel', baseURL: 'http://localhost:4173', serviceWorkers: 'block', colorScheme: n === 'laptop' ? 'dark' : 'light' });
+  const p = await c.newPage(); await guard(p);
+  await p.goto('/games'); await p.waitForTimeout(1500);
+  const sec = p.getByRole('heading', { name: 'Live with your class' }).locator('xpath=..');
+  await p.getByRole('img', { name: 'You Draw', exact: true }).scrollIntoViewIfNeeded(); await p.waitForTimeout(1200);
+  console.log(n, await p.getByRole('img', { name: 'You Draw', exact: true }).evaluate((i: HTMLImageElement) => `${i.currentSrc} ${i.clientWidth}x${i.clientHeight}`));
+  await sec.screenshot({ path: `test-results/shots/${n}-seccion.png` });
+  await p.getByRole('button', { name: 'Add Pass the Doodle to favorites' }).click();
+  await p.getByRole('button', { name: 'Add You Draw to favorites' }).click();
+  await p.waitForTimeout(800);
+  const fav = p.getByTestId('favorites'); await fav.scrollIntoViewIfNeeded();
+  if (n === 'cel') await fav.locator('ul').evaluate((u) => { u.scrollLeft = u.scrollWidth; });
+  await p.waitForTimeout(1200); await fav.screenshot({ path: `test-results/shots/${n}-favoritos.png` });
+  await c.close();
+});
