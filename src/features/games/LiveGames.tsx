@@ -219,7 +219,7 @@ export function LiveGames() {
           <LinkCard
             key={g.to}
             f={{ to: g.to, id: g.to, name: g.name }}
-            className="block overflow-hidden rounded-card text-white shadow-card transition-transform active:scale-[0.99]"
+            className="block h-full overflow-hidden rounded-card text-white shadow-card transition-transform active:scale-[0.99]"
             style={{ background: `linear-gradient(135deg, ${g.from}, ${g.to2})` }}
           >
             <PosterImg p={g.poster} name={g.name} sizes="(min-width:1280px) 430px, (min-width:640px) 50vw, 100vw" />

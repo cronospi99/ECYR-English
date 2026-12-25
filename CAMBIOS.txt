@@ -8,6 +8,25 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — LANGUAGE DEFENDERS: LA ARENA GIRA Y EL PORTAL MIRA AL FRENTE
+======================================================================
+
+Sin pasos en Supabase.
+
+  • El portal conserva su diseño nuevo, pero ya no está inclinado: siempre
+    mira de frente al campo de batalla.
+  • El líquido del portal se mueve sin parar y, cuando un zombi lo
+    atraviesa, se abre en ondas desde el punto por donde sale, salpica y
+    escurre.
+  • La arena se gira de izquierda a derecha arrastrando con el mouse o con
+    el dedo. El giro es suave, tiene un tope a cada lado y el tablero
+    siempre cabe entero. Cerca del centro vuelve solo a quedar derecho.
+  • Un toque sigue sembrando igual que antes, también con la arena girada.
+    Arrastrar nunca siembra. "How to play" lo explica en una línea.
+  • Los cinco escenarios siguen a los lados, para que no se vea un borde
+    vacío al girar.
+
+======================================================================
 DICIEMBRE 2026 — PASS THE DOODLE NUEVO, BORDER HOP, VOCABULARY Y UNIDADES
 ======================================================================
 
