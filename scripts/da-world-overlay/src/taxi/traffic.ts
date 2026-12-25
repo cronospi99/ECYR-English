@@ -21,8 +21,12 @@
 import * as THREE from 'three';
 import { carTemplates, CAR_COLOURS } from '../city/carpack';
 import { Fleet, LAMP, packModels } from '../city/fleet';
+import { look } from './look/sky';
 import { HZ, J_MAX, J_MIN, K_MAX, K_MIN, MAX_X, MIN_X, MIN_Z, VX, HWY_LANES, COAST_U0, COAST_U1, ROAD_W, hillAt } from './world';
 import { BAND, coastPoint, coastS, coastU, type CoastPt } from './coast';
+
+/** Nobody else drives in the taxi's colour: no yellow, no orange, and few in black (taxi look). */
+const NIGHT_PAINTS = ['#d4d8de', '#f2f2f0', '#6f7f92', '#8a1f24', '#1f5fa8', '#2f6d4a', '#9aa1aa', '#4a6a96', '#b9c4cc', '#7a2f4a', '#3f8a94', '#7486a0'];
 
 interface Lane {
   /** 'h': z = at, 'v': x = at, 'c': Ocean Drive, `at` = offset s from its centre line, span in u. */
@@ -136,14 +140,14 @@ export class TaxiTraffic {
     });
 
     // deal the pool to the models round-robin, then build the instanced meshes
-    const n = Math.max(8, Math.round(POOL * density));
+    const n = Math.max(8, Math.round(POOL * density)), paints = look.on ? NIGHT_PAINTS : CAR_COLOURS;
     for (let id = 0; id < n; id++) {
       const ti = id % tpls.length;
       const tpl = tpls[ti];
       this.cars.push({
         id, tpl: ti, lane: null, pos: 0, base: 0, speed: 0,
         x: OFF, z: OFF, yaw: 0, len: tpl.length, wid: tpl.width, flying: false, grazed: -99, fly: null,
-        color: new THREE.Color(CAR_COLOURS[Math.floor(rand() * CAR_COLOURS.length)]),
+        color: new THREE.Color(paints[Math.floor(rand() * paints.length)]),
       });
     }
     const models = packModels();

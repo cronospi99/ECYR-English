@@ -55,6 +55,11 @@ import { ARC, BAND, COAST, CURB as COAST_CURB, Plants, SPOT, WATER_Y, coastDriva
 import { Halos } from '../world/halos';
 import { buildCoast, COAST_PLACES, CORNER_FOUNTAIN } from './coastBuild';
 import type { SkySample } from '../city/daynight';
+import { look } from './look/sky';
+import { portraits } from './look/facades';
+import { neonBlade, neonBoard, neonOf } from './look/signs';
+import { bladeQuads, paintLights, planBlades, wallLamps, wires, type Blade } from './look/town';
+import { Glows } from './look/glows';
 import { Color as TColor, Mesh as TMesh, type Object3D } from 'three';
 
 export { CELL, mergeByCell };
@@ -198,15 +203,15 @@ export interface Footprint { x0: number; x1: number; z0: number; z1: number; pla
 
 const SIGN_W = 352, SIGN_H = 66, ATLAS_COLS = 4;
 
-interface Sign { name: string; emoji: string; hue: number; x: number; y: number; z: number; rotY: number; w: number }
+interface Sign { type?: string; name: string; emoji: string; hue: number; x: number; y: number; z: number; rotY: number; w: number }
 
 const AVENUES = ['Oak', 'Maple', 'Cedar', 'Pine', 'Elm', 'Birch', 'Willow', 'Aspen', 'Poplar', 'Spruce', 'Hazel', 'Walnut', 'Cherry', 'Laurel', 'Linden'].map((n) => n + ' Ave');
 const STREETS = ['Hill St', 'Mill St', 'Union St', 'Lake St', 'Queen St', 'Main St', 'Oak St', 'River Rd', 'Market St', 'Sunset Blvd', 'Park St', 'Church St', 'Bridge St', 'Garden St', 'King St', 'Harbour Rd'];
 const STREET_NAMES = [...AVENUES, ...STREETS];
 
 /** One canvas for every sign in the city: place names, street plates, and a stop and a yield sign. */
-function signAtlas(names: Sign[], streets: string[]): { tex: CanvasTexture; rows: number } {
-  const total = names.length + streets.length + 1;
+function signAtlas(names: Sign[], streets: string[], blades: readonly Blade[] = []): { tex: CanvasTexture; rows: number } {
+  const total = names.length + streets.length + 1 + blades.length;
   const rows = Math.max(1, Math.ceil(total / ATLAS_COLS));
   const cv = document.createElement('canvas');
   // the lowest tier draws at one pixel per point: three quarters of the size reads the same
@@ -218,6 +223,7 @@ function signAtlas(names: Sign[], streets: string[]): { tex: CanvasTexture; rows
   c.scale(cv.width / (SIGN_W * ATLAS_COLS), cv.height / (SIGN_H * rows));
   names.forEach((n, i) => {
     const x = (i % ATLAS_COLS) * SIGN_W, y = Math.floor(i / ATLAS_COLS) * SIGN_H;
+    if (look.on) { neonBoard(c, x, y, SIGN_W, SIGN_H, n.name, n.emoji, neonOf(n.hue)); return; }
     c.fillStyle = `hsl(${n.hue},70%,22%)`;
     c.fillRect(x, y, SIGN_W, SIGN_H);
     c.strokeStyle = `hsl(${n.hue},85%,62%)`;
@@ -254,6 +260,7 @@ function signAtlas(names: Sign[], streets: string[]): { tex: CanvasTexture; rows
     c.closePath(); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = '#c8281e'; c.lineWidth = 7; c.lineJoin = 'round'; c.stroke();
     c.textAlign = 'left';
   }
+  blades.forEach((b, k) => { const i = names.length + streets.length + 1 + k; neonBlade(c, (i % ATLAS_COLS) * SIGN_W, Math.floor(i / ATLAS_COLS) * SIGN_H, SIGN_W, SIGN_H, b.word, neonOf(b.hue)); });
   const tex = new CanvasTexture(cv);
   tex.colorSpace = SRGBColorSpace;
   tex.anisotropy = 4;
@@ -844,15 +851,29 @@ export class TaxiWorld {
   private build(): void {
     setLand(hillAt);
     Mesher.lamps = [];
+    if (look.on) portraits.begin(MAP_MIN_X, MAP_MAX_X, MAP_MIN_Z, MAP_MAX_Z);
     try { this.buildAll(); } finally { setLand(null); }
-    this.halos = new Halos(Mesher.lamps);
+    if (!look.on) this.halos = new Halos(Mesher.lamps);
+    if (look.on) { // the light of every lamp and sign, on the ground and in the wet street's mirror
+      this.glows = new Glows(paintLights(Mesher.lamps, this.signs, this.blades));
+      portraits.finish();
+      this.group.add(this.glows.mesh, wires(this.lived));
+    }
     Mesher.lamps = [];
-    this.group.add(this.halos.points);
+    if (this.halos) this.group.add(this.halos.points);
   }
 
   private halos: Halos | null = null;
+  private glows: Glows | null = null;
+  private signs: Sign[] = [];
+  private blades: Blade[] = [];
+  private neon: MeshStandardMaterial | null = null;
+  private readonly lived: Block[] = [];
   /** 0 day .. 1 night: the glow round the lamps. */
-  setNight(night: number): void { this.halos?.setNight(night); }
+  setNight(night: number): void {
+    this.halos?.setNight(night); this.glows?.update();
+    if (this.neon) this.neon.emissiveIntensity = 0.35 + 0.95 * night;
+  }
 
   private buildAll(): void {
     const rand = mulberry32(2026);
@@ -982,7 +1003,7 @@ export class TaxiWorld {
       this.places.push({ id: p.id, name: p.name, type: p.type, emoji: p.emoji, x: s.x, z: s.z, district });
       const front = l.face === 'up' ? l.z0 - 0.05 : l.z1 + 0.05;
       const w = Math.min(4.2, Math.max(2.6, (l.x1 - l.x0) * 1.05));
-      signs.push({ name: p.name, emoji: p.emoji, hue: Math.floor(rand() * 360), x: s.x, y: signHeight(l) + lotBase(l), z: front, rotY: l.face === 'up' ? Math.PI : 0, w });
+      signs.push({ type: p.type, name: p.name, emoji: p.emoji, hue: Math.floor(rand() * 360), x: s.x, y: signHeight(l) + lotBase(l), z: front, rotY: l.face === 'up' ? Math.PI : 0, w });
     };
     // centre: landmarks first onto their big lots, the rest spread block by block
     const centreBlocks = blocks.filter((b) => b.zone === 'centre' && !b.fringe && !b.park);
@@ -1073,6 +1094,7 @@ export class TaxiWorld {
         ground.at(cx, cz, GL.grass).topGrid(b.lx0, b.lx1, gz0, gz1, CURB + 0.03, UVN, PARK, 2.6);
         for (let x = b.lx0 + 1.2; x < b.lx1 - 0.5; x += 2.6 + rand()) { const s = 0.55 + rand() * 0.25; this.sight.crown(x, (gz0 + gz1) / 2, s); tree(lm, x, (gz0 + gz1) / 2, s, rand); }
       }
+      if (look.on && b.lots.length) { this.lived.push(b); wallLamps(lm, b, SW); }
       for (const l of b.lots) {
         const lx = (l.x0 + l.x1) / 2, lz = (l.z0 + l.z1) / 2;
         const built = planLot(l); // pushed back behind its yard, for forecourts and playgrounds
@@ -1097,9 +1119,13 @@ export class TaxiWorld {
     }
 
     /* ---- signs over every door ---- */
-    const { tex, rows } = signAtlas(signs, STREET_NAMES);
+    const blades = look.on ? planBlades(signs) : [];
+    const { tex, rows } = signAtlas(signs, STREET_NAMES, blades);
+    this.signs = signs; this.blades = blades;
     const signMat = new MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: new Color('#ffffff'), emissiveIntensity: 0.55, roughness: 0.4, side: DoubleSide });
+    if (look.on) this.neon = signMat;
     const sgeos = signs.map((n, i) => signQuad(i, rows, n.w, n.x, n.y, n.z, n.rotY));
+    blades.forEach((b, k) => { const i = signs.length + STREET_NAMES.length + 1 + k, u = (i % ATLAS_COLS) / ATLAS_COLS, v = 1 - (Math.floor(i / ATLAS_COLS) + 1) / rows; sgeos.push(...bladeQuads(b, u, u + 1 / ATLAS_COLS, v, v + 1 / rows, SIGN_H / SIGN_W)); });
     // street-name plates at every junction, stop and yield signs where there is no light
     const lit = new Set(this.nodes.filter(quizJunction));
     const stopCell = signs.length + STREET_NAMES.length;
@@ -1114,6 +1140,9 @@ export class TaxiWorld {
       this.sight.post(px, pz, lit.has(n) ? 0.1 : 0.44);
       this.sight.post(n.x - ROAD_W / 2 - 0.8, n.z - ROAD_W / 2 - 0.8, lit.has(n) ? 0 : 0.44);
       sgeos.push(signQuad(signs.length + AVENUES.length + (n.j - J_MIN), rows, 1.5, px, ph + CURB + 3.25, pz, Math.PI / 2));
+      if (look.on) { // the plates read from behind too, instead of mirrored
+        sgeos.push(signQuad(signs.length + (n.k - K_MIN), rows, 1.5, px, ph + CURB + 3.6, pz - 0.02, Math.PI), signQuad(signs.length + AVENUES.length + (n.j - J_MIN), rows, 1.5, px - 0.02, ph + CURB + 3.25, pz, -Math.PI / 2));
+      }
       if (lit.has(n)) continue;
       const yieldSign = mod(n.k + n.j, 2) === 1;
       const poly = yieldSign ? YIELD_POLY : STOP_POLY;

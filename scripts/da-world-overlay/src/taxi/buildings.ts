@@ -9,9 +9,12 @@
  * roofs, houses get gables and chimneys.
  */
 import { mulberry32 } from '../core/rng';
-import { cellUV, type CellName } from './textures';
+import { CELL, cellUV, type CellName } from './textures';
 import { Mesher, rgb, shade, type RGB } from './city';
 import type { District } from './places';
+import { look as taxiLook } from './look/sky';
+import { litAt, portraits } from './look/facades';
+import { shopFront } from './look/signs';
 
 export type Kind = 'tower' | 'block' | 'hall' | 'house';
 export type Zone = District | 'centre';
@@ -139,6 +142,7 @@ function lookFor(lot: Lot, r: () => number): Look {
     const v = (lot.seed >>> 3) % 3, old = z === 'oldtown' || z === 'market' || z === 'coast' || z === 'campus';
     base.shops = v === 0 ? ['shopA', 'shopB'] : old ? (v === 1 ? ['shopC', 'shopB'] : ['shopC', 'shopA']) : v === 1 ? ['shopD', 'shopB'] : ['shopD', 'shopC'];
   }
+  if (taxiLook.on) { const s = shopFront(lot.type, lot.seed); base.shops = [s, s]; }
   switch (lot.icon) {
     case 'hospital':
       base.floors = Math.min(6, Math.max(4, base.floors)); base.tint = rgb('#eef2f5'); base.upper = ['officeGridA', 'officeGridB']; base.gable = false; base.tiers = 1; base.ground = 'shop';
@@ -184,6 +188,7 @@ function walls(m: Mesher, t: Rect, y: number, floors: number, look: Look, r: () 
     const n = simple && !ground ? Math.min(2, floors - f) : 1;
     const fh = (ground ? look.groundH : look.floorH) * n;
     for (const face of faces) {
+      const cells: CellName[] = [];
       const len = face === '+z' || face === '-z' ? t.x1 - t.x0 : t.z1 - t.z0;
       const bays = simple ? 1 : Math.max(1, Math.round(len / look.bayW));
       const isFront = face === front;
@@ -195,9 +200,19 @@ function walls(m: Mesher, t: Rect, y: number, floors: number, look: Look, r: () 
         else if (look.ground === 'hall') c = isFront && i === shutterBay % bays ? 'shutter' : i % 2 ? 'indB' : 'indA';
         else if (look.ground === 'house') c = isFront && i === 0 ? 'door' : upper();
         else c = upper();
+        cells[i] = c;
         return cellUV(c);
       };
-      m.wall(face, t.x0, t.x1, t.z0, t.z1, y, y + fh, bays, uvFor, look.tint);
+      // (the look: which bays are awake at night, the same in the wall and in its reflection)
+      const bay = (i: number): [number, number, number, number] => {
+        const a = i / bays, b = (i + 1) / bays, dx = t.x1 - t.x0, dz = t.z1 - t.z0;
+        return face === '+z' ? [t.x0 + dx * a, t.x0 + dx * b, t.z0, t.z1] : face === '-z' ? [t.x1 - dx * b, t.x1 - dx * a, t.z0, t.z1]
+          : face === '+x' ? [t.x0, t.x1, t.z1 - dz * b, t.z1 - dz * a] : [t.x0, t.x1, t.z0 + dz * a, t.z0 + dz * b];
+      };
+      const shopBay = ground && look.ground === 'shop' && isFront;
+      const litFor = !taxiLook.on ? undefined : (i: number): number => { const q = bay(i); return shopBay ? (litAt(q[0], 1, q[2]) < 0.1 ? 0.55 : 1.25) : simple ? 0.3 + 0.5 * litAt(q[0], y, q[2]) : litAt(q[0], y, q[2]); };
+      m.wall(face, t.x0, t.x1, t.z0, t.z1, y, y + fh, bays, uvFor, look.tint, litFor);
+      if (litFor && !simple && portraits.open) for (let i = 0; i < bays; i++) { const q = bay(i); portraits.wall(face, q[0], q[1], q[2], q[3], y, y + fh, CELL[cells[i]], look.tint, litFor(i)); }
     }
     y += fh;
     f += n;
@@ -278,13 +293,13 @@ function canopy(m: Mesher, x0: number, x1: number, fz: number, out: 1 | -1, yWal
   const z1 = fz + out * depth, y1 = yWall - drop;
   const a: [number, number, number] = [x0, yWall, fz], b: [number, number, number] = [x1, yWall, fz];
   const c: [number, number, number] = [x1, y1, z1], d: [number, number, number] = [x0, y1, z1];
-  const uv = cellUV('solid');
+  const uv = cellUV(taxiLook.on ? 'awning' : 'solid'), under = cellUV('solid');
   // facing up (winding flips with the side of the street)
   if (out > 0) m.quad(b, a, d, c, uv, col); else m.quad(a, b, c, d, uv, col);
-  if (out > 0) m.quad(a, b, c, d, uv, shade(col, 0.55)); else m.quad(b, a, d, c, uv, shade(col, 0.55));
+  if (out > 0) m.quad(a, b, c, d, under, shade(col, 0.55)); else m.quad(b, a, d, c, under, shade(col, 0.55));
   // the valance along the front edge
   const vz0 = Math.min(z1, z1 + out * 0.04), vz1 = Math.max(z1, z1 + out * 0.04);
-  m.box(x0, x1, y1 - 0.28, y1, vz0, vz1, shade(col, 0.85));
+  m.box(x0, x1, y1 - 0.28, y1, vz0, vz1, shade(col, 0.85), taxiLook.on ? 'awning' : 'solid');
 }
 
 /**
@@ -353,7 +368,7 @@ function facade(m: Mesher, lot: Lot, t: Rect, look: Look, r: () => number, front
       for (let f = 0; f < floors; f++) {
         const fy = gTop + f * look.floorH + 0.02;
         m.box(cx - hw, cx + hw, fy - 0.12, fy, bz0, bz1, band, 'solid', true);
-        m.box(cx - hw, cx + hw, fy, fy + 0.95, rz0, rz1, RAIL, 'solid');
+        m.box(cx - hw, cx + hw, fy, fy + 0.95, rz0, rz1, taxiLook.on ? WHITE : RAIL, taxiLook.on ? 'railing' : 'solid');
       }
     }
   }

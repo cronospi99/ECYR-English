@@ -13,6 +13,7 @@
  */
 import * as THREE from 'three';
 import { graded, GRADED_END } from '../core/grade';
+import { look } from './look/sky';
 
 const LINES = 44;
 
@@ -266,7 +267,7 @@ export class ArcadeFx {
     /* headlight pools */
     const night = Math.max(0, Math.min(1, (f.night - 0.25) / 0.5));
     const gnd = f.ground ?? 0;
-    this.pool.visible = night > 0.02 && f.y - gnd < 0.4;
+    this.pool.visible = !look.on && night > 0.02 && f.y - gnd < 0.4;
     if (this.pool.visible) {
       this.poolMat.uniforms.uNight.value = night;
       const ga = f.groundAhead ?? gnd;

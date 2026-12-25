@@ -120,6 +120,9 @@ export class Pedestrians {
     this.group.add(this.boxes.group);
   }
 
+  /** Everybody on the pavements now (the taxi look gives some of them an umbrella). */
+  get people(): readonly { x: number; z: number; live: boolean; scale: number; dodge: number; speed: number }[] { return this.walkers; }
+
   private rand(): number { return (this.seed = (this.seed * 16807) % 2147483647) / 2147483647; }
   private rnd(n: number): number { return Math.floor(this.rand() * n) % n; }
 

@@ -3,6 +3,7 @@
  * steady 16 m/s, half of it in the afternoon, a quarter at sunset and a quarter by night. The
  * car's physics still runs (it costs what it costs) but the route decides where it ends up.
  */
+import { tour, wishMood } from './look';
 import type { PerfRun } from '../core/perf';
 import type { DayNight } from '../city/daynight';
 import type { CarBody } from './car';
@@ -42,6 +43,7 @@ export function along(p: Float32Array, metres: number, at: { x: number; z: numbe
   const j = Math.min(n - 1, i + 3), h = Math.max(0, i - 2);
   at.yaw = Math.atan2(p[j * 2] - p[h * 2], p[j * 2 + 1] - p[h * 2 + 1]);
 }
+/** (On the taxi's page the look has its own hours: rain at night, the heaviest, then dusk and sun.) */
 export const hourAt = (t: number): number => (t < 30 ? 16.2 : t < 45 ? 18.7 : 22.5);
 
 export function testDrive(taxi: TaxiMode, clock: DayNight): PerfRun {
@@ -54,14 +56,14 @@ export function testDrive(taxi: TaxiMode, clock: DayNight): PerfRun {
   };
   return {
     name: 'taxi-route-1',
-    start() { path = null; t = 0; taxi.startTest(rail); },
+    start() { path = null; t = 0; tour(['rainy', 'dusk', 'clear']); taxi.startTest(rail); },
     ready() {
       const w = taxi.testWorld;
       if (!w) return false;
       path ??= routePoints((k, j) => w.nodeAt(k, j));
       return true;
     },
-    tick(now) { t = now; clock.hours = hourAt(now); },
-    stop() { taxi.endTest(); },
+    tick(now) { t = now; clock.hours = hourAt(now); wishMood(now < 30 ? 'rainy' : now < 45 ? 'dusk' : 'clear'); },
+    stop() { tour([]); taxi.endTest(); },
   };
 }

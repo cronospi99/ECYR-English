@@ -5,25 +5,31 @@
  * colour, so it does not matter which one is blended first.
  */
 import * as THREE from 'three';
+import { AMBER, look } from './look';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 /** A part with its strength in the vertices: white takes the marker's colour, black stays black. */
-function part(g: THREE.BufferGeometry, shade: number, alpha: number, y: number): THREE.BufferGeometry {
+function part(g: THREE.BufferGeometry, shade: number, alpha: number, y: number, top = alpha): THREE.BufferGeometry {
   const n = g.getAttribute('position').count, c = new Float32Array(n * 4);
-  for (let i = 0; i < n; i++) { c[i * 4] = c[i * 4 + 1] = c[i * 4 + 2] = shade; c[i * 4 + 3] = alpha; }
+  for (let i = 0; i < n; i++) { c[i * 4] = c[i * 4 + 1] = c[i * 4 + 2] = shade; c[i * 4 + 3] = g.getAttribute('position').getY(i) > 0 ? top : alpha; }
   g.setAttribute('color', new THREE.BufferAttribute(c, 4));
   g.deleteAttribute('uv'); g.deleteAttribute('normal');
   return g.translate(0, y, 0);
 }
-const glow = (color = '#ffffff'): THREE.MeshBasicMaterial => new THREE.MeshBasicMaterial({ color, vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true });
+const glow = (color = '#ffffff'): THREE.MeshBasicMaterial => {
+  const m = new THREE.MeshBasicMaterial({ color, vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true });
+  // (a column of light, not a wall: it thins out as one drives through it)
+  if (look.on) { m.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace('#include <fog_vertex>', '#include <fog_vertex>\nif ( transformed.y > 0.0 && color.a < 0.5 ) vColor.a *= smoothstep( 11.0, 30.0, - mvPosition.z );'); }; m.customProgramCacheKey = () => 'taxi-beam'; }
+  return m;
+};
 
 /** The destination: a column and a ring on the ground. */
 export function destinationMark(): THREE.Mesh {
   const g = mergeGeometries([
-    part(new THREE.CylinderGeometry(2.4, 2.4, 14, 32, 1, true), 1, 0.22, 7),
+    part(new THREE.CylinderGeometry(2.4, 2.4, 14, 32, 1, true), 1, look.on ? 0.42 : 0.22, 7, look.on ? 0 : 0.22),
     part(new THREE.RingGeometry(2.2, 2.9, 40).rotateX(-Math.PI / 2), 1, 0.85, 0.25),
   ])!;
-  return new THREE.Mesh(g, glow('#7dff6a'));
+  return new THREE.Mesh(g, glow(look.on ? AMBER : '#7dff6a'));
 }
 
 const _m = new THREE.Matrix4(), _c = new THREE.Color();
@@ -34,7 +40,7 @@ export class FareMarks {
     const g = mergeGeometries([
       part(new THREE.RingGeometry(0, 0.5, 20).rotateX(-Math.PI / 2), 0, 0.3, 0.18),
       part(new THREE.RingGeometry(2.4, 3.1, 40).rotateX(-Math.PI / 2), 1, 0.9, 0.22),
-      part(new THREE.CylinderGeometry(0.5, 0.5, 9, 16, 1, true), 1, 0.18, 4.5),
+      part(new THREE.CylinderGeometry(0.5, 0.5, 9, 16, 1, true), 1, look.on ? 0.12 : 0.18, 4.5, look.on ? 0 : 0.18),
     ])!;
     this.mesh = new THREE.InstancedMesh(g, glow(), max);
     this.mesh.name = 'fare-marks'; this.mesh.frustumCulled = false; this.mesh.count = 0; this.mesh.visible = false;

@@ -18,6 +18,10 @@ import { CanvasTexture, Color, MeshStandardMaterial, SRGBColorSpace, LinearMipma
 import { mulberry32 } from '../core/rng';
 import { registerGlow } from '../city/palette';
 import { SURFACE, injectSurface } from '../city/surfaces';
+import { look } from './look/sky';
+import { portraits } from './look/facades';
+import { nightWalls, wetStreet } from './look/street';
+import { SHOP_OF, homeWindow, shopWindow, type Shop } from './look/signs';
 
 const CELL_PX = 128;
 const COLS = 8, ROWS = 4;
@@ -49,6 +53,10 @@ export const CELL = {
   roof: [6, 1],
   door: [7, 1],
   tiles: [0, 2],
+  /** Striped canvas, drawn by the shader (look/street.ts). */
+  awning: [7, 2],
+  /** A balcony's railing: bars over dark glass, a rail on top (taxi look). */
+  railing: [6, 3],
   solid: [1, 2],
   lamp: [2, 2],
   plate: [3, 2],
@@ -64,6 +72,8 @@ export type CellName = keyof typeof CELL;
 /** UV rectangle [u0, v0, u1, v1] of a cell, inset a hair so mip levels do not bleed. */
 export function cellUV(name: CellName): [number, number, number, number] {
   const [c, r] = CELL[name];
+  // a cell of one colour is read at its middle: the edge of a thin post must never reach the cell beside it
+  if (look.on && (name === 'solid' || name === 'lamp')) { const u = (c + 0.5) / COLS, v = 1 - (r + 0.5) / ROWS; return [u, v, u, v]; }
   const pad = 2.5;
   return [(c * CELL_PX + pad) / W, 1 - ((r + 1) * CELL_PX - pad) / H, ((c + 1) * CELL_PX - pad) / W, 1 - (r * CELL_PX + pad) / H];
 }
@@ -72,6 +82,8 @@ const WALL = '#e9e5db';
 const GLASS = '#3d566d';
 const GLASS_HI = '#6f8fa8';
 const LIT = ['#ffd58a', '#ffe7b0', '#ffc46b', '#fff0c8', '#b7dcff'];
+/** The rainy city's: warmer and lower, so that they glow instead of burning out. */
+const LIT_NIGHT = ['#f2b866', '#e89f48', '#ffc878', '#d98f42', '#f0b060', '#8fb4cc'];
 
 
 function makeAtlas(): { map: CanvasTexture; emissive: CanvasTexture } {
@@ -92,10 +104,10 @@ function makeAtlas(): { map: CanvasTexture; emissive: CanvasTexture } {
     c.fillStyle = color; c.fillRect(x, y, CELL_PX, CELL_PX);
   };
   /** One window pane: glass with a lighter top edge; lit panes glow in the emissive map. */
-  const pane = (x: number, y: number, w: number, h: number, lit: boolean): void => {
+  const pane = (x: number, y: number, w: number, h: number, lit: boolean, goods?: Shop): void => {
     c.fillStyle = GLASS; c.fillRect(x, y, w, h);
     c.fillStyle = GLASS_HI; c.fillRect(x, y, w, Math.max(2, h * 0.18));
-    if (lit) { e.fillStyle = LIT[Math.floor(rand() * LIT.length)]; e.fillRect(x, y, w, h); }
+    if (lit) { const L = look.on ? LIT_NIGHT : LIT; e.fillStyle = L[Math.floor(rand() * L.length)]; e.fillRect(x, y, w, h); if (look.on && !goods) homeWindow(e, x, y, w, h, rand); if (goods && look.on) shopWindow(e, x, y, w, h, rand, goods); }
   };
   const frame = (x: number, y: number, w: number, h: number): void => {
     c.strokeStyle = '#b8b2a4'; c.lineWidth = 3; c.strokeRect(x - 1.5, y - 1.5, w + 3, h + 3);
@@ -143,7 +155,7 @@ function makeAtlas(): { map: CanvasTexture; emissive: CanvasTexture } {
     // awning: alternating stripes over a deep glass window
     for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? '#ffffff' : '#c96a4f'; c.fillRect(x + i * 16, y + 8, 16, 26); }
     c.fillStyle = 'rgba(0,0,0,0.25)'; c.fillRect(x, y + 34, CELL_PX, 5);
-    pane(x + 8, y + 46, 76, 72, rand() < lit); frame(x + 8, y + 46, 76, 72);
+    pane(x + 8, y + 46, 76, 72, look.on || rand() < lit, SHOP_OF[name]); frame(x + 8, y + 46, 76, 72);
     c.fillStyle = '#6c4b34'; c.fillRect(x + 94, y + 46, 26, 82);
     pane(x + 98, y + 52, 18, 40, rand() < lit);
     // a card in the door and one in the window: words a learner meets on every street
@@ -162,7 +174,8 @@ function makeAtlas(): { map: CanvasTexture; emissive: CanvasTexture } {
     fill('shopC', WALL);
     c.fillStyle = '#2f4f45'; c.fillRect(x, y + 8, CELL_PX, 120);
     c.fillStyle = '#3d6457'; c.fillRect(x + 3, y + 11, CELL_PX - 6, 22);
-    for (let q = 0; q < 3; q++) for (let r = 0; r < 2; r++) pane(x + 8 + q * 26, y + 42 + r * 32, 24, 30, rand() < lit);
+    for (let q = 0; q < 3; q++) for (let r = 0; r < 2; r++) pane(x + 8 + q * 26, y + 42 + r * 32, 24, 30, look.on || rand() < lit, look.on ? undefined : 'cafe');
+    if (look.on) { shopWindow(e, x + 8, y + 42, 76, 62, rand, 'cafe'); e.fillStyle = '#000'; for (let q = 1; q < 3; q++) e.fillRect(x + 6 + q * 26, y + 42, 2, 62); e.fillRect(x + 8, y + 72, 76, 2); }
     c.fillStyle = '#27423a'; c.fillRect(x + 8, y + 108, 76, 16);
     c.fillStyle = '#6b2f2a'; c.fillRect(x + 92, y + 40, 28, 88);
     pane(x + 97, y + 46, 18, 44, rand() < lit);
@@ -173,7 +186,7 @@ function makeAtlas(): { map: CanvasTexture; emissive: CanvasTexture } {
     const [x, y] = cellAt('shopD');
     fill('shopD', '#cfcac0');
     c.fillStyle = '#2b2f36'; c.fillRect(x, y + 10, CELL_PX, 22); c.fillRect(x, y + 122, CELL_PX, 6);
-    pane(x + 4, y + 36, 58, 86, rand() < lit); pane(x + 66, y + 36, 27, 86, true); pane(x + 97, y + 36, 27, 86, true);
+    pane(x + 4, y + 36, 58, 86, look.on || rand() < lit, 'service'); pane(x + 66, y + 36, 27, 86, true); pane(x + 97, y + 36, 27, 86, true);
     c.fillStyle = '#2b2f36'; c.fillRect(x + 62, y + 32, 4, 90); c.fillRect(x + 93, y + 32, 4, 90);
     c.fillStyle = '#c9ced4'; c.fillRect(x + 89, y + 76, 2, 18); c.fillRect(x + 99, y + 76, 2, 18);
     card(x + 70, y + 58, 19, 10, 'PUSH', '#2b2f36', '#ffffff');
@@ -245,6 +258,13 @@ function makeAtlas(): { map: CanvasTexture; emissive: CanvasTexture } {
     const [x, y] = cellAt('plate');
     fill('plate', '#111214'); c.strokeStyle = '#ffd21a'; c.lineWidth = 14; c.strokeRect(x + 8, y + 8, CELL_PX - 16, CELL_PX - 16);
   }
+  if (look.on) { // a balcony: bars, a rail, somebody's plants
+    const [x, y] = cellAt('railing');
+    fill('railing', '#2c3a4a'); c.fillStyle = '#46586b'; c.fillRect(x, y + 14, CELL_PX, 40);
+    c.fillStyle = '#8b98a6'; for (let i = 0; i < 16; i++) c.fillRect(x + i * 8 + 2, y, 3, CELL_PX);
+    c.fillStyle = '#b9c4cf'; c.fillRect(x, y, CELL_PX, 12); c.fillRect(x, y + 116, CELL_PX, 12);
+    for (let i = 0; i < 5; i++) { c.fillStyle = i % 2 ? '#4f8a4a' : '#6aa050'; c.beginPath(); c.arc(x + 20 + i * 22, y + 98, 10 + rand() * 5, 0, 7); c.fill(); }
+  }
   { // striped canopy
     const [x, y] = cellAt('stripes');
     for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? '#ffffff' : '#d8d2c4'; c.fillRect(x + i * 16, y, 16, CELL_PX); }
@@ -271,6 +291,7 @@ function makeAtlas(): { map: CanvasTexture; emissive: CanvasTexture } {
   const emissive = new CanvasTexture(ev);
   emissive.colorSpace = SRGBColorSpace;
   emissive.anisotropy = 4;
+  portraits.lit = ev;
   return { map, emissive };
 }
 
@@ -398,14 +419,16 @@ export function cityMaterial(): MeshStandardMaterial {
             float shop; vec3 room = txRoom(shop);
             float night = clamp(emissive.r, 0.0, 1.0);
             // by day the rooms are dimmer than the street; by night only the lit ones show
+            ${look.on ? 'k *= 1.0 - shop * night; // (by night a shop shows what was painted for its trade)' : ''}
             totalEmissiveRadiance = mix(totalEmissiveRadiance, totalEmissiveRadiance * (0.25 + room * 1.7) + room * (1.0 - night) * mix(0.15, 0.24, shop), k);
           }
         }`);
     }
     injectSurface(shader, 'dwCityLayer', '0.85');
     if (detail > 0) shader.fragmentShader = shader.fragmentShader.replace('\nvoid main() {', ROOMS + '\nvoid main() {');
+    if (look.on) nightWalls(shader);
   };
-  material.customProgramCacheKey = () => 'taxi-city-pbr' + (detail > 0 ? '-rooms' : '');
+  material.customProgramCacheKey = () => 'taxi-city-pbr' + (detail > 0 ? '-rooms' : '') + (look.on ? '-lk' : '');
   registerGlow('window', material);
   return material;
 }
@@ -455,8 +478,9 @@ export function groundMaterial(): MeshStandardMaterial {
             roughnessFactor = clamp( roughnessFactor - 0.16 * road * smoothstep( 0.62, 0.85, big ), 0.05, 1.0 );
           }`);
     }
+    if (look.on) wetStreet(shader, detail);
   };
-  m.customProgramCacheKey = () => 'taxi-ground' + (detail > 0 ? '-worn' : '');
+  m.customProgramCacheKey = () => 'taxi-ground' + (detail > 0 ? '-worn' : '') + (look.on ? '-wet' : '');
   ground = m;
   return m;
 }

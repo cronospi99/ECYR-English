@@ -1,3 +1,4 @@
+import { installLook } from "./look";
 import "../styles.css";
 
 import { Engine } from "../core/engine";
@@ -65,6 +66,7 @@ async function boot(): Promise<void> {
   engine.canvas.addEventListener("webglcontextrestored", () => { engine.start(); }, false);
   // the street traffic lives on its own layer (kept out of the reflection probe)
   engine.camera.layers.enable(TRAFFIC_LAYER);
+  installLook();
   const environment = createEnvironment(engine.scene, engine.renderer);
   environment.setShadowQuality(QUALITY[quality].shadowMap, QUALITY[quality].shadowRadius);
   environment.setReflections(QUALITY[quality].reflections);

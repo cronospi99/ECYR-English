@@ -88,13 +88,17 @@ export class Mesher {
   layered = false;
   layer = 0;
 
+  /** Taxi look: how alive the windows of the next wall are, carried by the length of its normals (look/street.ts). */
+  lit = 1;
+
   get empty(): boolean { return this.p.length === 0; }
   /** Vertices so far (to remember where a piece starts and ends). */
   get vertexCount(): number { return this.p.length / 3; }
 
   private vert(v: V3, nx: number, ny: number, nz: number, u: number, w: number, col: RGB): void {
+    const k = this.lit;
     this.p.push(v[0], v[1], v[2]);
-    this.n.push(nx, ny, nz);
+    this.n.push(nx * k, ny * k, nz * k);
     this.u.push(u, w);
     this.c.push(col[0], col[1], col[2]);
     if (this.layered) this.l.push(this.layer);
@@ -158,7 +162,7 @@ export class Mesher {
    * A vertical face run from `y0` to `y1`, split into `bays` quads (each carrying the
    * whole cell from `uvFor(i)`). Face names are the direction the wall looks.
    */
-  wall(face: '+z' | '-z' | '+x' | '-x', x0: number, x1: number, z0: number, z1: number, y0: number, y1: number, bays: number, uvFor: (i: number) => UV, col: RGB): void {
+  wall(face: '+z' | '-z' | '+x' | '-x', x0: number, x1: number, z0: number, z1: number, y0: number, y1: number, bays: number, uvFor: (i: number) => UV, col: RGB, litFor?: (i: number) => number): void {
     let ax: number, az: number, bx: number, bz: number;
     switch (face) {
       case '+z': ax = x0; az = z1; bx = x1; bz = z1; break;
@@ -167,10 +171,12 @@ export class Mesher {
       default: ax = x0; az = z0; bx = x0; bz = z1; break;
     }
     for (let i = 0; i < bays; i++) {
+      if (litFor) this.lit = litFor(i);
       const s0 = i / bays, s1 = (i + 1) / bays;
       const lx0 = ax + (bx - ax) * s0, lz0 = az + (bz - az) * s0, lx1 = ax + (bx - ax) * s1, lz1 = az + (bz - az) * s1;
       this.quad([lx0, y0, lz0], [lx1, y0, lz1], [lx1, y1, lz1], [lx0, y1, lz0], uvFor(i), col);
     }
+    this.lit = 1;
   }
 
   /** A solid box in one cell, vertex-coloured (props, steel, trunks). */
