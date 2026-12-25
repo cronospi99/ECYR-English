@@ -107,6 +107,8 @@ export class WearStage {
   private dragging: { id: number; x: number; t: number } | null = null;
   private nextLook = 9;
   private visible = true;
+  /** En espera: no dibuja (la pantalla de carga lo tapa y el procesador hace falta para las tarjetas). */
+  held = false;
   /** Fotogramas dibujados (pruebas). */
   frames = 0;
   onLost: (() => void) | null = null;
@@ -510,7 +512,7 @@ export class WearStage {
 
   // ───────────────────────────── bucle ─────────────────────────────
   private tick = () => {
-    if (this.disposed || !this.visible) return;
+    if (this.disposed || !this.visible || this.held) return;
     this.clock.update();
     const dt = this.frozen ? 0 : Math.min(0.05, this.clock.getDelta());
     const p = this.current;

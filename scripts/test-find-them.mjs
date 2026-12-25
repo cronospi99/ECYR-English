@@ -169,6 +169,9 @@ async function taps(p) {
     const r = await p.evaluate((map) => {
       const s = window.__ecyrRocketbox.scene, cv = s.renderer.domElement, V3 = s.camera.position.constructor, R = cv.getBoundingClientRect();
       s.onTap = null; s.renderer.setAnimationLoop(null);
+      // tallas creíbles: ninguna persona se ensancha o adelgaza más de lo que pide su apariencia (llegaban a ×2,7)
+      s.setMap(map, 78, { looks: true });
+      const widths = s.agents.map((x) => x.c.widthScale), wide = [Math.min(...widths), Math.max(...widths)];
       s.setMap(map, 77, { looks: false });
       const draw = s.renderer.render; s.renderer.render = () => {};
       // un paso de la escena sin dibujar, con los huesos al día (es lo que mira la selección)
@@ -184,7 +187,7 @@ async function taps(p) {
       };
       // la misma regla de la página: "no" solo si el dedo no tapa a la persona buscada o se ve clarísimo que es otra
       const says = (t, a) => (t && (t.hit === a || (t.near.includes(a) && !t.exact)) ? 'yes' : t?.near.includes(a) && t.small ? 'closer' : 'no');
-      const out = { people: s.agents.length, tried: 0, centerNo: 0, slipped: 0, slipNo: 0, closer: 0, unreachable: [] };
+      const out = { people: s.agents.length, tried: 0, centerNo: 0, slipped: 0, slipNo: 0, closer: 0, unreachable: [], wide };
       s.overview(); for (let i = 0; i < 3; i++) step();
       for (const a of s.agents) for (const [x, y] of spots(a)) {
         const t = s.pick(x, y, 14);
@@ -205,6 +208,7 @@ async function taps(p) {
     }, map);
     ok(r.tried > r.people * 2 && r.centerNo === 0, `${map}: ${r.tried} toques en el centro de ${r.people} personas, ${r.centerNo} respuestas "No"`);
     ok(r.slipNo === 0, `${map}: ${r.slipped} toques con el dedo 6 px al lado, ${r.slipNo} "No" (${r.closer} piden mirar de cerca)`);
+    ok(r.wide[0] > 0.7 && r.wide[1] < 1.4, `${map}: tallas creíbles (ancho ×${r.wide.map((w) => w.toFixed(2)).join(' a ×')})`);
     ok(r.unreachable.length === 0, `${map}: con la pista, todas las personas se ven y se tocan${r.unreachable.length ? ` → ${r.unreachable.join(', ')}` : ''}`);
   }
 }
@@ -229,7 +233,8 @@ const where = (p, idx) => p.evaluate((idx) => {
 async function tapOn(p, idx, times = 1) {
   if (!(await p.evaluate((i) => window.__ecyrRocketbox.scene.agents[i].moving, idx))) {
     const pt = await where(p, idx);
-    for (let n = 0; pt && n < times; n++) await p.touchscreen.tap(pt.x, pt.y);
+    // los toques salen seguidos, sin esperar a que la página atienda el primero
+    if (pt) await Promise.all(Array.from({ length: times }, () => p.touchscreen.tap(pt.x, pt.y)));
     return !!pt;
   }
   return p.evaluate(({ idx, times }) => {
@@ -246,7 +251,8 @@ async function tapOn(p, idx, times = 1) {
 }
 
 async function play(p) {
-  for (const [mode, map] of [['do', 'fair'], ['look', 'livingRoom']]) {
+  // --plays=all: los lugares de --maps en los dos modos
+  for (const [mode, map] of arg('plays', '') === 'all' ? MAPS.flatMap((m) => [['do', m], ['look', m]]) : [['do', 'fair'], ['look', 'livingRoom']]) {
     await start(p, map, mode); await sleep(800);
     const kind = () => p.getAttribute('[data-testid=rb-msg]', 'data-kind', { timeout: 400 }).catch(() => null);
     let expect = 0, solved = 0;
@@ -272,7 +278,10 @@ async function play(p) {
         if (r === 'yes') { solved++; if (!missed) expect++; await tapOn(p, q.target); break; }
         await sleep(1300);
       }
-      if (k < 3) await p.waitForFunction((t) => window.__ecyrRocketbox.current()?.target !== t && !document.querySelector('[data-testid=rb-msg]'), q.target, { timeout: 15000 });
+      if (k < 3) await p.waitForFunction((t) => window.__ecyrRocketbox.current()?.target !== t && !document.querySelector('[data-testid=rb-msg]'), q.target, { timeout: 15000 }).catch(async () => {
+        const at = await p.evaluate((i) => { const s = window.__ecyrRocketbox.scene, a = s.agents[i], c = s.cam; return JSON.stringify({ accion: a.action, camina: a.moving, x: a.x, z: a.z, cam: c, msg: document.querySelector('[data-testid=rb-msg]')?.textContent }); }, q.target);
+        throw new Error(`${mode}/${map}, pregunta ${k + 1} (${q.en}): resueltas ${solved}, no avanza ${at}`);
+      });
     }
     await p.waitForSelector('[data-testid=rb-between]', { timeout: 15000 });
     const score = Number((await p.textContent('[data-testid=rb-score]')).replace(/\D/g, ''));

@@ -23,15 +23,20 @@ async function playRound(page: Page, info: TestInfo, mode: 'do' | 'look', place:
   await info.attach(`${place}-round`, { body: await page.screenshot(), contentType: 'image/png' });
   // acercarse a la persona de la pista y tocarla (camina: se prueba unas cuantas veces)
   const first = await page.getByTestId('rb-prompt').getAttribute('data-target');
-  const yes = page.locator('[data-testid=rb-msg][data-kind=yes]');
-  for (let i = 0; i < 8 && !(await yes.count()); i++) {
+  // el aviso se anota en cuanto sale: dura 2,4 s y con el dibujo por software se iba antes de mirarlo
+  await page.evaluate(() => {
+    const w = window as unknown as { __yes?: string };
+    new MutationObserver(() => { w.__yes ??= document.querySelector('[data-testid=rb-msg][data-kind=yes]')?.textContent ?? undefined; }).observe(document.body, { childList: true, subtree: true });
+  });
+  const yes = () => page.evaluate(() => (window as unknown as { __yes?: string }).__yes ?? '');
+  for (let i = 0; i < 8 && !(await yes()); i++) {
     await page.evaluate(`${W}.scene.focus(${W}.scene.agents[${Number(first)}])`);
     await page.waitForTimeout(1500);
     const pt = (await page.evaluate(`${W}.scene.screenPoint(${Number(first)})`)) as { x: number; y: number } | null;
     if (pt) await page.mouse.click(pt.x, pt.y);
     await page.waitForTimeout(400);
   }
-  await expect(yes).toHaveText(/^Yes! That's/);
+  await expect.poll(yes).toMatch(/^Yes! That's/);
   await info.attach(`${place}-yes`, { body: await page.screenshot(), contentType: 'image/png' });
   await expect(page.getByTestId('rb-score')).toContainText('1');
   await expect(page.getByTestId('rb-prompt')).not.toHaveAttribute('data-target', first!, { timeout: 20_000 });

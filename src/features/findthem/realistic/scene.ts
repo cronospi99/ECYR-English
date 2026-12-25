@@ -132,7 +132,7 @@ export class FindWorld {
   private disposedFlag = false;
   // cámara orbital: x/z = punto mirado en el suelo, d = distancia, yaw = giro alrededor del punto,
   // pitch = inclinación (alta = vista aérea, baja = casi a la altura de la gente). g* = metas suavizadas.
-  private cam = { x: 0, z: 0, d: 20, gx: 0, gz: 0, gd: 20, yaw: 0, gyaw: 0, pitch: PITCH_DEF, gpitch: PITCH_DEF, maxD: 20 };
+  private cam = { x: 0, z: 0, d: 20, gx: 0, gz: 0, gd: 20, yaw: 0, gyaw: 0, pitch: PITCH_DEF, gpitch: PITCH_DEF, maxD: 20, homeD: 20 };
   private pointers = new Map<number, { x: number; y: number; sx: number; sy: number }>();
   private inset = 0;
   private dragged = false;
@@ -148,7 +148,7 @@ export class FindWorld {
   onView: ((yawDeg: number, pitchDeg: number) => void) | null = null;
   private lastView = '';
   /** Toque sin arrastrar sobre alguien: la página decide qué hacer. */
-  onTap: ((tap: Tap, x: number, y: number) => void) | null = null;
+  onTap: ((tap: Tap, x: number, y: number, at: number) => void) | null = null;
   /** El navegador quitó la GPU (celular en segundo plano, controlador reiniciado): hay que montar la escena otra vez. */
   onLost: (() => void) | null = null;
   lost = false;
@@ -354,13 +354,20 @@ export class FindWorld {
   get agents(): Agent[] { return this.crowd?.agents ?? []; }
 
   // ───────────────────────────── cámara ─────────────────────────────
-  private overviewDistance(): number {
+  /**
+   * `maxD`: la distancia desde la que cabe el lugar entero («Ver todo»). `homeD`: desde donde se empieza. En celular
+   * vertical, para que quepa todo a lo ancho, la gente quedaba diminuta entre mucho pasto: se empieza a medio camino
+   * entre caber a lo ancho y llenar el alto. En horizontal las dos son la misma.
+   */
+  private fitView() {
     const R = this.map ? this.map.view.radius : 14;
     const vf = (this.camera.fov * Math.PI) / 180;
     const hf = 2 * Math.atan(Math.tan(vf / 2) * this.camera.aspect);
     // alto libre: el boleto con la frase tapa la franja de arriba
     const H = this.host?.clientHeight || 600, free = H / (H - this.inset);
-    return Math.max(R / Math.tan(hf / 2), ((R * 0.8) / Math.tan(vf / 2)) * free) * 1.02;
+    const wide = (R / Math.tan(hf / 2)) * 1.02, tall = ((R * 0.8) / Math.tan(vf / 2)) * free * 1.02;
+    this.cam.maxD = Math.max(wide, tall);
+    this.cam.homeD = wide > tall ? Math.sqrt(wide * tall) : tall;
   }
 
   /** Franja de arriba (px) que tapa el boleto: la escena se centra en lo que queda libre debajo. */
@@ -373,11 +380,11 @@ export class FindWorld {
 
   resetCamera() {
     const c = this.map?.view.center ?? [0, 0];
-    this.cam.maxD = this.overviewDistance();
+    this.fitView();
     this.clearAir();
     this.cam.gx = this.cam.x = c[0];
     this.cam.gz = this.cam.z = c[1] + 1.2;
-    this.cam.gd = this.cam.d = this.cam.maxD;
+    this.cam.gd = this.cam.d = this.cam.homeD;
     this.cam.gyaw = this.cam.yaw = 0;
     this.cam.gpitch = this.cam.pitch = PITCH_DEF;
     this.applyCamera();
@@ -551,7 +558,7 @@ export class FindWorld {
     if (!p || this.pointers.size > 0) return;
     if (!this.dragged && this.downButton === 0 && e.type === 'pointerup') {
       const tap = this.downTap ?? this.pick(e.clientX, e.clientY, slackOf(e));
-      if (tap) this.onTap?.(tap, e.clientX, e.clientY);
+      if (tap) this.onTap?.(tap, e.clientX, e.clientY, e.timeStamp);
     }
     this.downTap = null;
     this.orbitDrag = false;
@@ -729,10 +736,10 @@ export class FindWorld {
     // corre el centro de la imagen media franja hacia abajo (vale igual para la pista y para acercarse)
     if (this.inset) this.camera.setViewOffset(w, h, 0, -this.inset / 2, w, h); else this.camera.clearViewOffset();
     this.camera.updateProjectionMatrix();
-    const atOverview = Math.abs(this.cam.gd - this.cam.maxD) < 0.01;
-    this.cam.maxD = this.overviewDistance();
+    const atOverview = Math.abs(this.cam.gd - this.cam.maxD) < 0.01, atHome = Math.abs(this.cam.gd - this.cam.homeD) < 0.01;
+    this.fitView();
     this.clearAir();
-    if (atOverview) this.cam.gd = this.cam.maxD;
+    if (atHome) this.cam.gd = this.cam.homeD; else if (atOverview) this.cam.gd = this.cam.maxD;
     this.clampCamera();
   }
 

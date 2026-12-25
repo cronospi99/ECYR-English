@@ -267,41 +267,57 @@ export function renderGarmentIcon(body: BodyIndex, g: Garment, o: { size?: numbe
 // ───────────────────────────── navegador: caché y cola ─────────────────────────────
 
 const cache = new Map<string, string>();
-const waiting = new Map<string, Promise<string>>();
-let chain: Promise<unknown> = Promise.resolve();
+interface Job { key: string; /** 0 = se está viendo; 1 = adelantado para el paso siguiente */ prio: number; run: () => Promise<string>; res: (u: string) => void; rej: (e: unknown) => void; done: Promise<string> }
+const queue = new Map<string, Job>();
+let working = false;
 
 export function peekIcon(key: string): string | undefined { return cache.get(key); }
+/** Olvida lo que quedaba por dibujar (al salir del juego). Lo ya hecho se conserva. */
+export function dropIcons() { for (const j of queue.values()) j.rej(new Error('sin terminar')); queue.clear(); }
+
+/** Deja respirar a la página (y al personaje, que se mueve) entre un pedazo de trabajo y el siguiente. */
+const breathe = () => new Promise<void>((r) => { setTimeout(r, 0); });
+
+async function work() {
+  if (working) return;
+  working = true;
+  while (queue.size) {
+    let job: Job | undefined;
+    for (const j of queue.values()) if (!job || j.prio < job.prio) job = j;
+    queue.delete(job!.key);
+    try { const url = await job!.run(); cache.set(job!.key, url); job!.res(url); } catch (e) { job!.rej(e); }
+    await breathe();
+  }
+  working = false;
+}
 
 /**
- * Icono (URL de imagen) de una prenda, hecho de uno en uno sin trabar la página. `make` arma la prenda solo
- * cuando le toca (la geometría también cuesta).
+ * Icono (URL de imagen) de una prenda, hecho de uno en uno sin trabar la página: primero lo que se está viendo y
+ * luego lo adelantado (`later`). `make` arma la prenda solo cuando le toca (la geometría también cuesta).
  */
-export function requestIcon(key: string, body: BodyIndex, make: () => Garment | null, o: { side?: Side; size?: number; yaw?: number; pitch?: number } = {}): Promise<string> {
+export function requestIcon(key: string, body: BodyIndex, make: () => Garment | null, o: { side?: Side; size?: number; yaw?: number; pitch?: number; later?: boolean } = {}): Promise<string> {
   const hit = cache.get(key);
   if (hit) return Promise.resolve(hit);
-  const w = waiting.get(key);
-  if (w) return w;
-  const job = chain.then(() => new Promise<string>((res, rej) => {
-    setTimeout(() => {
-      try {
-        const g = make();
-        if (!g) { rej(new Error(`sin prenda para ${key}`)); return; }
-        const dpr = typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 2) : 1;
-        const img = renderGarmentIcon(body, g, { size: Math.round((o.size ?? 150) * dpr), side: o.side, yaw: o.yaw, pitch: o.pitch, ss: dpr > 1.5 ? 2 : 3 });
-        const cv = document.createElement('canvas');
-        cv.width = img.width; cv.height = img.height;
-        cv.getContext('2d')!.putImageData(new ImageData(img.data as Uint8ClampedArray<ArrayBuffer>, img.width, img.height), 0, 0);
-        cv.toBlob((b) => {
-          if (!b) { rej(new Error('sin imagen')); return; }
-          const url = URL.createObjectURL(b);
-          cache.set(key, url);
-          res(url);
-        }, 'image/png');
-      } catch (e) { rej(e); }
-    }, 0);
-  }));
-  chain = job.catch(() => {});
-  waiting.set(key, job);
-  job.finally(() => waiting.delete(key)).catch(() => {});
-  return job;
+  const prio = o.later ? 1 : 0;
+  const w = queue.get(key);
+  if (w) { w.prio = Math.min(w.prio, prio); return w.done; }
+  const run = async () => {
+    const ready = cache.get(key);
+    if (ready) return ready;
+    const g = make();
+    if (!g) throw new Error(`sin prenda para ${key}`);
+    await breathe();
+    const dpr = typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 2) : 1;
+    const img = renderGarmentIcon(body, g, { size: Math.round((o.size ?? 150) * dpr), side: o.side, yaw: o.yaw, pitch: o.pitch, ss: dpr > 1.5 ? 2 : 3 });
+    const cv = document.createElement('canvas');
+    cv.width = img.width; cv.height = img.height;
+    cv.getContext('2d')!.putImageData(new ImageData(img.data as Uint8ClampedArray<ArrayBuffer>, img.width, img.height), 0, 0);
+    return new Promise<string>((res, rej) => cv.toBlob((b) => (b ? res(URL.createObjectURL(b)) : rej(new Error('sin imagen'))), 'image/png'));
+  };
+  let res!: Job['res'], rej!: Job['rej'];
+  const done = new Promise<string>((a, b) => { res = a; rej = b; });
+  done.catch(() => {}); // lo adelantado que se descarta no es un error
+  queue.set(key, { key, prio, run, res, rej, done });
+  void work();
+  return done;
 }

@@ -28,6 +28,27 @@ function findMesh(root: T.Object3D, part: 'body' | 'hair', lod: 0 | 1): T.Skinne
   return out;
 }
 
+/**
+ * Medio ancho más medio fondo (m) del tronco a una altura: el corte de verdad de la malla con ese plano. Mirar solo
+ * los vértices cercanos fallaba en las ropas con triángulos largos (batas, trajes, chaquetas): a esa altura casi no
+ * hay vértices, la cintura salía de la mitad o de cero, y a esa persona se la ensanchaba hasta 2,7 veces.
+ */
+function girth(b: BodyIndex, y: number): number | null {
+  let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+  const { pos, index, armS } = b;
+  for (let t = 0; t < index.length; t += 3) {
+    const v = [index[t]!, index[t + 1]!, index[t + 2]!] as const;
+    if (v.some((i) => armS[i]! > -0.5)) continue;
+    for (let e = 0; e < 3; e++) {
+      const p = v[e]! * 3, q = v[(e + 1) % 3]! * 3, py = pos[p + 1]!, qy = pos[q + 1]!;
+      if (py > y === qy > y) continue;
+      const k = (y - py) / (qy - py), x = pos[p]! + (pos[q]! - pos[p]!) * k, z = pos[p + 2]! + (pos[q + 2]! - pos[p + 2]!) * k;
+      minX = Math.min(minX, x); maxX = Math.max(maxX, x); minZ = Math.min(minZ, z); maxZ = Math.max(maxZ, z);
+    }
+  }
+  return maxX > minX ? (maxX - minX + maxZ - minZ) / 2 : null;
+}
+
 export class LookWear {
   private bodies = new Map<string, Body | null>();
   private mats = new Map<string, FabricMaterial>();
@@ -77,8 +98,8 @@ export class LookWear {
     if (!b) return null;
     const m = b.index.marks;
     if (!(m.height > 0.5)) return null;
-    const w = section(b.index, m.waistY, 0.03, false);
-    return { height: m.height, width: (w.rx + w.rz) / m.height };
+    const w = girth(b.index, m.waistY);
+    return w === null ? null : { height: m.height, width: w / m.height };
   }
 
   /** Mediana de altura y ancho de los adultos de un género (todos los del catálogo, oficios incluidos). */

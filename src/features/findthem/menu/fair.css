@@ -66,9 +66,9 @@
 .fw-bulbs{animation:fw-tw 1.4s steps(2,jump-none) infinite alternate}.fw-bulbs.b1{animation-delay:-1.4s}
 @keyframes fw-tw{from{opacity:1}to{opacity:.32}}
 .fw-hub{position:absolute;left:calc(var(--R)*-.15);top:calc(var(--R)*.85);width:calc(var(--R)*.3);height:calc(var(--R)*.3)}
-.fw-cabs{position:absolute;left:0;top:var(--R)}
+.fw-cabs{position:absolute;left:calc(var(--R)*-1);top:0;width:calc(var(--R)*2);height:calc(var(--R)*2)}
 /* brazo que gira con la rueda; la cabina gira al revés con la misma curva, y cuelga derecha */
-.fw-arm{position:absolute;left:0;top:0;width:0;height:0;transform:rotate(calc(var(--rot) + var(--a)));transition:transform .8s cubic-bezier(.45,.05,.2,1)}
+.fw-arm{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(calc(var(--rot) + var(--a)));transition:transform .8s cubic-bezier(.45,.05,.2,1)}
 .fw-arm.on{z-index:2}
 .fc{position:absolute;left:calc(var(--w)/-2);top:calc(var(--R) - 7px);width:var(--w);height:var(--h);padding:0;border:0;background:none;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;transform-origin:50% 7px;transform:rotate(calc((var(--rot) + var(--a))*-1));transition:transform .8s cubic-bezier(.45,.05,.2,1);border-radius:12px}
 .fc-top{flex:none;display:block;width:112%;height:19%;margin:0 -6% -3px;overflow:visible;position:relative;z-index:1}

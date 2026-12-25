@@ -241,7 +241,7 @@ export default function Play({ first, mode, onExit }: { first: MapId; mode: Clue
   }, []);
 
   const lastMiss = useRef({ idx: -1, at: 0 });
-  const onTap = useCallback((tap: Tap) => {
+  const onTap = useCallback((tap: Tap, _x?: number, _y?: number, at = performance.now()) => {
     const w = worldRef.current;
     const { q: now, status: st, misses: n, hinted: helped } = live.current;
     const target = now && w?.agents[now.target];
@@ -269,8 +269,8 @@ export default function Play({ first, mode, onExit }: { first: MapId; mode: Clue
       say(text);
       return;
     }
-    // doble toque sobre la misma persona: un solo fallo
-    const at = performance.now();
+    // doble toque sobre la misma persona: un solo fallo (`at` = cuándo se tocó, no cuándo se atiende: un celular
+    // trabado puede tardar en atender el segundo)
     if (lastMiss.current.idx === tap.hit.idx && at - lastMiss.current.at < 900) return;
     lastMiss.current = { idx: tap.hit.idx, at };
     w.surprise(tap.hit);

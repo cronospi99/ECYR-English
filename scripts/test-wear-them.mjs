@@ -304,7 +304,7 @@ async function tour(browser) {
   const memRound = async () => {
     for (const season of ['winter', 'spring', 'summer', 'autumn']) for (const who of ['woman', 'man']) for (const seed of [1, 2, 3]) {
       const o = await page.evaluate(({ season, who, seed }) => window.__wear.makeOutfit(season, who, seed).steps.map((s) => s.after), { season, who, seed });
-      for (const t of o) { await page.evaluate(({ who, t }) => window.__wearStage.dress(who, t), { who, t }); await frames(page, 1); }
+      for (const t of o) { await page.evaluate(({ who, t }) => { window.__wearStage.dress(who, t); window.__wearStage.tick(); }, { who, t }); await frames(page, 1); } // se dibuja sí o sí: lo que no se dibuja no cuenta en la vuelta 1
     }
     return page.evaluate(() => ({ ...window.__wearStage.renderer.info.memory }));
   };

@@ -10,8 +10,8 @@ import { can3D } from '../device';
 import { Trouble } from '../menu/Trouble';
 import type { Traits } from './traits';
 import { Backdrop } from './Backdrop';
-import { iconView, peekIcon, requestIcon, slotForLayer } from './real/icons';
-import { outfit as dress3d } from './real/outfit3d';
+import { dropIcons, iconView, peekIcon, requestIcon, slotForLayer } from './real/icons';
+import { FABRIC_HEX, outfit as dress3d } from './real/outfit3d';
 import { RealHero, focusFor } from './real/RealHero';
 import type { WearStage } from './real/stage';
 import {
@@ -31,32 +31,45 @@ const POINTS = [100, 60, 30];
 /** Mientras el personaje vuelve (se perdió la GPU): su silueta. */
 const HeroWait = () => <div className="wt-wait" aria-hidden />;
 
-/**
- * Icono de la tarjeta: la misma prenda 3D que se pone el personaje Rocketbox (mismo cuerpo, misma tela y
- * color), sola y con luz de estudio. Mientras el cuerpo no ha llegado, un marcador suave.
- */
+/** Icono de una tarjeta: la misma prenda 3D que se pone el personaje (mismo cuerpo, misma tela y color), sola y con luz de estudio. */
+function iconFor(stage: WearStage, who: Outfit['who'], c: Choice, later = false): { key: string; ready: string | undefined; make: () => Promise<string> } | null {
+  const body = stage.bodyOf(who);
+  if (!body) return null;
+  const key = `${body.id}:${c.item.key}:${c.color ?? ''}`, slot = slotForLayer(c.item.layer);
+  return {
+    key, ready: peekIcon(key),
+    make: () => requestIcon(key, body, () => dress3d(body, iconTraits(c.item, c.color, who), { layered: false }).find((g) => g.slot === slot) ?? null, { ...iconView(c.item.key, c.item.slot, c.item.layer), later }),
+  };
+}
+
+/** Mientras el icono se dibuja: la foto de la prenda en gris y una muestra de su color de verdad. */
+function Swatch({ c }: { c: Choice }) {
+  return (
+    <span className="wt-ico-w" aria-hidden>
+      <img src={c.item.clothingId ? `/visuals/clothing/${c.item.clothingId}.webp` : `/visuals/wear/${c.item.key}.webp`} alt="" draggable={false} />
+      {c.color && <i style={{ background: `#${FABRIC_HEX[c.color].toString(16).padStart(6, '0')}` }} />}
+    </span>
+  );
+}
+
 function GarmentIcon({ c, who, stage, no3d }: { c: Choice; who: Outfit['who']; stage: WearStage | null; no3d: boolean }) {
-  const body = stage?.bodyOf(who) ?? null;
-  const key = body ? `${body.id}:${c.item.key}:${c.color ?? ''}` : '';
-  const [url, setUrl] = useState<string | undefined>(() => (key ? peekIcon(key) : undefined));
-  const [failed, setFailed] = useState(false);
+  const key = (stage && iconFor(stage, who, c)?.key) ?? '';
+  const [made, setMade] = useState<{ key: string; url?: string }>({ key: '' });
   useEffect(() => {
     let live = true;
-    setFailed(false);
-    if (!body) { setUrl(undefined); return; }
-    const hit = peekIcon(key);
-    if (hit) { setUrl(hit); return; }
-    setUrl(undefined);
-    const slot = slotForLayer(c.item.layer);
-    requestIcon(key, body, () => dress3d(body, iconTraits(c.item, c.color, who), { layered: false }).find((g) => g.slot === slot) ?? null, iconView(c.item.key, c.item.slot, c.item.layer))
-      .then((u) => live && setUrl(u))
-      .catch((e) => { console.warn('[wear] icono', c.item.key, e); if (live) setFailed(true); });
+    const icon = stage && iconFor(stage, who, c);
+    if (!icon || icon.ready) return;
+    icon.make().then((url) => live && setMade({ key: icon.key, url })).catch((e) => { if (live) { console.warn('[wear] icono', c.item.key, e); setMade({ key: icon.key }); } });
     return () => { live = false; };
-  }, [key, body, c, who]);
+  }, [key, stage, c, who]);
+  const url = key ? peekIcon(key) : undefined;
   if (url) return <img src={url} alt="" draggable={false} className="wt-ico" />;
-  if (failed || no3d) return <span className="wt-ico-t">{label(c.item, c.color)}</span>;
-  return <div className="wt-ico-w" aria-hidden />;
+  if (no3d || (key && made.key === key && !made.url)) return <span className="wt-ico-t">{label(c.item, c.color)}</span>;
+  return <Swatch c={c} />;
 }
+
+/** Tope de espera (ms) para tener dibujadas las primeras tarjetas antes de abrir el armario. */
+const OPEN_WAIT = 6000;
 
 interface Props { season: Season | 'all'; onExit: () => void }
 
@@ -97,9 +110,36 @@ export default function WearThem({ season, onExit }: Props) {
   const focus = solved && step && phase === 'play' ? focusFor(step.item.key, step.item.slot) : 'full';
 
   // al salir (botón, «atrás» o cambio de página) se callan la voz y los avances pendientes
-  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); stopSpeaking(); }, []);
-  // se lee en voz alta cuando la persona ya está en escena
-  const here = real !== null;
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); stopSpeaking(); dropIcons(); }, []);
+  // el armario se abre con las seis primeras prendas ya dibujadas; mientras tanto el personaje no gasta procesador
+  const [here, setHere] = useState(false);
+  const [drawn, setDrawn] = useState(0);
+  const first = useRef(choices);
+  useEffect(() => {
+    if (here) return;
+    if (real === false) { setHere(true); return; }
+    if (!stage) return;
+    let live = true, raf = 0;
+    stage.held = true;
+    const show = () => {
+      if (!live) return;
+      live = false;
+      stage.held = false;
+      // dos fotogramas para que la persona ya esté pintada cuando se abra
+      raf = requestAnimationFrame(() => { raf = requestAnimationFrame(() => setHere(true)); });
+    };
+    const cap = window.setTimeout(show, OPEN_WAIT);
+    void Promise.allSettled(first.current.map((c) => iconFor(stage, outfits[0]!.who, c)?.make().finally(() => { if (live) setDrawn((n) => n + 1); }))).then(show);
+    return () => { live = false; stage.held = false; window.clearTimeout(cap); cancelAnimationFrame(raf); };
+  }, [here, real, stage, outfits]);
+  // y las del paso siguiente se van dibujando mientras se piensa el de ahora
+  useEffect(() => {
+    if (!here || !stage || phase === 'end') return;
+    const more = phase === 'play' && si + 1 < outfit.steps.length, o = more ? outfit : outfits[oi + 1], k = more ? si + 1 : 0, st = o?.steps[k];
+    if (!o || !st) return;
+    for (const c of choicesFor(st, o.season, o.who, seed + (more ? oi : oi + 1) * 101 + k * 7)) { const icon = iconFor(stage, o.who, c, true); if (icon && !icon.ready) icon.make().catch(() => {}); }
+  }, [here, stage, phase, outfit, outfits, oi, si, seed]);
+  // se lee en voz alta cuando la persona ya está a la vista
   useEffect(() => { if (can && here && phase === 'play' && prompt) say(prompt); }, [can, here, prompt, phase]);
 
   const next = useCallback(() => {
@@ -216,7 +256,7 @@ export default function WearThem({ season, onExit }: Props) {
           </div>
         </div>
       )}
-      {!here && heroKey === 0 && <div className="wt-load"><LoadingScreen theme="fair" progress={pct} label={t('Opening the wardrobe…', 'Abriendo el armario…')} testId="wt-loading" /></div>}
+      {!here && <div className="wt-load"><LoadingScreen theme="fair" progress={pct * 0.7 + (drawn / 6) * 0.3} label={t('Opening the wardrobe…', 'Abriendo el armario…')} testId="wt-loading" /></div>}
     </div>
   );
 }

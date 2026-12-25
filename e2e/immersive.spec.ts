@@ -126,7 +126,8 @@ async function whereIsIt(page: Page, info: TestInfo, tag: string) {
 
 async function findThem(page: Page, info: TestInfo, tag: string) {
   const errors = await guard(page);
-  await open(page, '/games/find-them/realistic');
+  // gráficos ligeros: la misma pantalla, y el dibujo por software no tarda segundos por imagen
+  await open(page, '/games/find-them/realistic?webgl=1&lite=1&adaptive=0');
   await page.getByTestId('rb-map-park').click();
   await page.getByTestId('rb-start').click();
   await expect(page.getByTestId('rb-stage')).toBeVisible();
@@ -152,7 +153,8 @@ async function findThem(page: Page, info: TestInfo, tag: string) {
     await expect(page.getByTestId('rb-msg')).toContainText('Try again');
     await page.waitForTimeout(300);
   }
-  for (const id of ['rb-hint', 'rb-msg', 'rb-view']) await expectInView(page, id);
+  // el aviso primero: se va solo a los 6,5 s
+  for (const id of ['rb-msg', 'rb-hint', 'rb-view']) await expectInView(page, id);
   await page.getByTestId('rb-hint').click();
   await shot(page, info, `${tag}-find-them-hint`);
   await expectHealthy(page, errors);
