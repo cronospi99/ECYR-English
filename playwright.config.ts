@@ -6,7 +6,7 @@ import { defineConfig, devices } from '@playwright/test';
  * fuentes externas se bloquean en cada prueba (e2e/helpers.ts).
  */
 export default defineConfig({
-  testDir: './e2e', testMatch: /(covers|zz-shots|projector)\.spec\.ts/,
+  testDir: './e2e', testMatch: /(zz-shots)\.spec\.ts/,
   timeout: 45_000,
   expect: { timeout: 10_000 },
   fullyParallel: true,

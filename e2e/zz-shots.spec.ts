@@ -1,5 +1,6 @@
 import { test } from '@playwright/test';
 import { guard } from './helpers';
+const out = (n: string, b: Buffer) => { const t = b.toString('base64'); for (let i = 0, k = 0; i < t.length; i += 4000, k++) console.log(`@@${n}@@${k}@@${t.slice(i, i + 4000)}`); };
 const V: [string, number, number, number][] = [['pc', 1440, 900, 1], ['pc2x', 1440, 900, 2], ['laptop', 1280, 720, 1], ['tablet', 820, 1180, 2], ['cel', 390, 844, 3]];
 for (const [n, w, h, d] of V) test(`capturas ${n}`, async ({ browser }, info) => {
   test.skip(info.project.name !== 'desktop');
