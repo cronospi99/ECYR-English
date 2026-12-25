@@ -10,7 +10,7 @@ for (const [n, w, h, d] of V) test(`capturas ${n}`, async ({ browser }, info) =>
   const sec = p.getByRole('heading', { name: 'Live with your class' }).locator('xpath=..');
   await p.getByRole('img', { name: 'You Draw', exact: true }).scrollIntoViewIfNeeded(); await p.waitForTimeout(1200);
   console.log(n, await p.getByRole('img', { name: 'You Draw', exact: true }).evaluate((i: HTMLImageElement) => `${i.currentSrc} ${i.clientWidth}x${i.clientHeight}`));
-  out(`${n}-seccion`, await sec.locator('.grid').last().screenshot({ type: 'jpeg', quality: 82 }));
+  out(`${n}-seccion`, await sec.locator(':scope > .grid').last().screenshot({ type: 'jpeg', quality: 82 }));
   await p.getByRole('button', { name: 'Add Pass the Doodle to favorites' }).click();
   await p.getByRole('button', { name: 'Add You Draw to favorites' }).click();
   await p.waitForTimeout(800);
