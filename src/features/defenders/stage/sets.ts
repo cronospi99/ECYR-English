@@ -4,7 +4,7 @@
    close to the board (it casts shadows); `far` holds the skyline behind the fence. */
 import * as THREE from 'three';
 import type { Bank, Fire, Puff, SkyLook } from './air';
-import { K, SetGeo, block, bus, car, column, drum, lamp, loft, mat, pane, rubble, skull, tank, tomb, tree, tuft, type Kind, type Rnd, type V } from './kit';
+import { K, SetGeo, block, bus, car, column, drum, lamp, loft, mat, pane, rng, rubble, skull, tank, tomb, tree, tuft, type Kind, type Rnd, type V } from './kit';
 
 export interface Sign { text: string; color: number; p: V; w: number; yaw?: number; tilt?: number; flick?: number }
 export interface Built { near: SetGeo; far: SetGeo; fires: Fire[]; puffs: Puff[]; banks: Bank[]; signs: Sign[]; door: V }
@@ -228,6 +228,28 @@ function street(g: SetGeo, r: Rnd, k: Paint, z: number, hMin: number, hMax: numb
 }
 
 
+/** What lies past both ends of the skyline: it only comes into view when the player turns the yard. */
+function wings(id: string, g: SetGeo, k: Paint, b: Built, mist: THREE.Color): void {
+  const r = rng(404);
+  for (const s of [-1, 1]) {
+    if (id === 'grave') {
+      for (let i = 0; i < 5; i++) g.add(new THREE.SphereGeometry(2.4, 12, 7), k.wall2, K.cloth, [s * (17.5 + i * 3.4 + r()), -1.5, -11.0 - r()], [0, 0, 0], [1.5, 0.8 + r() * 0.3, 0.7]);
+      for (let i = 0; i < 12; i++) tomb(g, r, [s * (12.5 + r() * 15), -0.05, -4.8 - r() * 4.5], (r() * 5) | 0, k.stone, k.neon, 0, 0.9 + r() * 0.35);
+      tree(g, r, [s * 14.5, 0, -6.4], 3.6, k.bark, s * 0.2); tree(g, r, [s * 21, 0, -7.6], 4.2, k.bark, -s * 0.2);
+    } else {
+      for (const [z, lo, hi, detail] of [[-7.8, 1.0, 1.9, true], [-10.4, 1.8, 3.2, false]] as [number, number, number, boolean][]) {
+        for (let x = 15.4; x < 32;) {
+          const w = 1.3 + r() * 1.7, brick = r() < 0.5;
+          block(g, r, { x: s * (x + w / 2), z: z - r() * 0.7, w, h: lo + r() * (hi - lo), d: 1.2, wall: brick ? k.wall2 : k.wall, trim: k.trim, lit: k.lit, kind: brick && id !== 'toxic' ? K.brick : K.concrete, litK: 0.34, ruin: id !== 'neon' && r() < 0.5 ? 0.4 : 0, detail });
+          x += w + r() * 0.5;
+        }
+      }
+      tree(g, r, [s * 15.5, 0, -5.2], 3.4, k.bark, s * 0.2);
+    }
+    for (let i = 0; i < 3; i++) b.banks.push({ p: [s * (19 + i * 5), 0.6, -6.6 - i * 1.1], w: 9, h: 1.7, v: s * 0.12, op: 0.42, c: mist });
+  }
+}
+
 export function compose(id: string, r: Rnd, ground: number): Built {
   const near = new SetGeo(), far = new SetGeo(), k = PAINTS[id];
   const b: Built = { near, far, fires: [], puffs: [], banks: [], signs: [], door: [-6.2, 1, 0] };
@@ -354,6 +376,7 @@ export function compose(id: string, r: Rnd, ground: number): Built {
   for (let i = 0; i < 8; i++) b.banks.push({ p: [-15 + i * 4.4 + r(), 0.6, -6.7 - r()], w: 8 + r() * 4, h: 1.5 + r(), v: v(), op: 0.42, c: mist });
   for (let i = 0; i < 6; i++) b.banks.push({ p: [-15 + i * 6, 0.8, -9.2], w: 11, h: 2.1, v: v(), op: 0.45, c: mist });
   for (let i = 0; i < 5; i++) b.banks.push({ p: [-13 + i * 6.5, 0.2, 5.2 + r() * 2.2], w: 6 + r() * 3, h: 0.9, v: v(), op: 0.16, c: mist });
+  wings(id, far, k, b, mist);
   return b;
 }
 

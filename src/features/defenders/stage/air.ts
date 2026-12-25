@@ -184,19 +184,36 @@ export function bats(n: number, z: number, y0: number, y1: number, color: C, t: 
 
 /** Liquid light in the mouth of the gate: a slow whirl with a deep middle; it boils when someone climbs out. */
 export function liquid(shape: THREE.Shape, color: C, t: { value: number }): THREE.Mesh {
+  // acid green is far brighter than violet: every liquid is brought to the same strength, or its swirls burn out
+  const ink = col(color), lum = ink.r * 0.21 + ink.g * 0.72 + ink.b * 0.07; ink.multiplyScalar(Math.min(1, Math.max(0.42, 0.3 / lum)));
   const m = new THREE.Mesh(new THREE.ShapeGeometry(shape), new THREE.ShaderMaterial({
-    fog: false, uniforms: { t, pulse: { value: 0 }, c: { value: col(color) }, noiseT: { value: noiseTexture() } },
+    fog: false, uniforms: { t, pulse: { value: 0 }, hits: { value: [9, 9, 9].map((z) => new THREE.Vector3(0, 1.3, z)) }, c: { value: ink }, noiseT: { value: noiseTexture() } },
     vertexShader: 'varying vec2 p; void main(){ p = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: `varying vec2 p; uniform float t, pulse; uniform vec3 c; uniform sampler2D noiseT;
+    fragmentShader: `varying vec2 p; uniform float t, pulse; uniform vec3 c, hits[3]; uniform sampler2D noiseT;
       void main(){
-        vec2 q = (p - vec2(0.0, 1.75)) * vec2(1.0, 0.62); float r = length(q), a = atan(q.y, q.x);
+        // rings running out from where someone broke the surface: they bend everything behind them
+        vec2 bend = vec2(0.0); float crest = 0.0;
+        for (int i = 0; i < 3; i++) {
+          vec2 e = p - hits[i].xy; float d = length(e) + 0.001, age = hits[i].z, front = age * 2.1;
+          float w = sin((d - front) * 15.0) * smoothstep(front + 0.12, front - 0.05, d) * exp(-age * 2.3) * exp(-d * 0.35);
+          bend += e / d * w; crest += w;
+        }
+        // the surface never rests: slow swells going up and down it
+        float swell = sin(p.y * 5.2 - t * 2.1 + sin(p.x * 3.1 + t * 0.9) * 1.3);
+        bend += vec2(cos(p.y * 4.0 + t * 1.3), swell) * 0.06;
+        vec2 s = p + bend * 0.16;
+        vec2 q = (s - vec2(0.0, 1.75)) * vec2(1.0, 0.62); float r = length(q), a = atan(q.y, q.x);
         float sw = a + 2.4 / (r + 0.35) - t * 0.55;
-        float n = texture2D(noiseT, vec2(cos(sw), sin(sw)) * 0.055 * (0.6 + r) + vec2(t * 0.006, r * 0.09 - t * 0.02)).b, n2 = texture2D(noiseT, p * 0.07 + vec2(n * 0.12, -t * 0.03)).g;
+        float n = texture2D(noiseT, vec2(cos(sw), sin(sw)) * 0.055 * (0.6 + r) + vec2(t * 0.006, r * 0.09 - t * 0.02)).b, n2 = texture2D(noiseT, s * 0.07 + vec2(n * 0.12, -t * 0.03)).g;
         float arms = 0.5 + 0.5 * sin(sw * 3.0 + n * 7.0);
         float glow = smoothstep(0.35, 0.95, arms * 0.55 + n2 * 0.65) * smoothstep(0.1, 0.8, r);
         float rim = smoothstep(0.5, 1.15, r);
         vec3 k = mix(vec3(0.012, 0.006, 0.03), c * 0.22, smoothstep(0.0, 0.9, r)) + c * (glow * 0.75 + rim * 0.55);
-        k += mix(c, vec3(1.0), 0.5) * pulse * smoothstep(1.1, 0.0, r) * (0.7 + n2) * 1.5 + c * pulse * 0.6;
+        k += mix(c, vec3(1.0), 0.5) * pulse * smoothstep(1.1, 0.0, r) * (0.4 + n2) * 0.32 + c * pulse * 0.22;
+        // light catches the swells, the crests of the rings and the drips running down
+        float drip = smoothstep(0.6, 0.78, texture2D(noiseT, vec2(p.x * 0.42 + bend.x * 0.05, p.y * 0.035 + t * 0.03)).r) * smoothstep(3.1, 1.0, p.y);
+        k += c * (smoothstep(0.55, 1.0, swell * 0.5 + n2) * 0.3 + drip * 0.55);
+        k += mix(c, vec3(1.0), 0.55) * max(crest, 0.0) * 1.7; k *= 1.0 + min(crest, 0.0) * 0.7;
         gl_FragColor = vec4(k, 1.0); ${FIT} }`,
   }));
   return m;
