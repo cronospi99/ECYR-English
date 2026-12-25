@@ -1174,7 +1174,7 @@ async function boot(): Promise<void> {
       input.enabled = visible;
       if (!visible) menu.hide(); else governor.restart(); // (the taxi has had the knobs)
     },
-    speak: (text) => speech.speak(text),
+    muted: () => speech.muted,
     session: () => net,
     myName: () => myName,
     standalone: APP_TAXI,

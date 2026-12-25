@@ -15,8 +15,10 @@
  *   r.driver / r.rider      { emotion, intensity, seconds } each one was given (null: nothing)
  *   r.mood                  { fear, fun } of the passenger, 0..1, after the event
  *   r.aboard                a passenger is in the cab (false from arrive* on: they are on the pavement)
+ *   reactions.tell('rider', 'happy', …)   the face and the gesture that go with what they are saying
  *   reactions.setTalking('rider', 0..1)   every frame while a clip plays (0 at the end)
  *   reactions.chat('rider', seconds)      moves the mouth without a level to follow
+ *   reactions.outside = person            who the passenger is while they are not in the cab
  *
  * Every event comes through once, already rate-limited by kind (events.ts). Around a delivery they
  * arrive spaced out so that each can be said: arriveFast/Ok/Late at once, tip/noTip about a second
@@ -48,12 +50,24 @@ export interface Cast {
   lookAt(who: Who, yaw: number, pitch: number, seconds: number): void;
 }
 
+/** One person on the pavement who can act (people/person.ts). */
+export interface Actor {
+  setEmotion(emotion: Emotion, intensity: number, seconds: number): void;
+  setTalking(level: number): void;
+  chat(seconds: number): void;
+  gesture(g: Gesture): void;
+}
+
 const clamp = (v: number): number => Math.max(0, Math.min(1, v));
 const feel = (emotion: Emotion, intensity: number, seconds: number): Feeling => ({ emotion, intensity: clamp(intensity), seconds });
 
 export class Reactions {
   /** The passenger, 0..1: what the last half minute has done to them. */
   readonly mood = { fear: 0, fun: 0 };
+  /** There is a fare in the cab (mode.ts says so: the sports car has no bench to see them on). */
+  riding = false;
+  /** The passenger who has got out, or is hailing: whoever speaks as 'rider' when nobody is on the bench. */
+  outside: Actor | null = null;
   private cast: Cast | null = null;
   private readonly ears = new Map<TaxiEventType | '*', Set<Listener<TaxiEventType>>>();
   private scare = 0;
@@ -65,7 +79,7 @@ export class Reactions {
   attach(cast: Cast | null): void { this.cast = cast; }
 
   /** A new shift: nobody remembers the last one. */
-  reset(): void { this.mood.fear = 0; this.mood.fun = 0; this.scare = 0; this.calm = 0; }
+  reset(): void { this.mood.fear = 0; this.mood.fun = 0; this.scare = 0; this.calm = 0; this.riding = false; this.outside = null; }
 
   on<T extends TaxiEventType>(type: T | '*', fn: Listener<T>): () => void {
     let set = this.ears.get(type);
@@ -74,11 +88,19 @@ export class Reactions {
     return () => { set.delete(fn as Listener<TaxiEventType>); };
   }
 
-  setTalking(who: Who, level: number): void { this.cast?.setTalking(who, level); }
-  chat(who: Who, seconds: number): void { this.cast?.chat(who, seconds); }
+  private onFoot(who: Who): Actor | null { return who === 'rider' && !(this.cast?.riderCount) ? this.outside : null; }
+  setTalking(who: Who, level: number): void { const o = this.onFoot(who); if (o) o.setTalking(level); else this.cast?.setTalking(who, level); }
+  chat(who: Who, seconds: number): void { const o = this.onFoot(who); if (o) o.chat(seconds); else this.cast?.chat(who, seconds); }
+  /** They say it with the face and the body too, for as long as the words last. */
+  tell(who: Who, emotion: Emotion, intensity: number, seconds: number): void {
+    const o = this.onFoot(who), g: Gesture | null = emotion === 'angry' ? 'headShake' : emotion === 'happy' || emotion === 'relieved' ? 'agree' : null;
+    if (o) { o.setEmotion(emotion, clamp(intensity), seconds); if (g) o.gesture(g); return; }
+    this.cast?.setEmotion(who, emotion, clamp(intensity), seconds);
+    if (g) this.cast?.gesture(who, g);
+  }
 
   private react<T extends TaxiEventType>(type: T, data: TaxiEventMap[T]): void {
-    const aboard = (this.cast?.riderCount ?? 0) > 0;
+    const aboard = this.riding || (this.cast?.riderCount ?? 0) > 0;
     const { driver, rider } = this.plan(type, data as never, aboard);
     const c = this.cast;
     if (c) {
@@ -176,7 +198,7 @@ export class Reactions {
     // some quiet after a fright: they breathe out
     if (this.scare > 0) {
       this.calm += dt;
-      if (this.calm > 2.6) { const fear = this.scare; this.scare = 0; this.calm = 0; if (fear > 0.55 && (this.cast?.riderCount ?? 0) > 0) this.events.emit('relief', { fear }); }
+      if (this.calm > 2.6) { const fear = this.scare; this.scare = 0; this.calm = 0; if (fear > 0.55 && (this.riding || (this.cast?.riderCount ?? 0) > 0)) this.events.emit('relief', { fear }); }
     }
   }
 }

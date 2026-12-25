@@ -82,6 +82,8 @@ import { picture } from '../core/grade';
 
 /** Ground level of pavements; roads sit at y = 0. */
 export const CURB = 0.16;
+/** Paint on the pavement: just over the paving; signs.ts keeps it from flickering at a distance. */
+const PAINT = 0.018;
 
 export { X_BANDS, Y_BANDS };
 
@@ -266,7 +268,7 @@ class Lamplight {
     // Dec 2026: the glow round each lamp head, which used to be the bloom's doing
     this.halos = new Halos(spots.flatMap((s) => [s.x, CURB + LAMP_SCALE * 0.6 - 0.05, s.z, 2.2]));
     parent.add(this.halos.points);
-    const geos = spots.map((s) => quad(s.r * 2, s.r * 2, s.x, s.z, CURB + 0.07));
+    const geos = spots.map((s) => quad(s.r * 2, s.r * 2, s.x, s.z, CURB + 0.03));
     const merged = mergeGeometries(geos, false);
     geos.forEach((g) => g.dispose());
     if (!merged) return;
@@ -279,6 +281,7 @@ class Lamplight {
         depthWrite: false,
         blending: AdditiveBlending,
         fog: true,
+        polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3,
       }),
     );
     this.mesh.renderOrder = 3;
@@ -465,7 +468,8 @@ function buildPavementNames(signs: Signs): void {
     const geo = new PlaneGeometry(len, len / 6.4);
     geo.rotateX(-Math.PI / 2);
     if (vertical) geo.rotateY(-Math.PI / 2);
-    geo.translate(x, CURB + 0.055, z);
+    // on the paving itself (its top is at CURB + 0.015), not over it: 4 cm up it used to cover people's shoes
+    geo.translate(x, CURB + PAINT, z);
     signs.add(`floor ${name}`, 'floor', () => pavementNameTexture(name), geo);
   };
 

@@ -55,13 +55,13 @@ export class Signs {
       const mesh = new THREE.Mesh(mergeGeometries(list.map((q) => q.g), false)!, m);
       for (const q of list) q.g.dispose();
       mesh.name = `signs ${place}`; mesh.matrixAutoUpdate = false;
-      if (place === 'floor') mesh.renderOrder = 2;
+      if (place === 'floor') mesh.renderOrder = 0.5; // under people's shadows (crowd.ts: 1), not over them
       parent.add(mesh);
       return m;
     };
     return {
       wall: make('wall', new THREE.MeshBasicMaterial({ map, transparent: true })),
-      floor: make('floor', new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, opacity: 0.92 })),
+      floor: make('floor', new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, opacity: 0.92, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 })),
     };
   }
 }

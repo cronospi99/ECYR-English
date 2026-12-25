@@ -199,7 +199,7 @@ async function boot(): Promise<void> {
     dayNight,
     traffic: null,
     setWalking: () => {},
-    speak: (text) => speech.speak(text),
+    muted: () => speech.muted,
     session: () => net,
     myName: () => myName,
     standalone: true,

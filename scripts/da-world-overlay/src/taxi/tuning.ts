@@ -121,6 +121,14 @@ export const RESCUE = {
 /** Picking up and dropping off: how near and how slow (Nov 2026: 4.2 m under 5 m/s, and 5.5 m under 6). */
 export const FARE = { pickRadius: 6.5, pickSpeed: 8, dropRadius: 7.5, dropSpeed: 9 } as const;
 
+/**
+ * What each trick of a combo pays, by how many are in a row: $3, 4, 5, 6, 6… (Up to Dec 2026 it was
+ * $1, 2, 3, 4, 5, 5…: the old cab, twitchy and always off its lane, brushed past twice as many cars,
+ * flew off every hill and dashed by accident, and all that paid. Measured over 20 drives: $101 a
+ * delivery then, $85 with the new handling, $102 with this.)
+ */
+export const comboPay = (n: number): number => Math.min(6, n + 2);
+
 /** The thumb and the stick: how far (px) from the middle of the touch strip, and how far (0..1) on a stick, is nothing at all and is all the way. */
 export const HANDS = { stripDead: 7, stripFull: 46, stickDead: 0.16, stickFull: 0.92, stickCurve: 1.35 } as const;
 
@@ -130,6 +138,15 @@ export const CAMERA = {
   follow: 5, look: 7,
   /** It looks into the bend: radians per rad/s of turn, at most; and this much towards the arrow's corner when it is this near (m). */
   lead: 0.17, leadMax: 0.34, corner: 0.1, cornerFrom: 26,
+  /**
+   * A house or the crown of a tree between the camera and the cab (sight.ts): the camera comes in
+   * along its line until it is `clear` metres in front of it, and rises as it comes so that it is
+   * never nearer than `nearest` metres (`upright` times that on a phone held upright), turning down towards the cab (`tilt` of the way when it is
+   * right above). `clear` leaves room for the awnings over the shops. In quickly, back out slowly (1/s).
+   */
+  clear: 1.9, nearest: 7, upright: 1.7, tilt: 0.85, comeIn: 7, goOut: 3.4,
+  /** A post, a sign or a trunk in the way: below this speed (m/s) it steps aside, at most this far (m), this quickly (1/s). */
+  stepBelow: 9, stepMax: 2.2, stepRate: 4.5,
   /** Shake of a knock or a landing (m) and roll in a slide (rad). */
   shake: 0.8, roll: 0.026, rollDrift: 0.06,
 } as const;

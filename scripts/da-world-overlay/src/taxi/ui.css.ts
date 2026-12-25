@@ -196,9 +196,17 @@ export const TAXI_CSS = /* css */ `
 .tx-speed .u { font: 900 13px 'Rubik'; letter-spacing: .2em; text-shadow: 0 2px 0 #10131a; }
 .tx-boost { width: 160px; height: 14px; margin: 6px 0 0 auto; border: 3px solid #10131a; border-radius: 8px; background: #2b3550; overflow: hidden; }
 .tx-boost i { display: block; height: 100%; background: linear-gradient(90deg, #ff8a1f, #ffd21f); }
-.tx-bubble { position: absolute; left: 0; top: 0; z-index: 1; max-width: 260px; margin-top: -12px; padding: 8px 14px; border: 3px solid #0b0b0c; border-radius: 14px; background: #fff; color: #10131a; font: 800 20px/1.2 'Rubik', sans-serif; text-align: center; pointer-events: none; will-change: transform; }
-.tx-bubble::after { content: ''; position: absolute; left: 50%; bottom: -14px; margin-left: -9px; border: 9px solid transparent; border-top: 11px solid #0b0b0c; border-bottom: 0; }
-.tx-bubble::before { content: ''; position: absolute; left: 50%; bottom: -9px; margin-left: -6px; border: 6px solid transparent; border-top: 8px solid #fff; border-bottom: 0; z-index: 1; }
+.tx-bubble { position: absolute; left: 0; top: 0; z-index: 1; width: max-content; max-width: 290px; padding: 8px 14px 9px; border: 3px solid #0b0b0c; border-radius: 14px; background: #fff; color: #10131a; font: 800 20px/1.2 'Rubik', sans-serif; text-align: left; text-wrap: balance; pointer-events: none; will-change: transform; }
+.tx-bubble b { display: block; font-weight: 800; }
+.tx-bubble small { display: block; margin-top: 3px; font: 600 14px/1.25 'Rubik', sans-serif; color: #56607a; }
+.tx-bubble.driver { background: #ffe9a3; }
+.tx-bubble.driver small { color: #6b5a20; }
+/* beside the cab it points at whoever speaks */
+.tx-bubble.left::after, .tx-bubble.right::after { content: ''; position: absolute; top: 50%; width: 14px; height: 14px; margin-top: -8px; background: inherit; border: 3px solid #0b0b0c; border-width: 3px 3px 0 0; transform: rotate(45deg); }
+.tx-bubble.left::after { right: -10px; }
+.tx-bubble.right::after { left: -10px; transform: rotate(-135deg); }
+/* on a phone, in the column of the left: the cab and the street stay in sight */
+.tx-bubble.corner { left: calc(12px + env(safe-area-inset-left)); max-width: min(33vw, 250px); }
 .tx-home { position: absolute; left: calc(var(--m) + env(safe-area-inset-left)); bottom: 18px; pointer-events: auto; min-height: 44px; border: 3px solid #fff; background: rgba(16,19,26,.7); color: #fff; border-radius: 12px; padding: 8px 12px; font-weight: 900; font-size: 14px; }
 .tx-mates { position: absolute; left: calc(var(--m) + env(safe-area-inset-left)); bottom: 74px; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; font-weight: 800; font-size: 13px; }
 .tx-mates span { background: rgba(16,19,26,.72); border-radius: 8px; padding: 4px 8px; }
@@ -225,16 +233,19 @@ export const TAXI_CSS = /* css */ `
   .tx-gps { margin-top: 4px; }
   .tx-gpsl { font-size: 21px; -webkit-text-stroke-width: 2px; text-shadow: 2px 2px 0 #0b0b0c; }
   .tx-gpss { font-size: 14px; -webkit-text-stroke-width: 1.5px; }
-  .tx-bubble { font-size: 15px; max-width: 180px; padding: 6px 10px; }
+  .tx-bubble { font-size: 15px; padding: 5px 10px 6px; border-radius: 12px; }
+  .tx-bubble small { font-size: 12px; margin-top: 2px; }
   .tx-combo { top: 96px; }
   .tx-combo .t { font-size: 18px; } .tx-combo .c { font-size: 12px; } .tx-combo .c b { font-size: 24px; }
   .tx-speed { bottom: calc(10px + env(safe-area-inset-bottom)); }
 }
+@media (max-height: 380px) { .tx-call { font-size: 21px; } .tx-bubble.corner { max-width: min(31vw, 250px); } .tx-bubble { font-size: 14px; line-height: 1.12; padding: 3px 9px 4px; } .tx-bubble small { font-size: 11.5px; line-height: 1.15; margin-top: 1px; } }
 @media (max-height: 340px) { .tx-gpss { display: none; } }
 /* phones held upright: the name and the map share the top row; the clock and the GPS go under them, full width */
 @media (orientation: portrait) and (max-width: 700px) {
   .tx-tl { max-width: calc(100% - 112px - var(--m) * 3); align-items: flex-start; }
   .tx-arrow { width: 52px; height: 52px; }
+  .tx-bubble.corner { max-width: min(82vw, 330px); }
   .tx-dn { font-size: 19px; } .tx-fare { font-size: 14px; }
   .tx-tc { left: auto; right: calc(var(--m) + env(safe-area-inset-right)); transform: none; width: 112px; height: 86px; }
   .tx-tr { left: calc(var(--m) + env(safe-area-inset-left)); right: calc(var(--m) + env(safe-area-inset-right)); top: calc(var(--m) + 98px + env(safe-area-inset-top)); width: auto; max-width: none; text-align: left; transform-origin: left top; display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; }
@@ -292,6 +303,23 @@ html.tx-touchmode .tx-speed .n { font-size: clamp(22px, 7dvh, 34px); } html.tx-t
 .tx-opt.bad { border-color: #ff4a3d; background: #4a1f22; }
 .tx-q .ex { margin-top: 12px; font-weight: 700; color: #c9d6f2; }
 
+/* ---------- the sound card ---------- */
+.tx-modal.sound .tx-q { width: min(94vw, 440px); max-height: 96dvh; overflow-y: auto; }
+.tx-modal.sound .tx-hint { margin: 6px 0 2px; font-size: 14px; }
+.tx-vol { display: grid; grid-template-columns: 1fr 48px 96px 48px; align-items: center; gap: 8px; white-space: nowrap; margin-top: 10px; font-weight: 800; font-size: 17px; }
+.tx-vol button, .tx-volrow button { min-height: 48px; border: 3px solid #2b3550; border-radius: 12px; background: #1b2235; color: #fff; font: 900 20px/1 'Rubik', sans-serif; cursor: pointer; }
+.tx-vol button:hover, .tx-volrow button:hover { border-color: #ffd21f; }
+.tx-vol button[aria-disabled] { opacity: .35; }
+.tx-vol i { display: flex; align-items: flex-end; justify-content: space-between; height: 30px; }
+.tx-vol u { width: 14px; height: 100%; border-radius: 5px; background: #2b3550; }
+.tx-vol u.on { background: #ffd21f; }
+.tx-vol u:nth-child(1) { height: 40%; } .tx-vol u:nth-child(2) { height: 55%; } .tx-vol u:nth-child(3) { height: 70%; } .tx-vol u:nth-child(4) { height: 85%; }
+.tx-vol.off span { opacity: .6; } .tx-vol.off u.on { background: #6d7690; }
+.tx-volrow { display: flex; gap: 10px; margin-top: 16px; }
+.tx-volrow button { flex: 1; font-size: 16px; }
+.tx-volrow button.ok { background: #ffd21f; border-color: #ffd21f; color: #10131a; }
+@media (max-height: 420px) { .tx-modal.sound .tx-q { padding: 10px 16px 12px; } .tx-vol { margin-top: 6px; } .tx-vol button, .tx-volrow button { min-height: 44px; } .tx-volrow { margin-top: 10px; } }
+
 /* ---------- results ---------- */
 /* the results scroll whenever they do not fit (a phone on its side): the box is centred when it fits, top-aligned when not */
 .tx-res { z-index: 10; position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; background: rgba(5,10,25,.78); pointer-events: auto;
@@ -333,7 +361,6 @@ html.tx-touchmode .tx-speed .n { font-size: clamp(22px, 7dvh, 34px); } html.tx-t
 .tx-clock.hot { color: #ff4a3d; border-color: #ff4a3d; animation: txBlink 1s steps(1) infinite; }
 .tx-clock:empty { display: none; }
 .tx-music { position: absolute; left: calc(var(--m) + env(safe-area-inset-left) + 92px); bottom: 18px; pointer-events: auto; min-width: 44px; min-height: 44px; border: 3px solid #fff; background: rgba(16,19,26,.7); color: #fff; border-radius: 12px; padding: 4px 10px; font-weight: 900; font-size: 18px; }
-.tx-music.off { opacity: .55; text-decoration: line-through; }
 html.tx-touchmode .tx-music { left: calc(50% - 66px - 48px); bottom: calc(10px + env(safe-area-inset-bottom)); }
 /* upright: the bottom row is all controls, so the speed and the small buttons go above the steering */
 @media (orientation: portrait) and (max-width: 700px) {

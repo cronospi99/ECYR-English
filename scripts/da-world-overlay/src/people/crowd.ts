@@ -300,10 +300,10 @@ export class Crowd {
       if (this.disposed) { releasePerson(id, true); return; }
       const b = await this.build(id, tpl);
       if (this.disposed) { this.free(b); return; }
+      if (!this.blob) this.makeBlob(); // (before the first is announced: their shaders are built together)
       this.bodies.push(b);
       onBody?.();
     }
-    if (!this.blob) this.makeBlob();
   }
 
   private async build(id: string, tpl: Template): Promise<Body> {

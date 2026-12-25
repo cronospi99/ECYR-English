@@ -27,6 +27,8 @@ export class Notices {
   private readonly queue: Notice[] = [];
   /** Where the one showing ends, px from the top (0: none). */
   bottom = 0;
+  /** And where it begins, px from the left. */
+  left = 0;
 
   /** `host`: where they go. `panels`: what they must not cover (measured each time one comes out). */
   constructor(private readonly host: HTMLElement, private readonly panels: () => readonly (HTMLElement | undefined)[]) {}
@@ -80,7 +82,7 @@ export class Notices {
     for (const r of rects) if (r.right > x0 && r.left < x1 && r.bottom > top && r.top < top + h + GAP) top = r.bottom + GAP;
     const y = Math.max(top, innerHeight * 0.2);
     b.style.top = `${Math.round(y)}px`;
-    this.bottom = y + h;
+    this.bottom = y + h; this.left = cx - w / 2;
   }
 }
 

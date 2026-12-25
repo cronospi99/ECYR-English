@@ -59,7 +59,7 @@ export async function load(ref = 'work') {
   // overlay first, then the base game: the same order the import script copies them in
   const find = (rel) => { for (const r of [over, BASE]) for (const e of ['', '.ts', '/index.ts']) if (has(path.join(r, rel + e))) return path.join(r, rel + e); return null; };
   const entry = path.join(tmp, 'entry.js');
-  const have = ['events', 'assist', 'tuning', 'notices', 'contact', 'watch'].filter((n) => has(path.join(over, 'taxi', n + '.ts')));
+  const have = ['events', 'assist', 'tuning', 'notices', 'contact', 'watch', 'reactions', 'voices', 'voiceLines', 'voiceEs', 'sight', 'career'].filter((n) => has(path.join(over, 'taxi', n + '.ts')));
   fs.writeFileSync(entry, ENTRY.replace(/const extra[^;]*;/, '').replace(/const m = [^\n]*/, `${have.map((n) => `import * as x_${n} from '@tx/${n}';`).join('')} const m = {${have.map((n) => `${n}: x_${n}`).join(',')}};`));
   await build({
     configFile: false, logLevel: 'error', root: ROOT, publicDir: false,

@@ -39,6 +39,7 @@ Sin pasos en Supabase.
   • Where Is It?: se quitaron el modo "Describe it" y el dibujo plano
     antiguo. Corregidas 10 instrucciones que marcaban mal un objeto bien
     puesto. Sin gráficos 3D sale un aviso claro.
+    Los botones y las etiquetas ya no se enciman en ningún tamaño probado.
   • Find Them!: se quitaron los modos clásicos (lección de la unidad 9,
     niveles, Guess Who, galería y equipos por QR). Quedan "What are they
     doing?", "What do they look like?" y Wear Them!. Las tarjetas de ropa
@@ -54,8 +55,15 @@ Sin pasos en Supabase.
     y a seguir el carril, rozar un muro ya no lo frena en seco y nunca queda
     atascado. En Customize se elige conducción fácil o normal. En el celular
     hay una barra de dirección, y los avisos ya no se enciman.
-  • Taxi Rush: grabadas las voces del conductor y los cinco pasajeros.
-    Todavía no suenan en el juego.
+  • Taxi Rush: el conductor y los cinco pasajeros ya hablan. Reaccionan con
+    sorpresa, emoción, miedo o satisfacción a choques, saltos, derrapes y
+    entregas, y a veces se contestan. Cada frase sale en inglés con su
+    traducción en pequeño. Motor, llantas, golpes, puertas y ciudad suenan
+    de nuevo. El botón del altavoz abre tres volúmenes (voces, efectos y
+    música). En clase en vivo las voces empiezan apagadas.
+  • Taxi Rush: la cámara ya no queda detrás de una casa o un árbol al
+    entregar, los combos pagan más y las letras del suelo ya no tapan los
+    zapatos.
   • Da World y Taxi Rush, Fase 1 de rendimiento: el juego elige la calidad
     según lo que puede hacer el equipo, con una medición corta al empezar,
     y se puede cambiar a mano en el menú o con ?q=low|medium|high|ultra.

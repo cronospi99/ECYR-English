@@ -203,7 +203,8 @@ export class RbPerson {
 
   setTalking(level: number): void { this.talkGoal = Math.max(0, Math.min(1, level)); }
 
-  chat(seconds: number): void { this.chatT = Math.max(this.chatT, seconds); }
+  /** Move the mouth for this long without a level to follow (0 or less: stop). */
+  chat(seconds: number): void { this.chatT = seconds <= 0 ? 0 : Math.max(this.chatT, seconds); }
 
   setSway(lat: number, long: number, lift: number): void {
     this.lat = Math.max(-1.2, Math.min(1.2, lat));

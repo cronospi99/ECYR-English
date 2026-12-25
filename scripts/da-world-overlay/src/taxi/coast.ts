@@ -566,6 +566,8 @@ export class Plants {
   constructor() { this.group.name = 'taxi-plants'; }
 
   add(kind: PlantKind, p: PlantSpot): void { this.spots[kind].push(p); }
+  /** The tall ones, for the camera (sight.ts). */
+  trunks(): readonly PlantSpot[] { return this.spots.palm; }
   total(kind: PlantKind): number { return this.spots[kind].length; }
 
   finish(): void {

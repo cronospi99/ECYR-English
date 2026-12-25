@@ -48,6 +48,7 @@ import {
 } from './grid';
 import { GROUND, emitBuilding, type Kind, type Lot, type Zone } from './buildings';
 import { emitIcon, iconFor, planLot, signHeight } from './icons';
+import { Sight } from './sight';
 import { furnishBlock } from './furniture';
 import { GROUND_LAYER as GL, cityDetail, cityMaterial, groundMaterial, lensMaterial } from './textures';
 import { ARC, BAND, COAST, CURB as COAST_CURB, Plants, SPOT, WATER_Y, coastDrivable, coastPoint, coastS, coastU, railOpen, seaTime, type CoastPt } from './coast';
@@ -414,6 +415,8 @@ export class TaxiWorld {
   private lightGroups: { g: Group; x: number; z: number }[] = [];
   /** 1 = a car may be here. */
   private grid: Uint8Array;
+  /** The houses and the trees that can come between the camera and the cab. */
+  readonly sight = new Sight(MAP_MIN_X, MAP_MIN_Z, MAP_MAX_X - MAP_MIN_X, MAP_MAX_Z - MAP_MIN_Z);
   private gw = MAP_MAX_X - MAP_MIN_X;
   private gh = MAP_MAX_Z - MAP_MIN_Z;
   /** Junctions for the arrow's route: the grid's, plus a row along Ocean Drive and a column down the east coast. */
@@ -1059,20 +1062,21 @@ export class TaxiWorld {
         ground.at(cx, cz, GL.grass).topGrid(b.lx0, b.lx1, b.lz0, b.lz1, CURB + 0.03, UVN, PARK, 2.6);
         const m = near.at(cx, cz);
         const n = b.park ? 9 : b.fringe ? 4 : 0;
-        for (let i = 0; i < n; i++) tree(m, b.lx0 + 1 + rand() * Math.max(0.1, b.lx1 - b.lx0 - 2), b.lz0 + 1 + rand() * Math.max(0.1, b.lz1 - b.lz0 - 2), 0.9 + rand() * 0.6, rand);
+        for (let i = 0; i < n; i++) { const x = b.lx0 + 1 + rand() * Math.max(0.1, b.lx1 - b.lx0 - 2), z = b.lz0 + 1 + rand() * Math.max(0.1, b.lz1 - b.lz0 - 2), s = 0.9 + rand() * 0.6; this.sight.crown(x, z, s); tree(m, x, z, s, rand); }
       }
       if (b.fringe) continue;
       // street lamps along the north and south kerbs
       const lm = near.at(cx, cz);
-      for (let x = b.bx0 + 2; x < b.bx1 - 1; x += 7) { lamp(lm, x, b.bz0 + 0.5, -1); lamp(lm, x, b.bz1 - 0.5, 1); }
+      for (let x = b.bx0 + 2; x < b.bx1 - 1; x += 7) { lamp(lm, x, b.bz0 + 0.5, -1); lamp(lm, x, b.bz1 - 0.5, 1); this.sight.post(x, b.bz0 + 0.5, 0.1); this.sight.post(x, b.bz1 - 0.5, 0.1); }
       if (b.garden) {
         const gz0 = b.lz0 + 2.6, gz1 = b.lz1 - 2.6;
         ground.at(cx, cz, GL.grass).topGrid(b.lx0, b.lx1, gz0, gz1, CURB + 0.03, UVN, PARK, 2.6);
-        for (let x = b.lx0 + 1.2; x < b.lx1 - 0.5; x += 2.6 + rand()) tree(lm, x, (gz0 + gz1) / 2, 0.55 + rand() * 0.25, rand);
+        for (let x = b.lx0 + 1.2; x < b.lx1 - 0.5; x += 2.6 + rand()) { const s = 0.55 + rand() * 0.25; this.sight.crown(x, (gz0 + gz1) / 2, s); tree(lm, x, (gz0 + gz1) / 2, s, rand); }
       }
       for (const l of b.lots) {
         const lx = (l.x0 + l.x1) / 2, lz = (l.z0 + l.z1) / 2;
         const built = planLot(l); // pushed back behind its yard, for forecourts and playgrounds
+        this.sight.house(built.x0, built.x1, built.z0, built.z1);
         // on a hill the building sits level at the top of its lot; its walls reach down the slope
         const base = lotBase(l);
         const nm = near.at(lx, lz), fm = far.at(lx, lz), dm = detail.at(lx, lz);
@@ -1107,6 +1111,8 @@ export class TaxiWorld {
       dm.box(px - 0.04, px + 0.04, CURB, CURB + 3.75, pz - 0.04, pz + 0.04, rgb('#6d747b'));
       dm.unpin();
       sgeos.push(signQuad(signs.length + (n.k - K_MIN), rows, 1.5, px, ph + CURB + 3.6, pz, 0));
+      this.sight.post(px, pz, lit.has(n) ? 0.1 : 0.44);
+      this.sight.post(n.x - ROAD_W / 2 - 0.8, n.z - ROAD_W / 2 - 0.8, lit.has(n) ? 0 : 0.44);
       sgeos.push(signQuad(signs.length + AVENUES.length + (n.j - J_MIN), rows, 1.5, px, ph + CURB + 3.25, pz, Math.PI / 2));
       if (lit.has(n)) continue;
       const yieldSign = mod(n.k + n.j, 2) === 1;
@@ -1137,6 +1143,7 @@ export class TaxiWorld {
       surfShop: this.surfShop,
     });
     this.wheel = built.wheel;
+    for (const p of this.plants.trunks()) this.sight.post(p.x, p.z, 0.3 * p.scale);
     this.plants.finish();
     this.group.add(this.plants.group);
 
@@ -1313,6 +1320,7 @@ export class TaxiWorld {
       ];
       for (const { px, pz, dx, dz } of poles) {
         m.pin(px, pz); lm.pin(px, pz);
+        this.sight.post(px, pz, 0.2);
         const yaw = Math.atan2(dx, dz); // the arm's direction
         const at = (along: number, y: number, side = 0) => [px + dx * along + dz * side, Y0 + y, pz + dz * along - dx * side] as const;
         m.addGeometry(new CylinderGeometry(0.28, 0.34, 0.3, 10).translate(px, Y0 + 0.15, pz), concrete);
