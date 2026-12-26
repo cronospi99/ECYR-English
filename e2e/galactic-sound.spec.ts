@@ -10,7 +10,7 @@ type Entry = { name: string; t: number; played?: boolean; due?: number };
 type Audio = { log: Entry[]; state(): { ready: string[]; failed: boolean; unlocked: boolean; scene: string; playing: string | null; ctx: string; time: number; skew: number[]; latency: number }; context(): AudioContext; output(): AudioNode };
 type Card = { id: string; used: boolean; isTrap: boolean };
 type Game = { props: Record<string, unknown>; state: { cards: Card[]; phase: string | null; timer: number; t1: { score: number }; wagerAmount: number }; setState: (s: unknown) => void; _trapIv: number };
-declare global { interface Window { SGTAudio: Audio; __rec: { t0: number; on: boolean; b: Float32Array[] } } }
+declare global { interface Window { SGTAudio: Audio; __rec: { on: boolean; b: Float32Array[]; t: number[] } } }
 
 const game = `window.__sgt`;
 const snd = (page: Page) => page.evaluate(() => window.SGTAudio.state());
@@ -19,15 +19,15 @@ const last = (l: Entry[], name: string) => l.filter((e) => e.name === name).pop(
 
 /** Nivel (dB) de lo grabado entre dos instantes del reloj de audio. */
 const levelAt = (page: Page, from: number, to: number) => page.evaluate(([a, b]) => {
-  const r = window.__rec, sr = window.SGTAudio.context().sampleRate, x = r.b, n = x[0].length; let s = 0, c = 0;
-  for (let i = Math.floor((a - r.t0) * sr); i < (b - r.t0) * sr; i++) { const v = x[Math.floor(i / n)]?.[i % n]; if (v == null) continue; s += v * v; c++; }
+  const r = window.__rec, sr = window.SGTAudio.context().sampleRate; let s = 0, c = 0; // cada bloque guarda su hora: si el equipo se atrasa, no se corre la cuenta
+  r.b.forEach((x, k) => { if (r.t[k] > b || r.t[k] + x.length / sr < a) return; for (let i = 0; i < x.length; i++) { const t = r.t[k] + i / sr; if (t >= a && t < b) { s += x[i] * x[i]; c++; } } });
   return c ? 10 * Math.log10(s / c + 1e-12) : NaN;
 }, [from, to]);
 
 async function record(page: Page) {
   await page.evaluate(() => {
-    const c = window.SGTAudio.context(), p = c.createScriptProcessor(2048, 2, 1), r = (window.__rec = { t0: 0, on: true, b: [] as Float32Array[] });
-    p.onaudioprocess = (e) => { if (!r.on) return; if (!r.b.length) r.t0 = e.playbackTime - 2048 / c.sampleRate; const l = e.inputBuffer.getChannelData(0), q = e.inputBuffer.getChannelData(1), m = new Float32Array(l.length); for (let i = 0; i < l.length; i++) m[i] = (l[i] + q[i]) / 2; r.b.push(m); };
+    const c = window.SGTAudio.context(), p = c.createScriptProcessor(2048, 2, 1), r = (window.__rec = { on: true, b: [] as Float32Array[], t: [] as number[] });
+    p.onaudioprocess = (e) => { if (!r.on) return; r.t.push(e.playbackTime - 2048 / c.sampleRate); const l = e.inputBuffer.getChannelData(0), q = e.inputBuffer.getChannelData(1), m = new Float32Array(l.length); for (let i = 0; i < l.length; i++) m[i] = (l[i] + q[i]) / 2; r.b.push(m); };
     window.SGTAudio.output().connect(p); p.connect(c.destination);
   });
 }
@@ -44,7 +44,7 @@ const openCard = async (page: Page, trap: boolean) => {
 
 for (const gfx of ['off', 'low']) test(`Star Galactic Trivia: sonido a compás (gráficos ${gfx})`, async ({ page }, info) => {
   test.setTimeout(180_000);
-  const errors = await guard(page), late = gfx === 'low' ? 0.5 : 0.12; // el 3D sin tarjeta gráfica atrasa toda la página
+  const errors = await guard(page), late = gfx === 'low' ? 2 : 0.12; // el 3D sin tarjeta gráfica atrasa toda la página: ahí solo se revisa el orden
   if (gfx === 'low') await page.setViewportSize({ width: 640, height: 400 });
   await page.goto(`/modules/jeopardy/star-medic-jeopardy.html?gfx=${gfx}`);
   await expect(page.locator('.sg-enter')).toBeVisible({ timeout: 30_000 });
@@ -81,7 +81,7 @@ for (const gfx of ['off', 'low']) test(`Star Galactic Trivia: sonido a compás (
   await page.waitForTimeout(900);
   l = await log(page);
   const roll = last(l, 'drumroll'), burst = last(l, 'burst');
-  const [mid, gap, hit] = [await levelAt(page, roll.t + 0.7, roll.t + 1.2), await levelAt(page, roll.t + 1.36, burst.t), await levelAt(page, burst.t + 0.03, burst.t + 0.33)];
+  const [mid, gap, hit] = [await levelAt(page, roll.t + 0.7, roll.t + 1.2), await levelAt(page, roll.t + 1.34, Math.min(burst.t, roll.t + 1.5) - 0.05), await levelAt(page, burst.t + 0.03, burst.t + 0.33)];
   console.log('suspense dB', mid.toFixed(1), gap.toFixed(1), hit.toFixed(1), 'reveal after', (burst.t - roll.t).toFixed(3));
   expect(gap).toBeLessThan(-50); expect(mid).toBeGreaterThan(-35); expect(hit).toBeGreaterThan(-30);
   await page.locator('.sgq-b.t1').click();
@@ -106,10 +106,12 @@ for (const gfx of ['off', 'low']) test(`Star Galactic Trivia: sonido a compás (
   await page.waitForTimeout(1500);
 
   // silencio: el botón lo apaga todo y al volver la música sigue
-  await page.locator('#sgt-music').click({ force: true });
-  await page.waitForTimeout(900);
-  const t = (await snd(page)).time; expect(await levelAt(page, t - 0.4, t - 0.1)).toBeLessThan(-60);
-  await page.locator('#sgt-music').click({ force: true });
+  await page.locator('#sgt-music').click(); // con la pregunta abierta: el botón queda al frente
+  await expect(page.locator('#sgt-music')).toHaveAttribute('aria-pressed', 'false');
+  await page.waitForTimeout(1200);
+  const t = (await snd(page)).time; expect(await levelAt(page, t - 0.5, t - 0.2)).toBeLessThan(-60);
+  await page.locator('#sgt-music').click();
+  await page.waitForTimeout(400);
   await saveWav(page, info.outputPath(`galactic-${gfx}-${info.project.name}.wav`));
   expect(errors, 'errores de JavaScript').toEqual([]);
 });

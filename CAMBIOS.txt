@@ -23,8 +23,8 @@ Sin pasos en Supabase. No se borró ni cambió contenido (textos ni audios).
     silencio antes de la respuesta y los clics de la rueda salen de su giro.
   • La música baja durante la pregunta para poder leer y hablar. El botón ♪
     apaga todo, y al volver la música sigue donde iba.
-  • iPhone: el sonido arranca con el primer toque y también suena con el
-    interruptor de silencio puesto.
+  • iPhone: el sonido arranca con el primer toque y está preparado para sonar
+    con el interruptor de silencio puesto (falta probarlo en uno real).
   • La entrada de la pregunta dura 2 segundos (antes 1,65) y la rueda 4,5
     (antes 4,2) para caer a compás.
   • La música anterior sigue en el proyecto (sgt-audio.js) y suena si los
