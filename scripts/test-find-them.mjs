@@ -285,7 +285,7 @@ async function play(p) {
     // cada toque que llega al juego queda anotado: a quién dio, a quién rodea y a quién se buscaba
     await p.evaluate(() => { const s = window.__ecyrRocketbox.scene, f = s.onTap; window.__taps = []; window.__all = []; s.onTap = (t, x, y, at, down) => { const r = { a: t.hit.idx, busca: window.__ecyrRocketbox.current()?.target, justo: t.exact, cerca: t.near.map((a) => a.idx), chica: t.small, anda: t.hit.moving, hace: Math.round(performance.now() - down) }; window.__taps.push(r); window.__all.push(r); f(t, x, y, at, down); }; });
     const kind = () => p.getAttribute('[data-testid=rb-msg]', 'data-kind', { timeout: 400 }).catch(() => null);
-    let expect = 0, solved = 0, found = -1; // `found`: a quien se acaba de encontrar, el juego le perdona un toque de más (parte «late»)
+    let expect = 0, solved = 0, late = 0, found = -1; // `found`: a quien se acaba de encontrar, el juego le perdona un toque de más (parte «late»)
     for (let k = 0; k < 4; k++) {
       const q = await p.evaluate(() => { const q = window.__ecyrRocketbox.current(); return { target: q.target, en: q.en }; });
       let missed = false;
@@ -300,16 +300,24 @@ async function play(p) {
           const said = await kind();
           // la persona buscada pasó por debajo del dedo entre mirar y tocar: el juego acerca la cámara, y se prueba con otra
           if (said === 'closer') { await sleep(1300); continue; }
+          // la persona se movió antes de que la página atendiera el toque: cayó en el suelo, y se prueba con otra
+          if (said === null && !(await p.evaluate(() => window.__taps.length))) continue;
           missed = true;
           ok(said === 'no', `${mode}/${map}: tocar a otra persona responde "No"${said === 'no' ? '' : ` (${said}; tocada ${i}, buscada ${q.target}, encontrada ${found}, toques ${JSON.stringify(await p.evaluate(() => window.__taps))})`}`);
           ok(!(await p.$('[data-testid=rb-hint]')), `${mode}/${map}: un doble toque cuenta un solo fallo`);
         }
       }
+      const before = await p.evaluate(() => window.__all.length);
       for (let tries = 0; tries < 6; tries++) {
         if (!(await tapOn(p, q.target))) { await p.evaluate((i) => { const s = window.__ecyrRocketbox.scene; s.focus(s.agents[i]); }, q.target); await sleep(1300); continue; }
         // con el dibujo por software la respuesta tarda en salir: se espera a verla (antes, a veces se tocaba otra vez)
         const r = await p.waitForSelector('[data-testid=rb-msg]:is([data-kind=yes],[data-kind=closer])', { timeout: 1500 }).then((m) => m.getAttribute('data-kind')).catch(() => null);
-        if (r === 'yes') { solved++; if (!missed) expect++; await tapOn(p, q.target); break; }
+        if (r === 'yes') {
+          solved++;
+          // con el dibujo por software el toque se atiende hasta 2 s tarde: si para entonces cayó junto a otra persona, el «No» es correcto
+          const slow = await p.evaluate(([n, t]) => window.__all.slice(n).some((r) => r.busca === t && r.a !== t && !r.justo && !r.cerca.includes(t) && r.hace > 300), [before, q.target]);
+          if (!missed) { if (slow) late++; else expect++; }
+          await tapOn(p, q.target); break; }
         await sleep(1300);
       }
       found = q.target;
@@ -320,7 +328,7 @@ async function play(p) {
     }
     await p.waitForSelector('[data-testid=rb-between]', { timeout: 15000 });
     const score = Number((await p.textContent('[data-testid=rb-score]')).replace(/\D/g, ''));
-    ok(solved === 4 && score === expect && expect === 3, `${mode}/${map}: 4 preguntas resueltas, puntaje ${score} (un fallo a propósito)${score === 3 ? '' : ` ${JSON.stringify(await p.evaluate(() => window.__all))}`}`);
+    ok(solved === 4 && score === expect && expect + late === 3, `${mode}/${map}: 4 preguntas resueltas, puntaje ${score} (un fallo a propósito${late ? `, ${late} por toque atendido tarde` : ''})${score === expect ? '' : ` ${JSON.stringify(await p.evaluate(() => window.__all))}`}`);
   }
 }
 
