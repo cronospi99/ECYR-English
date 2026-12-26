@@ -1,0 +1,3 @@
+{"wrong":[6,0,7,0,3,2,0,20,5,0,86,704],"shade":[6021,5971,19310,19428,18586,76012,4150,13351,36411,4497,15811,26661],"pixels":230400,"walk":{"metres":65,"frames":260,"framesDrawing":29,"trianglesMax":51851},"afterLoss":true}
+errores 0 []
+salida: 0
