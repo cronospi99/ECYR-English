@@ -1,0 +1,23 @@
+
+play
+  ok   do/hospital: tocar a otra persona responde "No"
+  ok   do/hospital: un doble toque cuenta un solo fallo
+  ok   do/hospital: 4 preguntas resueltas, puntaje 3 (un fallo a propósito)
+  ok   look/hospital: tocar a otra persona responde "No"
+  ok   look/hospital: un doble toque cuenta un solo fallo
+  FAIL look/hospital: 4 preguntas resueltas, puntaje 2 (un fallo a propósito)
+  ok   do/school: tocar a otra persona responde "No"
+  ok   do/school: un doble toque cuenta un solo fallo
+  ok   do/school: 4 preguntas resueltas, puntaje 3 (un fallo a propósito)
+  ok   look/school: tocar a otra persona responde "No"
+  ok   look/school: un doble toque cuenta un solo fallo
+  ok   look/school: 4 preguntas resueltas, puntaje 3 (un fallo a propósito)
+  ok   do/livingRoom: tocar a otra persona responde "No"
+  ok   do/livingRoom: un doble toque cuenta un solo fallo
+  ok   do/livingRoom: 4 preguntas resueltas, puntaje 3 (un fallo a propósito)
+  ok   look/livingRoom: tocar a otra persona responde "No"
+  ok   look/livingRoom: un doble toque cuenta un solo fallo
+  ok   look/livingRoom: 4 preguntas resueltas, puntaje 3 (un fallo a propósito)
+  ok   play: 0 errores de consola 
+
+18 ok, 1 fallos
