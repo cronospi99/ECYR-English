@@ -1,9 +1,7 @@
 [
- {"n":"m-park","run":"node lab/ft-phone.mjs --maps park --seeds 1 --dpr 1"},
- {"n":"m-park2","run":"node lab/ft-phone.mjs --maps park --seeds 2 --dpr 1"},
- {"n":"m-fair","run":"node lab/ft-phone.mjs --maps fair --seeds 3 --dpr 1"},
- {"n":"m-hosp","run":"node lab/ft-phone.mjs --maps hospital --seeds 4 --dpr 1"},
- {"n":"m-sala","run":"node lab/ft-phone.mjs --maps livingRoom --seeds 5 --dpr 1"},
- {"n":"m-taps","run":"node scripts/test-find-them.mjs --only=taps"},
- {"n":"m-pw","run":"npm run build && npx playwright test findthem immersive --workers=1 --retries=0 --project=phone"}
+ {"n":"n-p1","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=hospital,park,fair"},
+ {"n":"n-p2","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=hospital,amusement,school"},
+ {"n":"n-p3","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=hospital,livingRoom,hospital"},
+ {"n":"n-gpu","run":"node scripts/test-find-them.mjs --only=late,gpu"},
+ {"n":"n-wii","run":"node scripts/test-where-is-it-3d.mjs"}
 ]
