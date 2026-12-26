@@ -39,7 +39,7 @@ import { Hands, KEYS } from './pad';
 import { Notices, RANK, fitText, type Rank } from './notices';
 import { CAMERA, FARE, comboPay, loadLevel, saveLevel, type DriveLevel } from './tuning';
 import { castPassenger, CROWD } from '../people/cast';
-import { rocketboxLite } from '../people/rocketbox';
+import { hairCards, rocketboxLite } from '../people/rocketbox';
 import { warmPeople } from '../people/warm';
 import { Tram, newTramHit } from './tram';
 import { FrameGovernor } from './governor';
@@ -809,10 +809,10 @@ export class TaxiMode {
     if (!this.smoke.points.parent) { scene.add(this.smoke.points); this.smoke.setViewportHeight(window.innerHeight); }
     void this.deps.engine.precompile();
     // (and those of the passengers, who are not here yet)
-    const first = this.passengers.find((p) => !p.taker);
-    if (first) void warmPeople(this.castOf(first).body!, { top: '#7a3b2a', hair: '#2a1c17' }, false);
-    // (that one may be bald: somebody of the street, already here, for the hair)
-    if (rocketboxLite()) void warmPeople(CROWD[0], { top: '#7a3b2a', hair: '#2a1c17' }, false);
+    const waiting = this.passengers.filter((p) => !p.taker).map((p) => this.castOf(p).body!), warm = (id: string): void => void warmPeople(id, { top: '#7a3b2a', hair: '#2a1c17' }, false);
+    if (waiting.length) warm(waiting[0]);
+    // (that one may have no hair cards, a pilot or a bald man: the next who has, or somebody of the street, already here)
+    if (rocketboxLite()) warm(CROWD[0]); else if (!hairCards(waiting[0])) warm(waiting.find(hairCards) ?? CROWD[0]);
   }
 
   /**
