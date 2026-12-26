@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, GraduationCap, Users } from 'lucide-react';
 import { relayConfigured } from '@/lib/relay';
+import { TITLES } from '@/components/doodlelab/music/band';
 import { MusicCredit } from '@/features/games/music';
 import { t } from '@/features/classwars/i18n';
 import { useCalm, useWide } from '@/components/doodlelab/hooks';
@@ -60,7 +61,7 @@ export function Home() {
           </div>
           <div className="mt-2 flex w-full flex-col items-center gap-x-6 gap-y-1 min-[900px]:landscape:col-span-2 min-[900px]:landscape:flex-row min-[900px]:landscape:justify-center">
             <p className="dd-num m-0 rounded-[18px] bg-[#061c2c]/80 px-4 py-1 text-center text-[15px]">{YD_LEVELS.map((l) => `${l.label}: ${YD_WORDS[l.id].length}`).join(' • ')} {t('words', 'palabras')}</p>
-            <MusicCredit className="w-fit max-w-full rounded-full bg-[#061c2c]/80 px-4 py-1 !opacity-100" />
+            <MusicCredit title={TITLES.youdraw} className="w-fit max-w-full rounded-full bg-[#061c2c]/80 px-4 py-1 !opacity-100" />
           </div>
           {!relayConfigured() && <p className="mx-auto mt-3 w-fit rounded-2xl bg-[#061c2c]/80 px-4 py-3 text-center text-[15px] font-bold min-[900px]:landscape:col-span-2">{t('The live game server is not set up in this deployment (VITE_RELAY_URL).', 'El servidor de juego en vivo no está configurado en este despliegue (VITE_RELAY_URL).')}</p>}
         </div>

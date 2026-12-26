@@ -1,5 +1,6 @@
 /* The prize wheel that picks who draws. It is drawn by hand on the real clock of the phase, so a phone
-   that joins late sees it where everybody else does; it always lands on the student the host chose. */
+   that joins late sees it where everybody else does; it always lands on the student the host chose. Its
+   pins pass on the beats of the music (wheel.ts), which the projector starts on the same clock. */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { cn } from '@/lib/cn';
 import { PetFace } from '@/features/games/PetAvatar';
@@ -8,12 +9,11 @@ import { useCalm } from '@/components/doodlelab/hooks';
 import { Mascot } from '@/components/doodlelab/Mascot';
 import { STAR } from '@/components/doodlelab/ui/star';
 import { Burst } from '../ui/Board';
-import { SPIN_MS, type PubPlayer } from '../game';
-import { sfx } from '../sfx';
+import { SPIN_LAND, SPIN_MS, type PubPlayer } from '../game';
+import { wheelCurve } from '../wheel';
 
-const SPIN = SPIN_MS - 760; // the rest of the phase shows who it is
+const BEAT = 500;
 const TURNS = 3;
-const ease = (u: number) => 1 - (1 - u) ** 3.3;
 
 /** Who sits on the wheel (9 to 16 places): small groups repeat, big ones send a sample with the winner in it. */
 function seats(cands: PubPlayer[], drawer: string | null) {
@@ -47,19 +47,18 @@ export function Spin({ cands, drawer, round, endsAt }: { cands: PubPlayer[]; dra
   const [done, setDone] = useState(calm);
   useEffect(() => {
     if (!n) return;
-    const end = -(TURNS * 360 + target * step), put = (a: number) => { if (wheel.current) wheel.current.style.transform = `rotate(${a}deg)`; };
+    const total = TURNS * n + target, pins = wheelCurve(total), end = -total * step, put = (a: number) => { if (wheel.current) wheel.current.style.transform = `rotate(${a}deg)`; };
     if (calm) { put(end); setDone(true); return; }
     setDone(false);
-    const past = Math.min(SPIN, Math.max(0, Date.now() - (endsAt - SPIN_MS))), t0 = performance.now() - past;
-    let raf = 0, pin = 0, heard = 0, over = false;
+    const past = Math.min(SPIN_LAND, Math.max(0, Date.now() - (endsAt - SPIN_MS))), t0 = performance.now() - past;
+    let raf = 0, over = false;
     const f = (now: number) => {
-      const u = Math.min(1, (now - t0) / SPIN), a = end * ease(u), p = (-a + step / 2) / step, k = Math.floor(p);
-      put(a);
+      const u = Math.min(1, (now - t0) / SPIN_LAND), p = pins((u * SPIN_LAND) / BEAT);
+      put((0.5 - p) * step);
       // the flapper bends when a pin goes by and springs back
-      if (flap.current) flap.current.style.transform = `rotate(${u < 1 ? -26 * Math.max(0, 1 - (p - k) * 2.6) : 0}deg)`;
-      if (k !== pin) { pin = k; if (now - heard > 55) { heard = now; sfx.hop(); } }
+      if (flap.current) flap.current.style.transform = `rotate(${u < 1 ? -26 * Math.max(0, 1 - (p % 1) * 2.6) : 0}deg)`;
       if (u < 1) raf = requestAnimationFrame(f);
-      else if (!over) { over = true; setDone(true); sfx.land(); }
+      else if (!over) { over = true; setDone(true); }
     };
     raf = requestAnimationFrame(f);
     return () => cancelAnimationFrame(raf);

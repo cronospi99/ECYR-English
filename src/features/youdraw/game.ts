@@ -13,8 +13,11 @@ import { YD_WORDS, type YdLevel } from './words';
 export const YD_TIMES = [30, 60, 70, 90] as const;
 export const YD_REVEALS = [25, 50, 75] as const;
 export const CHOOSE_SECS = 15;
-export const SPIN_MS = 3400;
-export const RESULT_MS = 7000;
+/** The times of the show are beats of its music (120 per minute): the wheel turns for a bar and a half and
+    stops on a downbeat (SPIN_LAND), the name stays two beats more, and a result lasts four bars. */
+export const SPIN_MS = 4000;
+export const SPIN_LAND = 3000;
+export const RESULT_MS = 8000;
 const FLUSH_MS = 120;
 const MAX_PLAYERS = 60;
 const MAX_POINTS = 24_000;
@@ -157,7 +160,7 @@ export class YdHost {
   private loop: ReturnType<typeof setInterval>;
   private ticker: ReturnType<typeof setInterval>;
   /** Sound hooks for the projector. */
-  onSound: ((s: 'ok' | 'tick' | 'end' | 'spin' | 'start') => void) | null = null;
+  onSound: ((s: 'ok' | 'tick' | 'letter' | 'end' | 'spin' | 'start') => void) | null = null;
 
   constructor(code: string) {
     this.code = code;
@@ -367,7 +370,7 @@ export class YdHost {
         const el = now - this.startedAt;
         let changed = false;
         for (const r of this.revealAt) if (el >= r.at && !this.shown.has(r.i)) { this.shown.add(r.i); changed = true; }
-        if (changed) this.bump();
+        if (changed) { this.onSound?.('letter'); this.bump(); }
         const left = this.endsAt - now;
         if (left <= 5000 && left > 4800) this.onSound?.('tick');
         if (now >= this.endsAt) this.endRound();

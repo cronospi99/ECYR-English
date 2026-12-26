@@ -1,4 +1,5 @@
-/* The final: drum roll behind a closed velvet curtain, the curtain opens and three blocks rise. */
+/* The final: drum roll behind a closed velvet curtain, the curtain opens and three blocks rise. Every step
+   is a beat of the podium music (120 per minute): two bars of roll, then winners, third, second… and first. */
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/cn';
 import { PetFace } from '@/features/games/PetAvatar';
@@ -8,11 +9,11 @@ import { Mascot } from '@/components/doodlelab/Mascot';
 import { STAR } from '@/components/doodlelab/ui/star';
 import { useViewport } from '@/components/doodlelab/hooks';
 import { useSky } from '@/components/doodlelab/sky';
-import { sfx } from '../sfx';
+import { podium } from '../sfx';
 import { Sunburst } from './Spin';
 
 type Ranked = { peer: string; name: string; av: number; score: number };
-const AT = { 3: 200, 2: 900, 1: 1700 } as const; // when each block rises after the curtain (ms)
+const AT = { 3: 500, 2: 1000, 1: 2000 } as const; // when each block rises after the curtain (ms)
 const BLOCK = {
   1: { h: 'h-[28vh]', body: 'linear-gradient(180deg,#f6cf74,#d9a441 45%,#b47d21)', port: 'clamp(80px,min(17vh,26vw),190px)' },
   2: { h: 'h-[19vh]', body: 'linear-gradient(180deg,#fdf6e6,#f4e9d3 45%,#d5c19a)', port: 'clamp(68px,min(13vh,21vw),146px)' },
@@ -21,7 +22,7 @@ const BLOCK = {
 
 function Place({ r, place, on, me }: { r?: Ranked; place: 1 | 2 | 3; on: boolean; me?: string }) {
   const [up, setUp] = useState(false);
-  useEffect(() => { if (!on) return; const tm = setTimeout(() => { setUp(true); if (place === 1) { confetti(); sfx.ok(); } }, AT[place]); return () => clearTimeout(tm); }, [on, place]);
+  useEffect(() => { if (!on) return; const tm = setTimeout(() => { setUp(true); if (place === 1) { confetti(); } }, AT[place]); return () => clearTimeout(tm); }, [on, place]);
   const b = BLOCK[place];
   return (
     <div className="flex w-[33%] max-w-[300px] min-w-0 flex-col items-center" data-place={place}>
@@ -47,8 +48,8 @@ export function Podium({ ranking, me }: { ranking: Ranked[]; me?: string }) {
   useSky('signal');
   const [stage, setStage] = useState(0); // 0 dark · 1 words · 2 the curtain opens · 3 podium
   useEffect(() => {
-    sfx.roll(2.6);
-    const ts = [setTimeout(() => setStage(1), 700), setTimeout(() => setStage(2), 3000), setTimeout(() => { setStage(3); sfx.fanfare(); confetti(); }, 3900)];
+    podium(performance.now());
+    const ts = [setTimeout(() => setStage(1), 1000), setTimeout(() => setStage(2), 3000), setTimeout(() => { setStage(3); confetti(); }, 4000)];
     return () => ts.forEach(clearTimeout);
   }, []);
   const { w, h } = useViewport(), room = Math.min(230, h * 0.24, (w - 1040) / 2 - 8);

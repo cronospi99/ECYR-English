@@ -1,0 +1,14 @@
+Music and sound effects of Pass the Doodle and You Draw (ECYR English)
+
+Compositions ("Doodle in Orbit", "You're on the Air!", their variations and every effect): original, written
+for ECYR English in December 2026 as code (scripts/soundtrack). No recording, sample loop or melody of any
+other song, film or series was used.
+
+Instruments: sampled with MuseScore General SoundFont 0.2.1 by S. Christian Collins, released under the MIT
+licence, which allows commercial use. It is based on Fluid (R3) Mono by Michael Cowgill (MIT) and Fluid (R3)
+GM by Frank Wen (MIT), with parts in the public domain or CC0. The theremin, tubes, rocket and typewriter are
+synthesised by the scripts. The SoundFont itself is not distributed with the app, only the finished music.
+
+  Copyright (c) 2018-2021 S. Christian Collins
+  Copyright (c) 2014-2017 Michael Cowgill
+  Copyright (c) 2000-2002, 2008 Frank Wen

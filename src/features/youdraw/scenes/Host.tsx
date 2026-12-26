@@ -3,15 +3,15 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Play, SkipForward, UserRoundPen, Volume2, VolumeX, X } from 'lucide-react';
 import { JoinQr } from '@/components/ui/JoinQr';
-import { MusicBtn, useGameMusic } from '@/features/games/music';
+import { MusicBtn } from '@/features/games/music';
 import { t } from '@/features/classwars/i18n';
 import { makeCode, relayConfigured } from '@/lib/relay';
-import { useSub } from '@/components/doodlelab/hooks';
+import { useCalm, useSub } from '@/components/doodlelab/hooks';
 import { wipe } from '@/components/doodlelab/fx/overlay';
 import { ConsoleScreen } from '@/components/doodlelab/ui/Console';
 import { Btn } from '@/components/doodlelab/ui/kit';
 import { YdHost } from '../game';
-import { isMuted, setMuted, sfx } from '../sfx';
+import { isMuted, setMuted, sfx, useShowScore } from '../sfx';
 import { HostLobby } from './Lobby';
 import { HostTurn } from './HostTurn';
 import { NoSignal } from './NoSignal';
@@ -23,7 +23,8 @@ export function HostRoute() {
   useEffect(() => {
     if (!relayConfigured()) return;
     const h = new YdHost(makeCode());
-    h.onSound = (s) => { if (s !== 'spin') sfx[s](); };
+    // the start, the wheel and the end of a turn belong to the music (useShowScore)
+    h.onSound = (s) => { if (s === 'ok') sfx.ok(h.list.filter((p) => p.guessed).length); else if (s === 'letter') sfx.letter(); else if (s === 'tick') sfx.tick(); };
     if (import.meta.env.DEV) (window as unknown as { __yd: unknown }).__yd = h;
     setHost(h);
     return () => h.close();
@@ -40,7 +41,7 @@ function MuteBtn() {
 
 function HostScreen({ host, onExit }: { host: YdHost; onExit: () => void }) {
   useSub(host);
-  useGameMusic();
+  useShowScore(host, useCalm());
   const ph = host.phase, s = host.set, online = host.list.filter((p) => p.online).length, playing = ph !== 'lobby' && ph !== 'end';
   // each new spin (and coming back to the lobby) opens with the aperture; the podium has its own curtain
   const stage = ph === 'spin' ? `spin${host.round}${host.drawer}` : ph === 'lobby' ? 'lobby' : '', was = useRef(stage);

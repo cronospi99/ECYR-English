@@ -19,7 +19,7 @@ export function Album({ client }: { client: DoodleClient }) {
   const items = client.album.filter((a) => a.c === c).sort((a, b) => a.i - b.i);
   const owners = ids.map((id) => client.album.find((a) => a.c === id)!.owner);
   const face = (name: string) => client.players.find((p) => p.name === name)?.av;
-  const go = (i: number) => { setView(i); sfx.tick(); };
+  const go = (i: number) => { setView(i); sfx.page(); };
   const n = items.length, cols = wide ? (n <= 2 ? n : n === 4 ? 2 : n <= 6 ? 3 : n <= 8 ? 4 : 5) : w >= 700 ? 2 : 1;
   // with a single row, the drawing gets the room
   const grid = wide && n === 3 ? 'minmax(0,.85fr) minmax(0,1.500fr) minmax(0,.85fr)' : wide && n === 2 ? 'minmax(0,1fr) minmax(0,1.350fr)' : `repeat(${cols},minmax(0,1fr))`;
