@@ -5,7 +5,8 @@
   "outputDirectory": "dist",
   "git": {
     "deploymentEnabled": {
-      "claude/**": false,
+      "**": false,
+      "main": true,
       "claude/trusting-hawking-w76maz": true
     }
   },

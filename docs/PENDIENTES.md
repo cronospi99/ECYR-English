@@ -69,3 +69,5 @@ también la tabla de requisitos de computador que se le dio, que era una estimac
 - Taxi Rush: bajo la marquesina de un hotel u hospital, el taxi puede quedar tapado hasta que avanza.
 - La seguridad de `docs/pendiente-seguridad.md` está revertida a petición del usuario: no volver a aplicarla sin
   preguntarle.
+
+- `npm run test:whereisit3d` no termina en GitHub Actions: al pasar de una escena a la siguiente la página no carga (120 s), también con el código que ya estaba en main. Falta correrla en un equipo con tarjeta gráfica para saber si es solo la lentitud de esa máquina.
