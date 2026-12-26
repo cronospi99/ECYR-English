@@ -1,42 +1,19 @@
 #!/usr/bin/env node
 /**
  * Study tools logic: spaced-repetition schedule, My words merge/clean, study
- * counters merge and badge tiers. Bundles the TypeScript sources with rolldown
- * (Vite's bundler) and runs them in Node. npm run test:study
+ * counters merge and badge tiers. Loads the TypeScript sources as the app
+ * does (scripts/load-src.mjs) and runs them in Node. npm run test:study
  */
 import path from 'node:path';
-import fs from 'node:fs';
-import os from 'node:os';
-import { fileURLToPath, pathToFileURL } from 'node:url';
-import { build } from 'rolldown';
+import { fileURLToPath } from 'node:url';
+import { openSrc } from './load-src.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ecyr-study-'));
-const entry = path.join(tmp, 'entry.ts');
-fs.writeFileSync(
-  entry,
-  `export * from '@/store/words';
-export { cleanStudy, mergeStudy, initialStudy } from '@/store/study';
-export { badgeState, badgeList } from '@/lib/achievements';
-export { scoreAttempt, normalizeWords } from '@/lib/pronunciation';
-export { placementNext, placementBlock } from '@/lib/placement';
-export { initialProgress } from '@/store/progress';
-export { dictationMatches, sentenceHas, buildListeningSprint } from '@/lib/listening';
-export { levelStudyContent } from '@/lib/studyContent';
-`,
-);
 globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 globalThis.window = globalThis.window ?? { matchMedia: () => ({ matches: false, addEventListener() {} }), localStorage: globalThis.localStorage };
-await build({
-  input: entry,
-  cwd: ROOT,
-  resolve: { alias: { '@': path.join(ROOT, 'src') } },
-  platform: 'node',
-  transform: { define: { 'import.meta.env': '{"DEV":false,"PROD":true}' } },
-  logLevel: 'silent',
-  output: { file: path.join(tmp, 'out.mjs'), format: 'esm', codeSplitting: false },
-});
-const m = await import(pathToFileURL(path.join(tmp, 'out.mjs')).href);
+const src = await openSrc(ROOT);
+const m = {};
+for (const f of ['store/words', 'store/study', 'store/progress', 'lib/achievements', 'lib/pronunciation', 'lib/placement', 'lib/listening', 'lib/studyContent']) Object.assign(m, await src.load(`src/${f}.ts`));
 
 let pass = 0, fail = 0;
 const ok = (c, msg) => { if (c) pass++; else { fail++; console.log('  FAIL', msg); } };
@@ -159,6 +136,6 @@ if (process.env.SHOW) {
   console.log(c.sentences.slice(0, 6).map((x) => x.text).join(' | '));
   for (const l of ['A2', 'B2', 'C1']) for (const q of await m.placementBlock(l)) console.log(l, '|', q.q, '|', q.options.join(' / '));
 }
-fs.rmSync(tmp, { recursive: true, force: true });
+await src.close();
 console.log(`study tools: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

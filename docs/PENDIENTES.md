@@ -55,11 +55,6 @@ también la tabla de requisitos de computador que se le dio, que era una estimac
 - **Border Hop:** qué bandera usar para el Sáhara Occidental.
 - **Where Is It?:** si quiere el dormitorio también en el modo de personas.
 
-## Pruebas que fallan por otra causa
-
-- `npm run test:teacher` y `npm run test:study` se detienen al cargar los verbos nuevos (`import.meta.glob` no existe
-  fuera de Vite). Es de la prueba, no de la plataforma, y ya pasaba en `main`.
-
 ## Límites conocidos
 
 - Nada se ha probado en un celular real, en Safari ni en una tarjeta gráfica de verdad: todo fue en Chromium con
