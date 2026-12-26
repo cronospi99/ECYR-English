@@ -160,12 +160,15 @@ export function dressLook(look: Look, info: CharacterInfo, R: () => number, lite
 /** Medidas de un cuerpo: altura (m) y ancho de cintura relativo a la altura. */
 export interface BodyMeasure { height: number; width: number }
 
-/** Tallas respecto a la mediana de los adultos de su género: alto / bajo y robusto / delgado. */
-export const SCALE = { tall: 1.1, short: 0.89, heavy: 1.2, slim: 0.86 } as const;
+/**
+ * Tallas respecto a la mediana de los adultos de su género: alto / bajo y robusto / delgado. La contextura solo
+ * cambia tronco, brazos y piernas (Character.setBodyScale): por eso puede notarse sin deformar a nadie.
+ */
+export const SCALE = { tall: 1.1, short: 0.89, heavy: 1.34, slim: 0.84 } as const;
 /** Banda de "estatura media" y "contextura media": quien no es alto, bajo, delgado ni robusto queda aquí dentro. */
 const MID_H = [0.975, 1.025] as const, MID_W = [0.96, 1.04] as const;
 /** Hasta dónde se cambia un cuerpo: más allá deja de parecer una persona (quien no llega, se describe como quede). */
-const FIT_H = [0.88, 1.13] as const, FIT_W = [0.84, 1.24] as const;
+const FIT_H = [0.88, 1.13] as const, FIT_W = [0.8, 1.4] as const;
 const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
 
 /**
@@ -189,7 +192,7 @@ export function classifyBody(m: BodyMeasure, median: BodyMeasure): Pick<Look, 'h
   const rh = m.height / median.height, rw = m.width / median.width;
   return {
     height: rh >= 1.06 ? 'tall' : rh <= 0.94 ? 'short' : rh >= MID_H[0] && rh <= MID_H[1] ? 'average' : null,
-    build: rw >= 1.11 ? 'heavy' : rw <= 0.91 ? 'slim' : rw >= MID_W[0] && rw <= MID_W[1] ? 'medium' : null,
+    build: rw >= 1.2 ? 'heavy' : rw <= 0.88 ? 'slim' : rw >= MID_W[0] && rw <= MID_W[1] ? 'medium' : null,
   };
 }
 

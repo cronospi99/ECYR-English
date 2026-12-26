@@ -88,14 +88,14 @@ for (const id of MAP_ORDER) {
     const med = (g) => { const xs = ROCKETBOX_CATALOG.filter((c) => !c.child && c.gender === g).map((c) => base.get(c.id)); const v = (k) => xs.map((x) => x[k]).sort((p, q) => p - q)[Math.floor(xs.length / 2)]; return { height: v('h'), width: v('w') }; };
     for (const a of A.filter((x) => !x.info.child)) {
       const l = a.appearance, b = { height: base.get(a.info.id).h, width: base.get(a.info.id).w }, m = med(a.info.gender);
-      if (l.height && l.build) { const f = fitScale(b, m, l); l.heightScale = f.h; l.widthScale = f.w; Object.assign(l, classifyBody({ height: b.height * f.h, width: b.width * f.w }, m)); if (f.h < 0.87 || f.h > 1.14 || f.w < 0.83 || f.w > 1.25) ok(false, `${tag}: talla exagerada (alto ×${f.h.toFixed(2)}, contextura ×${f.w.toFixed(2)})`); } else Object.assign(l, classifyBody(b, m));
+      if (l.height && l.build) { const f = fitScale(b, m, l); l.heightScale = f.h; l.widthScale = f.w; Object.assign(l, classifyBody({ height: b.height * f.h, width: b.width * f.w }, m)); if (f.h < 0.87 || f.h > 1.14 || f.w < 0.79 || f.w > 1.41) ok(false, `${tag}: talla exagerada (alto ×${f.h.toFixed(2)}, contextura ×${f.w.toFixed(2)})`); } else Object.assign(l, classifyBody(b, m));
       // lo que se ve (talla final / mediana) coincide con lo que dice la pista
       const rh = (b.height * l.heightScale) / m.height, rw = (b.width * l.widthScale) / m.width;
       if (l.height === 'tall' && rh < 1.06) ok(false, `${tag}: "tall" se ve ×${rh.toFixed(3)}`);
       if (l.height === 'short' && rh > 0.94) ok(false, `${tag}: "short" se ve ×${rh.toFixed(3)}`);
       if (l.height === 'average' && (rh < 0.97 || rh > 1.03)) ok(false, `${tag}: estatura media se ve ×${rh.toFixed(3)}`);
-      if (l.build === 'heavy' && rw < 1.11) ok(false, `${tag}: "heavy" se ve ×${rw.toFixed(3)}`);
-      if (l.build === 'slim' && rw > 0.91) ok(false, `${tag}: "slim" se ve ×${rw.toFixed(3)}`);
+      if (l.build === 'heavy' && rw < 1.2) ok(false, `${tag}: "heavy" se ve ×${rw.toFixed(3)}`);
+      if (l.build === 'slim' && rw > 0.88) ok(false, `${tag}: "slim" se ve ×${rw.toFixed(3)}`);
       if (l.build === 'medium' && (rw < 0.955 || rw > 1.045)) ok(false, `${tag}: contextura media se ve ×${rw.toFixed(3)}`);
       if (a.info.role && (l.heightScale !== 1 || l.widthScale !== 1)) ok(false, `${tag}: a un oficio se le cambió la talla`);
     }
