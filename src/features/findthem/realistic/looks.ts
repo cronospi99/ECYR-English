@@ -168,7 +168,7 @@ export const SCALE = { tall: 1.1, short: 0.89, heavy: 1.34, slim: 0.84 } as cons
 /** Banda de "estatura media" y "contextura media": quien no es alto, bajo, delgado ni robusto queda aquí dentro. */
 const MID_H = [0.975, 1.025] as const, MID_W = [0.96, 1.04] as const;
 /** Hasta dónde se cambia un cuerpo: más allá deja de parecer una persona (quien no llega, se describe como quede). */
-const FIT_H = [0.88, 1.13] as const, FIT_W = [0.8, 1.4] as const;
+const FIT_H = [0.88, 1.13] as const, FIT_W = [0.8, 1.38] as const;
 const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
 
 /**
