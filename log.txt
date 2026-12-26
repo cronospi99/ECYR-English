@@ -1,0 +1,17 @@
+igual    taxi road {"n":205590,"hash":"29fd1862"}
+igual    taxi height {"n":139300,"hash":"38241c00"}
+igual    taxi ramp {"n":720,"hash":"f417723a"}
+igual    taxi solids {"n":200,"hash":"27296b89"}
+igual    taxi places {"n":167,"hash":"a66005cb"}
+igual    taxi lights {"n":35,"hash":"fd12f509"}
+igual    taxi nodes {"n":380,"hash":"a0d80355"}
+igual    taxi walks {"n":397,"hash":"daf387b2"}
+igual    taxi passengers {"n":6,"hash":"1ea6ee15"}
+igual    taxi drive {"hash":"de54f1d7","hits":23,"end":[-31.681,-108.021,4.823],"events":{"personNear":3,"crashHard":16,"nearMiss"
+igual    taxi fares {"hash":"548cd87d","hits":1,"picks":5,"drops":4,"where":"5f135061","events":{"personNear":12,"crashHard":17,"n
+igual    taxi traffic {"n":99,"hash":"6ac2bec1"}
+igual    walk solids {"n":8464,"free":5926,"hash":"36d88552"}
+igual    walk walk {"hash":"877d4569","end":[33.002,2.559]}
+igual    walk citizens {"n":32,"hash":"73257251"}
+igual    walk trees 0
+salida: 0
