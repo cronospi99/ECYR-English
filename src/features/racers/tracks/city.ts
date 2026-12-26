@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { Geo, U, shade } from '@/features/run/gfx';
 import { KERB, type Frame, type Track } from '../track';
 import { side } from '../trackMesh';
+import { relief } from '../look/textures';
 import { MATS, disposeGroup, mergeInto, type Hazard, type Scenery } from '../scenery';
 
 export type FacadeKind = 'brick' | 'stone' | 'glass' | 'office' | 'concrete' | 'pastel';
@@ -125,7 +126,10 @@ export class Facades {
       g.setAttribute('color', new THREE.Float32BufferAttribute(set.col, 3));
       g.computeVertexNormals();
       const glass = kind === 'glass';
-      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: facadeTex(kind, false), vertexColors: true, roughness: glass ? 0.2 : 0.8, metalness: glass ? 0.35 : 0, emissive: 0xffffff, emissiveMap: facadeTex(kind, true), emissiveIntensity: 0.5, side: THREE.DoubleSide }));
+      const face = facadeTex(kind, false);
+      // panes are smooth and sunk in the wall, frames and courses stand out
+      const rl = relief(face, { size: 256, bump: 1.5, height: (r, gr, b) => (b > r + 0.06 ? 0.25 : (r + gr + b) / 3), rough: (r, _g, b) => (b > r + 0.06 ? (glass ? 0.07 : 0.14) : 0.86) });
+      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: face, ...rl, vertexColors: true, roughness: 1, metalness: glass ? 0.35 : 0, emissive: 0xffffff, emissiveMap: facadeTex(kind, true), emissiveIntensity: 0.5, side: THREE.DoubleSide }));
       m.castShadow = true; m.receiveShadow = true;
       group.add(m);
     }

@@ -38,8 +38,8 @@ const CSS = `
 .ks-stage{position:relative;grid-column:1;grid-row:1;min-height:0;touch-action:none;cursor:grab;overflow:hidden}
 .ks-stage:active{cursor:grabbing}
 .ks-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.ks-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 45%,rgba(8,12,40,.75) 100%),radial-gradient(ellipse at 50% 90%,var(--ks-acc),transparent 55%);mix-blend-mode:normal;opacity:.9}
-.ks-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 95%,var(--ks-acc) 0%,transparent 50%);opacity:.28;mix-blend-mode:screen}
+.ks-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 45%,rgba(8,12,40,.75) 100%),radial-gradient(70% 34% at 50% 106%,var(--ks-acc),transparent 100%);mix-blend-mode:normal;opacity:.9}
+.ks-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 55% at 50% 105%,var(--ks-acc) 0%,transparent 100%);opacity:.22;mix-blend-mode:screen}
 .ks-top{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:8px;pointer-events:none}
 .ks-top>*{pointer-events:auto}
 .ks-icon{display:grid;place-items:center;min-width:48px;height:48px;border-radius:16px;background:rgba(20,26,85,.85);border:1px solid rgba(255,255,255,.14);color:#fff;cursor:pointer;transition:transform .15s,background .15s}
@@ -196,6 +196,7 @@ function usePreview(game: RaceGame | null, box: React.RefObject<HTMLDivElement |
       const drv = old?.takeDriver() ?? null;
       const v = new KartView(paint, info.name, garage.style, kartDef(kid).style);
       if (drv) v.setDriver(drv);
+      game.look.kart(v.root);
       scene.add(v.root);
       if (old) { scene.remove(old.root); old.dispose(); }
       view = v;
@@ -214,7 +215,7 @@ function usePreview(game: RaceGame | null, box: React.RefObject<HTMLDivElement |
     size();
     const ro = new ResizeObserver(size); ro.observe(el);
     build(id, color);
-    void ToonActor.create(toonId, true).then((a) => { if (dead) { a.dispose(); return; } view?.setDriver(a); }).catch(() => { /* a kart without a driver */ });
+    void ToonActor.create(toonId, true).then((a) => { if (dead) { a.dispose(); return; } view?.setDriver(game.look.actor(a)!); }).catch(() => { /* a kart without a driver */ });
 
     live.current = {
       setKart: (kid, paint, acc) => { ringMat.color.set(paint); void acc; build(kid, paint); },
@@ -237,7 +238,7 @@ function usePreview(game: RaceGame | null, box: React.RefObject<HTMLDivElement |
       const sct = r.getScissorTest(), ca = r.getClearAlpha(), exp = r.toneMappingExposure; r.getClearColor(c0);
       const keep = c0.clone();
       r.setViewport(0, 0, W / pr, H / pr); r.setScissor(0, 0, W / pr, H / pr); r.setScissorTest(true);
-      r.setClearColor(0x141a55, 1); r.toneMappingExposure = 1.05;
+      r.setClearColor(0x141a55, 1); r.toneMappingExposure = 1.2;
       r.render(scene, cam);
       const src = r.domElement;
       ctx.drawImage(src, 0, src.height - H, W, H, 0, 0, W, H);

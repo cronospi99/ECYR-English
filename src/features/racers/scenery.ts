@@ -120,18 +120,51 @@ export function billboards(track: Track, group: THREE.Group, world: Geo, list: [
   }
 }
 
+let puffSeed = 9001;
+/** A cumulus: round puffs with a billowy surface, flat underneath and shaded towards the base. */
+function puffs() {
+  const r = () => { puffSeed = (puffSeed * 16807) % 2147483647; return puffSeed / 2147483647; };
+  const n = 7, out: THREE.BufferGeometry[] = [];
+  for (let i = 0; i < n; i++) {
+    const g = new THREE.SphereGeometry(1, 16, 11), P = g.getAttribute('position'), u = i / (n - 1) - 0.5, R = (4.6 - Math.abs(u) * 5) * (0.8 + r() * 0.5) + 1.1, ph = r() * 9, cx = u * 21 + r() * 2, cy = R * 0.34 + r() * 1.2, cz = (r() - 0.5) * 4.5;
+    const col = new Float32Array(P.count * 3);
+    for (let k = 0; k < P.count; k++) {
+      const x = P.getX(k), y = P.getY(k), z = P.getZ(k), b = 1 + 0.10 * Math.sin(x * 5 + ph) * Math.sin(y * 6 + ph * 2) + 0.07 * Math.sin(z * 9 + ph) * Math.cos(x * 8 - ph), yy = y * R * b * 0.8 + cy;
+      P.setXYZ(k, x * R * b * 1.15 + cx, yy < 0 ? yy * 0.22 : yy, z * R * b + cz);
+      const s = 0.74 + 0.26 * THREE.MathUtils.smoothstep(yy, -0.8, 3.6);
+      col.set([s * 0.97, s * 0.985, Math.min(1, s * 1.03)], k * 3);
+    }
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.deleteAttribute('uv'); g.computeVertexNormals();
+    out.push(g);
+  }
+  const m = mergeGeometries(out, false)!;
+  out.forEach((g) => g.dispose());
+  return m;
+}
 /** A ring of soft clouds around (cx, cz). */
 export function cloudRing(group: THREE.Group, cx: number, cz: number, n: number, rand: () => number, opts: { r0?: number; r1?: number; y0?: number; tint?: number; glow?: number } = {}) {
+  puffSeed = 9001;
   for (let k = 0; k < n; k++) {
     const c = cloud() as THREE.Mesh<THREE.BufferGeometry, THREE.Material>;
-    c.material.dispose();
-    c.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, emissive: opts.tint ?? 0xdfe9f5, emissiveIntensity: opts.glow ?? 0.55, fog: false });
+    c.material.dispose(); c.geometry.dispose(); c.geometry = puffs();
+    c.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, emissive: opts.tint ?? 0xdfe9f5, emissiveIntensity: opts.glow ?? 0.42, fog: false });
     const a = rand() * Math.PI * 2, r = (opts.r0 ?? 220) + rand() * ((opts.r1 ?? 700) - (opts.r0 ?? 220));
     c.position.set(cx + Math.cos(a) * r, (opts.y0 ?? 110) + rand() * 80, cz + Math.sin(a) * r);
     c.scale.setScalar(2.2 + rand() * 2.4);
     c.rotation.y = rand() * 6;
     group.add(c);
   }
+}
+
+/** Where the small lights are (x y z, size, colour), for the halos of the lightest quality level. */
+function lampsOf(g: Geo) {
+  const out: number[][] = [], b = new THREE.Box3(), c = new THREE.Vector3(), d = new THREE.Vector3();
+  for (const p of g.parts) {
+    b.setFromBufferAttribute(p.getAttribute('position') as THREE.BufferAttribute); b.getCenter(c); b.getSize(d);
+    const col = p.getAttribute('color'), r = Math.max(d.x, d.y, d.z);
+    if (r < 2.6 && out.length < 500) out.push([c.x, c.y, c.z, 1.2 + r * 2.2, Math.min(1, col.getX(0)), Math.min(1, col.getY(0)), Math.min(1, col.getZ(0))]);
+  }
+  return out;
 }
 
 /** Merge each geometry set into one mesh per material and add them to the group. */
@@ -147,7 +180,7 @@ export function mergeInto(group: THREE.Group, M: ReturnType<typeof MATS>, sets: 
   if (parts.length) add(mergeGeometries(parts.map((p) => (p.index ? p.toNonIndexed() : p)), false), M.world);
   if (sets.glossy?.parts.length) add(sets.glossy.build(), M.glossy);
   if (sets.glass?.parts.length) add(sets.glass.build(), M.glass, false);
-  if (sets.glow?.parts.length) add(sets.glow.build(), M.glow, false);
+  if (sets.glow?.parts.length) { group.userData.lamps = lampsOf(sets.glow); add(sets.glow.build(), M.glow, false); }
 }
 
 export function disposeGroup(group: THREE.Group) {
@@ -158,6 +191,6 @@ export function disposeGroup(group: THREE.Group) {
     m.geometry.dispose();
     if ((o as THREE.InstancedMesh).isInstancedMesh) (o as THREE.InstancedMesh).dispose();
     const mats = Array.isArray(m.material) ? m.material : [m.material];
-    for (const mm of mats as THREE.MeshStandardMaterial[]) { mm.map?.dispose(); mm.normalMap?.dispose(); mm.emissiveMap?.dispose(); mm.dispose(); }
+    for (const mm of mats as THREE.MeshStandardMaterial[]) { mm.map?.dispose(); mm.normalMap?.dispose(); mm.roughnessMap?.dispose(); mm.emissiveMap?.dispose(); mm.dispose(); }
   });
 }

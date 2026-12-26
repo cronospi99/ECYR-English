@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { KERB, LOOP_HW, type Frame, type Track } from './track';
 import { makeOcean } from '@/features/run/ocean';
+import { relief } from './look/textures';
 
 export const BASE_Y = -0.06;
 
@@ -65,7 +66,7 @@ function noiseField(N: number, octaves: [number, number][], seed: number) {
 /** Asphalt (u across the road, v along 12 m): soft aggregate in several octaves (no single-pixel
     speckle, so it does not shimmer far away), rubbered racing lines, repair patches, a few fine
     cracks, worn white edge lines and a dashed centre line; plus a matching normal map. */
-let asphaltCache: (THREE.CanvasTexture & { normal: THREE.CanvasTexture }) | null = null;
+let asphaltCache: (THREE.CanvasTexture & { normal: THREE.CanvasTexture; rough: THREE.DataTexture }) | null = null;
 export function asphaltTexture() {
   // built once (a disposed texture uploads again when a new track uses it)
   if (asphaltCache) return asphaltCache;
@@ -115,7 +116,13 @@ export function asphaltTexture() {
   nx.putImageData(ni, 0, 0);
   const normal = new THREE.CanvasTexture(nc);
   normal.wrapS = normal.wrapT = THREE.RepeatWrapping;
-  asphaltCache = Object.assign(map, { normal });
+  // how rough it is: the line the tyres polish is smoother, paint is smooth, cracks and patches are not
+  const { roughnessMap: rough, normalMap: spare } = relief(map, { bump: 0, height: () => 0, rough: (cr, _g, _b, u, w) => {
+    const pol = Math.exp(-(((u - 0.3) / 0.09) ** 2)) + Math.exp(-(((u - 0.7) / 0.09) ** 2)), k = n[Math.floor(w * (N - 1)) * N + Math.floor(u * (N - 1))];
+    return cr > 0.6 ? 0.45 : 0.8 + (k - 0.5) * 0.35 - pol * 0.2;
+  } });
+  spare.dispose();
+  asphaltCache = Object.assign(map, { normal, rough });
   return asphaltCache;
 }
 
@@ -290,14 +297,19 @@ export function buildTrackMeshes(track: Track, world: THREE.Material, st: TrackS
       if (st.road === 'asphalt') {
         const tex = asphaltTexture();
         tex.anisotropy = tex.normal.anisotropy = 16;
-        mat = new THREE.MeshStandardMaterial({ map: tex, normalMap: tex.normal, normalScale: new THREE.Vector2(0.28, 0.28), roughness: 0.86, metalness: 0 });
+        mat = new THREE.MeshStandardMaterial({ map: tex, normalMap: tex.normal, normalScale: new THREE.Vector2(.3, .3), roughnessMap: tex.rough, roughness: 1, metalness: 0 });
       } else {
         const tex = st.road === 'planks' ? planksTexture() : roofTexture();
         tex.anisotropy = 16;
-        mat = new THREE.MeshStandardMaterial({ map: tex, roughness: st.road === 'planks' ? 0.78 : 0.9, metalness: 0 });
+        const wood = st.road === 'planks', { normalMap, roughnessMap } = relief(tex, wood
+          ? { size: 1024, bump: 2.2, height: (r, g, b) => (r + g + b) / 3, rough: (r, g, b, u) => (r + g + b > 2.3 ? 0.42 : 0.62 + (0.45 - r) * 0.7 - Math.exp(-(((u - 0.5) / 0.3) ** 2)) * 0.1) }
+          : { size: 1024, bump: 1.6, height: (r, g, b) => (r + g + b) / 3 * (r > 0.6 ? 0.3 : 1), rough: (r) => (r > 0.6 ? 0.45 : 0.82 + (0.25 - r) * 0.8) });
+        roughnessMap.anisotropy = normalMap.anisotropy = 8;
+        mat = new THREE.MeshStandardMaterial({ map: tex, normalMap, roughnessMap, normalScale: new THREE.Vector2(0.7, 0.7), roughness: 1, metalness: 0 });
       }
     }
     const road = new THREE.Mesh(g, mat);
+    road.userData.road = true;
     road.receiveShadow = true;
     group.add(road);
   }
@@ -407,7 +419,8 @@ export function buildTrackMeshes(track: Track, world: THREE.Material, st: TrackS
     g.setAttribute('uv', new THREE.Float32BufferAttribute(sideStrip.uv, 2));
     g.computeVertexNormals();
     const tex = sideTexture(st.side);
-    const sm = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8, side: THREE.DoubleSide, ...(st.side === 'neon' ? { emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.5 } : {}) });
+    const panes = st.side === 'windows', rl = relief(tex, { bump: panes ? 1.6 : 2.6, height: (r, g, b) => (r + g + b) / 3, rough: (r, _g, b) => (panes && b > r + 0.05 ? 0.12 : 0.82) });
+    const sm = new THREE.MeshStandardMaterial({ map: tex, ...rl, roughness: 1, side: THREE.DoubleSide, ...(st.side === 'neon' ? { emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.5 } : {}) });
     const m = new THREE.Mesh(g, sm);
     m.receiveShadow = true;
     group.add(m);
@@ -429,7 +442,9 @@ export function buildTrackMeshes(track: Track, world: THREE.Material, st: TrackS
     g.setAttribute('uv', new THREE.Float32BufferAttribute(S.uv, 2));
     g.computeVertexNormals();
     tex.anisotropy = 16;
-    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tex, roughness: rough, metalness: 0.05, side: THREE.DoubleSide }));
+    // seams and bolts stand out, and worn paint shines less than the panel around it
+    const rl = relief(tex, { bump: S === barS ? 2.4 : 1.2, height: (r, g, b) => Math.min(1, (r + g + b) / 1.6), rough: (r, g, b) => rough + (Math.max(r, g, b) < 0.75 ? 0.25 : 0) });
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tex, ...rl, normalScale: new THREE.Vector2(0.6, 0.6), roughness: 1, metalness: 0.05, side: THREE.DoubleSide }));
     m.receiveShadow = true; m.castShadow = S === barS;
     group.add(m);
   }
@@ -466,7 +481,7 @@ export function buildTrackMeshes(track: Track, world: THREE.Material, st: TrackS
       g.computeVertexNormals();
       const tex = rampTexture();
       tex.anisotropy = 8;
-      const deck = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55, metalness: 0.25 }));
+      const deck = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tex, ...relief(tex, { bump: 1.8, height: (r, g, b) => (r + g + b) / 3 * (r > 0.8 ? 0.55 : 1), rough: (r) => (r > 0.8 ? 0.62 : 0.4) }), roughness: 1, metalness: 0.25 }));
       deck.receiveShadow = true;
       group.add(deck);
     }
@@ -575,7 +590,7 @@ function buildLoopsAndWater(track: Track, group: THREE.Group, world: THREE.Mater
     g.setIndex(idx);
     const tex = asphaltTexture();
     // a little self-light: the inside of the loop faces away from the sun most of the way round
-    const road = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tex, normalMap: tex.normal, normalScale: new THREE.Vector2(0.28, 0.28), roughness: 0.8, side: THREE.DoubleSide, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.35 }));
+    const road = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tex, normalMap: tex.normal, normalScale: new THREE.Vector2(0.4, 0.4), roughnessMap: tex.rough, roughness: 1, side: THREE.DoubleSide, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.35 }));
     road.receiveShadow = true; road.castShadow = true;
     group.add(road);
     // the gantry: two towers beside the loop and a beam over it, with struts to the ribbon's sides

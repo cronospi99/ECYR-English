@@ -19,6 +19,7 @@ import { KartSelect } from './KartSelect';
 import { garage } from './garage';
 import { GameTitle } from '@/components/brand/GameTitle';
 import { GameLangToggle } from '@/components/GameLangToggle';
+import { setTierPref, tierPref, type TierPref } from './look/quality';
 import { t, useGameLang } from '@/lib/gameLang';
 import { RUN_LEVELS } from '@/features/run/questions';
 import { CUPS, MAX_BOTS, MAX_LAPS, RaceGame, TOUCH_OFF, fmt, ordinal, type Hud, type Mode, type Toast, type TouchState } from './engine';
@@ -600,6 +601,10 @@ function RaceScreen({ client }: { client?: RacersClient }) {
             <Btn tone="white" onClick={() => game?.restart()}><RotateCcw size={20} /> {hud?.mode === 'gp' ? t('Restart Grand Prix', 'Reiniciar Gran Premio') : t('Restart race', 'Reiniciar carrera')}</Btn>
             <Btn tone="ghost" onClick={() => game?.toMenu()}><Home size={20} /> {t('Menu', 'Menú')}</Btn>
             {touchUi && gasSeg}
+            <div>
+              <div className="mb-1 text-[12px] font-bold text-white/70">{t('Graphics', 'Calidad gráfica')}</div>
+              <Seg<TierPref> value={tierPref()} onChange={(q) => { setTierPref(q); game?.look.setTier(q === 'auto' ? null : q); force((n) => n + 1); }} options={[{ id: 'auto', label: 'Auto' }, { id: 'light', label: t('Low', 'Baja') }, { id: 'mid', label: t('Mid', 'Media') }, { id: 'high', label: t('High', 'Alta') }]} />
+            </div>
             <div className="flex justify-center gap-2">
               <GameLangToggle />
               <Toggle on={prefs.music} onClick={() => { setPref('music', !prefs.music); force((n) => n + 1); }} label={t('Music', 'Música')}><Music size={19} /></Toggle>
