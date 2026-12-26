@@ -1,0 +1,18 @@
+
+play
+  ok   do/park: tocar a otra persona responde "No"
+  ok   do/park: un doble toque cuenta un solo fallo
+  ok   do/park: 4 preguntas resueltas, puntaje 3 (un fallo a propósito)
+  ok   look/park: tocar a otra persona responde "No"
+  ok   look/park: un doble toque cuenta un solo fallo
+  ok   look/park: 4 preguntas resueltas, puntaje 3 (un fallo a propósito)
+  ok   do/fair: tocar a otra persona responde "No"
+  ok   do/fair: un doble toque cuenta un solo fallo
+  ok   do/fair: 4 preguntas resueltas, puntaje 3 (un fallo a propósito)
+  ok   look/fair: tocar a otra persona responde "No"
+  ok   look/fair: un doble toque cuenta un solo fallo
+  ok   look/fair: 4 preguntas resueltas, puntaje 3 (un fallo a propósito)
+  ok   play: 0 errores de consola 
+
+13 ok, 0 fallos
+salida: 0
