@@ -1,0 +1,2 @@
+errores 0 []
+salida: 0
