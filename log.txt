@@ -1,0 +1,39 @@
+     National Stadium         acera   parado  99 % (cámara 1.00)  al arrancar 97 89 98 101 %  tirón 0.0 / 0.7 m/s por cuadro
+     National Stadium         puerta  parado  95 % (cámara 0.17)  al arrancar 96 101 8 107 %  tirón 4.7 / 0.8 m/s por cuadro
+     Copy Center              acera   parado 103 % (cámara 1.00)  al arrancar 99 104 100 99 %  tirón 0.7 / 0.5 m/s por cuadro
+     Copy Center              puerta  parado  68 % (cámara 0.06)  al arrancar 87 101 101 102 %  tirón 4.4 / 2.1 m/s por cuadro
+     Lucho's Barber Shop      acera   parado 102 % (cámara 1.00)  al arrancar 100 96 100 101 %  tirón 2.5 / 0.4 m/s por cuadro
+     Lucho's Barber Shop      puerta  parado  76 % (cámara 0.06)  al arrancar 93 94 101 0 %  tirón 6.6 / 1.3 m/s por cuadro
+     Post Office              acera   parado  98 % (cámara 1.00)  al arrancar 97 103 96 7 %  tirón 0.7 / 1.2 m/s por cuadro
+     Post Office              puerta  parado  80 % (cámara 0.06)  al arrancar 95 102 101 96 %  tirón 4.6 / 1.5 m/s por cuadro
+     Music Box                acera   parado  93 % (cámara 1.00)  al arrancar 61 102 104 103 %  tirón 3.0 / 2.8 m/s por cuadro
+     Music Box                puerta  parado  71 % (cámara 0.17)  al arrancar 98 103 101 102 %  tirón 3.3 / 1.9 m/s por cuadro
+     Toy Planet               acera   parado  99 % (cámara 1.00)  al arrancar 93 99 103 98 %  tirón 0.5 / 0.5 m/s por cuadro
+     Toy Planet               puerta  parado  69 % (cámara 0.06)  al arrancar 94 102 102 103 %  tirón 5.7 / 6.3 m/s por cuadro
+     Karol's Hair Salon       acera   parado 101 % (cámara 1.00)  al arrancar 100 102 101 95 %  tirón 1.7 / 0.7 m/s por cuadro
+     Karol's Hair Salon       puerta  parado  51 % (cámara 0.11)  al arrancar 88 88 102 101 %  tirón 4.5 / 0.9 m/s por cuadro
+     Paper & Pen              acera   parado 103 % (cámara 1.00)  al arrancar 95 95 99 101 %  tirón 1.4 / 0.7 m/s por cuadro
+     Paper & Pen              puerta  parado  75 % (cámara 0.17)  al arrancar 95 103 106 105 %  tirón 3.7 / 0.9 m/s por cuadro
+     Comic Kingdom            acera   parado 100 % (cámara 1.00)  al arrancar 99 98 102 104 %  tirón 0.1 / 0.6 m/s por cuadro
+     Comic Kingdom            puerta  parado  59 % (cámara 0.06)  al arrancar 89 101 101 99 %  tirón 5.3 / 0.4 m/s por cuadro
+     Wall Street Bank         acera   parado  98 % (cámara 1.00)  al arrancar 95 99 92 100 %  tirón 0.1 / 0.7 m/s por cuadro
+     Wall Street Bank         puerta  parado  60 % (cámara 0.11)  al arrancar 84 99 102 100 %  tirón 5.1 / 0.8 m/s por cuadro
+     Marina Boat Rental       acera   parado 101 % (cámara 1.00)  al arrancar 104 101 105 105 %  tirón 1.4 / 1.2 m/s por cuadro
+     Marina Boat Rental       puerta  parado  88 % (cámara 0.11)  al arrancar 89 100 105 105 %  tirón 4.9 / 0.4 m/s por cuadro
+     Botero Square Gallery    acera   parado  98 % (cámara 1.00)  al arrancar 104 99 100 98 %  tirón 0.7 / 0.4 m/s por cuadro
+     Botero Square Gallery    puerta  parado  81 % (cámara 0.06)  al arrancar 83 102 103 99 %  tirón 7.1 / 1.0 m/s por cuadro
+     Olympic Swimming Pool    acera   parado  99 % (cámara 1.00)  al arrancar 98 100 100 101 %  tirón 1.8 / 0.7 m/s por cuadro
+     Olympic Swimming Pool    puerta  parado  93 % (cámara 0.11)  al arrancar 85 101 99 100 %  tirón 4.8 / 0.5 m/s por cuadro
+     Smile Dental Clinic      acera   parado 101 % (cámara 1.00)  al arrancar 90 96 101 100 %  tirón 0.0 / 0.7 m/s por cuadro
+     Smile Dental Clinic      puerta  parado  25 % (cámara 0.11)  al arrancar 72 101 78 104 %  tirón 4.8 / 0.7 m/s por cuadro
+     Usaquén Flea Market      acera   parado 102 % (cámara 0.39)  al arrancar 101 101 105 105 %  tirón 3.0 / 2.3 m/s por cuadro
+     Usaquén Flea Market      puerta  parado  65 % (cámara 0.17)  al arrancar 94 102 95 106 %  tirón 4.3 / 0.9 m/s por cuadro
+     Boardwalk Café           acera   parado 101 % (cámara 1.00)  al arrancar 101 102 102 110 %  tirón 3.2 / 0.8 m/s por cuadro
+     Boardwalk Café           puerta  parado  55 % (cámara 0.04)  al arrancar 87 95 103 102 %  tirón 5.3 / 0.4 m/s por cuadro
+  ok   parado junto a la acera el taxi se ve siempre (mínimo 93 %)
+  ok   subido a la acera contra la fachada: 1 de 16 con menos del 45 % a la vista (bajo una marquesina), y todos se ven al avanzar
+  ok   al volver a arrancar: 3 de 128 vistas con menos del 40 %
+  ok   sin tirones al arrancar: la velocidad de la cámara cambia como mucho 2.8 m/s en un cuadro (saliendo de una puerta, 6.3)
+  ok   errores 0 
+5 bien, 0 mal
+salida: 0
