@@ -1,0 +1,38 @@
+
+  [32m[1mVITE[22m v8.3.4[39m  [2mready in [0m[1m240[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5188[22m/[39m
+[2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+female-adult-01 1.005 0.984
+female-adult-03 0.998 0.948
+female-adult-05 1 0.977
+female-adult-08 1 0.909
+female-adult-11 1.001 1
+female-adult-14 1.005 1.068
+male-adult-01 1.001 1
+male-adult-03 0.997 1
+male-adult-06 1.002 0.891
+male-adult-09 0.997 0.928
+male-adult-12 0.996 0.918
+male-adult-15 1.003 1.075
+male-adult-18 1 0.946
+female-child-01 0.826 0.886
+male-child-01 0.79 0.978
+medical-female-01 1.002 1.095
+police-male-01 0.999 1.03
+chef-female-01 0.999 1.031
+construction-male-01 1.02 0.988
+fire-male-01 1.024 1.041
+gardener-male-01 0.991 1.04
+business-female-01 0.999 1.061
+business-male-02 1 0.972
+pilot-male-01 1.013 0.953
+medical-male-01 0.996 1.007
+hoja todos-sentados
+hoja todos-sentados-mirando
+hoja todos-corriendo
+hoja todos-de-pie
+hoja todos-sentados-ligero
+hoja todos-sentados-mirando-ligero
+hoja todos-corriendo-ligero
+hoja todos-de-pie-ligero
