@@ -1,0 +1,8 @@
+Taxi Rush
+  ok   recoge pasajeros conduciendo con las teclas (3) y contesta preguntas (6)
+  ok   carreras completas: 3, perdidas 0, $429
+  ok   meta cumplida: pantalla de resultados
+  ok   vuelve al garaje
+  ok   errores de consola: 0 
+5 bien, 0 mal
+salida: 0
