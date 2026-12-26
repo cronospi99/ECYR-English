@@ -1,0 +1,23 @@
+
+play
+  ok   do/hospital: tocar a otra persona responde "No"
+  ok   do/hospital: un doble toque cuenta un solo fallo
+  ok   do/hospital: 4 preguntas resueltas, puntaje 3 (un fallo a propósito)
+  ok   look/hospital: tocar a otra persona responde "No"
+  ok   look/hospital: un doble toque cuenta un solo fallo
+  ok   look/hospital: 4 preguntas resueltas, puntaje 3 (un fallo a propósito)
+  ok   do/livingRoom: tocar a otra persona responde "No"
+  ok   do/livingRoom: un doble toque cuenta un solo fallo
+  ok   do/livingRoom: 4 preguntas resueltas, puntaje 3 (un fallo a propósito)
+  ok   look/livingRoom: tocar a otra persona responde "No"
+  ok   look/livingRoom: un doble toque cuenta un solo fallo
+  ok   look/livingRoom: 4 preguntas resueltas, puntaje 3 (un fallo a propósito)
+  ok   do/hospital: tocar a otra persona responde "No"
+  ok   do/hospital: un doble toque cuenta un solo fallo
+  FAIL do/hospital: 4 preguntas resueltas, puntaje 2 (un fallo a propósito) [{"a":15,"busca":15,"justo":false,"cerca":[15,18],"chica":true,"anda":false,"hace":491},{"a":15,"busca":15,"justo":true,"cerca":[15,18],"chica":true,"anda":false,"hace":595},{"a":0,"busca":27,"justo":true,"cerca":[0,1],"chica":true,"anda":false,"hace":816},{"a":0,"busca":27,"justo":true,"cerca":[0,1],"chica":true,"anda":false,"hace":830},{"a":27,"busca":27,"justo":true,"cerca":[27],"chica":true,"anda":true,"hace":1},{"a":27,"busca":27,"justo":true,"cerca":[27],"chica":true,"anda":true,"hace":0},{"a":16,"busca":17,"justo":false,"cerca":[16],"chica":true,"anda":false,"hace":1215},{"a":17,"busca":17,"justo":true,"cerca":[17],"chica":false,"anda":false,"hace":930},{"a":17,"busca":17,"justo":true,"cerca":[17],"chica":false,"anda":false,"hace":1231},{"a":0,"busca":0,"justo":true,"cerca":[0],"chica":false,"anda":false,"hace":243},{"a":0,"busca":0,"justo":false,"cerca":[0],"chica":false,"anda":false,"hace":897}]
+  ok   look/hospital: tocar a otra persona responde "No"
+  ok   look/hospital: un doble toque cuenta un solo fallo
+  FAIL look/hospital: 4 preguntas resueltas, puntaje 2 (un fallo a propósito) [{"a":13,"busca":13,"justo":true,"cerca":[13,20],"chica":true,"anda":false,"hace":358},{"a":13,"busca":13,"justo":true,"cerca":[13,20],"chica":true,"anda":false,"hace":512},{"a":0,"busca":28,"justo":true,"cerca":[0,1],"chica":true,"anda":false,"hace":441},{"a":0,"busca":28,"justo":true,"cerca":[0,1],"chica":true,"anda":false,"hace":465},{"a":28,"busca":28,"justo":true,"cerca":[28],"chica":true,"anda":true,"hace":1},{"a":28,"busca":28,"justo":true,"cerca":[28],"chica":true,"anda":true,"hace":1},{"a":7,"busca":2,"justo":false,"cerca":[7],"chica":false,"anda":false,"hace":1903},{"a":2,"busca":2,"justo":true,"cerca":[2],"chica":false,"anda":false,"hace":579},{"a":2,"busca":2,"justo":true,"cerca":[2],"chica":false,"anda":false,"hace":1523},{"a":24,"busca":24,"justo":true,"cerca":[24],"chica":true,"anda":true,"hace":1},{"a":24,"busca":24,"justo":true,"cerca":[24],"chica":true,"anda":true,"hace":1}]
+  ok   play: 0 errores de consola 
+
+17 ok, 2 fallos
