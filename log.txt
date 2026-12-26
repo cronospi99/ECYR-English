@@ -1,0 +1,32 @@
+servidor http://localhost:5392
+  ok   pantalla de clase con "Soy el profe" y "Unirme con código"
+  ok   sala creada con código Z9C2
+  ok   enlace de unión correcto (http://localhost:5392/taxi/join/Z9C2)
+  ok   el QR codifica el enlace /taxi/join/CODE
+  ok   el proyector está conectado al relay
+  ok   el enlace del QR rellena el código en el móvil
+  ok   3 alumnos en el lobby: Ana Sim | Beto Sim | Mia Móvil
+  ok   el móvil carga el módulo Taxi Rush en modo live (iframe)
+  ok   el taxi del alumno espera al profe en la sala de espera
+  ok   el proyector pasa a la ronda con marcador en vivo
+  ok   los simulados reciben "go" (ronda 1/2, 120 s, roster 3)
+  ok   el taxi del móvil arranca la ronda (HUD con dinero)
+  ok   marcador con 3 filas: 1Ana Sim$24369/12 | 2Beto Sim$13534/6 | 3Mia Móvil$000/0
+  ok   el marcador ordena por dinero (Ana Sim primera)
+  ok   reconexión de un alumno: recupera la ronda 1 con 84/120 s y $175
+  ok   el móvil recarga la página y el iframe recibe de nuevo la ronda en curso
+  ok   el reloj de la ronda sigue contando desde donde iba (⏱ 1:20, no desde 2:00 de nuevo)
+  ok   resultados de la ronda 1 con los 3 alumnos
+  ok   los alumnos reciben "res" con el puesto
+  ok   la ronda 2 arranca (go r=2, ronda 2/2)
+  ok   resultados de la ronda 2
+  ok   podio final con los totales sumados
+  ok   los alumnos reciben "pod" con los totales (Ana $549 > Beto $300)
+  ok   el profe vuelve al lobby para otra sesión
+  ok   Racers /racers/class carga
+  ok   Racers /racers/join carga
+  ok   Racers /racers/host carga con QR y código
+  ok   0 errores de consola
+
+28 ok, 0 fallos. Capturas en /tmp/taxi-live
+salida: 0
