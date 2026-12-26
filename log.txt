@@ -1,0 +1,24 @@
+
+play
+  ok   do/hospital: tocar a otra persona responde "No"
+  ok   do/hospital: un doble toque cuenta un solo fallo
+  ok   do/hospital: 4 preguntas resueltas, puntaje 3 (un fallo a propósito)
+  ok   look/hospital: tocar a otra persona responde "No"
+  ok   look/hospital: un doble toque cuenta un solo fallo
+  ok   look/hospital: 4 preguntas resueltas, puntaje 3 (un fallo a propósito)
+  ok   do/amusement: tocar a otra persona responde "No"
+  ok   do/amusement: un doble toque cuenta un solo fallo
+  ok   do/amusement: 4 preguntas resueltas, puntaje 3 (un fallo a propósito)
+  ok   look/amusement: tocar a otra persona responde "No"
+  ok   look/amusement: un doble toque cuenta un solo fallo
+  ok   look/amusement: 4 preguntas resueltas, puntaje 3 (un fallo a propósito)
+  ok   do/school: tocar a otra persona responde "No"
+  ok   do/school: un doble toque cuenta un solo fallo
+  ok   do/school: 4 preguntas resueltas, puntaje 3 (un fallo a propósito)
+  ok   look/school: tocar a otra persona responde "No"
+  ok   look/school: un doble toque cuenta un solo fallo
+  ok   look/school: 4 preguntas resueltas, puntaje 3 (un fallo a propósito)
+  ok   play: 0 errores de consola 
+
+19 ok, 0 fallos
+salida: 0
