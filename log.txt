@@ -1,0 +1,38 @@
+
+taps
+  ok   park: 224 toques en el centro de 34 personas, 0 respuestas "No"
+  ok   park: 872 toques con el dedo 6 px al lado, 0 "No" (5 piden mirar de cerca)
+  ok   park: tallas creíbles (ancho ×0.86 a ×1.33)
+  ok   park: con la pista, todas las personas se ven y se tocan
+  ok   fair: 238 toques en el centro de 34 personas, 0 respuestas "No"
+  ok   fair: 904 toques con el dedo 6 px al lado, 0 "No" (10 piden mirar de cerca)
+  ok   fair: tallas creíbles (ancho ×0.86 a ×1.33)
+  ok   fair: con la pista, todas las personas se ven y se tocan
+  ok   amusement: 224 toques en el centro de 34 personas, 0 respuestas "No"
+  ok   amusement: 876 toques con el dedo 6 px al lado, 0 "No" (13 piden mirar de cerca)
+  ok   amusement: tallas creíbles (ancho ×0.86 a ×1.33)
+  ok   amusement: con la pista, todas las personas se ven y se tocan
+  ok   hospital: 219 toques en el centro de 34 personas, 0 respuestas "No"
+  ok   hospital: 844 toques con el dedo 6 px al lado, 0 "No" (18 piden mirar de cerca)
+  ok   hospital: tallas creíbles (ancho ×0.86 a ×1.33)
+  ok   hospital: con la pista, todas las personas se ven y se tocan
+  ok   school: 154 toques en el centro de 34 personas, 0 respuestas "No"
+  ok   school: 608 toques con el dedo 6 px al lado, 0 "No" (0 piden mirar de cerca)
+  ok   school: tallas creíbles (ancho ×0.86 a ×1.33)
+  ok   school: con la pista, todas las personas se ven y se tocan
+  ok   livingRoom: 88 toques en el centro de 13 personas, 0 respuestas "No"
+  ok   livingRoom: 340 toques con el dedo 6 px al lado, 0 "No" (0 piden mirar de cerca)
+  ok   livingRoom: tallas creíbles (ancho ×0.86 a ×1.05)
+  ok   livingRoom: con la pista, todas las personas se ven y se tocan
+  ok   taps: 0 errores de consola 
+
+wear
+  ok   Wear Them!: doble toque en Vestir abre una sola partida
+  ok   Wear Them!: soltar fuera del lienzo termina el giro
+  ok   Wear Them!: tras perder la GPU se vuelve a montar en el mismo paso
+  ok   Wear Them!: «atrás» vuelve al inicio del juego
+  ok   Wear Them!: sin voz después de salir
+  ok   wear: 0 errores de consola 
+
+31 ok, 0 fallos
+salida: 0
