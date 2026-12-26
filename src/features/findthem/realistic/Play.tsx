@@ -95,7 +95,8 @@ export default function Play({ first, mode, onExit }: { first: MapId; mode: Clue
   const live = useRef({ q, qIdx, count: questions.length, mapIdx, misses, hinted, status });
   live.current = { q, qIdx, count: questions.length, mapIdx, misses, hinted, status };
   // con la pregunta nueva ya en pantalla se vuelve a aceptar toques
-  useLayoutEffect(() => { busy.current = false; }, [q, status]);
+  const shownAt = useRef(0);
+  useLayoutEffect(() => { busy.current = false; shownAt.current = performance.now(); }, [q, status]);
 
   const timers = useRef(new Set<number>());
   const later = useCallback((f: () => void, ms: number) => {
@@ -241,15 +242,21 @@ export default function Play({ first, mode, onExit }: { first: MapId; mode: Clue
   }, []);
 
   const lastMiss = useRef({ idx: -1, at: 0 });
-  const onTap = useCallback((tap: Tap, _x?: number, _y?: number, at = performance.now()) => {
+  /** La última persona encontrada: un toque de más sobre ella no es un fallo de la pregunta que acaba de salir. */
+  const lastFound = useRef(-1);
+  const onTap = useCallback((tap: Tap, _x?: number, _y?: number, at = performance.now(), down = at) => {
     const w = worldRef.current;
     const { q: now, status: st, misses: n, hinted: helped } = live.current;
     const target = now && w?.agents[now.target];
     if (!w || !now || !target || busy.current || st !== 'ready') return;
+    // el dedo se apoyó antes de que se viera esta pregunta (un celular trabado atiende los toques tarde): era para la
+    // anterior. Compararlo con la nueva respondía "No" a quien acababa de acertar
+    if (down < shownAt.current) return;
     const touched = tap.near.includes(target);
     // con el dedo al lado (no encima de nadie), cuenta la persona buscada si es una de las que tapa el dedo
     if (tap.hit === target || (touched && !tap.exact)) {
       busy.current = true;
+      lastFound.current = target.idx;
       w.celebrate(target);
       const clean = n === 0 && !helped, m = live.current.mapIdx, k = live.current.qIdx;
       if (clean) { setScore((s) => s + 1); setMapScore((s) => s + 1); setTour((a) => { const b = [...a]; b[m] = (b[m] ?? 0) + 1; return b; }); }
@@ -269,6 +276,8 @@ export default function Play({ first, mode, onExit }: { first: MapId; mode: Clue
       say(text);
       return;
     }
+    // la persona de la pregunta anterior, tocada otra vez justo cuando cambia la pregunta
+    if (tap.hit.idx === lastFound.current && at - shownAt.current < 1200) return;
     // doble toque sobre la misma persona: un solo fallo (`at` = cuándo se tocó, no cuándo se atiende: un celular
     // trabado puede tardar en atender el segundo)
     if (lastMiss.current.idx === tap.hit.idx && at - lastMiss.current.at < 900) return;

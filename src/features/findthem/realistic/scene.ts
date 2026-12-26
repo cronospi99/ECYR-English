@@ -137,6 +137,7 @@ export class FindWorld {
   private inset = 0;
   private dragged = false;
   private downTap: Tap | null = null;
+  private downAt = 0;
   /** Arrastre con botón derecho o central, Ctrl, Shift o Alt (o en modo girar): gira e inclina en vez de mover. */
   private orbitDrag = false;
   private downButton = 0;
@@ -148,7 +149,8 @@ export class FindWorld {
   onView: ((yawDeg: number, pitchDeg: number) => void) | null = null;
   private lastView = '';
   /** Toque sin arrastrar sobre alguien: la página decide qué hacer. */
-  onTap: ((tap: Tap, x: number, y: number, at: number) => void) | null = null;
+  /** `at`: cuándo se levantó el dedo; `down`: cuándo se apoyó (ms, como performance.now()). */
+  onTap: ((tap: Tap, x: number, y: number, at: number, down: number) => void) | null = null;
   /** El navegador quitó la GPU (celular en segundo plano, controlador reiniciado): hay que montar la escena otra vez. */
   onLost: (() => void) | null = null;
   lost = false;
@@ -491,6 +493,7 @@ export class FindWorld {
       // a quién se apuntó: se mira al apoyar el dedo, porque quien corre ya avanzó unos 30 cm al levantarlo
       this.downTap = e.button === 0 ? this.pick(e.clientX, e.clientY, slackOf(e)) : null;
       this.downButton = e.button;
+      this.downAt = e.timeStamp;
       const keys = e.pointerType === 'mouse' && (e.ctrlKey || e.shiftKey || e.altKey || e.metaKey);
       const other = e.pointerType === 'mouse' && (e.button === 1 || e.button === 2);
       // en modo girar, Ctrl/Shift con el botón izquierdo hacen lo contrario (mover), para tener los dos a mano
@@ -558,7 +561,7 @@ export class FindWorld {
     if (!p || this.pointers.size > 0) return;
     if (!this.dragged && this.downButton === 0 && e.type === 'pointerup') {
       const tap = this.downTap ?? this.pick(e.clientX, e.clientY, slackOf(e));
-      if (tap) this.onTap?.(tap, e.clientX, e.clientY, e.timeStamp);
+      if (tap) this.onTap?.(tap, e.clientX, e.clientY, e.timeStamp, this.downAt);
     }
     this.downTap = null;
     this.orbitDrag = false;

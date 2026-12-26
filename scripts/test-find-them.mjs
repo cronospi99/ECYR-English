@@ -10,6 +10,7 @@
  *  gpu    perder la GPU a mitad de partida y justo tras acertar; girar el celular
  *  taps   en cada lugar, tocar a cada persona visible (en su centro y con el dedo 6 px al lado) nunca responde "No";
  *         y la pista deja a cada persona a la vista y tocable
+ *  late   un toque que empezó antes de cambiar la pregunta, o de más sobre quien se acaba de encontrar, no es un "No"
  *  play   una partida de un lugar en cada modo, con un fallo y dobles toques, contando el puntaje
  *  wear   Wear Them!: atrás en plena partida, doble toque, arrastre soltado fuera y pérdida de la GPU
  * Sale con código 1 si algo falla.
@@ -24,7 +25,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { chromium } = require('playwright');
 const arg = (k, d) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d;
-const ONLY = arg('only', 'links,exit,gpu,taps,play,wear').split(',');
+const ONLY = arg('only', 'links,exit,gpu,taps,late,play,wear').split(',');
 const MAPS = arg('maps', 'park,fair,amusement,hospital,school,livingRoom').split(',');
 const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 };
 
@@ -213,6 +214,31 @@ async function taps(p) {
   }
 }
 
+/** Toques atrasados: el fallo raro de «respondió No a la persona correcta» (un equipo trabado los atiende tarde). */
+async function late(p) {
+  await start(p, 'park');
+  const r = await p.evaluate(async () => {
+    const w = window.__ecyrRocketbox, s = w.scene, wait = (f) => new Promise((ok, no) => { const t0 = performance.now(); (function again() { if (f()) ok(); else if (performance.now() - t0 > 60000) no(new Error('no llegó')); else setTimeout(again, 20); })(); });
+    const kind = () => document.querySelector('[data-testid=rb-msg]')?.dataset.kind ?? null, rest = (ms) => new Promise((ok) => setTimeout(ok, ms));
+    const first = w.current().target, a = s.agents[first], tap = (at, down) => s.onTap({ hit: a, exact: true, near: [a], small: false }, 0, 0, at, down);
+    const other = s.agents.find((b) => b.idx !== first && !w.questions().some((q) => q.target === b.idx));
+    tap(performance.now(), performance.now());
+    await wait(() => kind() === 'yes');
+    const down = performance.now();
+    await wait(() => w.current()?.target !== first && !kind());
+    s.onTap({ hit: other, exact: true, near: [other], small: false }, 0, 0, performance.now(), down); await rest(120);
+    const stale = kind();
+    tap(performance.now(), performance.now()); await rest(120);
+    const again = kind();
+    await rest(1300);
+    tap(performance.now(), performance.now()); await rest(250);
+    return { stale, again, later: kind() };
+  });
+  ok(r.stale === null, `un toque que empezó en la pregunta anterior no se responde (${r.stale})`);
+  ok(r.again === null, `tocar otra vez a quien se acaba de encontrar no es un fallo (${r.again})`);
+  ok(r.later === 'no', `más tarde, esa persona ya cuenta como cualquier otra (${r.later})`);
+}
+
 /** Punto del lienzo donde se ve a la persona `idx` y no lo tapa la interfaz. */
 const where = (p, idx) => p.evaluate((idx) => {
   const s = window.__ecyrRocketbox.scene, a = s.agents[idx], cv = s.renderer.domElement, V3 = s.camera.position.constructor, R = cv.getBoundingClientRect();
@@ -273,8 +299,8 @@ async function play(p) {
       }
       for (let tries = 0; tries < 6; tries++) {
         if (!(await tapOn(p, q.target))) { await p.evaluate((i) => { const s = window.__ecyrRocketbox.scene; s.focus(s.agents[i]); }, q.target); await sleep(1300); continue; }
-        await sleep(150);
-        const r = await kind();
+        // con el dibujo por software la respuesta tarda en salir: se espera a verla (antes, a veces se tocaba otra vez)
+        const r = await p.waitForSelector('[data-testid=rb-msg]:is([data-kind=yes],[data-kind=closer])', { timeout: 1500 }).then((m) => m.getAttribute('data-kind')).catch(() => null);
         if (r === 'yes') { solved++; if (!missed) expect++; await tapOn(p, q.target); break; }
         await sleep(1300);
       }
@@ -315,7 +341,7 @@ async function wear(p) {
   ok(await p.evaluate(() => window.__voice.size) === 0, 'Wear Them!: sin voz después de salir');
 }
 
-const PARTS = { links, exit, gpu, taps, play, wear };
+const PARTS = { links, exit, gpu, taps, late, play, wear };
 try {
   for (const name of ONLY) {
     console.log(`\n${name}`);
