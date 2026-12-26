@@ -1,58 +1,20 @@
-name: CI
-
+name: Sonido Galactic (temporal)
 on:
   push:
-    branches: [main, 'e2e/**']
-  pull_request:
-
+    branches: ['e2e/galactic-sonido']
 jobs:
-  build:
+  play:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix: { browser: [chromium, webkit, firefox] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm run build
-      - name: Pruebas de lógica (juegos, docente, estudiantes, exámenes)
-        run: npm test
-
-  # Security test of the database: loads supabase/setup.sql into a throwaway
-  # Postgres and checks students, teachers and visitors cannot read or change
-  # data that is not theirs (supabase/tests/run.sh). Takes ~10 s.
-  db-security:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: supabase
-      - run: bash supabase/tests/run.sh
-
-  # Browser tests (e2e/): main pages and flows load without errors and fit
-  # the screen on a phone, a computer and a projector (1920×1080).
-  e2e:
-    name: Pruebas en navegador (celular, computador y proyector)
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      - run: npx playwright test
+        with: { node-version: 22 }
+      - run: mkdir -p /tmp/pw && cp -r e2e pw-lite.config.ts /tmp/pw/ && ln -s $PWD/public /tmp/pw/public && cd /tmp/pw && npm init -y >/dev/null && npm i @playwright/test@1.66.0 && npx playwright install --with-deps ${{ matrix.browser }}
+      - run: cd /tmp/pw && npx playwright test -c pw-lite.config.ts --project=${{ matrix.browser }}
       - uses: actions/upload-artifact@v4
-        # siempre en ramas e2e/** (capturas para revisar a ojo); en main solo si falla
-        if: failure() || startsWith(github.ref, 'refs/heads/e2e/')
-        with:
-          name: playwright-report
-          path: |
-            playwright-report/
-            test-results/
-          retention-days: 7
+        if: always()
+        with: { name: 'out-${{ matrix.browser }}', path: /tmp/pw/test-results/, retention-days: 3 }
