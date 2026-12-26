@@ -1,0 +1,16 @@
+
+late
+  ok   un toque que empezó en la pregunta anterior no se responde (null)
+  ok   tocar otra vez a quien se acaba de encontrar no es un fallo (null)
+  ok   más tarde, esa persona ya cuenta como cualquier otra (no)
+  ok   late: 0 errores de consola 
+
+gpu
+  ok   GPU perdida: la escena vuelve sola con la misma pregunta (Find the pilot who is sitting on a bench.)
+  ok   GPU perdida tras acertar: sigue en la pregunta 2 con 1 punto
+  ok   celular acostado: lienzo 844×390 (cámara 2.16), 0 botones fuera
+  ok   tras perder la GPU dos veces: motores creados 3 = liberados 3, caché 0
+  ok   gpu: 0 errores de consola 
+
+9 ok, 0 fallos
+salida: 0
