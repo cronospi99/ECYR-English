@@ -70,14 +70,13 @@ Sin shaders preparados en ruta ni errores en ninguno de los dos.
 5. Decidir si vale la pena el reflejo plano real en calidad alta y ultra. No está hecho y es opcional.
 6. Revisión en navegador (`npm run build` ya pasa), entrada en `CAMBIOS.txt` y publicar.
 
-## 3. Referencia de jugabilidad (necesita el visto bueno del usuario)
+## 3. Referencia de jugabilidad (resuelto)
 
-`node scripts/ref-da-world.mjs --compare scripts/da-world-tools/ref-gameplay.json` marca DISTINTO en 4 filas:
-passengers, drive, fares y traffic. El motivo es que el sonido antiguo gastaba números al azar al arrancar y el nuevo
-no. Al aislar ese azar, las 12 filas de Taxi salieron iguales. El archivo **no** se actualizó: hay que preguntarle al
-usuario. Si acepta:
+`scripts/da-world-tools/ref-gameplay.json` se regeneró el 26 de diciembre con el visto bueno del usuario, porque el
+sonido nuevo cambió el sorteo de pasajeros. La versión publicada (`114600e`) y la de la rama coinciden con ella en las
+16 filas. Si una fila vuelve a salir DISTINTO, es un cambio real de jugabilidad y hay que revisarlo:
 
-    node scripts/ref-da-world.mjs --out scripts/da-world-tools/ref-gameplay.json
+    node scripts/ref-da-world.mjs --compare scripts/da-world-tools/ref-gameplay.json
 
 ## 4. Rendimiento de Da World y Taxi Rush
 
