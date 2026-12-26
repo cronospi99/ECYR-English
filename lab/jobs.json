@@ -1,4 +1,1 @@
-[
- {"n":"q-wii","run":"node scripts/test-where-is-it-3d.mjs"},
- {"n":"q-wii-main","run":"git fetch -q --depth 1 origin main && git checkout -q FETCH_HEAD -- src && node scripts/test-where-is-it-3d.mjs"}
-]
+[{"n":"r-live","run":"node lab/live.mjs"}]
