@@ -1,0 +1,138 @@
+{
+ "game": "walk",
+ "quality": "medium",
+ "mobile": false,
+ "readyMs": 8094,
+ "downloadMB": 5.02,
+ "links": 32,
+ "errors": [],
+ "warnings": [],
+ "points": {
+  "corner": {
+   "calls": 39,
+   "tris": 64442,
+   "shadowCalls": 11,
+   "passes": 3,
+   "offscreen": 2,
+   "screenPasses": 1,
+   "screenMP": 1.05,
+   "canvas": "1920x1080",
+   "programs": 28,
+   "renderMs": 1.8,
+   "texMB": 71.4,
+   "rtMB": 27,
+   "bufMB": 14.1,
+   "cpu": {
+    "total": 0.5,
+    "player": 0,
+    "people": 0.4,
+    "city": 0
+   }
+  },
+  "hospital": {
+   "calls": 39,
+   "tris": 81076,
+   "shadowCalls": 10,
+   "passes": 3,
+   "offscreen": 2,
+   "screenPasses": 1,
+   "screenMP": 1.05,
+   "canvas": "1920x1080",
+   "programs": 28,
+   "renderMs": 1.1,
+   "texMB": 73.2,
+   "rtMB": 27,
+   "bufMB": 14.5,
+   "cpu": {
+    "total": 0.6,
+    "player": 0,
+    "people": 0.5,
+    "city": 0
+   }
+  },
+  "avenue": {
+   "calls": 81,
+   "tris": 173987,
+   "shadowCalls": 9,
+   "passes": 3,
+   "offscreen": 2,
+   "screenPasses": 1,
+   "screenMP": 1.05,
+   "canvas": "1920x1080",
+   "programs": 28,
+   "renderMs": 5.4,
+   "texMB": 80.4,
+   "rtMB": 27,
+   "bufMB": 17,
+   "cpu": {
+    "total": 0.8,
+    "player": 0,
+    "people": 0.7,
+    "city": 0
+   }
+  },
+  "square": {
+   "calls": 76,
+   "tris": 151525,
+   "shadowCalls": 10,
+   "passes": 3,
+   "offscreen": 2,
+   "screenPasses": 1,
+   "screenMP": 1.05,
+   "canvas": "1920x1080",
+   "programs": 28,
+   "renderMs": 1.4,
+   "texMB": 84.6,
+   "rtMB": 27,
+   "bufMB": 18,
+   "cpu": {
+    "total": 0.6,
+    "player": 0,
+    "people": 0.5,
+    "city": 0
+   }
+  },
+  "avenue-sunset": {
+   "calls": 78,
+   "tris": 167033,
+   "shadowCalls": 9,
+   "passes": 3,
+   "offscreen": 2,
+   "screenPasses": 1,
+   "screenMP": 1.05,
+   "canvas": "1920x1080",
+   "programs": 28,
+   "renderMs": 2.8,
+   "texMB": 82.7,
+   "rtMB": 27,
+   "bufMB": 17.9,
+   "cpu": {
+    "total": 0.7,
+    "player": 0,
+    "people": 0.6,
+    "city": 0
+   }
+  },
+  "avenue-night": {
+   "calls": 78,
+   "tris": 163226,
+   "shadowCalls": 9,
+   "passes": 3,
+   "offscreen": 2,
+   "screenPasses": 1,
+   "screenMP": 1.05,
+   "canvas": "1920x1080",
+   "programs": 28,
+   "renderMs": 1.7,
+   "texMB": 82.7,
+   "rtMB": 27,
+   "bufMB": 17.9,
+   "cpu": {
+    "total": 0.7,
+    "player": 0,
+    "people": 0.6,
+    "city": 0
+   }
+  }
+ }
+}
