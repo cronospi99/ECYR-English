@@ -1027,8 +1027,8 @@ export class TaxiMode {
     if (!cap.on) return;
     if (this.upright) { cap.combo = this.combo > 0 ? Math.max(50, box?.offsetHeight ?? 0) + 6 : 0; cap.ceiling = this.arrowTop(ARROW_LEAST); }
     const c = this.car, l = this.leavers[0], out = this.caption.who === 'rider' && !this.reactions.riding && !!l;
-    if (out) this.caption.update(dt, this.deps.engine.camera, l.x, c.ground + 1.5, l.z, 0.5, this.notices.bottom, this.notices.left);
-    else this.caption.update(dt, this.deps.engine.camera, c.x, c.y + 0.9, c.z, 1.75, this.notices.bottom, this.notices.left);
+    if (out) this.caption.update(dt, this.deps.engine.camera, l.x, c.ground + 1.5, l.z, 0.5, this.notices.bottom, this.notices.left, this.notices.top);
+    else this.caption.update(dt, this.deps.engine.camera, c.x, c.y + 0.9, c.z, 1.75, this.notices.bottom, this.notices.left, this.notices.top);
   }
 
   private upright = false; private comboUnder = false; private arrowSize = 1; private arrowWant = 1;
