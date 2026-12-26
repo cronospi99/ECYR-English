@@ -1,0 +1,23 @@
+
+play
+  ok   do/hospital: tocar a otra persona responde "No"
+  ok   do/hospital: un doble toque cuenta un solo fallo
+  ok   do/hospital: 4 preguntas resueltas, puntaje 3 (un fallo a propósito)
+  ok   look/hospital: tocar a otra persona responde "No"
+  ok   look/hospital: un doble toque cuenta un solo fallo
+  ok   look/hospital: 4 preguntas resueltas, puntaje 3 (un fallo a propósito)
+  ok   do/park: tocar a otra persona responde "No"
+  ok   do/park: un doble toque cuenta un solo fallo
+  ok   do/park: 4 preguntas resueltas, puntaje 3 (un fallo a propósito)
+  ok   look/park: tocar a otra persona responde "No"
+  ok   look/park: un doble toque cuenta un solo fallo
+  ok   look/park: 4 preguntas resueltas, puntaje 3 (un fallo a propósito)
+  ok   do/fair: tocar a otra persona responde "No"
+  ok   do/fair: un doble toque cuenta un solo fallo
+  ok   do/fair: 4 preguntas resueltas, puntaje 3 (un fallo a propósito)
+  FAIL look/fair: tocar a otra persona responde "No" (null; tocada 8, buscada 2, encontrada 18, toques [])
+  ok   look/fair: un doble toque cuenta un solo fallo
+  FAIL look/fair: 4 preguntas resueltas, puntaje 4 (un fallo a propósito) [{"a":18,"busca":18,"justo":true,"cerca":[18],"chica":false,"anda":false,"hace":464},{"a":18,"busca":18,"justo":true,"cerca":[18],"chica":false,"anda":false,"hace":2115},{"a":2,"busca":2,"justo":false,"cerca":[2],"chica":false,"anda":false,"hace":612},{"a":2,"busca":2,"justo":true,"cerca":[2],"chica":false,"anda":false,"hace":859},{"a":30,"busca":30,"justo":true,"cerca":[30],"chica":true,"anda":true,"hace":1},{"a":30,"busca":30,"justo":true,"cerca":[30],"chica":true,"anda":true,"hace":1},{"a":24,"busca":24,"justo":true,"cerca":[24],"chica":true,"anda":true,"hace":1},{"a":24,"busca":24,"justo":true,"cerca":[24],"chica":true,"anda":true,"hace":1}]
+  ok   play: 0 errores de consola 
+
+17 ok, 2 fallos
