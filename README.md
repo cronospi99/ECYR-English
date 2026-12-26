@@ -166,7 +166,8 @@ npm run build        # dist/
 2. *(Opcional)* Variables de entorno `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`, y `TTS_SIGNING_SECRET` para las voces naturales de `/api/tts` (ver [`supabase/README.md`](supabase/README.md) §5).
    Sin ellas se usa el proyecto público compartido con el IELTS Simulator; con `off`
    la app funciona sin conexión (progreso solo en el navegador).
-3. Deploy. Cada push a `main` despliega producción y cada PR una preview.
+3. Deploy. Cada push a `main` despliega producción. Aparte de `main` solo despliega la rama de
+   pruebas indicada en `vercel.json` (`git.deploymentEnabled`), para cuidar el cupo diario.
 
 ## Juegos en vivo (Class Wars, Impostor): servidor en tiempo real gratis
 

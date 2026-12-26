@@ -64,4 +64,7 @@ lo delegas al subagente de la capa correspondiente. Tú sí haces:
 - Language Defenders: `src/features/defenders/` (motor en `legacy/`).
 - Base de datos: `supabase/`. Funciones serverless: `api/`.
 - Registro de cambios para el usuario: `CAMBIOS.txt` (añadir una entrada por entrega).
+- Publicación en Vercel (cupo de 100 despliegues al día): solo despliegan `main` (producción) y la rama de pruebas
+  `claude/trusting-hawking-w76maz` (`git.deploymentEnabled` en `vercel.json`). Vercel lee el `vercel.json` de cada rama:
+  una rama sin ese archivo (p. ej. una suelta solo con capturas) sí despliega y gasta cupo. No subir ramas así.
 - Playwright y Chromium están preinstalados: `require('playwright')`; no ejecutar `playwright install`.
