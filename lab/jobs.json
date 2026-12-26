@@ -1,11 +1,8 @@
 [
- {"n":"c-ft-gpu","run":"node scripts/test-find-them.mjs --only=gpu"},
- {"n":"c-hud","run":"node scripts/test-taxi-hud.mjs --shots /tmp/out"},
- {"n":"c-cap","run":"node lab/taxi-shots.mjs --view 390x844 --touch --q low --caption --cams downtown,centre,coast --tag v; node lab/taxi-shots.mjs --view 360x640 --touch --q low --caption --cams centre,coast --tag s"},
- {"n":"c-high","run":"node scripts/route-da-world.mjs --game taxi --quality high --view 480x270 --every 15"},
- {"n":"c-high2","run":"node scripts/route-da-world.mjs --game walk --quality high --view 480x270 --every 15"},
- {"n":"c-ultra","run":"node scripts/route-da-world.mjs --game taxi --quality ultra --view 480x270 --every 20"},
- {"n":"c-hsky","run":"node lab/taxi-shots.mjs --skies rainy,dawn --q high --view 960x540 --cams centre,downtown --tag h"},
- {"n":"c-walk","run":"node scripts/bench-da-world.mjs --game walk --quality high --out /tmp/out"},
- {"n":"c-live","run":"node scripts/test-taxi-live.mjs"}
+ {"n":"d-play1","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=park,fair"},
+ {"n":"d-play2","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=fair,amusement"},
+ {"n":"d-play3","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=hospital,fair"},
+ {"n":"d-play4","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=school,livingRoom"},
+ {"n":"d-e2e","run":"node scripts/test-da-world-e2e.mjs --part taxi"},
+ {"n":"d-pw","run":"npm run build && npx playwright test findthem covers pages --project=desktop --project=phone"}
 ]
