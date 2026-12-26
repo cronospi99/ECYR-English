@@ -1,8 +1,8 @@
 [
- {"n":"d-play1","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=park,fair"},
- {"n":"d-play2","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=fair,amusement"},
- {"n":"d-play3","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=hospital,fair"},
- {"n":"d-play4","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=school,livingRoom"},
- {"n":"d-e2e","run":"node scripts/test-da-world-e2e.mjs --part taxi"},
- {"n":"d-pw","run":"npm run build && npx playwright test findthem covers pages --project=desktop --project=phone"}
+ {"n":"e-hud","run":"node scripts/test-taxi-hud.mjs --shots /tmp/out"},
+ {"n":"e-hsky","run":"node lab/taxi-shots.mjs --skies rainy,storm,dusk --q high --view 960x540 --cams centre,downtown --tag h"},
+ {"n":"e-high","run":"node scripts/route-da-world.mjs --game taxi --quality high --view 480x270 --every 15"},
+ {"n":"e-walk","run":"node scripts/bench-da-world.mjs --game walk --quality high --out /tmp/out"},
+ {"n":"e-ref","run":"node scripts/ref-da-world.mjs --compare scripts/da-world-tools/ref-gameplay.json"},
+ {"n":"e-voices","run":"node scripts/test-taxi-voices.mjs --part navegador"}
 ]
