@@ -1,8 +1,9 @@
 [
- {"n":"l-taps","run":"node scripts/test-find-them.mjs --only=taps"},
- {"n":"l-rest","run":"node scripts/test-find-them.mjs --only=late,links,exit,gpu,wear"},
- {"n":"l-play1","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=park,fair,amusement"},
- {"n":"l-play2","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=hospital,school,livingRoom"},
- {"n":"l-pw","run":"npm run build && npx playwright test immersive --workers=1 --retries=0 --project=desktop --project=phone -g 'Find|Wear|find|wear'"},
- {"n":"l-foto","run":"node lab/ft-phone.mjs --maps park --seeds 3 --view 852x393 --dpr 1"}
+ {"n":"m-park","run":"node lab/ft-phone.mjs --maps park --seeds 1 --dpr 1"},
+ {"n":"m-park2","run":"node lab/ft-phone.mjs --maps park --seeds 2 --dpr 1"},
+ {"n":"m-fair","run":"node lab/ft-phone.mjs --maps fair --seeds 3 --dpr 1"},
+ {"n":"m-hosp","run":"node lab/ft-phone.mjs --maps hospital --seeds 4 --dpr 1"},
+ {"n":"m-sala","run":"node lab/ft-phone.mjs --maps livingRoom --seeds 5 --dpr 1"},
+ {"n":"m-taps","run":"node scripts/test-find-them.mjs --only=taps"},
+ {"n":"m-pw","run":"npm run build && npx playwright test findthem immersive --workers=1 --retries=0 --project=phone"}
 ]
