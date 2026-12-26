@@ -69,12 +69,12 @@ async function show() {
   await h.evaluate(() => {
     const y = window.__yd; for (const [i, name] of ['Ana', 'Beto', 'Cata', 'Dani', 'Eva'].entries()) y.players.set('q' + i, { peer: 'q' + i, name, av: i * 999, score: 0, online: true, guessed: false, gain: 0, drawn: 0, lastGuess: 0 });
     // cada cuadro: hora y giro de la rueda; y cuándo aparece el nombre
-    window.__turn = []; const loop = (t) => { const e = document.querySelector('.yd-wheel'); if (e?.style.transform) window.__turn.push([t, parseFloat(e.style.transform.slice(7))]); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+    window.__turn = []; const loop = (t) => { const e = document.querySelector('.yd-wheel'); if (e?.style.transform) { window.__turn.push([t, parseFloat(e.style.transform.slice(7))]); window.__seats = document.querySelectorAll('.yd-slot').length; } requestAnimationFrame(loop); }; requestAnimationFrame(loop);
     new MutationObserver(() => { if (!window.__win && document.querySelector('[data-testid=yd-winner]')) window.__win = performance.now(); }).observe(document.body, { childList: true, subtree: true });
     y.configure({ rounds: 3, time: 30 }); y.start(); window.__t0 = performance.now() + (y.endsAt - Date.now()) - 4000;
   });
   await h.waitForFunction(() => window.__win); await sleep(1200);
-  let { env } = await heard(h); const { t0, win, turn, seats } = await h.evaluate(() => ({ t0: window.__t0, win: window.__win, turn: window.__turn, seats: document.querySelectorAll('.yd-slot').length }));
+  let { env } = await heard(h); const { t0, win, turn, seats } = await h.evaluate(() => ({ t0: window.__t0, win: window.__win, turn: window.__turn, seats: window.__seats }));
   const land = attack(env, t0 + 3000); ok(Math.abs(land - (t0 + 3000)) < 30, `ruleta: el golpe final suena a ${f1(land - t0 - 3000)} ms de su momento`);
   ok(Math.abs(win - land) < 90, `ruleta: el nombre sale a ${f1(win - land)} ms del golpe`);
   // hora en que cada pin pasa por la lengüeta, contra los golpes de xilófono
@@ -98,7 +98,7 @@ async function show() {
   await h.evaluate(() => { window.__up = {}; new MutationObserver(() => { for (const n of [1, 2, 3]) if (!window.__up[n] && document.querySelector(`[data-place="${n}"] .yd-block.up`)) window.__up[n] = performance.now(); }).observe(document.body, { childList: true, subtree: true, attributes: true }); window.__yd.endGame(); window.__p0 = performance.now(); });
   await h.waitForFunction(() => window.__up[1]); await sleep(900); ({ env } = await heard(h));
   const { p0, up } = await h.evaluate(() => ({ p0: window.__p0, up: window.__up }));
-  for (const [n, at] of [[3, 4500], [2, 5000], [1, 6000]]) { const a = attack(env, p0 + at, 150); ok(Math.abs(up[n] - a) < 90, `podio: el puesto ${n} sube a ${f1(up[n] - a)} ms de su golpe`); }
+  for (const [n, at] of [[3, 4500], [2, 5000], [1, 6000]]) { const a = attack(env, p0 + at, 100); /* antes del primero hay un redoble de tresillos a 167 ms */ ok(Math.abs(up[n] - a) < 90, `podio: el puesto ${n} sube a ${f1(up[n] - a)} ms de su golpe`); }
   const peak = await h.evaluate(() => window.__rec.peak); ok(peak < 1, `sin saturación (pico ${f1(20 * Math.log10(peak))} dB)`);
   // silencio
   await h.getByRole('button', { name: 'Music off' }).click(); await sleep(900); const q = await h.evaluate(() => window.__rec.env.slice(-60).reduce((s, x) => s + x[1], 0)); ok(q < 1e-4, 'el botón apaga la música');
