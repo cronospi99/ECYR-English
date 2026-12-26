@@ -1,0 +1,35 @@
+taxi medium: 3600 cuadros, 600 dibujados · draws media 114 pico 127 · triángulos media 288362 pico 337335 · texturas 115.1 MB · targets 44 MB
+  shaders compilados en ruta: 0 
+  cuadro con más draws: s 49.2, 127 / 289799
+      62   103897  taxi-world
+      19    62131  sombra taxi-world
+      16    48819  suelto
+       7    17202  taxi-pedestrians
+       6    25388  sombra suelto
+       6    24606  taxi-tram
+       4     2976  sombra taxi-tram
+       1     1840  sky
+       1      912  fare-marks
+       1      726  horizon
+       1      720  taxi-skids
+       1      352  umbrellas
+       1      230  glints
+       1        0  rain
+  cuadro con más triángulos: s 23.3, 122 / 337335
+      56   125861  taxi-world
+      20    75058  sombra taxi-world
+      14    49139  suelto
+      11    28619  taxi-pedestrians
+       6    27490  sombra suelto
+       4    23422  taxi-tram
+       4     2976  sombra taxi-tram
+       1     1840  sky
+       1      912  fare-marks
+       1      726  horizon
+       1      720  taxi-skids
+       1      352  umbrellas
+       1      220  glints
+       1        0  rain
+  captura /tmp/out/pico-taxi-medium.jpg
+  errores 0 []
+salida: 0
