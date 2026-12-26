@@ -331,7 +331,8 @@ export class Crowd {
     this.agents.push(a);
     this.place(c, x, z, yaw);
     const spec = ACTION_CLIP[action];
-    if (action === 'sitting' && this.rand() < 0.5 && c.has('sitLook')) c.play('sitLook', { fade: 0, phase: this.rand() * 8 });
+    // el clip de mujer sentada mirando alrededor va doblado hasta las rodillas: solo lo usan los hombres
+    if (action === 'sitting' && this.rand() < 0.5 && c.has('sitLook') && info.gender === 'm') c.play('sitLook', { fade: 0, phase: this.rand() * 8 });
     // con objeto en la mano: dos reposos distintos (no todos se balancean igual)
     else if (spec.clip === 'idle' && c.has('idle2') && this.rand() < 0.5) c.play('idle2', { fade: 0, phase: this.rand() * 8 });
     else if (!spec.repeat) c.play(spec.clip, { fade: 0, phase: this.rand() * 6 });
