@@ -1,0 +1,29 @@
+taxi low móvil: 3600 cuadros, 600 dibujados · draws media 74 pico 85 · triángulos media 153373 pico 174772 · texturas 50.6 MB · targets 36 MB
+  shaders compilados en ruta: 0 
+  cuadro con más draws: s 22.2, 85 / 165859
+      52    91343  taxi-world
+      14    33757  suelto
+       6    24606  taxi-tram
+       6    11545  taxi-pedestrians
+       1     1840  sky
+       1      912  fare-marks
+       1      726  horizon
+       1      720  taxi-skids
+       1      224  umbrellas
+       1      186  glints
+       1        0  rain
+  cuadro con más triángulos: s 48, 82 / 174772
+      48    92005  taxi-world
+      14    32716  suelto
+       7    20837  taxi-pedestrians
+       6    24606  taxi-tram
+       1     1840  sky
+       1      912  fare-marks
+       1      726  horizon
+       1      720  taxi-skids
+       1      224  umbrellas
+       1      186  glints
+       1        0  rain
+  captura /tmp/out/pico-taxi-low-movil.jpg
+  errores 0 []
+salida: 0
