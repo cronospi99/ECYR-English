@@ -285,12 +285,14 @@ function signQuad(i: number, rows: number, w: number, x: number, y: number, z: n
 }
 
 /** A road sign cut to its shape (stop or yield): a triangle fan over the shape's own atlas square. */
-function shapeSign(cell: number, rows: number, second: boolean, poly: [number, number][], size: number, x: number, y: number, z: number, rotY: number): BufferGeometry {
+function shapeSign(cell: number, rows: number, second: boolean, poly: [number, number][], size: number, x: number, y: number, z: number, rotY: number, back = false): BufferGeometry {
   const col = cell % ATLAS_COLS, row = Math.floor(cell / ATLAS_COLS);
   const pos: number[] = [], nor: number[] = [], uv: number[] = [], idx: number[] = [];
   poly.forEach(([nx, ny]) => {
     pos.push(nx * size, ny * size, 0); nor.push(0, 0, 1);
-    uv.push((col + (second ? SIGN_H / SIGN_W : 0) + (nx + 0.5) * (SIGN_H / SIGN_W)) / ATLAS_COLS, 1 - (row + 1) / rows + (ny + 0.5) / rows);
+    // (its back is bare metal: the grey left over in the same cell)
+    if (back) uv.push((col + 0.75) / ATLAS_COLS, 1 - (row + 0.5) / rows);
+    else uv.push((col + (second ? SIGN_H / SIGN_W : 0) + (nx + 0.5) * (SIGN_H / SIGN_W)) / ATLAS_COLS, 1 - (row + 1) / rows + (ny + 0.5) / rows);
   });
   for (let i = 1; i < poly.length - 1; i++) idx.push(0, i, i + 1);
   const g = new BufferGeometry();
@@ -1155,6 +1157,8 @@ export class TaxiWorld {
       qm.unpin();
       sgeos.push(shapeSign(stopCell, rows, yieldSign, poly, 0.8, qx, qh + CURB + 2.35, qz - 0.06, Math.PI));
       sgeos.push(shapeSign(stopCell, rows, yieldSign, poly, 0.8, px, ph + CURB + 2.35, pz + 0.06, 0));
+      // seen from behind they said POTS
+      if (look.on) sgeos.push(shapeSign(stopCell, rows, yieldSign, poly, 0.8, qx, qh + CURB + 2.35, qz - 0.045, 0, true), shapeSign(stopCell, rows, yieldSign, poly, 0.8, px, ph + CURB + 2.35, pz + 0.045, Math.PI, true));
     }
     for (const merged of mergeByCell(sgeos, 1600, CELL * 2)) {
       const mesh = new Mesh(merged, signMat);

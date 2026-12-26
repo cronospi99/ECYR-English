@@ -13,7 +13,7 @@ import { ROOT, arg, launch, serve } from './da-world-tools/lab.mjs';
 const DIR = path.resolve(arg('dir', path.join(ROOT, 'public/modules/da-world'))), PORT = +arg('port', 5407), SHOTS = arg('shots', ''), ONLY = arg('only', '');
 if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
 let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else fail++; console.log(c ? '  ok  ' : '  FALLA', m); };
-const VIEWS = [['pc', 1280, 720, false], ['celular', 812, 375, true], ['estrecho', 640, 360, true], ['vertical', 390, 844, true]];
+const VIEWS = [['pc', 1280, 720, false], ['celular', 812, 375, true], ['estrecho', 640, 360, true], ['vertical', 390, 844, true], ['vertical bajo', 360, 640, true], ['vertical medio', 393, 740, true]];
 const server = await serve(DIR, PORT), browser = await launch(), errors = [];
 
 /** Everything on the HUD that shows something, and the pairs that touch. */
@@ -35,6 +35,9 @@ const look = () => {
   }
   const cab = out.cab; delete out.cab;
   const keys = Object.keys(out), bad = [];
+  { // and on an upright phone, nor the arrow over it: it makes room for them
+    const t = window.__taxi(), a = t.arrow; if (out.frase && innerHeight > innerWidth && a.visible && a.scale.x > 0.05) { const P = (y) => { const v = a.position.clone(); v.y += y * a.scale.x; v.project(window.__engine.camera); return [(v.x * 0.5 + 0.5) * innerWidth, (0.5 - v.y * 0.5) * innerHeight]; }, [cx, y0] = P(0.95), [, y1] = P(-0.75), r = out.frase, half = (y1 - y0) * 0.5, w = Math.min(r[2], cx + half) - Math.max(r[0], cx - half), h = Math.min(r[3], y1) - Math.max(r[1], y0); if (w > 2 && h > 4) bad.push(`la frase pisa la flecha (${w.toFixed(0)}×${h.toFixed(0)})`); }
+  }
   if (cab && out.frase) { const a = out.frase, w = Math.min(a[2], cab[2]) - Math.max(a[0], cab[0]), h = Math.min(a[3], cab[3]) - Math.max(a[1], cab[1]); if (w > 0 && h > 0) bad.push(`la frase tapa el taxi (${w.toFixed(0)}×${h.toFixed(0)})`); if (out.aviso) { const c = out.aviso, dx = Math.max(a[0] - c[2], c[0] - a[2]), dy = Math.max(a[1] - c[3], c[1] - a[3]); if (Math.max(dx, dy) < 6) bad.push('el aviso está pegado a la frase'); } }
   for (let i = 0; i < keys.length; i++) for (let j = i + 1; j < keys.length; j++) { const a = out[keys[i]], b = out[keys[j]], w = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), h = Math.min(a[3], b[3]) - Math.max(a[1], b[1]); if (w > 2 && h > 4) bad.push(`${keys[i]} / ${keys[j]} (${w.toFixed(0)}×${h.toFixed(0)})`); }
   for (const k of keys) { const r = out[k]; if (r[0] < -1 || r[1] < -1 || r[2] > innerWidth + 1 || r[3] > innerHeight + 1) bad.push(`${k} se sale de la pantalla (${r.map((v) => v.toFixed(0))})`); }
@@ -57,7 +60,7 @@ for (const [name, w, h, touch] of VIEWS) {
   await p.evaluate(() => { const e = window.__engine; e.stop(); e.start = () => {}; e.post.setTransition(1); let el = 9; window.__go = (n, draw = false) => { for (let i = 0; i < n; i++) { el += 1 / 60; for (const f of e.updates) f(1 / 60, el); e.post.prepare(1 / 60); } if (draw) e.post.render(); }; const t = window.__taxi(); t.countdown = 0; t.checkLights = () => {}; });
   const fonts = await p.evaluate(async () => { await Promise.race([Promise.all(['Russo One', 'Rubik', 'Bungee'].map((f) => document.fonts.load(`20px "${f}"`))), new Promise((r) => setTimeout(r, 4000))]); return document.fonts.check('20px "Russo One"') && [...document.fonts].some((f) => /Russo/.test(f.family) && f.status === 'loaded'); });
   console.log(`  letras del juego: ${fonts ? 'sí' : 'no (sin red: las de repuesto)'}`);
-  const shot = async (n) => { if (SHOTS) { await p.evaluate(() => window.__go(0, true)); await p.screenshot({ path: path.join(SHOTS, `hud-${name}-${n}.png`) }); } };
+  const shot = async (n) => { if (SHOTS) { await p.evaluate(() => window.__go(0, true)); await p.screenshot({ path: path.join(SHOTS, `hud-${name.replace(/ /g, '-')}-${n}.png`) }); } };
   await p.waitForTimeout(600); await p.evaluate(() => window.__go(2));
 
   // 1. every name, whole; and what the GPS says on the way there
@@ -98,6 +101,13 @@ for (const [name, w, h, touch] of VIEWS) {
   // 3. on the way: combo, GPS and a long name
   await p.evaluate(() => { const t = window.__taxi(), i = t.world.places.reduce((b, q, k, a) => (q.name.length > a[b].name.length ? k : b), 0); t.notices.clear(); t.voices.hush(0); t.caption.hide(); t.camBoom = 1; t.passengers.push({ id: 7002, x: 0, z: 0, dest: i, clue: 'x', taker: 'me', look: 1 }); t.carrying = t.passengers.at(-1); t.destKnown = true; t.fareGiven = 90; t.fareTime = 80; t.car.reset(30.5 - 2.25, 60, 0); t.camPos.set(28, 4, 50); t.combo = 0; t.bumpCombo('CRAZY THROUGH'); t.bumpCombo('CRAZY THROUGH'); t.callout('AIR!', '#7de0ff'); t.caption.show('That was close! Please be careful.', '¡Eso estuvo cerca! Tenga cuidado, por favor.', 'rider', 3, 1); window.__go(6); });
   await p.waitForTimeout(350); const way = await p.evaluate(look); ok(!way.bad.length, `en marcha, con combo, GPS y frase: ${way.bad.slice(0, 6).join(' | ')}`); await shot('en-marcha');
+  if (h > w) { // the longest there is, with and without a combo: the arrow and the combo make room, and come back after it
+    const run = (combo) => p.evaluate((combo) => { const t = window.__taxi(); t.notices.clear(); t.combo = combo; t.comboTime = combo ? 3 : 0; t.caption.show('Watch out! That was really close, please slow down a little!', '¡Cuidado! Eso estuvo muy cerca, ¡baje un poco la velocidad, por favor!', 'rider', 9, 1); window.__go(40); }, combo);
+    await run(0); const a = await p.evaluate(look); await shot('frase-larga'); await run(3); const b = await p.evaluate(look); await shot('frase-larga-combo');
+    ok(!a.bad.length && !b.bad.length, `una frase larga, sola y con combo: ${[...a.bad, ...b.bad].slice(0, 6).join(' | ')}`);
+    const back = await p.evaluate(() => { const t = window.__taxi(); t.caption.hide(); window.__go(60); return { size: t.arrow.scale.x, seen: t.arrow.visible, combo: document.querySelector('#txCombo').style.visibility }; });
+    ok(back.size === 1 && back.seen && back.combo !== 'hidden', `al terminar de hablar la flecha vuelve a su tamaño (${back.size}) y el combo también`);
+  }
 
   await p.evaluate(() => { document.querySelector('.tx-music').click(); window.__go(1); }); await p.waitForTimeout(450);
   const card = await p.evaluate(() => { const q = document.querySelector('.tx-modal.sound .tx-q').getBoundingClientRect(), b = [...document.querySelectorAll('.tx-modal.sound button')]; return { inside: q.left >= 0 && q.top >= 0 && q.right <= innerWidth && q.bottom <= innerHeight, small: b.filter((e) => e.offsetWidth < 44 || e.offsetHeight < 44).length, held: window.__taxi().paused }; });

@@ -7,6 +7,8 @@
  *                    has got out
  *   a phone          in the column on the left, under the name and the combo, over the fronts of the
  *                    houses: on a small screen the cab is all there is between the map and the pedals
+ *   a phone upright  the same, but that column is the middle of the screen: the arrow over the cab
+ *                    makes room for it (`bottom`), and the combo too if there is not enough
  *
  * On a phone it is placed once; beside the cab it follows it without making garbage.
  */
@@ -26,6 +28,12 @@ export class Caption {
   /** Top of the free part of the left column, and where the touch controls begin (px; mode.ts measures them). */
   column = 110;
   floor = 9999;
+  /** What the combo takes of that column while it shows (px), and how low the words may go before they reach the arrow at its smallest. */
+  combo = 0; ceiling = 9999;
+  /** Where the words end, px from the top (0: none, or not on a phone): the arrow keeps below. */
+  bottom = 0;
+  /** The words have taken the combo's place. */
+  over = false;
   who: Speaker = 'rider';
 
   constructor(private readonly host: HTMLElement) {}
@@ -49,7 +57,7 @@ export class Caption {
     this.below = -1;
   }
 
-  hide(): void { this.box?.remove(); this.box = null; }
+  hide(): void { this.box?.remove(); this.box = null; this.bottom = 0; this.over = false; }
   /** Whoever was speaking has finished: a moment more to finish reading. */
   linger(secs: number): void { this.left = Math.min(this.left, secs); }
 
@@ -66,10 +74,14 @@ export class Caption {
     if ((this.left -= dt) <= 0) { this.hide(); return; }
     if (this.left < 0.2) b.style.opacity = String(Math.max(0, this.left / 0.2));
     if (this.small) {
-      if (under + from === this.below) return;
-      this.below = under + from;
-      const top = Math.max(this.column, under > 0 && b.offsetLeft + this.w + 10 > from ? under + 10 : 0);
-      b.style.transform = `translate(0px, ${Math.round(Math.max(8, Math.min(top, this.floor - this.h - 6)))}px)`;
+      const key = under + from + this.combo * 7;
+      if (key === this.below) return;
+      this.below = key;
+      const push = under > 0 && b.offsetLeft + this.w + 10 > from ? under + 10 : 0;
+      this.over = this.combo > 0 && Math.max(this.column + this.combo, push) + this.h + 6 > this.ceiling;
+      const top = Math.max(this.column + (this.over ? 0 : this.combo), push), y = Math.round(Math.max(8, Math.min(top, this.floor - this.h - 6)));
+      this.bottom = y + this.h;
+      b.style.transform = `translate(0px, ${y}px)`;
       return;
     }
     const v = this.v.set(x, y, z), far = v.distanceTo(cam.position);

@@ -87,7 +87,7 @@ export function paintLights(lamps: readonly number[], signs: readonly SignSpot[]
   for (let i = 0; i < lamps.length; i += 4) {
     const x = lamps[i], y = lamps[i + 1], z = lamps[i + 2], h = y - hillAt(x, z);
     if (h < 2 || h > 9) continue;
-    portraits.light(x, z, z < -88 || x > 222 ? 14 : 8, 0.95, 0.53, 0.27); // (Ocean Drive is wide)
+    const sea = z < -88 || x > 222, k = sea ? 1.25 : 1; portraits.light(x, z, sea ? 18 : 8, 0.95 * k, 0.53 * k, 0.27 * k); // (Ocean Drive is wide, with lamps on one side)
     glow.push(x, y, z, 2.6, 2.4, SODIUM[0] * 1.15, SODIUM[1] * 1.15, SODIUM[2] * 1.15);
     // in front of the wall behind it, whichever of the four that is
     portraits.shine('-z', x - 0.3, x + 0.3, z + STRIPS.inZ * 0.12, h - 0.35, h + 0.45, '#ffd9a0'); portraits.shine('+z', x - 0.3, x + 0.3, z - STRIPS.inZ * 0.12, h - 0.35, h + 0.45, '#ffd9a0');
