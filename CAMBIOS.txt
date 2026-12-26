@@ -8,6 +8,38 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — ENGLISH RACERS: SALTO VISUAL
+======================================================================
+
+Sin pasos en Supabase. No cambió ningún texto, pregunta, audio ni la forma
+de manejar: la misma carrera simulada da el mismo resultado que antes.
+
+  • Las 11 pistas tienen materiales con grano, relieve y desgaste (ruido
+    procedural, normal mapping y roughness map), sombra en los rincones
+    (ambient occlusion) y sombras de sol suaves y con dirección.
+  • La luz atraviesa las hojas y se nota en la piel, la ropa y la nieve
+    (subsurface scattering), y un borde de luz recorta los carros (fresnel).
+  • El agua y las calles mojadas reflejan la escena (planar reflection): mar,
+    laguna, estanque y hielo, y el piso de Tejados, Nueva York, Londres,
+    Tokio y Neón. El Cañón es seco y no lleva reflejo.
+  • Cáusticas bajo el agua, en los muelles y en los charcos.
+  • Niebla baja que se mueve, brillo en luces y neones, y color de cine
+    (ACES filmic) con un tono propio para cada pista.
+  • Tres niveles de calidad. El juego elige uno según el equipo, lo baja solo
+    si pierde fluidez y recuerda por una semana el que le sirvió:
+      - Alta: todo en vivo, reflejo en cada cuadro y rayos de sol.
+      - Media: reflejo más pequeño y un cuadro sí y otro no; la oclusión sale
+        de un mapa calculado al cargar la pista.
+      - Baja (celulares sencillos): reflejo del cielo, halos en vez de
+        brillo, y oclusión y sombras lejanas ya calculadas.
+  • En la pausa hay un ajuste nuevo, «Graphics · Calidad gráfica», para
+    elegirla a mano. Para probar sin guardar: ?racersq=light, mid o high.
+  • En la pantalla de elegir carro, el brillo azul ya no tapa el carro.
+  • Todas las texturas nuevas se calculan por código en
+    src/features/racers/look. No se descargó ninguna imagen de terceros.
+
+
+======================================================================
 DICIEMBRE 2026 — BANDA SONORA DE PASS THE DOODLE Y YOU DRAW
 ======================================================================
 
