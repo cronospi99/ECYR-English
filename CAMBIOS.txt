@@ -32,9 +32,16 @@ Sin pasos en Supabase. No se borró ni cambió contenido (textos ni audios).
     persona correcta. Pasaba cuando el toque era de la pregunta anterior y
     el equipo lo atendía tarde. Un doble toque sobre la persona equivocada
     cuenta un solo fallo.
-  • Find Them! y Wear Them!: las personas tienen tallas creíbles (algunas
-    salían demasiado anchas) y en celular vertical la cámara empieza más
-    cerca. Wear Them! abre con la ropa ya dibujada.
+  • Find Them!: ya no salen personas deformes. Antes, para que alguien se
+    viera robusto o bajo se estiraba a la persona entera y se le aplastaban
+    la cabeza y el gorro o se le torcían los brazos. Ahora solo cambian el
+    tronco, los brazos y las piernas, y con un tope. Las mujeres sentadas
+    ya no quedan dobladas sobre las rodillas.
+  • Find Them!: no se pide la estatura de alguien que está sentado, y dos
+    personas con el mismo modelo ya se distinguen por el color de la ropa.
+  • Find Them! en celular acostado: el botón de arrastrar es solo un icono
+    y ya no tapa a la gente. En vertical la cámara empieza más cerca.
+  • Wear Them! abre con la ropa ya dibujada.
 
 ======================================================================
 DICIEMBRE 2026 — PRUEBAS AUTOMÁTICAS AL DÍA (BINGO, DOCENTE Y ESTUDIO)
