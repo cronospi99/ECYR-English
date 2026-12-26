@@ -4,12 +4,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createJiti } from 'jiti';
+import { openSrc } from './load-src.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const jiti = createJiti(import.meta.url, { interopDefault: true, alias: { '@': path.join(ROOT, 'src') } });
-const X = await jiti.import(path.join(ROOT, 'src/lib/xlsx.ts'));
-const CI = await jiti.import(path.join(ROOT, 'src/lib/classInsights.ts'));
+const src = await openSrc(ROOT);
+const X = await src.load(path.join(ROOT, 'src/lib/xlsx.ts'));
+const CI = await src.load(path.join(ROOT, 'src/lib/classInsights.ts'));
 
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  FAIL', m); } };
@@ -78,7 +78,7 @@ if (py.status === 0) {
 } else console.log('  (openpyxl not available, skipped the round trip)', py.stderr.slice(0, 200));
 
 // --- live quiz (questions from the level books, used unchanged)
-const LQ = await jiti.import(path.join(ROOT, 'src/features/livequiz/team.ts'));
+const LQ = await src.load(path.join(ROOT, 'src/features/livequiz/team.ts'));
 const fakeBook = { level: 'A1', units: [
   { n: 1, title: 'Hello', test: [{ q: 'Pick hi', options: ['hi', 'bye', 'cat'], answer: 0, explain: 'Greeting' }, { q: 'bad', options: ['x'], answer: 0 }], quiz: { q: 'Two?', options: ['one', 'two'], answer: 1 } },
   { n: 2, title: 'Family', test: [{ q: 'Mother?', options: ['mum', 'dad', 'son', 'aunt'], answer: 0 }] },
@@ -98,7 +98,7 @@ ok(g.reveal(q0).explain === 'Greeting', 'reveal explanation');
 ok(LQ.limitFor(5) === 10000 && LQ.limitFor(90) === 60000, 'time limits clamped');
 ok(JSON.stringify(fakeBook) === before, 'the book is not modified');
 try {
-  const L = await jiti.import(path.join(ROOT, 'src/content/levels.ts'));
+  const L = await src.load(path.join(ROOT, 'src/content/levels.ts'));
   for (const lv of LQ.QUIZ_LEVELS) {
     const b = await L.loadLevel(lv);
     const n = LQ.pool(b).length;
@@ -108,7 +108,7 @@ try {
 } catch (e) { console.log('  (real level books not loadable here, skipped)', String(e).slice(0, 160)); }
 
 // --- weekly team points
-const W = await jiti.import(path.join(ROOT, 'src/lib/weeklyTeams.ts'));
+const W = await src.load(path.join(ROOT, 'src/lib/weeklyTeams.ts'));
 ok(W.weekKey(new Date(2026, 11, 13, 20)) === '2026-12-07', 'sunday belongs to the week of monday 7');
 ok(W.weekKey(new Date(2026, 11, 14, 8)) === '2026-12-14', 'monday starts a new week');
 ok(W.shiftWeek('2026-12-07', -1) === '2026-11-30' && W.shiftWeek('2026-12-28', 1) === '2027-01-04', 'shift weeks across months and years');
@@ -127,14 +127,14 @@ ok(pr.log.length === 4, `prune old weeks and removed teams (${pr.log.length})`);
 ok(W.weekLabel('2026-12-07') === 'Dec 7 – Dec 13', `week label ${W.weekLabel('2026-12-07')}`);
 
 // --- ready lesson plans (built from the units as they are)
-const LP = await jiti.import(path.join(ROOT, 'src/lib/lessonPlans.ts'));
+const LP = await src.load(path.join(ROOT, 'src/lib/lessonPlans.ts'));
 ok(JSON.stringify(LP.fitMinutes([5, 10, 12, 10, 10, 3], 60)) !== '' && LP.fitMinutes([5, 10, 12, 10, 10, 3], 60).reduce((a, b) => a + b) === 60, 'times add up to 60');
 ok(LP.fitMinutes([5, 10, 12, 10, 10, 8, 2], 45).reduce((a, b) => a + b) === 45 && Math.min(...LP.fitMinutes([5, 10, 12, 10, 10, 8, 2], 45)) >= 2, 'times add up to 45, none under 2');
 ok(LP.split([1, 2, 3, 4, 5], 2).map((x) => x.length).join() === '3,2' && LP.split([1], 3).flat().length === 1, 'split lists');
 ok(LP.sessionsOf({ classes: '10–11' }) === 2 && LP.sessionsOf({ classes: '15–21' }) === 4 && LP.sessionsOf({}) === 1, 'classes per unit');
 ok(LP.minutesOf('12 min') === 12 && LP.minutesOf(undefined) === 10, 'minutes of a dynamic');
 try {
-  const L = await jiti.import(path.join(ROOT, 'src/content/levels.ts'));
+  const L = await src.load(path.join(ROOT, 'src/content/levels.ts'));
   let plans = 0, bad = 0;
   for (const lv of ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']) {
     const b = await L.loadLevel(lv);
@@ -154,9 +154,10 @@ try {
   ok(p.stages.some((x) => x.links.some((l) => l.to === '/teacher/live-quiz?level=A1&unit=3&rounds=10')), 'last class links the Live Quiz of the unit');
   ok(LP.planText(p).startsWith('A1 · Unit 3'), 'plain text version');
 } catch (e) { ok(false, 'plans from the real books: ' + String(e).slice(0, 200)); }
-const LQ2 = await jiti.import(path.join(ROOT, 'src/features/livequiz/team.ts'));
+const LQ2 = await src.load(path.join(ROOT, 'src/features/livequiz/team.ts'));
 const fp = LQ2.setFromParams(new URLSearchParams('level=B1&unit=3&rounds=5'));
 ok(fp.level === 'B1' && fp.unit === 3 && fp.rounds === 5 && LQ2.setFromParams(new URLSearchParams('level=Z9&rounds=99')).level === 'A1', 'live quiz link settings');
 
+await src.close();
 console.log(`teacher tools: ${pass} ok, ${fail} failed`);
 process.exit(fail ? 1 : 0);
