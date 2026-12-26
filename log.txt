@@ -1,0 +1,10 @@
+
+gpu
+  ok   GPU perdida: la escena vuelve sola con la misma pregunta (Find the construction worker who is sitting on a bench.)
+  ok   GPU perdida tras acertar: sigue en la pregunta 2 con 1 punto
+  ok   celular acostado: lienzo 844×390 (cámara 2.16), 0 botones fuera
+  ok   tras perder la GPU dos veces: motores creados 3 = liberados 3, caché 0
+  ok   gpu: 0 errores de consola 
+
+5 ok, 0 fallos
+salida: 0
