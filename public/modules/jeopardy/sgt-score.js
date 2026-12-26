@@ -152,7 +152,8 @@
   function place() { // in the top bar during the game, floating on the cover
     if (failed) return; var reset = null, bs = document.querySelectorAll('button');
     for (var i = 0; i < bs.length; i++) if (bs[i] !== btn && /RESET GAME/.test(bs[i].textContent)) { reset = bs[i]; break; }
-    if (reset && reset.parentNode && !document.querySelector('.sg-front')) {
+    // a question covers the top bar: the button comes to the front so the teacher can always silence the game
+    if (reset && reset.parentNode && !document.querySelector('.sg-front') && !document.querySelector('.sgq-ov, .sgf')) {
       if (btn.parentNode !== reset.parentNode) reset.parentNode.insertBefore(btn, reset.nextSibling);
       if (btn.getAttribute('data-in') !== '1') { btn.style.cssText = INLINE + COMMON; btn.setAttribute('data-in', '1'); paint(); }
     } else {
@@ -185,7 +186,7 @@
     if (p && p.then) p.then(back, function () { /* next tap */ }); else back();
   });
 
-  function mount() { place(); setInterval(place, 400); boot(); }
+  function mount() { place(); setInterval(place, 250); boot(); }
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
 
   window.SGTAudio = {
