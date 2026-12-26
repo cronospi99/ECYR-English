@@ -1,6 +1,4 @@
 [
- {"n":"o-p1","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=hospital,fair"},
- {"n":"o-p2","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=park,school"},
- {"n":"o-p3","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=hospital,livingRoom"},
- {"n":"o-wii","run":"node scripts/test-where-is-it-3d.mjs || node scripts/test-where-is-it-3d.mjs"}
+ {"n":"q-wii","run":"node scripts/test-where-is-it-3d.mjs"},
+ {"n":"q-wii-main","run":"git fetch -q --depth 1 origin main && git checkout -q FETCH_HEAD -- src && node scripts/test-where-is-it-3d.mjs"}
 ]
