@@ -153,7 +153,9 @@ async function gpu(p) {
   await sleep(300);
   await lose();
   ok(/2 (of|de) 4/.test(await p.textContent('[data-testid=rb-prompt]')) && /1/.test(await p.textContent('[data-testid=rb-score]')), 'GPU perdida tras acertar: sigue en la pregunta 2 con 1 punto');
-  await p.setViewportSize({ width: 844, height: 390 }); await sleep(1200);
+  // (algunos Chromium sin pantalla no dejan cambiar la ventana: entonces se gira por el protocolo, como hace el emulador)
+  await p.setViewportSize({ width: 844, height: 390 }).catch(async () => { const c = await p.context().newCDPSession(p); await c.send('Emulation.setDeviceMetricsOverride', { width: 844, height: 390, deviceScaleFactor: 1, mobile: true, screenOrientation: { type: 'landscapePrimary', angle: 90 } }); });
+  await sleep(1200);
   const r = await p.evaluate(() => {
     const c = window.__ecyrRocketbox.scene.renderer.domElement.getBoundingClientRect();
     const out = [...document.querySelectorAll('[data-testid=rb-stage] button')].map((b) => b.getBoundingClientRect()).filter((q) => q.width && (q.top < -1 || q.left < -1 || q.bottom > innerHeight + 1 || q.right > innerWidth + 1)).length;
@@ -281,14 +283,14 @@ async function play(p) {
   for (const [mode, map] of arg('plays', '') === 'all' ? MAPS.flatMap((m) => [['do', m], ['look', m]]) : [['do', 'fair'], ['look', 'livingRoom']]) {
     await start(p, map, mode); await sleep(800);
     const kind = () => p.getAttribute('[data-testid=rb-msg]', 'data-kind', { timeout: 400 }).catch(() => null);
-    let expect = 0, solved = 0;
+    let expect = 0, solved = 0, found = -1; // `found`: a quien se acaba de encontrar, el juego le perdona un toque de más (parte «late»)
     for (let k = 0; k < 4; k++) {
       const q = await p.evaluate(() => { const q = window.__ecyrRocketbox.current(); return { target: q.target, en: q.en }; });
       let missed = false;
       if (k === 1) {
         const people = await p.evaluate(() => window.__ecyrRocketbox.scene.agents.length);
         for (let i = 0; i < people && !missed; i++) {
-          const pt = i === q.target ? null : await where(p, i);
+          const pt = i === q.target || i === found ? null : await where(p, i);
           if (!pt || await p.evaluate(([x, y, t]) => window.__ecyrRocketbox.scene.pick(x, y, 14).near.some((a) => a.idx === t), [pt.x, pt.y, q.target])) continue;
           if (!(await tapOn(p, i, 2))) continue;
           await sleep(250);
@@ -304,6 +306,7 @@ async function play(p) {
         if (r === 'yes') { solved++; if (!missed) expect++; await tapOn(p, q.target); break; }
         await sleep(1300);
       }
+      found = q.target;
       if (k < 3) await p.waitForFunction((t) => window.__ecyrRocketbox.current()?.target !== t && !document.querySelector('[data-testid=rb-msg]'), q.target, { timeout: 15000 }).catch(async () => {
         const at = await p.evaluate((i) => { const s = window.__ecyrRocketbox.scene, a = s.agents[i], c = s.cam; return JSON.stringify({ accion: a.action, camina: a.moving, x: a.x, z: a.z, cam: c, msg: document.querySelector('[data-testid=rb-msg]')?.textContent }); }, q.target);
         throw new Error(`${mode}/${map}, pregunta ${k + 1} (${q.en}): resueltas ${solved}, no avanza ${at}`);

@@ -39,7 +39,7 @@ import { Hands, KEYS } from './pad';
 import { Notices, RANK, fitText, type Rank } from './notices';
 import { CAMERA, FARE, comboPay, loadLevel, saveLevel, type DriveLevel } from './tuning';
 import { castPassenger, CROWD } from '../people/cast';
-import { rocketboxLite } from '../people/rocketbox';
+import { hairCards, rocketboxLite } from '../people/rocketbox';
 import { warmPeople } from '../people/warm';
 import { Tram, newTramHit } from './tram';
 import { FrameGovernor } from './governor';
@@ -147,6 +147,8 @@ function firstOpenShift(): number {
 }
 const bridge = (): Bridge | undefined => (window as unknown as { ECYRBridge?: Bridge }).ECYRBridge;
 
+/** The smallest the arrow over the cab gets to leave room for somebody's words (upright phones). */
+const ARROW_LEAST = 0.6;
 /** Highlights by day: a breath of warmth, not cream. */
 const DAY_GAIN = new THREE.Color('#fffaf0');
 
@@ -807,10 +809,10 @@ export class TaxiMode {
     if (!this.smoke.points.parent) { scene.add(this.smoke.points); this.smoke.setViewportHeight(window.innerHeight); }
     void this.deps.engine.precompile();
     // (and those of the passengers, who are not here yet)
-    const first = this.passengers.find((p) => !p.taker);
-    if (first) void warmPeople(this.castOf(first).body!, { top: '#7a3b2a', hair: '#2a1c17' }, false);
-    // (that one may be bald: somebody of the street, already here, for the hair)
-    if (rocketboxLite()) void warmPeople(CROWD[0], { top: '#7a3b2a', hair: '#2a1c17' }, false);
+    const waiting = this.passengers.filter((p) => !p.taker).map((p) => this.castOf(p).body!), warm = (id: string): void => void warmPeople(id, { top: '#7a3b2a', hair: '#2a1c17' }, false);
+    if (waiting.length) warm(waiting[0]);
+    // (that one may have no hair cards, a pilot or a bald man: the next who has, or somebody of the street, already here)
+    if (rocketboxLite()) warm(CROWD[0]); else if (!hairCards(waiting[0])) warm(waiting.find(hairCards) ?? CROWD[0]);
   }
 
   /**
@@ -898,7 +900,7 @@ export class TaxiMode {
       this.hold();
       openSoundPanel(this.root, this.audio, () => { this.release(); this.showSound(); this.loadVoices(); });
     });
-    this.hudEls = {};
+    this.hudEls = {}; this.comboUnder = false;
     for (const id of ['txMap', 'txArrow', 'txDK', 'txDN', 'txFare', 'txProg', 'txTime', 'txTimeV', 'txBonus', 'txEarn', 'txGps', 'txGpsL', 'txGpsS', 'txMates', 'txCombo', 'txSpeed', 'txBoost', 'txClock', 'txTl']) this.hudEls[id] = h.querySelector('#' + (id === 'txMap' ? 'txMapBox' : id)) as HTMLElement;
     this.hudCache.clear();
     this.gps.reset(); this.gpsLineId = ''; this.shownMoney = this.money;
@@ -920,12 +922,16 @@ export class TaxiMode {
     const E = this.hudEls;
     if (!this.hud?.isConnected || !E.txDN) return;
     fitText(E.txDN, 2, 11); fitText(E.txGpsL, 2, 12);
-    const tl = E.txTl.getBoundingClientRect(), tr = E.txGps.getBoundingClientRect();
+    const tl = E.txTl.getBoundingClientRect(), box = this.hud.querySelector<HTMLElement>('.tx-tr')!;
+    // (a long name on a narrow phone takes one line more: the clock waits under it)
+    box.style.top = ''; if (box.getBoundingClientRect().left < innerWidth * 0.3) { const y = box.getBoundingClientRect().top; if (tl.bottom + 2 > y) box.style.top = `${Math.round(tl.bottom + 2)}px`; }
+    const tr = E.txGps.getBoundingClientRect();
     // upright phones have the clock and the GPS under the name; everybody else, beside it
     E.txCombo.style.top = `${Math.round((tr.left < innerWidth * 0.3 ? Math.max(tl.bottom, tr.bottom) : tl.bottom) + 10)}px`;
     // the words of whoever speaks, on a phone: under the combo's place, over the steering strip
     const strip = this.hud.querySelector('.tx-strip')?.getBoundingClientRect(), combo = E.txCombo;
-    this.caption.column = parseFloat(combo.style.top) + Math.max(50, combo.offsetHeight) + 6;
+    this.upright = innerWidth < 700 && innerHeight > innerWidth;
+    this.caption.column = parseFloat(combo.style.top) + (this.upright ? 0 : Math.max(50, combo.offsetHeight) + 6);
     this.caption.floor = Math.min(strip ? strip.top : innerHeight, innerHeight) - 8;
     this.caption.refit();
     this.notices.place();
@@ -1016,10 +1022,29 @@ export class TaxiMode {
     this.voices.update(this.audio.clock());
     const t = this.voices.current;
     if (t && this.heard && t.who !== 'phone') this.reactions.setTalking(t.who, this.audio.mouth());
-    if (!this.caption.on) return;
+    const cap = this.caption, box = this.hudEls.txCombo;
+    if (box && this.upright) { const over = cap.on && cap.over; if (over !== this.comboUnder) { this.comboUnder = over; box.style.visibility = over ? 'hidden' : ''; } }
+    if (!cap.on) return;
+    if (this.upright) { cap.combo = this.combo > 0 ? Math.max(50, box?.offsetHeight ?? 0) + 6 : 0; cap.ceiling = this.arrowTop(ARROW_LEAST); }
     const c = this.car, l = this.leavers[0], out = this.caption.who === 'rider' && !this.reactions.riding && !!l;
     if (out) this.caption.update(dt, this.deps.engine.camera, l.x, c.ground + 1.5, l.z, 0.5, this.notices.bottom, this.notices.left);
     else this.caption.update(dt, this.deps.engine.camera, c.x, c.y + 0.9, c.z, 1.75, this.notices.bottom, this.notices.left);
+  }
+
+  private upright = false; private comboUnder = false; private arrowSize = 1; private arrowWant = 1;
+  /** How high over the cab the arrow floats at `k` of its size, and where its top is on the screen (px). */
+  private arrowTop(k: number): number {
+    const c = this.car, v = this.arrowAt.set(c.x + Math.sin(c.yaw) * 1.2, c.y + 1.85 + 2.15 * k, c.z + Math.cos(c.yaw) * 1.2).project(this.deps.engine.camera);
+    return (0.5 - v.y * 0.5) * innerHeight;
+  }
+  private readonly arrowAt = new THREE.Vector3();
+  /** Upright, the words are over the road: the arrow shrinks towards the roof to leave them room, or waits for them to end (the one in the corner goes on pointing). */
+  private arrowRoom(dt: number): number {
+    const low = this.upright && this.caption.on ? this.caption.bottom + 6 : 0;
+    // (while somebody speaks it only gets smaller: the camera breathes, and it would come and go)
+    const fits = !low || this.arrowTop(1) > low ? 1 : this.arrowTop(ARROW_LEAST) > low ? ARROW_LEAST : 0, want = this.arrowWant = low ? Math.min(this.arrowWant, fits) : 1;
+    this.arrowSize += (want - this.arrowSize) * Math.min(1, dt * 12);
+    return Math.abs(want - this.arrowSize) < 0.02 ? (this.arrowSize = want) : this.arrowSize;
   }
 
   private setText(id: string, v: string): boolean {
@@ -2110,8 +2135,9 @@ export class TaxiMode {
       const wp = this.world.waypoint(car.x, car.z, car.yaw, target.x, target.z);
       this.frameWp = wp;
       const ang = Math.atan2(wp.x - car.x, wp.z - car.z);
-      this.arrow.visible = true;
-      this.arrow.position.set(car.x + Math.sin(car.yaw) * 1.2, car.y + 2.9 + Math.sin(elapsed * 4) * 0.12, car.z + Math.cos(car.yaw) * 1.2);
+      const room = this.arrowRoom(dt);
+      this.arrow.visible = room > 0.05; this.arrow.scale.setScalar(Math.max(0.05, room));
+      this.arrow.position.set(car.x + Math.sin(car.yaw) * 1.2, car.y + 1.75 + 1.15 * room + Math.sin(elapsed * 4) * 0.12, car.z + Math.cos(car.yaw) * 1.2);
       let diff = ang - this.arrow.rotation.y;
       while (diff > Math.PI) diff -= Math.PI * 2;
       while (diff < -Math.PI) diff += Math.PI * 2;

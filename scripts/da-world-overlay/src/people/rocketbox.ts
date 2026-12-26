@@ -66,6 +66,8 @@ export const PEOPLE: readonly PersonInfo[] = [
 ];
 const INFO = new Map(PEOPLE.map((p) => [p.id, p]));
 export const personInfo = (id: string): PersonInfo | undefined => INFO.get(id);
+/** Whether part of the hair is made of see-through cards, which take a material of their own (the others have it painted on). */
+export const hairCards = (id?: string): boolean => !!id && !/^(chef|fire|pilot|police|sports|(fe)?male-child|male-adult-1[258])/.test(id);
 
 export interface ClipMeta { duration: number; speed: number; loop: boolean; root: string; rootY: number }
 
