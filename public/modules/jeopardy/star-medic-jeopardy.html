@@ -6,8 +6,9 @@
 <title>Star Galactic Trivia</title>
 <script src="../_bridge/ecyr-fx.js"></script>
 <script src="./support.js"></script>
-<script src="./sgt-audio.js?v=2"></script>
-<script src="./sgt-stage3d.js?v=1"></script>
+<script src="./sgt-audio.js?v=3"></script>
+<script src="./sgt-score.js?v=1"></script>
+<script src="./sgt-stage3d.js?v=2"></script>
 </head>
 <body>
 <x-dc>
@@ -968,7 +969,6 @@ class Component extends DCLogic {
     const team = this.state.active, key = team === 1 ? "t1" : "t2";
     const amount = this.state.wagerAmount;
     if (!amount || amount <= 0 || this.state.wagerSpinning) return;
-    this.fx("wagerConfirm");
     const combos = this.wagerCombos(amount);
     const labels = combos.map(c => (c.sign > 0 ? "+×" : "−×") + c.mult);
     const index = Math.floor(Math.random() * combos.length); // every result has the same chance; the wheel stops on this one
@@ -978,6 +978,7 @@ class Component extends DCLogic {
       const label = labels[index];
       this.fx(chosen.sign > 0 ? "wagerWin" : "wagerLose");
       if (chosen.sign > 0) this.fx("applause");
+      this.scene("after", { delay: 4 });
       this.cue("wheelDone", { good: chosen.sign > 0, team });
       this.checkEnd();
       this.setState(s => {
@@ -988,41 +989,43 @@ class Component extends DCLogic {
       });
     };
     this.setState({ wagerSpinning: true, wagerFlicker: labels[0] });
-    if (this.stage()) {
-      const s = this.calm() ? 2 : 4.2;
-      this.cue("wheel", { labels, index, s, tick: () => this.fx("spinTick") });
-      this._wt = setTimeout(() => { this._wt = null; land(); }, s * 1000);
-      return;
+    // 4.5 s = nine beats: the lever, seven beats of spin, the stop on the eighth and one beat of silence before the result.
+    const s = this.calm() ? 2 : 4.5;
+    this.fx(this.calm() ? "wagerConfirm" : "wheel");
+    if (this.stage()) this.cue("wheel", { labels, index, s, tick: (label, k) => this.fx("spinTick", k) });
+    else { // flat board: the labels go by and slow down like the wheel does
+      const N = this.calm() ? 8 : 26, lead = this.calm() ? 0 : .5, spin = s - lead - .5, t0 = performance.now();
+      const at = i => (lead + spin * (1 - Math.pow(1 - i / N, 1 / 3.4))) * 1000;
+      const flick = i => { this._wiv = setTimeout(() => {
+        this.fx("spinTick", i / N);
+        this.setState({ wagerFlicker: labels[(((index + i - N) % labels.length) + labels.length) % labels.length] });
+        if (i < N) flick(i + 1); else this._wiv = null;
+      }, Math.max(0, at(Math.min(i, N - .02)) - (performance.now() - t0))); };
+      flick(1);
     }
-    let ticks = 0;
-    this._wiv = setInterval(() => {
-      ticks++;
-      this.fx("spinTick");
-      this.setState({ wagerFlicker: labels[Math.floor(Math.random() * labels.length)] });
-      if (ticks > 16) { clearInterval(this._wiv); this._wiv = null; land(); }
-    }, 100);
+    this._wt = setTimeout(() => { this._wt = null; land(); }, s * 1000);
   }
 
-  // Sound: procedural soundtrack + effects live in ./sgt-audio.js (window.SGTAudio).
+  // Sound: the soundtrack and its effects live in ./sgt-score.js (window.SGTAudio). Everything is at 120 BPM: one second is two beats.
   fx(name, arg) { if (this.soundOn() && window.SGTAudio) window.SGTAudio.sfx(name, arg); }
-  tension(v) { if (window.SGTAudio) window.SGTAudio.tension(v && this.soundOn()); }
+  scene(name, o) { if (this.soundOn() && window.SGTAudio) window.SGTAudio.scene(name, o); }
   sfxOpen() { this.fx("question"); }
-  sfxBuzz() { this.tension(false); this.fx("timeup"); this.cue("timeup"); }
-  sfxTrap() { this.fx("trapHit"); }
-  sfxTick() { this.tension(true); this.fx("tick"); this.fx("heart"); }
+  sfxBuzz() { this.fx("timeup"); this.scene("after", { delay: 4 }); this.cue("timeup"); }
+  sfxTrap() { this.fx("trapHit"); this.scene("trap", { delay: 2 }); }
+  sfxTick() { this.fx("tick"); }
   // End of the game: once every card has been played (and the last result is closed) the winners get their ceremony.
-  checkEnd() {
+  checkEnd(wait) {
     clearTimeout(this._endT);
     this._endT = setTimeout(() => {
       const s = this.state, cs = s.cards;
       if (!cs.length || !cs.every(c => c.used)) { this._ended = false; return; }
       if (this._ended || s.open != null || s.intro) return; // close() checks again when the result card goes away
-      this._ended = true; this.fx("victory"); this.fx("applause");
+      this._ended = true; this.fx("victory"); this.fx("applause", 2); this.scene("party", { delay: 17.5 });
       this.setState({ finale: true });
       this.cue("finale", { win: s.t1.score === s.t2.score ? 0 : s.t1.score > s.t2.score ? 1 : 2, s1: s.t1.score, s2: s.t2.score });
-    }, 1400);
+    }, wait || 2500); // the last stinger ends on its beat first
   }
-  closeFinale() { this.fx("close"); this.setState({ finale: false }); this.cue("finaleEnd"); }
+  closeFinale() { this.fx("close"); if (window.SGTAudio) window.SGTAudio.hush(); this.scene("board"); this.setState({ finale: false }); this.cue("finaleEnd"); }
 
   open(id) {
     const card = this.state.cards.find(c => c.id === id);
@@ -1031,31 +1034,34 @@ class Component extends DCLogic {
     this.cue("pick", { id, trap: card.isTrap, total: this.dur() });
     if (card.isTrap) { this.sfxTrap(); this.setState({ open: id, phase: "trap", timeUp: false, trapText: null, trapKind: null, trapBetLabel: null, trapChoice: null, fating: false, wagerSpinning: false }); return; }
     const show = !!this.stage() && !this.calm();
-    this.fx("pick"); if (show) this.fx("fly");
-    this._openS = setTimeout(() => this.sfxOpen(), show ? 640 : 160);
+    if (show) this.fx("qopen"); else { this.quiet(); this.fx("pick"); this._openS = setTimeout(() => this.sfxOpen(), 250); }
     this.setState({ open: id, phase: "question", timer: this.dur(), timeUp: false, revealing: false });
     // The clock waits for the question to be on screen, so the entrance never takes thinking time away.
-    this._openT = setTimeout(() => this.start(), show ? 1650 : 900);
+    this._openT = setTimeout(() => this.start(), show ? 2000 : 1000); // one bar, or half
   }
+  quiet() { if (window.SGTAudio) window.SGTAudio.cut(); }
   start() {
     this.stop();
     if (this.state.phase !== "question" || this.state.revealing) return;
     this.cue("clock", { total: this.dur() });
-    if (window.SGTAudio && window.SGTAudio.bed) window.SGTAudio.bed(true);
-    this._iv = setInterval(() => {
-      this.setState(s => {
-        const n = s.timer - 1;
-        if (n <= 0) { this.stop(); this.sfxBuzz(); return { timer: 0, timeUp: true }; }
-        if (n <= 5) this.sfxTick();
-        return { timer: n };
-      });
-    }, 1000);
+    this.scene("think", { total: this.dur() });
+    // Every second is counted from the start of the clock, so it never drifts away from the music.
+    const t0 = performance.now(); let i = 0;
+    const next = () => { this._iv = setTimeout(second, Math.max(0, t0 + (i + 1) * 1000 - performance.now())); };
+    const second = () => {
+      i++; next();
+      const n = this.state.timer - 1;
+      if (n <= 0) { this.stop(); this.sfxBuzz(); this.setState({ timer: 0, timeUp: true }); return; }
+      if (n <= 5) this.sfxTick();
+      this.setState({ timer: n });
+    };
+    next();
     this.pushStage();
   }
-  stop() { if (this._iv) { clearInterval(this._iv); this._iv = null; } this.tension(false); if (window.SGTAudio && window.SGTAudio.bed) window.SGTAudio.bed(false); }
+  stop() { if (this._iv) { clearTimeout(this._iv); this._iv = null; this.quiet(); } }
   swapQuestion() {
     const id = this.state.open;
-    this.stop(); this.settle(); this._wn = (this._wn || 0) + 1;
+    this.stop(); this.settle(); this.quiet(); this._wn = (this._wn || 0) + 1;
     this.setState(s => {
       const cards = s.cards.map(c => {
         if (c.id !== id || !c.variants || c.variants.length < 2) return c;
@@ -1065,7 +1071,7 @@ class Component extends DCLogic {
       return { cards, phase: "question", timer: this.dur(), timeUp: false, revealing: false };
     });
     this.fx("swap"); this.cue("swap");
-    this._openT = setTimeout(() => this.start(), this.calm() ? 0 : 750);
+    this._openT = setTimeout(() => this.start(), 1000);
   }
   // Suspense first (lights gather, the gate shakes), then the answer. A second click, on the button or on the panel, skips it.
   revealAnswer() {
@@ -1079,7 +1085,7 @@ class Component extends DCLogic {
   showAnswer() {
     this.settle(); if (this.state.phase !== "question") return;
     if (window.SGTAudio && window.SGTAudio.hush) window.SGTAudio.hush();
-    this.fx("answer"); this.fx("burst"); this.cue("reveal");
+    this.fx("burst"); this.scene("after", { delay: 2 }); this.cue("reveal");
     this.setState({ phase: "answer", revealing: false });
   }
   addStudent(team) {
@@ -1098,16 +1104,15 @@ class Component extends DCLogic {
   }
   award(team) {
     this.settle(); this.stop();
-    this.fx("correct");
     const k = team === 1 ? "students1" : "students2";
-    if (this.state[k].length) { this.cue("credit", { team }); this.setState({ phase: "credit", creditTeam: team, revealing: false }); return; }
+    if (this.state[k].length) { this.quiet(); this.fx("question"); this.scene("after", { delay: 1.5 }); this.cue("credit", { team }); this.setState({ phase: "credit", creditTeam: team, revealing: false }); return; }
     this.finishAward(team, null);
   }
   finishAward(team, name) {
     const id = this.state.open, card0 = this.state.cards.find(c => c.id === id);
     if (!card0) return;
     this.stop(); this.settle();
-    this.cue("win", { team, points: card0.value, last: this.isLast(id) }); this.fx("applause");
+    this.cue("win", { team, points: card0.value, last: this.isLast(id) }); this.fx("correct"); this.fx("applause"); this.scene("board", { delay: 2.5 });
     clearTimeout(this._toastT); this._toastT = setTimeout(() => this.setState({ toast: null }), 1750);
     this.setState(s => {
       const card = s.cards.find(c => c.id === id);
@@ -1118,20 +1123,21 @@ class Component extends DCLogic {
       const cards = s.cards.map(c => c.id === id ? { ...c, used: true } : c);
       return { [key]: t, [sk]: roster, cards, open: null, phase: null, timeUp: false, revealing: false, creditTeam: null, active: team === 1 ? 2 : 1, toast: { team, pts: "+" + card.value, name: name || t.name } };
     });
-    setTimeout(() => this.fx("turn"), 1500); this.checkEnd();
+    setTimeout(() => this.fx("turn", team === 1 ? 2 : 1), 1500); this.checkEnd();
   }
   noPoints() {
     const id = this.state.open;
     this.stop(); this.settle(); this.cue("fail", { last: this.isLast(id) });
-    this.fx("wrong"); setTimeout(() => this.fx("turn"), 1000); this.checkEnd();
+    const rival = this.state.active === 1 ? 2 : 1;
+    this.fx("wrong"); this.scene("board", { delay: 2 }); setTimeout(() => this.fx("turn", rival), 1500); this.checkEnd(2000);
     this.setState(s => ({ cards: s.cards.map(c => c.id === id ? { ...c, used: true } : c), open: null, phase: null, timeUp: false, revealing: false, active: s.active === 1 ? 2 : 1 }));
   }
   close() {
     const played = this.state.phase === "trapResult";
-    this.stop(); this.settle(); this.fx("close");
+    this.stop(); this.settle(); if (window.SGTAudio) window.SGTAudio.hush(); this.fx("close"); this.scene("board");
     if (played) this.cue("done", { last: this.state.cards.every(c => c.used) }); else this.cue("cancel");
     this.setState({ open: null, phase: null, timeUp: false, trapChoice: null, revealing: false, fating: false, wagerSpinning: false, wagerFlicker: null });
-    if (played) this.checkEnd();
+    if (played) this.checkEnd(1000);
   }
   revealFate() {
     if (this.state.fating) return;
@@ -1148,7 +1154,8 @@ class Component extends DCLogic {
     const kinds = ["x2", "x3", "steal"];
     const kind = kinds[Math.floor(Math.random() * kinds.length)];
     const rival = this.state.active === 1 ? this.state.t2 : this.state.t1;
-    this.fx(kind === "steal" ? "steal" : "double"); this.fx("burst");
+    if (kind === "steal") this.fx("steal"); else this.fx("double", kind === "x3" ? 3 : 2);
+    this.scene("after", { delay: 4 });
     this.cue("fateDone", { kind: kind === "steal" && rival.score <= 0 ? "x1" : kind, team: this.state.active });
     this.checkEnd();
     this.setState(s => {
@@ -1164,19 +1171,19 @@ class Component extends DCLogic {
   }
   reset() {
     const ending = this.state.finale;
-    this.stop(); this.settle(); clearTimeout(this._endT); this.fx("reset"); this._ended = false; this._deal++;
+    this.stop(); this.settle(); clearTimeout(this._endT); if (window.SGTAudio) window.SGTAudio.hush(); this.quiet(); this.fx("reset"); this.scene("board", { delay: 1.5 }); this._ended = false; this._deal++;
     if (ending) this.cue("finaleEnd"); else if (this.state.open != null) this.cue("cancel");
     this.setState(s => ({ cards: this.buildCards(s.level), t1: { ...s.t1, score: 0 }, t2: { ...s.t2, score: 0 }, students1: s.students1.map(st => ({ ...st, answers: 0 })), students2: s.students2.map(st => ({ ...st, answers: 0 })), creditTeam: null, active: 1, open: null, phase: null, timeUp: false, trapChoice: null, wagerSpinning: false, wagerFlicker: null, revealing: false, fating: false, toast: null, finale: false }));
   }
-  setActive(t) { if (t !== this.state.active) this.fx("turn"); this.setState({ active: t }); }
+  setActive(t) { if (t !== this.state.active) this.fx("turn", t); this.setState({ active: t }); }
   begin() {
-    this.fx("start");
+    this.fx("start"); this.scene("board", { delay: 4.5 }); // the hit falls on the white flash, half a second in
     const go = () => { this.setState({ intro: false }); window.ECYRFx && window.ECYRFx.show(false); };
     window.ECYRFx ? window.ECYRFx.fade("white", go, { in: 520, hold: 180, out: 800 }) : go();
   }
   openShare() { this.setState({ shareOpen: true }); }
   closeShare() { this.setState({ shareOpen: false }); }
-  menu() { this.stop(); this.settle(); window.ECYRFx && window.ECYRFx.show(true); this.setState({ intro: true, open: null, phase: null, timeUp: false, trapChoice: null, wagerSpinning: false, revealing: false, fating: false, toast: null, finale: false }); }
+  menu() { this.stop(); this.settle(); clearTimeout(this._endT); if (window.SGTAudio) window.SGTAudio.hush(); this.scene("cover"); window.ECYRFx && window.ECYRFx.show(true); this.setState({ intro: true, open: null, phase: null, timeUp: false, trapChoice: null, wagerSpinning: false, revealing: false, fating: false, toast: null, finale: false }); }
   setName(t, v) { const k = t === 1 ? "t1" : "t2"; this.setState(s => ({ [k]: { ...s[k], name: v } })); }
 
   renderVals() {
@@ -1197,7 +1204,7 @@ class Component extends DCLogic {
       t2Glow: s.active === 2 ? "0 0 26px rgba(255,212,71,.45)" : "0 6px 16px rgba(0,0,0,.4)",
       cats: s.cats.map(n => ({ name: n })),
       boardCards: s.cards.map((c, i) => ({ sd: ((i * 1.37) % 11).toFixed(2) + "s", id: c.id, value: c.value, used: c.used, avail: !c.used, onOpen: c.used ? null : () => this.open(c.id) })),
-      begin: () => this.begin(), games: () => { this.stop(); window.ECYRFx ? window.ECYRFx.exit() : (location.href = '/games'); }, reset: () => this.reset(), menu: () => this.menu(),
+      begin: () => this.begin(), games: () => { this.stop(); this.quiet(); window.ECYRFx ? window.ECYRFx.exit() : (location.href = '/games'); }, reset: () => this.reset(), menu: () => this.menu(),
       setT1: () => this.setActive(1), setT2: () => this.setActive(2),
       onName1: (e) => this.setName(1, e.target.value), onName2: (e) => this.setName(2, e.target.value),
       spinFlag: s.wagerSpinning ? "1" : "0",

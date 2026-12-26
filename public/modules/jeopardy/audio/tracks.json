@@ -1,0 +1,184 @@
+{
+ "bpm": 120,
+ "click": 0.1,
+ "head": 0.4,
+ "loops": {
+  "theme": {
+   "files": [
+    "theme-base",
+    "theme-lead"
+   ],
+   "beats": 128
+  },
+  "trap": {
+   "files": [
+    "trap"
+   ],
+   "beats": 32
+  }
+ },
+ "shots": {
+  "think": {
+   "file": "think",
+   "at": 0.3,
+   "beats": 60,
+   "dur": 30.05
+  },
+  "finale": {
+   "file": "finale",
+   "at": 0.3,
+   "beats": 35,
+   "dur": 19.5
+  },
+  "opening": {
+   "at": 0.3,
+   "dur": 5.3,
+   "beats": 9
+  },
+  "qopen": {
+   "at": 5.72,
+   "dur": 2.9,
+   "beats": 4
+  },
+  "suspense": {
+   "at": 8.74,
+   "dur": 1.52,
+   "beats": 3
+  },
+  "reveal": {
+   "at": 10.38,
+   "dur": 3.6,
+   "beats": 4
+  },
+  "correct": {
+   "at": 14.1,
+   "dur": 3.7,
+   "beats": 5
+  },
+  "wrong": {
+   "at": 17.92,
+   "dur": 2.45,
+   "beats": 3.5
+  },
+  "timeup": {
+   "at": 20.49,
+   "dur": 3.6,
+   "beats": 4
+  },
+  "traphit": {
+   "at": 24.21,
+   "dur": 3.6,
+   "beats": 4
+  },
+  "wheel": {
+   "at": 27.93,
+   "dur": 4.95,
+   "beats": 9
+  },
+  "wagerwin": {
+   "at": 33.0,
+   "dur": 4.1,
+   "beats": 5
+  },
+  "wagerlose": {
+   "at": 37.22,
+   "dur": 4.1,
+   "beats": 5
+  },
+  "x2": {
+   "at": 41.44,
+   "dur": 3.975,
+   "beats": 4.75
+  },
+  "x3": {
+   "at": 45.53499,
+   "dur": 4.35,
+   "beats": 5.5
+  },
+  "steal": {
+   "at": 50.00499,
+   "dur": 4.1,
+   "beats": 5
+  }
+ },
+ "fx": {
+  "select": {
+   "at": 54.22499,
+   "dur": 1.0,
+   "beats": 1
+  },
+  "close": {
+   "at": 55.34499,
+   "dur": 1.0,
+   "beats": 1
+  },
+  "turn1": {
+   "at": 56.46499,
+   "dur": 2.35,
+   "beats": 1.5
+  },
+  "turn2": {
+   "at": 58.93499,
+   "dur": 2.35,
+   "beats": 1.5
+  },
+  "bet": {
+   "at": 61.40499,
+   "dur": 2.6,
+   "beats": 2
+  },
+  "chip": {
+   "at": 64.12499,
+   "dur": 0.6,
+   "beats": 0.5
+  },
+  "peg": {
+   "at": 64.84499,
+   "dur": 0.33,
+   "beats": 0.5
+  },
+  "tick1": {
+   "at": 65.29499,
+   "dur": 1.85,
+   "beats": 0.5
+  },
+  "swap": {
+   "at": 67.26499,
+   "dur": 2.6,
+   "beats": 2
+  },
+  "reset": {
+   "at": 69.98499,
+   "dur": 2.6,
+   "beats": 2
+  },
+  "pick": {
+   "at": 72.70499,
+   "dur": 1.2,
+   "beats": 1
+  },
+  "card": {
+   "at": 74.02499,
+   "dur": 2.1,
+   "beats": 1
+  },
+  "spinstart": {
+   "at": 76.24499,
+   "dur": 2.1,
+   "beats": 1
+  },
+  "applause": {
+   "at": 78.46499,
+   "dur": 4.0,
+   "beats": 8
+  }
+ },
+ "files": {
+  "theme-base": 774941,
+  "theme-lead": 645792,
+  "think": 304110,
+  "trap": 198784,
+  "finale": 277987,
+  "show": 1157164
+ }
+}
