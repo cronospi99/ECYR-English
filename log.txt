@@ -1,0 +1,2 @@
+park 1 Find the girl who is wearing a yellow top.The park · 1 of 4 {"gente":56,"rep":[6,5,5,4,4,3,3,3],"tallas":28}
+salida: 0
