@@ -1,0 +1,12 @@
+recorrido {"programsBefore":57,"frames":900,"insideTheRoute":900,"kbPerFrame":124.3,"collections":106,"worstFrameWithGcMs":11811,"programsAfter":57,"logicMsMedian":0.8,"logicMsP99":5.3,"geometries":191,"textures":62} errores 0 []
+entrar y salir [geometrías, texturas, programas, MB texturas, MB buffers, MB targets]
+  202 / 53 / 57 / 115.1 / 36.3 / 44
+  202 / 53 / 57 / 115.1 / 36.3 / 44
+  202 / 53 / 57 / 115.1 / 36.3 / 44
+  202 / 53 / 57 / 115.1 / 36.3 / 44
+  202 / 53 / 57 / 115.1 / 36.3 / 44 
+  errores []
+calidad en caliente high: hdr 63.4 MB · low: direct 61 MB · ultra: hdr 63.4 MB · medium: direct 61 MB · medium: direct 61 MB errores []
+contexto perdido y recuperado: luminancia 0.338
+errores 0 []
+salida: 0
