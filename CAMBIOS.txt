@@ -31,6 +31,9 @@ Sin pasos en Supabase. No se borró ningún texto de las actividades ni audio.
     una licencia anotada, conviene aclararla antes de vender la plataforma.
   • Origen y licencia de la música nueva: public/audio/doodle-lab/
     LICENSE.txt. Cómo cambiarla: scripts/soundtrack/README.md.
+
+
+======================================================================
 DICIEMBRE 2026 — STAR GALACTIC TRIVIA: BANDA SONORA PROPIA
 ======================================================================
 
