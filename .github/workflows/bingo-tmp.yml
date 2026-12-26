@@ -1,0 +1,30 @@
+name: bingo-tmp
+on:
+  push:
+    branches: ['e2e/bingo-temas']
+permissions:
+  contents: write
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        css: [nuevo, viejo]
+        t: [animals, british, diwali, food, jobs, medical, travel]
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 3 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - if: matrix.css == 'viejo'
+        run: git fetch -q --depth 1 origin main && git checkout FETCH_HEAD -- src/features/events/bingo && echo VIEJO=1 >> $GITHUB_ENV
+      - run: npx playwright test -c playwright.bingo.config.ts -g "palabras ${{ matrix.t }}"
+      - if: always()
+        run: |
+          mkdir -p shots; mkdir /tmp/s && cp shots/palabras*.jpg /tmp/s || true; cd /tmp/s && [ -n "$(ls)" ] || exit 0
+          git init -q -b x && git add . && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Capturas del bingo"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "x:e2e-shots/bingo-${{ matrix.css }}-${{ matrix.t }}"
