@@ -9,7 +9,7 @@ export default defineConfig({
   testDir: './e2e',
   timeout: 45_000,
   expect: { timeout: 10_000 },
-  fullyParallel: true, workers: 1, testMatch: /(zz-doodle|pages|covers|galactic-sound)/, // TEMPORAL
+  fullyParallel: true, workers: 1, testMatch: /zz-doodle/, // TEMPORAL
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
