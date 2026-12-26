@@ -13,10 +13,12 @@ for (const seed of String(arg('seeds', '1')).split(',')) for (const map of Strin
   await p.waitForSelector('[data-testid=rb-prompt]'); await p.waitForTimeout(3000);
   console.log(map, seed, await p.textContent('[data-testid=rb-prompt]'), JSON.stringify(await p.evaluate(() => { const A = window.__ecyrRocketbox.scene.agents, n = {}; for (const a of A) n[a.info.id] = (n[a.info.id] ?? 0) + 1; return { gente: A.length, rep: Object.values(n).sort((x, y) => y - x).slice(0, 8), tallas: A.filter((a) => a.c.widthScale !== 1).length }; })));
   await p.screenshot({ path: `${OUT}/${map}-${seed}.jpg`, type: 'jpeg', quality: 88 });
-  // vista baja y de cerca, como su captura
-  await p.evaluate(() => { const s = window.__ecyrRocketbox.scene; s.toggleLowView(); const c = s.cam; c.gd = Math.max(7, c.maxD * 0.45); }); await p.waitForTimeout(5000);
-  await p.screenshot({ path: `${OUT}/${map}-${seed}-baja.jpg`, type: 'jpeg', quality: 88 });
-  if (arg('close', false)) for (let i = 0; i < 4; i++) { await p.evaluate((i) => { const s = window.__ecyrRocketbox.scene; s.cam.gyaw += 1.57; s.cam.gd = 7.5; }, i); await p.waitForTimeout(4000); await p.screenshot({ path: `${OUT}/${map}-${seed}-cerca${i}.jpg`, type: 'jpeg', quality: 86 }); }
+  // vista baja y de cerca, como su captura: seis miradas a la altura de la gente
+  const n = +arg('views', 6);
+  for (let i = 0; i < n; i++) {
+    await p.evaluate(([i, n]) => { const s = window.__ecyrRocketbox.scene, c = s.cam, still = s.agents.filter((a) => !a.info.role), a = still[Math.floor((i / n) * still.length)]; c.gx = a.x; c.gz = a.z; c.gd = 7; c.gpitch = 0.16; c.gyaw = i * 1.1; for (const k of ['x', 'z', 'd', 'yaw', 'pitch']) c[k] = c['g' + k]; }, [i, n]);
+    await p.waitForTimeout(1500); await p.screenshot({ path: `${OUT}/${map}-${seed}-v${i}.jpg`, type: 'jpeg', quality: 86 });
+  }
   await ctx.close();
 }
 await b.close(); v.kill(); process.exit(0);
