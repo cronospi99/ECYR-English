@@ -164,18 +164,21 @@ export interface BodyMeasure { height: number; width: number }
 export const SCALE = { tall: 1.1, short: 0.89, heavy: 1.2, slim: 0.86 } as const;
 /** Banda de "estatura media" y "contextura media": quien no es alto, bajo, delgado ni robusto queda aquí dentro. */
 const MID_H = [0.975, 1.025] as const, MID_W = [0.96, 1.04] as const;
+/** Hasta dónde se cambia un cuerpo: más allá deja de parecer una persona (quien no llega, se describe como quede). */
+const FIT_H = [0.88, 1.13] as const, FIT_W = [0.84, 1.24] as const;
 const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
 
 /**
  * Talla que hay que poner a una copia para que se vea como dice su apariencia, partiendo de su cuerpo base y de
  * la mediana de los adultos de su género: el alto queda un 10 % por encima, el bajo un 11 % por debajo y los de
- * estatura media dentro de ±2,5 % (así nadie queda en tierra de nadie); igual con la contextura.
+ * estatura media dentro de ±2,5 %; igual con la contextura. Con tope (FIT): por eso, después de ajustarla, la
+ * escena vuelve a medir a la persona (classifyBody) y la describe como de verdad quedó.
  */
 export function fitScale(base: BodyMeasure, median: BodyMeasure, look: Pick<Look, 'height' | 'build'>): { h: number; w: number } {
   const rh = base.height / median.height, rw = base.width / median.width;
   const th = look.height === 'tall' ? SCALE.tall : look.height === 'short' ? SCALE.short : clamp(rh, MID_H[0], MID_H[1]);
   const tw = look.build === 'heavy' ? SCALE.heavy : look.build === 'slim' ? SCALE.slim : clamp(rw, MID_W[0], MID_W[1]);
-  return { h: th / rh, w: tw / rw };
+  return { h: clamp(th / rh, FIT_H[0], FIT_H[1]), w: clamp(tw / rw, FIT_W[0], FIT_W[1]) };
 }
 
 /**
@@ -331,7 +334,11 @@ function couldBe(noun: Noun, fs: Feature[], b: Agent): boolean {
   return fs.every((x) => x.test(l) !== false);
 }
 
-const lookOf = (a: Agent): Look => a.appearance ?? baseLook(a.info, null);
+/** Lo que se ve de una persona. Sentada no se puede juzgar su estatura: ni se pide por ella ni se da por sabida. */
+const lookOf = (a: Agent): Look => {
+  const l = a.appearance ?? baseLook(a.info, null);
+  return a.action === 'sitting' && l.height ? { ...l, height: null } : l;
+};
 
 /**
  * Arma `count` pistas de apariencia para la multitud, de fácil a difícil, sin repetir persona. Cada pista usa la
