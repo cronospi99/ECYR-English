@@ -334,9 +334,10 @@ export class Character {
 
   /**
    * Tiñe la ropa (no la piel ni el pelo) usando la máscara del canal R del ORM. `null` quita el tinte.
-   * Crea un material propio para este personaje (mismos draw calls).
+   * Crea un material propio para este personaje (mismos draw calls). `gain`: cuánto aclara la tela antes de teñirla
+   * (la ropa oscura necesita más: si no, el color no se ve y la copia parece la misma persona).
    */
-  setOutfitTint(color: T.ColorRepresentation | null, amount = 0.85) {
+  setOutfitTint(color: T.ColorRepresentation | null, amount = 0.85, gain = 2.1) {
     if (color === null) { if (this.tint) this.tint.amount.value = 0; return; }
     if (!this.tint) {
       const tintColor = uniform(new T.Color(color));
@@ -355,7 +356,7 @@ export class Character {
           n.roughness = src.roughness; n.metalness = src.metalness; n.side = src.side;
           const base = texture(src.map);
           const lum = base.rgb.dot(vec3(0.299, 0.587, 0.114));
-          const dyed = tintColor.mul(lum.mul(2.1).min(float(1.15)));
+          const dyed = tintColor.mul(lum.mul(gain).min(float(1.15)));
           const mask = texture(src.metalnessMap).r.mul(tintAmount);
           n.colorNode = mix(base.rgb, dyed, mask);
           swapped.set(src, n);
