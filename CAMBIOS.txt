@@ -8,6 +8,21 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — PRUEBAS AUTOMÁTICAS AL DÍA (BINGO, DOCENTE Y ESTUDIO)
+======================================================================
+
+Sin pasos en Supabase. Nada cambia en la app: solo las pruebas.
+
+  • Bingo: la prueba rechazaba los temas Food, Travel, Jobs y Animals
+    porque su lista se quedó en los tres primeros. Ahora toma los temas del
+    propio juego, así que un tema nuevo no la vuelve a romper, y avisa si un
+    tema del juego se queda sin versiones.
+  • Al fallar esa, no se corrían las que siguen. Dos estaban rotas sin que
+    se viera (herramientas del docente y de estudio) porque no sabían leer
+    los archivos nuevos del Verb Lab. Ahora cargan el código igual que la
+    app (scripts/load-src.mjs).
+
+======================================================================
 DICIEMBRE 2026 — LANGUAGE DEFENDERS: LA ARENA GIRA Y EL PORTAL MIRA AL FRENTE
 ======================================================================
 
