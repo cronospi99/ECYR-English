@@ -16,6 +16,7 @@ type Game = {
   quiz: { ask: () => Promise<{ correct: boolean }> };
   setTheme(id: string): void; selectCard(id: string): void; startStage(cfg: Record<string, unknown>): void; quitToMenu(): void;
   _placePlant(id: string, r: number, c: number): void; _spawnZombie(id: string): void; _updateSpawning(dt: number): void;
+  turn: { cur: number; to: number }; turnMax: number; _updateTurn(dt: number): void;
   _animate(): void; _raf: number; _dt: () => number; _draw: () => void; _applySize(force: boolean): void; _govern: () => void;
 };
 declare global { interface Window { __game: Game } }
@@ -86,6 +87,53 @@ test('Language Defenders: se siembra con una respuesta y se gana la partida', as
   await page.locator('#btn-end-menu').click();
   await page.waitForFunction(() => !!document.querySelector('#screen-menu.visible'), null, { polling: 250 });
   expect(await page.evaluate(() => { const g = window.__game; return g.plants.length + g.zombies.length + g.projectiles.length + g.suns.length + g.leaving.length; })).toBe(0);
+  expect(errors, 'errores de JavaScript').toEqual([]);
+});
+
+test('Language Defenders: arrastrar gira la arena con suavidad y con tope, y no siembra nada', async ({ page }) => {
+  test.setTimeout(300_000);
+  const errors = await guard(page);
+  await enter(page);
+  await start(page);
+  await page.evaluate(() => { const g = window.__game; g.sunAmount = 500; g.waveTimer = 9999; });
+  await page.locator('.plant-card[data-id="shooter"]').click({ force: true });
+  const drag = (from: number, to: number) => page.evaluate(([a, b]) => {
+    const c = document.getElementById('game-canvas')!, r = c.getBoundingClientRect(), y = r.top + r.height * 0.55;
+    const send = (type: string, f: number) => c.dispatchEvent(new PointerEvent(type, { pointerId: 7, pointerType: 'touch', isPrimary: true, bubbles: true, clientX: r.left + r.width * f, clientY: y }));
+    send('pointerdown', a!);
+    for (let i = 1; i <= 10; i++) send('pointermove', a! + (b! - a!) * i / 10);
+    send('pointerup', b!);
+  }, [from, to]);
+  const seen = () => page.evaluate(() => {
+    const g = window.__game, at = (x: number, z: number) => { const p = g.camera.position.clone().set(x, 0, z).project(g.camera); return [p.x, p.y]; };
+    return { cur: g.turn.cur, to: g.turn.to, max: g.turnMax, edges: [at(-5.4, 2), at(-5.4, -2), at(4.6, 2), at(4.6, -2)] };
+  });
+  for (const [a, b, side] of [[0.1, 0.95, -1], [0.95, 0.05, 1], [0.95, 0.05, 1]] as const) {
+    const before = await seen();
+    await drag(a, b);
+    // en un cuadro apenas se mueve: nada de giros bruscos
+    const step = await page.evaluate((was) => { const g = window.__game, t = g.turn; t.cur = was; g._updateTurn(1 / 30); return Math.abs(t.cur - was); }, before.cur);
+    expect(step).toBeLessThan(0.02);
+    await run(page, 3);
+    const s = await seen();
+    expect(Math.abs(s.to)).toBeLessThanOrEqual(s.max + 1e-6);
+    expect(s.cur).toBeCloseTo(s.to, 2);
+    if (a !== 0.95 || before.to > 0) expect(Math.sign(s.cur)).toBe(side);
+    for (const [x, y] of s.edges) { expect(Math.abs(x!)).toBeLessThan(1); expect(Math.abs(y!)).toBeLessThan(1); }
+  }
+  expect((await seen()).to).toBeCloseTo((await seen()).max, 3);
+  // arrastrar no abre preguntas; un toque sí, también con la arena girada
+  await expect(page.locator('.quiz-opt')).toHaveCount(0);
+  // (una idea que caiga justo ahí se recogería antes que sembrar: aquí se quitan las que haya)
+  await page.evaluate(() => { window.__game.suns.length = 0; });
+  const spot = await page.evaluate(() => { const g = window.__game, p = g.camera.position.clone().set(0, 0, 0).project(g.camera), b = document.getElementById('game-canvas')!.getBoundingClientRect(); return { x: b.left + (p.x + 1) / 2 * b.width, y: b.top + (1 - p.y) / 2 * b.height }; });
+  const under = await page.evaluate((p) => { const g = window.__game as Game & { selectedCard: string }, b = document.getElementById('game-canvas')!.getBoundingClientRect(); return [document.elementFromPoint(b.left + p.x, b.top + p.y)?.id, g.selectedCard, g.state]; }, spot);
+  expect(under).toEqual(['game-canvas', 'shooter', 'playing']);
+  await page.locator('#game-canvas').click({ position: spot, force: true });
+  await expect(page.locator('.quiz-opt').first()).toBeVisible({ timeout: 20_000 });
+  // al salir, la vista vuelve a estar derecha
+  await page.evaluate(() => window.__game.quitToMenu());
+  expect((await seen()).cur).toBe(0);
   expect(errors, 'errores de JavaScript').toEqual([]);
 });
 
