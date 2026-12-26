@@ -15,6 +15,12 @@ Taxi Rush.
   más sobre quien se acaba de encontrar (`lastFound`, 1,2 s). Prueba: `scripts/test-find-them.mjs --only=late`.
 - La partida que «no avanzaba» era la propia prueba, que tocaba otra vez mientras la respuesta tardaba en dibujarse.
 
+- **Personajes deformes (captura del usuario, iPhone):** la talla estiraba la raíz entera. `Character.setBodyScale` sube o
+  baja todo por igual y engrosa por huesos (matrices de unión, sin coste por cuadro): cabeza, manos y pies no cambian.
+  Topes en `looks.ts` (`FIT_H`, `FIT_W`); después se vuelve a medir y se describe a la persona como quedó.
+- El clip `f_sitLook` va doblado hasta las rodillas: en Find Them! solo lo usan los hombres. Where Is It? (modo personas)
+  todavía lo usa con mujeres.
+
 ## 2. Taxi Rush: estilo nocturno con lluvia (publicado)
 
 Se aplicó a Taxi Rush el estilo visual de «Doce Pedidos», el juego de ejemplo de la skill `game-creator`
