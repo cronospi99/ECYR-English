@@ -1,4 +1,5 @@
 [
- {"n":"g-pc","run":"npm run build && npx playwright test findthem --workers=1 --retries=0 --project=desktop"},
- {"n":"g-cel","run":"npm run build && npx playwright test findthem --workers=1 --retries=0 --project=phone"}
+ {"n":"h-a","run":"node lab/gallery.mjs a"},
+ {"n":"h-b","run":"node lab/gallery.mjs b"},
+ {"n":"h-c","run":"node lab/gallery.mjs c"}
 ]
