@@ -1,0 +1,34 @@
+female-adult-01 1.004 1
+female-adult-03 0.998 0.965
+female-adult-05 0.999 0.997
+female-adult-08 1 0.928
+female-adult-11 1.001 0.99
+female-adult-14 1.004 1.079
+male-adult-01 1.001 1.001
+male-adult-03 0.997 1
+male-adult-06 1.001 0.899
+male-adult-09 0.997 0.934
+male-adult-12 0.997 0.918
+male-adult-15 1.003 1.078
+male-adult-18 1 0.949
+female-child-01 0.824 0.91
+male-child-01 0.79 0.981
+medical-female-01 1.003 1.106
+police-male-01 0.999 1.03
+chef-female-01 0.999 1.057
+construction-male-01 1.013 0.983
+fire-male-01 1.023 1.043
+gardener-male-01 0.99 1.038
+business-female-01 0.998 1.074
+business-male-02 1 0.971
+pilot-male-01 1.014 0.955
+medical-male-01 0.996 1.009
+hoja todos-sentados
+hoja todos-sentados-mirando
+hoja todos-corriendo
+hoja todos-de-pie
+hoja todos-sentados-ligero
+hoja todos-sentados-mirando-ligero
+hoja todos-corriendo-ligero
+hoja todos-de-pie-ligero
+salida: 0
