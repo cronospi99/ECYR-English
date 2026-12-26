@@ -88,7 +88,7 @@ for (const id of MAP_ORDER) {
     const med = (g) => { const xs = ROCKETBOX_CATALOG.filter((c) => !c.child && c.gender === g).map((c) => base.get(c.id)); const v = (k) => xs.map((x) => x[k]).sort((p, q) => p - q)[Math.floor(xs.length / 2)]; return { height: v('h'), width: v('w') }; };
     for (const a of A.filter((x) => !x.info.child)) {
       const l = a.appearance, b = { height: base.get(a.info.id).h, width: base.get(a.info.id).w }, m = med(a.info.gender);
-      if (l.height && l.build) { const f = fitScale(b, m, l); l.heightScale = f.h; l.widthScale = f.w; } else Object.assign(l, classifyBody(b, m));
+      if (l.height && l.build) { const f = fitScale(b, m, l); l.heightScale = f.h; l.widthScale = f.w; Object.assign(l, classifyBody({ height: b.height * f.h, width: b.width * f.w }, m)); if (f.h < 0.87 || f.h > 1.14 || f.w < 0.83 || f.w > 1.25) ok(false, `${tag}: talla exagerada (alto ×${f.h.toFixed(2)}, contextura ×${f.w.toFixed(2)})`); } else Object.assign(l, classifyBody(b, m));
       // lo que se ve (talla final / mediana) coincide con lo que dice la pista
       const rh = (b.height * l.heightScale) / m.height, rw = (b.width * l.widthScale) / m.width;
       if (l.height === 'tall' && rh < 1.06) ok(false, `${tag}: "tall" se ve ×${rh.toFixed(3)}`);
@@ -109,6 +109,7 @@ for (const id of MAP_ORDER) {
       ok(!t.info.role, `${tag}: la pista no apunta a un oficio (${q.en})`);
       const n = countLookMatches(t, q.keys, A);
       ok(n === 1, `${tag}: "${q.en}" encaja con ${n} personas`);
+      if (t.action === 'sitting' && q.keys.some((k) => k.startsWith('height'))) ok(false, `${tag}: pide la estatura de alguien sentado (${q.en})`);
       ok(/^Find (the|an?) /.test(q.en) && q.en.endsWith('.'), `${tag}: forma de la pista (${q.en})`);
       ok(/^Encuentra (a|al) /.test(q.es), `${tag}: traducción (${q.es})`);
       for (const k of q.keys) keysSeen.set(k.split(':')[0], (keysSeen.get(k.split(':')[0]) ?? 0) + 1);

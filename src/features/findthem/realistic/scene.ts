@@ -312,6 +312,7 @@ export class FindWorld {
               const f = fitScale(base, med, look);
               c.setBodyScale(f.h, f.w);
               look.heightScale = f.h; look.widthScale = f.w;
+              Object.assign(look, classifyBody({ height: base.height * f.h, width: base.width * f.w }, med));
             } else Object.assign(look, classifyBody(base, med)); // oficios: como son
           }
           wear.apply(c, look);

@@ -34,6 +34,42 @@ const UP = new T.Vector3(0, 1, 0);
 const qa = new T.Quaternion(), qb = new T.Quaternion(), qy = new T.Quaternion();
 const LOD_FAR = 12, LOD_HYST = 1;
 
+/**
+ * Cuánto de la contextura toma cada parte del cuerpo (1 = toda). La cabeza, las manos y los pies no cambian: al
+ * ensanchar a la persona entera se le aplastaba la cara y, al doblar un brazo o una pierna, salía torcido.
+ */
+const GIRTH: [RegExp, number][] = [
+  [/Pelvis$|Spine$/, 1], [/Spine1$/, 0.85], [/Spine2$/, 0.6], [/Clavicle$/, 0.3], [/UpperArm$/, 0.7], [/Forearm$/, 0.45],
+  [/Thigh$/, 0.85], [/Calf$/, 0.5], [/Neck$/, 0.35],
+];
+/** Hacia dónde sigue cada hueso de brazo o pierna (su eje: se engrosa alrededor de él). */
+const NEXT: [RegExp, string][] = [[/Clavicle$/, 'UpperArm'], [/UpperArm$/, 'Forearm'], [/Forearm$/, 'Hand'], [/Thigh$/, 'Calf'], [/Calf$/, 'Foot'], [/Neck$/, 'Head']];
+
+/** Matrices de unión con el cuerpo engrosado (`k` > 1) o adelgazado alrededor de cada hueso: sin coste por fotograma ni malla propia. */
+function girthInverses(sk: T.Skeleton, src: T.Matrix4[], k: number): T.Matrix4[] {
+  const at = (i: number) => new T.Vector3().setFromMatrixPosition(new T.Matrix4().copy(src[i]!).invert());
+  const find = (re: RegExp) => sk.bones.findIndex((b) => re.test(b.name));
+  const hips = find(/Pelvis$/), head = find(/Bip01[ _]?Head$/), chest = find(/Spine2$/);
+  if (hips < 0 || head < 0) return src;
+  // el eje del tronco, en el espacio de la malla (cada nivel de detalle tiene el suyo)
+  const up = at(head).sub(at(hips)).normalize(), mid = at(hips).lerp(at(chest < 0 ? hips : chest), 0.5);
+  return src.map((inv, i) => {
+    const name = sk.bones[i]!.name, part = GIRTH.find(([re]) => re.test(name));
+    if (!part) return inv;
+    const f = 1 + (k - 1) * part[1], next = NEXT.find(([re]) => re.test(name)), side = /[ _]([LR])[ _]/.exec(name)?.[1];
+    const j = next ? sk.bones.findIndex((b) => b.name.endsWith(next[1]) && (!side || new RegExp(`[ _]${side}[ _]`).test(b.name))) : -1;
+    const c = j < 0 ? mid : at(i), a = j < 0 ? up : at(j).sub(c).normalize(), g = 1 - f;
+    // x' = c + f (x - c) + (1 - f) a (a · (x - c))
+    const m = new T.Matrix4().set(
+      f + g * a.x * a.x, g * a.x * a.y, g * a.x * a.z, 0,
+      g * a.y * a.x, f + g * a.y * a.y, g * a.y * a.z, 0,
+      g * a.z * a.x, g * a.z * a.y, f + g * a.z * a.z, 0, 0, 0, 0, 1);
+    const t = c.clone().sub(c.clone().applyMatrix4(m));
+    m.setPosition(t);
+    return new T.Matrix4().multiplyMatrices(inv, m);
+  });
+}
+
 export class Character {
   readonly root = new T.Group();
   readonly model: T.Object3D;
@@ -103,14 +139,23 @@ export class Character {
   /** Talla de esta copia (1 = la del modelo): más alta o más baja, y más ancha o más delgada. */
   heightScale = 1;
   widthScale = 1;
+  /** Matrices de unión del modelo, sin talla. */
+  private unions = new Map<T.Skeleton, T.Matrix4[]>();
   /**
    * Cambia la talla de esta persona sin tocar la plantilla: `height` escala todo (el paso se alarga igual, así
-   * que la velocidad de los clips también: los pies no patinan) y `width` ensancha o adelgaza el cuerpo (x, z).
+   * que la velocidad de los clips también: los pies no patinan) y `width` engrosa o adelgaza el tronco, los brazos
+   * y las piernas (no la cabeza, las manos ni los pies).
    */
   setBodyScale(height: number, width = 1) {
     this.heightScale = height;
     this.widthScale = width;
-    this.model.scale.set(height * width, height, height * width);
+    this.model.scale.setScalar(height);
+    for (const m of [...this.lod0, ...this.lod1]) {
+      const sk = m.skeleton;
+      let src = this.unions.get(sk);
+      if (!src) this.unions.set(sk, (src = sk.boneInverses));
+      sk.boneInverses = Math.abs(width - 1) < 0.01 ? src : girthInverses(sk, src, width);
+    }
   }
 
   has(clip: string) { return this.template.clips.has(clip); }
@@ -243,7 +288,7 @@ export class Character {
     if (this.disposed) return false;
     this.root.getWorldPosition(tmpV);
     sphere.center.set(tmpV.x, tmpV.y + 0.9 * this.heightScale, tmpV.z);
-    sphere.radius = 1.15 * Math.max(this.heightScale, this.widthScale);
+    sphere.radius = 1.15 * this.heightScale;
     this.onScreen = frustum.intersectsSphere(sphere);
     this.root.visible = this.onScreen;
     if (!this.onScreen) return false;
