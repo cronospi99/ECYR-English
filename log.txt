@@ -1,0 +1,19 @@
+Da World a pie
+  ok   la tarjeta del menú abre el modo Vocabulary
+  ok   camina con W hacia Naty: de 4.4 a 1.7
+  ok   E abre la conversación con esa persona
+  ok   una respuesta equivocada se marca y no cierra la tarjeta
+  ok   la correcta ayuda al ciudadano y da puntos (0 a 100)
+  ok   misión de gramática completa (13 aciertos, 1 misión)
+  ok   Escape cierra la tarjeta
+  ok   Sofía pregunta por Gas Station
+  ok   «Walk and look» suelta la tarjeta y deja la pastilla para volver
+  ok   Gas Station queda descubierto al llegar
+  ok   al volver, la respuesta cierra el encargo (0 a 100 puntos)
+  ok   tras recargar y volver al modo, el progreso sigue (100 puntos)
+Taxi Rush
+  ok   recoge pasajeros conduciendo con las teclas (4) y contesta preguntas (9)
+  FALLA carreras completas: 2, perdidas 1, $435
+  FALLA meta cumplida: pantalla de resultados
+  ok   errores de consola: 0 
+14 bien, 2 mal
