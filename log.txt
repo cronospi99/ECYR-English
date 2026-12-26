@@ -1,0 +1,22 @@
+En la partida, con sonido
+  ok   no se baja ninguna voz antes de empezar; después, por orden: voices.json, driver.mp3, tourist.mp3, elegant.mp3
+  ok   el audio arranca con el primer toque
+  ok   la grabación se corta por donde dice el manifiesto (1.32 s)
+  ok   el subtítulo es la frase que suena, con su español (17 frases, 3 exclamaciones)
+  ok   todas se oyen (volumen 0.155–0.379)
+  ok   la boca sigue el volumen de la grabación
+  ok   la música baja mientras hablan (hasta 0.36)
+  ok   nunca dos a la vez
+  ok   memoria: como mucho 4 personas y 14.3 MB (las seis enteras a 48 kHz serían 81 MB)
+  ok   tras una interrupción, el siguiente toque devuelve el sonido
+  ok   volúmenes por separado y guardados: {"voices":0,"effects":0.9,"music":0.6,"mute":false}
+  ok   con las voces apagadas quedan los subtítulos (4)
+  ok   la tecla M calla todo y lo devuelve
+  ok   errores de consola: 0 
+  ok   al volver a entrar se recuerda, y con las voces apagadas no se baja ningún mp3
+  ok   en clase: voces 0, efectos 0.7, música 0.6; a solas sigue en 1
+  ok   mp3 que no están (404): el juego sigue, 7 subtítulos, 0 errores 
+  ok   mp3 rotos: el juego sigue, 8 subtítulos, 0 errores 
+  ok   sin Web Audio ni voz del sistema: el juego sigue, 9 subtítulos, 0 errores 
+19 bien, 0 mal
+salida: 0
