@@ -67,9 +67,9 @@ export class Caption {
   /**
    * Once a frame. The point it speaks from (the middle of the cab, or somebody on the pavement) and
    * half its width in metres; `under`: where the big words end (px), which it keeps clear of, and
-   * `from`: where they begin, from the left.
+   * `from` and `top`: where they begin, from the left and from above.
    */
-  update(dt: number, cam: PerspectiveCamera, x: number, y: number, z: number, half: number, under: number, from = 0): void {
+  update(dt: number, cam: PerspectiveCamera, x: number, y: number, z: number, half: number, under: number, from = 0, top = 0): void {
     const b = this.box; if (!b) return;
     if ((this.left -= dt) <= 0) { this.hide(); return; }
     if (this.left < 0.2) b.style.opacity = String(Math.max(0, this.left / 0.2));
@@ -77,9 +77,11 @@ export class Caption {
       const key = under + from + this.combo * 7;
       if (key === this.below) return;
       this.below = key;
-      const push = under > 0 && b.offsetLeft + this.w + 10 > from ? under + 10 : 0;
-      this.over = this.combo > 0 && Math.max(this.column + this.combo, push) + this.h + 6 > this.ceiling;
-      const top = Math.max(this.column + (this.over ? 0 : this.combo), push), y = Math.round(Math.max(8, Math.min(top, this.floor - this.h - 6)));
+      const wide = under > 0 && b.offsetLeft + this.w + 10 > from, col = this.column, h = this.h + 6;
+      // over the big words if it fits, under them if not; and in the combo's place before reaching the arrow
+      const at = (y: number): number => (wide && y + h > top ? Math.max(y, under + 10) : y);
+      this.over = this.combo > 0 && at(col + this.combo) + h > this.ceiling;
+      const y = Math.round(Math.max(8, Math.min(at(col + (this.over ? 0 : this.combo)), this.floor - h)));
       this.bottom = y + this.h;
       b.style.transform = `translate(0px, ${y}px)`;
       return;

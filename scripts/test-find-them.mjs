@@ -155,13 +155,13 @@ async function gpu(p) {
   ok(/2 (of|de) 4/.test(await p.textContent('[data-testid=rb-prompt]')) && /1/.test(await p.textContent('[data-testid=rb-score]')), 'GPU perdida tras acertar: sigue en la pregunta 2 con 1 punto');
   // (algunos Chromium sin pantalla no dejan cambiar la ventana: entonces se gira por el protocolo, como hace el emulador)
   await p.setViewportSize({ width: 844, height: 390 }).catch(async () => { const c = await p.context().newCDPSession(p); await c.send('Emulation.setDeviceMetricsOverride', { width: 844, height: 390, deviceScaleFactor: 1, mobile: true, screenOrientation: { type: 'landscapePrimary', angle: 90 } }); });
-  await sleep(1200);
+  await p.waitForFunction(() => Math.abs(window.__ecyrRocketbox.scene.camera.aspect - 844 / 390) < 0.01, null, { timeout: 8000 }).catch(() => {});
   const r = await p.evaluate(() => {
     const c = window.__ecyrRocketbox.scene.renderer.domElement.getBoundingClientRect();
     const out = [...document.querySelectorAll('[data-testid=rb-stage] button')].map((b) => b.getBoundingClientRect()).filter((q) => q.width && (q.top < -1 || q.left < -1 || q.bottom > innerHeight + 1 || q.right > innerWidth + 1)).length;
     return { w: c.width, h: c.height, aspect: window.__ecyrRocketbox.scene.camera.aspect, out };
   });
-  ok(r.w === 844 && r.h === 390 && Math.abs(r.aspect - 844 / 390) < 0.01 && r.out === 0, `celular acostado: lienzo ${r.w}×${r.h}, ${r.out} botones fuera`);
+  ok(r.w === 844 && r.h === 390 && Math.abs(r.aspect - 844 / 390) < 0.01 && r.out === 0, `celular acostado: lienzo ${r.w}×${r.h} (cámara ${r.aspect.toFixed(2)}), ${r.out} botones fuera`);
   await p.click('[data-testid=rb-exit]'); await sleep(400);
   await clean(p, 'tras perder la GPU dos veces');
 }

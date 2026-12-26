@@ -85,7 +85,9 @@ const r = await p.evaluate(async (O) => {
     if (draw) {
       const c = info.render.calls, k = info.render.triangles; out.drawn++; out.calls += c; out.tris += k;
       if (c > out.callsMax || k > out.trisMax) { const dc = c > out.callsMax; if (O.every > 1) { info.reset(); const l = parts(); if (dc) { worst = { second: +(i / 60).toFixed(1), calls: c, tris: Math.round(k), parts: l }; shot = e.renderer.domElement.toDataURL('image/jpeg', 0.88); } else heaviest = { second: +(i / 60).toFixed(1), calls: c, tris: Math.round(k), parts: l }; } out.callsMax = Math.max(out.callsMax, c); out.trisMax = Math.max(out.trisMax, k); }
-      for (const x of info.programs) if (!known.has(x.id)) { known.add(x.id); let who = ''; e.scene.traverse((o) => { for (const m of [o.material].flat()) if (m && !who && e.renderer.properties.get(m).currentProgram === x) who = `${o.name || o.parent?.name || '?'} · ${m.name || m.type}${o.visible ? '' : ' (oculto)'}`; }); out.compiled.push([+(i / 60).toFixed(1), x.name, x.type ?? '', who]); }
+      for (const x of info.programs) if (!known.has(x.id)) { known.add(x.id); let who = ''; e.scene.traverse((o) => { for (const m of [o.material].flat()) if (m && !who && e.renderer.properties.get(m).currentProgram === x) who = `${o.name || o.parent?.name || '?'} · ${m.name || m.type}${o.visible ? '' : ' (oculto)'}`; }); const K = (q) => String(q.cacheKey).split(','), a = K(x); let near = null; // (what sets it apart from the most alike)
+        for (const y of info.programs) if (y !== x) { const b = K(y); if (b.length !== a.length) continue; const d = a.map((v, j) => (v === b[j] ? '' : `${j}:${b[j].slice(0, 24)}→${v.slice(0, 24)}`)).filter(Boolean); if (!near || d.length < near.length) near = d; }
+        out.compiled.push([+(i / 60).toFixed(1), x.name, x.type ?? '', `${who} [${(near ?? []).slice(0, 5).join(' ')}]`]); }
     }
     if (i % 60 === 59) await wait(O.every > 1 ? 40 : 0);
   }

@@ -8,6 +8,35 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — TAXI RUSH DE NOCHE CON LLUVIA, FIND THEM! Y WEAR THEM!
+======================================================================
+
+Sin pasos en Supabase. No se borró ni cambió contenido (textos ni audios).
+
+  • Taxi Rush tiene un aspecto nuevo: calle mojada con reflejos, neones,
+    faroles, vitrinas encendidas, lluvia y gente con paraguas. Cambia el
+    centro, la playa, las casas y las colinas, y también el menú y el
+    garaje. Las reglas y la conducción siguen igual.
+  • Taxi Rush: en Customize hay un ajuste nuevo, «Weather · Clima» con
+    noche de lluvia, atardecer o día claro, para el paseo libre y la clase.
+    Los turnos traen el suyo; hay también amanecer, noche azul y tormenta.
+  • Taxi Rush: los letreros verticales de las tiendas dicen el negocio con
+    la palabra completa en inglés (BAKERY, LAUNDRY, FERRY, BIKES…) y cuelgan
+    junto a su propia puerta.
+  • Taxi Rush en celular vertical: el subtítulo de las voces ya no tapa la
+    flecha de dirección ni el combo. Si la frase es larga, la flecha se
+    hace pequeña mientras hablan y después vuelve.
+  • Taxi Rush: menos tirones en calidad alta, porque el pelo de los
+    pasajeros queda preparado antes de salir.
+  • Find Them!: corregido el fallo que a veces respondía «No» al tocar a la
+    persona correcta. Pasaba cuando el toque era de la pregunta anterior y
+    el equipo lo atendía tarde. Un doble toque sobre la persona equivocada
+    cuenta un solo fallo.
+  • Find Them! y Wear Them!: las personas tienen tallas creíbles (algunas
+    salían demasiado anchas) y en celular vertical la cámara empieza más
+    cerca. Wear Them! abre con la ropa ya dibujada.
+
+======================================================================
 DICIEMBRE 2026 — LANGUAGE DEFENDERS: LA ARENA GIRA Y EL PORTAL MIRA AL FRENTE
 ======================================================================
 

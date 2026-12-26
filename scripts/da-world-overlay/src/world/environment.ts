@@ -225,8 +225,8 @@ function createStars(): THREE.Points {
  * towards the horizon, a warm sun, blocks of buildings against it and a grey ground — instead of
  * a blue bowl on a lawn, which turned every wall in the shade green.
  */
-function buildEnvironmentMap(renderer: THREE.WebGLRenderer, scene: THREE.Scene): void {
-  const pmrem = new THREE.PMREMGenerator(renderer), envScene = new THREE.Scene(), junk: { dispose(): void }[] = [];
+function paintStreet(pmrem: THREE.PMREMGenerator, size = 256): THREE.WebGLRenderTarget {
+  const envScene = new THREE.Scene(), junk: { dispose(): void }[] = [];
   const dome = new THREE.SphereGeometry(40, 32, 24), p = dome.attributes.position, col = new Float32Array(p.count * 3);
   const c = new THREE.Color(), zenith = new THREE.Color("#5d9fdc"), pale = new THREE.Color("#cfdfe8"), ground = new THREE.Color("#7f7a72"), sun = new THREE.Vector3(-0.5, 0.62, 0.42).normalize(), v = new THREE.Vector3();
   for (let i = 0; i < p.count; i++) {
@@ -245,9 +245,15 @@ function buildEnvironmentMap(renderer: THREE.WebGLRenderer, scene: THREE.Scene):
     const a = (i / 14) * Math.PI * 2 + 0.2, h = 7 + ((i * 7) % 5) * 2.6, m = new THREE.Mesh(box, walls[i % walls.length]);
     m.position.set(Math.cos(a) * 24, h / 2 - 1, Math.sin(a) * 24); m.scale.set(8, h, 8); m.rotation.y = -a; envScene.add(m);
   }
-  scene.environment = pmrem.fromScene(envScene, 0.015, 1, 100).texture;
-  scene.environmentIntensity = 0.5;
+  const out = pmrem.fromScene(envScene, 0.015, 1, 100, { size });
   for (const j of junk) j.dispose();
+  return out;
+}
+
+function buildEnvironmentMap(renderer: THREE.WebGLRenderer, scene: THREE.Scene): void {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = paintStreet(pmrem).texture;
+  scene.environmentIntensity = 0.5;
   pmrem.dispose();
 }
 
@@ -425,6 +431,10 @@ export function createEnvironment(
       probeCam.updateCoordinateSystem();
       face = -1;
       probePmrem = new THREE.PMREMGenerator(renderer);
+      // until its first photograph, the painted street at the probe's own size: the shaders are made
+      // for that size, and with the usual one every program prepared while loading was made again
+      // (and those of whoever came later, in the middle of the drive)
+      probeOut = paintStreet(probePmrem, size); scene.environment = probeOut.texture;
       probeAt.set(1e9, 0, 0);
     },
 
