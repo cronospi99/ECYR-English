@@ -89,7 +89,7 @@ async function taxi() {
       return { asked, carrying: !!t.carrying, delivered: t.delivered, missed: t.missed, money: t.money, over: t.shiftOver }; };
   });
   let last = null, quizzes = 0, picks = 0, was = false, first = true; const t0 = Date.now();
-  for (let i = 0; i < 400 && Date.now() - t0 < 200000; i++) {
+  for (let i = 0; i < 600 && Date.now() - t0 < 540000; i++) {
     last = await p.evaluate(() => window.__drive(120)); if (last.over || last.delivered >= 3) break;
     if (last.carrying && !was) { picks++; } was = last.carrying;
     if (last.asked) { quizzes++; if (first) { await shot(p, 'taxi-pregunta'); first = false; } const n = await p.evaluate(() => { const t = window.__taxi(), name = t.carrying && !t.destKnown ? t.world.places[t.carrying.dest].name : null; return name ? Math.max(0, [...document.querySelectorAll('.tx-opt')].findIndex((b) => b.textContent.includes(name))) : 0; }); await p.locator('.tx-opt').nth(n).click({ timeout: 5000 }).catch(() => {}); await p.waitForFunction(() => !document.querySelector('.tx-opt'), null, { timeout: 12000 }).catch(() => {}); }
