@@ -1,0 +1,22 @@
+1) proyección y física (Node)
+  · error máx. de proyección de anclas: 0.0000 (fracción de pantalla)
+  · poses de reposo junto a su caja 2D (≤ 0.06 en x, ≤ 0.08 en la base): 394/411
+  · objetos soltados sobre asientos que quedan en el cojín: 1602/1602
+2) Follow en cada escena (3D)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.goto: Timeout 120000ms exceeded.
+Call log:
+  - navigating to "http://localhost:5394/games/where-is-it?scene=bedroom", waiting until "domcontentloaded"
+
+    at startRound (/home/runner/work/ECYR-English/ECYR-English/scripts/test-where-is-it-3d.mjs:159:14)
+    at /home/runner/work/ECYR-English/ECYR-English/scripts/test-where-is-it-3d.mjs:255:11 {
+  log: [
+    '  - navigating to "http://localhost:5394/games/where-is-it?scene=bedroom", waiting until "domcontentloaded"'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.24.0
