@@ -107,11 +107,12 @@ export function Corner({ className }: { className?: string }) {
 export const shortName = (it: BItem) => (it.name.en.includes('Queen Mother') ? 'The Queen Mother' : it.name.en.split(',')[0]!);
 const clean = (s: string) => s.replace(/\s*\/\s*.*$/, '');
 /** Letters of the longest line when the label is set in at most two lines: the card shrinks the label just enough
- *  for that line to fit whole (bingo.css, --w), so no word is ever cut. A hyphen also lets the line break. */
+ *  for that line to fit whole (bingo.css, --w), so no word is ever cut. A hyphen also lets the line break; m and w are wider. */
+const width = (t: string) => t.length + (t.match(/[mw]/gi)?.length ?? 0) * 0.4;
 function longestLine(s: string): number {
   const w = s.replace(/-(?=\S)/g, '- ').split(/\s+/).filter(Boolean);
-  let best = w.join(' ').length;
-  for (let i = 1; i < w.length; i++) best = Math.min(best, Math.max(w.slice(0, i).join(' ').length, w.slice(i).join(' ').length));
+  let best = width(w.join(' '));
+  for (let i = 1; i < w.length; i++) best = Math.min(best, Math.max(width(w.slice(0, i).join(' ')), width(w.slice(i).join(' '))));
   return Math.max(1, best);
 }
 const fit = (s: string) => ({ '--w': longestLine(s) }) as CSSProperties;
