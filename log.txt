@@ -1,0 +1,2 @@
+park 2 Find the boy who is wearing a cap.The park · 1 of 4 {"gente":56,"rep":[6,5,5,5,4,4,3,3],"tallas":27}
+salida: 0
