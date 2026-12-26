@@ -31,7 +31,8 @@ async function playRound(page: Page, info: TestInfo, mode: 'do' | 'look', place:
   const yes = () => page.evaluate(() => (window as unknown as { __yes?: string }).__yes ?? '');
   for (let i = 0; i < 8 && !(await yes()); i++) {
     await page.evaluate(`${W}.scene.focus(${W}.scene.agents[${Number(first)}])`);
-    await page.waitForTimeout(1500);
+    // con el dibujo por software la cámara tarda en llegar: se espera a que pare y a que la persona quede a la vista
+    await page.waitForFunction(`(() => { const s = ${W}.scene, c = s.cam, p = s.screenPoint(${Number(first)}); return Math.hypot(c.x - c.gx, c.z - c.gz, c.d - c.gd) < 0.3 && !!p && s.pick(p.x, p.y)?.hit?.idx === ${Number(first)}; })()`, null, { timeout: 12_000 }).catch(() => undefined);
     const pt = (await page.evaluate(`${W}.scene.screenPoint(${Number(first)})`)) as { x: number; y: number } | null;
     if (pt) await page.mouse.click(pt.x, pt.y);
     await page.waitForTimeout(400);
