@@ -1,8 +1,6 @@
 [
- {"n":"e-hud","run":"node scripts/test-taxi-hud.mjs --shots /tmp/out"},
- {"n":"e-hsky","run":"node lab/taxi-shots.mjs --skies rainy,storm,dusk --q high --view 960x540 --cams centre,downtown --tag h"},
- {"n":"e-high","run":"node scripts/route-da-world.mjs --game taxi --quality high --view 480x270 --every 15"},
- {"n":"e-walk","run":"node scripts/bench-da-world.mjs --game walk --quality high --out /tmp/out"},
- {"n":"e-ref","run":"node scripts/ref-da-world.mjs --compare scripts/da-world-tools/ref-gameplay.json"},
- {"n":"e-voices","run":"node scripts/test-taxi-voices.mjs --part navegador"}
+ {"n":"f-new1","run":"npm run build && npx playwright test findthem --workers=1 --retries=0 --project=desktop --project=phone --project=projector"},
+ {"n":"f-new2","run":"npm run build && npx playwright test findthem --workers=1 --retries=0 --project=desktop --repeat-each=3 -g parque"},
+ {"n":"f-main1","run":"git fetch -q --depth 1 origin main && git checkout -q -f FETCH_HEAD && npm run build && npx playwright test findthem --workers=1 --retries=0 --project=desktop --project=phone --project=projector"},
+ {"n":"f-main2","run":"git fetch -q --depth 1 origin main && git checkout -q -f FETCH_HEAD && npm run build && npx playwright test findthem --workers=1 --retries=0 --project=desktop --repeat-each=3 -g parque"}
 ]
