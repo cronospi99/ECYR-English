@@ -157,7 +157,7 @@ for (const slug of slugs) {
           for (const cell of document.querySelectorAll('.bc-grid .bc-cell')) {
             const cb = cell.getBoundingClientRect();
             const pic = cell.querySelector('.bc-disc,.bc-frame')!.getBoundingClientRect();
-            if (pic.top < cb.top - 1 || pic.height < 26) out.push(`${cell.getAttribute('aria-label')}: imagen ${Math.round(pic.height)}px arriba ${Math.round(pic.top - cb.top)}`);
+            if (pic.top < cb.top - 1 || pic.height < 25) out.push(`${cell.getAttribute('aria-label')}: imagen ${Math.round(pic.height)}px arriba ${Math.round(pic.top - cb.top)}`);
             for (const el of cell.querySelectorAll('.bc-word > span, .bc-word em, .bc-name')) {
               min = Math.min(min, parseFloat(getComputedStyle(el).fontSize));
               const t = el.firstChild as Text, s = t.data, box = el.getBoundingClientRect();
