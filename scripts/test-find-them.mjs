@@ -292,10 +292,14 @@ async function play(p) {
         for (let i = 0; i < people && !missed; i++) {
           const pt = i === q.target || i === found ? null : await where(p, i);
           if (!pt || await p.evaluate(([x, y, t]) => window.__ecyrRocketbox.scene.pick(x, y, 14).near.some((a) => a.idx === t), [pt.x, pt.y, q.target])) continue;
+          await p.evaluate(() => { const s = window.__ecyrRocketbox.scene, f = s.onTap; window.__taps = []; s.onTap = (t, x, y, at, down) => { window.__taps.push({ a: t.hit.idx, justo: t.exact, cerca: t.near.map((a) => a.idx), chica: t.small, hace: Math.round(performance.now() - down) }); f(t, x, y, at, down); }; });
           if (!(await tapOn(p, i, 2))) continue;
           await sleep(250);
+          const said = await kind();
+          // la persona buscada pasó por debajo del dedo entre mirar y tocar: el juego acerca la cámara, y se prueba con otra
+          if (said === 'closer') { await sleep(1300); continue; }
           missed = true;
-          ok(await kind() === 'no', `${mode}/${map}: tocar a otra persona responde "No"`);
+          ok(said === 'no', `${mode}/${map}: tocar a otra persona responde "No"${said === 'no' ? '' : ` (${said}; tocada ${i}, buscada ${q.target}, encontrada ${found}, toques ${JSON.stringify(await p.evaluate(() => window.__taps))})`}`);
           ok(!(await p.$('[data-testid=rb-hint]')), `${mode}/${map}: un doble toque cuenta un solo fallo`);
         }
       }
