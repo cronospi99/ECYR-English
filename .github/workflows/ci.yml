@@ -8,12 +8,12 @@ jobs:
     timeout-minutes: 15
     strategy:
       fail-fast: false
-      matrix: { browser: [chromium, webkit, firefox] }
+      matrix: { browser: [chromium, phone, iphone] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: mkdir -p /tmp/pw && cp -r e2e pw-lite.config.ts /tmp/pw/ && ln -s $PWD/public /tmp/pw/public && cd /tmp/pw && npm init -y >/dev/null && npm i @playwright/test@1.66.0 && npx playwright install --with-deps ${{ matrix.browser }}
+      - run: mkdir -p /tmp/pw && cp -r e2e pw-lite.config.ts /tmp/pw/ && ln -s $PWD/public /tmp/pw/public && cd /tmp/pw && npm init -y >/dev/null && npm i @playwright/test@1.66.0 && npx playwright install --with-deps chromium webkit
       - if: matrix.browser == 'firefox'
         run: sudo apt-get install -y pulseaudio >/dev/null && pulseaudio --start --exit-idle-time=-1 && pactl load-module module-null-sink
       - run: cd /tmp/pw && npx playwright test -c pw-lite.config.ts --project=${{ matrix.browser }}

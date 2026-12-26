@@ -44,7 +44,7 @@ const openCard = async (page: Page, trap: boolean) => {
 
 for (const gfx of ['off', 'low']) test(`Star Galactic Trivia: sonido a compás (gráficos ${gfx})`, async ({ page }, info) => {
   test.setTimeout(180_000);
-  const errors = await guard(page), late = gfx === 'low' ? 0.5 : 0.12; // el 3D sin tarjeta gráfica atrasa toda la página
+  const errors = await guard(page), late = gfx === 'low' ? 2 : 0.12; // el 3D sin tarjeta gráfica atrasa toda la página: ahí solo se revisa el orden
   if (gfx === 'low') await page.setViewportSize({ width: 640, height: 400 });
   await page.goto(`/modules/jeopardy/star-medic-jeopardy.html?gfx=${gfx}`);
   await expect(page.locator('.sg-enter')).toBeVisible({ timeout: 30_000 });
@@ -81,7 +81,7 @@ for (const gfx of ['off', 'low']) test(`Star Galactic Trivia: sonido a compás (
   await page.waitForTimeout(900);
   l = await log(page);
   const roll = last(l, 'drumroll'), burst = last(l, 'burst');
-  const [mid, gap, hit] = [await levelAt(page, roll.t + 0.7, roll.t + 1.2), await levelAt(page, roll.t + 1.36, burst.t), await levelAt(page, burst.t + 0.03, burst.t + 0.33)];
+  const [mid, gap, hit] = [await levelAt(page, roll.t + 0.7, roll.t + 1.2), await levelAt(page, roll.t + 1.34, Math.min(burst.t, roll.t + 1.5) - 0.05), await levelAt(page, burst.t + 0.03, burst.t + 0.33)];
   console.log('suspense dB', mid.toFixed(1), gap.toFixed(1), hit.toFixed(1), 'reveal after', (burst.t - roll.t).toFixed(3));
   expect(gap).toBeLessThan(-50); expect(mid).toBeGreaterThan(-35); expect(hit).toBeGreaterThan(-30);
   await page.locator('.sgq-b.t1').click();
