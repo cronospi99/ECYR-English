@@ -263,3 +263,19 @@
   .bp-ticket.hot, .bp-letters span, .bp-ring.hot, .bp-clue > span, .bp-bingo::after, .bh-center.shown::before { animation: none !important; }
   .bp-ring .val, .bh-meter i { transition: none; }
 }
+
+/* ------------------------------------------------------------------ long words fit whole (Dec 2026)
+   --w = letters of the label's longest word (Card.tsx); .57 / .75 = widest letter average of Barlow / Cinzel capitals, in em. */
+.bc-cell { container-type: inline-size; }
+.bg[data-theme] .bc-word > span { font-size: clamp(9px, calc(100cqw / (var(--w, 8) * .57)), 12.5px); overflow-wrap: break-word; }
+.bg[data-theme] .bc-word em[style] { font-size: clamp(8.5px, calc(100cqw / (var(--w, 8) * .52)), 10.5px); overflow-wrap: break-word; }
+.bg[data-theme='british-royal'] .bc-name { font-size: clamp(8px, calc((100cqw - 2px) / (var(--w, 8) * .75)), 10.5px); overflow-wrap: break-word; }
+/* Short screens (small phones, laptops): the 3-column card keeps its full width and only gets lower, instead of shrinking both ways. */
+@media (max-height: 800px) {
+  .bp-ticket .bc-grid[data-cols='3'] { max-width: min(100%, 420px); grid-auto-rows: clamp(80px, calc((100vh - 354px) / var(--rows, 4)), 132px); grid-auto-rows: clamp(80px, calc((100dvh - 354px) / var(--rows, 4)), 132px); }
+  .bp-ticket .bc-grid[data-cols='3'] .bc-cell { aspect-ratio: auto; height: 100%; }
+  .bp-ticket .bc-grid[data-cols='3'] .bc-disc { flex: 0 1 48px; min-height: 30px; width: auto; aspect-ratio: 1; }
+  .bp-ticket .bc-grid[data-cols='3'] .bc-disc img { width: 83%; height: 83%; }
+  .bp-ticket .bc-grid[data-cols='3'] .bc-word { flex: none; }
+  .bg[data-theme='british-royal'] .bp-ticket .bc-grid[data-cols='3'] .bc-frame { width: auto; aspect-ratio: 240 / 259; max-width: 100%; }
+}

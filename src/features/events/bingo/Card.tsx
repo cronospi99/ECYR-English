@@ -106,6 +106,8 @@ export function Corner({ className }: { className?: string }) {
 /** Short label for small cards: before the comma; the Queen Mother keeps her title. */
 export const shortName = (it: BItem) => (it.name.en.includes('Queen Mother') ? 'The Queen Mother' : it.name.en.split(',')[0]!);
 const clean = (s: string) => s.replace(/\s*\/\s*.*$/, '');
+/** Letters of the longest single word: the card shrinks its label just enough for that word to fit whole (bingo.css, --w). */
+const fit = (s: string) => ({ '--w': Math.max(1, ...s.split(/[\s-]+/).map((w) => w.length + (s.includes(w + '-') ? 1 : 0))) }) as CSSProperties;
 
 interface CellProps { item: BItem; theme: BPack['theme']; marked: boolean; rej: boolean; onTap?: (id: string) => void; disabled?: boolean }
 export function Cell({ item, theme, marked, rej, onTap, disabled }: CellProps) {
@@ -116,12 +118,12 @@ export function Cell({ item, theme, marked, rej, onTap, disabled }: CellProps) {
       {royal ? (
         <>
           <span className="bc-frame"><Portrait item={item} /></span>
-          <span className="bc-name">{shortName(item)}</span>
+          <span className="bc-name" style={fit(shortName(item))}>{shortName(item)}</span>
         </>
       ) : (
         <>
           <span className="bc-disc">{item.img && <img src={item.img} alt="" draggable={false} />}</span>
-          <span className="bc-word"><span>{clean(item.name.en)}</span>{item.name.fr && <em>{clean(item.name.fr)}</em>}</span>
+          <span className="bc-word"><span style={fit(clean(item.name.en))}>{clean(item.name.en)}</span>{item.name.fr && <em style={fit(clean(item.name.fr))}>{clean(item.name.fr)}</em>}</span>
         </>
       )}
       {marked && (royal ? <span className="bc-stamp"><Seal /></span> : <span className="bc-stamp">{theme === 'medical' ? <MedCross size={26} /> : MARKS[theme] ? <ThemeMark theme={theme} size={26} /> : <img src="/modules/diwali/img/diya.webp" alt="" draggable={false} />}</span>)}
