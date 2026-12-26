@@ -1,6 +1,4 @@
 [
- {"n":"f-new1","run":"npm run build && npx playwright test findthem --workers=1 --retries=0 --project=desktop --project=phone --project=projector"},
- {"n":"f-new2","run":"npm run build && npx playwright test findthem --workers=1 --retries=0 --project=desktop --repeat-each=3 -g parque"},
- {"n":"f-main1","run":"git fetch -q --depth 1 origin main && git checkout -q -f FETCH_HEAD && npm run build && npx playwright test findthem --workers=1 --retries=0 --project=desktop --project=phone --project=projector"},
- {"n":"f-main2","run":"git fetch -q --depth 1 origin main && git checkout -q -f FETCH_HEAD && npm run build && npx playwright test findthem --workers=1 --retries=0 --project=desktop --repeat-each=3 -g parque"}
+ {"n":"g-pc","run":"npm run build && npx playwright test findthem --workers=1 --retries=0 --project=desktop"},
+ {"n":"g-cel","run":"npm run build && npx playwright test findthem --workers=1 --retries=0 --project=phone"}
 ]
