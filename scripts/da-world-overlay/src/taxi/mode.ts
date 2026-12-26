@@ -1041,8 +1041,9 @@ export class TaxiMode {
   /** Upright, the words are over the road: the arrow shrinks towards the roof to leave them room, or waits for them to end (the one in the corner goes on pointing). */
   private arrowRoom(dt: number): number {
     const low = this.upright && this.caption.on ? this.caption.bottom + 6 : 0;
-    // (while somebody speaks it only gets smaller: the camera breathes, and it would come and go)
-    const fits = !low || this.arrowTop(1) > low ? 1 : this.arrowTop(ARROW_LEAST) > low ? ARROW_LEAST : 0, want = this.arrowWant = low ? Math.min(this.arrowWant, fits) : 1;
+    // (it grows back only with room to spare: the camera breathes, and it would come and go)
+    const fits = (y: number): number => (this.arrowTop(1) > y ? 1 : this.arrowTop(ARROW_LEAST) > y ? ARROW_LEAST : 0);
+    const want = this.arrowWant = low ? Math.max(fits(low + 26), Math.min(this.arrowWant, fits(low))) : 1;
     this.arrowSize += (want - this.arrowSize) * Math.min(1, dt * 12);
     return Math.abs(want - this.arrowSize) < 0.02 ? (this.arrowSize = want) : this.arrowSize;
   }
