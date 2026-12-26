@@ -2,7 +2,7 @@
 import fs from 'node:fs'; import { spawn } from 'node:child_process';
 import { launch } from '../scripts/da-world-tools/lab.mjs';
 const OUT = process.env.SHOTS || '/tmp/out', which = process.argv[2] ?? 'a'; fs.mkdirSync(OUT, { recursive: true });
-const v = spawn('npx', ['vite', '--port', '5188', '--strictPort'], { stdio: 'inherit' });
+const v = spawn('node', ['node_modules/vite/bin/vite.js', '--port', '5188', '--strictPort'], { stdio: 'ignore' });
 await new Promise((r) => setTimeout(r, 6000));
 const b = await launch(); const ctx = await b.newContext({ viewport: { width: 1800, height: 1350 } }); const p = await ctx.newPage(); p.setDefaultTimeout(240000);
 p.on('pageerror', (e) => console.log('ERROR', String(e).slice(0, 400))); p.on('console', (m) => m.type() === 'error' && console.log('CONSOLA', m.text().slice(0, 300)));

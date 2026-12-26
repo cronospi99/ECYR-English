@@ -1,5 +1,7 @@
 [
- {"n":"i-d","run":"node lab/gallery.mjs d"},
- {"n":"i-park","run":"node lab/ft-phone.mjs --maps park --seeds 1,2,3 --close"},
- {"n":"i-fair","run":"node lab/ft-phone.mjs --maps fair,livingRoom --seeds 4 --close"}
+ {"n":"j-a","run":"node lab/gallery.mjs a"},
+ {"n":"j-b","run":"node lab/gallery.mjs b"},
+ {"n":"j-c","run":"node lab/gallery.mjs c,d"},
+ {"n":"j-park","run":"node lab/ft-phone.mjs --maps park --seeds 1,2 --close"},
+ {"n":"j-fair","run":"node lab/ft-phone.mjs --maps fair,livingRoom --seeds 4 --close"}
 ]

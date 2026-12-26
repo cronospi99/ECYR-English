@@ -2,7 +2,7 @@
 import fs from 'node:fs'; import { spawn } from 'node:child_process';
 import { launch, arg } from '../scripts/da-world-tools/lab.mjs';
 const OUT = '/tmp/out'; fs.mkdirSync(OUT, { recursive: true });
-const v = spawn('npx', ['vite', '--port', '5188', '--strictPort'], { stdio: 'inherit' }); await new Promise((r) => setTimeout(r, 6000));
+const v = spawn('node', ['node_modules/vite/bin/vite.js', '--port', '5188', '--strictPort'], { stdio: 'ignore' }); await new Promise((r) => setTimeout(r, 6000));
 const b = await launch(); const [W, H] = String(arg('view', '852x393')).split('x').map(Number);
 for (const seed of String(arg('seeds', '1')).split(',')) for (const map of String(arg('maps', 'park')).split(',')) {
   const ctx = await b.newContext({ viewport: { width: W, height: H }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
