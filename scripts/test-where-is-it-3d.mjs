@@ -146,12 +146,13 @@ async function newPage(browser, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 }, ...opts });
   await ctx.addInitScript(() => { try { sessionStorage.setItem('ecyr:intro-seen', '1'); } catch { /* */ } });
   const page = await ctx.newPage();
+  page.setDefaultNavigationTimeout(120000); // con el dibujo por software, la escena anterior puede tardar en soltar la máquina
   page.on('console', (m) => { if (m.type() === 'error' && !IGNORE.test(m.text())) errors.push(m.text()); });
   page.on('pageerror', (e) => errors.push(String(e.stack || e)));
   return page;
 }
 const stats = (page) => page.evaluate(() => window.__wii3d?.stats() ?? null);
-async function waitIdle(page, ms = 60000) {
+async function waitIdle(page, ms = 150000) {
   await page.waitForFunction(() => window.__wii3d?.stats().idle, null, { timeout: ms }).catch(() => undefined);
 }
 async function startRound(page, base, mode, scene, extra = '') {
