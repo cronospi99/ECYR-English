@@ -1,0 +1,17 @@
+name: ocultas-tmp
+on:
+  push:
+    branches: ['e2e/pruebas-ocultas']
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: |
+          f=0
+          for t in test:bingo test:teacher test:study test:animations test:toefl test:itep check:exams test:aptis test:gep test:linguaskill test:tutorials; do
+            npm run -s $t > o.txt 2>&1 && echo "RES $t OK" || { echo "RES $t FALLA"; f=1; tail -30 o.txt | cut -c1-400; }
+          done; tail -5 o.txt; exit $f
