@@ -29,8 +29,11 @@ export function planBlades(signs: readonly SignSpot[]): Blade[] {
     const word = bladeWord(s.type), o: 1 | -1 = Math.cos(s.rotY) > 0 ? 1 : -1, h = Math.min(3.6, 0.5 + 0.42 * [...word].length);
     if (word.length > 9 || !word || word === 'PLACE') continue;
     const z = s.z + o * 0.62, at = [s.w / 2 - 0.35, -(s.w / 2 - 0.35), 0].map((d) => s.x + d);
-    // the lamps of the kerb stand every seven metres: not right behind one
-    const x = at.find((q) => { const lx = ((q - STRIPS.ox - 11) % 22 + 22) % 22; return Math.min(Math.abs(lx), Math.abs(lx - 7), Math.abs(lx - 22)) > 0.7; }) ?? at[0];
+    // the lamps of the kerb stand every seven metres: not right behind one. Of the rest, the first that is well
+    // away from the next shop's board (it would seem to be theirs), or else the farthest from it
+    const free = (q: number): number => signs.reduce((m, t) => (t !== s && Math.abs(t.z - s.z) < 2 && Math.cos(t.rotY) * o > 0.5 ? Math.min(m, Math.abs(t.x - q) - t.w / 2) : m), 9);
+    const open = at.filter((q) => { const lx = ((q - STRIPS.ox - 11) % 22 + 22) % 22; return Math.min(Math.abs(lx), Math.abs(lx - 7), Math.abs(lx - 22)) > 0.7; });
+    const x = open.find((q) => free(q) > 1.6) ?? (open.length ? open : at).reduce((a, q) => (free(q) > free(a) + 0.05 ? q : a));
     // over somebody else's board it would name the wrong shop
     if (signs.some((t) => t !== s && Math.abs(t.z - s.z) < 2 && Math.abs(t.x - x) < t.w / 2 + 0.7)) continue;
     if (out.some((b) => b.out === o && Math.abs(b.z - z) < 1.5 && Math.abs(b.x - x) < 4.6)) continue;

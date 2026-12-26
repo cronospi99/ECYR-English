@@ -15,7 +15,17 @@ export const neonOf = (hue: number): Neon => NEON[Math.floor(hue / 360 * NEON.le
 /** "a coffee shop" -> COFFEE, "an art gallery" -> GALLERY: at most nine letters, one word. */
 export function bladeWord(type: string): string {
   const t = type.toLowerCase().replace(/\\?'s$/, '').replace(/^(a|an|the) /, '');
-  const own: Record<string, string> = { 'ice cream shop': 'ICE CREAM', 'coffee shop': 'COFFEE', 'gas station': 'GAS', 'fish and chip shop': 'FISH', 'art gallery': 'ART', 'shoe store': 'SHOES', 'flower shop': 'FLOWERS', 'post office': 'POST', 'police station': 'POLICE', 'fire station': 'FIRE', 'dental clinic': 'DENTIST', 'vet clinic': 'VET', 'barber shop': 'BARBER', 'sushi bar': 'SUSHI', 'book store': 'BOOKS', bookstore: 'BOOKS', 'hair salon': 'HAIR', 'nail salon': 'NAILS', 'toy store': 'TOYS', 'record shop': 'RECORDS', 'pet shop': 'PETS', 'music store': 'MUSIC', 'jewelry store': 'JEWELRY', 'surf shop': 'SURF', 'tea house': 'TEA', 'juice bar': 'JUICE', 'shopping mall': 'MALL', 'office tower': 'OFFICES', 'health centre': 'HEALTH' };
+  // (the word of the trade, never half of its name: "a flea market" is a MARKET, not a FLEA; "a bowling alley", BOWLING)
+  const own: Record<string, string> = {
+    'ice cream shop': 'ICE CREAM', 'coffee shop': 'COFFEE', 'gas station': 'GAS', 'fish and chip shop': 'FISH', 'art gallery': 'ART', 'shoe store': 'SHOES', 'flower shop': 'FLOWERS', 'post office': 'POST',
+    'police station': 'POLICE', 'fire station': 'FIRE', 'dental clinic': 'DENTIST', 'vet clinic': 'VET', 'barber shop': 'BARBER', 'sushi bar': 'SUSHI', 'book store': 'BOOKS', bookstore: 'BOOKS', 'hair salon': 'HAIR',
+    'nail salon': 'NAILS', 'toy store': 'TOYS', 'record shop': 'RECORDS', 'pet shop': 'PETS', 'music store': 'MUSIC', 'jewelry store': 'JEWELRY', 'surf shop': 'SURF', 'tea house': 'TEA', 'juice bar': 'JUICE',
+    'shopping mall': 'MALL', 'office tower': 'OFFICES', 'health centre': 'HEALTH', 'bowling alley': 'BOWLING', 'ferry dock': 'FERRY', 'farmers market': 'MARKET', 'flea market': 'MARKET', 'bus terminal': 'BUSES',
+    'train station': 'TRAINS', 'bike rental': 'BIKES', 'bike shop': 'BIKES', 'boat rental': 'BOATS', 'car rental': 'CAR HIRE', 'car wash': 'CAR WASH', 'city hall': 'CITY HALL', 'concert hall': 'CONCERTS',
+    'burger place': 'BURGERS', 'fast food restaurant': 'FAST FOOD', 'empanada shop': 'EMPANADAS', 'travel agency': 'TRAVEL', 'tourist office': 'INFO', 'repair shop': 'REPAIRS', 'copy shop': 'COPIES',
+    'photo studio': 'PHOTOS', 'comic shop': 'COMICS', 'spice shop': 'SPICES', 'science lab': 'SCIENCE', 'ice rink': 'ICE RINK', laundromat: 'LAUNDRY', delicatessen: 'DELI', steakhouse: 'STEAK', pizzeria: 'PIZZA',
+    courthouse: 'COURT', newsstand: 'NEWS', watchmaker: 'WATCHES', 'outdoor store': 'OUTDOORS', 'electronics store': 'TECH',
+  };
   if (own[t]) return own[t];
   const words = t.split(' '), last = words[words.length - 1], pick = /^(shop|store|station|centre|center|studio|office|house|bar|clinic|market)$/.test(last) && words.length > 1 ? words[words.length - 2] : last;
   return pick.toUpperCase().slice(0, 10);
