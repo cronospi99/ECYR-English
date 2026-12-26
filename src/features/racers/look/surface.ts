@@ -269,6 +269,8 @@ const NORMAL = `
     normal = normalize((viewMatrix * vec4(rGN + rT * rBump.x + rB * rBump.y, 0.0)).xyz);
   #endif
   #ifdef R_ROAD
+    // a film of water smooths the grain of the tarmac
+    normal = normalize(mix(normal, normalize((viewMatrix * vec4(rGN, 0.0)).xyz), min(rWet.x * 1.1, 0.7)));
     if (rPuddle > 0.0) {
       vec3 flatN = normalize((viewMatrix * vec4(rGN + vec3(texture2D(rWater, vRW.xz * 0.21 + rTime * 0.03).r - 0.5, 0.0, texture2D(rWater, vRW.xz * 0.21 + rTime * 0.03).g - 0.5) * 0.05, 0.0)).xyz);
       normal = normalize(mix(normal, flatN, rPuddle));

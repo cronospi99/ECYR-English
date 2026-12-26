@@ -29,7 +29,7 @@ export interface Profile {
 }
 
 const HIGH: Profile = { tier: 'high', dpr: 2, maxMP: 2.6, post: true, msaa: 4, shadow: 2048, reach: 38, pcss: true, ssao: true, mirror: 0.5, mirrorEvery: 1, mirrorFar: 700, bake: 2048, fine: true };
-const MID: Profile = { tier: 'mid', dpr: 1.75, maxMP: 1.9, post: true, msaa: 4, shadow: 2048, reach: 36, pcss: false, ssao: false, mirror: 0.3, mirrorEvery: 2, mirrorFar: 150, bake: 1536, fine: true };
+const MID: Profile = { tier: 'mid', dpr: 1.75, maxMP: 1.6, post: true, msaa: 4, shadow: 2048, reach: 36, pcss: false, ssao: false, mirror: 0.3, mirrorEvery: 2, mirrorFar: 150, bake: 1536, fine: true };
 const LIGHT: Profile = { tier: 'light', dpr: 1.5, maxMP: 1.0, post: false, msaa: 0, shadow: 1024, reach: 26, pcss: false, ssao: false, mirror: 0, mirrorEvery: 1, mirrorFar: 0, bake: 1024, fine: false };
 export const PROFILE: Record<Tier, Profile> = { high: HIGH, mid: MID, light: LIGHT };
 
