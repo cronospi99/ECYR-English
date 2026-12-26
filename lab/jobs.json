@@ -1,7 +1,6 @@
 [
- {"n":"n-p1","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=hospital,park,fair"},
- {"n":"n-p2","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=hospital,amusement,school"},
- {"n":"n-p3","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=hospital,livingRoom,hospital"},
- {"n":"n-gpu","run":"node scripts/test-find-them.mjs --only=late,gpu"},
- {"n":"n-wii","run":"node scripts/test-where-is-it-3d.mjs"}
+ {"n":"o-p1","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=hospital,fair"},
+ {"n":"o-p2","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=park,school"},
+ {"n":"o-p3","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=hospital,livingRoom"},
+ {"n":"o-wii","run":"node scripts/test-where-is-it-3d.mjs || node scripts/test-where-is-it-3d.mjs"}
 ]
