@@ -1,0 +1,29 @@
+
+taps
+  ok   park: 224 toques en el centro de 34 personas, 0 respuestas "No"
+  ok   park: 872 toques con el dedo 6 px al lado, 0 "No" (5 piden mirar de cerca)
+  FAIL park: tallas creíbles (ancho ×0.84 a ×1.40)
+  ok   park: con la pista, todas las personas se ven y se tocan
+  ok   fair: 238 toques en el centro de 34 personas, 0 respuestas "No"
+  ok   fair: 916 toques con el dedo 6 px al lado, 0 "No" (10 piden mirar de cerca)
+  FAIL fair: tallas creíbles (ancho ×0.84 a ×1.40)
+  ok   fair: con la pista, todas las personas se ven y se tocan
+  ok   amusement: 224 toques en el centro de 34 personas, 0 respuestas "No"
+  ok   amusement: 880 toques con el dedo 6 px al lado, 0 "No" (13 piden mirar de cerca)
+  FAIL amusement: tallas creíbles (ancho ×0.84 a ×1.40)
+  ok   amusement: con la pista, todas las personas se ven y se tocan
+  ok   hospital: 221 toques en el centro de 34 personas, 0 respuestas "No"
+  ok   hospital: 856 toques con el dedo 6 px al lado, 0 "No" (18 piden mirar de cerca)
+  FAIL hospital: tallas creíbles (ancho ×0.84 a ×1.40)
+  ok   hospital: con la pista, todas las personas se ven y se tocan
+  ok   school: 154 toques en el centro de 34 personas, 0 respuestas "No"
+  ok   school: 608 toques con el dedo 6 px al lado, 0 "No" (0 piden mirar de cerca)
+  FAIL school: tallas creíbles (ancho ×0.84 a ×1.40)
+  ok   school: con la pista, todas las personas se ven y se tocan
+  ok   livingRoom: 88 toques en el centro de 13 personas, 0 respuestas "No"
+  ok   livingRoom: 340 toques con el dedo 6 px al lado, 0 "No" (0 piden mirar de cerca)
+  ok   livingRoom: tallas creíbles (ancho ×0.84 a ×1.05)
+  ok   livingRoom: con la pista, todas las personas se ven y se tocan
+  ok   taps: 0 errores de consola 
+
+20 ok, 5 fallos
