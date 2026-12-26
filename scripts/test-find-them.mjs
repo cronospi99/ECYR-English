@@ -282,6 +282,8 @@ async function play(p) {
   // --plays=all: los lugares de --maps en los dos modos
   for (const [mode, map] of arg('plays', '') === 'all' ? MAPS.flatMap((m) => [['do', m], ['look', m]]) : [['do', 'fair'], ['look', 'livingRoom']]) {
     await start(p, map, mode); await sleep(800);
+    // cada toque que llega al juego queda anotado: a quién dio, a quién rodea y a quién se buscaba
+    await p.evaluate(() => { const s = window.__ecyrRocketbox.scene, f = s.onTap; window.__taps = []; window.__all = []; s.onTap = (t, x, y, at, down) => { const r = { a: t.hit.idx, busca: window.__ecyrRocketbox.current()?.target, justo: t.exact, cerca: t.near.map((a) => a.idx), chica: t.small, anda: t.hit.moving, hace: Math.round(performance.now() - down) }; window.__taps.push(r); window.__all.push(r); f(t, x, y, at, down); }; });
     const kind = () => p.getAttribute('[data-testid=rb-msg]', 'data-kind', { timeout: 400 }).catch(() => null);
     let expect = 0, solved = 0, found = -1; // `found`: a quien se acaba de encontrar, el juego le perdona un toque de más (parte «late»)
     for (let k = 0; k < 4; k++) {
@@ -292,7 +294,7 @@ async function play(p) {
         for (let i = 0; i < people && !missed; i++) {
           const pt = i === q.target || i === found ? null : await where(p, i);
           if (!pt || await p.evaluate(([x, y, t]) => window.__ecyrRocketbox.scene.pick(x, y, 14).near.some((a) => a.idx === t), [pt.x, pt.y, q.target])) continue;
-          await p.evaluate(() => { const s = window.__ecyrRocketbox.scene, f = s.onTap; window.__taps = []; s.onTap = (t, x, y, at, down) => { window.__taps.push({ a: t.hit.idx, justo: t.exact, cerca: t.near.map((a) => a.idx), chica: t.small, hace: Math.round(performance.now() - down) }); f(t, x, y, at, down); }; });
+          await p.evaluate(() => { window.__taps = []; });
           if (!(await tapOn(p, i, 2))) continue;
           await sleep(250);
           const said = await kind();
@@ -318,7 +320,7 @@ async function play(p) {
     }
     await p.waitForSelector('[data-testid=rb-between]', { timeout: 15000 });
     const score = Number((await p.textContent('[data-testid=rb-score]')).replace(/\D/g, ''));
-    ok(solved === 4 && score === expect && expect === 3, `${mode}/${map}: 4 preguntas resueltas, puntaje ${score} (un fallo a propósito)`);
+    ok(solved === 4 && score === expect && expect === 3, `${mode}/${map}: 4 preguntas resueltas, puntaje ${score} (un fallo a propósito)${score === 3 ? '' : ` ${JSON.stringify(await p.evaluate(() => window.__all))}`}`);
   }
 }
 
