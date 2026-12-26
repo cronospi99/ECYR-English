@@ -26,8 +26,8 @@ Sin pasos en Supabase. No se borró ni cambió contenido (textos ni audios).
   • Taxi Rush en celular vertical: el subtítulo de las voces ya no tapa la
     flecha de dirección ni el combo. Si la frase es larga, la flecha se
     hace pequeña mientras hablan y después vuelve.
-  • Taxi Rush: menos tirones en calidad alta, porque el pelo de los
-    pasajeros queda preparado antes de salir.
+  • Taxi Rush: menos tirones en calidad alta, porque la ciudad y los
+    pasajeros quedan preparados antes de salir.
   • Find Them!: corregido el fallo que a veces respondía «No» al tocar a la
     persona correcta. Pasaba cuando el toque era de la pregunta anterior y
     el equipo lo atendía tarde. Un doble toque sobre la persona equivocada
@@ -35,6 +35,21 @@ Sin pasos en Supabase. No se borró ni cambió contenido (textos ni audios).
   • Find Them! y Wear Them!: las personas tienen tallas creíbles (algunas
     salían demasiado anchas) y en celular vertical la cámara empieza más
     cerca. Wear Them! abre con la ropa ya dibujada.
+
+======================================================================
+DICIEMBRE 2026 — PRUEBAS AUTOMÁTICAS AL DÍA (BINGO, DOCENTE Y ESTUDIO)
+======================================================================
+
+Sin pasos en Supabase. Nada cambia en la app: solo las pruebas.
+
+  • Bingo: la prueba rechazaba los temas Food, Travel, Jobs y Animals
+    porque su lista se quedó en los tres primeros. Ahora toma los temas del
+    propio juego, así que un tema nuevo no la vuelve a romper, y avisa si un
+    tema del juego se queda sin versiones.
+  • Al fallar esa, no se corrían las que siguen. Dos estaban rotas sin que
+    se viera (herramientas del docente y de estudio) porque no sabían leer
+    los archivos nuevos del Verb Lab. Ahora cargan el código igual que la
+    app (scripts/load-src.mjs).
 
 ======================================================================
 DICIEMBRE 2026 — LANGUAGE DEFENDERS: LA ARENA GIRA Y EL PORTAL MIRA AL FRENTE

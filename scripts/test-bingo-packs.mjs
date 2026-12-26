@@ -7,7 +7,9 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = path.join(ROOT, 'src/content/event-bingo');
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
-const THEMES = ['british-royal', 'diwali', 'medical'];
+/** The themes the game itself knows, read from src/lib/eventBingo/types.ts so this list never falls behind when a series is added. */
+const typesSrc = fs.readFileSync(path.join(ROOT, 'src/lib/eventBingo/types.ts'), 'utf8');
+const THEMES = [...(typesSrc.match(/BTHEMES\s*=\s*\[([^\]]*)\]/)?.[1] ?? '').matchAll(/'([^']+)'/g)].map((m) => m[1]);
 /** Packs that predate the rule (the original Diwali A2 has 19 pictures). Remove the entry once it has 20. */
 const LEGACY_MIN = { diwali: 19 };
 let pass = 0, fail = 0;
@@ -23,6 +25,8 @@ for (const id of royalList) ok(royalFiles.includes(id), `ROYAL_PHOTOS lists "${i
 for (const id of royalFiles) ok(royalList.includes(id), `royal/${id}.webp exists but is not in ROYAL_PHOTOS (it would show a cameo)`);
 const cameos = new Set();
 
+ok(THEMES.length > 0, 'BTHEMES not found in src/lib/eventBingo/types.ts');
+const usedThemes = new Set();
 const files = fs.readdirSync(DIR).filter((f) => f.endsWith('.json')).sort();
 ok(files.length > 0, 'no packs found');
 const bySeries = {};
@@ -37,6 +41,7 @@ for (const f of files) {
   ok(LEVELS.includes(level), `${f}: level "${raw.level}" is not A1-C2`);
   if (m) ok(m[1].toUpperCase() === level, `${f}: file level ${m[1]} != level field ${level}`);
   ok(raw.theme === undefined || THEMES.includes(raw.theme), `${f}: unknown theme ${raw.theme}`);
+  if (raw.theme) usedThemes.add(raw.theme);
   ok(!!en(raw.title), `${f}: title.en empty`);
   const min = LEGACY_MIN[slug] ?? 20;
   ok(Array.isArray(items) && items.length >= min, `${f}: ${items?.length ?? 0} items (need >= ${min})`);
@@ -56,6 +61,7 @@ for (const f of files) {
   ok(!s[level], `${f}: series "${series}" already has a ${level} pack (${s[level]})`);
   s[level] = f;
 }
+for (const t of THEMES) ok(usedThemes.has(t), `theme "${t}" is in the game but no pack uses it`);
 for (const [s, v] of Object.entries(bySeries)) console.log(`${s}: ${Object.keys(v).sort().join(' ')}`);
 if (cameos.size) console.log(`royal people drawn as a cameo (no portrait yet): ${[...cameos].sort().join(', ')}`);
 console.log(`bingo packs: ${files.length} files, ${pass} ok, ${fail} fail`);
