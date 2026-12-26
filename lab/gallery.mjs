@@ -22,6 +22,10 @@ const sets = {
   c: async () => { // todos sentados, corriendo y de pie, con el modelo ligero también
     for (const lod1 of [false, true]) for (const [k, clip, t] of [['sentados', 'sit', 2], ['sentados-mirando', 'sitLook', 2], ['corriendo', 'run', 0.1], ['de-pie', 'idle', 1]]) await sheet(`todos-${k}${lod1 ? '-ligero' : ''}`, ids.map((id) => ({ id, clip, t, lod1, yaw: 0.9 })), 9, 0.9, 1.3, 2.15);
   },
+  d: async () => { // ropa oscura teñida
+    const dark = ['female-adult-03', 'female-adult-11', 'male-adult-03', 'male-adult-06', 'male-adult-09', 'male-adult-12', 'male-adult-18'], tints = [0, 0xb3262e, 0xe8b51f, 0x2f7a46, 0x2c5fa8, 0x4a4a52];
+    await sheet('tintes-oscuros', dark.flatMap((id) => tints.map((tint) => ({ id, clip: 'idle', t: 1, tint, gain: 5 }))), 12, 0.5, 1.2, 2.1);
+  },
 };
 for (const s of which.split(',')) await sets[s]();
 await b.close(); v.kill(); process.exit(0);

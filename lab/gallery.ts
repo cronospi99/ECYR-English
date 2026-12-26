@@ -24,7 +24,7 @@ g.show = async (items: any[], cols: number, yaw = 0.5, cw = 1.3, ch = 2.15) => {
     if ((it.build || it.height) && base && med) f = fitScale(base, med, { build: it.build ?? 'medium', height: it.height ?? 'average' });
     if (it.w) f.w = it.w; if (it.h) f.h = it.h;
     if (f.h !== 1 || f.w !== 1) c.setBodyScale(f.h, f.w);
-    if (it.tint) c.setOutfitTint(it.tint);
+    if (it.tint) c.setOutfitTint(it.tint, undefined, it.gain);
     if (it.hat || it.glasses) wear.apply(c, { ...baseLook(ci as any, null), hat: it.hat ?? null, hatColor: 'red', glasses: it.glasses ?? 'none' } as any);
     const col = i % cols, row = Math.floor(i / cols);
     c.root.position.set((col + 0.5) * cw, -(row + 1) * ch + 0.12, 0); c.root.rotation.y = it.yaw ?? yaw; c.root.updateMatrixWorld(true);
