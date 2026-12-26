@@ -1,0 +1,15 @@
+[
+ {"n":"ft-a","run":"node scripts/test-find-them.mjs --only=late,links,exit,gpu"},
+ {"n":"ft-b","run":"node scripts/test-find-them.mjs --only=taps,wear"},
+ {"n":"ft-c","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=park,fair,amusement"},
+ {"n":"ft-d","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=hospital,school,livingRoom"},
+ {"n":"tx-hud","run":"node scripts/test-taxi-hud.mjs --shots /tmp/out"},
+ {"n":"tx-cap","run":"node lab/taxi-shots.mjs --view 390x844 --touch --q low --caption --cams downtown,centre,coast --tag v; node lab/taxi-shots.mjs --view 360x640 --touch --q low --caption --cams centre --tag s; node lab/taxi-shots.mjs --view 844x390 --touch --q low --caption --cams centre --tag h"},
+ {"n":"tx-sky1","run":"node lab/taxi-shots.mjs --skies storm,blue --q medium --tag m"},
+ {"n":"tx-sky2","run":"node lab/taxi-shots.mjs --skies dawn,rainy --q medium --tag m"},
+ {"n":"tx-sky3","run":"node lab/taxi-shots.mjs --skies dusk,clear --q medium --tag m --menu"},
+ {"n":"tx-signs","run":"node lab/taxi-shots.mjs --skies rainy --q medium --cams downtown --signs --tag s"},
+ {"n":"tx-high","run":"node scripts/route-da-world.mjs --game taxi --quality high --view 640x360 --every 6 --shots /tmp/out"},
+ {"n":"walk-new","run":"node scripts/bench-da-world.mjs --game walk --quality medium,high --out /tmp/out"},
+ {"n":"walk-main","main":true,"run":"node scripts/bench-da-world.mjs --game walk --quality medium,high --out /tmp/out --dir /tmp/main/public/modules/da-world"}
+]

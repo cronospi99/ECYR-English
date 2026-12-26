@@ -1,0 +1,49 @@
+# Temporal: pruebas y capturas de Find Them! y Taxi Rush. Nunca va a main. Los resultados van a refs/lab/<nombre>.
+name: lab
+on:
+  push:
+    branches: ['claude/taxi-lab']
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "jobs=$(jq -c . lab/jobs.json)" >> "$GITHUB_OUTPUT"
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: main de comparación
+        if: matrix.job.main
+        run: git fetch --depth 1 origin main && mkdir -p /tmp/main && git archive FETCH_HEAD public/modules/da-world | tar -x -C /tmp/main
+      - name: correr
+        continue-on-error: true
+        env:
+          RUN: ${{ matrix.job.run }}
+          SHOTS: /tmp/out
+        run: |
+          mkdir -p /tmp/out; set -o pipefail
+          timeout 2000 bash -c "$RUN" 2>&1 | tee /tmp/out/log.txt; echo "salida: ${PIPESTATUS[0]}" | tee -a /tmp/out/log.txt
+      - name: subir
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cd /tmp/out
+          git init -q -b s && git config user.email ci@example.com && git config user.name ci
+          git add -A && git commit -q --allow-empty -m "lab ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" s:refs/lab/${{ matrix.job.n }}

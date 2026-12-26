@@ -1,0 +1,10 @@
+import { load } from './sim.mjs';
+const M = await load('work'); M.look.on = true;
+const w = new M.TaxiWorld({ quality: 'low' });
+const S = w.signs, B = w.blades;
+const f = S.find((s) => s.name === 'Fire Station'); console.log(f);
+for (const s of S) if (Math.abs(s.z - f.z) < 25 && Math.abs(s.x - f.x) < 16) console.log('  sign', s.name, s.type, s.x.toFixed(1), s.z.toFixed(1), s.w.toFixed(1), Math.cos(s.rotY).toFixed(0));
+for (const s of B) if (Math.abs(s.z - f.z) < 25 && Math.abs(s.x - f.x) < 16) console.log('  blade', s.word, s.x.toFixed(1), s.z.toFixed(1), s.out);
+const o = S.find((s) => /ptic/.test(s.name)); console.log(o);
+const types = [...new Set(S.map((s) => s.type).filter(Boolean))];
+const bw = M.bladeWord; console.log(types.map((t) => t + ' → ' + bw(t)).join('\n'));
