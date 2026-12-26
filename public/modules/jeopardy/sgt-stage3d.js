@@ -741,6 +741,8 @@
     // ------------------------------------------------------------------ the show
     let state = null, prev = null, now = 0, active = false, asleep = true, hero = null, away = false, homeAt = 0, mode = 'board', flash = V(), kick = 0;
     const timers = [];
+    // The wheel turns by the real clock, not by frames: on a slow computer it still stops on the beat of the music.
+    const clockNow = () => (MANUAL ? now : performance.now() / 1000);
     const later = (s, f) => timers.push({ at: now + s, f });
     const drop = () => { timers.length = 0; };
     function setAway(v) { if (v === away) return; away = v; document.body.classList.toggle('sgt-away', v); }
@@ -788,7 +790,7 @@
         drop(); const k = d.team - 1, t = teams[k]; mode = 'show'; clock.on = 0; zoomTo = 0; push = 0; floorU.uPower.value = 1; crowdU.uHush.value = 0;
         go('win' + k, 0.75, E.io); setMood(TEAM_HEX[k], 0.6); lights({ k: 1.25, speed: 1.8, converge: -0.2, c1: lin(TEAM_HEX[k], 1.9), c2: lin('#ffd070', 1.7) });
         endHero('win'); heroGoal = k;
-        later(0.42, () => { t.boost = 1.6; pulseFloor(TEAM[k]); burst(gemPos(k), TEAM[k], GOLD, { v: 9, life: 1.7 }); shockwave(gemPos(k), TEAM[k], 9, 0.7); confetti(t.x, 2.6, t.z, 110, 10); kick = calm() ? 0 : 0.8; });
+        later(0.5, () => { t.boost = 1.6; pulseFloor(TEAM[k]); burst(gemPos(k), TEAM[k], GOLD, { v: 9, life: 1.7 }); shockwave(gemPos(k), TEAM[k], 9, 0.7); confetti(t.x, 2.6, t.z, 110, 10); kick = calm() ? 0 : 0.8; });
         jumpTo = 1; later(1.5, () => { jumpTo = 0; }); bot.mood = 'star'; bot.cheer = 1.8; bot.to.set(t.x + (k ? -3.1 : 2.9), 4.6, -0.6);
         if (!d.last) { homeAt = now + (calm() ? 0.9 : 1.75); }
       },
@@ -804,7 +806,7 @@
       },
       wheel(d) {
         drawWheel(d.labels); const st = (Math.PI * 2) / wheel.n, reps = wheel.n / d.labels.length, slot = d.index + d.labels.length * Math.floor(Math.random() * reps);
-        const base = Math.PI * 2 * 6 + slot * st + (Math.random() - 0.5) * st * 0.6; wheel.a0 = Math.random() * 0.6; wheel.a1 = base; wheel.t0 = now + (calm() ? 0 : 0.35); wheel.ms = d.s - (calm() ? 0 : 0.35) - 0.35; wheel.last = 0; wheel.tick = d.tick || null; wheel.spinning = true; wheel.want = 1; wheel.g.visible = true;
+        const base = Math.PI * 2 * 6 + slot * st + (Math.random() - 0.5) * st * 0.6; wheel.a0 = Math.random() * 0.6; wheel.a1 = base; wheel.t0 = clockNow() + (calm() ? 0 : 0.5); wheel.ms = d.s - (calm() ? 0 : 0.5) - 0.5; wheel.last = 0; wheel.tick = d.tick || null; wheel.spinning = true; wheel.want = 1; wheel.g.visible = true;
         go('wheel', 0.6, E.io); setMood('#ffb020', 0.35); lights({ k: 0.9, speed: 1.6, converge: 0.5, c1: lin('#ffd070', 1.6), c2: lin('#ff5a3a', 1.6) }); bot.mood = 'wide'; crowdU.uHush.value = 1; hideHero = 1;
       },
       wheelDone(d) {
@@ -819,7 +821,7 @@
         setMood('#ffb020', 0.45); lights({ k: 1.15, speed: 1.1, converge: -0.3, c1: lin('#ffd070', 1.8), c2: lin(d.win ? TEAM_HEX[d.win - 1] : '#35d6ff', 1.8) });
         bot.mood = 'star'; bot.cheer = 9e9; bot.to.set(0, d.win ? 3.0 : 2.6, -3.4); jumpTo = 0.8;
         trophy.want = 1; trophy.x = d.win === 1 ? -3.05 : d.win === 2 ? 3.05 : 0; trophy.y = d.win ? 5.15 : 4.7; trophy.on = 0;
-        later(1.3, () => { kick = calm() ? 0 : 1; const p = V(trophy.x, trophy.y + 1, 0); burst(p, GOLD, WHITE, { v: 11, life: 2 }); shockwave(p, GOLD, 12, 1); rain(150); });
+        later(1.5, () => { kick = calm() ? 0 : 1; const p = V(trophy.x, trophy.y + 1, 0); burst(p, GOLD, WHITE, { v: 11, life: 2 }); shockwave(p, GOLD, 12, 1); rain(150); });
         const fw = () => { if (mode !== 'finale') return; const c = [GOLD, CYAN, TEAM[0], TEAM[1], RED][Math.floor(Math.random() * 5)]; burst(V((Math.random() - 0.5) * 17, 6.5 + Math.random() * 3, -8 - Math.random() * 5), c, WHITE, { v: 9, g: 1.4, life: 1.9 }); rain(26); later(0.7 + Math.random() * 0.5, fw); }; later(2, fw);
       },
       finaleEnd() { drop(); jumpTo = 0; bot.cheer = 0; teams.forEach((t) => { t.tx = t.side * PODIUM_X; t.tz = PODIUM_Z; t.tl = 0; }); toBoard(1.1); }
@@ -959,8 +961,8 @@
       // wheel
       if (wheel.g.visible) {
         wheel.on = near(wheel.on, wheel.want, wheel.want ? 9 : 14, dt); const s = Math.max(0.001, wheel.on); wheel.g.scale.setScalar(s); if (!wheel.want && wheel.on < 0.02) wheel.g.visible = false;
-        const k = clamp((now - wheel.t0) / wheel.ms, 0, 1), e = 1 - Math.pow(1 - k, 3.4), a = mix(wheel.a0, wheel.a1, e); wheel.disc.rotation.z = a; const st = (Math.PI * 2) / Math.max(1, wheel.n), id = Math.floor(a / st + 0.5);
-        if (id !== wheel.last) { if (wheel.last && wheel.tick && k < 1) wheel.tick(wheel.labels[((id % wheel.n) + wheel.n) % wheel.n]); wheel.last = id; wheel.kick = 1; }
+        const k = clamp((clockNow() - wheel.t0) / wheel.ms, 0, 1), e = 1 - Math.pow(1 - k, 3.4), a = mix(wheel.a0, wheel.a1, e); wheel.disc.rotation.z = a; const st = (Math.PI * 2) / Math.max(1, wheel.n), id = Math.floor(a / st + 0.5);
+        if (id !== wheel.last) { if (wheel.last && wheel.tick && k < 1) wheel.tick(wheel.labels[((id % wheel.n) + wheel.n) % wheel.n], k); wheel.last = id; wheel.kick = 1; }
         wheel.kick = near(wheel.kick, 0, 14, dt); wheel.ptr.rotation.z = wheel.kick * 0.32 * (k < 1 ? 1 : 0); wheel.g.rotation.y = still ? 0 : Math.sin(now * 0.9) * 0.1;
         const bl = wheel.bulbs; for (let i = 0; i < bl.count; i++) { const on = k >= 1 ? 0.5 + 0.5 * Math.sin(now * 7) : (Math.floor(now * 9) + i) % 4 === 0 ? 1 : 0.12; bl.setColorAt(i, tmpc.setRGB(3.2 * on + 0.2, 2.1 * on + 0.12, 0.7 * on + 0.04)); } bl.instanceColor.needsUpdate = true;
       }
