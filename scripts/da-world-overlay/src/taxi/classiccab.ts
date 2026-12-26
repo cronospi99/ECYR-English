@@ -18,6 +18,7 @@
  * root is scaled to the game's car size.
  */
 import * as THREE from 'three';
+import { picture } from '../core/grade';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { CAR_LENGTH, type DriverSeat, type Livery, type RimFinish, type Sign } from './sportcar';
@@ -660,7 +661,7 @@ export function buildClassicCab(look: ClassicLook): ClassicCab {
       const turn = (speed * dt) / (WR * CAB_SCALE);
       for (let i = 0; i < 4; i++) spin[i] = (spin[i] + turn) % (Math.PI * 2);
       writeWheels(-steer * (28 * Math.PI) / 180);
-      lamps.emissiveIntensity = 0.6 + night * 2.2;
+      lamps.emissiveIntensity = 0.6 + night * (picture.direct ? 2.2 : 0.7); // (with a bloom on top, more than this and nobody reads TAXI)
       tail.emissiveIntensity = braking ? 3 : 0.6 + night * 1.2;
       // no reflection map (no PMREM): flat light-grey chrome instead of black metal
       let s: THREE.Object3D = root;
