@@ -415,7 +415,7 @@ export default function Play({ first, mode, onExit }: { first: MapId; mode: Clue
           <div className="fh-cam" data-open={cams || undefined}>
             <button type="button" onClick={toggleOrbit} aria-pressed={orbit} data-testid="rb-drag-mode" className="fh-drag">
               {orbit ? <Orbit size={22} strokeWidth={2.75} aria-hidden /> : <Hand size={22} strokeWidth={2.75} aria-hidden />}
-              {orbit ? t('Drag: turn', 'Arrastrar: girar') : t('Drag: move', 'Arrastrar: mover')}
+              <span>{orbit ? t('Drag: turn', 'Arrastrar: girar') : t('Drag: move', 'Arrastrar: mover')}</span>
             </button>
             <div className="fh-pad fh-view" data-testid="rb-view">
               <button type="button" onClick={() => worldRef.current?.rotate(-Math.PI / 4)} aria-label={t('Turn left', 'Girar a la izquierda')} data-testid="rb-turn-left"><RotateCcw aria-hidden /></button>

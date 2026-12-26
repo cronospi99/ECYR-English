@@ -15,7 +15,7 @@ import { bodyHit } from './pick';
 import { HandProps, IK_ACTIONS } from './handProps';
 import { populate } from './populate';
 import { LookWear } from './wear';
-import { classifyBody, fitScale } from './looks';
+import { BASE_LOOKS, classifyBody, fitScale } from './looks';
 import { Kit } from './world/kit';
 import { buildMap, type MapId } from './world/maps';
 import * as TX from './world/tex';
@@ -301,7 +301,7 @@ export class FindWorld {
       reducedMotion: this.opts.reducedMotion,
       make: (p) => {
         const c = lib.create(p.info.id, { lodDistance: lite ? 11 : 16, forceLod1: this.adaptiveLite });
-        if (p.tint !== null) c.setOutfitTint(p.tint);
+        if (p.tint !== null) c.setOutfitTint(p.tint, undefined, BASE_LOOKS[p.info.id]?.light ? undefined : 5);
         if (p.look) {
           const wear = (this.wear ??= new LookWear(lib));
           const look = p.look;

@@ -59,7 +59,9 @@
   .fh-say{top:calc(12px + env(safe-area-inset-top));right:40px;max-width:calc(100vw - 470px)}.fh-say .ty-say{padding:4px 14px 4px 5px;gap:9px}.fh-say .ty-say-t{font-size:16px;line-height:1.12;padding-left:10px}.fh-say .ty-say-t small{font-size:14px;line-height:1.15}.fh-say .ty-ear{width:44px;height:44px}
   .fh .ty-track{height:28px}.fh .ty-top-mid{max-width:84px;padding-left:0}.fh>.ty-top>.ty-top-mid+*{margin-left:auto}
   .fh-foot{gap:12px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}.fh-msg{padding-left:100px;gap:9px}.fh-msg .ty-res{flex-wrap:nowrap;padding:7px 12px}.fh-msg .ty-seal{width:42px;height:42px}
-  .fh-cam{gap:8px}.fh-drag{min-height:44px;padding:0 12px;font-size:14px}.fh-pad{border-radius:13px}.fh-pad button{width:44px;height:44px;border-top-width:2px}
+  /* acostado, el rótulo de arrastrar tapaba a la gente: queda el dibujo solo, encima del zoom (el texto sigue para lectores de pantalla) */
+  .fh-cam{gap:8px}.fh-drag{grid-column:2;width:50px;min-height:44px;padding:0;justify-content:center;border-radius:13px}.fh-drag span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.fh-view{grid-row:1/3}
+.fh-pad{border-radius:13px}.fh-pad button{width:44px;height:44px;border-top-width:2px}
   .fh-post{margin-top:6px}.fh-sign{margin-top:3px}.fh-sign>svg:first-child{width:62px;height:46px}.fh-tour{margin-top:9px}.fh-tour svg{height:38px}.fh-tour li b{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){.fh-closer{animation:none}}
