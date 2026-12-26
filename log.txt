@@ -1,0 +1,44 @@
+
+late
+  ok   un toque que empezó en la pregunta anterior no se responde (null)
+  ok   tocar otra vez a quien se acaba de encontrar no es un fallo (null)
+  ok   más tarde, esa persona ya cuenta como cualquier otra (no)
+  ok   late: 0 errores de consola 
+
+links
+  ok   /games/find-them/live → inicio del juego
+  ok   /games/find-them/gallery → inicio del juego
+  ok   /games/find-them?unit=a1-9 → inicio del juego
+  ok   /games/find-them?mode=who&level=B1 → inicio del juego
+  ok   /teams/find-them/join → inicio del juego
+  ok   /teams/find-them/join/ABCD → inicio del juego
+  ok   /teams/find-them/play/ABCD → inicio del juego
+  ok   el inicio ofrece ft-realistic
+  ok   el inicio ofrece ft-realistic-look
+  ok   el inicio ofrece ft-wear-main
+  ok   el inicio muestra los 6 lugares que hay y la ayuda los cuenta bien
+  ok   Escape cierra la ayuda
+  ok   Wear Them! cambia los lugares por las estaciones
+  ok   /realistic?mode=look deja elegido "What do they look like?"
+  ok   /realistic?mode=look&map=hospital empieza ahí (look, hospital)
+  ok   el idioma se cambia en plena partida
+  ok   al salir, el inicio queda en ese lugar
+  ok   links: 0 errores de consola 
+
+exit
+  ok   doble toque en Jugar: una sola partida
+  ok   «atrás» en plena partida vuelve al menú del juego
+  ok   sin voz después de salir
+  ok   tras salir: motores creados 1 = liberados 1, caché 0
+  ok   salir mientras carga
+  ok   tras salir cargando: motores creados 2 = liberados 2, caché 0
+  ok   recargar vuelve al menú
+  ok   exit: 0 errores de consola 
+
+gpu
+  ok   GPU perdida: la escena vuelve sola con la misma pregunta (Find the firefighter who is sitting on a bench.)
+  ok   GPU perdida tras acertar: sigue en la pregunta 2 con 1 punto
+  FAIL gpu: excepción page.setViewportSize: Protocol error (Browser.setWindowBounds): To resize minimized/maximized/fullscreen window, restore it to normal state first.
+  ok   gpu: 0 errores de consola 
+
+33 ok, 1 fallos
