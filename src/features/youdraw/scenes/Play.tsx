@@ -15,7 +15,7 @@ import { AtomTimer } from '@/components/doodlelab/ui/AtomTimer';
 import { YdClient, type Pub, type PubPlayer } from '../game';
 import { DrawPad } from '../draw/DrawPad';
 import { InkCanvas } from '../draw/InkCanvas';
-import { sfx } from '../sfx';
+import { sfx, usePhoneSounds } from '../sfx';
 import { Burst, FeedList } from '../ui/Board';
 import { Live } from '../ui/Live';
 import { FlapWord } from '../ui/Word';
@@ -48,6 +48,7 @@ export function PlayRoute() {
 
 function PlayScreen({ client, code }: { client: YdClient; code: string }) {
   useSub(client);
+  usePhoneSounds();
   const [slow, setSlow] = useState(false);
   useEffect(() => { const tm = setTimeout(() => setSlow(true), 7000); return () => clearTimeout(tm); }, []);
   const st = client.st;

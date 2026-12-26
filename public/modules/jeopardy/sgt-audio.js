@@ -1,7 +1,9 @@
-/* Star Galactic Trivia - procedural sci-fi soundtrack + effects (Web Audio, no audio files, original material).
+/* The first soundtrack of the game, kept as the spare: ./sgt-score.js plays the recorded one and calls SGTClassic.enable()
+   only when those files cannot be loaded.
+   Star Galactic Trivia - procedural sci-fi soundtrack + effects (Web Audio, no audio files, original material).
    Same approach as the other class games (_arcade/loopmusic.js): a look-ahead step sequencer, a round music button,
    a persistent on/off choice and start-on-first-gesture. Adds: tension layer, ducking under effects, sfx bank.
-   API: SGTAudio.sfx(name, arg) | SGTAudio.tension(bool) | SGTAudio.bed(bool) thinking music | SGTAudio.hush() cuts the drum roll | SGTAudio.play()/stop() | SGTAudio.isOn() | SGTAudio.log */
+   API: SGTClassic.enable(on) | sfx(name, arg) | tension(bool) | bed(bool) thinking music | hush() cuts the drum roll | play()/stop() | isOn() | log */
 (function () {
   'use strict';
   var KEY = 'sgt:music';
@@ -290,6 +292,7 @@
     var fn = FX[name];
     log.push({ name: name, at: Date.now(), played: !!(fn && ctx && on) });
     if (log.length > 400) log.shift();
+    if (fn && !enabled) unlock(); // one effect while the recorded files are still arriving
     if (!fn || !ctx || !on || !unlocked) return;
     try {
       if (ctx.state === 'suspended') ctx.resume();
@@ -330,19 +333,21 @@
     if (on) { unlocked = true; play(); } else stop();
   });
   paint();
+  var enabled = false;
   function mount() { place(); setInterval(place, 400); }
-  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+  function enable(v) {
+    if (enabled) return; enabled = true; on = !!v; paint();
+    if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+  }
 
-  function unlock() { unlocked = true; init(); if (on) play(); }
-  window.addEventListener('pointerdown', unlock, { once: true, capture: true });
-  window.addEventListener('keydown', unlock, { once: true, capture: true });
+  function unlock() { unlocked = true; init(); if (ctx && ctx.state === 'suspended') ctx.resume(); if (on && enabled) play(); }
   document.addEventListener('visibilitychange', function () {
-    if (!ctx) return;
+    if (!ctx || !enabled) return;
     if (document.hidden) ctx.suspend(); else if (on) ctx.resume();
   });
 
-  window.SGTAudio = {
-    play: play, stop: stop, isOn: function () { return on; }, sfx: sfx, tension: setTension, bed: setBed, hush: hush,
+  window.SGTClassic = {
+    enable: enable, unlock: unlock, play: play, stop: stop, isOn: function () { return on; }, sfx: sfx, tension: setTension, bed: setBed, hush: hush,
     log: log, names: Object.keys(FX)
   };
 })();

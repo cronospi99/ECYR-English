@@ -13,7 +13,13 @@ export function useSub(x: { subscribe: (f: () => void) => () => void } | null) {
 /** Whole seconds left until `endsAt`. */
 export function useLeft(endsAt: number) {
   const [now, setNow] = useState(() => Date.now());
-  useEffect(() => { setNow(Date.now()); const i = setInterval(() => setNow(Date.now()), 250); return () => clearInterval(i); }, [endsAt]);
+  // wakes up right when the number changes, so it falls on the beat of the music (and 1 s later at most)
+  useEffect(() => {
+    let tm: ReturnType<typeof setTimeout>;
+    const f = () => { const n = Date.now(), rest = endsAt - n; setNow(n); if (rest > 0) tm = setTimeout(f, (rest % 1000 || 1000) + 3); };
+    f();
+    return () => clearTimeout(tm);
+  }, [endsAt]);
   return Math.max(0, Math.ceil((endsAt - now) / 1000));
 }
 

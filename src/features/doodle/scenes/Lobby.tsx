@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { JoinQr } from '@/components/ui/JoinQr';
+import { TITLES } from '@/components/doodlelab/music/band';
 import { MusicCredit } from '@/features/games/music';
 import { PetMaker } from '@/features/games/PetAvatar';
 import { storePet } from '@/features/games/pet';
@@ -44,7 +45,7 @@ export function ProjectorLobby({ host }: { host: DoodleHost }) {
         </div>
         <FlapCode code={host.code} size={wide ? `min(6.400vw,11.500vh)` : 60} />
         <div className="max-w-[24em] text-center text-[clamp(18px,1.550vw,32px)] leading-snug font-semibold">{t('Scan the QR or go to', 'Escanea el QR o entra a')} <span className="font-extrabold text-[#ffc18f]">{location.host}/doodle</span> {t('and use the code', 'y usa el código')}</div>
-        <MusicCredit className="!opacity-90" />
+        <MusicCredit title={TITLES.doodle} className="!opacity-90" />
       </div>
       <Hull className="min-h-[340px]" title={players.length ? t('Crew on board', 'Tripulación a bordo') : t('Waiting for players…', 'Esperando jugadores…')} count={`${players.length}`}>
         <CrewGrid players={players} seats={8} max={230} className="flex-1" />

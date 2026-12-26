@@ -1,0 +1,189 @@
+{
+ "bpm": 120,
+ "mark": 0.05,
+ "head": 0.25,
+ "cues": {
+  "doodle_theme": {
+   "src": "doodle-theme.fb448763.mp3",
+   "beats": 128
+  },
+  "youdraw_theme": {
+   "src": "youdraw-theme.56b1ba9c.mp3",
+   "beats": 128
+  },
+  "d_write": {
+   "src": "d-write.1d0abc46.mp3",
+   "beats": 64
+  },
+  "d_draw": {
+   "src": "d-draw.cd164b81.mp3",
+   "beats": 64
+  },
+  "d_describe": {
+   "src": "d-describe.10c75287.mp3",
+   "beats": 64
+  },
+  "d_hurry": {
+   "src": "d-hurry.299b27ea.mp3",
+   "beats": 20,
+   "shot": true
+  },
+  "d_reveal": {
+   "src": "d-reveal.38dfa6e9.mp3",
+   "beats": 32
+  },
+  "d_album": {
+   "src": "d-album.0d67c0f0.mp3",
+   "beats": 64
+  },
+  "y_choose": {
+   "src": "y-choose.31fb1152.mp3",
+   "beats": 32
+  },
+  "y_draw": {
+   "src": "y-draw.a51b9957.mp3",
+   "beats": 64
+  },
+  "y_hurry": {
+   "src": "y-hurry.75f9b59c.mp3",
+   "beats": 20,
+   "shot": true
+  },
+  "y_result": {
+   "src": "y-result.7b6c5910.mp3",
+   "beats": 32
+  },
+  "y_podium": {
+   "src": "y-podium.8f3f4c42.mp3",
+   "beats": 80,
+   "intro": 16
+  }
+ },
+ "sheet": {
+  "close": [
+   0.0,
+   1.4973
+  ],
+  "countdown": [
+   1.55,
+   5.0
+  ],
+  "draw": [
+   6.6,
+   1.9987
+  ],
+  "finale": [
+   8.65,
+   6.3957
+  ],
+  "go": [
+   15.1,
+   2.1
+  ],
+  "join1": [
+   17.25,
+   1.6954
+  ],
+  "join2": [
+   19.0,
+   1.6964
+  ],
+  "join3": [
+   20.75,
+   1.6961
+  ],
+  "join4": [
+   22.5,
+   1.6967
+  ],
+  "key1": [
+   24.25,
+   0.62
+  ],
+  "key2": [
+   24.95,
+   0.62
+  ],
+  "key3": [
+   25.6499,
+   0.62
+  ],
+  "key4": [
+   26.3499,
+   0.62
+  ],
+  "land": [
+   27.0499,
+   2.2976
+  ],
+  "ok1": [
+   29.3999,
+   2.0985
+  ],
+  "ok2": [
+   31.5499,
+   2.0986
+  ],
+  "ok3": [
+   33.6999,
+   2.0987
+  ],
+  "ok4": [
+   35.8499,
+   2.0988
+  ],
+  "ok5": [
+   37.9999,
+   2.0988
+  ],
+  "ok6": [
+   40.1499,
+   2.0975
+  ],
+  "page": [
+   42.2999,
+   0.9975
+  ],
+  "ping1": [
+   43.3499,
+   1.4983
+  ],
+  "ping2": [
+   44.8999,
+   1.4993
+  ],
+  "ping3": [
+   46.4499,
+   1.4988
+  ],
+  "spin": [
+   47.9999,
+   6.2
+  ],
+  "stage": [
+   54.2499,
+   3.6958
+  ],
+  "tick": [
+   57.9999,
+   0.897
+  ],
+  "tock": [
+   58.9499,
+   0.8968
+  ],
+  "tube": [
+   59.8999,
+   1.4
+  ],
+  "turn": [
+   61.3499,
+   2.7954
+  ],
+  "womp": [
+   64.1999,
+   3.391
+  ]
+ },
+ "effects": "sheet.5db73caa.mp3"
+}

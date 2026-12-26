@@ -1,23 +1,53 @@
-/* Sounds of Pass the Doodle. They play only on the host's screen and follow its music button: muted
-   music means no sounds. Phones stay silent and use a light vibration instead. */
-import { makeSynth } from '@/components/doodlelab/fx/synth';
-import { musicOn } from '@/features/games/music';
+/* Sounds of Pass the Doodle, played by the house band (components/doodlelab/music). They sound only on the
+   host's screen and follow its music button: muted music means no sounds. Phones stay silent and use a
+   light vibration instead. */
+import { useEffect, useRef } from 'react';
+import { band, HURRY } from '@/components/doodlelab/music/band';
+import { musicOn, onMusic } from '@/features/games/music';
+import { perfOf } from '@/lib/soundtrack/conductor';
+import { SPEEDS, kindOf, type DoodleHost } from '../game';
 
 let live = false;
-const { play, close } = makeSynth(() => live && musicOn());
-export function enableSfx() {
-  live = true;
-  return () => { live = false; close(); };
-}
+const on = <A extends unknown[]>(f: (...a: A) => void) => (...a: A) => { if (live) f(...a); };
+let joins = 0;
 export const sfx = {
-  join: play((s) => { s.air(0, 1800, 500, 0.28, 0.25); s.vibe(0.2, 523.25, 0.22, 0.8); s.vibe(0.29, 783.99, 0.22, 0.9); }),
-  tube: play((s) => { s.blip(0, 'square', 190, 70, 0.05, 0.14); s.air(0.04, 300, 2600, 0.42, 0.4); s.blip(0.44, 'triangle', 330, 880, 0.12, 0.2); }),
-  key: play((s) => s.blip(0, 'square', 1250 + Math.random() * 300, 500, 0.018, 0.05)),
-  tick: play((s) => s.blip(0, 'triangle', 1500, 1100, 0.05, 0.22)),
-  count: play((s) => { s.vibe(0, 440, 0.34, 0.5); s.blip(0, 'triangle', 220, 215, 0.18, 0.2); }),
-  launch: play((s) => { s.vibe(0, 880, 0.35, 1.2); s.air(0, 120, 1500, 1.1, 0.7, 0.7); }),
-  stage: play((s) => { s.air(0, 500, 3200, 0.4, 0.22); [293.66, 440, 554.37, 739.99].forEach((f, i) => s.vibe(0.05 * i, f, 0.17)); }),
-  print: play((s) => { for (let i = 0; i < 9; i++) s.blip(i * 0.075, 'square', 320 + i * 60, 240, 0.03, 0.04); s.air(0, 900, 3000, 0.7, 0.1); }),
-  finale: play((s) => { [392, 493.88, 587.33, 739.99, 880, 1174.66].forEach((f, i) => s.vibe(i * 0.09, f, 0.24, 1.7)); s.air(0.1, 400, 5000, 0.8, 0.2); }),
+  join: on(() => { band.hit(`join${(joins++ % 4) + 1}`, { grid: 0.5 }); }),
+  tube: on(() => { band.hit('tube', { grid: 0.25 }); }),
+  /** Typewriter: 32nd notes. */
+  key: on(() => { band.hit(`key${1 + Math.floor(Math.random() * 4)}`, { grid: 0.125 }); }),
+  page: on(() => { band.hit('page'); }),
+  /** 3 · 2 · 1 · go in one piece (COUNT says when). `skip` jumps to the launch. */
+  countdown: on((at: number, skip?: boolean) => { band.hush(); band.hit('countdown', skip ? { at, skip: COUNT.go / 1000, duck: 0.9 } : { at, duck: 0 }); }),
+  stage: on(() => { band.hush(); band.hit('stage', { duck: 0.6 }); }),
+  print: on(() => { band.hit('draw', { grid: 0.25 }); }),
+  finale: on(() => { band.hit('finale', { duck: 0 }); }),
+  hush: on(() => { band.hush(); }),
 };
+/** The count follows the music: long, long, short and go (3 + 3 + 2 eighths), one bar in all. */
+export const COUNT = { two: 750, one: 1500, go: 2000 };
+
+/** The host's screen conducts: each phase has its piece, tied to the clock of the game. */
+export function useDoodleScore(host: DoodleHost, counting: boolean) {
+  useEffect(() => {
+    live = true;
+    const sync = (v: boolean) => { band.setMusic(v); band.setFx(v); };
+    sync(musicOn());
+    const off = onMusic(sync), close = band.open(true);
+    void (musicOn() ? band.load('doodle_theme').then(() => band.load('d_write', 'd_draw', 'd_describe', 'd_hurry')).then(() => band.load('d_reveal', 'd_album')) : band.load());
+    return () => { live = false; off(); close(); };
+  }, []);
+  const { phase, step } = host, was = useRef('');
+  useEffect(() => {
+    const again = was.current !== ''; was.current = phase;
+    if (phase === 'lobby') { if (counting) band.stop(); else band.play('doodle_theme', { from: -1, at: performance.now() + (again ? 3 * band.beat : 0) }); return; }
+    if (phase === 'play') {
+      const kind = kindOf(step), end = perfOf(host.endsAt), start = end - SPEEDS[host.speed][kind] * 1000;
+      band.play(kind === 'write' ? 'd_write' : kind === 'draw' ? 'd_draw' : 'd_describe', { at: start, barAt: end - HURRY });
+      band.play('d_hurry', { at: end - HURRY });
+      return;
+    }
+    if (phase === 'reveal') band.play('d_reveal');
+    if (phase === 'end') band.play('d_album', { at: performance.now() + 3 * band.beat, from: -1 }); // after the flourish of the new stage
+  }, [host, phase, step, counting]);
+}
 export { buzz } from '@/components/doodlelab/fx/synth';
