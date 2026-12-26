@@ -16,6 +16,7 @@
  *    driver sitting at the wheel (the car has a central seat).
  */
 import * as THREE from 'three';
+import { picture } from '../core/grade';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
@@ -394,7 +395,7 @@ export function buildSportCar(look: SportLook): SportCar | null {
       for (const s of steer) s.rotation.y = steerAmt * 0.42;
       if (brake) brake.emissiveIntensity = braking ? 4 : 0.3 + night * 1.5;
       if (head) head.emissiveIntensity = 0.6 + night * 4;
-      if (signMat) signMat.emissiveIntensity = (look.roof === 'neon' ? 1.8 : 0.7) + night * 1.6;
+      if (signMat) signMat.emissiveIntensity = (look.roof === 'neon' ? 1.8 : 0.7) + night * (picture.direct ? 1.6 : 0.6);
     },
     dispose() {
       for (const m of owned) m.dispose();

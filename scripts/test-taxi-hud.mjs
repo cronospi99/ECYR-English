@@ -18,14 +18,14 @@ const server = await serve(DIR, PORT), browser = await launch(), errors = [];
 
 /** Everything on the HUD that shows something, and the pairs that touch. */
 const look = () => {
-  const vis = (e) => { if (!e || !e.isConnected) return null; const s = getComputedStyle(e), r = e.getBoundingClientRect(); return s.display === 'none' || +s.opacity < 0.05 || r.width < 3 || r.height < 3 ? null : r; };
+  const vis = (e) => { if (!e || !e.isConnected) return null; const s = getComputedStyle(e), r = e.getBoundingClientRect(); return s.display === 'none' || s.visibility === 'hidden' || +s.opacity < 0.05 || r.width < 3 || r.height < 3 ? null : r; };
   const text = (e) => { if (!e || !e.textContent.trim() || !vis(e)) return null; const q = document.createRange(); q.selectNodeContents(e); const r = q.getBoundingClientRect(); return r.width < 2 ? null : r; };
   const $ = (s) => document.querySelector(s), out = {};
   const put = (n, r) => { if (r) out[n] = [r.left, r.top, r.right, r.bottom]; };
   put('mapa', vis($('#txMapBox'))); { const f = vis($('#txArrow')), r = $('#txArrow').offsetWidth * 0.42, x = (f.left + f.right) / 2, y = (f.top + f.bottom) / 2; put('flecha', { left: x - r, right: x + r, top: y - r, bottom: y + r }); } // (it turns: a circle)
   put('título', text($('#txDK'))); put('nombre', text($('#txDN'))); put('tarifa', text($('#txFare'))); put('progreso', text($('#txProg')));
   put('tiempo', text($('#txTimeV'))); put('reloj', text($('#txClock'))); put('dinero', text($('.tx-earn'))); put('gps', text($('#txGpsL'))); put('gps es', text($('#txGpsS')));
-  if (+($('#txCombo').style.opacity || 0) > 0) put('combo', text($('#txCombo')));
+  if (+($('#txCombo').style.opacity || 0) > 0 && $('#txCombo').style.visibility !== 'hidden') put('combo', text($('#txCombo')));
   put('aviso', vis($('.tx-call'))); put('frase', vis($('.tx-bubble'))); put('velocidad', text($('#txSpeed'))); put('turbo barra', vis($('.tx-boost'))); put('salir', vis($('.tx-home'))); put('música', vis($('.tx-music')));
   document.querySelectorAll('.tx-pad').forEach((b, i) => put('control ' + (b.getAttribute('aria-label') || i), vis(b)));
   { // the cab itself, as the camera sees it: nobody's words may cover it

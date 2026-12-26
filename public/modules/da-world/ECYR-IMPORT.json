@@ -1,11 +1,11 @@
 {
   "upstream": "github.com/cronospi99/Da-World",
   "commit": "c9bd445 (games/da-world)",
-  "importedAt": "2026-12-26T01:01:41.558Z",
+  "importedAt": "2026-12-26T01:08:41.317Z",
   "base": "/modules/da-world/",
   "build": "vite build --base=/modules/da-world/ (no source maps)",
   "files": 125,
-  "bytes": 21080929,
+  "bytes": 21080959,
   "modelsDropped": 154,
   "patches": [
     "src/game/state.ts: save key per mode (slot)",
