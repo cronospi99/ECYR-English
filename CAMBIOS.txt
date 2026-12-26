@@ -8,6 +8,31 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — STAR GALACTIC TRIVIA: BANDA SONORA PROPIA
+======================================================================
+
+Sin pasos en Supabase. No se borró ni cambió contenido (textos ni audios).
+
+  • Star Galactic Trivia tiene música original, hecha para este juego: disco
+    espacial de concurso. La melodía canta «Star Galactic Trivia» y la banda
+    responde con dos palmas.
+  • Cada momento tiene su pieza: portada, entrada, pregunta, cuenta final,
+    suspenso, respuesta, acierto, error, trampa, rueda y gran final.
+  • Todo va a 120 pulsos por minuto: cada segundo del reloj son dos tiempos.
+    La cuenta final termina justo al acabarse el tiempo, hay un instante de
+    silencio antes de la respuesta y los clics de la rueda salen de su giro.
+  • La música baja durante la pregunta para poder leer y hablar. El botón ♪
+    apaga todo, y al volver la música sigue donde iba.
+  • iPhone: el sonido arranca con el primer toque y también suena con el
+    interruptor de silencio puesto.
+  • La entrada de la pregunta dura 2 segundos (antes 1,65) y la rueda 4,5
+    (antes 4,2) para caer a compás.
+  • La música anterior sigue en el proyecto (sgt-audio.js) y suena si los
+    archivos nuevos no cargan.
+  • Origen y licencias: public/modules/jeopardy/audio/LICENCIA.txt.
+
+
+======================================================================
 DICIEMBRE 2026 — TAXI RUSH DE NOCHE CON LLUVIA, FIND THEM! Y WEAR THEM!
 ======================================================================
 
