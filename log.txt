@@ -1,0 +1,2 @@
+hospital 4 Find the woman who is wearing a yellow sun hat.The hospital · 1 of 4 {"gente":56,"rep":[6,5,5,5,5,4,3,2],"tallas":25}
+salida: 0
