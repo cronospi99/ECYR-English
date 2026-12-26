@@ -1,0 +1,28 @@
+walk high: 3600 cuadros, 240 dibujados · draws media 78 pico 151 · triángulos media 179176 pico 390953 · texturas 119.5 MB · targets 93.4 MB
+  shaders compilados en ruta: 0 
+  cuadro con más draws: s 14.5, 151 / 390953
+      25    89770  ciudad
+      13    23703  suelto
+      12     8076  personas
+       5    13656  sombra personas
+       3    14619  sombra suelto
+       3     9016  jugador
+       2     8368  sombra jugador
+       1     1840  sky
+       1        2  lawn
+       1        0  sombra shadow cache
+       1        0  shadow cache
+  cuadro con más triángulos: s 4.5, 91 / 226343
+      38   137766  ciudad
+      24    18838  personas
+      13    26725  suelto
+       4    13562  sombra personas
+       3    10226  sombra suelto
+       3     9016  jugador
+       2     8368  sombra jugador
+       1     1840  sky
+       1        2  lawn
+       1        0  sombra shadow cache
+       1        0  shadow cache
+  errores 0 []
+salida: 0
