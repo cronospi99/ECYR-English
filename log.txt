@@ -1,0 +1,75 @@
+pc 1280×720
+  letras del juego: sí
+  ok   167 nombres enteros (el más pequeño: 32 px, National Stadium; 0 en tres líneas; GPS 27 px, «TURN AROUND WHEN YOU CAN.») 
+  ok   nunca hay dos avisos a la vez
+  ok   nada encima de nada al entregar en Green Thumb Garden Centre: 
+  ok   el dinero va por delante del choque (SPEEDY! +$91 →  → CRASH! COMBO LOST → AIR!)
+  ok   en marcha, con combo, GPS y frase: 
+  ok   el panel de sonido cabe entero, con botones de 44 px o más, y detiene la partida mientras está abierto
+  ok   mando: media palanca 0.41, gatillo 0.6, zona muerta 0
+  ok   conducción elegida a solas: normal; en clase, igual para todos: easy
+  ok   mando en una pregunta: elige «Btwo» y acierta
+celular 812×375
+  letras del juego: sí
+  ok   167 nombres enteros (el más pequeño: 18 px, National Stadium; 0 en tres líneas; GPS 18 px, «AFTER SUNSET SURF SHOP, KEEP STRAIGHT ON.») 
+  ok   nunca hay dos avisos a la vez
+  ok   nada encima de nada al entregar en Green Thumb Garden Centre: 
+  ok   el dinero va por delante del choque (SPEEDY! +$91 →  → CRASH! COMBO LOST → AIR!)
+  ok   en marcha, con combo, GPS y frase: 
+  ok   el panel de sonido cabe entero, con botones de 44 px o más, y detiene la partida mientras está abierto
+  ok   controles de 56 px o más: Steer 219×83, Brake / reverse 83×83, Accelerate 83×83, Drift (handbrake) 60×60, Turbo 60×60
+  ok   barra de dirección: en la flecha -1, a medias 0.44, con el pulgar fuera de la barra 1, al soltar 0
+  ok   dos pulgares a la vez; deslizar del acelerador al freno cambia de pedal, y soltar suelta los dos
+estrecho 640×360
+  letras del juego: sí
+  ok   167 nombres enteros (el más pequeño: 18 px, National Stadium; 0 en tres líneas; GPS 16 px, «TAKE THE THIRD STREET ON THE RIGHT.») 
+  ok   nunca hay dos avisos a la vez
+  ok   nada encima de nada al entregar en Green Thumb Garden Centre: 
+  ok   el dinero va por delante del choque (SPEEDY! +$91 →  → CRASH! COMBO LOST → AIR!)
+  ok   en marcha, con combo, GPS y frase: 
+  ok   el panel de sonido cabe entero, con botones de 44 px o más, y detiene la partida mientras está abierto
+  ok   controles de 56 px o más: Steer 176×72, Brake / reverse 72×72, Accelerate 72×72, Drift (handbrake) 60×60, Turbo 60×60
+  ok   barra de dirección: en la flecha -1, a medias 0.44, con el pulgar fuera de la barra 1, al soltar 0
+  ok   dos pulgares a la vez; deslizar del acelerador al freno cambia de pedal, y soltar suelta los dos
+vertical 390×844
+  letras del juego: sí
+  ok   167 nombres enteros (el más pequeño: 19 px, National Stadium; 0 en tres líneas; GPS 17 px, «TAKE THE THIRD STREET ON THE RIGHT.») 
+  ok   nunca hay dos avisos a la vez
+  ok   nada encima de nada al entregar en Green Thumb Garden Centre: 
+  ok   el dinero va por delante del choque (SPEEDY! +$91 →  → CRASH! COMBO LOST → AIR!)
+  ok   en marcha, con combo, GPS y frase: 
+  ok   una frase larga, sola y con combo: 
+  ok   al terminar de hablar la flecha vuelve a su tamaño (1) y el combo también
+  ok   el panel de sonido cabe entero, con botones de 44 px o más, y detiene la partida mientras está abierto
+  ok   controles de 56 px o más: Steer 182×76, Brake / reverse 76×76, Accelerate 76×76, Drift (handbrake) 62×62, Turbo 62×62
+  ok   barra de dirección: en la flecha -1, a medias 0.44, con el pulgar fuera de la barra 1, al soltar 0
+  ok   dos pulgares a la vez; deslizar del acelerador al freno cambia de pedal, y soltar suelta los dos
+vertical bajo 360×640
+  letras del juego: sí
+  ok   167 nombres enteros (el más pequeño: 16 px, Torre Colpatria Offices; 0 en tres líneas; GPS 17 px, «WHEN POSSIBLE, MAKE A U-TURN.») 
+  ok   nunca hay dos avisos a la vez
+  ok   nada encima de nada al entregar en Green Thumb Garden Centre: 
+  ok   el dinero va por delante del choque (SPEEDY! +$91 →  → CRASH! COMBO LOST → AIR!)
+  ok   en marcha, con combo, GPS y frase: 
+  ok   una frase larga, sola y con combo: 
+  ok   al terminar de hablar la flecha vuelve a su tamaño (1) y el combo también
+  ok   el panel de sonido cabe entero, con botones de 44 px o más, y detiene la partida mientras está abierto
+  ok   controles de 56 px o más: Steer 164×70, Brake / reverse 70×70, Accelerate 70×70, Drift (handbrake) 60×60, Turbo 60×60
+  ok   barra de dirección: en la flecha -1, a medias 0.44, con el pulgar fuera de la barra 1, al soltar 0
+  ok   dos pulgares a la vez; deslizar del acelerador al freno cambia de pedal, y soltar suelta los dos
+vertical medio 393×740
+  letras del juego: sí
+  ok   167 nombres enteros (el más pequeño: 19 px, National Stadium; 0 en tres líneas; GPS 17 px, «TAKE THE THIRD STREET ON THE RIGHT.») 
+  ok   nunca hay dos avisos a la vez
+  ok   nada encima de nada al entregar en Green Thumb Garden Centre: 
+  ok   el dinero va por delante del choque (SPEEDY! +$91 →  → CRASH! COMBO LOST → AIR!)
+  ok   en marcha, con combo, GPS y frase: 
+  ok   una frase larga, sola y con combo: 
+  ok   al terminar de hablar la flecha vuelve a su tamaño (1) y el combo también
+  ok   el panel de sonido cabe entero, con botones de 44 px o más, y detiene la partida mientras está abierto
+  ok   controles de 56 px o más: Steer 184×77, Brake / reverse 77×77, Accelerate 77×77, Drift (handbrake) 63×63, Turbo 63×63
+  ok   barra de dirección: en la flecha -1, a medias 0.44, con el pulgar fuera de la barra 1, al soltar 0
+  ok   dos pulgares a la vez; deslizar del acelerador al freno cambia de pedal, y soltar suelta los dos
+  ok   errores de consola: 0 
+61 bien, 0 mal
+salida: 0
