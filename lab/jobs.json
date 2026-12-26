@@ -1,7 +1,8 @@
 [
- {"n":"k-a","run":"node lab/gallery.mjs a"},
- {"n":"k-d","run":"node lab/gallery.mjs d,e"},
- {"n":"k-c","run":"node lab/gallery.mjs c --lite"},
- {"n":"k-park","run":"node lab/ft-phone.mjs --maps park --seeds 1,2 --close"},
- {"n":"k-fair","run":"node lab/ft-phone.mjs --maps fair,livingRoom,school --seeds 4 --close"}
+ {"n":"l-taps","run":"node scripts/test-find-them.mjs --only=taps"},
+ {"n":"l-rest","run":"node scripts/test-find-them.mjs --only=late,links,exit,gpu,wear"},
+ {"n":"l-play1","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=park,fair,amusement"},
+ {"n":"l-play2","run":"node scripts/test-find-them.mjs --only=play --plays=all --maps=hospital,school,livingRoom"},
+ {"n":"l-pw","run":"npm run build && npx playwright test immersive --workers=1 --retries=0 --project=desktop --project=phone -g 'Find|Wear|find|wear'"},
+ {"n":"l-foto","run":"node lab/ft-phone.mjs --maps park --seeds 3 --view 852x393 --dpr 1"}
 ]
