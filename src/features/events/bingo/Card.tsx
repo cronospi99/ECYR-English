@@ -106,8 +106,15 @@ export function Corner({ className }: { className?: string }) {
 /** Short label for small cards: before the comma; the Queen Mother keeps her title. */
 export const shortName = (it: BItem) => (it.name.en.includes('Queen Mother') ? 'The Queen Mother' : it.name.en.split(',')[0]!);
 const clean = (s: string) => s.replace(/\s*\/\s*.*$/, '');
-/** Letters of the longest single word: the card shrinks its label just enough for that word to fit whole (bingo.css, --w). */
-const fit = (s: string) => ({ '--w': Math.max(1, ...s.split(/[\s-]+/).map((w) => w.length + (s.includes(w + '-') ? 1 : 0))) }) as CSSProperties;
+/** Letters of the longest line when the label is set in at most two lines: the card shrinks the label just enough
+ *  for that line to fit whole (bingo.css, --w), so no word is ever cut. A hyphen also lets the line break. */
+function longestLine(s: string): number {
+  const w = s.replace(/-(?=\S)/g, '- ').split(/\s+/).filter(Boolean);
+  let best = w.join(' ').length;
+  for (let i = 1; i < w.length; i++) best = Math.min(best, Math.max(w.slice(0, i).join(' ').length, w.slice(i).join(' ').length));
+  return Math.max(1, best);
+}
+const fit = (s: string) => ({ '--w': longestLine(s) }) as CSSProperties;
 
 interface CellProps { item: BItem; theme: BPack['theme']; marked: boolean; rej: boolean; onTap?: (id: string) => void; disabled?: boolean }
 export function Cell({ item, theme, marked, rej, onTap, disabled }: CellProps) {
