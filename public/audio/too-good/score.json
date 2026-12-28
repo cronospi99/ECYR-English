@@ -1,0 +1,63 @@
+{
+ "bpm": 120,
+ "mark": 0.05,
+ "head": 0.25,
+ "cues": {
+  "theme": {
+   "src": "theme.ba987add.mp3",
+   "beats": 64
+  },
+  "play": {
+   "src": "play.0cd8d873.mp3",
+   "beats": 32
+  },
+  "hurry": {
+   "src": "hurry.6a518bac.mp3",
+   "beats": 10,
+   "shot": true
+  },
+  "podium": {
+   "src": "podium.6a00ce42.mp3",
+   "beats": 32
+  }
+ },
+ "sheet": {
+  "blast": [
+   0.0,
+   2.7998
+  ],
+  "caught": [
+   2.85,
+   2.6
+  ],
+  "fanfare": [
+   5.5,
+   5.9996
+  ],
+  "real": [
+   11.55,
+   2.3992
+  ],
+  "swap": [
+   14.0,
+   1.9971
+  ],
+  "tap": [
+   16.05,
+   0.7984
+  ],
+  "tick": [
+   16.9,
+   0.8971
+  ],
+  "timeup": [
+   17.85,
+   2.1986
+  ],
+  "turn": [
+   20.1,
+   1.3985
+  ]
+ },
+ "effects": "sheet.98aaea5b.mp3"
+}
