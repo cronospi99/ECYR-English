@@ -43,3 +43,14 @@ npm run test:class-music            # archivos, mapas, tiempos y que lo anterior
 Las ruletas comparten la curva de `src/lib/soundtrack/spin.ts` (los últimos diez pines, 4, 3, 2 y 1 por pulso).
 Los juegos en HTML usan `public/modules/_arcade/soundtrack.js`, que se genera: si cambia `conductor.ts`, `spin.ts` o
 un mapa, hay que volver a correr `build-standalone.mjs`.
+
+## Juegos de acción y 3D (música tocada en vivo)
+Tres piezas sin archivos de audio, en `src/lib/soundtrack/`:
+
+- `pulse.ts`: el reloj que comparten música y efectos. `snap` (siguiente pulso), `run` (la primera nota ya, las demás
+  a ritmo) y `land` (la música llega a un momento exacto en el primer tiempo de un compás). También afina los efectos.
+- `tracks.ts`: toca un MP3 por compases, para repetirlo o saltar de parte sin que se note (Language y English Defenders).
+- `tunes.ts`: melodías pequeñas para juegos tranquilos (Find Them!, Wear Them!, Where Is It? y Da World).
+
+English Defenders, Da World y Taxi Rush no leen `src/`: `node scripts/build-pulse.mjs` les escribe su copia, y
+`npm run test:game-music` avisa si quedó vieja.

@@ -1,5 +1,5 @@
-import { useImpostorMusic } from "../shared/music";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useImpostorMoment, useImpostorMusic, type Moment } from "../shared/music";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { ui, topics, type Entry } from "../shared/words";
 import { randInt, shuffle, range, pickImpostors } from "../shared/random";
 import { studentProximity, countWords, band as bandOf, type Lang } from "../shared/proximity";
@@ -130,6 +130,10 @@ export function ClassicGame({ lang, setLang, onExit }: { lang: Lang; setLang: (l
   const [hist, setHist] = useState<S[]>([]);
   const ref = useRef(s);
   ref.current = s;
+  /* the band tiptoes while roles are dealt, steps back while people talk and reaches zero with the clock */
+  const moment: Moment = s.phase === "deal" ? "dark" : s.phase === "clue" || s.phase === "discuss" ? "hush" : s.phase === "vote" ? "vote" : "full";
+  const ends = useMemo(() => (s.running && s.timeLeft > 0 ? Date.now() + s.timeLeft * 1000 : 0), [s.running, s.timeLeft]);
+  useImpostorMoment(moment, ends);
   const lastForward = useRef(0);
 
   useEffect(() => setS((p) => ({ ...p, lang })), [lang]);
