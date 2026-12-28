@@ -25,3 +25,21 @@ Ejemplo de uso: `src/components/doodlelab/music/band.ts`, `src/features/youdraw/
 A 120 pulsos por minuto un segundo son dos pulsos y diez segundos cinco compases: por eso los últimos diez
 segundos de cada turno son una pieza que termina justo en cero. La rueda de You Draw pasa sus últimos diez
 pines en 4, 3, 2 y 1 por pulso, los mismos momentos escritos en `y_spin`.
+
+## Los juegos de clase (`class-games/`)
+Phrasal Verb Roulette, Bingo, Border Hop, Clue Hunt, Two Truths, Too Good to Be True, Would You Rather, Word Rain,
+Sentence Builder, Spelling Bee, Fast Match y las cartas de los profes. `capture.mjs` saca las notas de la música
+de antes (`notes.json`), `kit.py` tiene los instrumentos y la mezcla, y cada juego es un archivo. Escriben los MP3 en
+`public/audio/<juego>/` y el mapa en `src/lib/soundtrack/scores/<juego>.json`.
+
+```bash
+cd scripts/soundtrack/class-games
+python3 roulette.py                 # un juego · themes.py <tema> para las músicas de Bingo, Border Hop y Clue Hunt
+python3 look.py                     # mide uniones, golpes, volumen y equilibrio
+node ../build-standalone.mjs        # el reproductor para los juegos en HTML de public/modules
+npm run test:class-music            # archivos, mapas, tiempos y que lo anterior esté al día
+```
+
+Las ruletas comparten la curva de `src/lib/soundtrack/spin.ts` (los últimos diez pines, 4, 3, 2 y 1 por pulso).
+Los juegos en HTML usan `public/modules/_arcade/soundtrack.js`, que se genera: si cambia `conductor.ts`, `spin.ts` o
+un mapa, hay que volver a correr `build-standalone.mjs`.

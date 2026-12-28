@@ -8,6 +8,44 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — MÚSICA Y EFECTOS A RITMO EN LOS JUEGOS DE CLASE
+======================================================================
+
+Sin pasos en Supabase. No se borró ningún texto ni audio: la música de antes
+sigue en el proyecto y suena si las piezas nuevas no cargan.
+
+Ahora siguen la misma lógica de Pass the Doodle, You Draw y Star Galactic
+Trivia: una pieza para cada momento, efectos en el mismo tono y a ritmo,
+ruletas que paran en el golpe final, últimos segundos que terminan en cero y
+música que baja mientras leen, escuchan o hablan.
+
+Con su misma melodía, renovada:
+  • Phrasal Verb Roulette: tablero, pensar, ruleta, reloj, resultados y
+    premio. La rueda dura 4 segundos (antes 4,6) y la música va un poco más
+    rápida.
+  • Bingo: sus seis músicas tienen ahora sala, partida y final. El sorteo
+    con carta dura entre 5,3 y 7,7 segundos según la música (antes 7,3).
+  • Border Hop: versión tranquila para pensar en el mapa. La ruleta de
+    estudiantes dura 6,5 segundos (antes unos 5).
+  • Clue Hunt: sus tres músicas. Puertas, luces y pistas suenan a ritmo.
+  • Two Truths & a Lie: sala, escribir, votar, últimos 10 segundos,
+    conversar y podio. Los celulares solo suenan con lo de cada estudiante.
+  • Too Good to Be True: buscar al impostor, últimos segundos y podio, un
+    poco más rápida. El botón de música también apaga los efectos.
+
+No tenían música y ahora tienen la suya:
+  • Would You Rather: la palabra FREEZE cae justo en cero. Elegir un nombre
+    dura 2 segundos (antes 1,7).
+  • Word Rain: entran más instrumentos con cada ola.
+  • Sentence Builder: cada palabra puesta es la siguiente nota.
+  • Spelling Bee: la banda baja mientras se dice la palabra. La primera
+    palabra espera 1 segundo (antes 0,25).
+  • Fast Match: una capa más por cada multiplicador y final en cero.
+
+  • Las cartas de los profes tienen una fanfarria distinta para cada rango.
+
+
+======================================================================
 DICIEMBRE 2026 — ENGLISH RACERS: SALTO VISUAL
 ======================================================================
 
