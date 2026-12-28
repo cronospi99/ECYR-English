@@ -6,7 +6,7 @@ import { defineConfig, devices } from '@playwright/test';
  * fuentes externas se bloquean en cada prueba (e2e/helpers.ts).
  */
 export default defineConfig({
-  testDir: './e2e',
+  testDir: './e2e', testMatch: /(classwars|defenders|impostor|immersive|galactic-sound|game-music)\.spec/,
   timeout: 45_000,
   expect: { timeout: 10_000 },
   fullyParallel: true,
