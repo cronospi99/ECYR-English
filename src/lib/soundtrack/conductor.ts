@@ -18,7 +18,11 @@ export interface Score {
   effects: string;
   /** Effect name → [start, length] in seconds inside the sheet. */
   sheet: Record<string, number[]>;
+  /** The few effects that a student's phone needs, in a small file of their own. */
+  pocket?: { effects: string; sheet: Record<string, number[]> };
 }
+/** The score as a student's phone needs it: its own effects and no music (the projector has it). */
+export const pocketOf = (s: Score): Score => (s.pocket ? { ...s, ...s.pocket, cues: {} } : s);
 export interface PlayOpts {
   /** When beat 0 (or `from`) sounds, in performance.now() time. Default: now. */
   at?: number;
@@ -43,11 +47,14 @@ type Want = { cue: string; at: number; beat: number };
 const BAR = 4;
 /** Subdivisions this close behind (seconds) still count as "now": the ear forgives them, a late hit it doesn't. */
 const LATE = 0.045;
+/** One player for every conductor made with `share`: games with a soundtrack per theme change bands without opening
+    another AudioContext each time (browsers allow only a few). */
+let pool: AudioContext | null = null, poolUsers = 0;
 
 export class Conductor {
   readonly beat: number;
   private C: AudioContext | null = null;
-  private music!: GainNode; private duck!: GainNode; private fx!: GainNode;
+  private music!: GainNode; private low!: GainNode; private duck!: GainNode; private fx!: GainNode;
   private files = new Map<string, Promise<{ b: AudioBuffer; head: number } | null>>();
   private ready = new Map<string, { b: AudioBuffer; head: number }>();
   private voices: Voice[] = [];
@@ -57,38 +64,42 @@ export class Conductor {
   private on = { music: true, fx: true };
   private users = 0;
   private score: Score; private base: string; private vol: { music: number; fx: number };
+  private share: boolean; private rest: boolean; private lowTo = 1;
 
-  constructor(score: Score, base: string, vol = { music: 0.6, fx: 0.75 }) { this.score = score; this.base = base; this.vol = vol; this.beat = 60_000 / score.bpm; }
+  constructor(score: Score, base: string, vol = { music: 0.6, fx: 0.75 }, o: { share?: boolean; /** Silence while the page is hidden. */ rest?: boolean } = {}) { this.score = score; this.base = base; this.vol = { ...vol }; this.share = !!o.share; this.rest = !!o.rest; this.beat = 60_000 / score.bpm; }
 
   /* ---------------------------------------------------------------- sound on and off */
   /** Keep the band available while a screen is mounted. `loud` ignores the mute switch of iPhones (projector). */
   open(loud = false) {
-    this.users++;
+    this.users++; if (this.share) poolUsers++;
     const wake = () => { this.unlock(); };
     const evs = ['pointerdown', 'touchend', 'keydown'] as const;
     evs.forEach((e) => addEventListener(e, wake, { passive: true, capture: true }));
-    const vis = () => { if (!document.hidden && this.C) this.unlock(); };
+    const vis = () => { if (!this.C) return; if (!document.hidden) this.unlock(); else if (this.rest) void this.C.suspend().catch(() => {}); };
     document.addEventListener('visibilitychange', vis);
     if (loud) try { const s = (navigator as unknown as { audioSession?: { type: string } }).audioSession; if (s) s.type = 'playback'; } catch { /* not supported */ }
     this.unlock();
     return () => {
       evs.forEach((e) => removeEventListener(e, wake, { capture: true }));
       document.removeEventListener('visibilitychange', vis);
+      if (this.share) poolUsers--;
       if (--this.users > 0) return;
       this.stop(0.25); this.hush();
-      setTimeout(() => { if (!this.users) void this.C?.suspend().catch(() => {}); }, 400);
+      setTimeout(() => { if (this.share ? !poolUsers : !this.users) void this.C?.suspend().catch(() => {}); }, 400);
     };
   }
   /** Creates or resumes the player; it only succeeds after a tap, and then the music enters where it should be. */
   unlock() {
     try {
       if (!this.C) {
-        const c = this.C = new AudioContext({ latencyHint: 'interactive' }), lim = c.createDynamicsCompressor(), g = () => c.createGain();
+        const c = this.C = (this.share && pool) || new AudioContext({ latencyHint: 'interactive' }), lim = c.createDynamicsCompressor(), g = () => c.createGain();
         lim.threshold.value = -4; lim.knee.value = 3; lim.ratio.value = 14; lim.attack.value = 0.002; lim.release.value = 0.12;
-        this.music = g(); this.duck = g(); this.fx = g();
+        if (this.share) pool = c;
+        this.music = g(); this.low = g(); this.duck = g(); this.fx = g(); this.low.gain.value = this.lowTo;
         this.music.gain.value = this.on.music ? this.vol.music : 0; this.fx.gain.value = this.on.fx ? this.vol.fx : 0;
-        this.music.connect(this.duck); this.duck.connect(lim); this.fx.connect(lim); lim.connect(c.destination);
-        c.onstatechange = () => { if (c.state === 'running') this.resync(); };
+        this.music.connect(this.low); this.low.connect(this.duck); this.duck.connect(lim); this.fx.connect(lim); lim.connect(c.destination);
+        const woke = () => { if (c.state === 'running') this.resync(); };
+        if (this.share) c.addEventListener('statechange', woke); else c.onstatechange = woke;
       }
       if (this.C.state !== 'running') void this.C.resume().catch(() => {});
     } catch { this.C = null; /* no Web Audio: the game works in silence */ }
@@ -96,6 +107,10 @@ export class Conductor {
   get running() { return this.C?.state === 'running'; }
   setMusic(on: boolean) { this.on.music = on; this.fade(this.music, on ? this.vol.music : 0); if (on) { this.wants.forEach((w) => void this.load(w.cue)); this.resync(); } else if (this.C) this.leave(this.C.currentTime + 0.12, 0.06); }
   setFx(on: boolean) { this.on.fx = on; this.fade(this.fx, on ? this.vol.fx : 0); }
+  /** Volumes of the player (a game with its own sliders). */
+  setVol(v: { music?: number; fx?: number }) { Object.assign(this.vol, v); if (this.on.music) this.fade(this.music, this.vol.music); if (this.on.fx) this.fade(this.fx, this.vol.fx); }
+  /** Keeps the music at a level until told otherwise (1 = normal): somebody reads aloud, a voice says a word. */
+  dip(level: number, s = 0.12) { this.lowTo = level; this.fade(this.low, level, s); }
   private fade(g: GainNode | undefined, v: number, s = 0.04) { if (g && this.C) { g.gain.cancelScheduledValues(this.C.currentTime); g.gain.setTargetAtTime(v, this.C.currentTime, s); } }
 
   /* ---------------------------------------------------------------- files */
@@ -157,6 +172,14 @@ export class Conductor {
     this.wants.push(w);
     if (this.on.music) void this.load(cue);
     this.enter(w);
+  }
+  /** Changes to a version of the same music with more or fewer players, on the next multiple of `grid` beats and without
+      losing its place: both cues must have the same length and tune. */
+  swap(cue: string, grid = 4) {
+    const z = this.sounding(), last = this.wants[this.wants.length - 1]; if (last?.cue === cue) return;
+    if (!z) { this.play(cue); return; }
+    const at = this.next(grid), b = Math.round(((at - z.perf) / this.beat) * 1000) / 1000;
+    this.play(cue, { at, from: b % this.score.cues[cue]!.beats });
   }
   private enter(w: Want) {
     const c = this.C, f = this.ready.get(w.cue);

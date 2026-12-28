@@ -11,7 +11,8 @@ import { BingoCard, Portrait, ThemeIcon } from './Card';
 import { Themed, themeOfSlug } from './Client';
 import { Confetti, useLive, useTick, useTyped } from '../ui';
 import { ClassicLive } from './Classic';
-import { MusicButton, TrackButton, useBingoMusic, useDuck } from './music';
+import { MusicButton, TrackButton, useBingoMusic, useBingoScene, useDuck } from './music';
+import { soundtrackBanded, soundtrackBeat, soundtrackNext } from '../soundtracks';
 import { Drum } from '../art/hose';
 import { sfx, sfxEnabled, setSfx, unlockAudio } from '../audio';
 import './bingo.css';
@@ -43,7 +44,8 @@ function HostScreen({ host, pack, layout }: { host: BingoHost; pack: BPack; layo
   const [snd, setSnd] = useState(sfxEnabled());
   const ph = host.phase;
   const music = useBingoMusic(pack.theme);
-  useDuck(layout === 'phones' ? ph === 'ended' || !!host.winner : ph === 'ended');
+  useBingoScene(ph, !!host.winner);
+  useDuck(!soundtrackBanded() && (layout === 'phones' ? ph === 'ended' || !!host.winner : ph === 'ended'));
   useEffect(() => {
     host.onCall = () => sfx('ball'); host.onWinner = () => sfx('win');
     return () => { host.onCall = null; host.onWinner = null; };
@@ -166,7 +168,8 @@ function Live({ host, pack }: { host: BingoHost; pack: BPack }) {
   const cur = host.current ? host.itemOf(host.current) : null;
   const no = host.called.length;
   const [landed, setLanded] = useState(false);
-  useEffect(() => { setLanded(false); const t = setTimeout(() => setLanded(true), 850); return () => clearTimeout(t); }, [no]);
+  // the drum turns for two beats and the ball drops on the second one
+  useEffect(() => { setLanded(false); const t = setTimeout(() => setLanded(true), soundtrackBanded() ? soundtrackNext(0.25) + 2 * soundtrackBeat() - performance.now() : 850); return () => clearTimeout(t); }, [no]);
   const showCard = !!cur && host.revealed && landed;
   const diw = pack.theme !== 'british-royal';
   const word = diw && host.set.mode === 'word';

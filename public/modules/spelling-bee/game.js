@@ -51,6 +51,7 @@
     });
     return en[0] || null;
   }
+  var talk = 0;
   function say(text, rate) {
     if (!synth) {
       A.toast('🔇 Sin voz en este navegador');
@@ -65,11 +66,16 @@
       u.rate = rate || 0.9;
       var sp = $('#speakBtn');
       sp.classList.add('talking');
+      // the band goes down to a whisper while the word is said
+      var mine = ++talk;
+      if (A.band) A.band.dip(0.12, 0.05);
       u.onend = u.onerror = function () {
         sp.classList.remove('talking');
+        if (mine === talk && A.band) A.band.dip(1, 0.25);
       };
       setTimeout(function () {
         sp.classList.remove('talking');
+        if (mine === talk && A.band && !synth.speaking) A.band.dip(1, 0.25);
       }, 4000);
       synth.speak(u);
     } catch (e) {
@@ -144,6 +150,7 @@
     $('#menuBtn').hidden = false;
     $('#deco').hidden = true;
     A.show('play');
+    if (A.band && A.band.ok) A.sfx('bee');
     showItem();
   }
 
@@ -184,7 +191,7 @@
     }, 50);
     setTimeout(function () {
       say(cur.word, 0.85);
-    }, 250);
+    }, st.i === 0 && A.band && A.band.ok && !A.muted ? 1000 : 250); // the bee lands first
   }
 
   /** Letter-by-letter alignment (edit distance) between typed and target. */
@@ -263,7 +270,8 @@
       st.streak++;
       pts = (hinted ? 50 : 100) + Math.min(st.streak - 1, 5) * 10;
       st.score += pts;
-      A.sfx(st.streak >= 3 ? 'combo' : 'ok');
+      if (st.streak >= 3) A.sfx('combo');
+      else A.sfx('ok', st.streak);
       var variant = low !== cur.word.toLowerCase() ? '<span class="muted">También vale: <b>' + A.esc(cur.word) + '</b></span>' : '';
       fb.className = 'fb ok';
       fb.innerHTML =
@@ -313,7 +321,7 @@
     if (synth) synth.cancel();
     $('#menuBtn').hidden = true;
     $('#deco').hidden = false;
-    A.sfx(survived ? 'win' : 'lose');
+    A.closing(survived ? 'win' : 'lose');
     var review =
       '<ul class="review">' +
       st.results

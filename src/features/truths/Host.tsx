@@ -10,7 +10,8 @@ import { GameLangToggle } from '@/components/GameLangToggle';
 import { t, useGameLang } from '@/lib/gameLang';
 import { LIMITS, LOSE, VOTE_CHOICES, WIN, colorOf, type Phase, type TruthsHost } from './live';
 import { Sphere, lowEnd } from './sphere';
-import { duck, play, prefs, setMusic, setSfx, startMusic, stopMusic, unlock } from './audio';
+import { banded, hushBand, show } from './band';
+import { duck, openSound, play, prefs, setMusic, setSfx, startMusic, stopMusic, unlock } from './audio';
 import { Avatar, Btn, Confetti, LIE, Logo, Ring, Shell, TRUTH, clock, opt, useTicker } from './ui';
 import { enterFullscreen, exitFullscreen, fullscreenSupported, useFullscreenState } from '@/components/game/GameStage';
 import { Mascot } from './Mascot';
@@ -64,14 +65,19 @@ export function HostScreen({ host, onExit }: { host: TruthsHost; onExit: () => v
   useEffect(() => {
     host.onPiece = (c) => { sphere?.addPiece(colorOf(c)); if (!quiet.current) play('piece'); };
     host.onJoin = (name) => { if (!quiet.current) play('join'); if (host.phase !== 'lobby') setToast((x) => ({ name, n: (x?.n ?? 0) + 1 })); };
-    host.onSpin = () => { play('ignite'); duck(0.3, 0.8); };
-    host.onVote = () => { play('burst'); setTimeout(() => play('cards'), 380); duck(0.55, 1); };
+    host.onSpin = () => { if (banded()) { show.spin(host.endsAt); return; } play('ignite'); duck(0.3, 0.8); };
+    host.onVote = () => { if (banded()) { show.vote(host.endsAt); return; } play('burst'); setTimeout(() => play('cards'), 380); duck(0.55, 1); };
     host.onVoteIn = () => play('vote');
-    host.onReveal = () => { play('reveal'); duck(1, 1.5); };
-    host.onPodium = () => { play('podium'); duck(1, 1); };
-    host.onDiscuss = (on) => { if (on) { play('discuss'); duck(0.3, 1.2); } else duck(1, 1); }; // quieter music while the class talks
+    host.onReveal = () => { if (banded()) { show.reveal(); return; } play('reveal'); duck(1, 1.5); };
+    host.onPodium = () => { if (banded()) { show.podium(); return; } play('podium'); duck(1, 1); };
+    host.onDiscuss = (on) => { if (banded()) { if (on) show.talk(); return; } if (on) { play('discuss'); duck(0.3, 1.2); } else duck(1, 1); }; // quieter music while the class talks
     return () => { host.onPiece = host.onJoin = host.onSpin = host.onVote = host.onVoteIn = host.onReveal = host.onPodium = host.onDiscuss = null; };
   }, [host, sphere]);
+  // the piece of each moment; the wheel, the clock and the podium start with their own calls above
+  useEffect(() => openSound(), []);
+  useEffect(() => { if (!banded()) return; if (ph === 'lobby') show.lobby(); else if (ph === 'write') show.write(); }, [ph]);
+  const clock = useRef(0);
+  useEffect(() => { if (ph !== 'vote') { clock.current = 0; return; } if (banded() && clock.current && Math.abs(clock.current - host.endsAt) > 50) show.clock(host.endsAt); clock.current = host.endsAt; }, [ph, host.endsAt, host]);
   // music starts on the first tap (browsers need one)
   useEffect(() => {
     const go = () => { unlock(); startMusic(); };
@@ -83,8 +89,8 @@ export function HostScreen({ host, onExit }: { host: TruthsHost; onExit: () => v
   useEffect(() => {
     quiet.current = host.showing = tutorial;
     if (!tutorial) return;
-    duck(0, 0.3);
-    return () => { quiet.current = host.showing = false; duck(1, 1); };
+    hushBand(true); duck(0, 0.3);
+    return () => { quiet.current = host.showing = false; hushBand(false); duck(1, 1); };
   }, [tutorial, host]);
   // last five seconds of the vote tick
   const secs = Math.ceil(host.left / 1000);

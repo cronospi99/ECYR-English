@@ -307,7 +307,7 @@ export function View({ v }: { v: any }) {
                     </div>
                     <div style={{ position: "absolute", inset: "0", borderRadius: "50%", background: "#000", boxShadow: "0 12px 0 rgba(0,0,0,.4)" }}>
                     </div>
-                    <div style={{ position: "absolute", inset: "9px", borderRadius: "50%", overflow: "hidden", transform: `rotate(${v.rot}deg)`, transition: "transform 4.6s cubic-bezier(.16,.86,.24,1)" }}>
+                    <div style={{ position: "absolute", inset: "9px", borderRadius: "50%", overflow: "hidden", transform: `rotate(${v.rot}deg)`, transition: v.spinTransition }}>
                       <svg viewBox="0 0 620 620" style={{ width: "100%", height: "100%", display: "block" }}>
                         {v.segments.map((sg: any, sgI: number) => (<Fragment key={sgI}>
                           <path d={sg.d} fill={sg.fill} stroke="#000" strokeWidth="4" />

@@ -2,7 +2,10 @@
    public/modules/_arcade/loopmusic.js: same notes, tempo, waves and mix), now played inside the app,
    followed by three new parts written for it (same key, tempo and instruments) so the music flows
    from one into the next: sunny ×2 → lift ×2 → drift → charge → back to sunny.
-   The effects are new, all synthesized with Web Audio (no audio files). */
+   The effects are new, all synthesized with Web Audio (no audio files).
+   The band (band.ts) now plays that same music with real instruments, by moments; what is here takes over when its
+   files cannot be loaded. */
+import { bandPrefs, banded, hit, openBand, unlockBand } from './band';
 import { ctx as sharedCtx } from '@/features/events/audio';
 
 let C: AudioContext | null = null;
@@ -11,8 +14,10 @@ const load = (k: string) => { try { return localStorage.getItem(k) !== '0'; } ca
 let musicOn = load('arcade:music'); // the same switch the old game used
 let sfxOn = load('truths:sfx');
 export const prefs = () => ({ music: musicOn, sfx: sfxOn });
-export function setMusic(v: boolean) { musicOn = v; try { localStorage.setItem('arcade:music', v ? '1' : '0'); } catch { /* ignore */ } if (v) startMusic(); else stopMusic(); }
-export function setSfx(v: boolean) { sfxOn = v; try { localStorage.setItem('truths:sfx', v ? '1' : '0'); } catch { /* ignore */ } }
+export function setMusic(v: boolean) { musicOn = v; try { localStorage.setItem('arcade:music', v ? '1' : '0'); } catch { /* ignore */ } bandPrefs(prefs()); if (v) startMusic(); else stopMusic(); }
+export function setSfx(v: boolean) { sfxOn = v; try { localStorage.setItem('truths:sfx', v ? '1' : '0'); } catch { /* ignore */ } bandPrefs(prefs()); }
+/** The projector or a phone is ready to sound. Returns what undoes it. */
+export const openSound = (phone = false) => openBand(phone, prefs(), () => { if (!phone && wantMusic) startMusic(); });
 
 function ac(): AudioContext | null {
   if (!C) {
@@ -35,7 +40,7 @@ function ac(): AudioContext | null {
   return C;
 }
 /** Call from a tap: browsers only start audio after a gesture. */
-export function unlock() { ac(); if (musicOn && wantMusic) startMusic(); }
+export function unlock() { if (banded()) { unlockBand(); return; } ac(); if (musicOn && wantMusic) startMusic(); }
 
 /* ------------------------------------------------------------------ soundtrack (loopmusic.js "sunny") */
 const BASE: Record<string, number> = { C: 0, 'C#': 1, D: 2, 'D#': 3, E: 4, F: 5, 'F#': 6, G: 7, 'G#': 8, A: 9, 'A#': 10, B: 11 };
@@ -115,6 +120,7 @@ function schedule() {
 /** The projector plays the loop; it starts on the first tap if music is on. */
 export function startMusic() {
   wantMusic = true;
+  if (banded()) return;
   if (!musicOn || !ac() || timer) return;
   nextAt = C!.currentTime + 0.05;
   timer = setInterval(schedule, 40);
@@ -150,6 +156,7 @@ let popN = 0;
 
 export type Sfx = 'piece' | 'join' | 'ignite' | 'burst' | 'cards' | 'vote' | 'tick' | 'reveal' | 'win' | 'lose' | 'podium' | 'tap' | 'sent' | 'discuss';
 export function play(kind: Sfx) {
+  if (banded()) { hit(kind); return; }
   if (!sfxOn || !ac()) return;
   const t = C!.currentTime + 0.01;
   switch (kind) {

@@ -13,6 +13,7 @@ import { GameLangToggle } from '@/components/GameLangToggle';
 import { FullscreenButton, enterFullscreen, useGameFullscreen } from '@/components/game/GameStage';
 import { FilmFx } from '@/features/events/film';
 import { setSfx, sfx, sfxEnabled, unlockAudio } from '@/features/events/audio';
+import { openBand, soundtrackBanded, soundtrackBeat, soundtrackNext, soundtrackScene } from '@/features/events/soundtracks';
 import { musicPlaying, musicPref, setMusicPref, startMusic, stopMusic } from './music';
 import { Confetti, FONTS_MENU, useAppReady, useFonts, usePrefersReduced } from '@/features/events/ui';
 import { useNames, type NameSource } from '@/features/screen/util';
@@ -96,6 +97,9 @@ export default function BorderHopPage() {
   const [tutorial, setTutorial] = useState(false);
   // the narrator speaks alone: the music waits until the tutorial is closed
   const resumeMusic = useRef(false);
+  // effects of the same band, music or no music; the menu has the tune and the map a calmer version to think
+  useEffect(() => openBand('glitch-hop'), []);
+  useEffect(() => { soundtrackScene(playing ? 'calm' : 'theme'); }, [playing, music]);
   const showTutorial = () => { resumeMusic.current = musicPlaying(); stopMusic(); setTutorial(true); };
   const closeTutorial = () => { setTutorial(false); if (resumeMusic.current) startMusic(); };
   // old links (/play/earth-modals) arrive as /border-hop?mode=travel and open the travel rules straight away
@@ -558,7 +562,7 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
     setPending(true);
     if (sfxEnabled()) sfx('ball');
     // let the planet turn to the new country, then leave the bubble next to it (the card opens only on a tap)
-    timer.current = setTimeout(() => { setPending(false); setPin({ code: c, mark, student: who, fact, challenge }); if (sfxEnabled()) sfx('pop'); }, reduced ? 300 : 1500);
+    timer.current = setTimeout(() => { setPending(false); setPin({ code: c, mark, student: who, fact, challenge }); if (sfxEnabled()) sfx('pop'); }, reduced ? 300 : soundtrackBanded() ? soundtrackNext(0.25) + 3 * soundtrackBeat() - performance.now() : 1500); // two beats of drum and the bubble on the next one
   };
 
   /** After a country (with or without its card): next student, or the result if the route is over. */
@@ -587,7 +591,7 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
   const newRoute = () => {
     // modo libre: el profe elige la siguiente ruta en el menú
     if (free) { onMenu(); return; }
-    setPuzzle(newPuzzle(world, level === 'free' ? 'hard' : level));
+    setPuzzle(newPuzzle(world, level === 'free' ? 'hard' : level)); soundtrackScene('calm');
     setGuesses([]); setHints(0); setGaveUp(false); setMsg(null); setCard(null); setPin(null); setConsult(null); setStudent(null); lastCh.current = undefined;
   };
   const sugg = over || pending || card ? [] : suggest(world, text).filter((c) => !guesses.includes(c));

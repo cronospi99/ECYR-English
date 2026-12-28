@@ -5,7 +5,7 @@ import { rankOf, rankProgress, RANKS } from './api';
 import { RANK_LOOK, rankName } from './ranks';
 import { t } from '@/lib/gameLang';
 import { RankBar, RankEmblem, TeacherCardView } from './CardView';
-import { playRankUp, playTick } from './sfx';
+import { openCardSounds, playRankUp, playTick } from './sfx';
 import { useGameFonts } from './fonts';
 
 const K = '#0e1113';
@@ -48,6 +48,7 @@ export function CardReveal({ cardId, points, before, onDone }: { cardId: string;
       }),
     [L],
   );
+  useEffect(() => openCardSounds(), []);
   useEffect(() => {
     if (up) playRankUp(rank);
     else playTick();
@@ -107,6 +108,7 @@ export function CardGain({ cardId, before, gained, note, onOpen }: { cardId: str
   useGameFonts();
   const card = TEACHERS.find((c) => c.id === cardId);
   const [shown, setShown] = useState(before);
+  useEffect(() => openCardSounds(), []);
   useEffect(() => {
     const t = setTimeout(() => setShown(before + gained), 450);
     return () => clearTimeout(t);

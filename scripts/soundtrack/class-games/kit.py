@@ -156,6 +156,7 @@ def arcade_fx(voice, root, steps, chord, dom, big, bad_=None, wood=76):
     seqs('lose', [(0, dom, n(3), .8, 84), (1, dom, n(1), .8, 80), (2, chord, n(0), 1.8, 76)], -18.5, 1.8, 4)
 # ---------------------------------------------------------------- rendering
 CUES, FX = {}, {}
+POCKET = []      # effects that the students' phones need: a small file of their own, in mono
 def cue(kind, target, intro=0):
     """kind: loop, shot (ends by itself) or intro (`intro` beats once and then a loop)."""
     def d(f): CUES[f.__name__] = (f, kind, target, intro); return f
@@ -181,21 +182,26 @@ def render_fx(nm):
     y = mix(ps, beats, 1, tail, par=False, glue=False); i = int(np.argmax(np.abs(y).max(1) > np.abs(y).max() * .02)); y = y[max(0, i - 20):]
     n = min(int(.25 * SR), len(y) // 3); y[-n:] *= np.linspace(1, 0, n)[:, None] ** 2; pad = np.vstack([y, np.zeros((SR // 2, 2))]); return limiter(y * 10 ** ((pk - lufs(pad, False).max()) / 20), .8)
 MARK, HEAD = 0.05, 0.25
-def enc(name, x, br, out):
+def enc(name, x, br, out, mono=False):
     """An MP3 with a click at 0.05 s that is never played: it tells the app where the music really starts in each browser."""
     import subprocess, hashlib, glob; tmp = f'/tmp/enc-{os.getpid()}'; h = np.zeros((int(HEAD * SR), 2)); h[int(MARK * SR)] = 0.9; save(tmp + '.wav', np.vstack([h, x]))
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp + '.wav', '-c:a', 'libmp3lame', '-b:a', br, '-joint_stereo', '1', '-map_metadata', '-1', tmp + '.mp3'], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp + '.wav', '-c:a', 'libmp3lame', '-b:a', br, *(['-ac', '1'] if mono else ['-joint_stereo', '1']), '-map_metadata', '-1', tmp + '.mp3'], check=True)
     b = open(tmp + '.mp3', 'rb').read(); fn = f'{name}.{hashlib.md5(b).hexdigest()[:8]}.mp3'; [os.remove(o) for o in glob.glob(f'{out}/{name}.????????.mp3')]; open(f'{out}/{fn}', 'wb').write(b); return fn, len(b)
 def build(out, only=None):
-    """Writes the MP3s of a game and score.json, the map that the conductor reads."""
-    os.makedirs(out, exist_ok=True); js = f'{out}/score.json'; m = json.load(open(js)) if only and os.path.exists(js) else {}; m.update({'bpm': band.BPM, 'mark': MARK, 'head': HEAD}); m.setdefault('cues', {}); m.setdefault('sheet', {}); tot = 0
+    """Writes the MP3s of a game and its map (src/lib/soundtrack/scores), which the conductor reads."""
+    os.makedirs(out, exist_ok=True); js = os.path.join(HERE, '../../../src/lib/soundtrack/scores', os.path.basename(out) + '.json'); m = json.load(open(js)) if only and os.path.exists(js) else {}; m.update({'bpm': band.BPM, 'mark': MARK, 'head': HEAD}); m.setdefault('cues', {}); m.setdefault('sheet', {}); tot = 0
     for nm, (f, kind, tg, intro) in CUES.items():
         if only and nm not in only: continue
         y, rep, L = render(nm); fn, sz = enc(nm.replace('_', '-'), y, '112k' if nm == 'theme' else '96k', out); tot += sz
         m['cues'][nm] = {'src': fn, 'beats': L, **({'intro': intro + 4} if intro else {}), **({'shot': True} if kind == 'shot' else {})}; print(f'{nm:12s} {kind} {L} beats {len(y)/SR:.1f} s  {lufs(y):.1f} LUFS  TP {20*np.log10(peak_tp(y)):.1f}  {sz//1024} KB', flush=True)
     if not only or 'fx' in only:
+        done = {nm: render_fx(nm) for nm in sorted(FX)}
+        if POCKET:
+            xs, at, sh = [], 0.0, {}
+            for nm in POCKET: x = done[nm]; sh[nm] = [round(at, 4), round(len(x) / SR, 4)]; xs += [x, np.zeros((int(.06 * SR), 2))]; at += (len(x) + int(.06 * SR)) / SR
+            fn, sz = enc('pocket', np.vstack(xs), '64k', out, True); m['pocket'] = {'effects': fn, 'sheet': sh}; tot += sz; print(f'pocket {at:.1f} s {sz//1024} KB')
         xs, at = [], 0.0; m['sheet'] = {}
-        for nm in sorted(FX): x = render_fx(nm); m['sheet'][nm] = [round(at, 4), round(len(x) / SR, 4)]; gap = np.zeros((int(np.ceil(len(x) / SR * 20 + 1) / 20 * SR) - len(x), 2)); x = np.vstack([x, gap]); xs.append(x); at += len(x) / SR
+        for nm in sorted(FX): x = done[nm]; m['sheet'][nm] = [round(at, 4), round(len(x) / SR, 4)]; gap = np.zeros((int(np.ceil(len(x) / SR * 20 + 1) / 20 * SR) - len(x), 2)); x = np.vstack([x, gap]); xs.append(x); at += len(x) / SR
         fn, sz = enc('sheet', np.vstack(xs), '112k', out); m['effects'] = fn; tot += sz; print(f'sheet {len(FX)} effects {at:.1f} s {sz//1024} KB')
     if 'spin' in FX: m['end'] = FX['spin'][3]      # beats from the start of the spin to its hit
     json.dump(m, open(js, 'w'), indent=1); print(os.path.basename(out), 'total', tot // 1024, 'KB')

@@ -14,7 +14,7 @@ def onset(x, t, r=.045):
         if g > best: best, at = g, j
     return None if at is None else at * h / SR - t
 for d in sys.argv[1:]:
-    m = json.load(open(d + '/score.json')); sp = 60 / m['bpm']; print('==', os.path.basename(d.rstrip('/')), m['bpm'], 'bpm')
+    m = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../src/lib/soundtrack/scores', os.path.basename(d.rstrip('/')) + '.json')); sp = 60 / m['bpm']; print('==', os.path.basename(d.rstrip('/')), m['bpm'], 'bpm')
     for n, c in m['cues'].items():
         x = rd(f"{d}/{c['src']}"); k = int(np.argmax(np.abs(x[:int(.2 * SR), 0]))) / SR; h = k + m['head'] - m['mark']; s = ''
         if not c.get('shot'):

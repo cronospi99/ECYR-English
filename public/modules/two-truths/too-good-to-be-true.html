@@ -12,7 +12,9 @@
 <script src="./impostor-words-4.js?v=1"></script>
 <script src="./impostor-words-5.js?v=1"></script>
 <script src="./tgtbt-difficulty.js?v=1"></script>
-<script src="../_arcade/loopmusic.js?v=3" data-tune="groove"></script>
+<script src="../_arcade/soundtrack.js"></script>
+<script src="../_arcade/band.js"></script>
+<script src="../_arcade/loopmusic.js?v=4" data-tune="groove"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
@@ -493,18 +495,44 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
       '<button class="tmr-go" data-tm="toggle"' + (st.pending ? ' disabled' : '') + '>' + go + '</button>' +
       '<div class="tmr-add"><button data-tm="5">+5 s</button><button data-tm="10">+10 s</button></div></div>';
   }
-  setInterval(function () {
+  function tmTick() {
     var now = Date.now(), dt = Math.min(1, (now - tmLast) / 1000); tmLast = now;
-    if (st.phase !== 'play' || !st.run || st.pending || swapping || busy || document.hidden || st.np) return;
+    if (!counting()) { sound(); return; }
     st.tl -= dt;
-    if (st.tl <= 0) {
+    if (st.tl <= 0.004) {
+      if (band && band.ok) band.hit('turn', { at: performance.now() + 2 * band.beat });
       var team = st.teams[st.turn];
       if (team.members.length) team.mi = (team.mi + 1) % team.members.length;
       nextTurn(); render(); return;
     }
     var el = document.getElementById('tgtimer');
     if (el) { el.innerHTML = timerText(); document.getElementById('tgtmr').classList.toggle('low', st.tl <= 5); }
-  }, 200);
+    sound();
+  }
+  function counting() { return st.phase === 'play' && st.run && !st.pending && !swapping && !busy && !document.hidden && !st.np; }
+  setInterval(tmTick, 200);
+
+  // ---- The band (../_arcade/band.js): the groove of the game with a version for each moment. 120 bpm: a second is two
+  // beats, so the last five seconds of a turn are ten beats that climb and end on zero. The music button turns off both. ----
+  var band = window.ArcadeBand ? window.ArcadeBand('too-good', { music: 0.45, fx: 0.7, cues: ['theme', 'play', 'hurry', 'podium'], loud: true, musicOn: !window.ArcadeMusic || window.ArcadeMusic.isOn(), fxOn: !window.ArcadeMusic || window.ArcadeMusic.isOn(),
+    onFail: function () { if (window.ArcadeMusic && window.ArcadeMusic.isOn()) window.ArcadeMusic.play(); } }) : null;
+  window.ArcadeMusicBand = band;
+  var sEnd = 0, sPhase = '', sT = 0;
+  function fxHit(name, o) { if (band && band.ok) band.hit(name, o); }
+  /** What should be playing now; it follows the state of the game, so any pause or change of turn keeps music and clock together. */
+  function sound() {
+    if (!band || !band.ok) return;
+    if (counting()) {
+      var end = window.Soundtrack.perfOf(tmLast) + st.tl * 1000;
+      if (Math.abs(end - sEnd) > 90) { sEnd = end; band.count(end, 'play'); clearTimeout(sT); sT = setTimeout(tmTick, end - performance.now()); }
+      sPhase = 'count'; return;
+    }
+    if (sEnd) { sEnd = 0; clearTimeout(sT); }
+    if (st.phase === sPhase) return;
+    sPhase = st.phase;
+    if (st.phase === 'end') { var at = performance.now() + 30; band.hit('fanfare', { at: at, duck: 0 }); band.play('podium', { at: at + 8 * band.beat }); }
+    else band.scene(st.phase === 'play' ? 'play' : 'theme');
+  }
 
   function start() {
     try { localStorage.setItem('tgtbt:setup', JSON.stringify({ level: st.level, nTeams: st.nTeams, names: st.names, members: st.members, fakes: st.fakes, boards: st.boards, diff: st.diff })); } catch (e) {}
@@ -526,6 +554,7 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
     else { team.score -= pts; team.misses++; st.missed++; }
     window.ECYRBridge && window.ECYRBridge.answer(c.fake, { topic: 'impostor', level: st.level });
     st.pending = { kind: c.fake ? 'hit' : 'real', card: c, team: st.turn, who: curMember(team), pts: pts, mult: mult, bet: bet };
+    fxHit(c.fake ? 'caught' : 'real', { at: performance.now() + 10, duck: 0.35 });
     if (team.members.length) team.mi = (team.mi + 1) % team.members.length;
     nextTurn();
     render();
@@ -730,7 +759,7 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
       else if (!npWrap.contains(document.activeElement)) { e.preventDefault(); f[0].focus(); }
     }
   });
-  function closePanel() { st.pending = null; resetTimer(); if (!impLeft()) st.phase = 'board-done'; render(); }
+  function closePanel() { fxHit('turn'); st.pending = null; resetTimer(); if (!impLeft()) st.phase = 'board-done'; render(); }
   function nextBoard() { st.board++; newBoard(); st.phase = 'play'; resetTimer(); rollMult(); render(); }
   function endGame(ask, instant) {
     if (ask && !confirm('End the game now and see the results?')) return;
@@ -770,7 +799,9 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
       el.style.setProperty('--s', (1.4 + Math.random() * 2.4).toFixed(2)); el.style.animationDelay = (0.26 + Math.random() * 0.14).toFixed(2) + 's';
       scene.appendChild(el);
     }
-    scene.classList.add('boom'); hero.classList.add('boom'); boomSound();
+    scene.classList.add('boom'); hero.classList.add('boom');
+    // the fuse is already lit: the hit falls with the first cloud of smoke
+    if (band && band.ok) { band.hit('blast', { at: performance.now() + 10, skip: 0.71, duck: 0 }); band.play('play', { at: performance.now() + 310 + 4 * band.beat }); } else boomSound();
     setTimeout(function () { flash.className = 'on'; }, 480);
     setTimeout(function () { start(); window.scrollTo(0, 0); flash.className = 'out'; busy = false; }, 980);
   }
@@ -984,11 +1015,14 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
     if (st.np && st.phase !== 'play' && st.phase !== 'board-done') { st.np = null; renderNp(); }
     app.innerHTML = st.phase === 'setup' ? setupView() : st.phase === 'play' ? '<div class="wrap" style="max-width:1560px">' + boardView() + '</div>' : st.phase === 'board-done' ? doneView() : endView();
     if (st.phase === 'play') fitCards();
+    sound();
   }
 
   app.addEventListener('click', function (e) {
     var dl = e.target.closest('[data-dfl]'); if (dl) { setDiff(Number(dl.dataset.dfl)); return; }
     var el = e.target.closest('button'); if (!el) return;
+    if (el.dataset.lv || el.dataset.nt || el.dataset.fk || el.dataset.bd || el.dataset.bet || el.dataset.tm) fxHit('tap');
+    else if (el.dataset.add || el.dataset.swap) fxHit('swap');
     if (el.dataset.lv) { st.level = el.dataset.lv; render(); }
     else if (el.dataset.nt) { st.nTeams = Number(el.dataset.nt); render(); }
     else if (el.dataset.fk) { st.fakes = el.dataset.fk === 'auto' ? 'auto' : Number(el.dataset.fk); render(); }

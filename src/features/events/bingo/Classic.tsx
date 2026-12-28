@@ -13,6 +13,8 @@ import { Portrait, ThemeIcon } from './Card';
 import { Winner, joinLink, Players } from './Host';
 import { useLive, useTick } from '../ui';
 import { MusicButton, TrackButton, useDuck } from './music';
+import { soundtrackBanded, soundtrackBeat, soundtrackSpin } from '../soundtracks';
+import { pinCurve } from '@/lib/soundtrack/spin';
 import { sfx, sfxEnabled, setSfx, sfxLand, sfxReveal, sfxTick, sfxWhoosh, unlockAudio } from '../audio';
 import './classic.css';
 import { AppIcon } from '@/components/icons';
@@ -34,7 +36,16 @@ const Xb = ({ k, color }: { k: string; color: string }) => <span className="xb" 
 
 /* The draw: the speed curve of diwali-bingo.html (slow drift -> accelerate -> race -> long deceleration onto the target). */
 const SL = 19;
-interface Spin { target: string; k: number; start: number; t0: number; T1: number; T2: number; T3: number; T4: number; P: number; v0: number; va: number; vmax: number; D1: number; dur: number }
+interface Spin { target: string; k: number; start: number; t0: number; T1: number; T2: number; T3: number; T4: number; P: number; v0: number; va: number; vmax: number; D1: number; dur: number; /** With the band: its own path, whose last ten cards pass on the beat. */ path?: (ms: number) => number }
+/** The draw at the pace of the music: it races while the drums roll, the last ten cards pass on the beat and the chosen one stops on the hit. */
+function planBeat(ids: string[], pool: string[], off: number, m: { t0: number; ms: number; beat: number }): Spin | null {
+  if (!pool.length) return null;
+  const target = pool[(Math.random() * pool.length) | 0]!, n = ids.length, z = { T1: 0, T2: 0, T3: 0, T4: 0, P: 0, v0: 0, va: 0, vmax: 0, D1: 0 };
+  let k = Math.ceil(off + 10 + (m.ms / m.beat - 4) * 5); while (ids[((k % n) + n) % n] !== target) k++;
+  // a card is in the centre from half a card before to half a card after
+  const y = pinCurve(off + 0.5, k + 0.5, m.ms, m.beat, true);
+  return { target, k, start: off, t0: m.t0, ...z, dur: m.ms / 1000, path: (t) => y(t) - 0.5 };
+}
 function planSpin(ids: string[], pool: string[], off: number, vel: number): Spin | null {
   if (!pool.length) return null;
   const target = pool[(Math.random() * pool.length) | 0]!;
@@ -46,6 +57,7 @@ function planSpin(ids: string[], pool: string[], off: number, vel: number): Spin
   return { target, k, start: off, t0: performance.now(), T1, T2, T3, T4, P, v0, va, vmax, D1, dur: T1 + T2 + T3 + T4 };
 }
 function spinPos(s: Spin, t: number): [number, number] {
+  if (s.path) return [s.path(t * 1000) - s.start, (s.path(t * 1000 + 8) - s.path(t * 1000 - 8)) / 0.016];
   const { T1, T2, T3, T4, P, v0, va, vmax, D1 } = s;
   if (t < T1) return [v0 * t + (va - v0) * t ** 3 / (3 * T1 * T1), v0 + (va - v0) * (t / T1) ** 2];
   const D2 = D1 + va * T2 + (vmax - va) * T2 * 0.5;
@@ -135,19 +147,19 @@ export function ClassicLive({ host, pack, music }: { host: BingoHost; pack: BPac
     const sh = shelf.current; if (sh) { sh.classList.remove('focus'); sh.style.filter = ''; sh.style.opacity = ''; }
     setTitle(null);
   };
-  const landed = (id: string, k: number) => {
+  const landed = (id: string, k: number, onBeat = false) => {
     G.mode = 'landed'; G.lastCur = id; setTitle(id);
     const cs = slotEls.current.find((s) => s && s.dataset.k === String(k));
-    cs?.classList.add('hit'); shelf.current?.classList.add('focus'); sfxLand();
+    cs?.classList.add('hit'); shelf.current?.classList.add('focus'); if (!onBeat) sfxLand(); // the wheel of the band brings its own hit
     const cover = cs?.querySelector('.cl-cover') as HTMLElement | null;
-    setTimeout(() => { G.from = cover?.getBoundingClientRect() ?? null; G.fresh = true; G.rvOpen = true; setRv({ id }); }, 750);
+    setTimeout(() => { G.from = cover?.getBoundingClientRect() ?? null; G.fresh = true; G.rvOpen = true; setRv({ id }); }, soundtrackBanded() ? soundtrackBeat() * 1.5 : 750);
   };
   const startSpin = () => {
     if (G.mode !== 'idle' || host.phase !== 'live' || host.winner) return;
     const ids = G.order, pool = host.pool.map((i) => i.id).filter((i) => ids.includes(i));
     if (!pool.length) return;
-    unlockAudio(); const sp = planSpin(ids, pool, G.off, G.vel); if (!sp) return;
-    G.spin = sp; G.mode = 'spin'; sfxWhoosh();
+    unlockAudio(); const m = soundtrackSpin(), sp = m ? planBeat(ids, pool, G.off, m) : planSpin(ids, pool, G.off, G.vel); if (!sp) return;
+    G.spin = sp; G.mode = 'spin'; if (!m) sfxWhoosh();
   };
   const closeReveal = () => {
     G.rvOpen = false; setRv(null);
@@ -168,12 +180,12 @@ export function ClassicLive({ host, pack, music }: { host: BingoHost; pack: BPac
           const sp = G.spin, t = (now - sp.t0) / 1000, [d, v] = spinPos(sp, t);
           G.off = sp.start + d; G.vel = v;
           const ck = Math.round(G.off);
-          if (ck !== G.centerK) { G.centerK = ck; const c = cardAt(ck); if (c) setTitle(c.id); if (v > 0.4) sfxTick(v); }
+          if (ck !== G.centerK) { G.centerK = ck; const c = cardAt(ck); if (c) setTitle(c.id); if (v > 0.4 && !sp.path) sfxTick(v); }
           if (shelf.current) shelf.current.style.filter = v > 5 ? `blur(${Math.min(2.5, (v - 5) * 0.3)}px)` : '';
           if (t >= sp.dur) {
             G.off = sp.k; G.vel = 0; if (shelf.current) shelf.current.style.filter = '';
             const id = sp.target;
-            if (host.callNext(id)) landed(id, sp.k); else { G.mode = 'idle'; G.spin = null; }
+            if (host.callNext(id)) landed(id, sp.k, !!sp.path); else { G.mode = 'idle'; G.spin = null; }
           }
         }
         layout();
@@ -238,7 +250,7 @@ export function ClassicLive({ host, pack, music }: { host: BingoHost; pack: BPac
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useDuck(!!rv || !!host.winner);
+  useDuck(!!rv || (!soundtrackBanded() && !!host.winner));
   const ranking = host.ranking();
   const remain = !cur || host.revealed ? 0 : Math.max(0, Math.ceil((8000 - (Date.now() - host.calledAt)) / 1000));
   const shownTitle = title ? BY.get(title) : null;

@@ -88,14 +88,19 @@
     }
   }
 
+  // With a band (band.js, window.ArcadeMusicBand) this button and this API move the band; the loop below is what plays
+  // when its files cannot be loaded.
+  function band() { var b = window.ArcadeMusicBand; return b && b.ok ? b : null; }
+
   function play() {
+    var b = band(); if (b) { b.on(on, on); b.dip(1, 0.2); b.con.unlock(); return; }
     init(); if (!ctx) return;
     if (ctx.state === 'suspended') ctx.resume();
     if (timer) return;
     nextAt = ctx.currentTime + 0.05;
     timer = setInterval(schedule, 40);
   }
-  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function stop() { var b = band(); if (b) { if (on) b.dip(0, 0.1); else b.on(false, false); return; } if (timer) { clearInterval(timer); timer = null; } }
 
   var btn = document.createElement('button');
   btn.type = 'button';

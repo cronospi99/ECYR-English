@@ -91,4 +91,5 @@ def fanfare():
 fx(-27, .3, 1, 'tap')(lambda: [bell((84,), 1, 80, 0, 13, .1)])
 fx(-18, 1.2, 1, 'sent')(lambda: [bell((76, 83, 88), .125, 94), put(A('air', -9, 0, plate=.2, lo=300), 0, sweep(.4, 600, 4000, 1.6))])
 fx(-19, 1.6, 2, 'discuss')(lambda: [bell((67, 74, 79), .5, 88, 0, 14, 1.4)])
+POCKET += ['cards', 'win', 'lose', 'tap', 'sent']
 if __name__ == '__main__': main('two-truths')

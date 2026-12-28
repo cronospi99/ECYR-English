@@ -29,6 +29,7 @@ export default function RouletteApp() {
     document.body.style.overflow = 'hidden';
     const off = engine.subscribe(redraw);
     engine.componentDidMount();
+    (window as unknown as { __pvr: unknown }).__pvr = engine; // browser tests (e2e/class-music.spec.ts)
     return () => {
       off();
       engine.componentWillUnmount();

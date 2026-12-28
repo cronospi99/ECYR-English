@@ -111,5 +111,30 @@
    1.6954
   ]
  },
- "effects": "sheet.7b971baf.mp3"
+ "effects": "sheet.7b971baf.mp3",
+ "pocket": {
+  "effects": "pocket.8bd4d0d0.mp3",
+  "sheet": {
+   "cards": [
+    0.0,
+    2.1998
+   ],
+   "win": [
+    2.2598,
+    1.6954
+   ],
+   "lose": [
+    4.0151,
+    2.1988
+   ],
+   "tap": [
+    6.2739,
+    0.7999
+   ],
+   "sent": [
+    7.1339,
+    1.6965
+   ]
+  }
+ }
 }

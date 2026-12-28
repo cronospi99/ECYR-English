@@ -1,7 +1,7 @@
 /* Short WebAudio sound effects and an optional loop for the projector, in the style of the Bingo's
    synthesized audio (sitar pluck = Karplus-Strong, bells, tabla). No audio files. */
 import { ctx as sharedCtx } from '@/features/events/audio';
-import { duckSoundtrack, isPlaying as soundtrackOn, setSoundtrackMuted, startSoundtrack, stopSoundtrack, type SoundtrackTheme } from '@/features/events/soundtracks';
+import { duckSoundtrack, soundtrackBanded, soundtrackHit, isPlaying as soundtrackOn, setSoundtrackMuted, startSoundtrack, stopSoundtrack, type SoundtrackTheme } from '@/features/events/soundtracks';
 
 let C: AudioContext | null = null;
 let master: GainNode, sfxBus: GainNode, musicBus: GainNode, verb: ConvolverNode, noiseBuf: AudioBuffer;
@@ -63,21 +63,24 @@ function sitar(t: number, m: number, v: number, dest: AudioNode) {
 }
 function bell(t: number, f: number, v: number, dest: AudioNode) { [1, 2.76, 5.4].forEach((r, i) => tone(t, 'sine', f * r, 0, 1.4 - i * 0.35, v / (i + 1), dest)); }
 
+/** The band of the theme plays it, in its key and on its beat; without a band, the first sound. */
+const band = (name: string) => muted || soundtrackHit(name);
+let oks = 0, joins = 0;
 const run = (fn: (t: number) => void) => { if (muted) return; if (!ac()) return; fn(C!.currentTime + 0.01); };
 export const sfx = {
   /** Right answer: sitar pluck + a bell. */
-  ok() { run((t) => { [69, 73, 76].forEach((m, i) => sitar(t + i * 0.07, m, 0.34, sfxBus)); bell(t + 0.14, 1568, 0.16, sfxBus); }); },
+  ok() { if (!band(`ok${(oks++ % 4) + 1}`)) run((t) => { [69, 73, 76].forEach((m, i) => sitar(t + i * 0.07, m, 0.34, sfxBus)); bell(t + 0.14, 1568, 0.16, sfxBus); }); },
   /** Checkpoint unlocked: rising chimes. */
-  unlock() { run((t) => { [74, 78, 81, 86].forEach((m, i) => bell(t + i * 0.09, mtof(m), 0.14, sfxBus)); noise(t, 0.6, 'highpass', 6500, 0.6, 0.06, 0.5, sfxBus); }); },
+  unlock() { if (!band('unlock')) run((t) => { [74, 78, 81, 86].forEach((m, i) => bell(t + i * 0.09, mtof(m), 0.14, sfxBus)); noise(t, 0.6, 'highpass', 6500, 0.6, 0.06, 0.5, sfxBus); }); },
   /** Diya lit. */
-  diya() { run((t) => { noise(t, 0.4, 'lowpass', 1600, 1, 0.25, 0.25, sfxBus); [81, 86, 90].forEach((m, i) => bell(t + 0.08 + i * 0.07, mtof(m), 0.1, sfxBus)); }); },
+  diya() { if (!band('lit')) run((t) => { noise(t, 0.4, 'lowpass', 1600, 1, 0.25, 0.25, sfxBus); [81, 86, 90].forEach((m, i) => bell(t + 0.08 + i * 0.07, mtof(m), 0.1, sfxBus)); }); },
   /** Soft miss. */
-  bad() { run((t) => { tone(t, 'sine', 330, 210, 0.28, 0.18, sfxBus); tone(t + 0.1, 'sine', 247, 175, 0.3, 0.14, sfxBus); }); },
-  tap() { run((t) => tone(t, 'triangle', 1100, 0, 0.05, 0.08, sfxBus)); },
-  join() { run((t) => { bell(t, mtof(79), 0.12, sfxBus); bell(t + 0.1, mtof(86), 0.1, sfxBus); }); },
-  boom() { run((t) => { noise(t, 0.5, 'lowpass', 900, 1, 0.3, 0.35, sfxBus); noise(t + 0.04, 0.8, 'highpass', 5000, 1, 0.07, 0.6, sfxBus); }); },
+  bad() { if (!band('bad')) run((t) => { tone(t, 'sine', 330, 210, 0.28, 0.18, sfxBus); tone(t + 0.1, 'sine', 247, 175, 0.3, 0.14, sfxBus); }); },
+  tap() { if (!band('tap')) run((t) => tone(t, 'triangle', 1100, 0, 0.05, 0.08, sfxBus)); },
+  join() { if (!band(`join${(joins++ % 3) + 1}`)) run((t) => { bell(t, mtof(79), 0.12, sfxBus); bell(t + 0.1, mtof(86), 0.1, sfxBus); }); },
+  boom() { if (!band('boom')) run((t) => { noise(t, 0.5, 'lowpass', 900, 1, 0.3, 0.35, sfxBus); noise(t + 0.04, 0.8, 'highpass', 5000, 1, 0.07, 0.6, sfxBus); }); },
   /** Celebration fanfare. */
-  win() { run((t) => { [62, 66, 69, 74, 78, 81, 86].forEach((m, i) => sitar(t + i * 0.12, m, 0.32, sfxBus)); [0, 0.36, 0.72].forEach((d) => noise(t + d, 0.25, 'bandpass', 1400, 1.2, 0.3, 0.12, sfxBus)); bell(t + 0.9, 1175, 0.2, sfxBus); }); },
+  win() { if (!band('win')) run((t) => { [62, 66, 69, 74, 78, 81, 86].forEach((m, i) => sitar(t + i * 0.12, m, 0.32, sfxBus)); [0, 0.36, 0.72].forEach((d) => noise(t + d, 0.25, 'bandpass', 1400, 1.2, 0.3, 0.12, sfxBus)); bell(t + 0.9, 1175, 0.2, sfxBus); }); },
 };
 
 /* ------- optional loop for the projector: drone + tabla + a sitar riff (D phrygian dominant) ------- */
@@ -95,10 +98,12 @@ function playStep(s: number, t: number) {
 }
 /** Big reveals / podium: lower the theme soundtrack under the sfx (the Diwali loop keeps its own level). */
 export const duckMusic = (on: boolean) => duckSoundtrack(on);
-/** Start the projector music. Diwali keeps its original loop below; the other packs get their theme soundtrack. */
+/** Start the projector music: the band of the theme. Without its files, Diwali goes back to its original loop below and
+    the other packs to their first soundtrack. */
 export function startMusic(theme?: string) {
   if (muted) return;
-  if (theme && theme !== 'diwali') { if (!ac()) return; startSoundtrack(theme as SoundtrackTheme); return; }
+  const id = (theme ?? 'diwali') as SoundtrackTheme;
+  if (soundtrackBanded() || id !== 'diwali') { if (!ac()) return; startSoundtrack(id); return; }
   if (playing || !ac()) return;
   playing = true; nextT = C!.currentTime + 0.1; step = 0;
   drone = [50, 57, 62].map((m, i) => { const o = C!.createOscillator(), f = C!.createBiquadFilter(), g = C!.createGain(); o.type = 'sawtooth'; o.frequency.value = mtof(m); o.detune.value = i * 3; f.type = 'lowpass'; f.frequency.value = 500; g.gain.value = 0.03; o.connect(f); f.connect(g); g.connect(musicBus); o.start(); return o; });

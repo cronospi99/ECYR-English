@@ -217,4 +217,4 @@ def make(id):
     def lit(): c = P('bells', 14 if id != 'pop' else 98, -3, .2, plate=.45, lo=300); [c.hit(.25 + i * .25, S(q), 1.6, 90) for i, q in enumerate((7, 9, 11))]; a_ = A('fire', -4, 0, plate=.25, lo=150); put(a_, 0, sweep(.55, 250, 2600, .9, 6, .25)); return [a_, c, run((0, 4, 7, 9, 11), .125, .5, .8, -3)]
     fx(-23, .9, 1, 'boom')(lambda: [put(A('boom', 0, 0, plate=.35, room=.3, lo=40), 0, np.r_[boom(120, 45, .5, .12), np.zeros(int(.4 * SR))] + .25 * nz(.9, .22, 2500, 12000, 9)[:int(.5 * SR) + int(.4 * SR)])])
 if __name__ == '__main__':
-    id = sys.argv.pop(1); make(id); main(id)
+    id = sys.argv.pop(1); make(id); POCKET += ['mark', 'bad', 'bingo', 'ok1', 'ok2', 'ok3', 'ok4', 'unlock', 'lit', 'tap', 'win']; main(id)

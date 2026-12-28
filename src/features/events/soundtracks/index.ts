@@ -1,9 +1,12 @@
-/* Procedural soundtracks for the event packs (WebAudio only, no audio files). One shared AudioContext (the events one,
-   `../audio`). Music starts only after a user gesture; switching theme crossfades; the mute flag persists.
+/* Soundtracks for the event packs. Each theme has a band (bands.ts: files, a piece for each moment and effects that fall
+   on its beat). The first soundtracks, played by synthesizers with no files, are still here and take over when the
+   files of a theme cannot be loaded. Music starts only after a user gesture; switching theme crossfades; the mute flag persists.
 
    API:  startSoundtrack(theme) · stopSoundtrack() · duckSoundtrack(on) · isPlaying() · currentSoundtrack()
-         isSoundtrackMuted() / setSoundtrackMuted(m) · renderSoundtrackOffline(theme, seconds) (tests, previews) */
-import { ctx, out } from '../audio';
+         isSoundtrackMuted() / setSoundtrackMuted(m) · dressSoundtrack(theme) (its effects) · soundtrackScene(scene)
+         soundtrackHit(effect) · soundtrackSpin() (the wheel and the hit where it stops) · renderSoundtrackOffline(theme, seconds) (tests, previews) */
+import { ctx, out, setSfxBand, sfxEnabled } from '../audio';
+import { bandOf, type Band, type HitOpts, type Scene } from './bands';
 import { makeKit, makeMaster, type Kit, type ThemeDef } from './engine';
 import { diwali } from './diwali';
 import { royal } from './royal';
@@ -27,6 +30,70 @@ interface Run { theme: SoundtrackTheme; def: ThemeDef; kit: Kit; next: number; s
 let master: GainNode | null = null, masterCtx: AudioContext | null = null;
 let runs: Run[] = []; // the last one is the live theme; earlier ones are fading out
 let ducked = false, wanted: SoundtrackTheme | null = null, gestured = false;
+
+/* ---------------------------------------------------------------- the band on stage */
+let stage: Band | null = null, scene: Scene = 'theme', music = false, dressed = 0;
+/** Effects of the events (../audio) → effects of the band. */
+const HITS: Record<string, string> = { reject: 'bad' };
+const DUCKS: Record<string, number> = { win: 0, bingo: 0.25, unlock: 0.4, lit: 0.4, land: 0.35, ball: 0.55 };
+/** The band of this theme comes on: from now on the effects are in its key. `phone`: a student's phone, only with its own effects. */
+export function dressSoundtrack(theme: SoundtrackTheme, phone = false) {
+  const b = bandOf(theme, phone);
+  if (stage === b && b.close) return b;
+  const was = stage; stage = b;
+  if (!b.close) b.close = b.con.open(!phone);
+  b.con.setMusic(!muted); b.con.dip(ducked ? DUCK : 1, 0.2);
+  void b.con.load().then(([fx]) => { if (!fx) b.ok = false; });
+  if (was && was !== b) { was.con.stop(1.2); const c = was.close; was.close = null; setTimeout(() => c?.(), 1500); }
+  return b;
+}
+/** A page that uses the effects while it is open. Returns what undoes it. */
+export function openBand(theme: SoundtrackTheme, phone = false) {
+  dressed++; dressSoundtrack(theme, phone);
+  return () => { if (--dressed > 0 || music) return; stage?.close?.(); if (stage) stage.close = null; stage = null; };
+}
+const live = () => (stage?.ok ? stage : null);
+/** An effect of the band on the next sixteenth. False if this theme has no band: whoever asks plays its first sound. */
+export function soundtrackHit(name: string, o: HitOpts = {}): boolean {
+  const b = live(); if (!b) return false;
+  const n = HITS[name] ?? name; b.con.hit(n, { grid: 0.25, duck: DUCKS[n], ...o });
+  if (n === 'win' && music) party(b);
+  return true;
+}
+/** After the fanfare, the tune comes back with everybody. */
+function party(b: Band) { scene = 'party'; b.con.play('party', { at: b.con.next(4, 7 * b.beat) }); }
+/** The piece of this moment; it changes on the next bar. */
+export function soundtrackScene(s: Scene) {
+  if (s === scene) return; scene = s;
+  const b = live(); if (b && music) b.con.play(s, { at: b.con.next(4) });
+}
+/** The wheel: it leaves now, its last ten pins fall on the beat and it stops on the hit. The music waits and comes out of
+    the hit. Null without a band. */
+export function soundtrackSpin(): { t0: number; ms: number; beat: number } | null {
+  const b = live(); if (!b) return null;
+  const t0 = performance.now() + 30, ms = b.end * b.beat;
+  if (sfxEnabled()) b.con.hit('spin', { at: t0, duck: 0 });
+  if (music) b.con.play(scene, { at: t0 + ms + 4 * b.beat });
+  return { t0, ms, beat: b.beat };
+}
+/** The theme has its band: the winners dance to it, so the music does not need to step back. */
+export const soundtrackBanded = () => !!live();
+/** What a beat lasts, for animations that answer the music. */
+export const soundtrackBeat = () => live()?.beat ?? 500;
+/** The next beat (performance.now() time). */
+export const soundtrackNext = (grid = 1, wait = 0) => live()?.con.next(grid, wait) ?? performance.now() + wait;
+setSfxBand((kind) => soundtrackHit(kind));
+function playBand(theme: SoundtrackTheme, fresh: boolean) {
+  const b = dressSoundtrack(theme); if (!b.ok) return false;
+  music = true; b.con.setMusic(!muted);
+  if (fresh || !b.con.playing) b.con.play(scene);
+  void b.con.load(scene).then((r) => {
+    if (r.every(Boolean)) { void b.con.load('calm', 'party', 'theme'); return; }
+    b.ok = false; b.con.stop(0); // no files: the first soundtrack
+    if (wanted === theme && !muted && userActive()) begin(theme, 1.5);
+  });
+  return true;
+}
 
 const ahead = (def: ThemeDef) => 60 / def.bpm / 4;
 function pumpRun(r: Run, c: BaseAudioContext, until: number) {
@@ -61,14 +128,15 @@ const DUCK = 0.3;
 
 const userActive = () => gestured || (typeof navigator !== 'undefined' && !!(navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive);
 if (typeof window !== 'undefined') {
-  const onGesture = () => { gestured = true; if (wanted && !isPlaying() && !muted) begin(wanted, 1.5); };
+  const onGesture = () => { gestured = true; if (wanted && !isPlaying() && !muted && !live()) begin(wanted, 1.5); };
   for (const e of ['pointerdown', 'keydown', 'touchend', 'click']) window.addEventListener(e, onGesture, { capture: true, passive: true });
 }
 
 /** Start (or crossfade to) a theme. Returns false when muted, unsupported, or still waiting for a user gesture
  *  (it then starts by itself on the first tap/click/key). Calling it again with the playing theme does nothing. */
 export function startSoundtrack(theme: SoundtrackTheme): boolean {
-  wanted = theme;
+  const same = wanted === theme && music; wanted = theme;
+  if (playBand(theme, !same)) return !muted && !!stage?.con.running;
   if (muted || !userActive()) return false;
   const cur = runs[runs.length - 1];
   if (cur && cur.theme === theme && cur.timer) return true;
@@ -76,19 +144,21 @@ export function startSoundtrack(theme: SoundtrackTheme): boolean {
 }
 export function stopSoundtrack(fade = 0.8) {
   wanted = null;
+  if (music) { music = false; scene = 'theme'; const b = stage; b?.con.stop(fade); if (!dressed && b) { const c = b.close; b.close = null; stage = null; setTimeout(() => c?.(), fade * 1000 + 300); } }
   const cur = runs[runs.length - 1]; if (cur?.timer) retire(cur, fade);
 }
 /** Lower the music (big reveals, podium) and bring it back. Safe to call at any time. */
 export function duckSoundtrack(on: boolean) {
-  ducked = on;
+  ducked = on; stage?.con.dip(on ? DUCK : 1, 0.25);
   if (master && masterCtx) { master.gain.cancelScheduledValues(masterCtx.currentTime); master.gain.setTargetAtTime(on ? DUCK : 1, masterCtx.currentTime, 0.3); }
 }
-export const isPlaying = () => !!runs[runs.length - 1]?.timer;
-export const currentSoundtrack = (): SoundtrackTheme | null => runs[runs.length - 1]?.timer ? runs[runs.length - 1]!.theme : null;
+const bandOn = () => !!live() && music && !muted && stage!.con.running;
+export const isPlaying = () => bandOn() || !!runs[runs.length - 1]?.timer;
+export const currentSoundtrack = (): SoundtrackTheme | null => bandOn() ? stage!.id : runs[runs.length - 1]?.timer ? runs[runs.length - 1]!.theme : null;
 export function setSoundtrackMuted(m: boolean) {
-  muted = m; try { localStorage.setItem(KEY, m ? '1' : '0'); } catch { /* ignore */ }
+  muted = m; stage?.con.setMusic(!m); try { localStorage.setItem(KEY, m ? '1' : '0'); } catch { /* ignore */ }
   if (m) { const cur = runs[runs.length - 1]; if (cur?.timer) retire(cur, 0.4); }
-  else if (wanted && userActive() && !isPlaying()) begin(wanted, 1.2);
+  else if (wanted && userActive() && !isPlaying() && !live()) begin(wanted, 1.2);
 }
 
 /** Render `seconds` of a theme into an AudioBuffer (offline; for tests and previews). */

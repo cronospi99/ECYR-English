@@ -153,7 +153,7 @@ export class TruthsHost {
 
   subscribe(f: () => void) { this.listeners.add(f); return () => { this.listeners.delete(f); }; }
   private bump() { this.dirty = true; this.persist(); this.listeners.forEach((f) => f()); }
-  close() { clearInterval(this.loop); this.offs.forEach((f) => f()); this.relay.close(); }
+  close() { this.endsAt = -1; clearInterval(this.loop); this.offs.forEach((f) => f()); this.relay.close(); }
 
   get list() { return [...this.players.values()].sort((a, b) => a.joinedAt - b.joinedAt); }
   get online() { return this.list.filter((p) => p.online); }
@@ -227,7 +227,7 @@ export class TruthsHost {
     this.idx++;
     if (this.idx >= this.rounds.length) { this.podium(); return; }
     this.phase = 'spin'; this.hold = false; this.discussAt = 0;
-    this.endsAt = Date.now() + SPIN_MS;
+    this.endsAt = Date.now() + SPIN_MS; this.onTime();
     this.players.forEach((p) => { p.delta = 0; });
     this.bump();
     this.sendAllMe();
@@ -236,7 +236,7 @@ export class TruthsHost {
   private startVote() {
     const r = this.cur; if (!r) return;
     this.phase = 'vote';
-    this.endsAt = Date.now() + this.set.voteS * 1000;
+    this.endsAt = Date.now() + this.set.voteS * 1000; this.onTime();
     r.eligible = new Set(this.voters(r).map((p) => p.peer));
     this.bump();
     this.onVote?.();
@@ -310,6 +310,8 @@ export class TruthsHost {
   private sendMe(peer: string, err = '', ack?: number) { const p = this.players.get(peer); if (p) this.relay.send({ k: 'me', me: { ...this.me(p), err, ...(ack !== undefined ? { ack } : {}) } }, peer); }
   private sendAllMe() { for (const p of this.players.values()) if (p.online) this.sendMe(p.peer); }
 
+  /** Look at the clock exactly when it ends, so the screen changes on the hit of the music. */
+  private onTime() { const end = this.endsAt; setTimeout(() => { if (this.endsAt === end) this.tick(); }, end - Date.now() + 2); }
   private tick() {
     const now = Date.now();
     if (this.phase === 'spin' && now >= this.endsAt) this.startVote();
@@ -317,7 +319,7 @@ export class TruthsHost {
       const v = this.voters();
       const all = v.length > 0 && v.every((p) => this.complete(this.cur!, p.peer));
       if (now >= this.endsAt) this.reveal();
-      else if (all && this.endsAt - now > 1500) { this.endsAt = now + 1500; this.bump(); } // everybody voted: a short beat, then the reveal
+      else if (all && this.endsAt - now > 1500) { this.endsAt = now + 1500; this.onTime(); this.bump(); } // everybody voted: a short beat, then the reveal
     } else if (this.phase === 'reveal' && !this.hold && now >= this.endsAt) this.next();
     else if (this.phase === 'write' && this.autoIgnite && now >= this.autoIgnite) this.ignite();
     if (this.phase === 'write') {
