@@ -25,3 +25,14 @@ Ejemplo de uso: `src/components/doodlelab/music/band.ts`, `src/features/youdraw/
 A 120 pulsos por minuto un segundo son dos pulsos y diez segundos cinco compases: por eso los últimos diez
 segundos de cada turno son una pieza que termina justo en cero. La rueda de You Draw pasa sus últimos diez
 pines en 4, 3, 2 y 1 por pulso, los mismos momentos escritos en `y_spin`.
+
+## Juegos de acción y 3D (música tocada en vivo)
+Tres piezas sin archivos de audio, en `src/lib/soundtrack/`:
+
+- `pulse.ts`: el reloj que comparten música y efectos. `snap` (siguiente pulso), `run` (la primera nota ya, las demás
+  a ritmo) y `land` (la música llega a un momento exacto en el primer tiempo de un compás). También afina los efectos.
+- `tracks.ts`: toca un MP3 por compases, para repetirlo o saltar de parte sin que se note (Language y English Defenders).
+- `tunes.ts`: melodías pequeñas para juegos tranquilos (Find Them!, Wear Them!, Where Is It? y Da World).
+
+English Defenders, Da World y Taxi Rush no leen `src/`: `node scripts/build-pulse.mjs` les escribe su copia, y
+`npm run test:game-music` avisa si quedó vieja.

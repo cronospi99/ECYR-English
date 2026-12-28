@@ -8,6 +8,43 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — MÚSICA Y EFECTOS A RITMO: JUEGOS DE ACCIÓN Y 3D
+======================================================================
+
+Sin pasos en Supabase. No cambió ningún texto, pregunta ni regla, y no se
+borró ningún audio. Cada juego conserva sus melodías de siempre; ahora la
+música sigue el momento del juego y los efectos suenan en su mismo tono.
+
+En todos: lo que hace el jugador suena al instante y el resto de sus notas
+cae con el pulso; lo que hace el juego solo (campanas, avisos, premios)
+espera el siguiente pulso; las cuentas regresivas llegan a cero en el primer
+tiempo de un compás, con un segundo por cada dos pulsos; y mientras se lee o
+se escucha, la música baja y se apaga un poco.
+
+  • Class Wars: música de menú, de examen y de podio, y un carácter propio
+    para cada modo. El tres, dos, uno cae en el ritmo y los puestos del podio
+    suben de a uno por pulso.
+  • Impostor (clásico y videojuego): una versión para roles, pistas,
+    discusión, votación, alarma, victoria y derrota.
+  • English Racers: cada pista arranca su canción en el GO y la meta la
+    cierra. Los resultados y el podio traen su propia parte.
+  • English Run: la melodía crece a 8 compases y se acelera con la carrera.
+    La pregunta para revivir tiene su reloj a ritmo.
+  • Language Defenders y English Defenders: las mismas canciones suenan
+    suaves entre oleadas y completas en la batalla, cambiando en compás.
+    El reproductor anterior de English Defenders queda en music-classic.js.
+  • Taxi Rush: la canción empieza en el GO, los últimos diez segundos del
+    turno suben hasta la nota final y los resultados siguen desde ahí.
+  • Da World, Find Them!, Wear Them! y Where Is It? no tenían música. Ahora
+    tienen una melodía original suave y efectos de acierto y error. Se apaga
+    con el botón de nota de la barra (en Da World, con el de sonido), y la
+    página lo recuerda.
+  • La música nueva se toca con código en vivo: no hay archivos que bajar.
+    El reloj común está en src/lib/soundtrack/pulse.ts. Después de tocarlo:
+    node scripts/build-pulse.mjs. Prueba: npm run test:game-music.
+
+
+======================================================================
 DICIEMBRE 2026 — ENGLISH RACERS: SALTO VISUAL
 ======================================================================
 
