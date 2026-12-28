@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { Check, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
-import { sfx } from '../render/audio';
+import { playMusic, setClock, sfx } from '../render/audio';
 import { GameIcon } from './kit';
 import { t } from '../i18n';
 import { EXAM_GOAL } from '../game/day';
@@ -18,7 +18,8 @@ export function ExamOverlay({ q, o, a, until, ms, choice, answered, result, onPi
   result: null | { right: number; total: number; prize: boolean }; onPick?: (i: number) => void;
 }) {
   const [, tick] = useState(0);
-  useEffect(() => { sfx.go(); const i = setInterval(() => tick((n) => n + 1), 200); return () => clearInterval(i); }, []);
+  useEffect(() => { sfx.go(); playMusic('exam'); const i = setInterval(() => tick((n) => n + 1), 200); return () => { clearInterval(i); playMusic('game'); }; }, []);
+  useEffect(() => { if (!result) setClock(until - performance.now(), false, 'exam'); }); // the piece ends with the time
   useEffect(() => { if (result) { if (result.prize) sfx.end(); else sfx.box(); } }, [result]);
   useEffect(() => {
     if (!onPick) return;

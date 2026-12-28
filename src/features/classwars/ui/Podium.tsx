@@ -6,7 +6,7 @@ import { TEACHERS } from '@/features/cards/teachers';
 import { RANK_AT, rankOf } from '@/features/cards/api';
 import { cn } from '@/lib/cn';
 import type { Result } from '../game/host';
-import { sfx } from '../render/audio';
+import { BEAT, playMusic } from '../render/audio';
 import { Btn, GameIcon, ScoreIcon, Toon } from './kit';
 import { ReportButton } from './Report';
 import type { Report } from '../game/learn';
@@ -21,7 +21,7 @@ export function Podium({ game = 'arena', winnerTeam = -1, results, myIdx = -1, s
 }) {
   const conf = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    sfx.end();
+    playMusic('podium'); // each place goes up on its hit
     const c = conf.current;
     if (!c) return;
     const g = c.getContext('2d')!;
@@ -77,7 +77,7 @@ export function Podium({ game = 'arena', winnerTeam = -1, results, myIdx = -1, s
             const place = r.place;
             const col = place === 1 ? '#ffd23f' : place === 2 ? '#cfd8e3' : '#e8a066';
             return (
-              <motion.div key={r.idx} className="flex flex-1 flex-col items-center" initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.25 + (place === 1 ? 0.6 : place === 2 ? 0.3 : 0), type: 'spring', stiffness: 200, damping: 16 }}>
+              <motion.div key={r.idx} className="flex flex-1 flex-col items-center" initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: BEAT * (place === 1 ? 2 : place === 2 ? 1 : 0.5), type: 'spring', stiffness: 200, damping: 16 }}>
                 {place === 1 && <Crown className="mb-1 text-[#ffd23f] drop-shadow" size={34} fill="#ffd23f" />}
                 <div className={cn(place === 1 && 'cw-bob')}><Toon ci={r.char} size={place === 1 ? 110 : 88} live={place === 1} /></div>
                 <div className="mt-1 max-w-full truncate px-1 text-center text-[15px] font-black sm:text-[17px]">{r.name}</div>

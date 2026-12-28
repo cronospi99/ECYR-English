@@ -6,6 +6,7 @@ import { makeVase } from './models.js';
 import { makeBillboard, makeGlowSprite, makeLabelSprite, setLabel, spriteTex } from './sprites.js';
 import { modelsReady, makeBuilding } from './models3d.js';
 import { SFX } from './audio.js';
+import { musicReading, musicScene } from './music.js';
 
 export const ROWS = 5, COLS = 9;
 // Borde norte del suelo = línea de la cerca. El fondo pintado arranca aquí.
@@ -1468,6 +1469,7 @@ export class Game {
       if (c.position.x > 18) c.position.x = -18;
     }
     if (this.titleGroup.visible) this._updateTitle(rawDt);
+    this._soundScene();
     if (this.state === 'playing') {
       const dt = rawDt * this.speed;
       this.time += dt;
@@ -1517,6 +1519,14 @@ export class Game {
       this.spawnTimer = this.baseInterval * (0.7 + Math.random() * 0.5) * (1 - progress * 0.3);
       this.hooks.onWave(this.spawned, this.totalZombies, '🥔 Roll spuds to crush the zombies!');
     }
+  }
+
+  /** The music follows the match: quiet bars while planting, the drop with each wave, the last one for the final crowd. */
+  _soundScene() {
+    const s = this.state, busy = this.waveState === 'spawning' || this.waveState === 'clearing';
+    const mini = this.mode === 'vase' || this.mode === 'bowling';
+    musicReading(s === 'quiz' || s === 'improve' || s === 'paused');
+    musicScene(s === 'idle' ? 'menu' : s === 'won' || s === 'lost' ? 'calm' : mini ? 'battle' : !busy ? 'calm' : !this.endless && this.waveNum >= this.totalWaves ? 'final' : 'battle');
   }
 
   _waveLabel() {

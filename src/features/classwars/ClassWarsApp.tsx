@@ -22,7 +22,7 @@ export default function ClassWarsApp() {
     requestAnimationFrame(() => window.dispatchEvent(new Event('app:ready')));
     const prev = document.title;
     document.title = 'Class Wars · ECYR English';
-    playMusic(0);
+    playMusic('menu');
     const unlock = () => unlockAudio();
     window.addEventListener('pointerdown', unlock, { once: true });
     return () => { document.title = prev; stopMusic(); window.removeEventListener('pointerdown', unlock); };
