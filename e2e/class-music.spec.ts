@@ -109,7 +109,7 @@ test('Two Truths: la esfera estalla en el golpe y la votación termina en cero',
   // sin tarjeta gráfica la esfera en 3D tarda en dibujarse: se mide cuándo cambia el juego y se descuenta un cuadro
   await page.waitForTimeout(Math.max(0, h.at + 8500 - await now(page)));
   const z = await page.evaluate(() => new Promise<{ at: number; frame: number }>((r) => { const set = Storage.prototype.setItem; let last = performance.now(), frame = 0, done = false; const go = () => { const t = performance.now(); frame = Math.max(frame, t - last); last = t; if (!done) requestAnimationFrame(go); }; requestAnimationFrame(go);
-    Storage.prototype.setItem = function (k: string, v: string) { set.call(this, k, v); if (!done && k === 'truths:host' && JSON.parse(v).phase === 'reveal') { done = true; r({ at: performance.now(), frame }); } }; }));
+    Storage.prototype.setItem = function (k: string, v: string) { set.call(this, k, v); if (!done && k === 'truths:host' && JSON.parse(v).phase === 'reveal') { done = true; r({ at: performance.now(), frame: Math.max(frame, performance.now() - last) }); } }; }));
   console.log('truths zero', Math.round(z.at - (h.at + 10_000)), 'longest frame', Math.round(z.frame)); expect(z.at - (h.at + 10_000)).toBeGreaterThan(-60); expect(z.at - (h.at + 10_000)).toBeLessThan(80 + z.frame);
   await waitFor(page, /^reveal/); await moment(page, is('podium')); await waitFor(page, /^podium/); expect(errors).toEqual([]);
 });
