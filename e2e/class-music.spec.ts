@@ -24,6 +24,14 @@ const heard = (f: Frame) => f.evaluate(() => window.__snd.map((x) => ({ ...x }))
 const lastOf = async (f: Frame, re: RegExp) => (await heard(f)).filter((x) => re.test(x.u)).pop();
 /** Espera a que suene (o quede programado) un archivo. */
 const waitFor = async (f: Frame, re: RegExp, after = 0) => { await expect.poll(async () => (await heard(f)).some((x) => re.test(x.u) && x.at > after), { timeout: 25_000 }).toBe(true); return (await heard(f)).filter((x) => re.test(x.u) && x.at > after).pop()!; };
+/** Una sesión de docente de mentira, sin servidor: Bingo y Clue Hunt solo abren para docentes. */
+async function asTeacher(page: Page) {
+  const id = '00000000-0000-4000-8000-000000000001', exp = Math.floor(Date.now() / 1000) + 36_000, b64 = (o: unknown) => Buffer.from(JSON.stringify(o)).toString('base64url');
+  const user = { id, aud: 'authenticated', role: 'authenticated', email: 'docente@example.com', app_metadata: {}, user_metadata: {}, created_at: '2026-01-01T00:00:00Z' };
+  const session = { access_token: `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: id, exp, role: 'authenticated' })}.x`, refresh_token: 'x', token_type: 'bearer', expires_in: 36_000, expires_at: exp, user };
+  await page.route(/supabase\.co\/rest\/v1\/profiles/, (r) => { const row = { id, email: user.email, full_name: 'Docente', role: 'teacher', teacher_id: null, class_code: 'TEST' }; return r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }, body: JSON.stringify(/pgrst\.object/.test(r.request().headers().accept ?? '') ? row : [row]) }); });
+  await page.addInitScript((s) => { for (const k of ['sb-eecqfbxisquimaowhbmg-auth-token']) localStorage.setItem(k, s); }, JSON.stringify(session));
+}
 const now = (f: Frame) => f.evaluate(() => performance.now());
 /** El instante en que se cumple algo en la página, cuadro a cuadro. */
 const moment = (f: Frame, js: string, max = 30_000) => f.evaluate(([src, m]) => new Promise<number>((r) => { const fn = new Function(`return (${src})`) as () => unknown, t0 = performance.now(); const go = () => { if (fn()) r(performance.now()); else if (performance.now() - t0 > (m as number)) r(-1); else requestAnimationFrame(go); }; go(); }), [js, max] as const);
@@ -72,7 +80,7 @@ test('Border Hop: su música suena desde el menú', async ({ page }, info) => {
 });
 
 test('Bingo clásico: la carta elegida para en el golpe de la música', async ({ page }, info) => {
-  only(info); test.setTimeout(120_000); const errors = await guard(page); await ears(page);
+  only(info); test.setTimeout(120_000); const errors = await guard(page); await ears(page); await asTeacher(page);
   await page.addInitScript(() => localStorage.setItem('bingo:host:travel-a1', JSON.stringify({ code: 'TEST', set: {}, phase: 'live', called: [], current: null, calledAt: 0, revealed: false, players: [], winners: [], winQueue: [], winner: null, lastCallAt: 0 })));
   await page.goto('/bingo/travel-a1/classic'); await page.waitForTimeout(2500);
   test.skip(await page.getByText('The live server is not configured').count() > 0, 'sin servidor en vivo');
@@ -122,7 +130,7 @@ test('Too Good to Be True: el turno termina con la música', async ({ page }, in
 test('Fast Match: GO cae en el golpe y los últimos diez segundos terminan en cero', async ({ page }, info) => {
   only(info); test.setTimeout(130_000); const errors = await frame(page, '/modules/fast-match/index.html');
   await waitFor(page, /^theme/); await page.locator('#startBtn').click();
-  const p = await waitFor(page, /^play1/), go = await moment(page, "document.querySelectorAll('#opts button').length === 4");
+  const [p, go] = await Promise.all([waitFor(page, /^play1/), moment(page, "document.querySelectorAll('#opts button').length === 4")]);
   console.log('fast go', Math.round(go - p.at)); expect(Math.abs(go - p.at)).toBeLessThan(120);
   const h = await waitFor(page, /^hurry/), t0 = await now(page); expect(h.at - p.at).toBeGreaterThan(49_000); expect(h.at - p.at).toBeLessThan(51_000);
   await page.waitForTimeout(Math.max(0, h.at - t0));
@@ -137,9 +145,10 @@ for (const [slug, cue, play] of [['word-rain', /^rain1/, async (p: Page) => { aw
     await waitFor(page, /^theme/); await page.locator('#startBtn').click(); const p = await waitFor(page, cue);
     await page.waitForTimeout(2600); const n = (await heard(page)).length; await play(page); await page.waitForTimeout(500);
     const fx = (await heard(page)).slice(n).filter((x) => /^sheet/.test(x.u)); expect(fx.length).toBeGreaterThan(0);
-    // cada efecto cae en una semicorchea de la música (125 ms), con la tolerancia de lo que responde al toque
-    const err = fx.map((x) => { const r = (((x.at - p.at) % 125) + 125) % 125; return Math.min(r, 125 - r); }); console.log(slug, info.project.name, 'fx ms off the beat', err.map((e) => Math.round(e)).join(' '));
-    err.forEach((e) => expect(e).toBeLessThan(50));
+    // cada efecto cae en una semicorchea de la música (125 ms). Un toque que llega hasta 45 ms después de ella suena
+    // enseguida (más lo que tarda la tarjeta de sonido); nunca suena antes
+    const late = fx.map((x) => ((x.at - p.at + 10) % 125 + 125) % 125 - 10); console.log(slug, info.project.name, 'fx ms after the beat', late.map((e) => Math.round(e)).join(' '));
+    late.forEach((e) => expect(e).toBeLessThan(75));
     await page.locator('#muteBtn').click(); await page.waitForTimeout(200); await page.locator('#muteBtn').click(); expect(errors).toEqual([]);
   });
 }
