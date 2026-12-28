@@ -16,7 +16,7 @@ import { makeOcean, oceanGeometry, type Ocean } from './ocean';
 import { Life } from './life';
 import { BUS, CHUNK, CURVE, LANE, MAT, POWER_COLORS, RAMP_L, cloud, coinGeo, curveShader, curved, gateMesh, paintBoard, powerToken, skyDome, softDot, type GateMesh, type PowerKind } from './gfx';
 import { THEMES, TILE, type Parts, type Theme, type ThemeId } from './themes';
-import { say, setMusicIntensity, sfx, startMusic, stopMusic } from './audio';
+import { holdMusic, say, setMusicIntensity, setReading, sfx, startMusic, stopMusic } from './audio';
 import { makeQuestion, type RunLevel, type RunQ } from './questions';
 
 export type RunState = 'loading' | 'menu' | 'intro' | 'run' | 'paused' | 'dead' | 'revive' | 'over';
@@ -421,8 +421,8 @@ export class RunGame {
     else { this.vy = Math.min(this.vy, -28); this.pendingSlide = true; }
   }
   togglePause() {
-    if (this.state === 'run') { this.prevState = 'run'; this.state = 'paused'; stopMusic(); this.emit(true); }
-    else if (this.state === 'paused') { this.state = this.prevState; this.last = performance.now(); startMusic(); this.emit(true); }
+    if (this.state === 'run') { this.prevState = 'run'; this.state = 'paused'; holdMusic(true); this.emit(true); }
+    else if (this.state === 'paused') { this.state = this.prevState; this.last = performance.now(); holdMusic(false); this.emit(true); }
   }
 
   /* ------------------------------------------------------------ flow */
@@ -498,6 +498,7 @@ export class RunGame {
     this.totalCoins += this.coinCount;
     store.set('run:coins', this.totalCoins);
     this.player?.play(this.newBest ? 'cheer' : 'idle', 0.3);
+    startMusic('over');
     this.emit(true);
   }
 
@@ -795,6 +796,7 @@ export class RunGame {
           this.reviveQ = makeQuestion(this.level, this.recentQ);
           this.revive = { q: this.reviveQ.q, opts: shuffle([this.reviveQ.a, ...this.reviveQ.w]), endsAt: Date.now() + 10_000 };
           this.state = 'revive';
+          startMusic('ask', 10); // it ends with the ten seconds
           this.emit(true);
         } else this.finish();
       }
@@ -1087,6 +1089,7 @@ export class RunGame {
     void force;
     const now = this.clock;
     const g = this.gates.find((x) => !x.passed && x.z - this.pz < 150);
+    setReading(this.state === 'run' && !!g && g.z - this.pz > 20);
     this.onHud({
       state: this.state, score: Math.floor(this.score), coins: this.coinCount, speed: this.speed, mult: this.mult * (this.active.double ? 2 : 1), dist: Math.floor(this.pz - this.startZ),
       powers: (Object.keys(this.active) as PowerKind[]).map((k) => ({ kind: k, left: Math.max(0, (this.active[k] ?? 0) - now), total: POWER_S[k] })),

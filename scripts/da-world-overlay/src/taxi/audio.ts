@@ -13,9 +13,14 @@
  *   music ─ under effects ─ under a voice ─┼─ limiter ─ out
  *   voices ─ rumble filter ─┘
  *
+ * Since December 28 2026 music and effects share a clock (tune/pulse.ts) and a key (D minor): what the player does
+ * sounds at once and the rest of its notes fall on the beat, in the chord of that moment; what the game does by
+ * itself waits for the beat; GO! and the end of the clock fall on the first beat of a bar.
+ *
  * The dice are its own: the game's Math.random is never touched from here.
  */
-import { Soundtrack, STEP } from './music';
+import { BPM, Soundtrack } from './music';
+import { Curtain, Pulse, rung, tune } from '../tune/pulse';
 import { STEP as LOUD_STEP, type Clip } from './voicebank';
 
 export type Sfx =
@@ -97,8 +102,14 @@ export class TaxiAudio {
   private noise!: AudioBuffer;
   private beds: Beds | null = null;
   private timer = 0;
-  private step = 0;
-  private next = 0;
+  /** The clock music and effects share. */
+  private readonly pulse = new Pulse(BPM);
+  private curtain: Curtain | null = null;
+  private reading = false;
+  /** Whose moment the music is heading for: GO!, the end of the shift, the end of this fare. */
+  private aim: '' | 'go' | 'shift' | 'fare' = '';
+  private ticked = -1;
+  private endedAt = -9;
   private track: Soundtrack | null = null;
   private lastCrash = -9;
   private paused = false;
@@ -163,7 +174,7 @@ export class TaxiAudio {
     this.out.connect(lim); lim.connect(trim); trim.connect(ac.destination);
     this.music = ac.createGain(); this.duckG = ac.createGain(); this.musicTalk = ac.createGain();
     this.music.connect(this.duckG); this.duckG.connect(this.musicTalk); this.musicTalk.connect(this.out);
-    this.track = new Soundtrack(ac, this.music);
+    this.curtain = new Curtain(ac, this.music); this.track = new Soundtrack(ac, this.curtain.in);
     this.sfx = ac.createGain(); this.sfxTalk = ac.createGain();
     this.sfx.connect(this.sfxTalk); this.sfxTalk.connect(this.out);
     this.voice = ac.createGain();
@@ -178,14 +189,18 @@ export class TaxiAudio {
     return ac;
   }
 
-  start(): void {
+  /** `counting`: a 3-2-1 comes first. */
+  start(counting = false): void {
     const ac = this.ctx(); if (!ac) return;
     if (!this.beds) this.beds = this.makeBeds(ac);
-    if (!this.timer) { this.step = 0; this.next = ac.currentTime + 0.1; this.timer = window.setInterval(() => this.pump(), 25); }
+    this.aim = ''; this.ticked = -1; this.setReading(false);
+    if (this.timer) window.clearInterval(this.timer);
+    this.pulse.start(ac.currentTime + 0.1); this.track?.play(counting ? 'count' : 'drive', 0); if (counting) this.aim = 'go';
+    this.timer = window.setInterval(() => this.pump(), 25);
   }
 
   stop(): void {
-    window.clearInterval(this.timer); this.timer = 0;
+    window.clearInterval(this.timer); this.timer = 0; this.pulse.stop(); this.aim = '';
     this.hushVoice(0.1);
     if (this.beds && this.ac) { this.beds.stop(); this.beds = null; }
   }
@@ -238,10 +253,10 @@ export class TaxiAudio {
     this.sfxTalk.gain.setTargetAtTime(on ? LEVELS.effectsTalk : 1, t, on ? 0.05 : 0.25);
   }
 
-  /** The music under an effect. */
-  private duck(secs: number): void {
+  /** The music under an effect (one in the key of the song needs less room than a crash). */
+  private duck(secs: number, to: number = LEVELS.musicHit): void {
     const g = this.duckG.gain, t = this.ac!.currentTime;
-    g.cancelScheduledValues(t); g.setTargetAtTime(LEVELS.musicHit, t, 0.02); g.setTargetAtTime(1, t + secs, 0.2);
+    g.cancelScheduledValues(t); g.setTargetAtTime(to, t, 0.02); g.setTargetAtTime(1, t + secs, 0.2);
   }
 
   /* -------------------------------------------------------- the voice -- */
@@ -384,8 +399,22 @@ export class TaxiAudio {
     src.connect(f); f.connect(g); this.place(g, pan, this.sfx); src.start(t, this.dice() * 1.2); src.stop(t + dur + 0.02);
   }
 
+  /** The notes (pitch classes) that go with the music now, or in `delay` seconds. */
+  private chord(delay = 0): number[] {
+    const n = this.pulse.on ? Math.floor(this.pulse.step(this.ac!.currentTime + delay) + 0.02) : 0;
+    return this.track?.notes(n, this.aim === 'shift' && this.pulse.goal ? this.pulse.goalN - n : 999) ?? [2, 5, 9];
+  }
+  /** How long from now to each note of an answer: the first at once, the rest on the beat. */
+  private run(count: number, grid = 1): number[] { const t = this.ac!.currentTime; return this.pulse.run(t, count, grid).map((x) => x - t); }
+  /** How long until the next beat (4), half (2) or sixteenth (1). */
+  private wait(grid: number): number { const t = this.ac!.currentTime; return this.pulse.snap(t, grid) - t; }
+  /** Notes up the chord of the moment, from MIDI note `from`. */
+  private climb(count: number, from: number, dur: number, type: OscillatorType, vol: number, grid = 1): void {
+    this.run(count, grid).forEach((d, i) => this.tone(rung(i, from, this.chord(d)), i === count - 1 ? dur * 2.2 : dur, type, vol, d));
+  }
+
   private blowOff(): void { if (this.mix.effects > 0) this.hit(0.16, 0.26, 'highpass', 5200, 0, 2400); }
-  private farHorn(): void { const f = 330 + this.dice() * 160, p = this.dice() * 1.6 - 0.8, d = 0.18 + this.dice() * 0.4; this.hold(f, d, 'sawtooth', 0.012, 700, 0, 0, p); this.hold(f * 1.26, d, 'sawtooth', 0.01, 700, 0, 0, p); }
+  private farHorn(): void { const f = tune(330 + this.dice() * 160, this.chord()), p = this.dice() * 1.6 - 0.8, d = 0.18 + this.dice() * 0.4; this.hold(f, d, 'sawtooth', 0.012, 700, 0, 0, p); this.hold(tune(f * 1.26, this.chord()), d, 'sawtooth', 0.01, 700, 0, 0, p); }
 
   /** `level`: how hard (0..1.5) or which step; `side`: +1 the cab's left, -1 its right. */
   play(kind: Sfx, level = 0, side = 0): void {
@@ -414,40 +443,99 @@ export class TaxiAudio {
       case 'swish': {
         // a car goes by: the air first, then it, from in front to behind
         this.hit(0.42, 0.42, 'bandpass', 2300, 0, 420, 1.1, pan * 0.8, 0.09); this.hold(150, 0.32, 'sawtooth', 0.06, 620, 0.02, 96, pan * 0.9);
-        if (level > 0) { this.hold(466, 0.42, 'square', 0.035, 1900, 0.1, 408, pan); this.hold(587, 0.42, 'square', 0.03, 1900, 0.1, 514, pan); }
+        if (level > 0) { const a = tune(466, this.chord()), b = tune(a * 1.26, this.chord()); this.hold(a, 0.42, 'square', 0.035, 1900, 0.1, a * 0.875, pan); this.hold(b, 0.42, 'square', 0.03, 1900, 0.1, b * 0.875, pan); }
         break;
       }
-      case 'turbo': this.hit(0.26, 0.5, 'bandpass', 600, 0, 3400, 0.9, 0, 0.1); this.tone(170, 0.45, 'sawtooth', 0.07, 0, 520); break;
-      case 'dash': this.tone(180, 0.32, 'sawtooth', 0.12, 0, 900); this.hit(0.28, 0.32, 'bandpass', 1300, 0, 2600); this.duck(0.2); break;
-      case 'kick': this.tone(300, 0.18, 'square', 0.06, 0, 1200); break;
-      case 'launch': this.tone(220, 0.45, 'triangle', 0.14, 0, 660); this.hit(0.24, 0.42, 'highpass', 2500); break;
-      case 'horn': this.hold(415, 0.36, 'sawtooth', 0.12, 2400); this.hold(523, 0.36, 'sawtooth', 0.1, 2400); break;
+      case 'turbo': this.hit(0.26, 0.5, 'bandpass', 600, 0, 3400, 0.9, 0, 0.1); this.tone(tune(170, this.chord()), 0.45, 'sawtooth', 0.07, 0, tune(520, this.chord())); break;
+      case 'dash': this.tone(tune(180, this.chord()), 0.32, 'sawtooth', 0.12, 0, tune(900, this.chord())); this.hit(0.28, 0.32, 'bandpass', 1300, 0, 2600); this.duck(0.2, 0.55); break;
+      case 'kick': this.tone(tune(300, this.chord()), 0.18, 'square', 0.06, 0, tune(1200, this.chord())); break;
+      case 'launch': this.tone(tune(220, this.chord()), 0.45, 'triangle', 0.14, 0, tune(660, this.chord())); this.hit(0.24, 0.42, 'highpass', 2500); break;
+      case 'horn': { const a = tune(415, this.chord()); this.hold(a, 0.36, 'sawtooth', 0.12, 2400); this.hold(tune(a * 1.26, this.chord()), 0.36, 'sawtooth', 0.1, 2400); break; }
       case 'doorOpen': this.hit(0.22, 0.03, 'highpass', 2600); this.tone(190, 0.06, 'triangle', 0.16, 0.012, 130); break;
       case 'doorShut': this.tone(128, 0.15, 'sine', 0.5, 0, 58); this.hit(0.34, 0.07, 'lowpass', 950); this.hit(0.12, 0.025, 'highpass', 2200, 0.028); break;
-      case 'coin': this.tone(1976, 0.09, 'triangle', 0.14); this.tone(2637, 0.42, 'triangle', 0.14, 0.07); this.tone(5274, 0.16, 'sine', 0.03, 0.07); break;
-      case 'cash': this.tone(1568, 0.08, 'square', 0.1); this.tone(2093, 0.3, 'square', 0.1, 0.08); this.hit(0.18, 0.15, 'highpass', 5000); this.tone(2794, 0.7, 'sine', 0.06, 0.1); this.duck(0.5); break;
-      // time runs out: tick, tock, and louder over the last three
-      case 'tick': { const odd = Math.round(level) % 2 === 1, k = level <= 3 ? 1.5 : 1; this.tone(odd ? 1650 : 1240, 0.045, 'triangle', 0.13 * k); this.hit(0.05 * k, 0.018, 'highpass', 4200); break; }
-      case 'pickup': [523, 659, 784, 1047].forEach((f, i) => this.tone(f, 0.12, 'square', 0.09, i * 0.07)); this.duck(0.5); break;
-      case 'right': [660, 880, 1320].forEach((f, i) => this.tone(f, 0.14, 'triangle', 0.16, i * 0.08)); this.duck(0.6); break;
-      case 'wrong': this.tone(220, 0.2, 'sawtooth', 0.12); this.tone(165, 0.35, 'sawtooth', 0.12, 0.16); this.duck(0.6); break;
-      case 'red': this.tone(880, 0.1, 'square', 0.09); this.tone(880, 0.1, 'square', 0.09, 0.18); break;
-      case 'go': [392, 523, 659, 784].forEach((f, i) => this.tone(f, 0.18, 'square', 0.11, i * 0.12)); this.duck(0.8); break;
-      case 'combo': { const f = 660 * Math.pow(2, Math.min(12, level) / 12); this.tone(f, 0.08, 'square', 0.07); this.tone(f * 1.5, 0.12, 'square', 0.055, 0.06); break; }
-      case 'star': [784, 988, 1175, 1568].forEach((f, i) => this.tone(f, 0.22, 'triangle', 0.14, i * 0.1)); this.duck(1); break;
+      case 'coin': { const [, d] = this.run(2); this.tone(rung(0, 93, this.chord()), 0.09, 'triangle', 0.14); const f = rung(1, 95, this.chord(d)); this.tone(f, 0.42, 'triangle', 0.14, d); this.tone(f * 2, 0.16, 'sine', 0.03, d); break; }
+      case 'cash': {
+        const [, a, b] = this.run(3);
+        this.tone(rung(0, 89, this.chord()), 0.08, 'square', 0.1); this.tone(rung(1, 91, this.chord(a)), 0.3, 'square', 0.1, a);
+        this.hit(0.18, 0.15, 'highpass', 5000); this.tone(rung(2, 96, this.chord(b)), 0.7, 'sine', 0.06, b); this.duck(0.4, 0.55); break;
+      }
+      // time runs out: tick, tock, and louder over the last three (the root and the fifth of the song)
+      case 'tick': this.tick(level, 0); break;
+      case 'pickup': this.climb(4, 72, 0.12, 'square', 0.09); this.duck(0.5, 0.55); break;
+      case 'right': this.climb(3, 76, 0.14, 'triangle', 0.17); this.duck(0.5, 0.55); break;
+      case 'wrong': { const [, d] = this.run(2, 2); this.tone(tune(233, this.chord()), 0.2, 'sawtooth', 0.12); this.tone(tune(155, this.chord(d)), 0.35, 'sawtooth', 0.12, d); this.duck(0.5, 0.45); break; }
+      case 'red': { const [, d] = this.run(2, 2); for (const x of [0, d]) this.tone(880, 0.1, 'square', 0.09, x); break; }
+      case 'go': this.go(0); break;
+      case 'combo': { const [, d] = this.run(2); this.tone(rung(Math.min(9, level), 74, this.chord()), 0.08, 'square', 0.07); this.tone(rung(Math.min(9, level) + 1, 74, this.chord(d)), 0.12, 'square', 0.055, d); break; }
+      // a prize waits for the beat and goes up in halves
+      case 'star': { const w = this.wait(2); [0, 1, 2, 3].forEach((i) => this.tone(rung(i, 79, [2, 5, 9]), i === 3 ? 0.7 : 0.22, 'triangle', 0.14, w + i * this.pulse.d * 2)); this.duck(1, 0.6); break; }
       // the tram's bell: two bright strikes with a long, ringing tail
-      case 'bell': [0, 0.22].forEach((d) => { this.tone(1318, 0.9, 'sine', 0.1, d); this.tone(2637, 0.5, 'sine', 0.04, d); this.tone(3520, 0.25, 'triangle', 0.02, d); }); break;
-      case 'count': this.tone(level ? 1046 : 523, level ? 0.4 : 0.14, 'square', 0.12); break;
+      case 'bell': { const w = this.wait(1), f = tune(1318, [2, 9]); [0, this.pulse.d * 2].forEach((d) => { this.tone(f, 0.9, 'sine', 0.1, w + d); this.tone(f * 2, 0.5, 'sine', 0.04, w + d); this.tone(f * 2.67, 0.25, 'triangle', 0.02, w + d); }); break; }
+      case 'count': this.tone(level ? 1175 : 587, level ? 0.4 : 0.14, 'square', 0.12); break;
     }
   }
 
   /* -------------------------------------------------------- the music -- */
 
+  private tick(sec: number, delay: number): void {
+    const odd = Math.round(sec) % 2 === 1, k = sec <= 3 ? 1.5 : 1;
+    this.tone(odd ? 1760 : 1175, 0.045, 'triangle', 0.13 * k, delay); this.hit(0.05 * k, 0.018, 'highpass', 4200, delay);
+  }
+  /** GO!: the whole chord of the song, on its first beat. */
+  private go(delay: number): void {
+    [62, 69, 74, 77].forEach((m, i) => this.tone(440 * Math.pow(2, (m - 69) / 12), 0.5, 'square', i ? 0.075 : 0.09, delay));
+    this.tone(1175, 0.32, 'square', 0.06, delay + this.pulse.d * 2); this.tone(1760, 0.5, 'square', 0.05, delay + this.pulse.d * 4);
+  }
+
+  /** While a card is up the music goes behind a curtain, so that it can be read. */
+  setReading(on: boolean): void { if (on === this.reading || !this.curtain) return; this.reading = on; this.curtain.close(on, 0.5, 1000); }
+
+  /**
+   * Once a frame, seconds left of each clock that is running (0: none): the 3-2-1 (-1: held by a card), the shift, this fare.
+   * The music bends a hair to be on the first beat of a bar when the nearest one ends, and the seconds are told on the beat.
+   */
+  clocks(go: number, shift: number, fare: number): void {
+    const ac = this.ac, tr = this.track; if (!ac || !tr || !this.timer || !this.running) return;
+    const t = ac.currentTime, p = this.pulse;
+    if (go < 0) { p.free(); return; } // (a card over the 3-2-1)
+    if (tr.part === 'lost' && shift > 0.4) tr.play('drive', p.n); // (a delivery on the last tenth: the clock goes on)
+    if (go > 0) {
+      if (tr.part !== 'count' && go > 0.5 && this.aim === '') { tr.play('count', p.n); this.aim = 'go'; }
+      if (this.aim === 'go') p.land(t + go, { secs: 3, bpm: 120 });
+    } else if (this.aim === 'go') { if (tr.part === 'count') tr.play('drive', p.n); this.aim = ''; this.ticked = -1; } // (the clock jumped: do not wait for a GO! that has passed)
+    else if (tr.part === 'drive') {
+      const aim = shift > 0 && shift < 30 ? 'shift' : fare > 0 && fare < 25 ? 'fare' : '';
+      if (aim !== this.aim) { this.aim = aim; this.ticked = -1; if (!aim) p.free(); }
+      if (aim === 'shift') p.land(t + shift, { secs: 10, bpm: 120 }); else if (aim === 'fare') p.land(t + fare, { secs: 5, bpm: 120 });
+    }
+    // the seconds, told a moment ahead to the sound card: they do not depend on when the frame falls
+    const left = go > 0 ? go : this.aim === 'shift' ? shift : this.aim === 'fare' ? fare : 0, from = this.aim === 'shift' ? 10 : this.aim === 'fare' ? 5 : 3;
+    const s = Math.ceil(left) - 1;
+    if (left > 0 && s <= from && left - s < 0.11 && s !== this.ticked && !this.muted && this.aim) {
+      this.ticked = s; const wait = p.goal ? Math.max(0, p.goal - s - t) : left - s;
+      if (this.aim === 'go') { if (s > 0) this.tone(587, 0.14, 'square', 0.12, wait); else { this.go(wait); this.duck(0.3, 0.7); } } else if (s > 0) this.tick(s, wait);
+    }
+  }
+
+  /** The shift is over: a chord on the next beat (or on the one that was coming, at the end of the clock) and the music of the results. */
+  over(won: boolean): void {
+    const tr = this.track; if (!tr || !this.ac || !this.timer) return;
+    const p = this.pulse; this.aim = ''; this.setReading(false);
+    if (tr.part === 'lost' && this.ac.currentTime - this.endedAt < 0.8) { if (won) tr.part = 'won'; return; } // (that chord has just sounded)
+    p.free(); tr.play(won ? 'won' : 'lost', Math.ceil(p.n / 4) * 4);
+  }
+
   private pump(): void {
-    const ac = this.ac; if (!ac || !this.running) return;
+    const ac = this.ac, p = this.pulse, tr = this.track; if (!ac || !tr || !this.running || !p.on) return;
     // back from a hidden tab or a stall: skip the missed beats instead of playing them all at once
-    if (this.next < ac.currentTime - 0.05) this.next = ac.currentTime + 0.05;
-    while (this.next < ac.currentTime + 0.2) { if (this.mix.music > 0 && !this.muted) this.track?.step(this.step, this.next); this.next += STEP; this.step++; }
+    if (p.t < ac.currentTime - 0.05) p.skip(ac.currentTime + 0.05);
+    while (p.t < ac.currentTime + 0.2) {
+      const goal = p.goalN, { n, t, d } = p.take(), left = goal >= 0 ? goal - n : 999;
+      if (tr.part === 'count' && left <= 0) tr.play('drive', n);
+      // time up: the results card is about to say how it went, on the chord that this beat was asking for
+      else if (this.aim === 'shift' && left === 0) { tr.play('lost', n); this.endedAt = t; this.aim = ''; }
+      if (this.mix.music > 0 && !this.muted) tr.step(n, t, d, left, this.aim === 'shift');
+    }
   }
 }
 

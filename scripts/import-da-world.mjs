@@ -775,6 +775,15 @@ patch('src/ui/dialog.ts', 'report the first attempt at every question',
     if (quest.attempts === 1) ecyrAnswer(option === quest.correct && !quest.hintUsed, quest.tag, quest.kind);
 `);
 
+// ------------------------------------------ the music (src/tune, in the overlay)
+patch('src/ui/dialog.ts', 'import the tune', 'import { closeButton, el } from "./dom";\n', 'import { closeButton, el } from "./dom";\nimport { tune } from "../tune/box";\n');
+patch('src/ui/dialog.ts', 'every answer sounds, in the key of the tune', '    quest.attempts = (quest.attempts ?? 0) + 1;\n',
+  '    quest.attempts = (quest.attempts ?? 0) + 1;\n    tune.fx(option === quest.correct ? "right" : "wrong", 1);\n');
+patch('src/learn/speech.ts', 'the tune steps back while a voice speaks', '    window.speechSynthesis.speak(utterance);\n',
+  '    utterance.onstart = () => tuneSpeaking(true);\n    utterance.onend = utterance.onerror = () => tuneSpeaking(false);\n    window.speechSynthesis.speak(utterance);\n');
+patch('src/learn/speech.ts', '🔇 silences the tune too', '    if (this.muted) this.stop();\n', '    if (this.muted) this.stop();\n    tuneMute(this.muted);\n');
+patch('src/learn/speech.ts', 'import the tune', 'const PREFERRED = ', 'import { tuneMute, tuneSpeaking } from "../tune/box";\n\nconst PREFERRED = ');
+
 // ------------------------------------------------------- confirm: labels
 patch('src/ui/confirm.ts', 'cancel label can be named',
   '  ask(title: string, body: string, confirmLabel: string, onYes: () => void): void {\n',

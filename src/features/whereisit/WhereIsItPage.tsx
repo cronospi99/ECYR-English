@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowDown, ArrowUp, Check, ChevronRight, RotateCcw } from 'lucide-react';
 import { useCountPlay } from '@/features/games/useCountPlay';
 import { enterFullscreen } from '@/components/game/GameStage';
-import { EndCard, GameShell, ResultNote, SayCard, ToyButton, TopBar, starsFor } from '@/components/game/toy';
+import { EndCard, GameShell, ResultNote, SayCard, ToyButton, TopBar, starsFor, toyFx, useTune, useTuneScene } from '@/components/game/toy';
 import { AppIcon } from '@/components/icons';
 import { cn } from '@/lib/cn';
 import { t, useGameLang } from '@/lib/gameLang';
@@ -72,6 +72,8 @@ export default function WhereIsItPage() {
 function Game() {
   useCountPlay('where-is-it', 'Where Is It?');
   const [phase, setPhase] = useState<'menu' | 'play' | 'end'>('menu');
+  useTune('house');
+  useTuneScene(phase === 'play' ? 'think' : phase);
   const [level, setLevel] = useState<string>('A1');
   const [mode, setMode] = useState<Mode>('follow');
   const [round, setRound] = useState<RoundState | null>(null);
@@ -108,7 +110,7 @@ function Game() {
   const start = (r = room, from?: DOMRect) => {
     game.current++;
     stopSpeaking();
-    enterFullscreen();
+    enterFullscreen(); toyFx('go');
     setSeen(false); setLoad(0); setBroken(null); setRoom(r); setPhase('play');
     setOpening((o) => ({ id: (o?.id ?? 0) + 1, from }));
     // the browser's "back" returns to the menu instead of leaving the game
@@ -120,7 +122,7 @@ function Game() {
   const finish = (r: RoundState) => {
     const p = { ...progress, [level]: { ...progress[level], [room]: Math.max(progress[level]?.[room] ?? 0, r.correct) } };
     if (inPeople) { setProgressPeople(p); saveProgress(p, PEOPLE_KEY); } else { setProgress(p); saveProgress(p); }
-    setPhase('end');
+    setPhase('end'); toyFx('win', starsFor(r.correct, r.items.length));
   };
   const next = () => { if (!round || round.done) return; stopSpeaking(); const n = nextItem(round); if (n.done) finish(n); setRound(n); };
   const pickLevel = (l: string) => { setLevel(l); if (!urlRoom) setRoom(nextRoom(l)); };
@@ -162,7 +164,7 @@ function Game() {
   const roomNo = (id: string) => rooms.indexOf(id) + 1;
   const after = rooms[(rooms.indexOf(room) + 1) % rooms.length]!;
   const title = `${t('Round', 'Ronda')} ${roomNo(room)} · ${roomName(room)}`;
-  const shared = { title, onQuit: quit, hush: !!opening, onSeen, onResult: (ok: boolean) => setRound((r) => (r ? recordResult(r, ok) : r)), onNext: next };
+  const shared = { title, onQuit: quit, hush: !!opening, onSeen, onResult: (ok: boolean) => { toyFx(ok ? 'right' : 'wrong', (round?.streak ?? 0) + 1); setRound((r) => (r ? recordResult(r, ok) : r)); }, onNext: next };
 
   return (
     <GameShell theme="home" title="Where Is It?" playing={phase !== 'menu'} bare={phase === 'play' && !entering && !broken}>
@@ -287,6 +289,7 @@ function Follow({ round, title, settled, onSettle, onResult, onNext, onQuit, onF
       return;
     }
     const { inside, s, hint } = landing({ ...drag, px: e.clientX, py: e.clientY });
+    toyFx(inside ? 'drop' : 'step');
     if (!inside) { setPlaced((p) => { const n = { ...p }; delete n[id]; return n; }); return; }
     setPlaced((p) => ({ ...p, [id]: { x: s.x, y: s.y, layer: p[id]?.layer ?? 'auto', hint } }));
   };

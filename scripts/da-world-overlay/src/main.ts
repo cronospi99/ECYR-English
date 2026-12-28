@@ -73,6 +73,7 @@ import { Dialog } from "./ui/dialog";
 import { Speech } from "./learn/speech";
 import { createEnvironment } from "./world/environment";
 import { useSaveSlot } from "./game/state";
+import { tune, tuneScreen } from "./tune/box";
 import { ecyrBegin, ecyrBind, ecyrComplete, ecyrFinish, ecyrSoloRace } from "./ecyr";
 import { TaxiMode } from "./taxi/mode";
 
@@ -314,11 +315,13 @@ async function boot(): Promise<void> {
         state.missionsDone.add(mission.id);
         finished = true;
         hud.showToast(mission.icon, "Mission complete!", mission.label);
+        if (playing) tune.fx("win", 1);
       }
     }
     if (!state.champion && missions.every((m) => state.missionsDone.has(m.id))) {
       state.champion = true;
       hud.showToast("👑", "City champion!", "Every mission in this mode is done.");
+      if (playing) tune.fx("win", 3);
       if (playing && net === NO_SESSION && ecyrComplete()) ecyrShowDone();
     }
     // A mission can finish by walking past a door as well as by answering
@@ -580,6 +583,7 @@ async function boot(): Promise<void> {
     matchOver.isOpen;
   function syncInput(): void {
     const paused = busy();
+    tuneScreen(playing && !menu.isOpen, paused);
     input.enabled = !paused;
     if (paused) {
       input.move.set(0, 0);
@@ -789,6 +793,7 @@ async function boot(): Promise<void> {
     }
     ecyrBegin(ecyrMode, net !== NO_SESSION);
     syncInput();
+    tune.fx("go");
   }
 
   /* --------------------------- the class -------------------------------- */
@@ -1172,7 +1177,7 @@ async function boot(): Promise<void> {
       classmates.group.visible = visible;
       ui.style.display = visible ? "" : "none";
       input.enabled = visible;
-      if (!visible) menu.hide(); else governor.restart(); // (the taxi has had the knobs)
+      if (!visible) { menu.hide(); tuneScreen(false, false); } else governor.restart(); // (the taxi has had the knobs)
     },
     muted: () => speech.muted,
     session: () => net,

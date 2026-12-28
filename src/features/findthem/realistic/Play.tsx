@@ -6,7 +6,7 @@
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowBigRight, Compass, Eye, Hand, Map as MapIcon, Maximize2, Minus, Navigation2, Orbit, Plus, RotateCcw, RotateCw } from 'lucide-react';
-import { EndCard, LoadingScreen, ResultNote, RoundTrack, SayCard, ScoreTag, ToyButton, TopBar, starsFor } from '@/components/game/toy';
+import { EndCard, LoadingScreen, ResultNote, RoundTrack, SayCard, ScoreTag, ToyButton, TopBar, TuneButton, starsFor, toyFx, useTuneScene } from '@/components/game/toy';
 import { AppIcon } from '@/components/icons';
 import { useCountPlay } from '@/features/games/useCountPlay';
 import { t, useGameLang } from '@/lib/gameLang';
@@ -89,6 +89,8 @@ export default function Play({ first, mode, onExit }: { first: MapId; mode: Clue
   const q = questions[qIdx] ?? null;
   const mapId = order.current[mapIdx];
   const totalQ = order.current.length * PER_MAP;
+  useTuneScene(status === 'between' || status === 'done' ? 'end' : 'think');
+  useEffect(() => { if (status === 'between') toyFx('win', starsFor(mapScore, questions.length)); else if (status === 'done') toyFx('win', 3); }, [status]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Lo que se ve ahora mismo. Los toques y los temporizadores leen de aquí y no de una copia vieja: antes, un toque
   // justo al cambiar de pregunta se comparaba con la persona de la pregunta anterior y respondía "No" al acertar.
@@ -258,6 +260,7 @@ export default function Play({ first, mode, onExit }: { first: MapId; mode: Clue
       busy.current = true;
       lastFound.current = target.idx;
       w.celebrate(target);
+      toyFx('right', live.current.qIdx + 1);
       const clean = n === 0 && !helped, m = live.current.mapIdx, k = live.current.qIdx;
       if (clean) { setScore((s) => s + 1); setMapScore((s) => s + 1); setTour((a) => { const b = [...a]; b[m] = (b[m] ?? 0) + 1; return b; }); }
       setResults((a) => { const b = [...a]; b[k] = clean; return b; });
@@ -271,6 +274,7 @@ export default function Play({ first, mode, onExit }: { first: MapId; mode: Clue
     // (pudo tocarla a ella); se acerca la cámara y se toca otra vez, sin contar como fallo
     if (touched && tap.small) {
       w.zoomTo([target, tap.hit]);
+      toyFx('step');
       const text = "Let's look closer. Tap the person again.";
       setMsg({ n: ++msgNo.current, kind: 'closer', text, sub: 'Miremos de cerca. Toca otra vez a la persona.' });
       say(text);
@@ -283,6 +287,7 @@ export default function Play({ first, mode, onExit }: { first: MapId; mode: Clue
     if (lastMiss.current.idx === tap.hit.idx && at - lastMiss.current.at < 900) return;
     lastMiss.current = { idx: tap.hit.idx, at };
     w.surprise(tap.hit);
+    toyFx('wrong');
     live.current.misses = n + 1; // ya cuenta para el toque siguiente, sin esperar al repintado
     setMisses(n + 1);
     const f = mode === 'look' ? lookFeedback(tap.hit) : feedback(tap.hit, w.map!.places);
@@ -393,7 +398,7 @@ export default function Play({ first, mode, onExit }: { first: MapId; mode: Clue
       )}
       <TopBar onQuit={onExit} quitTestId="rb-exit" quitLabel={t('Exit', 'Salir')}
         center={playing && <RoundTrack skin="bunting" index={qIdx} total={questions.length} results={results} testId="rb-track" label={t(`Question ${qIdx + 1} of ${questions.length}`, `Pregunta ${qIdx + 1} de ${questions.length}`)} />}
-        right={<ScoreTag score={score} scoreTestId="rb-score" />} />
+        right={<><ScoreTag score={score} scoreTestId="rb-score" /><TuneButton className="play hang" /></>} />
       {playing && (
         <div ref={say1} className="fh-say" data-testid="rb-prompt" data-target={q.target}>
           <SayCard key={`${mapIdx}-${qIdx}`} skin="ticket" text={q.en} onListen={() => say(q.en)} listenTestId="rb-listen" textTestId="rb-sentence"

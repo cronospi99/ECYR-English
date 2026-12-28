@@ -23,7 +23,7 @@ import { SLOTS, makeRacer, rank, scoreOf, type HitKind, type ItemKind, type Race
 import { t } from '@/lib/gameLang';
 import { flameColor, garage, raceEarnings, type KartStyle } from './garage';
 import { botKart, kartDef, kartParams, type KartBody, type KartId } from './karts';
-import { engineSet, engineStop, sfx, startMusic, stopMusic, setMusicFast, setSong, unlock } from './audio';
+import { countIn, engineSet, engineStop, finishSong, podiumSong, setReading, sfx, startMusic, stopMusic, setMusicFast, setSong, unlock } from './audio';
 
 export type RaceState = 'loading' | 'menu' | 'countdown' | 'race' | 'paused' | 'finish' | 'podium';
 export type Mode = 'race' | 'gp' | 'time' | 'live';
@@ -625,6 +625,7 @@ export class RaceGame {
     setMusicFast(false);
     setSong(this.info.id); // the track's song from the top
     startMusic();
+    countIn(this.countT); // the verse comes in on GO
     this.lastPlace = this.me.place;
     this.emit();
   }
@@ -688,6 +689,7 @@ export class RaceGame {
     if (this.state === 'countdown') {
       const before = this.countT;
       this.countT -= dt;
+      countIn(this.countT); // (a slow frame makes the lamps wait: the band waits with them)
       for (const mark of [3, 2, 1]) if (before > mark && this.countT <= mark) { sfx.beep(false); const lm = this.scenery?.lamps[3 - mark]; lm?.color.setHex(0xff2222); lm?.emissive.setRGB(2.5, 0.1, 0.1); this.emit(); }
       if (inp.throttle > 0) { if (this.firstPress < 0) this.firstPress = this.countT; } else this.firstPress = -1;
       engineSet(inp.throttle * 0.45, inp.throttle, false, true, false, true);
@@ -950,7 +952,7 @@ export class RaceGame {
     this.results = { earned, total, laps: [...me.lapTimes], best, newBestLap, newBestTotal, place: me.place, rows: [], review: [...this.review], right: me.right, wrong: me.wrong, final: false, gpRace: this.gpRace, gpOver: false };
     this.fillRows(false);
     sfx.finish();
-    setMusicFast(false);
+    finishSong(); // the band closes the song, and plays softly while the results are read
     if (this.live) this.live.out?.finish({ time: total, right: me.right, wrong: me.wrong, bank: me.bank, done });
     const good = me.place <= 3 || timed;
     if (me.view) { me.view.cheer = good; me.view.face = good ? 'happy' : 'smile'; }
@@ -1383,7 +1385,7 @@ export class RaceGame {
     for (const r of st.slice(3)) if (r.view) r.view.root.visible = false;
     this.podium = g;
     this.scene.add(g);
-    sfx.finish();
+    podiumSong();
     this.emit();
   }
   private podiumFrame(dt: number) {
@@ -1480,6 +1482,7 @@ export class RaceGame {
     let q: Hud['q'] = null;
     const g = this.gates?.ahead(k.s, 190);
     if (g && (this.state === 'race' || this.state === 'countdown') && !me.finished) q = { text: g.g.q.q, answers: g.g.answers, dist: Math.round(g.dist), lane: this.gates!.laneOf(g.g, k.d) };
+    setReading(!!q && this.state === 'race' && q.dist > 15 && q.dist < 130);
     if (me.roll > 0) this.rollShow = ITEM_LIST[Math.floor(this.time * 14) % ITEM_LIST.length];
     const ranked = this.settings.mode === 'gp' && (this.state === 'podium' || this.state === 'menu') ? this.standings() : [...field].sort((a, b) => a.place - b.place);
     this.onHud({

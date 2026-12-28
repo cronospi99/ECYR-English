@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { ChevronRight, Smartphone } from 'lucide-react';
-import { RoundTrack, ScoreTag, ToyButton, TopBar } from '@/components/game/toy';
+import { RoundTrack, ScoreTag, ToyButton, TopBar, TuneButton } from '@/components/game/toy';
 import { cn } from '@/lib/cn';
 import { t } from '@/lib/gameLang';
 import { speak } from '@/lib/speech';
@@ -62,7 +62,7 @@ export function Layout({ item, title, round, onQuit, note, tray, side, scene, pe
       <div className="wp-hud">
         <div className="wp-top" data-testid="wii-hud">
           <TopBar onQuit={onQuit} quitTestId="wii-quit" center={<span className="wp-sign"><span data-testid="wii-round" className="ty-sign">{title}</span></span>}
-            right={round && <ScoreTag score={round.score} streak={round.streak} scoreTestId="wii-score" streakTestId="wii-streak" />} />
+            right={<>{round && <ScoreTag score={round.score} streak={round.streak} scoreTestId="wii-score" streakTestId="wii-streak" />}<TuneButton className="play" /></>} />
         </div>
         <div className="wp-note">{note}</div>
         {round && <div className="wp-track"><RoundTrack index={round.index} total={round.items.length} results={round.results} label={`${t('Question', 'Pregunta')} ${round.index + 1} / ${round.items.length}`} /></div>}

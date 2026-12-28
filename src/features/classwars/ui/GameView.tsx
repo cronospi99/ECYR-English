@@ -19,7 +19,7 @@ import type { Moment } from '../game/day';
 import { BUCKET_STREAK } from '../game/constants';
 import { ExamOverlay } from './Exam';
 import { Renderer, type CamMode } from '../render/renderer';
-import { isMuted, isMusicOn, playMusic, setMuted, setMusicOn, sfx, unlockAudio } from '../render/audio';
+import { BEAT, countIn, isMuted, isMusicOn, playMusic, setClock, setHeight, setMuted, setMusicOn, setReading, sfx, unlockAudio } from '../render/audio';
 import { Btn, Diamond, GameIcon, ScoreIcon, Toon, fmtTime, useMobile } from './kit';
 import type { IconKey } from '../game/icons';
 import { QuizOverlay } from './Quiz';
@@ -89,7 +89,6 @@ export const GameView = memo(function GameView({ client, host, onExit, code, goa
   const [quiz, setQuiz] = useState<false | 'q' | 'shop'>(false);
   const [muted, setMute] = useState(isMuted());
   const [music, setMusic] = useState(isMusicOn());
-  useEffect(() => { playMusic(1); return () => playMusic(0); }, []);
   const [cam, setCam] = useState<CamMode>(client ? 'follow' : 'auto');
   const [ko, setKo] = useState<null | { at: number; killer: string; lost: number }>(null);
   const [startAt] = useState(() => performance.now());
@@ -104,6 +103,8 @@ export const GameView = memo(function GameView({ client, host, onExit, code, goa
 
   const spectator = !client;
   const game: Game = client?.game ?? host?.sim?.game ?? 'arena';
+  useEffect(() => { playMusic('game', game); return () => playMusic('menu'); }, [game]);
+  useEffect(() => { setReading(!!quiz); return () => setReading(false); }, [quiz]);
   const kb = game === 'kb', paint = game === 'paint', climb = game === 'climb', side = kb || paint || climb;
 
   // the tower's minimap is a tall column: how high everybody is
@@ -122,7 +123,6 @@ export const GameView = memo(function GameView({ client, host, onExit, code, goa
     const ro = new ResizeObserver(() => r.resize());
     ro.observe(canvas);
     let raf = 0, last = performance.now(), lastHud = 0, lastMini = 0;
-    let lastTick = -1;
     let errs = 0;
     const loop = (t: number) => {
       raf = requestAnimationFrame(loop);
@@ -142,9 +142,9 @@ export const GameView = memo(function GameView({ client, host, onExit, code, goa
         lastHud = t;
         const h = readHud(src);
         setHud(h);
-        const sec = Math.ceil(h.remaining / 1000);
-        if (sec <= 10 && sec > 0 && sec !== lastTick && !h.paused) { lastTick = sec; sfx.tick(); }
-        playMusic(h.remaining < 30000 ? 2 : 1);
+        // the music counts the last ten seconds and ends with the clock
+        setClock(h.remaining, h.paused);
+        if (climb && h.me) setHeight(Math.max(0, Math.min(1, 1 - h.me.y / src.map.h)));
       }
       } catch (e) {
         // never let one bad frame stop the game loop
@@ -638,7 +638,7 @@ export const GameView = memo(function GameView({ client, host, onExit, code, goa
       {paint && me && me.team >= 0 && stamp && <TeamStamp key={stamp} team={me.team} />}
 
       {/* countdown */}
-      {intro && <Countdown startAt={startAt} />}
+      {intro && <Countdown game={game} />}
 
       {/* paused */}
       {hud?.paused && !quiz && !client?.exam && !host?.exam && (
@@ -747,16 +747,16 @@ function Respawn({ at, ms }: { at: number; ms: number }) {
   return <div className="mt-3 text-[15px] font-bold text-white/70">{t('Back in', 'Reapareces en')} {Math.ceil(left / 1000)}…</div>;
 }
 
-function Countdown({ startAt }: { startAt: number }) {
+function Countdown({ game }: { game: Game }) {
   const [n, setN] = useState(3);
   useEffect(() => {
-    sfx.tick();
-    const t = setInterval(() => {
-      const k = 3 - Math.floor((performance.now() - startAt) / 650);
-      setN((old) => { if (k !== old) { if (k > 0) sfx.tick(); else if (k === 0) sfx.go(); } return k; });
-    }, 50);
-    return () => clearInterval(t);
-  }, [startAt]);
+    // one number a beat; the song starts on GO
+    const go = countIn(game);
+    let raf = 0;
+    const loop = () => { const k = Math.min(3, Math.ceil((go - performance.now()) / (BEAT * 1000))); setN(k); if (k >= 0) raf = requestAnimationFrame(loop); };
+    loop();
+    return () => cancelAnimationFrame(raf);
+  }, [game]);
   if (n < 0) return null;
   return (
     <div className="pointer-events-none absolute inset-0 z-40 grid place-items-center">

@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { makeBoardTexture, makeDirtTexture, makeStoneTexture, makeSkyTexture, makeGradientSky } from './textures';
 import { makeBillboard, makeGlowSprite, take, rest, clearResting } from './sprites';
 import { SFX } from './audio';
+import { musicReading, musicScene } from './music';
 import { hasSet } from '../stage/sets';
 import { takeShot, dropShot, takeIdea, dropIdea, makeWingedBook, warmShots } from '../shots';
 import { Bars } from '../bars';
@@ -1638,6 +1639,7 @@ export class Game {
     this._raf = requestAnimationFrame(this._animate);
     const rawDt = Math.min(this._dt(), 0.08);
     this.worldT = (this.worldT || 0) + rawDt;
+    this._soundScene();
     // safety net for size changes no event reported (iOS PWA rotation / full screen)
     this._inFrame = true;
     if ((this._sizeTick = (this._sizeTick || 0) + rawDt) > 0.5) { this._sizeTick = 0; this._applySize(); }
@@ -1762,6 +1764,14 @@ export class Game {
     }
     this.quizTimer -= dt;
     if (this.quizTimer <= 0 && this.zombies.some(z => !z.dying)) this.askNow();
+  }
+
+  /** The music follows the match: quiet bars while planting, the drop with each wave, the last one for the final crowd. */
+  _soundScene() {
+    const s = this.state, busy = this.waveState === 'spawning' || this.waveState === 'clearing';
+    const mini = this.mode === 'blitz' || this.mode === 'boss';
+    musicReading(s === 'quiz' || s === 'improve' || s === 'paused');
+    musicScene(s === 'idle' ? 'menu' : s === 'won' || s === 'lost' ? 'calm' : mini ? 'battle' : !busy ? 'calm' : !this.endless && this.waveNum >= this.totalWaves ? 'final' : 'battle');
   }
 
   _waveLabel() {
