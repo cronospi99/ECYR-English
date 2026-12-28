@@ -2,7 +2,7 @@
 /* Copies the shared player of the soundtracks to the games that do not go through Vite:
      src/lib/soundtrack/pulse.ts, tracks.ts            →  public/modules/english-defenders/src/pulse.js, tracks.js
      src/features/defenders/legacy/audio.ts (effects)  →  public/modules/english-defenders/src/audio.js
-     src/lib/soundtrack/pulse.ts                       →  scripts/da-world-overlay/src/taxi/pulse.ts
+     src/lib/soundtrack/pulse.ts, tunes.ts             →  scripts/da-world-overlay/src/tune/ (Da World and Taxi Rush)
    node scripts/build-pulse.mjs [--check]   (--check: fail if a copy is out of date; npm run test:game-music runs it) */
 import fs from 'node:fs'; import path from 'node:path'; import { stripTypeScriptTypes } from 'node:module'; import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), check = process.argv.includes('--check');
@@ -11,7 +11,7 @@ const js = (t) => stripTypeScriptTypes(t, { mode: 'strip' }).replace(/(\S) {2,}(
 const ED = 'public/modules/english-defenders/src/', note = (from) => `/* Copy of ${from}, written by scripts/build-pulse.mjs: edit that file, not this one. */\n`;
 const out = [
   [ED + 'pulse.js', 'src/lib/soundtrack/pulse.ts', js], [ED + 'tracks.js', 'src/lib/soundtrack/tracks.ts', js], [ED + 'audio.js', 'src/features/defenders/legacy/audio.ts', js],
-  ['scripts/da-world-overlay/src/taxi/pulse.ts', 'src/lib/soundtrack/pulse.ts', (t) => t],
+  ...['pulse.ts', 'tunes.ts'].map((f) => ['scripts/da-world-overlay/src/tune/' + f, 'src/lib/soundtrack/' + f, (t) => t]),
 ];
 let bad = 0;
 for (const [to, from, f] of out) {

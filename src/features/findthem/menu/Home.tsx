@@ -1,7 +1,7 @@
 /** Inicio de Find Them!: la portada, los tres puestos (juegos), la noria (lugares o estaciones) y Jugar. */
 import { useRef, useState, type CSSProperties } from 'react';
 import { CircleHelp, BookOpen, Play as PlayIcon } from 'lucide-react';
-import { ToyButton, TopBar } from '@/components/game/toy';
+import { ToyButton, TopBar, TuneButton, toyFx } from '@/components/game/toy';
 import { AppIcon } from '@/components/icons';
 import { t } from '@/lib/gameLang';
 import { LOOK_WORDS, MAP_INFO, MAP_ORDER, PER_MAP, type MapId } from '../realistic/places';
@@ -32,18 +32,18 @@ export function Home({ game, onGame, place, onPlace, season, onSeason, onStart, 
   return (
     <div className={frozen ? 'fm-all frozen' : 'fm-all'} inert={frozen} data-testid="ft-menu">
       <TopBar onQuit={onQuit} quitTestId="ft-menu-quit" quitLabel={t('Back to Games', 'Volver a Juegos')} center={<p className="ty-sign fm-line">{line}</p>}
-        right={<span className="fm-help">{/* en celular y tableta, el letrero de abajo se vuelve estos botones */}
+        right={<><span className="fm-help">{/* en celular y tableta, el letrero de abajo se vuelve estos botones */}
           {wear && <button type="button" className="ty-round" aria-label={t('Words', 'Palabras')} data-testid="wt-words-top" onClick={() => setSheet('words')}><span><BookOpen size={23} strokeWidth={2.75} aria-hidden /></span></button>}
           <button type="button" className="ty-round" aria-label={t('How to play', 'Cómo se juega')} data-testid="ft-how-top" onClick={() => setSheet('how')}><span><CircleHelp size={25} strokeWidth={2.75} aria-hidden /></span></button>
-        </span>} />
+        </span><TuneButton /></>} />
       <h1 className="ty-sr">Find Them!</h1>
       <main ref={root} className="fm">
         <button type="button" data-testid="ft-main" aria-label={t('Play', 'Jugar')} onClick={start} disabled={!can3D} className="fm-cover ty-in" style={n(0)}>
           <span><img src="/covers/find-them.webp?v=2" width={960} height={600} alt="" draggable={false} decoding="async" /><span className="fm-go"><PlayIcon size={34} fill="currentColor" strokeWidth={2.75} aria-hidden /></span></span>
         </button>
-        <section className="fm-booths ty-in" style={n(1)}><Booths value={game} onChange={onGame} /></section>
+        <section className="fm-booths ty-in" style={n(1)}><Booths value={game} onChange={(g) => { toyFx('tap'); onGame(g); }} /></section>
         <section className="fm-wheel ty-in" style={n(2)}>
-          <Wheel key={wear ? 'seasons' : 'places'} cabins={cabins} value={wear ? season : place} onChange={(id) => (wear ? onSeason(id as Season | 'all') : onPlace(id as MapId))} label={wear ? t('Season', 'Estación') : t('Place', 'Lugar')} testId={wear ? 'wt-seasons' : 'rb-maps'} />
+          <Wheel key={wear ? 'seasons' : 'places'} cabins={cabins} value={wear ? season : place} onChange={(id) => { toyFx('step'); if (wear) onSeason(id as Season | 'all'); else onPlace(id as MapId); }} label={wear ? t('Season', 'Estación') : t('Place', 'Lugar')} testId={wear ? 'wt-seasons' : 'rb-maps'} />
         </section>
         <section className="fm-info ty-in" style={n(3)}>
           <p data-testid="ft-words"><b>{t('You will hear:', 'Vas a oír:')}</b> {list}</p>
