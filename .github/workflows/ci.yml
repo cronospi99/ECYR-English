@@ -50,7 +50,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          VITE_RELAY_URL: ${{ matrix.part == 'class-music' && 'ws://127.0.0.1:9' || '' }}
+          VITE_RELAY_URL: ${{ startsWith(matrix.part, 'class-music') && 'ws://127.0.0.1:9' || '' }}
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test ${{ matrix.part }}
       - uses: actions/upload-artifact@v4
