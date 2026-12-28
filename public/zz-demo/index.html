@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Música de los juegos de clase</title>
+<meta name="claude:search" content="Página para escuchar con un toque la música nueva de los juegos de clase de ECYR English: el tema de cada juego, la música para pensar, la ruleta, los últimos segundos, el ganador y los efectos. Una rueda amarilla elige un juego al azar y se detiene en el golpe de la música. Muestrario o rocola de bandas sonoras.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1e1a2e;--y:#ffd23f}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:80px}
+body{margin:0;background:var(--y);color:var(--ink);font:500 17px/1.45 Fredoka,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.04;margin:0;font-weight:700;text-wrap:balance}h2{font-size:clamp(26px,4vw,36px);line-height:1.08;margin:0;font-weight:700}p{margin:0;max-width:58ch}h3{font-size:17px;margin:20px 0 8px;font-weight:600}
+.w{max-width:1160px;margin:0 auto;padding:0 max(18px,2vw)}
+.bar{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:10px 0}.bar .w{display:flex;gap:14px;align-items:center}.bar span{flex:1}
+#beat{flex:none;display:flex;gap:5px}#beat i{width:12px;height:12px;border-radius:4px;background:#5a5470}#beat i.on{background:var(--y)}
+#num{flex:none;font-size:30px;line-height:1;font-weight:700;min-width:1.4em;text-align:right;color:var(--y)}
+button{font:600 17px/1.2 Fredoka,system-ui,sans-serif;min-height:48px;border:3px solid var(--ink);border-radius:14px;padding:9px 16px;cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--ink);touch-action:manipulation}
+button:active{translate:0 3px;box-shadow:0 1px 0 var(--ink)}button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:#fff}.bar button{min-height:44px;box-shadow:none;border-color:#fff}
+.go{background:#e5383b;color:#fff;font-size:21px;min-height:58px;padding:12px 26px}
+.hero{display:grid;gap:22px;padding-block:34px 0;overflow:hidden}
+.disc{position:relative;height:clamp(300px,72vw,480px);overflow:hidden}
+.disc svg{position:absolute;left:50%;top:24px;width:clamp(520px,118vw,860px);translate:-50% 0}
+.disc b{position:absolute;left:50%;top:0;translate:-50% 0;z-index:2;border:18px solid transparent;border-top:44px solid #e5383b;filter:drop-shadow(0 3px 0 var(--ink))}
+section{padding:36px 0}.row{display:flex;flex-wrap:wrap;gap:10px}.g{display:grid;gap:8px 40px}
+.fx button{min-height:44px;padding:7px 14px;font-size:16px;box-shadow:none;border-width:2px}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);align-items:center}.g{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}h3:first-child{margin-top:0}}
+</style></head><body>
+<div class="bar"><div class="w"><div id="beat" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span id="st" role="status">Sube el volumen y toca cualquier botón.</span><div id="num" aria-hidden="true"></div><button id="stop">Parar</button></div></div>
+<div class="w hero"><div style="padding-bottom:26px"><h1>Cada juego con su propia banda</h1><p style="margin:14px 0 20px">La rueda elige un juego. Sus últimos pines suenan 4, 3, 2 y 1 por pulso, y se detiene en el golpe, igual que en las ruletas de los juegos.</p><button class="go" id="spin">Girar la rueda</button></div>
+<div class="disc"><b></b><svg id="wheel" viewBox="-500 -500 1000 1000" aria-hidden="true"></svg></div></div>
+<main id="list"></main>
+<script src="soundtrack.js"></script>
+<script>{
+const S = window.Soundtrack, $ = (i) => document.getElementById(i), now = () => performance.now(), say = (t) => { $('st').textContent = t; };
+// momentos: [botón, pieza] · [botón, 'fx:efecto', pieza que sigue]    efectos: [botón, efecto]
+const EV = (id) => [['Tema', 'theme'], ['Mientras juegan', 'calm'], ['Ruleta', 'fx:spin', 'calm'], ['Ganador', 'fx:win', 'party']];
+const EVF = [['Entra alguien', 'join1'], ['Acierto', 'ok2'], ['Error', 'bad'], ['Marca la casilla', 'mark'], ['¡Bingo!', 'bingo']];
+const ARC = [['Acierto', 'ok1'], ['Segundo acierto', 'ok2'], ['Tercero', 'ok3'], ['Racha', 'combo'], ['Error', 'bad']];
+const G = [
+ ['Phrasal Verb Roulette', 'Su chiptune de siempre, con más cuerpo. La rueda dura 4 segundos (antes 4,6) y el reloj termina en el golpe.', '#ff8fab', [['roulette', '', [['Tema', 'theme'], ['Tablero', 'board'], ['Pensar', 'think'], ['Ruleta', 'fx:spin', 'think'], ['Últimos 5 segundos', 'hurry'], ['Resultados', 'results'], ['Premio', 'prize']], [['Monedas', 'coin'], ['Error', 'wrong'], ['Pasar turno', 'pass_'], ['Multiplicador', 'jackpot'], ['Ayuda', 'aid']]]]],
+ ['Border Hop', 'Su glitch-hop, con una versión tranquila para pensar en el mapa. La ruleta de estudiantes para en el golpe.', '#8ecae6', [['glitch-hop', '', EV(), [['Cae la pelota', 'ball'], ['Globo del país', 'pop'], ['Error', 'bad'], ['Abrir ficha', 'whoosh']]]]],
+ ['Two Truths & a Lie', 'La misma melodía alegre, ahora con silbidos, ukelele, piano y tuba. La esfera estalla en el golpe y la votación termina en cero.', '#ffb703', [['two-truths', '', [['Tema', 'theme'], ['Escribir', 'write'], ['Esfera', 'fx:charge', 'vote'], ['Votar', 'vote'], ['Últimos 10 segundos', 'hurry'], ['Conversar', 'talk'], ['Podio', 'fx:fanfare', 'podium']], [['Llega una frase', 'piece1'], ['Otra frase', 'piece3'], ['Salen las cartas', 'cards'], ['Revelación', 'reveal'], ['Acertaste', 'win'], ['Fallaste', 'lose']]]]],
+ ['Too Good to Be True', 'Su groove, como de serie de detectives: bajo, clavinet y saxos. La cuenta de cada turno cae en cero.', '#b5e48c', [['too-good', '', [['Tema', 'theme'], ['Buscar al impostor', 'play'], ['Últimos 5 segundos', 'hurry'], ['¡A jugar!', 'fx:blast', 'play'], ['Podio', 'fx:fanfare', 'podium']], [['Impostor atrapado', 'caught'], ['Era real', 'real'], ['Cambiar cartas', 'swap'], ['Siguiente turno', 'turn']]]]],
+ ['Bingo', 'Las seis músicas que ya tenía, cada una con su sala, su partida y su final. La carta elegida se detiene en el golpe.', '#ffafcc', [['check-up', 'Check-up (salud, comida, viajes, trabajos y animales)', EV(), EVF], ['garden-party', 'Garden Party (familia real)', EV(), EVF], ['bhangra', 'Bhangra (Diwali)', EV(), EVF], ['royal', 'Royal March (familia real, original)', EV(), EVF], ['pop', 'Pop (original)', EV(), EVF], ['diwali', 'Diwali Techno (original)', EV(), EVF]]],
+ ['Clue Hunt', 'Lleva Diwali Techno y Pop, que están en Bingo, y su propia música de cortocircuito.', '#90e0ef', [['circuit', 'Short Circuit', EV(), [['Acierto', 'ok2'], ['Puerta abierta', 'unlock'], ['Luz encendida', 'lit'], ['Error', 'bad']]]]],
+ ['Would You Rather', 'No tenía música. Estrena un tema de superhéroes, y la palabra FREEZE cae justo en el cero.', '#f28482', [['would-you-rather', '', [['Tema', 'theme'], ['Leer la pregunta', 'think'], ['5, 4, 3, 2, 1, freeze', 'hurry'], ['Conversar', 'talk'], ['Elegir estudiante', 'fx:spin', 'think']], [['Cambiar', 'whoosh'], ['Telaraña', 'thwip'], ['Botón', 'pop']]]]],
+ ['Word Rain', 'No tenía música. Gotas y kalimba; con cada ola entran más instrumentos.', '#64c4ed', [['word-rain', '', [['Tema', 'theme'], ['Primera ola', 'rain1'], ['Segunda ola', 'rain2'], ['Tercera ola', 'rain3'], ['¡Sobreviviste!', 'fx:win', 'theme']], [...ARC, ['Palabra al agua', 'drop'], ['¡Más rápido!', 'wave']]]]],
+ ['Sentence Builder', 'No tenía música. Una obra en construcción: cada palabra que ponen es la siguiente nota de la frase.', '#f9c74f', [['sentence-builder', '', [['Tema', 'theme'], ['Ordenar la frase', 'play'], ['¡Muy bien!', 'fx:win', 'theme']], [['Palabra 1', 'place1'], ['Palabra 2', 'place2'], ['Palabra 3', 'place3'], ['Palabra 4', 'place4'], ['Palabra 5', 'place5'], ['Correcta', 'ok1'], ['Error', 'bad']]]]],
+ ['Spelling Bee', 'No tenía música. Swing con un clarinete que vuela como abeja; la banda baja la voz cuando se dice la palabra.', '#ffd6a5', [['spelling-bee', '', [['Tema', 'theme'], ['Escuchar y escribir', 'play'], ['¡Campeón!', 'fx:win', 'theme']], [['La abeja', 'bee'], ...ARC]]]],
+ ['Fast Match', 'No tenía música. Electropop con cuatro capas, una por cada multiplicador, y diez segundos finales que caen en cero.', '#cdb4db', [['fast-match', '', [['Tema', 'theme'], ['3, 2, 1, ¡ya!', 'count'], ['Con ×2', 'play2'], ['Con ×3', 'play3'], ['Con ×4', 'play4'], ['Últimos 10 segundos', 'hurry'], ['¡Muy bien!', 'fx:win', 'theme']], ARC]]],
+ ['Cartas de los profes', 'Una fanfarria corta por rango; crece con cada uno.', '#a0c4ff', [['cards', '', [], [['Bronce', 'bronze'], ['Plata', 'silver'], ['Oro', 'gold'], ['Diamante', 'diamond']]]]],
+];
+const bands = {}, band = (id) => bands[id] ??= new S.Conductor(S.scores[id], `a/${id}/`, { music: .6, fx: .75 }, { share: true });
+let cur = null, timers = [], raf = 0, end = 0, job = 0;
+const press = (b) => document.querySelectorAll('[aria-pressed=true]').forEach((x) => x !== b && x.setAttribute('aria-pressed', 'false'));
+const clear = () => { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); end = 0; $('num').textContent = ''; for (const b of Object.values(bands)) b.hush(); };
+async function on(id, cues) { const my = ++job, b = band(id); b.open(true); say('Cargando…'); const r = await b.load(...cues); if (my !== job) return null; if (r.some((x) => !x)) { say('No cargó. Revisa la conexión y toca otra vez.'); return null; } if (cur && cur !== b) cur.stop(.15); cur = b; return b; }
+async function moment(id, game, [name, cue, next], btn) {
+  clear(); press(btn); btn?.setAttribute('aria-pressed', 'true');
+  const s = S.scores[id], count = cue === 'count', fx = cue.startsWith('fx:') ? cue.slice(3) : ''; const b = await on(id, count ? ['play1'] : [fx ? next : cue]); if (!b) return; const t = now() + 70; say(`${game}: ${name}`);
+  if (count) { b.stop(.1); [0, 1.5, 3].forEach((k, i) => { b.hit(`count${i + 1}`, { at: t + k * b.beat }); timers.push(setTimeout(() => { $('num').textContent = 3 - i; }, t + k * b.beat - now())); }); b.hit('go', { at: t + 4 * b.beat }); b.play('play1', { at: t + 4 * b.beat }); timers.push(setTimeout(() => { $('num').textContent = '¡Ya!'; }, t + 4 * b.beat - now())); return; }
+  if (fx) { const L = { spin: s.end, win: id in { 'word-rain': 1, 'sentence-builder': 1, 'spelling-bee': 1, 'fast-match': 1 } ? 8 : 8, charge: 12, fanfare: 8, blast: 4 }[fx]; b.stop(.08); b.hit(fx, { at: t, duck: 1 }); b.play(next, { at: t + (L + (fx === 'spin' && id !== 'would-you-rather' ? 4 : fx === 'spin' ? 4 : 0)) * b.beat }); return; }
+  b.stop(.08); b.play(cue, { at: t }); if (cue === 'hurry') { end = t + s.cues.hurry.beats * b.beat; timers.push(setTimeout(() => btn?.setAttribute('aria-pressed', 'false'), end - now() + 1500)); }
+}
+$('list').innerHTML = G.map(([n, d, c, bs], i) => `<section style="background:${c}"><div class="w g"><div><h2>${n}</h2><p style="margin-top:8px">${d}</p></div><div>${bs.map(([, t, m, f], j) => `${t ? `<h3>${t}</h3>` : ''}${m.length ? `<div class="row">${m.map((x, k) => `<button aria-pressed="false" data-m="${i},${j},${k}">${x[0]}</button>`).join('')}</div>` : ''}<div class="row fx" style="margin-top:12px">${f.map((x, k) => `<button data-f="${i},${j},${k}">${x[0]}</button>`).join('')}</div>`).join('')}</div></div></section>`).join('');
+const at = (v) => v.split(',').map(Number);
+document.querySelectorAll('[data-m]').forEach((b) => b.onclick = () => { const [i, j, k] = at(b.dataset.m), x = G[i][3][j]; moment(x[0], x[1] || G[i][0], x[2][k], b); });
+document.querySelectorAll('[data-f]').forEach((b) => b.onclick = async () => { const [i, j, k] = at(b.dataset.f), x = G[i][3][j], o = band(x[0]), other = cur && cur !== o; if (other) { clear(); press(); } const c = await on(x[0], []); if (!c) return; say(`${x[1] || G[i][0]}: ${x[3][k][0]}`); c.hit(x[3][k][1], { grid: .25 }); });
+$('stop').onclick = () => { job++; clear(); press(); cur?.stop(.3); say('En silencio.'); };
+setInterval(() => { const d = cur?.debug(), v = d?.voices.at(-1), on = v && d.cur >= v.start ? Math.floor((((d.cur - v.zero) * 1000 / cur.beat) % 4 + 4) % 4) : -1; [...$('beat').children].forEach((x, i) => x.classList.toggle('on', i === on)); if (end) { const l = end - now(); $('num').textContent = l > 0 ? Math.ceil(l / 1000) : '0'; } }, 40);
+// la rueda: la misma curva y el mismo golpe que en los juegos
+const W = G.slice(0, 11), n = W.length, st = 360 / n, h = Math.PI / n, X = Math.sin(h) * 470, Y = -Math.cos(h) * 470; let pos = .5;
+$('wheel').innerHTML = '<circle r="496" fill="#1e1a2e"/>' + W.map(([t, , c], i) => { const w = t.replace('Phrasal Verb', 'Phrasal').replace(' & a Lie', '').replace(' to Be True', '').split(' '), a = w.length > 1 ? [w.slice(0, -1).join(' '), w.at(-1)] : w; return `<g transform="rotate(${i * st})"><path d="M0 0L${-X} ${Y}A470 470 0 0 1 ${X} ${Y}z" fill="${c}" stroke="#1e1a2e" stroke-width="7"/><text text-anchor="middle" font-size="40" font-weight="700" font-family="Fredoka,sans-serif" fill="#1e1a2e">${a.map((x, k) => `<tspan x="0" y="${-385 + k * 44}">${x}</tspan>`).join('')}</text></g>`; }).join('') + '<circle r="118" fill="#fff" stroke="#1e1a2e" stroke-width="9"/><circle r="46" fill="#e5383b" stroke="#1e1a2e" stroke-width="8"/>';
+const draw = (p) => { $('wheel').style.rotate = `${(.5 - p) * st}deg`; }; draw(pos);
+$('spin').onclick = async () => {
+  clear(); press(); const b = await on('roulette', []); if (!b) return; b.stop(.1); const t = now() + 80, ms = S.scores.roulette.end * b.beat, k = Math.floor(Math.random() * n), to = Math.floor(pos / n + 4) * n + k + .5, y = S.pinCurve(pos, to, ms, b.beat); b.hit('spin', { at: t, duck: 1 }); say('Gira…'); band(W[k][3][0][0]).load('theme');
+  const step = () => { const u = now() - t; draw(y(u)); if (u < ms) { raf = requestAnimationFrame(step); return; } pos = to % n; draw(pos); say(`Salió ${W[k][0]}`); timers.push(setTimeout(() => moment(W[k][3][0][0], W[k][0], ['tema', 'theme'], document.querySelector(`[data-m="${k},0,0"]`)), 1300)); }; raf = requestAnimationFrame(step);
+};
+}</script></body></html>
