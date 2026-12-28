@@ -185,6 +185,7 @@ export function ClassicLive({ host, pack, music }: { host: BingoHost; pack: BPac
           if (t >= sp.dur) {
             G.off = sp.k; G.vel = 0; if (shelf.current) shelf.current.style.filter = '';
             const id = sp.target;
+            layout(); // the chosen card in its place first: the hit and the reveal start from it
             if (host.callNext(id)) landed(id, sp.k, !!sp.path); else { G.mode = 'idle'; G.spin = null; }
           }
         }
