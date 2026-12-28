@@ -37,6 +37,10 @@ jobs:
     name: Pruebas en navegador (celular, computador y proyector)
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ['class-music', 'demo', '--shard=1/2', '--shard=2/2']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -48,12 +52,12 @@ jobs:
         env:
           VITE_RELAY_URL: ws://127.0.0.1:9
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test
+      - run: npx playwright test ${{ matrix.part }}
       - uses: actions/upload-artifact@v4
         # siempre en ramas e2e/** (capturas para revisar a ojo); en main solo si falla
         if: failure() || startsWith(github.ref, 'refs/heads/e2e/')
         with:
-          name: playwright-report
+          name: report-${{ strategy.job-index }}
           path: |
             playwright-report/
             test-results/
