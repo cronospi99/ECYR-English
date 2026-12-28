@@ -9,9 +9,6 @@ funcione en producción y algunos puntos para revisar.
 
 ======================================================================
 DICIEMBRE 2026 — MÚSICA Y EFECTOS A RITMO EN LOS JUEGOS DE CLASE
-===============================================================
-
-
 ======================================================================
 
 Sin pasos en Supabase. No se borró ningún texto ni audio: la música de antes
@@ -46,7 +43,9 @@ No tenían música y ahora tienen la suya:
   • Fast Match: una capa más por cada multiplicador y final en cero.
 
   • Las cartas de los profes tienen una fanfarria distinta para cada rango.
-=======
+
+
+======================================================================
 DICIEMBRE 2026 — MÚSICA Y EFECTOS A RITMO: JUEGOS DE ACCIÓN Y 3D
 ======================================================================
 
