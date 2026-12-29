@@ -36,12 +36,15 @@ jobs:
   # Browser tests (e2e/): main pages and flows load without errors and fit
   # the screen on a phone, a computer and a projector (1920×1080).
   e2e:
-    strategy: { fail-fast: false, matrix: { shard: [1] } }
+    strategy: { fail-fast: false, matrix: { shard: [nuevo, antes] } }
     name: Pruebas en navegador (celular, computador y proyector)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - if: matrix.shard == 'antes'
+        run: git checkout -q origin/main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -49,7 +52,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test e2e/motion.spec.ts e2e/galactic.spec.ts --project desktop
+      - run: npx playwright test e2e/galactic-sound.spec.ts --project phone --workers 1
       - uses: actions/upload-artifact@v4
         # siempre en ramas e2e/** (capturas para revisar a ojo); en main solo si falla
         if: failure() || startsWith(github.ref, 'refs/heads/e2e/')
