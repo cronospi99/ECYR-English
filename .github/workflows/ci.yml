@@ -52,7 +52,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test e2e/galactic-sound.spec.ts --project phone --workers 1
+      - run: npx playwright test e2e/immersive.spec.ts e2e/findthem.spec.ts -g "Find Them|tres juegos" --project desktop --project projector --workers 1 --retries 0
       - uses: actions/upload-artifact@v4
         # siempre en ramas e2e/** (capturas para revisar a ojo); en main solo si falla
         if: failure() || startsWith(github.ref, 'refs/heads/e2e/')
