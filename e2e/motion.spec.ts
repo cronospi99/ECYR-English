@@ -56,6 +56,35 @@ test('los juegos en un marco siguen el interruptor del Perfil y no el de Windows
   await expect.poll(() => game().evaluate(() => window.ECYRMotion.less())).toBe(true);
 });
 
+/** Como cuando Windows reinicia la tarjeta gráfica: el lienzo 3D se queda sin nada. */
+const loseGpu = (page: Page, sel: string) => page.evaluate((s) => { const c = document.querySelector(s) as HTMLCanvasElement & { old?: boolean }; c.old = true; c.getContext('webgl2')!.getExtension('WEBGL_lose_context')!.loseContext(); }, sel);
+
+test('Two Truths: si la tarjeta gráfica se reinicia, la esfera 3D vuelve sola', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop'); test.setTimeout(120_000);
+  const errors = await guard(page);
+  await open(page, '/truths');
+  const sel = 'canvas[data-engine]';
+  await expect(page.locator(sel).first()).toBeVisible({ timeout: 30_000 });
+  await loseGpu(page, sel);
+  await expect.poll(() => page.evaluate((s) => { const c = document.querySelector(s) as (HTMLCanvasElement & { old?: boolean }) | null; return !!c && !c.old; }, sel), { timeout: 30_000 }).toBe(true);
+  await expect(page.locator('.tt-orb')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('Star Galactic Trivia: si la tarjeta gráfica se reinicia, el escenario 3D vuelve solo', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop'); test.setTimeout(240_000);
+  const errors = await guard(page);
+  await page.setViewportSize({ width: 640, height: 400 });
+  await page.goto('/modules/jeopardy/star-medic-jeopardy.html?gfx=low');
+  const on = () => page.evaluate(() => (window as unknown as { SGTStage: { on: boolean } }).SGTStage.on);
+  await expect.poll(on, { timeout: 90_000 }).toBe(true);
+  await loseGpu(page, '#sgt-3d');
+  await expect.poll(on, { timeout: 10_000 }).toBe(false);
+  await expect.poll(on, { timeout: 90_000 }).toBe(true);
+  await expect(page.locator('#sgt-3d')).toHaveCount(1);
+  expect(errors).toEqual([]);
+});
+
 test('aviso de aceleración gráfica: sale en un juego 3D, se cierra y no vuelve', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop');
   const errors = await guard(page);
