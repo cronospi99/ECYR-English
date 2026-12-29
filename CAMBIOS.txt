@@ -8,6 +8,26 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — LOS EFECTOS DE LOS JUEGOS SE VEN EN CUALQUIER COMPUTADOR
+======================================================================
+
+Sin pasos en Supabase. No se cambió ningún texto, palabra ni audio.
+
+  • Las animaciones de los juegos y de la app ya no dependen de los «Efectos
+    de animación» de Windows (ni de «Reducir movimiento» en Mac o iPhone).
+    En un PC con ese ajuste apagado, el loro de Pass the Doodle y otros
+    efectos salían quietos.
+  • El único interruptor es «Reduce motion», en Profile, para quien se marea.
+    Viene apagado.
+  • Si un escenario 3D no arranca o la tarjeta gráfica se reinicia, el juego
+    lo vuelve a intentar solo: Two Truths, Star Galactic Trivia, English Run,
+    English Racers y Border Hop.
+  • En un PC cuyo navegador no usa la tarjeta gráfica, los juegos 3D muestran
+    un aviso corto con el ajuste que hay que encender. No tapa el juego y se
+    cierra con la X.
+
+
+======================================================================
 DICIEMBRE 2026 — LLEGAR TARDE Y MÁS RONDAS EN LOS JUEGOS DE DIBUJO
 ======================================================================
 
