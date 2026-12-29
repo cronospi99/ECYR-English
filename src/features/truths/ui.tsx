@@ -54,7 +54,7 @@ export const CSS = `
 .tt-onair{position:relative;display:inline-block;width:.62em;height:.62em;border-radius:999px;background:radial-gradient(circle at 35% 30%,#fff,#ff5b3a 55%,#a3220c);border:2px solid #14120c;box-shadow:0 0 14px #ff5b3a}
 .tt-onair::after{content:'';position:absolute;inset:-6px;border-radius:999px;border:2px solid #ff5b3a;animation:tt-onair 1.6s ease-out infinite}
 @keyframes tt-onair{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.8);opacity:0}}
-@media (prefers-reduced-motion: reduce){.tt-onair::after{animation:none;opacity:0}}
+html.reduce-motion .tt-onair::after{animation:none;opacity:0}
 .tt-btn-ghost{color:#f4ead0;background:linear-gradient(180deg,#4a4f42,#33372e);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 0 #15170f,0 8px 18px rgba(0,0,0,.45)}
 .tt-btn-ghost:hover:not(:disabled){filter:brightness(1.12)}
 .tt-btn-ghost:active:not(:disabled){box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 0 #15170f}
@@ -108,7 +108,7 @@ export const CSS = `
 .tt-bot.v-party .v-body{animation:v-jump .84s cubic-bezier(.3,0,.5,1) infinite}
 .tt-bot.v-party .v-shadow{animation:v-shadow .84s cubic-bezier(.3,0,.5,1) infinite}
 .tt-bot.v-sly .v-head{animation:v-sneak 2.2s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.tt-bot *{animation:none!important}}
+html.reduce-motion .tt-bot *{animation:none!important}
 @keyframes tt-in{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes tt-pop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
 @keyframes tt-card{0%{opacity:0;transform:perspective(900px) translateY(60px) rotateX(35deg) scale(.85)}100%{opacity:1;transform:none}}
@@ -144,7 +144,7 @@ export const CSS = `
 @keyframes v-drop{0%{transform:translateY(-3px);opacity:0}30%{opacity:1}100%{transform:translateY(8px);opacity:0}}
 @keyframes v-shake{0%,100%{transform:translate(0,-3px)}25%{transform:translate(-1.6px,-2px) rotate(-1deg)}75%{transform:translate(1.6px,-4px) rotate(1deg)}}
 @keyframes tt-toast{0%{opacity:0;transform:translate(-50%,-20px)}12%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
-@media (prefers-reduced-motion:reduce){.tt *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+html.reduce-motion .tt *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 `;
 
 export function Btn({ tone = 'main', className, children, ...rest }: React.ButtonHTMLAttributes<HTMLButtonElement> & { tone?: 'main' | 'green' | 'ghost' | 'talk' }) {

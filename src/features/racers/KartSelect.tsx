@@ -12,6 +12,7 @@ import * as THREE from 'three';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Check, ChevronLeft, ChevronRight, Coins, Lock, Play } from 'lucide-react';
 import { cn } from '@/lib/cn';
+import { lessMotion } from '@/lib/motion';
 import { t, useGameLang } from '@/lib/gameLang';
 import { TOONS, ToonActor } from '@/features/toons3d/runtime';
 import { KartView } from './kartModel';
@@ -128,10 +129,8 @@ const CSS = `
   .ks-name{font-size:22px}
   .ks-blurb{font-size:13px}
 }
-@media (prefers-reduced-motion:reduce){
-  .ks-root{animation:ks-fade .12s linear}.ks-card,.ks-icon,.ks-btn{transition:none}.ks-seg.pop i.cu{animation:none}.ks-card:hover{transform:none}
-  @keyframes ks-fade{from{opacity:0}to{opacity:1}}
-}
+html.reduce-motion .ks-root{animation:ks-fade .12s linear}html.reduce-motion .ks-card,html.reduce-motion .ks-icon,html.reduce-motion .ks-btn{transition:none}html.reduce-motion .ks-seg.pop i.cu{animation:none}html.reduce-motion .ks-card:hover{transform:none}
+@keyframes ks-fade{from{opacity:0}to{opacity:1}}
 `;
 
 /** A small top-down silhouette of a kart (the cards have no pictures): proportions from spec B. */
@@ -188,7 +187,7 @@ function usePreview(game: RaceGame | null, box: React.RefObject<HTMLDivElement |
     const kart = new Kart(game.track);
     let view: KartView | null = null, dead = false;
     let yaw = 0.6, dragging = false, resumeAt = 0, w = 1, h = 1;
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const reduce = lessMotion();
     const info = TOONS.find((x) => x.id === toonId) ?? TOONS[0];
 
     const build = (kid: KartId, paint: string) => {
@@ -294,7 +293,7 @@ export function KartSelect({ game, toon, client, onRace, onClose }: KartSelectPr
     window.addEventListener('keydown', k);
     return () => window.removeEventListener('keydown', k);
   }, [onClose]);
-  useEffect(() => { list.current?.querySelector<HTMLElement>('[data-view=true]')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }, [sel]);
+  useEffect(() => { list.current?.querySelector<HTMLElement>('[data-view=true]')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: lessMotion() ? 'auto' : 'smooth' }); }, [sel]);
   useEffect(() => { // first attribute that can still be upgraded
     if (inLive || !owned) return;
     if (garage.previewUpgrade(id, attr).maxed) { const a = ATTRS.find((x) => !garage.previewUpgrade(id, x).maxed); if (a) setAttr(a); }

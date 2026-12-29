@@ -211,7 +211,8 @@ desplegar las funciones `gemini` y `coach`, y guardar `GEMINI_API_KEY` como secr
   redefinidos para modo oscuro en `src/styles/index.css`.
 - Colores de destreza validados para daltonismo (claro y oscuro); los anillos siempre
   llevan etiqueta y valor, así la identidad nunca depende solo del color.
-- `prefers-reduced-motion` desactiva animaciones (incluida la caminata del escalador).
+- «Reduce motion» (Perfil) desactiva animaciones, incluida la caminata del escalador. Es el único interruptor: el
+  ajuste de animaciones del sistema (Windows, Mac, iPhone) no se lee a propósito (`src/lib/motion.ts`).
 
 ## Hoja de ruta
 

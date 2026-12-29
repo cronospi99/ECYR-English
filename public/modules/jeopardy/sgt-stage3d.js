@@ -15,12 +15,8 @@
   const api = (window.SGTStage = { on: false, tier: null, sync: noop, cue: noop, step: noop, info: () => null, why: null });
   if (FORCED === 'off') { api.why = 'forced off'; return; }
 
-  // The platform's "less motion" switch lives on the page that holds the game's frame.
-  const mq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-  function calm() {
-    if (mq.matches) return true;
-    try { return window.parent !== window && window.parent.document.documentElement.classList.contains('reduce-motion'); } catch (e) { return false; }
-  }
+  // Only the platform's "Reduce motion" switch calms the arena, never the computer's own setting (_bridge/motion.js).
+  const calm = () => window.ECYRMotion.less();
   api.calm = calm;
 
   const TIERS = {
@@ -36,7 +32,8 @@
     let saved = '';
     try { saved = localStorage.getItem('sgt:gfx') || ''; } catch (e) { /* ignore */ }
     const [name, when] = saved.split(':'), days = (Date.now() - Number(when || 0)) / 864e5; // a slow day is not held against the computer forever
-    if ((name === 'off' && days < 1) || (TIERS[name] && days < 7)) return name;
+    if (name === 'off' && days < 7) return 'low'; // it was too slow once: the lightest arena gets another chance, and turns itself off again if it must
+    if (TIERS[name] && days < 7) return name;
     const phone = Math.min(screen.width, screen.height) < 820 && navigator.maxTouchPoints > 0;
     return phone || (navigator.hardwareConcurrency || 8) <= 4 ? 'mid' : 'high';
   }
@@ -52,17 +49,17 @@
     } catch (e) { return String(e); }
   }
 
-  let tierName = pickTier();
-  if (tierName === 'off') { api.why = 'too slow last time'; return; }
+  let tierName = pickTier(), rebuilt = 0;
   const bad = glOk();
   if (bad) { api.why = bad; return; }
 
   // three.js is only needed here: it loads after the cover is on screen.
+  let tries = 0;
   function load() {
     if (window.THREE) return boot();
     const s = document.createElement('script');
     s.src = '/vendor/three.min.js'; s.async = true;
-    s.onload = boot; s.onerror = () => { api.why = 'three.js did not load'; };
+    s.onload = boot; s.onerror = () => { s.remove(); api.why = 'three.js did not load'; if (++tries < 4) setTimeout(load, tries * 1500); };
     document.head.appendChild(s);
   }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
@@ -1007,7 +1004,12 @@
       if (why === 'slow') remember('off');
       try { renderer.dispose(); } catch (e) { /* ignore */ }
     }
-    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); stopAll('context lost'); });
+    // The graphics card restarted (driver update, laptop waking up): the arena is built again with the newest state.
+    canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault(); if (!active) return; const s = api.state;
+      stopAll('context lost'); api.sync = (n) => { api.pending = n; }; api.pending = s;
+      if (++rebuilt <= 3) setTimeout(boot, 800 * rebuilt);
+    });
     document.addEventListener('visibilitychange', () => { if (document.hidden) halt(); else if (!asleep) wake(); });
     let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (active) { resize(); relay = 3; } }, 120); });
     addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1; const c = e.target && e.target.closest ? e.target.closest('[data-cell]') : null; if (c) { const r = c.getBoundingClientRect(); mouse.tx = (e.clientX - r.left) / r.width * 2 - 1; mouse.ty = (e.clientY - r.top) / r.height * 2 - 1; } const id = c && c.getAttribute('data-cell'); tiles.forEach((t) => { t.over = !!id && t.id === id; }); }, { passive: true });
@@ -1016,7 +1018,7 @@
 
     document.body.appendChild(canvas); active = true; resize(); update(0.001);
     renderer.compile(scene, camera); draw(); // builds every shader while the cover is still on screen
-    api.on = true; api.tier = tierName; api.sync = (s) => { try { sync(s); } catch (e) { console.error('[sgt]', e); stopAll('error: ' + e.message); } }; api.cue = (n, d) => { try { cue(n, d); } catch (e) { console.error('[sgt]', e); stopAll('error: ' + e.message); } };
+    api.on = true; api.tier = tierName; api.sync = (s) => { api.state = s; try { sync(s); } catch (e) { console.error('[sgt]', e); stopAll('error: ' + e.message); } }; api.cue = (n, d) => { try { cue(n, d); } catch (e) { console.error('[sgt]', e); stopAll('error: ' + e.message); } };
     api.step = (s) => { if (asleep) return; const n = Math.max(1, Math.round(s / 0.0333)); for (let i = 0; i < n; i++) update(s / n); draw(); };
     api.info = () => ({ tier: tierName, calls: renderer.info.render.calls, tris: renderer.info.render.triangles, w: W, h: H, shot, mode, now, away });
     document.body.classList.add('sgt3d'); if (window.SGTBg) window.SGTBg.stop();

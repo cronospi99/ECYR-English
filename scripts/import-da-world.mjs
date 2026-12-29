@@ -897,7 +897,7 @@ let html = readFileSync(htmlPath, 'utf8');
 const moduleTag = html.match(/<script type="module" crossorigin src="([^"]+)"><\/script>/);
 if (!moduleTag) throw new Error(`${TAG} built index.html has no module script`);
 if (!moduleTag[1].startsWith(`${BASE}assets/`)) throw new Error(`${TAG} bundle is not under ${BASE}: ${moduleTag[1]}`);
-html = html.replace(moduleTag[0], `<script src="/modules/_bridge/ecyr-bridge.js" data-slug="${SLUG}"></script>\n    ${moduleTag[0]}`);
+html = html.replace(moduleTag[0], `<script src="/modules/_bridge/motion.js"></script>\n    <script src="/modules/_bridge/ecyr-bridge.js" data-slug="${SLUG}"></script>\n    ${moduleTag[0]}`);
 writeFileSync(htmlPath, html);
 console.log('  ✓ dist/index.html: ECYR bridge loads before the bundle');
 
@@ -907,7 +907,7 @@ if (existsSync(taxiPath)) {
   let taxiHtml = readFileSync(taxiPath, 'utf8');
   const taxiTag = taxiHtml.match(/<script type="module" crossorigin src="([^"]+)"><\/script>/);
   if (!taxiTag) throw new Error(`${TAG} built taxi.html has no module script`);
-  taxiHtml = taxiHtml.replace(taxiTag[0], `<script src="/modules/_bridge/ecyr-bridge.js" data-slug="taxi-rush"></script>\n    ${taxiTag[0]}`);
+  taxiHtml = taxiHtml.replace(taxiTag[0], `<script src="/modules/_bridge/motion.js"></script>\n    <script src="/modules/_bridge/ecyr-bridge.js" data-slug="taxi-rush"></script>\n    ${taxiTag[0]}`);
   writeFileSync(taxiPath, taxiHtml);
   console.log('  ✓ dist/taxi.html: Taxi Rush page with its own bridge slug');
 }

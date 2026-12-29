@@ -3,7 +3,8 @@
  * a "Trap Spotter" (correct or wrong? three lives) and a function quiz.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/motion';
 import { Check, Flame, Heart, HeartCrack, RotateCcw, Target, Trophy, X } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';

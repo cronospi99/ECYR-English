@@ -3,6 +3,9 @@
 @source not '../../.claude';
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* Less motion follows the app's own switch, not the computer's setting (src/lib/motion.ts). */
+@custom-variant motion-reduce (&:where(html.reduce-motion *));
+@custom-variant motion-safe (&:where(html:not(.reduce-motion) *));
 
 /* ---------------------------------------------------------------------------
    iOS semantic tokens (Human Interface Guidelines, light + dark)

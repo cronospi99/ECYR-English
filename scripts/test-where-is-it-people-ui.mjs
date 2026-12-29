@@ -25,7 +25,8 @@ const browser = await chromium.launch({ executablePath: exe, args: ['--use-angle
 const errors = [];
 async function open(size, query = '', opts = {}) {
   const [width, height] = SIZES[size];
-  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: opts.dpr ?? 1, isMobile: size === 'phone', hasTouch: size === 'phone' || size === 'tablet', reducedMotion: opts.reduced ? 'reduce' : 'no-preference' });
+  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: opts.dpr ?? 1, isMobile: size === 'phone', hasTouch: size === 'phone' || size === 'tablet' });
+  if (opts.reduced) await ctx.addInitScript(() => localStorage.setItem('ecyr:settings', JSON.stringify({ state: { reduceMotion: true }, version: 1 })));
   await ctx.addInitScript(() => { try { sessionStorage.setItem('ecyr:intro-seen', '1'); localStorage.setItem('wii:orbit-hint:v1', '1'); } catch { /* */ } });
   const page = await ctx.newPage();
   page.on('console', (m) => { if (m.type() === 'error' && !IGNORE.test(m.text())) errors.push(m.text().slice(0, 300)); });

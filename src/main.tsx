@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import { router } from './router';
+import { GraphicsNotice } from './components/game/GraphicsNotice';
 import { useAuth } from './store/auth';
 import { useSettings, applyTheme, applyAccessibility } from './store/settings';
 import { startSync } from './lib/sync';
@@ -42,6 +43,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Motion>
       <RouterProvider router={router} />
+      <GraphicsNotice router={router} />
     </Motion>
   </StrictMode>,
 );

@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Coins, Home, Music, Pause, Play, RotateCcw, Trophy, Volume2, VolumeX, MessageCircle, X, Check } from 'lucide-react';
 import { cn } from '@/lib/cn';
+import { useRetry3d } from '@/lib/graphics';
 import { TOONS } from '@/features/toons3d/runtime';
 import { GameTitle } from '@/components/brand/GameTitle';
 import { GameLangToggle } from '@/components/GameLangToggle';
@@ -68,6 +69,7 @@ export default function RunApp() {
   const [, force] = useState(0);
   const lang = useGameLang();
   const [err, setErr] = useState(false);
+  const { boot, again } = useRetry3d();
 
   useEffect(() => {
     requestAnimationFrame(() => window.dispatchEvent(new Event('app:ready')));
@@ -80,10 +82,10 @@ export default function RunApp() {
       g.onToast = (t) => { setToasts((a) => [...a.slice(-2), t]); setTimeout(() => setToasts((a) => a.filter((x) => x.id !== t.id)), 1900); };
       setGame(g);
       if (import.meta.env.DEV) (window as unknown as { __run: unknown }).__run = g;
-    } catch { setErr(true); }
+    } catch { host.current?.replaceChildren(); if (!again()) setErr(true); }
     return () => { document.title = prev; g?.dispose(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [boot]);
 
   const st = hud?.state ?? 'loading';
   const idx = TOONS.findIndex((t) => t.id === toon);

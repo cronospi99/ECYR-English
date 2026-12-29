@@ -64,4 +64,4 @@
 .fh-pad{border-radius:13px}.fh-pad button{width:44px;height:44px;border-top-width:2px}
   .fh-post{margin-top:6px}.fh-sign{margin-top:3px}.fh-sign>svg:first-child{width:62px;height:46px}.fh-tour{margin-top:9px}.fh-tour svg{height:38px}.fh-tour li b{font-size:16px}
 }
-@media (prefers-reduced-motion:reduce){.fh-closer{animation:none}}
+html.reduce-motion .fh-closer{animation:none}

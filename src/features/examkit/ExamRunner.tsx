@@ -7,7 +7,8 @@
  * count of plays when the learner moves around.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/motion';
 import { ArrowLeft, ArrowRight, Flag, LayoutGrid, Send, X } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';

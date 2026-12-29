@@ -184,9 +184,7 @@
   .fh-over{padding:44px 12px 12px}.fh-over .ty-end{width:min(100%,700px);padding-bottom:14px}.fh-over .ty-end-a{flex-direction:row;margin-top:14px;gap:12px}.fh-over .ty-end-a>*{flex:1}.fh-over .ty-s-xl .ty-face{min-height:50px;font-size:21px}
   .fh-trouble{padding-top:10px}.fh-trouble>svg{width:130px}
 }
-@media (prefers-reduced-motion:reduce){
-  .fm-go,.fw-bulbs,.fc-win>svg,.fb-awn,.fm-all [class^="fv-"]{animation:none!important}
-  .fw-rim,.fw-arm,.fc,.fc-box,.fb-b,.fb-in,.fm-cover>span{transition:none}
-  .fm-all.frozen{animation:fm-off .12s linear both}.fs-in{animation:none}
-  .fz>svg{animation:none}.fz{animation:ty-fade .12s linear both}.fz.bye{animation:fm-off .12s linear both}
-}
+html.reduce-motion .fm-go,html.reduce-motion .fw-bulbs,html.reduce-motion .fc-win>svg,html.reduce-motion .fb-awn,html.reduce-motion .fm-all [class^="fv-"]{animation:none!important}
+html.reduce-motion .fw-rim,html.reduce-motion .fw-arm,html.reduce-motion .fc,html.reduce-motion .fc-box,html.reduce-motion .fb-b,html.reduce-motion .fb-in,html.reduce-motion .fm-cover>span{transition:none}
+html.reduce-motion .fm-all.frozen{animation:fm-off .12s linear both}html.reduce-motion .fs-in{animation:none}
+html.reduce-motion .fz>svg{animation:none}html.reduce-motion .fz{animation:ty-fade .12s linear both}html.reduce-motion .fz.bye{animation:fm-off .12s linear both}

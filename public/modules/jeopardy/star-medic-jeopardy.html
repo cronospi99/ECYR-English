@@ -2,13 +2,14 @@
 <html>
 <head>
 <meta charset="utf-8">
+<script src="../_bridge/motion.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Star Galactic Trivia</title>
 <script src="../_bridge/ecyr-fx.js"></script>
 <script src="./support.js"></script>
 <script src="./sgt-audio.js?v=3"></script>
 <script src="./sgt-score.js?v=1"></script>
-<script src="./sgt-stage3d.js?v=2"></script>
+<script src="./sgt-stage3d.js?v=3"></script>
 </head>
 <body>
 <x-dc>
@@ -102,7 +103,7 @@ a:hover { color:#8be9ff; }
 .sgt-team1::after, .sgt-team2::after { content:""; position:absolute; inset:-2px; border-radius:14px; pointer-events:none; opacity:0; }
 .sgt-team1[data-active="1"]::after, .sgt-team2[data-active="1"]::after { animation:sgtPulse 2.4s ease-in-out infinite; }
 @keyframes sgtPulse { 0%,100%{opacity:0;} 50%{opacity:1; box-shadow:0 0 22px 3px rgba(255,212,71,.5), inset 0 0 14px rgba(255,212,71,.18);} }
-@media (prefers-reduced-motion: reduce) { .sgt-tile::after, .sgt-team1::after, .sgt-team2::after, .sgt-used, .sgt-used::before, .sgt-used::after { animation:none !important; } }
+html.reduce-motion .sgt-tile::after, html.reduce-motion .sgt-team1::after, html.reduce-motion .sgt-team2::after, html.reduce-motion .sgt-used, html.reduce-motion .sgt-used::before, html.reduce-motion .sgt-used::after { animation:none !important; }
 
 /* ---- The show: question panel, answer gate, points, finale ---- */
 @keyframes sgqIn { 0%{visibility:hidden; opacity:0; transform:perspective(1500px) translateY(20%) rotateX(-62deg) scale(.55);} 1%{visibility:visible;} 60%{opacity:1;} 100%{visibility:visible; opacity:1; transform:none;} }
@@ -850,11 +851,7 @@ class Component extends DCLogic {
   stage() { const g = window.SGTStage; return g && g.on ? g : null; }
   cue(name, data) { const g = this.stage(); if (g) g.cue(name, data); }
   calm() {
-    if (this._calm == null) {
-      this._calm = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
-      try { if (window.parent !== window && window.parent.document.documentElement.classList.contains("reduce-motion")) this._calm = true; } catch (e) { /* other origin */ }
-    }
-    return this._calm;
+    return window.ECYRMotion.less(); // the switch in the student's Profile (_bridge/motion.js)
   }
   pushStage() {
     const g = window.SGTStage; if (!g) return;
@@ -1315,7 +1312,6 @@ class Component extends DCLogic {
 (function () {
   var cv = document.createElement('canvas'); cv.id = 'sgt-bg'; cv.setAttribute('aria-hidden', 'true');
   var ctx = cv.getContext('2d'); if (!ctx) return;
-  var mq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   var W = 0, H = 0, dpr = 1, layers = [], neb = [], planets = [], comet = null, ship = null, nextComet = 0, nextShip = 0, raf = 0, last = 0, t = 0;
   var R = Math.random;
   function resize() {
@@ -1347,7 +1343,7 @@ class Component extends DCLogic {
   function frame(now) {
     raf = requestAnimationFrame(frame);
     var dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
-    var still = mq.matches; if (!still) t += dt;
+    var still = ECYRMotion.less(); if (!still) t += dt;
     ctx.clearRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'lighter';
     var i, j, g, n, p;
@@ -1419,7 +1415,7 @@ class Component extends DCLogic {
     document.body.appendChild(cv); resize(); nextComet = 2 + R() * 3; nextShip = 8 + R() * 10; start();
     var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(resize, 150); });
     document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
-    if (mq.addEventListener) mq.addEventListener('change', function () { if (mq.matches) { stop(); frame(performance.now()); stop(); } else start(); });
+    addEventListener('ecyr:motion', function () { if (ECYRMotion.less()) { stop(); frame(performance.now()); stop(); } else start(); });
   }
   if (document.body) init(); else addEventListener('DOMContentLoaded', init);
 })();

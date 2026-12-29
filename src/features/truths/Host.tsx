@@ -5,6 +5,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Check, GraduationCap, Hand, LogOut, Maximize, MessagesSquare, Minimize, Music, Pause, Play, RotateCcw, SkipForward, Sparkles, Trophy, UserPlus, Users, Volume2, VolumeX, Wifi, WifiOff, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
+import { useRetry3d } from '@/lib/graphics';
+import { lessMotion } from '@/lib/motion';
 import { JoinQr } from '@/components/ui/JoinQr';
 import { GameLangToggle } from '@/components/GameLangToggle';
 import { t, useGameLang } from '@/lib/gameLang';
@@ -29,6 +31,7 @@ export function HostScreen({ host, onExit }: { host: TruthsHost; onExit: () => v
   const box = useRef<HTMLDivElement>(null);
   const [sphere, setSphere] = useState<Sphere | null>(null);
   const [noGl, setNoGl] = useState(false);
+  const { boot, again } = useRetry3d();
   const [, setSnd] = useState(0);
   const [adding, setAdding] = useState(false);
   const [tutorial, setTutorial] = useState(false);
@@ -40,16 +43,17 @@ export function HostScreen({ host, onExit }: { host: TruthsHost; onExit: () => v
   // the sphere
   useEffect(() => {
     if (!box.current) return;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = lessMotion();
     const s = new Sphere(box.current, { reduced, low: lowEnd() });
-    if (!s.ok) { setNoGl(true); return; }
-    s.onFail = () => { setNoGl(true); setSphere(null); };
+    if (!s.ok) { setNoGl(true); again(); return; }
+    s.onFail = () => { setNoGl(true); setSphere(null); again(); };
+    setNoGl(false);
     s.setExpected(host.expected);
     s.seed(host.pieces.map((p) => colorOf(p.color)));
     setSphere(s);
     if (import.meta.env.DEV) (window as unknown as { __tts: unknown }).__tts = s;
     return () => s.dispose();
-  }, [host]);
+  }, [host, boot, again]);
   // the sphere follows the phase
   useEffect(() => {
     if (!sphere) return;

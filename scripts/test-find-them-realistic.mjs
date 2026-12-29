@@ -8,7 +8,7 @@
  * 0 errores de consola; multitud grande (≥ 34 personas, 56 en equipos normales) sin traspasarse ni atravesar objetos; costo de la
  * multitud acotado (LOD); tocar al correcto y a uno equivocado; capturas en .cache/rocketbox/shots/.
  * Además: recorrer los 6 mapas (memoria de la GPU estable), 5 ciclos entrar/salir (motores creados = liberados,
- * caché vacía) y prefers-reduced-motion.
+ * caché vacía) y "Reduce motion" del perfil.
  */
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
@@ -44,9 +44,10 @@ async function server() {
 const BACKENDS = [{ name: 'webgpu', q: '' }, { name: 'webgl2', q: '&webgl=1' }].filter((b) => !process.env.RB_BACKENDS || process.env.RB_BACKENDS.split(',').includes(b.name));
 const SIZES = [{ name: 'desktop', viewport: { width: 1440, height: 900 } }, { name: 'phone', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }];
 
-async function open(browser, base, backend, size, extra = {}) {
+async function open(browser, base, backend, size, { calm, ...extra } = {}) {
   const ctx = await browser.newContext({ viewport: size.viewport, isMobile: size.isMobile, hasTouch: size.hasTouch, deviceScaleFactor: size.isMobile ? 2 : 1, ...extra });
   await ctx.addInitScript(() => { try { sessionStorage.setItem('ecyr:intro-seen', '1'); } catch { /* */ } });
+  if (calm) await ctx.addInitScript(() => localStorage.setItem('ecyr:settings', JSON.stringify({ state: { reduceMotion: true }, version: 1 })));
   const page = await ctx.newPage();
   const errors = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 300)); });
@@ -133,7 +134,7 @@ async function main() {
       await ctx.close();
     }
     // movimiento reducido: nadie camina (todos quietos en su sitio)
-    const { ctx, page, errors } = await open(browser, base, BACKENDS[BACKENDS.length - 1], SIZES[0], { reducedMotion: 'reduce' });
+    const { ctx, page, errors } = await open(browser, base, BACKENDS[BACKENDS.length - 1], SIZES[0], { calm: true });
     await play(page);
     const still = await page.evaluate(() => window.__ecyrRocketbox.scene.agents.every((a) => !a.moving));
     ok(still, 'movimiento reducido: nadie camina');

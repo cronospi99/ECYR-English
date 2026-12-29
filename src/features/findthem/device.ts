@@ -2,7 +2,7 @@
  * Find Them!: qué puede hacer este dispositivo (sin three.js: entra en el paquete de la página).
  */
 export const isMobile = () => typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-export const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+export { lessMotion as reducedMotion } from '@/lib/motion';
 
 let webgl2 = false;
 /** ¿Hay WebGL2? El contexto de prueba se suelta enseguida; solo se recuerda el sí (un fallo puede ser pasajero). */

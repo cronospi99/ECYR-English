@@ -34,6 +34,7 @@ import { Pedestrians, CROWD_TIERS } from './pedestrians';
 import { Reactions } from './reactions';
 import { TaxiEvents } from './events';
 import { Watch, newRide } from './watch';
+import { calm } from '../core/motion';
 import { CRASH, NEAR, TOUCH, contact, knock } from './contact';
 import { Hands, KEYS } from './pad';
 import { Notices, RANK, fitText, type Rank } from './notices';
@@ -184,8 +185,8 @@ export class TaxiMode {
   private camSide = 0;
   private camSideV = 0;
   private camYaw = 0;
-  /** The device asks for less movement: no shake, no roll. */
-  private readonly calm = matchMedia('(prefers-reduced-motion: reduce)');
+  /** "Reduce motion" is on in the Profile: no shake, no roll. */
+  private readonly calm = calm;
   private street: TaxiTraffic | null = null;
   /** People on the pavements (ECYR). */
   private walkers: Pedestrians | null = null;

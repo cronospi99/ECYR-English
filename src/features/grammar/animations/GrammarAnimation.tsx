@@ -9,7 +9,8 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/motion';
 import { ArrowDown, Check, ChevronLeft, ChevronRight, Lightbulb, Pause, Play, RotateCcw, Volume2, VolumeX, X } from 'lucide-react';
 import { speak, speakSpanish, stopSpeaking } from '@/lib/speech';
 import { useProgress } from '@/store/progress';

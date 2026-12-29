@@ -601,8 +601,8 @@
    point of contact (see the JS that sets --rx/--ry).
 
    The layers are pseudo-elements so no markup changes, and everything is
-   pointer-events:none so hit targets are unchanged. Under
-   prefers-reduced-motion the sweep and ripple are dropped and only the
+   pointer-events:none so hit targets are unchanged. With
+   "Reduce motion" on (Profile) the sweep and ripple are dropped and only the
    colour/elevation change remains.
    ========================================================================= */
 .ielts-app .btn{

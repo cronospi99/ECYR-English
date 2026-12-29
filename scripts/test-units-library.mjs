@@ -23,7 +23,8 @@ const errors = [];
 const browser = await chromium.launch({ executablePath: fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined });
 
 async function open(viewport, progress) {
-  const context = await browser.newContext({ viewport, reducedMotion: 'reduce' });
+  const context = await browser.newContext({ viewport });
+  await context.addInitScript(() => localStorage.setItem('ecyr:settings', JSON.stringify({ state: { reduceMotion: true }, version: 1 })));
   if (progress)
     await context.addInitScript((p) => {
       if (!localStorage.getItem('ecyr:progress')) localStorage.setItem('ecyr:progress', p);

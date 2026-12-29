@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { usePrefersReduced } from '@/features/events/ui';
 import { t } from '@/lib/gameLang';
+import { useRetry3d } from '@/lib/graphics';
 import { BY_CODE, countryAt, type World } from './graph';
 import { MODAL_ONLY } from './data/links';
 import { MODAL_BY_CODE } from './data/modals';
@@ -62,6 +63,7 @@ export function GlobeView({ world, marks, newest, links, focus, pin, reveal, onP
   const flat = useRef<HTMLCanvasElement>(null);
   const reduced = usePrefersReduced();
   const [mode, setMode] = useState<'loading' | '3d' | '2d'>('loading');
+  const { boot, again } = useRetry3d();
   const latest = useRef({ marks, newest, links, focus });
   latest.current = { marks, newest, links, focus };
   const focusKey = focus.join(',');
@@ -79,12 +81,13 @@ export function GlobeView({ world, marks, newest, links, focus, pin, reveal, onP
           g.focus(l.focus);
           setMode('3d');
         } catch {
-          setMode('2d');
+          setMode('2d'); // the flat map meanwhile
+          again();
         }
       })
-      .catch(() => alive && setMode('2d'));
+      .catch(() => { if (alive) { setMode('2d'); again(); } });
     return () => { alive = false; globe.current?.dispose(); globe.current = null; };
-  }, [world]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [world, boot]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // a new route: look at both ends again
   useEffect(() => { if (mode === '3d') globe.current?.focus(focusKey.split(',')); }, [focusKey, mode]);

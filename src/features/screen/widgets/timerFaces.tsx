@@ -41,16 +41,14 @@ export const TIMER_STYLES: { value: TimerStyle; label: string }[] = [
 ];
 
 export const TIMER_CSS = `
-@media (prefers-reduced-motion: no-preference) {
-  .tf-shake { animation: tf-shake .45s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 90%; }
-  .tf-wiggle { animation: tf-wiggle .12s linear infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
-  .tf-pulse { animation: tf-pulse 1s ease-in-out infinite; }
-  .tf-twinkle { animation: tf-twinkle 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-  .tf-scan { animation: tf-scan 1.2s linear infinite; }
-  .tf-fall { animation: tf-fall .5s linear infinite; }
-  .tf-slide { animation: tf-slide 1s linear infinite; }
-  .tf-bob { animation: tf-bob 2.4s ease-in-out infinite; }
-}
+:where(html:not(.reduce-motion)) .tf-shake { animation: tf-shake .45s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 90%; }
+:where(html:not(.reduce-motion)) .tf-wiggle { animation: tf-wiggle .12s linear infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+:where(html:not(.reduce-motion)) .tf-pulse { animation: tf-pulse 1s ease-in-out infinite; }
+:where(html:not(.reduce-motion)) .tf-twinkle { animation: tf-twinkle 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+:where(html:not(.reduce-motion)) .tf-scan { animation: tf-scan 1.2s linear infinite; }
+:where(html:not(.reduce-motion)) .tf-fall { animation: tf-fall .5s linear infinite; }
+:where(html:not(.reduce-motion)) .tf-slide { animation: tf-slide 1s linear infinite; }
+:where(html:not(.reduce-motion)) .tf-bob { animation: tf-bob 2.4s ease-in-out infinite; }
 @keyframes tf-shake { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-5deg) } 75% { transform: rotate(5deg) } }
 @keyframes tf-wiggle { from { transform: rotate(-14deg) } to { transform: rotate(14deg) } }
 @keyframes tf-pulse { 0%,100% { opacity: 1 } 50% { opacity: .45 } }

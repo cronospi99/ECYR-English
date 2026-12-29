@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { lessMotion } from '@/lib/motion';
 import type { ThemeId } from '@/lib/clueHunt/types';
 import { sfx } from './sfx';
 
@@ -11,7 +12,7 @@ export function Fireworks({ sound = true, theme = 'diwali' }: { sound?: boolean;
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const cv = ref.current!, ctx = cv.getContext('2d')!;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = lessMotion();
     const parts: P[] = [];
     let raf = 0, last = performance.now(), nextBurst = 0;
     const fit = () => { cv.width = cv.clientWidth; cv.height = cv.clientHeight; };

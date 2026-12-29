@@ -5,7 +5,8 @@
  * `deadline` makes it hand in whatever is done when the section time runs out).
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/motion';
 import { ArrowRight, CheckCircle2, Eye, Loader2, Mic, RotateCcw, Send, Sparkles, Square, Trophy, Volume2, XCircle } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button, ButtonLink } from '@/components/ui/Button';

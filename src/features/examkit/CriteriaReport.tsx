@@ -5,7 +5,8 @@
  * note), corrections and a version one level up.
  */
 import { useState, type ReactNode } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/motion';
 import { ChevronRight, Sparkles, Volume2 } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { speakAs } from '@/lib/speech';

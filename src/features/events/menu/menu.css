@@ -160,13 +160,11 @@
   .ev-floor .b0 { left: 6%; } .ev-floor .b1 { left: 36%; } .ev-floor .b2 { left: 70%; }
   .ev-btn { font-size: 20px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .ev.intro { animation: ev-fade .2s both; } .ev.leaving { animation: none; }
-  @keyframes ev-fade { from { opacity: 0; } }
-  .ev-grain, .ev-stripes i, .ev-frame .bulbs i, .ev-title, .ev-title .lt, .ev-sech .ic, .ev-floor .b, .ev-flame, .ev-led, .ev-wire, .ev-btn:hover, .ev-card:hover .ev-play, .ev-card:hover .ev-lens, .ev-dialog { animation: none !important; }
-  .ev-card, .ev-chip, .ev-btn { transition: none; }
-  .ev-floor .b { transform: none; }
-}
+html.reduce-motion .ev.intro { animation: ev-fade .2s both; } html.reduce-motion .ev.leaving { animation: none; }
+@keyframes ev-fade { from { opacity: 0; } }
+html.reduce-motion .ev-grain, html.reduce-motion .ev-stripes i, html.reduce-motion .ev-frame .bulbs i, html.reduce-motion .ev-title, html.reduce-motion .ev-title .lt, html.reduce-motion .ev-sech .ic, html.reduce-motion .ev-floor .b, html.reduce-motion .ev-flame, html.reduce-motion .ev-led, html.reduce-motion .ev-wire, html.reduce-motion .ev-btn:hover, html.reduce-motion .ev-card:hover .ev-play, html.reduce-motion .ev-card:hover .ev-lens, html.reduce-motion .ev-dialog { animation: none !important; }
+html.reduce-motion .ev-card, html.reduce-motion .ev-chip, html.reduce-motion .ev-btn { transition: none; }
+html.reduce-motion .ev-floor .b { transform: none; }
 
 /* Bingo cards with two host modes */
 .ev-card.two:hover { transform: translateY(-3px); }

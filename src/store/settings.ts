@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { setLessMotion } from '@/lib/motion';
 import type { PersonaId } from '@/lib/tts/voices';
 
 export type ThemePref = 'system' | 'light' | 'dark';
@@ -48,9 +49,8 @@ export function applyTheme(t: ThemePref) {
 
 /** Reflects the accessibility settings as classes on <html> (styles live in index.css). */
 export function applyAccessibility(s: Pick<SettingsState, 'reduceMotion' | 'moreContrast'>) {
-  const html = document.documentElement;
-  html.classList.toggle('reduce-motion', s.reduceMotion);
-  html.classList.toggle('more-contrast', s.moreContrast);
+  setLessMotion(s.reduceMotion);
+  document.documentElement.classList.toggle('more-contrast', s.moreContrast);
 }
 
 export const useSettings = create<SettingsState>()(

@@ -4,7 +4,8 @@
  * need (see tools.tsx); ModalsPage puts them together behind a Segmented.
  */
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/motion';
 import {
   Ban,
   BookOpen,

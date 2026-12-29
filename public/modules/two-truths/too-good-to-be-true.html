@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="../_bridge/motion.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Too Good To Be True · Impostor words</title>
 <script src="../_bridge/ecyr-bridge.js" data-slug="too-good-to-be-true"></script>
@@ -311,7 +312,7 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
 @keyframes toastOut { to { opacity: 0; transform: translate(-50%, 10px); } }
 @keyframes joinPop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } 100% { transform: none; } }
 @keyframes joinTeam { from { transform: scale(.85); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .np-ov, .np, .np-toast, .np-toast.out, .tm li.joined, .tm.joined { animation: none; } .np-team { transition: none; } }
+html.reduce-motion .np-ov, html.reduce-motion .np, html.reduce-motion .np-toast, html.reduce-motion .np-toast.out, html.reduce-motion .tm li.joined, html.reduce-motion .tm.joined { animation: none; } html.reduce-motion .np-team { transition: none; }
 @media (max-width: 640px) { .np { padding: 18px 16px 16px; border-radius: 22px; } .np .acts .btn { flex: 1 1 auto; } .np-toast { bottom: 16px; font-size: 14px; } }
 @media (max-width: 640px) { .card .t { font-size: 10px; line-height: 1.15; } .card .t em { display: none; } .card { padding: 4px; } .wrap { padding-top: 84px; } .stake .now { margin-left: 0; width: 100%; } }
 </style>

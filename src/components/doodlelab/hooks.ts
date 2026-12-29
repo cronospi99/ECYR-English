@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { useSettings } from '@/store/settings';
+import { useReducedMotion } from '@/lib/motion';
 
 export const savedName = () => { try { return localStorage.getItem('dd:name') ?? ''; } catch { return ''; } };
 export const store = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* ignore */ } };
@@ -29,12 +29,8 @@ export function useMedia(q: string) {
     () => matchMedia(q).matches,
   );
 }
-/** Less motion: the system preference or the app's own switch. */
-export function useCalm() {
-  const sys = useMedia('(prefers-reduced-motion: reduce)');
-  const own = useSettings((s) => s.reduceMotion);
-  return sys || own;
-}
+/** Less motion: only the app's own switch ("Reduce motion" in Profile), never the computer's setting. */
+export const useCalm = useReducedMotion;
 /** Two-column layouts: laptops, projectors and tablets lying down. */
 export const useWide = () => useMedia('(min-width: 900px) and (orientation: landscape)');
 

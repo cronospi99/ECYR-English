@@ -3,7 +3,8 @@
  * (estimated band + XP through progress.award with ref "toefl:<task>:<set>").
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/motion';
 import { ArrowRight, CheckCircle2, Eye, Loader2, Mic, Send, Sparkles, Square, Undo2, Volume2, XCircle } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';

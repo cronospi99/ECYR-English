@@ -7,7 +7,8 @@
  * hears the audio to judge pronunciation (without audio it reads the transcript).
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/motion';
 import { Eye, Loader2, Mic, Sparkles, Square, Volume2 } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';

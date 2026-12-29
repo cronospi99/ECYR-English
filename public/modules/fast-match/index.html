@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8" />
+<script src="../_bridge/motion.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <title>Fast Match · ECYR English</title>
@@ -70,7 +71,7 @@
   @keyframes fm-spin { to { transform: rotate(360deg); } }
   #start .chip:disabled, #start .seg button:disabled { opacity: .5; cursor: progress; }
   .load-note { min-height: 1.3em; margin-top: -4px; font-size: 13px; color: var(--label-2); text-align: center; }
-  @media (prefers-reduced-motion: reduce) { .start-btn .load-fill { transition: none; } .start-btn.waiting .start-txt::before { animation: none; } }
+  html.reduce-motion .start-btn .load-fill { transition: none; } html.reduce-motion .start-btn.waiting .start-txt::before { animation: none; }
 </style>
 </head>
 <body>

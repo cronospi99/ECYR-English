@@ -10,6 +10,7 @@ import { Link, Route, Routes } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, Check, ChevronLeft, ChevronRight, Coins, Flag, Home, Music, Pause, Play, RotateCcw, Smartphone, Trophy, Users, Volume2, VolumeX, Wind, Wrench, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
+import { useRetry3d } from '@/lib/graphics';
 import { TOONS } from '@/features/toons3d/runtime';
 import { CSS, Btn, Dot, PLACE_COL, Seg, Stepper, TIER, Toggle, initialToon, useClient } from './ui';
 import { LiveClassHome, LiveHostRoute, LiveJoin, LivePlayRoute, LiveLobby, LiveResults, LivePodium, LiveScore } from './LiveScreens';
@@ -265,6 +266,7 @@ function RaceScreen({ client }: { client?: RacersClient }) {
   const [splat, setSplat] = useState<{ id: number; kind: 'ink' | 'hit' } | null>(null);
   const [toon, setToon] = useState(initialToon);
   const [err, setErr] = useState(false);
+  const { boot, again } = useRetry3d();
   const [, force] = useState(0);
   const [showReview, setShowReview] = useState(false);
   const [touchUi] = useState(() => typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches);
@@ -304,13 +306,13 @@ function RaceScreen({ client }: { client?: RacersClient }) {
       g.onToast = (x) => { setToasts((a) => [...a.slice(-2), x]); setTimeout(() => setToasts((a) => a.filter((y) => y.id !== x.id)), x.brief ? 950 : 1900); };
       setGame(g);
       if (import.meta.env.DEV || location.search.includes('rdebug')) Object.assign(window, { __racers: g, __THREE: THREE });
-    } catch { setErr(true); }
+    } catch { host.current?.replaceChildren(); if (!again()) setErr(true); }
     const orient = () => setPortrait(window.innerHeight > window.innerWidth * 1.05);
     orient();
     window.addEventListener('resize', orient);
     return () => { document.title = prev; window.removeEventListener('resize', orient); g?.dispose(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [boot]);
   useEffect(() => { if (hud?.state !== 'finish') setShowReview(false); }, [hud?.state]);
   useEffect(() => { if (game) { game.autoGas = touchUi && gas === 'auto'; game.haptics = touchUi; } try { localStorage.setItem('racers:gas', gas); } catch { /* ignore */ } }, [game, gas, touchUi]);
   useEffect(() => { try { localStorage.setItem('racers:steer', steerMode); } catch { /* ignore */ } }, [steerMode]);

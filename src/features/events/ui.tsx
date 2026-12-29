@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useReducedMotion } from '@/lib/motion';
 
 /** Loads a Google Fonts stylesheet only while a screen that needs it is open. */
 export function useFonts(id: string, href: string) {
@@ -19,14 +20,8 @@ export function useLive(o: { subscribe: (f: () => void) => () => void } | null |
 }
 export function useTick(ms = 500) { const [, s] = useState(0); useEffect(() => { const i = setInterval(() => s((n) => n + 1), ms); return () => clearInterval(i); }, [ms]); }
 
-const RM = '(prefers-reduced-motion: reduce)';
-export function usePrefersReduced() {
-  return useSyncExternalStore(
-    (f) => { const m = window.matchMedia(RM); m.addEventListener('change', f); return () => m.removeEventListener('change', f); },
-    () => window.matchMedia(RM).matches,
-    () => false,
-  );
-}
+/** Less motion: the app's own switch. */
+export const usePrefersReduced = useReducedMotion;
 
 /** Text that types itself (25 ms/char). Instant with reduced motion. */
 export function useTyped(text: string, ms = 25) {

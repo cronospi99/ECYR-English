@@ -149,7 +149,7 @@ export const TAXI_CSS = /* css */ `
 @keyframes ttNudge { 50% { transform: translateX(4px); } }
 @keyframes ttFade { from { opacity: 0; transform: translateY(4px); } }
 @keyframes ttBlink { 50% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .tt-city, .tt-road, .tt-stars, .tt-btn, .tt-menu .tr-logo, .tt-press, .tt-btn.play .go { animation: none; } }
+html.reduce-motion .tt-city, html.reduce-motion .tt-road, html.reduce-motion .tt-stars, html.reduce-motion .tt-btn, html.reduce-motion .tt-menu .tr-logo, html.reduce-motion .tt-press, html.reduce-motion .tt-btn.play .go { animation: none; }
 @keyframes txPulse { 50% { filter: brightness(1.12); transform: skewX(-6deg) scale(1.02); } }
 
 /* ---------- HUD (docs/taxi-arte-v2.md, section C) ---------- */
@@ -395,5 +395,5 @@ html.tx-touchmode .tx-music { left: calc(50% - 66px - 48px); bottom: calc(10px +
 .tx-focus { outline: 4px solid #38d6ff !important; outline-offset: 2px; }
 .tx-hint { flex: 1 1 100%; font-weight: 600; color: #9fb3d9; }
 /* (none, not "very short": their last frame is invisible) */
-@media (prefers-reduced-motion: reduce) { .tx-count, .tx-call, .tx-res .box, .tx-combo.pop, .tx-arrow { animation: none; } .tx-flash { display: none; } }
+html.reduce-motion .tx-count, html.reduce-motion .tx-call, html.reduce-motion .tx-res .box, html.reduce-motion .tx-combo.pop, html.reduce-motion .tx-arrow { animation: none; } html.reduce-motion .tx-flash { display: none; }
 `;

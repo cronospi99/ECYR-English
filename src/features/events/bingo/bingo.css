@@ -180,10 +180,8 @@
   .bw-card { margin: 0 auto; width: min(320px, 90vw); }
   .bw-podium { justify-content: center; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .bh-ball, .bh-card, .bw, .bw h1, .bw-podium > div, .bw-curtain, .bh-hist li, .bc-cell.is-marked, .bc-stamp, .bc-cell.is-rej, .bp-bingo, .bh-pl.close .bh-bar, .bp-wait-dot { animation: none !important; }
-  .bc-x { animation-duration: .01s; opacity: 1; }
-}
+html.reduce-motion .bh-ball, html.reduce-motion .bh-card, html.reduce-motion .bw, html.reduce-motion .bw h1, html.reduce-motion .bw-podium > div, html.reduce-motion .bw-curtain, html.reduce-motion .bh-hist li, html.reduce-motion .bc-cell.is-marked, html.reduce-motion .bc-stamp, html.reduce-motion .bc-cell.is-rej, html.reduce-motion .bp-bingo, html.reduce-motion .bh-pl.close .bh-bar, html.reduce-motion .bp-wait-dot { animation: none !important; }
+html.reduce-motion .bc-x { animation-duration: .01s; opacity: 1; }
 
 /* palettes of the light picture-card themes (medical is the reference; the rest only change these variables) */
 .bg[data-theme='medical'], .bw[data-theme='medical'] { --tn-dark: #08333A; --tn-bg2: #0F6B73; --tn-top: #138a92; --tn-line: #0F8B8D; --tn-ink: #12343B; --tn-muted: #4F7A80; --tn-soft: #D7F3EF; --tn-alt: #8FD3CE; --tn-accent: #FF8A94; --tn-bad: #FFB3BC; --tn-onmuted: #BFE3E0; --tn-glow: rgba(143,211,206,.45); --tn-markglow: rgba(15,139,141,.35); --tn-win: #031C20F2; }
@@ -259,10 +257,8 @@
 .bh-center.shown::before { opacity: 1; animation: bh-rays 40s linear infinite; }
 @keyframes bh-rays { to { transform: rotate(360deg); } }
 
-@media (prefers-reduced-motion: reduce) {
-  .bp-ticket.hot, .bp-letters span, .bp-ring.hot, .bp-clue > span, .bp-bingo::after, .bh-center.shown::before { animation: none !important; }
-  .bp-ring .val, .bh-meter i { transition: none; }
-}
+html.reduce-motion .bp-ticket.hot, html.reduce-motion .bp-letters span, html.reduce-motion .bp-ring.hot, html.reduce-motion .bp-clue > span, html.reduce-motion .bp-bingo::after, html.reduce-motion .bh-center.shown::before { animation: none !important; }
+html.reduce-motion .bp-ring .val, html.reduce-motion .bh-meter i { transition: none; }
 
 /* ------------------------------------------------------------------ long words fit whole (Dec 2026)
    --w = letters of the label's longest line in two lines (Card.tsx); .6 / .76 / .5 = width of a letter in em (Barlow,

@@ -662,17 +662,15 @@ const flapKeyframes = (() => {
 export const WHEEL_CSS = `
 .cw-bulbs { --cw-p: 2.6s }
 .cw-bulbs.cw-fast { --cw-p: .7s }
-@media (prefers-reduced-motion: no-preference) {
-  .cw-bulb { animation: cw-bulb var(--cw-p) linear infinite; }
-  .cw-drop { animation: cw-drop ${SPIN_MS / 1000}s linear both; }
-  .cw-flap { animation: cw-flap ${SPIN_MS / 1000}s linear both; }
-  .cw-neon { animation: cw-neon 2.4s ease-in-out infinite; }
-  .cw-neon.cw-fast { animation-duration: .35s; }
-  .cw-dash { animation: cw-dash 6s linear infinite; }
-  .cw-dash.cw-fast { animation-duration: .8s; }
-  .cw-lever-knob { animation: cw-lever-knob 1.1s cubic-bezier(.3,.7,.4,1) both; }
-  .cw-lever-stick { animation: cw-lever-stick 1.1s cubic-bezier(.3,.7,.4,1) both; }
-}
+:where(html:not(.reduce-motion)) .cw-bulb { animation: cw-bulb var(--cw-p) linear infinite; }
+:where(html:not(.reduce-motion)) .cw-drop { animation: cw-drop ${SPIN_MS / 1000}s linear both; }
+:where(html:not(.reduce-motion)) .cw-flap { animation: cw-flap ${SPIN_MS / 1000}s linear both; }
+:where(html:not(.reduce-motion)) .cw-neon { animation: cw-neon 2.4s ease-in-out infinite; }
+:where(html:not(.reduce-motion)) .cw-neon.cw-fast { animation-duration: .35s; }
+:where(html:not(.reduce-motion)) .cw-dash { animation: cw-dash 6s linear infinite; }
+:where(html:not(.reduce-motion)) .cw-dash.cw-fast { animation-duration: .8s; }
+:where(html:not(.reduce-motion)) .cw-lever-knob { animation: cw-lever-knob 1.1s cubic-bezier(.3,.7,.4,1) both; }
+:where(html:not(.reduce-motion)) .cw-lever-stick { animation: cw-lever-stick 1.1s cubic-bezier(.3,.7,.4,1) both; }
 @keyframes cw-bulb { 0%,100% { opacity: .35 } 8% { opacity: 1 } 30% { opacity: .35 } }
 @keyframes cw-drop {
   0% { transform: translateY(0) } 5% { transform: translateY(-4.3px) } 66% { transform: translateY(-4.3px) }

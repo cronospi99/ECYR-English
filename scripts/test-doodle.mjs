@@ -71,8 +71,9 @@ function watch(page, who) {
     errors.push(`${who}: ${m.text().slice(0, 300)}`);
   });
 }
-async function open(browser, base, who, w, h, opts = {}) {
+async function open(browser, base, who, w, h, { calm, ...opts } = {}) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, ...opts });
+  if (calm) await ctx.addInitScript(() => localStorage.setItem('ecyr:settings', JSON.stringify({ state: { reduceMotion: true }, version: 1 }))); // "Reduce motion" del perfil
   await ctx.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
   const page = await ctx.newPage();
   page.setDefaultTimeout(45_000);
@@ -283,7 +284,7 @@ async function timeOut(browser, base) {
 
 /* ---------------------------------------------------------------- 3. movimiento reducido y limpieza */
 async function calm(browser, base) {
-  const p = await open(browser, base, 'reducido', 390, 844, { ...PHONE, reducedMotion: 'reduce' });
+  const p = await open(browser, base, 'reducido', 390, 844, { ...PHONE, calm: true });
   await p.go('/doodle'); await p.waitForSelector('.dd-home');
   const f = () => p.evaluate(() => window.__ddfx.cosmos.frames);
   await sleep(500); const a = await f(); await sleep(700);

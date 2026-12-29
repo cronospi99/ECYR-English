@@ -110,7 +110,7 @@ export const Backdrop = memo(function Backdrop({ season }: { season: Season }) {
 .wt-p-summer{background:radial-gradient(closest-side,rgba(255,250,210,.35),rgba(255,250,210,0))!important;animation:wt-shimmer ease-in-out infinite alternate}
 @keyframes wt-fall{0%{transform:translate3d(0,0,0) rotate(var(--r))}100%{transform:translate3d(var(--dx),110vh,0) rotate(calc(var(--r) + 540deg))}}
 @keyframes wt-shimmer{0%{transform:scale(.8);opacity:.2}100%{transform:scale(1.25);opacity:.7}}
-@media (prefers-reduced-motion: reduce){.wt-p{animation:none!important;display:none}}
+html.reduce-motion .wt-p{animation:none!important;display:none}
 `}</style>
     </div>
   );

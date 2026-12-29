@@ -181,9 +181,7 @@
 @keyframes ty-shake{0%,100%{transform:none}17%,50%,83%{transform:translateX(-8px)}33%,67%{transform:translateX(8px)}}
 @keyframes ty-star{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 @keyframes ty-bob{50%{transform:translateY(-4px)}}
-@media (prefers-reduced-motion:reduce){
-  .ty-in,.ty .ty-say,.ty-end,.ty-res.ok{animation:ty-fade .12s linear both}
-  .ty-cube .ty-face,.ty-tag,.ty-tick,.ty-score b,.ty-res.bad,.ty-seal.hit>svg,.ty-star .on,.ty-track .now,.ty-wheel,.ty-cab,.ty-cloud,.ty-win,.ty-bar.wait>i{animation:none!important}
-  .ty-spark{animation:none;opacity:1}
-  .ty-face,.ty-cube,.ty-studs>i,.ty-round>*{transition:none}
-}
+html.reduce-motion .ty-in,html.reduce-motion .ty .ty-say,html.reduce-motion .ty-end,html.reduce-motion .ty-res.ok{animation:ty-fade .12s linear both}
+html.reduce-motion .ty-cube .ty-face,html.reduce-motion .ty-tag,html.reduce-motion .ty-tick,html.reduce-motion .ty-score b,html.reduce-motion .ty-res.bad,html.reduce-motion .ty-seal.hit>svg,html.reduce-motion .ty-star .on,html.reduce-motion .ty-track .now,html.reduce-motion .ty-wheel,html.reduce-motion .ty-cab,html.reduce-motion .ty-cloud,html.reduce-motion .ty-win,html.reduce-motion .ty-bar.wait>i{animation:none!important}
+html.reduce-motion .ty-spark{animation:none;opacity:1}
+html.reduce-motion .ty-face,html.reduce-motion .ty-cube,html.reduce-motion .ty-studs>i,html.reduce-motion .ty-round>*{transition:none}

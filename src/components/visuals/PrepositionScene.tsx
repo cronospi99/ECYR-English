@@ -1,5 +1,5 @@
 /* Dibujos SVG para enseñar preposiciones (Vocabulary). Sin texto que revele la respuesta. */
-import { useReducedMotion } from 'motion/react';
+import { useReducedMotion } from '@/lib/motion';
 import { MOVEMENT } from './prepositions/movement';
 import type { Scene } from './prepositions/pieces';
 import { PLACE } from './prepositions/place';

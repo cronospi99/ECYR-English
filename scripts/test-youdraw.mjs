@@ -59,8 +59,9 @@ async function start() {
 }
 
 const errors = [];
-async function open(browser, base, who, w, h, opts = {}) {
+async function open(browser, base, who, w, h, { calm, ...opts } = {}) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, ...opts });
+  if (calm) await ctx.addInitScript(() => localStorage.setItem('ecyr:settings', JSON.stringify({ state: { reduceMotion: true }, version: 1 }))); // "Reduce motion" del perfil
   await ctx.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
   const page = await ctx.newPage();
   page.setDefaultTimeout(45_000);
@@ -225,7 +226,7 @@ async function game(browser, base) {
 }
 
 async function calm(browser, base) {
-  const h = await open(browser, base, 'tranquilo', 1366, 768, { reducedMotion: 'reduce' });
+  const h = await open(browser, base, 'tranquilo', 1366, 768, { calm: true });
   await h.go('/youdraw');
   ok(await h.evaluate(() => !document.querySelector('.dd-root svg animate')), 'movimiento reducido: sin dibujo en bucle');
   await openRoom(h);
@@ -279,7 +280,7 @@ async function late(browser, base) {
 /** La consola del docente en español (los textos más largos): cabe en una fila en portátil y proyector. */
 async function bars(browser, base) {
   for (const [w, hh] of [[1920, 1080], [1366, 768], [1280, 720], [1024, 768]]) {
-    const h = await open(browser, base, `consola ${w}`, w, hh, { reducedMotion: 'reduce' });
+    const h = await open(browser, base, `consola ${w}`, w, hh, { calm: true });
     await h.addInitScript(() => localStorage.setItem('games:lang', 'es'));
     await openRoom(h);
     await h.evaluate(() => { const y = window.__yd; ['Ana', 'Beto', 'Cata', 'Dani'].forEach((name, i) => y.players.set('q' + i, { peer: 'q' + i, name, av: i * 999, score: i * 100, online: true, guessed: false, gain: 0, drawn: 0, lastGuess: 0 })); y.start(); y.addRounds(4); });
