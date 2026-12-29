@@ -317,9 +317,14 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
 .tm .tm-go { position: relative; } .tm .tm-go .tn, .tm .tm-go .ts { display: block; } .tm:not(.on) .tm-go .tn { padding-right: 34px; }
 .tm .tm-go .give { position: absolute; top: -3px; right: -3px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--tc) 26%, transparent); color: var(--tc); font-size: 14px; transition: background .15s, color .15s; }
 .tm li:has(button) { padding: 0; } .tm li button { padding: 5px 9px; min-height: 34px; border-radius: 10px; transition: background .15s, box-shadow .15s; }
-.tm:not(.on):hover, .tm:not(.on):focus-within { opacity: .92; filter: none; }
-.tm .tm-go:hover .give { background: var(--tc); color: #12062e; }
-.tm li:not(.me) button:hover { background: color-mix(in srgb, var(--tc) 26%, transparent); box-shadow: inset 0 0 0 2px var(--tc); }
+@media (hover: hover) {
+  .tm:not(.on):hover { opacity: .92; filter: none; }
+  .tm .tm-go:hover .give { background: var(--tc); color: #12062e; }
+  .tm li:not(.me) button:hover { background: color-mix(in srgb, var(--tc) 26%, transparent); box-shadow: inset 0 0 0 2px var(--tc); }
+}
+.tm:not(.on):focus-within, .tm.hit { opacity: 1; filter: none; } .tm.hit { border-color: var(--red); }
+.top.many { margin-bottom: 20px; }
+.two { display: flex; flex-wrap: wrap; column-gap: 28px; }
 .tm button:focus-visible, .tmr button:focus-visible, .chip.tog:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 @media (pointer: coarse) { .tm li button { min-height: 44px; } }
 /* points that change without a card: they fall next to the score */
@@ -350,7 +355,7 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
 @keyframes fxBump { 40% { transform: scale(1.14); border-color: var(--gold); } } .fx-ctl input.bump { animation: fxBump .28s ease-out; }
 .fx-last { min-height: 22px; margin-top: 14px; color: #E6E0F7; font-weight: 700; font-size: 15px; }
 .fx .acts .btn { display: inline-flex; align-items: center; gap: 8px; } .fx .acts .undo { margin-right: auto; } .fx .acts .undo:disabled { opacity: .4; cursor: default; }
-@media (max-width: 640px) { .fx-row { grid-template-columns: 1fr; } .fx-ctl button { flex: 1 1 0; min-width: 0; font-size: 15px; } .np .fx-ctl input { flex: 1.5 1 0; width: auto; min-width: 0; font-size: 22px; } }
+@media (max-width: 640px) { .fx-row { grid-template-columns: minmax(0, 1fr); } .fx .acts .btn { justify-content: center; } .fx-ctl button { flex: 1 1 0; padding-inline: 2px; min-width: 0; font-size: 15px; } .np .fx-ctl input { flex: 1.5 1 0; width: 0; min-width: 0; font-size: 22px; } }
 html.reduce-motion .dlt, html.reduce-motion .tup > div, html.reduce-motion .fx-ctl input.bump { animation: none; }
 html.reduce-motion .np-ov, html.reduce-motion .np, html.reduce-motion .np-toast, html.reduce-motion .np-toast.out, html.reduce-motion .tm li.joined, html.reduce-motion .tm.joined { animation: none; } html.reduce-motion .np-team { transition: none; }
 @media (max-width: 640px) { .np { padding: 18px 16px 16px; border-radius: 22px; } .np .acts .btn { flex: 1 1 auto; } .np-toast { bottom: 16px; font-size: 14px; } }
@@ -567,7 +572,7 @@ html.reduce-motion .np-ov, html.reduce-motion .np, html.reduce-motion .np-toast,
     st.drop = { team: st.turn, d: LATE, at: Date.now() };
     fxHit('timeup', { at: performance.now() + 10, duck: 0.35 });
     tupWrap.innerHTML = '<div class="tup"><div><div class="a">' + ic('i-timer') + ' Time’s up!</div><div class="b">' + (many ? (who ? esc(who) + ' · ' : '') + esc(team.name) + ' ' : '') + '<b>−' + LATE + ' points</b></div></div></div>';
-    clearTimeout(tupT); tupT = setTimeout(function () { tupWrap.innerHTML = ''; st.drop = null; }, 2300);
+    clearTimeout(tupT); tupT = setTimeout(function () { tupWrap.innerHTML = ''; st.drop = null; var h = app.querySelector('.tm.hit'); if (h) h.classList.remove('hit'); }, 2300);
   }
   // A new render keeps the falling points where they were.
   function dropView(i) {
@@ -979,8 +984,8 @@ html.reduce-motion .np-ov, html.reduce-motion .np, html.reduce-motion .np-toast,
       '<p class="lead">16 words appear on the board. Some of them are impostors: invented words, or fakes that look a lot like real English words. Find them all!</p>' +
       '<div class="label">Level</div><div class="row">' + lv + '</div>' + diffView() + tn +
       '<div class="label">Impostors per board</div><div class="row">' + fk + '</div>' +
-      '<div class="label">Boards in this game</div><div class="row">' + bd + '</div>' +
-      '<div class="label">No answer in ' + TURN_SECS + ' seconds</div><div class="row"><button class="chip tog' + (st.late ? ' on' : '') + '" data-tog="late" aria-pressed="' + st.late + '">' + ic('i-timer') + ' Lose ' + LATE + ' points <i>' + (st.late ? 'ON' : 'OFF') + '</i></button></div>' +
+      '<div class="two"><div><div class="label">Boards in this game</div><div class="row">' + bd + '</div></div>' +
+      '<div><div class="label">No answer in ' + TURN_SECS + ' seconds</div><div class="row"><button class="chip tog' + (st.late ? ' on' : '') + '" data-tog="late" aria-pressed="' + st.late + '">' + ic('i-timer') + ' Lose ' + LATE + ' points <i>' + (st.late ? 'ON' : 'OFF') + '</i></button></div></div></div>' +
       '<div class="row start"><button class="btn play" data-act="start">Let’s play</button>' + tutBtn('big') + '</div></div>' +
       '<div class="scene" id="scene" aria-hidden="true">' + SCENE + '</div></div>' +
       '<div class="wrap" style="padding-top:8px"><div class="how">' +
@@ -1015,8 +1020,9 @@ html.reduce-motion .np-ov, html.reduce-motion .np, html.reduce-motion .np-toast,
     var on = i === st.turn && !st.pending, me = curMember(t);
     var jn = st.joined && st.joined.team === i ? st.joined : null;
     var mem = t.members.length ? '<ul>' + t.members.map(function (m, k) { var cl = (on && k === t.mi % t.members.length ? 'me' : '') + (jn && jn.names.indexOf(m) >= 0 ? ' joined' : ''); return '<li' + (cl ? ' class="' + cl.trim() + '"' : '') + '><button data-turn="' + i + '" data-mem="' + k + '" title="Give the turn to ' + esc(m) + '">' + (on && k === t.mi % t.members.length ? ic('i-play') + ' ' : '') + esc(m) + '</button></li>'; }).join('') + '</ul>' : '';
-    return '<div class="tm c' + i + (on ? ' on' : '') + (jn && jn.isNew ? ' joined' : '') + '"><span class="flag">' + (me ? esc(me) + '’s turn' : 'Your turn') + '</span><button class="tm-go" data-turn="' + i + '" title="Give the turn to ' + esc(t.name) + '"><span class="tn">' + esc(t.name) + '</span>' +
-      '<span class="ts">' + t.score + '<small>pts</small>' + dropView(i) + '</span>' + (on ? '' : '<span class="give" aria-hidden="true">' + ic('i-play') + '</span>') + '</button>' + mem + '</div>';
+    var drop = dropView(i);
+    return '<div class="tm c' + i + (on ? ' on' : '') + (drop ? ' hit' : '') + (jn && jn.isNew ? ' joined' : '') + '"><span class="flag">' + (me ? esc(me) + '’s turn' : 'Your turn') + '</span><button class="tm-go" data-turn="' + i + '" title="Give the turn to ' + esc(t.name) + '"><span class="tn">' + esc(t.name) + '</span>' +
+      '<span class="ts">' + t.score + '<small>pts</small>' + drop + '</span>' + (on ? '' : '<span class="give" aria-hidden="true">' + ic('i-play') + '</span>') + '</button>' + mem + '</div>';
   }
   function boardView() {
     var many = st.teams.length > 1;
@@ -1047,7 +1053,7 @@ html.reduce-motion .np-ov, html.reduce-motion .np, html.reduce-motion .np-toast,
     var left = '', right = '';
     st.teams.forEach(function (tm, i) { var h = teamPanel(tm, i) + (i === st.turn ? timerView() : ''); if (i % 2 === 0) left += h; else right += h; });
     var center = (many ? '' : timerView()) + (st.pending ? '' : banner) + stakeView() + '<div class="board' + (st.cards.length > 16 ? ' big' : '') + (st.cards.length >= 30 ? ' g6' : '') + '">' + cards + '</div>' + panelView() + tools;
-    return '<div class="top"><div class="meta"><span class="pill">Level ' + st.level + '</span><span class="pill dif" title="Difficulty">' + DIFF_INFO[st.diff][0] + '</span><span class="pill">Board ' + (st.board + 1) + ' of ' + st.boards + '</span>' +
+    return '<div class="top' + (many ? ' many' : '') + '"><div class="meta"><span class="pill">Level ' + st.level + '</span><span class="pill dif" title="Difficulty">' + DIFF_INFO[st.diff][0] + '</span><span class="pill">Board ' + (st.board + 1) + ' of ' + st.boards + '</span>' +
       '<span class="pill imp">' + impLeft() + ' of ' + nImp() + ' impostors left</span></div>' +
       '<div class="row">' + (many ? '' : '<div class="teams">' + st.teams.map(function (tm, i) { return '<div class="team-box"><div class="n">' + esc(tm.name) + '</div><div class="s">' + tm.score + dropView(i) + '</div></div>'; }).join('') + '</div>') +
       (canAddPlayers() ? '<button class="btn ghost addp" data-np="open" title="Add students who arrive late">' + ic('i-user-plus') + ' Add players</button>' : '') +
