@@ -152,6 +152,10 @@ test('Too Good to Be True: el turno termina con la música', async ({ page }, in
   await page.locator('[data-tm="toggle"]').click();
   const h = await waitFor(page, /^hurry/); const zero = await moment(page, "document.querySelector('#tgtmr.idle')", 25_000);
   console.log('tgtbt zero', Math.round(zero - (h.at + 5000))); expect(Math.abs(zero - (h.at + 5000))).toBeLessThan(110);
+  // con «sin respuesta = −50», el aviso y su golpe caen en el mismo cero
+  await page.locator('[data-tog="late"]').first().click(); await page.waitForTimeout(400); const t = await now(page); await page.locator('[data-tm="toggle"]').click();
+  const h2 = await waitFor(page, /^hurry/, t), up = await moment(page, "document.querySelector('.tup')", 25_000), hit = (await heard(page)).filter((x) => /^sheet/.test(x.u) && Math.abs(x.off - 18) < 1).pop()!;
+  console.log('tgtbt −50', Math.round(up - (h2.at + 5000)), Math.round(hit.at - (h2.at + 5000))); expect(Math.abs(up - (h2.at + 5000))).toBeLessThan(110); expect(Math.abs(hit.at - (h2.at + 5000))).toBeLessThan(130);
   await page.locator('[data-card]').first().click(); await page.waitForTimeout(200);
   expect(errors).toEqual([]);
 });

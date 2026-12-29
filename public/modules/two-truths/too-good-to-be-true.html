@@ -312,6 +312,46 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
 @keyframes toastOut { to { opacity: 0; transform: translate(-50%, 10px); } }
 @keyframes joinPop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } 100% { transform: none; } }
 @keyframes joinTeam { from { transform: scale(.85); opacity: 0; } }
+/* ---- give the turn: the name of a team or of a player is a button ---- */
+.tm button { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; border-radius: 12px; }
+.tm .tm-go { position: relative; } .tm .tm-go .tn, .tm .tm-go .ts { display: block; } .tm:not(.on) .tm-go .tn { padding-right: 34px; }
+.tm .tm-go .give { position: absolute; top: -3px; right: -3px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--tc) 26%, transparent); color: var(--tc); font-size: 14px; transition: background .15s, color .15s; }
+.tm li:has(button) { padding: 0; } .tm li button { padding: 5px 9px; min-height: 34px; border-radius: 10px; transition: background .15s, box-shadow .15s; }
+.tm:not(.on):hover, .tm:not(.on):focus-within { opacity: .92; filter: none; }
+.tm .tm-go:hover .give { background: var(--tc); color: #12062e; }
+.tm li:not(.me) button:hover { background: color-mix(in srgb, var(--tc) 26%, transparent); box-shadow: inset 0 0 0 2px var(--tc); }
+.tm button:focus-visible, .tmr button:focus-visible, .chip.tog:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+@media (pointer: coarse) { .tm li button { min-height: 44px; } }
+/* points that change without a card: they fall next to the score */
+.ts, .team-box .s { position: relative; }
+.dlt { position: absolute; left: 0; top: -4px; font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 1em; line-height: 1; color: #fff; background: var(--red); padding: .1em .28em; border-radius: .3em; box-shadow: 0 4px 0 #8E1E2A; pointer-events: none; animation: dltDrop 1.9s cubic-bezier(.2, .9, .3, 1) both; z-index: 2; }
+@keyframes dltDrop { 0% { transform: scale(1.7) rotate(-9deg); opacity: 0; } 10% { transform: scale(1) rotate(-4deg); opacity: 1; } 70% { transform: rotate(-4deg); opacity: 1; } 100% { transform: translateY(22px) rotate(-4deg); opacity: 0; } }
+/* time's up with the penalty on */
+.tup { position: fixed; inset: 0; z-index: 6500; display: grid; place-items: center; pointer-events: none; }
+.tup > div { text-align: center; padding: clamp(16px, 2.4vw, 32px) clamp(24px, 4vw, 60px); border-radius: 28px; background: linear-gradient(170deg, #7A1524, #4A0C18); border: 4px solid var(--red); box-shadow: 0 10px 0 #2A0710, 0 30px 90px rgba(0,0,0,.6); max-width: calc(100vw - 32px); animation: tupIn 2.3s cubic-bezier(.2, .9, .3, 1.2) both; }
+.tup .a { font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: clamp(26px, 3.6vw, 56px); line-height: 1; color: #fff; display: flex; align-items: center; justify-content: center; gap: .3em; }
+.tup .b { font-weight: 700; font-size: clamp(16px, 1.8vw, 27px); color: #FFD9DD; margin-top: 10px; overflow-wrap: anywhere; } .tup .b b { color: #fff; white-space: nowrap; }
+@keyframes tupIn { 0% { transform: scale(1.5) rotate(-3deg); opacity: 0; } 9% { transform: scale(1); opacity: 1; } 86% { transform: scale(1); opacity: 1; } 100% { transform: scale(.94) translateY(-10px); opacity: 0; } }
+.tmr .tmr-late { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; padding: 6px 10px; color: var(--dim); }
+.tmr .tmr-late i { font-style: normal; font-size: 11px; letter-spacing: .1em; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.14); }
+.tmr .tmr-late.on { color: #fff; border-color: var(--red); } .tmr .tmr-late.on i { background: var(--red); color: #fff; }
+/* teacher tool: fix the points */
+.np.fx { width: min(680px, 100%); }
+.fx-row { --tc: var(--blue); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 14px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 18px; background: var(--card); } .fx-row + .fx-row { margin-top: 10px; }
+.fx-row.c1 { --tc: #FF4D5E; } .fx-row.c2 { --tc: #2BD67B; } .fx-row.c3 { --tc: #FFC83D; }
+.fx-row .nm { font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 20px; line-height: 1.1; color: var(--tc); overflow-wrap: anywhere; }
+.fx-ctl { display: flex; align-items: center; gap: 6px; }
+.fx-ctl button { min-width: 58px; min-height: 46px; padding: 6px 8px; border-radius: 13px; border: 2px solid var(--line); background: #1A0E3C; color: #FF9AA5; font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; transition: border-color .15s, transform .1s; } .fx-ctl button.up { color: #6FEBA8; }
+.fx-ctl button:hover { border-color: currentColor; } .fx-ctl button:active { transform: scale(.94); }
+.fx-ctl button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.np .fx-ctl input { width: 104px; min-height: 50px; text-align: center; background: #160B33; border: 2px solid var(--line); color: var(--ink); border-radius: 13px; padding: 4px 6px; font: 800 26px 'Bricolage Grotesque', system-ui, sans-serif; outline: none; -moz-appearance: textfield; appearance: textfield; }
+.np .fx-ctl input::-webkit-inner-spin-button, .np .fx-ctl input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.np .fx-ctl input:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(255,200,61,.18); }
+@keyframes fxBump { 40% { transform: scale(1.14); border-color: var(--gold); } } .fx-ctl input.bump { animation: fxBump .28s ease-out; }
+.fx-last { min-height: 22px; margin-top: 14px; color: #E6E0F7; font-weight: 700; font-size: 15px; }
+.fx .acts .btn { display: inline-flex; align-items: center; gap: 8px; } .fx .acts .undo { margin-right: auto; } .fx .acts .undo:disabled { opacity: .4; cursor: default; }
+@media (max-width: 640px) { .fx-row { grid-template-columns: 1fr; } .fx-ctl button { flex: 1 1 0; min-width: 0; font-size: 15px; } .np .fx-ctl input { flex: 1.5 1 0; width: auto; min-width: 0; font-size: 22px; } }
+html.reduce-motion .dlt, html.reduce-motion .tup > div, html.reduce-motion .fx-ctl input.bump { animation: none; }
 html.reduce-motion .np-ov, html.reduce-motion .np, html.reduce-motion .np-toast, html.reduce-motion .np-toast.out, html.reduce-motion .tm li.joined, html.reduce-motion .tm.joined { animation: none; } html.reduce-motion .np-team { transition: none; }
 @media (max-width: 640px) { .np { padding: 18px 16px 16px; border-radius: 22px; } .np .acts .btn { flex: 1 1 auto; } .np-toast { bottom: 16px; font-size: 14px; } }
 @media (max-width: 640px) { .card .t { font-size: 10px; line-height: 1.15; } .card .t em { display: none; } .card { padding: 4px; } .wrap { padding-top: 84px; } .stake .now { margin-left: 0; width: 100%; } }
@@ -334,6 +374,8 @@ html.reduce-motion .np-ov, html.reduce-motion .np, html.reduce-motion .np-toast,
   <symbol id="i-party" viewBox="0 0 24 24"><path d="m4 20 4.5-12 7.5 7.5L4 20zM13 4v2M20 9h-2M17.5 4.5 16 6M19 14l1.5 1M10 11l3 3"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></symbol>
   <symbol id="i-user-plus" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2.8 20c.6-3.6 3.2-5.7 6.2-5.7s5.6 2.1 6.2 5.7M18.5 8.5v6M15.5 11.5h6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19.500 8.500a2.800 2.800 0 0 0-4-4L4 16v4zM13.500 6.500l4 4"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.500 4.500 4 9l4.500 4.500M4 9h10a5.500 5.500 0 0 1 0 11H9"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-tutorial" viewBox="0 0 24 24"><path d="M12 4.500 1.800 9.500 12 14.500l10.200-5L12 4.500z"/><path d="M6 11.600V16c1.700 1.800 3.700 2.600 6 2.600s4.300-.8 6-2.600v-4.400"/><path d="M22.200 9.500V15"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor"/></symbol>
@@ -364,6 +406,7 @@ html.reduce-motion .np-ov, html.reduce-motion .np, html.reduce-motion .np-toast,
 </svg>
 <div id="app"></div>
 <div id="npwrap"></div>
+<div id="fixwrap"></div><div id="tupwrap" role="status"></div>
 <div id="flash"></div><div id="fade"></div>
 <script>
 (function () {
@@ -382,6 +425,8 @@ html.reduce-motion .np-ov, html.reduce-motion .np, html.reduce-motion .np-toast,
   var KINDK = { real: 'r', alike: 'a', fake: 'f' };
   var SOLO = (function () { try { return new URLSearchParams(location.search).get('mode') === 'solo'; } catch (e) { return false; } })();
   var HIT = 100, MISS = 50;
+  // Option "no answer in 15 s": exactly these points, never multiplied.
+  var LATE = 50;
   var FAKES = ['auto', 3, 4, 5, 6, 8], BOARDS = [1, 2, 3, 4, 5];
   // No bets and no multipliers here (those belong to the Phrasal Verb Roulette): +100 / −50, always.
   var BETS = [0, 50, 100, 200];
@@ -390,8 +435,8 @@ html.reduce-motion .np-ov, html.reduce-motion .np, html.reduce-motion .np-toast,
   var app = document.getElementById('app');
 
   var st = { phase: 'setup', level: 'B1', diff: 'easy', nTeams: SOLO ? 1 : 2, names: ['Team A', 'Team B', 'Team C', 'Team D'],
-    members: ['', '', '', ''], fakes: 'auto', boards: 3, wagerOn: false, multOn: false, mult: 1, wager: 0, teams: [], turn: 0, board: 0, cards: [], pending: null, tl: 15, used: {}, rep: null, found: 0, missed: 0 };
-  try { var saved = JSON.parse(localStorage.getItem('tgtbt:setup') || 'null'); if (saved) { st.level = saved.level || st.level; if (DIFFS.indexOf(saved.diff) >= 0) st.diff = saved.diff; st.nTeams = SOLO ? 1 : saved.nTeams || 2; st.names = saved.names || st.names;
+    members: ['', '', '', ''], fakes: 'auto', boards: 3, late: false, wagerOn: false, multOn: false, mult: 1, wager: 0, teams: [], turn: 0, board: 0, cards: [], pending: null, tl: 15, used: {}, rep: null, found: 0, missed: 0 };
+  try { var saved = JSON.parse(localStorage.getItem('tgtbt:setup') || 'null'); if (saved) { st.level = saved.level || st.level; st.late = saved.late === true; if (DIFFS.indexOf(saved.diff) >= 0) st.diff = saved.diff; st.nTeams = SOLO ? 1 : saved.nTeams || 2; st.names = saved.names || st.names;
     if (FAKES.indexOf(saved.fakes) >= 0) st.fakes = saved.fakes; if (BOARDS.indexOf(saved.boards) >= 0) st.boards = saved.boards;
     if (!Array.isArray(st.names) || st.names.length < 4) st.names = ['Team A', 'Team B', 'Team C', 'Team D'];
     if (Array.isArray(saved.members) && saved.members.length === 4) st.members = saved.members.map(function (m) { return String(m || ''); }); } } catch (e) {}
@@ -494,15 +539,17 @@ html.reduce-motion .np-ov, html.reduce-motion .np, html.reduce-motion .np-toast,
     var go = st.run ? ic('i-pause') + ' Pause' : ic('i-play') + (st.tp ? ' Resume' : ' Start timer');
     return '<div class="tmr' + (st.tl <= 5 ? ' low' : '') + (st.run ? '' : ' idle') + '" id="tgtmr"><div class="tmr-t" id="tgtimer" role="timer" aria-label="Seconds left in this turn">' + timerText() + '</div>' +
       '<button class="tmr-go" data-tm="toggle"' + (st.pending ? ' disabled' : '') + '>' + go + '</button>' +
-      '<div class="tmr-add"><button data-tm="5">+5 s</button><button data-tm="10">+10 s</button></div></div>';
+      '<div class="tmr-add"><button data-tm="5">+5 s</button><button data-tm="10">+10 s</button></div>' +
+      '<button class="tmr-late' + (st.late ? ' on' : '') + '" data-tog="late" aria-pressed="' + st.late + '" title="When the time runs out with no answer, the team loses ' + LATE + ' points">Time’s up: −' + LATE + ' <i>' + (st.late ? 'ON' : 'OFF') + '</i></button></div>';
   }
   function tmTick() {
     var now = Date.now(), dt = Math.min(1, (now - tmLast) / 1000); tmLast = now;
     if (!counting()) { sound(); return; }
     st.tl -= dt;
     if (st.tl <= 0.004) {
-      if (band && band.ok) band.hit('turn', { at: performance.now() + 2 * band.beat });
       var team = st.teams[st.turn];
+      if (st.late) timeUp(team);
+      if (band && band.ok) band.hit('turn', { at: performance.now() + 2 * band.beat });
       if (team.members.length) team.mi = (team.mi + 1) % team.members.length;
       nextTurn(); render(); return;
     }
@@ -510,7 +557,33 @@ html.reduce-motion .np-ov, html.reduce-motion .np, html.reduce-motion .np-toast,
     if (el) { el.innerHTML = timerText(); document.getElementById('tgtmr').classList.toggle('low', st.tl <= 5); }
     sound();
   }
-  function counting() { return st.phase === 'play' && st.run && !st.pending && !swapping && !busy && !document.hidden && !st.np; }
+  function counting() { return st.phase === 'play' && st.run && !st.pending && !swapping && !busy && !document.hidden && !st.np && !st.fix; }
+  // Option "no answer": the clock reached zero, so the team loses 50 points. The notice falls on the last note of the
+  // countdown and leaves by itself; the next turn is already there, waiting for "Start timer".
+  var tupWrap = document.getElementById('tupwrap'), tupT = 0;
+  function timeUp(team) {
+    var many = st.teams.length > 1, who = curMember(team);
+    team.score -= LATE;
+    st.drop = { team: st.turn, d: LATE, at: Date.now() };
+    fxHit('timeup', { at: performance.now() + 10, duck: 0.35 });
+    tupWrap.innerHTML = '<div class="tup"><div><div class="a">' + ic('i-timer') + ' Time’s up!</div><div class="b">' + (many ? (who ? esc(who) + ' · ' : '') + esc(team.name) + ' ' : '') + '<b>−' + LATE + ' points</b></div></div></div>';
+    clearTimeout(tupT); tupT = setTimeout(function () { tupWrap.innerHTML = ''; st.drop = null; }, 2300);
+  }
+  // A new render keeps the falling points where they were.
+  function dropView(i) {
+    var d = st.drop, ms = d ? Date.now() - d.at : 1e9;
+    return d && d.team === i && ms < 1900 ? '<span class="dlt" style="animation-delay:-' + ms + 'ms" aria-hidden="true">−' + d.d + '</span>' : '';
+  }
+  // The teacher gives the turn: to a team (its next player) or to one player. The order goes on from there. The clock is
+  // back at 15 s and waits, as in every turn; with a result on the screen, it also works as "Continue".
+  function giveTurn(i, k) {
+    var t = st.teams[i]; if (!t || st.phase !== 'play' || busy || st.teams.length < 2) return;
+    if (!st.pending && i === st.turn && (k == null || k === t.mi % t.members.length)) return;
+    if (k != null && k < t.members.length) t.mi = k;
+    st.turn = i; resetTimer(); rollMult();
+    if (st.pending) closePanel(); else { fxHit('turn'); render(); }
+    var b = app.querySelector('[data-turn="' + i + '"]' + (k == null ? ':not([data-mem])' : '[data-mem="' + k + '"]')); if (b) b.focus({ preventScroll: true });
+  }
   setInterval(tmTick, 200);
 
   // ---- The band (../_arcade/band.js): the groove of the game with a version for each moment. 120 bpm: a second is two
@@ -536,10 +609,10 @@ html.reduce-motion .np-ov, html.reduce-motion .np, html.reduce-motion .np-toast,
   }
 
   function start() {
-    try { localStorage.setItem('tgtbt:setup', JSON.stringify({ level: st.level, nTeams: st.nTeams, names: st.names, members: st.members, fakes: st.fakes, boards: st.boards, diff: st.diff })); } catch (e) {}
+    try { localStorage.setItem('tgtbt:setup', JSON.stringify({ level: st.level, nTeams: st.nTeams, names: st.names, members: st.members, fakes: st.fakes, boards: st.boards, diff: st.diff, late: st.late })); } catch (e) {}
     st.teams = []; for (var i = 0; i < st.nTeams; i++) st.teams.push({ name: (st.names[i] || '').trim() || 'Team ' + 'ABCD'[i], members: st.nTeams > 1 ? parseMembers(st.members[i]) : [], mi: 0, score: 0, hits: 0, misses: 0 });
     if (st.nTeams === 1) st.teams[0].name = SOLO ? 'You' : 'The class';
-    st.turn = 0; st.board = 0; st.used = {}; st.found = 0; st.missed = 0; st.np = null; st.joined = null; if (npWrap) npWrap.innerHTML = '';
+    st.turn = 0; st.board = 0; st.used = {}; st.found = 0; st.missed = 0; st.np = null; st.joined = null; if (npWrap) npWrap.innerHTML = ''; st.fix = false; st.fixes = []; st.drop = null; fixWrap.innerHTML = tupWrap.innerHTML = '';
     newBoard(); st.phase = 'play'; resetTimer(); rollMult();
     st.rep = { t0: Date.now() };
     window.ECYRBridge && window.ECYRBridge.start({ level: st.level, mode: SOLO ? 'solo' : 'class', meta: { teams: st.nTeams, boards: st.boards, fakes: st.fakes, game: 'impostor-words' } });
@@ -682,7 +755,7 @@ html.reduce-motion .np-ov, html.reduce-motion .np, html.reduce-motion .np-toast,
     st.nTeams = st.teams.length;
     if (isNew) st.names[idx] = t.name;
     st.members[idx] = t.members.join(', ');
-    try { localStorage.setItem('tgtbt:setup', JSON.stringify({ level: st.level, nTeams: st.nTeams, names: st.names, members: st.members, fakes: st.fakes, boards: st.boards, diff: st.diff })); } catch (e) {}
+    try { localStorage.setItem('tgtbt:setup', JSON.stringify({ level: st.level, nTeams: st.nTeams, names: st.names, members: st.members, fakes: st.fakes, boards: st.boards, diff: st.diff, late: st.late })); } catch (e) {}
     st.joined = { team: idx, names: names, isNew: isNew };
     st.np = null; tmLast = Date.now();
     render(); renderNp();
@@ -758,6 +831,70 @@ html.reduce-motion .np-ov, html.reduce-motion .np, html.reduce-motion .np-toast,
       if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
       else if (!npWrap.contains(document.activeElement)) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  // ---- Teacher tool "Fix points": add, take away or write the score of any team. Each change is made at once and can be
+  // undone, also later in the game. The clock waits while it is open. Only the score changes: words found, turn and board stay. ----
+  var fixWrap = document.getElementById('fixwrap');
+  function canFix() { return !SOLO && !busy && (st.phase === 'play' || st.phase === 'board-done'); }
+  function fixBtn() { return SOLO ? '' : '<button class="btn ghost addp" data-fix="open" title="Add, take away or write the points of a team">' + ic('i-edit') + ' Fix points</button>'; }
+  function openFix() {
+    if (!canFix() || st.np || st.fix) return;
+    st.fix = true; sound();
+    fixWrap.innerHTML = '<div class="np-ov" data-fixov="1"><div class="np fx" role="dialog" aria-modal="true" aria-labelledby="fxh">' +
+      '<button type="button" class="np-x" data-fix="close" aria-label="Close">' + ic('i-close') + '</button>' +
+      '<h2 id="fxh">' + ic('i-edit') + ' Fix points</h2><p class="lead2">Tap to add or take away, or write the score. The clock waits.</p>' +
+      st.teams.map(function (t, i) {
+        var b = function (d) { return '<button type="button" class="' + (d > 0 ? 'up' : 'dn') + '" data-fixt="' + i + '" data-fixd="' + d + '" aria-label="' + esc(t.name) + ': ' + (d > 0 ? 'add ' : 'take away ') + Math.abs(d) + '">' + (d > 0 ? '+' : '−') + Math.abs(d) + '</button>'; };
+        return '<div class="fx-row c' + i + '"><div class="nm">' + esc(t.name) + '</div><div class="fx-ctl">' + b(-100) + b(-50) +
+          '<input type="number" step="50" data-fixi="' + i + '" value="' + t.score + '" aria-label="Points of ' + esc(t.name) + '">' + b(50) + b(100) + '</div></div>';
+      }).join('') + '<div class="fx-last" id="fxlast" aria-live="polite"></div>' +
+      '<div class="acts"><button type="button" class="btn ghost undo" data-fix="undo">' + ic('i-undo') + ' Undo</button><button type="button" class="btn small go" data-fix="close">Done</button></div></div></div>';
+    syncFix('');
+    fixWrap.querySelector('.go').focus({ preventScroll: true });
+  }
+  function closeFix() {
+    if (!st.fix) return;
+    st.fix = false; tmLast = Date.now(); fixWrap.innerHTML = ''; render();
+    var b = app.querySelector('[data-fix="open"]'); if (b) b.focus({ preventScroll: true });
+  }
+  // The dialog is never drawn again while it is open, so a tap right after writing a number is never lost.
+  function syncFix(msg) {
+    [].forEach.call(fixWrap.querySelectorAll('[data-fixi]'), function (el) {
+      var v = String(st.teams[Number(el.dataset.fixi)].score);
+      if (el.value !== v) { el.value = v; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+    });
+    if (msg != null) document.getElementById('fxlast').textContent = msg;
+    fixWrap.querySelector('.undo').disabled = !st.fixes.length;
+  }
+  function setPoints(i, v) {
+    var t = st.teams[i], was = t.score; v = Math.max(-99999, Math.min(99999, Math.round(v)));
+    if (v !== was) { t.score = v; st.fixes.push({ team: i, d: v - was }); fxHit('tap'); render(); }
+    syncFix(v !== was ? t.name + ': ' + was + ' → ' + v : null);
+  }
+  function undoFix() {
+    var f = st.fixes.pop(); if (!f) return;
+    var t = st.teams[f.team], was = t.score; t.score -= f.d; fxHit('tap'); render();
+    syncFix('Undone. ' + t.name + ': ' + was + ' → ' + t.score);
+    if (!st.fixes.length) fixWrap.querySelector('.go').focus({ preventScroll: true });
+  }
+  function typed(el) { var v = el.value.trim(), n = Number(v); if (v === '' || !isFinite(n)) syncFix(); else setPoints(Number(el.dataset.fixi), n); }
+  fixWrap.addEventListener('click', function (e) {
+    if (e.target.dataset && e.target.dataset.fixov) { closeFix(); return; }
+    var el = e.target.closest('button'); if (!el) return;
+    if (el.dataset.fixd) { var i = Number(el.dataset.fixt); setPoints(i, st.teams[i].score + Number(el.dataset.fixd)); }
+    else if (el.dataset.fix === 'undo') undoFix();
+    else if (el.dataset.fix === 'close') closeFix();
+  });
+  fixWrap.addEventListener('change', function (e) { if (st.fix && e.target.dataset.fixi) typed(e.target); });
+  fixWrap.addEventListener('focusin', function (e) { if (e.target.dataset.fixi) e.target.select(); });
+  document.addEventListener('keydown', function (e) {
+    if (!st.fix) return;
+    if (e.key === 'Escape') { e.preventDefault(); syncFix(); closeFix(); return; }
+    if (e.key === 'Enter' && e.target.dataset && e.target.dataset.fixi) { e.preventDefault(); typed(e.target); e.target.select(); return; }
+    if (e.key === 'Tab') { // keep the focus inside the dialog
+      var f = [].slice.call(fixWrap.querySelectorAll('button:not(:disabled), input')), a = document.activeElement;
+      if (!fixWrap.contains(a) || (e.shiftKey ? a === f[0] : a === f[f.length - 1])) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
     }
   });
   function closePanel() { fxHit('turn'); st.pending = null; resetTimer(); if (!impLeft()) st.phase = 'board-done'; render(); }
@@ -843,6 +980,7 @@ html.reduce-motion .np-ov, html.reduce-motion .np, html.reduce-motion .np-toast,
       '<div class="label">Level</div><div class="row">' + lv + '</div>' + diffView() + tn +
       '<div class="label">Impostors per board</div><div class="row">' + fk + '</div>' +
       '<div class="label">Boards in this game</div><div class="row">' + bd + '</div>' +
+      '<div class="label">No answer in ' + TURN_SECS + ' seconds</div><div class="row"><button class="chip tog' + (st.late ? ' on' : '') + '" data-tog="late" aria-pressed="' + st.late + '">' + ic('i-timer') + ' Lose ' + LATE + ' points <i>' + (st.late ? 'ON' : 'OFF') + '</i></button></div>' +
       '<div class="row start"><button class="btn play" data-act="start">Let’s play</button>' + tutBtn('big') + '</div></div>' +
       '<div class="scene" id="scene" aria-hidden="true">' + SCENE + '</div></div>' +
       '<div class="wrap" style="padding-top:8px"><div class="how">' +
@@ -876,9 +1014,9 @@ html.reduce-motion .np-ov, html.reduce-motion .np, html.reduce-motion .np-toast,
   function teamPanel(t, i) {
     var on = i === st.turn && !st.pending, me = curMember(t);
     var jn = st.joined && st.joined.team === i ? st.joined : null;
-    var mem = t.members.length ? '<ul>' + t.members.map(function (m, k) { var cl = (on && k === t.mi % t.members.length ? 'me' : '') + (jn && jn.names.indexOf(m) >= 0 ? ' joined' : ''); return '<li' + (cl ? ' class="' + cl.trim() + '"' : '') + '>' + (on && k === t.mi % t.members.length ? ic('i-play') + ' ' : '') + esc(m) + '</li>'; }).join('') + '</ul>' : '';
-    return '<div class="tm c' + i + (on ? ' on' : '') + (jn && jn.isNew ? ' joined' : '') + '"><span class="flag">' + (me ? esc(me) + '’s turn' : 'Your turn') + '</span><div class="tn">' + esc(t.name) + '</div>' +
-      '<div class="ts">' + t.score + '<small>pts</small></div>' + mem + '</div>';
+    var mem = t.members.length ? '<ul>' + t.members.map(function (m, k) { var cl = (on && k === t.mi % t.members.length ? 'me' : '') + (jn && jn.names.indexOf(m) >= 0 ? ' joined' : ''); return '<li' + (cl ? ' class="' + cl.trim() + '"' : '') + '><button data-turn="' + i + '" data-mem="' + k + '" title="Give the turn to ' + esc(m) + '">' + (on && k === t.mi % t.members.length ? ic('i-play') + ' ' : '') + esc(m) + '</button></li>'; }).join('') + '</ul>' : '';
+    return '<div class="tm c' + i + (on ? ' on' : '') + (jn && jn.isNew ? ' joined' : '') + '"><span class="flag">' + (me ? esc(me) + '’s turn' : 'Your turn') + '</span><button class="tm-go" data-turn="' + i + '" title="Give the turn to ' + esc(t.name) + '"><span class="tn">' + esc(t.name) + '</span>' +
+      '<span class="ts">' + t.score + '<small>pts</small>' + dropView(i) + '</span>' + (on ? '' : '<span class="give" aria-hidden="true">' + ic('i-play') + '</span>') + '</button>' + mem + '</div>';
   }
   function boardView() {
     var many = st.teams.length > 1;
@@ -911,9 +1049,9 @@ html.reduce-motion .np-ov, html.reduce-motion .np, html.reduce-motion .np-toast,
     var center = (many ? '' : timerView()) + (st.pending ? '' : banner) + stakeView() + '<div class="board' + (st.cards.length > 16 ? ' big' : '') + (st.cards.length >= 30 ? ' g6' : '') + '">' + cards + '</div>' + panelView() + tools;
     return '<div class="top"><div class="meta"><span class="pill">Level ' + st.level + '</span><span class="pill dif" title="Difficulty">' + DIFF_INFO[st.diff][0] + '</span><span class="pill">Board ' + (st.board + 1) + ' of ' + st.boards + '</span>' +
       '<span class="pill imp">' + impLeft() + ' of ' + nImp() + ' impostors left</span></div>' +
-      '<div class="row">' + (many ? '' : '<div class="teams">' + st.teams.map(function (tm) { return '<div class="team-box"><div class="n">' + esc(tm.name) + '</div><div class="s">' + tm.score + '</div></div>'; }).join('') + '</div>') +
+      '<div class="row">' + (many ? '' : '<div class="teams">' + st.teams.map(function (tm, i) { return '<div class="team-box"><div class="n">' + esc(tm.name) + '</div><div class="s">' + tm.score + dropView(i) + '</div></div>'; }).join('') + '</div>') +
       (canAddPlayers() ? '<button class="btn ghost addp" data-np="open" title="Add students who arrive late">' + ic('i-user-plus') + ' Add players</button>' : '') +
-      tutBtn('') + '<button class="btn ghost" data-act="end">End game</button></div></div>' +
+      fixBtn() + tutBtn('') + '<button class="btn ghost" data-act="end">End game</button></div></div>' +
       (many ? '<div class="arena"><div class="side l">' + left + '</div><div>' + center + '</div><div class="side r">' + right + '</div></div>'
         : '<div class="arena solo"><div>' + center + '</div></div>');
   }
@@ -959,9 +1097,9 @@ html.reduce-motion .np-ov, html.reduce-motion .np, html.reduce-motion .np-toast,
     }).join('') + '</div>';
   }
   function doneView() {
-    var next = lastBoard() ? '<button class="btn" data-act="finish">See the winner ' + ic('i-trophy') + '</button>'
+    var next = lastBoard() ? '<button class="btn" data-act="finish">See the winner ' + ic('i-trophy') + '</button>' + fixBtn()
       : '<button class="btn" data-act="next">Next board (' + (st.board + 2) + ' of ' + st.boards + ') · ' + impFor(st.board + 1) + ' impostors</button>' +
-        (canAddPlayers() ? '<button class="btn ghost addp" data-np="open">' + ic('i-user-plus') + ' Add players</button>' : '') + '<button class="btn ghost" data-act="end">End game</button>';
+        (canAddPlayers() ? '<button class="btn ghost addp" data-np="open">' + ic('i-user-plus') + ' Add players</button>' : '') + fixBtn() + '<button class="btn ghost" data-act="end">End game</button>';
     return '<div class="wrap"><div class="kicker">Board ' + (st.board + 1) + ' of ' + st.boards + ' complete</div><h1 style="font-size:clamp(30px,4.5vw,56px)">All the impostors are out! ' + ic('i-party-c', 'c') + '</h1>' +
       ranking() + '<div class="label">The board</div>' + reviewList() + '<div class="row">' + next + '</div></div>';
   }
@@ -1022,14 +1160,18 @@ html.reduce-motion .np-ov, html.reduce-motion .np, html.reduce-motion .np-toast,
   app.addEventListener('click', function (e) {
     var dl = e.target.closest('[data-dfl]'); if (dl) { setDiff(Number(dl.dataset.dfl)); return; }
     var el = e.target.closest('button'); if (!el) return;
-    if (el.dataset.lv || el.dataset.nt || el.dataset.fk || el.dataset.bd || el.dataset.bet || el.dataset.tm) fxHit('tap');
+    if (el.dataset.lv || el.dataset.nt || el.dataset.fk || el.dataset.bd || el.dataset.bet || el.dataset.tm || el.dataset.tog) fxHit('tap');
     else if (el.dataset.add || el.dataset.swap) fxHit('swap');
     if (el.dataset.lv) { st.level = el.dataset.lv; render(); }
     else if (el.dataset.nt) { st.nTeams = Number(el.dataset.nt); render(); }
     else if (el.dataset.fk) { st.fakes = el.dataset.fk === 'auto' ? 'auto' : Number(el.dataset.fk); render(); }
     else if (el.dataset.bd) { st.boards = Number(el.dataset.bd); render(); }
-    else if (el.dataset.tog) { st[el.dataset.tog] = !st[el.dataset.tog]; render(); }
+    else if (el.dataset.tog) { st[el.dataset.tog] = !st[el.dataset.tog]; render();
+      try { var o = JSON.parse(localStorage.getItem('tgtbt:setup') || 'null') || {}; o.late = st.late; localStorage.setItem('tgtbt:setup', JSON.stringify(o)); } catch (e2) {}
+      var tg = app.querySelector('[data-tog]'); if (tg) tg.focus({ preventScroll: true }); }
     else if (el.dataset.bet) { var v = el.dataset.bet === 'all' ? st.teams[st.turn].score : Number(el.dataset.bet); if (betOk(v)) { st.wager = st.wager === v && v ? 0 : v; render(); } }
+    else if (el.dataset.turn) giveTurn(Number(el.dataset.turn), el.dataset.mem == null ? null : Number(el.dataset.mem));
+    else if (el.dataset.fix === 'open') openFix();
     else if (el.dataset.np === 'open') openAddPlayers();
     else if (el.dataset.card) pick(Number(el.dataset.card));
     else if (el.dataset.tm) {

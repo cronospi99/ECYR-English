@@ -8,6 +8,25 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — TOO GOOD TO BE TRUE: TIEMPO, TURNOS Y PUNTOS
+======================================================================
+
+Sin pasos en Supabase. No se cambió ningún texto, palabra ni audio.
+
+  • Sin respuesta en 15 segundos = −50 puntos. Es una opción: viene apagada
+    y se enciende antes de empezar («No answer in 15 seconds») o durante la
+    partida, debajo del reloj («Time's up: −50»). El juego la recuerda. Son
+    50 justos y el puntaje puede quedar bajo cero, como con una palabra real.
+    El reloj sigue esperando «Start timer» en cada turno.
+  • Dar el turno: un clic en el nombre de un equipo o de un estudiante. El
+    reloj vuelve a 15 y espera; el orden sigue desde ahí. Con un resultado
+    abierto, el mismo clic también lo cierra.
+  • Botón «Fix points»: sumar o restar 50 y 100, o escribir el puntaje. Cada
+    cambio se puede deshacer y el reloj espera mientras tanto. Está en la
+    partida y entre tableros; no sale cuando un estudiante juega solo.
+
+
+======================================================================
 DICIEMBRE 2026 — LOS EFECTOS DE LOS JUEGOS SE VEN EN CUALQUIER COMPUTADOR
 ======================================================================
 

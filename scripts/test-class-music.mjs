@@ -25,7 +25,7 @@ for (const t of THEMES) { need(t, ['theme', 'calm', 'party'], ['spin', 'land', '
 need('roulette', ['theme', 'board', 'think', 'hurry', 'results', 'prize'], ['spin', 'coin', 'wrong', 'pass_', 'click', 'aid', 'time', 'jackpot', 'start', 'tick']);
 need('two-truths', ['theme', 'write', 'vote', 'hurry', 'reveal', 'talk', 'podium'], ['charge', ...n('piece', 1, 5), ...n('join', 1, 3), 'cards', 'vote_in', 'tick', 'reveal', 'win', 'lose', 'fanfare', 'tap', 'sent', 'discuss']);
 for (const f of ['cards', 'win', 'lose', 'tap', 'sent']) ok(scores['two-truths'].pocket.sheet[f], `two-truths: el celular tiene ${f}`);
-need('too-good', ['theme', 'play', 'hurry', 'podium'], ['caught', 'real', 'blast', 'swap', 'tick', 'tap', 'turn', 'fanfare']);
+need('too-good', ['theme', 'play', 'hurry', 'podium'], ['caught', 'real', 'blast', 'swap', 'tick', 'tap', 'turn', 'timeup', 'fanfare']);
 need('would-you-rather', ['theme', 'think', 'hurry', 'talk'], ['spin', 'freeze', 'tick', 'whoosh', 'thwip', 'pop']);
 const ARC = ['tap', ...n('place', 1, 8), ...n('ok', 1, 5), 'bad', 'combo', 'tick', 'drop', 'win', 'lose', 'go', ...n('count', 1, 3)];
 need('word-rain', ['theme', 'rain1', 'rain2', 'rain3'], [...ARC, 'wave']); need('sentence-builder', ['theme', 'play'], ARC); need('spelling-bee', ['theme', 'play'], [...ARC.filter((x) => x !== 'drop'), 'bee']); need('fast-match', ['theme', ...n('play', 1, 4), 'hurry'], ARC.filter((x) => x !== 'drop'));
