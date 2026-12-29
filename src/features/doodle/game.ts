@@ -99,7 +99,7 @@ export class DoodleHost {
         if (this.phase !== 'lobby' && !this.lobby.has(peer)) {
           // the name of somebody who dropped: is it them again? Their phone asks
           const old = [...this.lobby.values()].find((x) => (this.gone.has(x.peer) || this.away.has(x.peer)) && nameKey(x.name) === nameKey(name));
-          if (old && d.as === undefined) { this.relay.send({ k: 'same', name: old.name, av: old.av }, peer); return; }
+          if (old && d.as === undefined) { if (this.away.has(old.peer)) this.away.drop(old.peer); /* time to answer */ this.relay.send({ k: 'same', name: old.name, av: old.av }, peer); return; }
           if (old && d.as === true) this.moveSeat(old.peer, peer);
         }
         if (this.phase === 'lobby') {

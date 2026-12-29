@@ -340,14 +340,14 @@ async function late(browser, base) {
   await sleep(700); await noOverflow(dani, 'espera su turno'); await shot(dani, '23-espera-turno-mob'); await shot(host, '23-llega-dani-lap');
   await onTime('d_draw', 'entra Dani');
   // Beto pierde el celular y vuelve desde otro
-  await draw(ana, 0); await draw(caro, 1); await done(ana).click(); await done(caro).click();
+  await draw(ana, 0); await draw(caro, 1); await done(ana).click();
   await beto.context().close();
   const beto2 = await open(browser, base, 'Beto otra vez', 390, 844, PHONE);
   await sleep(300); await enter(beto2, 'beto'); await beto2.getByTestId('dd-same').waitFor();
   await sleep(700); await noOverflow(beto2, '¿eres tú?'); await shot(beto2, '24-eres-tu-mob');
   await beto2.getByRole('button', { name: 'Yes, it’s me' }).click(); await waitStep(beto2, 1);
   ok(await host.evaluate(() => window.__dd.host.order.length === 3 && window.__dd.host.lobby.size === 4), 'vuelve a su lugar sin duplicarse');
-  await draw(beto2, 0); await done(beto2).click();
+  await done(caro).click(); await draw(beto2, 0); await done(beto2).click();
   const all = [ana, beto2, caro, dani];
   await Promise.all(all.map((p) => waitStep(p, 2))); ok((await task(dani)).kind === 'describe', 'Dani juega desde la ronda siguiente');
   await sleep(SHOTS ? 900 : 0); await shot(host, '25-turno-4-lap'); await shot(dani, '25-describe-mob');
