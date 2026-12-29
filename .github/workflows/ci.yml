@@ -105,4 +105,6 @@ jobs:
       - run: node scripts/import-da-world.mjs
       - run: git status --short | head -40; git diff --stat | tail -5
       - uses: actions/upload-artifact@v4
-        with: { name: daworld-${{ matrix.ref }}, path: public/modules/da-world }
+        with:
+          name: daworld-${{ matrix.ref }}
+          path: public/modules/da-world
