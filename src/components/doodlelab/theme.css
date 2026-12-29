@@ -90,6 +90,7 @@
 @keyframes dd-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @keyframes dd-blink{0%,49%{opacity:1}50%,100%{opacity:.15}}
 @keyframes dd-unroll{0%{clip-path:inset(-20% 47% -20% 47% round 40px);transform:scale(.94)}62%{clip-path:inset(-20% -3% -20% -3%);transform:scale(1.015)}100%{clip-path:inset(-20% -10% -20% -10%);transform:none}}
+@keyframes dd-fade{from{opacity:0}}
 @keyframes dd-rise{0%{opacity:0;transform:translateY(26px) scale(.96)}100%{opacity:1;transform:none}}
 @keyframes dd-sign{0%{opacity:0;transform:translateY(-46px) rotate(-9deg) scale(.8)}60%{opacity:1;transform:translateY(7px) rotate(2deg) scale(1.03)}100%{opacity:1;transform:none}}
 @keyframes dd-pop{0%{opacity:0;transform:scale(.3) rotate(-14deg)}65%{opacity:1;transform:scale(1.1) rotate(3deg)}100%{opacity:1;transform:none}}
@@ -98,6 +99,7 @@
 @keyframes dd-type{from{width:0}to{width:var(--w)}}
 @keyframes dd-pen{from{stroke-dashoffset:var(--l)}to{stroke-dashoffset:0}}
 .dd-unroll{animation:dd-unroll .52s var(--dd-out) both}
+.dd-fade{animation:dd-fade .28s ease-out}
 .dd-rise{animation:dd-rise .6s var(--dd-out) both;animation-delay:calc(var(--i,0)*80ms)}
 .dd-pop{animation:dd-pop .5s var(--dd-out) both;animation-delay:calc(var(--i,0)*80ms)}
 .dd-drift{animation:dd-drift 5s ease-in-out infinite}
@@ -130,4 +132,4 @@
 .dd-pet button.bg-white{color:var(--ink)!important;background:var(--cream)}
 .dd-pet .ring-3{--tw-ring-color:var(--orange)!important}
 
-.dd-calm .dd-unroll,.dd-calm .dd-rise,.dd-calm .dd-pop,.dd-calm .dd-drift,.dd-calm .dd-spin,.dd-calm .dd-logo *,.dd-calm .dd-flap i,.dd-calm .pio *,.dd-calm .dd-anim{animation:none!important}
+.dd-calm .dd-unroll,.dd-calm .dd-rise,.dd-calm .dd-fade,.dd-calm .dd-pop,.dd-calm .dd-drift,.dd-calm .dd-spin,.dd-calm .dd-logo *,.dd-calm .dd-flap i,.dd-calm .pio *,.dd-calm .dd-anim{animation:none!important}

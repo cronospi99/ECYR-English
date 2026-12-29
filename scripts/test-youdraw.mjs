@@ -9,6 +9,8 @@
  *     acierto, fallo, acierto, un teléfono que recarga a mitad del dibujo, ronda sin aciertos por tiempo
  *     agotado, podio, jugar otra vez y expulsar.
  *  2. Movimiento reducido: la ruleta da el resultado sin girar y el fondo queda quieto.
+ *  3. Llegar tarde y más rondas: entrar a mitad del dibujo y acertar, sumar y quitar rondas, quien dibuja recarga,
+ *     seguir jugando desde el podio y la música a tiempo.
  * En todo: 0 errores de consola, nada de scroll horizontal, objetivos de 44 px y el fondo sin repintarse
  * mientras se dibuja.
  */
@@ -234,10 +236,64 @@ async function calm(browser, base) {
   await h.context().close();
 }
 
+async function late(browser, base) {
+  const h = await open(browser, base, 'proyector tarde', 1366, 768);
+  const [ana, beto, caro] = await Promise.all(['Ana', 'Beto', 'Caro'].map(async (n) => { const p = await open(browser, base, `${n} tarde`, 390, 844, PHONE); p.n = n; return p; }));
+  const code = await openRoom(h);
+  await joinRoom(ana, code, 'Ana'); await joinRoom(beto, code, 'Beto');
+  await h.waitForFunction(() => window.__yd.list.length === 2);
+  await h.evaluate(() => window.__yd.configure({ rounds: 3, time: 90 }));
+  await h.getByRole('button', { name: /^Start/ }).click(); await phase(h, 'choose');
+  const enter = async (p) => { await p.go(`/youdraw/join/${code}`); await p.getByLabel('Your name').fill(p.n); await p.getByRole('button', { name: 'Join!' }).filter({ visible: true }).click(); };
+  const music = () => h.evaluate(() => { const d = window.__band.debug(), w = d.wants.find((x) => x.cue === 'y_hurry'); return { playing: d.playing, off: w ? Math.round(w.at - (performance.now() + window.__yd.endsAt - Date.now() - 10000)) : null }; });
+  const D = () => h.evaluate(() => window.__yd.players.get(window.__yd.drawer).name).then((n) => [ana, beto, caro].find((p) => p.n === n));
+  let d = await D();
+  await d.locator('.yd-pick').first().click(); await phase(h, 'draw');
+  await sleep(700); await fits(h, 'consola en juego'); await shot(h, 'tarde-consola');
+  await h.getByRole('button', { name: 'Add players' }).click(); await h.getByTestId('dd-add').waitFor(); await sleep(400);
+  await fits(h, 'agregar jugadores'); await shot(h, 'tarde-agregar'); await h.keyboard.press('Escape'); ok(!(await h.getByTestId('dd-add').count()), 'Escape cierra la tarjeta');
+  await enter(caro); await caro.waitForFunction(() => window.__ydc?.st?.ph === 'draw');
+  const mu = await music(); ok(mu.playing === 'y_draw' && Math.abs(mu.off) < 25, `entrar tarde no mueve la música (${JSON.stringify(mu)})`);
+  await sleep(500); await fits(caro, 'llega a mitad'); await shot(caro, 'tarde-llega-telefono'); await shot(h, 'tarde-llega');
+  const word = await h.evaluate(() => window.__yd.word);
+  await guess(caro, word); await caro.getByTestId('yd-got').waitFor(); ok(true, 'quien llega tarde adivina de una vez');
+  // quien dibuja recarga y sigue
+  await d.reload({ waitUntil: 'domcontentloaded' }); await d.waitForFunction(() => window.__ydc?.drawing && window.__ydc.word);
+  ok((await h.evaluate(() => window.__yd.phase + window.__yd.list.length)) === 'draw3', 'quien dibuja recarga y conserva su turno');
+  await h.getByRole('button', { name: 'Add a round' }).click(); await h.getByRole('button', { name: 'Add a round' }).click(); await h.getByRole('button', { name: 'One round less' }).click();
+  await ana.waitForFunction(() => window.__ydc.st.rounds === 4); ok(true, 'las rondas cambian con la partida en marcha');
+  await h.getByRole('button', { name: 'End turn' }).click(); await phase(h, 'result'); await sleep(600); await fits(h, 'resultado con más rondas'); await shot(h, 'tarde-resultado');
+  await h.getByRole('button', { name: 'Next round' }).click(); await phase(h, 'spin');
+  const next = await D(); ok(next.n !== d.n, 'la ruleta elige a quien no ha dibujado');
+  await h.getByRole('button', { name: 'End game' }).click(); await phase(h, 'end');
+  const scores = await h.evaluate(() => window.__yd.ranking().map((p) => p.name + p.score).join());
+  await h.waitForFunction(() => document.querySelector('[data-testid=yd-podium]')?.dataset.stage === '3'); await sleep(2600); await fits(h, 'podio con más rondas'); await shot(h, 'tarde-podio');
+  await h.getByTestId('dd-more').getByRole('button', { name: 'One round more' }).click(); ok(/\+4 rounds/.test(await h.getByTestId('dd-more').innerText()), 'elige cuántas rondas más');
+  await h.getByRole('button', { name: 'Keep playing' }).click(); await phase(h, 'spin'); await ana.getByTestId('yd-spin').waitFor();
+  ok((await h.evaluate(() => window.__yd.ranking().map((p) => p.name + p.score).join())) === scores, 'siguen los mismos puntos');
+  ok(await h.evaluate(() => { const y = window.__yd, w = window.__band.debug().wants.find((x) => x.cue === 'y_choose'); return !!w && Math.abs(w.at - (performance.now() + y.endsAt - Date.now() - 1000)) < 25; }), 'la ruleta del podio va con su música');
+  await phase(h, 'choose'); await shot(h, 'tarde-sigue');
+  for (const p of [h, ana, beto, caro]) await p.context().close();
+}
+
+/** La consola del docente en español (los textos más largos): cabe en una fila en portátil y proyector. */
+async function bars(browser, base) {
+  for (const [w, hh] of [[1920, 1080], [1366, 768], [1280, 720], [1024, 768]]) {
+    const h = await open(browser, base, `consola ${w}`, w, hh, { reducedMotion: 'reduce' });
+    await h.addInitScript(() => localStorage.setItem('games:lang', 'es'));
+    await openRoom(h);
+    await h.evaluate(() => { const y = window.__yd; ['Ana', 'Beto', 'Cata', 'Dani'].forEach((name, i) => y.players.set('q' + i, { peer: 'q' + i, name, av: i * 999, score: i * 100, online: true, guessed: false, gain: 0, drawn: 0, lastGuess: 0 })); y.start(); y.addRounds(4); });
+    const row = async (m) => { await sleep(250); await fits(h, m); const b = await h.getByTestId('yd-console').boundingBox(); if (w > 1300) ok(b.height < 70, `consola ${w} ${m}: una sola fila (${b.height | 0} px)`); await shot(h, `consola-${w}-${m}`); };
+    await row('ruleta'); await h.evaluate(() => { window.__yd.choosePhase(); window.__yd.pick(0); }); await row('dibujo'); await h.evaluate(() => window.__yd.endRound()); await row('resultado');
+    await h.evaluate(() => window.__yd.endGame()); await sleep(6500); await row('podio');
+    await h.context().close();
+  }
+}
+
 const base = await start();
 const browser = await launch();
 const t0 = Date.now();
-try { await game(browser, base); await calm(browser, base); } catch (e) { fail++; console.log('  FAIL', String(e.stack || e).slice(0, 900)); }
+try { for (const f of [game, calm, late, bars]) if (!process.env.YD_ONLY || process.env.YD_ONLY.includes(f.name)) await f(browser, base); } catch (e) { fail++; console.log('  FAIL', String(e.stack || e).slice(0, 900)); }
 ok(!errors.length, 'consola sin errores: ' + [...new Set(errors)].slice(0, 6).join(' | '));
 console.log(`You Draw: ${pass} bien, ${fail} mal (${((Date.now() - t0) / 1000) | 0} s)`);
 await browser.close();

@@ -6,6 +6,8 @@ import { savedPet } from '@/features/games/pet';
 import { t } from '@/features/classwars/i18n';
 import { DoodleClient, type DoodleHost } from '../game';
 import { savedName, useSub } from '@/components/doodlelab/hooks';
+import { seatId } from '@/components/doodlelab/seat';
+import { SameSeat } from '@/components/doodlelab/ui/Late';
 import { wipe, type Wipe } from '@/components/doodlelab/fx/overlay';
 import { sfx } from '../fx/sfx';
 import { Hold } from '@/components/doodlelab/ui/Hold';
@@ -21,10 +23,7 @@ export function PlayRoute() {
   useEffect(() => {
     const name = savedName();
     if (!name) { nav(`/doodle/join/${code}`, { replace: true }); return; }
-    let peer = '';
-    try { peer = sessionStorage.getItem('dd:peer:' + code) ?? ''; } catch { /* ignore */ }
-    if (!peer) { peer = 'p' + makeId(); try { sessionStorage.setItem('dd:peer:' + code, peer); } catch { /* ignore */ } }
-    const c = new DoodleClient(code.toUpperCase(), peer, name, savedPet());
+    const c = new DoodleClient(code.toUpperCase(), seatId('dd', code.toUpperCase(), name, makeId), name, savedPet());
     setClient(c);
     if (import.meta.env.DEV) (window as unknown as { __ddc: unknown }).__ddc = c;
     return () => c.close();
@@ -50,6 +49,8 @@ export function PlayScreen({ client, code, host }: { client: DoodleClient; code:
     wipe(kind, stage === 'play0' ? 900 : 740);
     if (stage !== 'play0') sfx.stage();
   }, [stage]);
+  if (client.net === 'closed') return <Hold pose="think" text={t('You opened this room in another tab', 'Abriste esta sala en otra pestaña')} />;
+  if (client.same) return <SameSeat same={client.same} onAnswer={(me) => client.answer(me)} />;
   if (ph === 'connecting') return <Hold text={t('Finding the room…', 'Buscando la sala…')} sub={slow ? t(`Room ${code} did not answer. Check the code.`, `La sala ${code} no responde. Revisa el código.`) : undefined} />;
   if (ph === 'full') return <Hold pose="think" text={t('The room is full', 'La sala está llena')} />;
   if (ph === 'lobby') return <CrewLobby client={client} code={code} isHost={!!host} />;

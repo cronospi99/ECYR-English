@@ -13,6 +13,8 @@
  *  2. Portátil 1366×768 donde el anfitrión también juega + tableta 820×1180: tiempo agotado (se entrega
  *     lo que haya), revelación en automático y final.
  *  3. Movimiento reducido: sin efectos, fondo quieto y limpieza al salir.
+ *  4. Llegar tarde y más rondas: tarjeta «Add players», entrar con tiempo y sin tiempo, alargar las historias,
+ *     volver desde otro navegador, la copia en la revelación, otra ronda desde el final y la música a tiempo.
  * En todos: 0 errores de consola y nada de scroll horizontal.
  */
 import { spawn } from 'node:child_process';
@@ -35,7 +37,7 @@ async function launch() {
 }
 const SHOTS = process.env.DOODLE_SHOTS;
 if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
-const RELAY = 8794, PORT = 5404, FULL = !!process.env.DOODLE_FULL;
+const RELAY = 8794, PORT = 5404, FULL = !!process.env.DOODLE_FULL, ONLY = process.env.DOODLE_ONLY;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  FAIL', m); } };
@@ -299,11 +301,100 @@ async function calm(browser, base) {
   await p.context().close();
 }
 
+/* ---------------------------------------------------------------- 4. llegar tarde y más rondas */
+async function late(browser, base) {
+  const host = await open(browser, base, 'proyector tarde', 1366, 768);
+  const [ana, beto, caro, dani] = await Promise.all(['Ana', 'Beto', 'Caro', 'Dani'].map((n) => open(browser, base, `${n} tarde`, 390, 844, PHONE)));
+  const code = await newRoom(host, false);
+  await join(ana, code, 'Ana'); await join(beto, code, 'Beto');
+  await host.waitForFunction(() => window.__dd.host.lobby.size === 2);
+  await host.getByRole('button', { name: 'Slow' }).click();
+  await host.getByRole('button', { name: /^Start/ }).click(); await host.getByTestId('dd-countdown').click();
+  await waitStep(ana, 0); await waitStep(beto, 0);
+  const enter = async (p, name) => { await p.go(`/doodle/join/${code}`); await p.getByLabel('Your name').fill(name); await p.getByRole('button', { name: 'Join!' }).filter({ visible: true }).click(); };
+  const music = () => host.evaluate(() => { const d = window.__band.debug(), w = d.wants.find((x) => x.cue === 'd_hurry'); return { playing: d.playing, off: w ? Math.round(w.at - (performance.now() + window.__dd.host.endsAt - Date.now() - 10000)) : null }; });
+  const onTime = async (cue, m) => { const x = await music(); ok(x.playing === cue && x.off !== null && Math.abs(x.off) < 25, `${m}: la música sigue a tiempo (${JSON.stringify(x)})`); };
+
+  await sleep(900); await noOverflow(host, 'consola en juego'); await shot(host, '20-consola-lap');
+  await host.getByRole('button', { name: 'Add players' }).click(); await host.getByTestId('dd-add').waitFor();
+  await sleep(400); await noOverflow(host, 'agregar jugadores'); await shot(host, '21-agregar-lap');
+  ok((await host.getByTestId('dd-add').innerText()).includes('/doodle'), 'la tarjeta dice a dónde entrar');
+  await host.getByTestId('dd-add').getByRole('button', { name: 'Show the QR full screen' }).click(); await sleep(300);
+  const qr = await host.locator('[role=dialog] svg[aria-label^="QR"]').last().boundingBox();
+  ok(qr.width > 400, `el QR se abre en grande sobre la tarjeta (${qr.width | 0} px)`); await shot(host, '21-qr-lap');
+  await host.locator('.fixed[role=dialog]').getByRole('button', { name: 'Close' }).click();
+  await host.getByTestId('dd-add').getByRole('button', { name: 'Done' }).click();
+  ok(!(await host.getByTestId('dd-add').count()), 'la tarjeta se cierra');
+
+  // entra mientras escriben: escribe su propia historia
+  await enter(caro, 'Caro'); await waitStep(caro, 0); await host.getByTestId('dd-arrival').waitFor();
+  await sleep(300); await noOverflow(host, 'llega Caro'); await shot(host, '22-llega-lap'); await shot(caro, '22-llega-mob');
+  await onTime('d_write', 'entra Caro');
+  await host.getByRole('button', { name: 'Add a round' }).click();
+  await ana.waitForFunction(() => window.__ddc.task.steps === 3); ok(true, 'agregar una ronda llega a los celulares');
+  await say(ana, 'A cat is driving a red bus.'); await say(beto, 'Two birds are playing chess.'); await say(caro, 'My uncle is cooking a shoe.');
+  // entra sin tiempo: mira, y juega en la siguiente
+  await Promise.all([ana, beto, caro].map((p) => waitStep(p, 1)));
+  await host.evaluate(() => { const h = window.__dd.host; h.real = h.endsAt; h.endsAt = Date.now() + 9000; });
+  await enter(dani, 'Dani'); await dani.getByTestId('dd-queued').waitFor(); await host.evaluate(() => { const h = window.__dd.host; h.endsAt = h.real; });
+  await sleep(700); await noOverflow(dani, 'espera su turno'); await shot(dani, '23-espera-turno-mob'); await shot(host, '23-llega-dani-lap');
+  await onTime('d_draw', 'entra Dani');
+  // Beto pierde el celular y vuelve desde otro
+  await draw(ana, 0); await draw(caro, 1); await done(ana).click();
+  await beto.context().close();
+  const beto2 = await open(browser, base, 'Beto otra vez', 390, 844, PHONE);
+  await sleep(300); await enter(beto2, 'beto'); await beto2.getByTestId('dd-same').waitFor();
+  await sleep(700); await noOverflow(beto2, '¿eres tú?'); await shot(beto2, '24-eres-tu-mob');
+  await beto2.getByRole('button', { name: 'Yes, it’s me' }).click(); await waitStep(beto2, 1);
+  ok(await host.evaluate(() => window.__dd.host.order.length === 3 && window.__dd.host.lobby.size === 4), 'vuelve a su lugar sin duplicarse');
+  await done(caro).click(); await draw(beto2, 0); await done(beto2).click();
+  const all = [ana, beto2, caro, dani];
+  await Promise.all(all.map((p) => waitStep(p, 2))); ok((await task(dani)).kind === 'describe', 'Dani juega desde la ronda siguiente');
+  await sleep(SHOTS ? 900 : 0); await shot(host, '25-turno-4-lap'); await shot(dani, '25-describe-mob');
+  for (const [i, p] of all.entries()) await say(p, `I think number ${i} is a funny picture.`);
+  await host.getByTestId('dd-reveal').waitFor();
+  for (let i = 0; i < 40 && (await host.evaluate(() => window.__dd.host.phase)) !== 'end'; i++) {
+    const at = await host.evaluate(() => { const h = window.__dd.host, c = h.chains[h.rc]; return { from: c.from, ri: h.ri, i: window.__dd.me.album.at(-1).i }; });
+    if (at.from !== undefined && at.ri === at.from) { await sleep(1300); ok(at.i === at.from, 'la copia empieza donde se separa'); ok(/\+ Dani's story/.test(await host.getByTestId('dd-reveal').innerText()), 'y lleva los dos nombres'); await noOverflow(host, 'copia'); await noOverflow(ana, 'copia'); await shot(host, '26-copia-lap'); await shot(ana, '26-copia-mob'); }
+    await host.getByRole('button', { name: 'Next', exact: true }).click(); await sleep(120);
+  }
+  await host.getByTestId('dd-album').waitFor(); await sleep(900); await noOverflow(host, 'final'); await shot(host, '27-final-lap');
+  const stories = await host.evaluate(() => new Set(window.__dd.me.album.map((a) => a.c)).size);
+  // otra ronda desde el final, sin volver a la sala
+  await host.getByRole('button', { name: 'Another round' }).click(); await host.getByTestId('dd-countdown').waitFor(); await sleep(400);
+  ok((await music()).playing === null, 'la cuenta atrás suena sola'); await host.getByTestId('dd-countdown').click();
+  await Promise.all(all.map((p) => waitStep(p, 0))); await onTime('d_write', 'otra ronda');
+  ok(await host.evaluate(() => window.__dd.host.order.length === 4 && window.__dd.host.steps === 4), 'otra ronda con los cuatro');
+  for (let s = 0; s < 4; s++) { await Promise.all(all.map((p) => waitStep(p, s))); for (const p of all) await p.evaluate(() => { const c = window.__ddc; c.submit(c.task.kind === 'draw' ? null : 'A second round is always fun.'); }); }
+  await host.getByTestId('dd-reveal').waitFor();
+  await host.evaluate(() => { const h = window.__dd.host; while (h.phase === 'reveal') h.next(); });
+  await host.getByTestId('dd-album').waitFor(); await host.waitForFunction((n) => new Set(window.__dd.me.album.map((a) => a.c)).size === n + 4, stories); ok(true, 'el álbum conserva la primera ronda');
+  await sleep(900); await noOverflow(host, 'álbum de dos rondas'); await noOverflow(ana, 'álbum de dos rondas'); await shot(host, '28-album-2-lap'); await shot(ana, '28-album-2-mob');
+  await Promise.all([host, ...all].map((p) => p.context().close()));
+}
+
+/** La consola en español (los textos más largos): una fila en portátil y proyector, y nada fuera en un celular. */
+async function bars(browser, base) {
+  for (const [w, hh] of [[1920, 1080], [1366, 768], [1024, 768], [390, 844]]) {
+    const h = await open(browser, base, `consola ${w}`, w, hh);
+    await h.addInitScript(() => localStorage.setItem('games:lang', 'es'));
+    await h.go('/doodle/create'); await h.getByLabel('Tu nombre').fill('Profe'); await h.getByRole('button', { name: 'Crear sala' }).filter({ visible: true }).click();
+    await h.waitForFunction(() => window.__dd?.host.relay.status === 'open' && window.__dd.host.lobby.size === 1);
+    await h.evaluate(() => { const g = window.__dd.host; ['Ana', 'Beto', 'Cata'].forEach((name, i) => g.lobby.set('q' + i, { peer: 'q' + i, name, av: i * 999 })); g.start('slow', 3); });
+    const row = async (m) => { await sleep(1200); await noOverflow(h, m); const b = await h.getByTestId('dd-console').boundingBox(); if (w > 1300) ok(b.height < 70, `consola ${w} ${m}: una sola fila (${b.height | 0} px)`); await shot(h, `consola-${w}-${m}`); };
+    await row('escribir');
+    if (w === 390) { await h.getByRole('button', { name: 'Agregar jugadores' }).click(); await row('agregar'); await h.keyboard.press('Escape'); }
+    await h.evaluate(() => { const g = window.__dd.host; g.gone = new Set(['q0', 'q1', 'q2']); g.closeStep(); g.closeStep(); g.closeStep(); }); await row('revela');
+    await h.evaluate(() => { const g = window.__dd.host; g.gone.clear(); while (g.phase === 'reveal') g.next(); }); await row('final');
+    await h.context().close();
+  }
+}
+
 const t = Date.now();
 const base = await start();
 const browser = await launch();
 try {
-  const r = await Promise.allSettled([fullGame(browser, base), timeOut(browser, base), calm(browser, base)]);
+  const r = await Promise.allSettled([fullGame, timeOut, calm, late, bars].filter((f) => !ONLY || ONLY.includes(f.name)).map((f) => f(browser, base)));
   r.forEach((x, i) => { if (x.status === 'rejected') ok(false, `caso ${i + 1}: ${String(x.reason?.stack ?? x.reason).slice(0, 700)}`); });
   ok(errors.length === 0, `0 errores de consola\n   ${errors.slice(0, 8).join('\n   ')}`);
 } finally { await browser.close(); await stop(); }

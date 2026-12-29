@@ -8,6 +8,42 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — LLEGAR TARDE Y MÁS RONDAS EN LOS JUEGOS DE DIBUJO
+======================================================================
+
+Sin pasos en Supabase. No se cambió ningún texto, palabra ni audio.
+
+En Pass the Doodle y You Draw, con la partida ya empezada:
+  • Botón «Agregar jugadores» en la barra de abajo: abre el QR y el código
+    en grande. El código también queda siempre en la barra, y un letrero
+    avisa quién acaba de entrar.
+  • Botones − y + junto a «Ronda 3/8» para quitar o agregar rondas.
+  • Quien se desconecta y vuelve recupera su lugar. Si vuelve desde otro
+    celular o navegador, se le pregunta «¿eres tú?». El juego lo espera
+    unos segundos antes de seguir sin él.
+
+You Draw:
+  • Quien llega tarde adivina de una vez y entra a la ruleta en la próxima
+    ronda. Empieza con el puntaje más bajo del momento.
+  • Si llega con el dibujo empezado, el turno no lo espera y a quien dibuja
+    no se le restan puntos por él.
+  • En el podio: elegir cuántas rondas más y «Seguir jugando», con los
+    mismos jugadores y puntos.
+
+Pass the Doodle:
+  • Quien llega mientras escriben, escribe su propia historia. Después
+    recibe una copia de una historia en curso y la lleva por otro camino;
+    al final se muestra justo después de la original. Con poco tiempo,
+    entra en la ronda siguiente.
+  • + alarga las historias (hasta 10 rondas).
+  • Al final, «Otra ronda»: historias nuevas con todos los de la sala, y el
+    álbum conserva las anteriores.
+
+Pruebas: scripts/test-doodlelab-late.mjs (partidas sin navegador, en npm
+test) y casos nuevos en test-doodle.mjs y test-youdraw.mjs (navegador).
+
+
+======================================================================
 DICIEMBRE 2026 — MÚSICA Y EFECTOS A RITMO EN LOS JUEGOS DE CLASE
 ======================================================================
 

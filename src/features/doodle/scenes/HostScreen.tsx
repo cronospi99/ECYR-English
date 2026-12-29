@@ -1,15 +1,17 @@
 /* The host's screen: the game itself plus the console with the room controls. */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Pause, Play, SkipForward, X } from 'lucide-react';
+import { Pause, Play, Plus, SkipForward, X } from 'lucide-react';
+import { JoinQr } from '@/components/ui/JoinQr';
 import { MusicBtn } from '@/features/games/music';
 import { t } from '@/features/classwars/i18n';
-import { SPEEDS, type DoodleClient, type DoodleHost, type Speed } from '../game';
+import { MAX_STEPS, MIN_STEPS, SPEEDS, type DoodleClient, type DoodleHost, type Speed } from '../game';
 import { useSub } from '@/components/doodlelab/hooks';
 import { band } from '@/components/doodlelab/music/band';
 import { COUNT, sfx, useDoodleScore } from '../fx/sfx';
 import { wipe } from '@/components/doodlelab/fx/overlay';
 import { ConsoleScreen } from '@/components/doodlelab/ui/Console';
 import { Btn } from '@/components/doodlelab/ui/kit';
+import { AddPlayers, AddPlayersBtn, Arrivals, RoundDial, useArrivals } from '@/components/doodlelab/ui/Late';
 import { ProjectorLobby } from './Lobby';
 import { PlayScreen } from './Play';
 
@@ -53,8 +55,14 @@ export function HostScreen({ host, me, onExit }: { host: DoodleHost; me: DoodleC
     const tm = setTimeout(() => host.next(), band.next(2, last ? 6000 : 3600) - performance.now());
     return () => clearTimeout(tm);
   });
+  const [adding, setAdding] = useState(false), { list: arrivals, add } = useArrivals();
+  useEffect(() => {
+    host.onLate = (p) => { add({ name: p.name, av: p.av, note: p.now ? t('Playing already', 'Ya está jugando') : host.phase === 'end' ? t('Ready for another round', 'Listo para otra ronda') : t('Plays in the next round', 'Juega en la próxima ronda') }); sfx.join(); };
+    return () => { host.onLate = null; };
+  }, [host, add]);
   const bar = (
     <>
+      {host.phase !== 'lobby' && <JoinQr path="/doodle/join" code={host.code} size={46} label={t('Show the QR full screen', 'Mostrar el QR en grande')} className="[&>span]:hidden max-[899px]:hidden" />}
       {host.phase !== 'lobby' && <span className="rounded-full bg-[#f4e9d3] px-4 py-1 text-[20px] font-extrabold tracking-[0.12em] text-[#0b2a3f]">{host.code}</span>}
       {host.phase === 'lobby' && (
         <>
@@ -67,14 +75,16 @@ export function HostScreen({ host, me, onExit }: { host: DoodleHost; me: DoodleC
           <Btn disabled={n < 2 || counting} onClick={() => setCounting(true)}><Play size={18} fill="currentColor" /> {t('Start', 'Empezar')} ({n})</Btn>
         </>
       )}
-      {host.phase === 'play' && <span className="px-2 text-[17px] font-bold">{t('Round', 'Ronda')} {host.step + 1}/{host.steps}</span>}
+      {host.phase === 'play' && <RoundDial now={host.step + 1} of={host.steps} min={Math.max(MIN_STEPS, host.step + 1)} max={MAX_STEPS} onAdd={(k) => host.addSteps(k)} />}
       {host.phase === 'reveal' && (
         <>
           <Btn onClick={() => host.next()}><SkipForward size={19} fill="currentColor" /> {t('Next', 'Siguiente')}</Btn>
           <Btn tone="line" aria-pressed={auto} onClick={() => setAuto((a) => !a)}>{auto ? <Pause size={18} fill="currentColor" /> : <Play size={18} />} Auto</Btn>
         </>
       )}
-      {host.phase === 'end' && <Btn onClick={() => host.again()}>{t('Play again', 'Jugar otra vez')}</Btn>}
+      {host.phase === 'end' && <Btn disabled={host.crew.length < 2 || counting} onClick={() => setCounting(true)} title={t('New stories with everybody in the room; the album stays', 'Historias nuevas con todos los de la sala; el álbum se queda')}><Plus size={20} strokeWidth={3} /> {t('Another round', 'Otra ronda')}</Btn>}
+      {host.phase === 'end' && <Btn tone="line" onClick={() => host.again()} title={t('Back to the room, with an empty album', 'Vuelve a la sala, con el álbum vacío')}>{t('Play again', 'Jugar otra vez')}</Btn>}
+      {host.phase !== 'lobby' && <AddPlayersBtn onClick={() => setAdding(true)} />}
       <span className="flex items-center gap-2">
         <MusicBtn className="!h-[46px] !w-[46px]" />
         <button type="button" onClick={() => { if (confirm(t('Close the room?', '¿Cerrar la sala?'))) onExit(); }} className="dd-round" aria-label={t('Close', 'Cerrar')} title={t('Close', 'Cerrar')}><X size={21} /></button>
@@ -84,7 +94,9 @@ export function HostScreen({ host, me, onExit }: { host: DoodleHost; me: DoodleC
   return (
     <ConsoleScreen bar={bar} testid="dd-console">
       {host.phase === 'lobby' && me.watch ? <ProjectorLobby host={host} /> : <PlayScreen client={me} code={host.code} host={host} />}
-      {counting && <Countdown onGo={() => { setCounting(false); host.start(speed, steps); }} />}
+      {counting && <Countdown onGo={() => { setCounting(false); if (host.phase === 'end') host.another(); else host.start(speed, steps); }} />}
+      <Arrivals list={arrivals} />
+      {adding && !counting && host.phase !== 'lobby' && <AddPlayers path="/doodle" code={host.code} note={t('New players join the round in progress if there is time, or the next one. They continue a copy of one of the stories, so nobody loses theirs.', 'Los nuevos entran a la ronda en curso si alcanza el tiempo, o a la siguiente. Continúan una copia de una de las historias, así nadie pierde la suya.')} onClose={() => setAdding(false)} />}
     </ConsoleScreen>
   );
 }

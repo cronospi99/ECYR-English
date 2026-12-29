@@ -10,7 +10,8 @@ import { useCalm, useSub } from '@/components/doodlelab/hooks';
 import { wipe } from '@/components/doodlelab/fx/overlay';
 import { ConsoleScreen } from '@/components/doodlelab/ui/Console';
 import { Btn } from '@/components/doodlelab/ui/kit';
-import { YdHost } from '../game';
+import { AddPlayers, AddPlayersBtn, Arrivals, MoreRounds, RoundDial, useArrivals } from '@/components/doodlelab/ui/Late';
+import { MAX_ROUNDS, YdHost } from '../game';
 import { isMuted, setMuted, sfx, useShowScore } from '../sfx';
 import { HostLobby } from './Lobby';
 import { HostTurn } from './HostTurn';
@@ -46,11 +47,21 @@ function HostScreen({ host, onExit }: { host: YdHost; onExit: () => void }) {
   // each new spin (and coming back to the lobby) opens with the aperture; the podium has its own curtain
   const stage = ph === 'spin' ? `spin${host.round}${host.drawer}` : ph === 'lobby' ? 'lobby' : '', was = useRef(stage);
   useLayoutEffect(() => { if (stage && was.current !== stage) wipe(host.round <= 1 && ph === 'spin' ? 'star' : 'iris', 560); if (stage) was.current = stage; }, [stage]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [adding, setAdding] = useState(false), { list: arrivals, add } = useArrivals();
+  useEffect(() => {
+    host.onLate = (p) => {
+      const x = host.phase;
+      // while somebody draws, the list of guesses says it: a sign on top would cover the word
+      if (x !== 'draw') add({ ...p, note: x === 'end' ? t('Ready for more rounds', 'Listo para más rondas') : x === 'result' ? t('Plays in the next round', 'Juega en la próxima ronda') : t('Guessing already', 'Ya puede adivinar') });
+      if (x === 'choose' || x === 'draw' || x === 'result') sfx.join(); // the wheel and the podium keep their music clean
+    };
+    return () => { host.onLate = null; };
+  }, [host, add]);
   const bar = (
     <>
-      {ph !== 'lobby' && <JoinQr path="/youdraw/join" code={host.code} size={46} label={t('Show the QR full screen', 'Mostrar el QR en grande')} className="[&>span]:hidden" />}
+      {ph !== 'lobby' && <JoinQr path="/youdraw/join" code={host.code} size={46} label={t('Show the QR full screen', 'Mostrar el QR en grande')} className="[&>span]:hidden min-[1280px]:max-[1499px]:hidden" />}
       {ph !== 'lobby' && <span className="rounded-full bg-[#f4e9d3] px-4 py-1 text-[20px] font-extrabold tracking-[0.12em] text-[#0b2a3f]">{host.code}</span>}
-      {playing && <span className="dd-num px-1 text-[17px]">{t('Round', 'Ronda')} {host.round}/{s.rounds}</span>}
+      {playing && <RoundDial now={host.round} of={s.rounds} min={host.round} max={MAX_ROUNDS} onAdd={(n) => host.addRounds(n)} />}
       {ph === 'lobby' && <Btn disabled={online < 2} onClick={() => host.start()}><Play size={18} fill="currentColor" /> {t('Start', 'Empezar')} ({online})</Btn>}
       {(ph === 'spin' || ph === 'choose') && <Btn tone="cream" onClick={() => host.reroll()}><UserRoundPen size={20} /> {t('Another student', 'Otro estudiante')}</Btn>}
       {ph === 'draw' && <Btn tone="cream" onClick={() => host.endRound()}><SkipForward size={19} /> {t('End turn', 'Terminar turno')}</Btn>}
@@ -63,7 +74,9 @@ function HostScreen({ host, onExit }: { host: YdHost; onExit: () => void }) {
         </label>
       )}
       {playing && <Btn tone="line" onClick={() => { if (confirm(t('End the game now and show the winners?', '¿Terminar el juego y mostrar los ganadores?'))) host.endGame(); }}>{t('End game', 'Terminar juego')}</Btn>}
-      {ph === 'end' && <Btn onClick={() => host.again()}>{t('Play again', 'Jugar otra vez')}</Btn>}
+      {ph === 'end' && <MoreRounds disabled={online < 2} onGo={(n) => host.keepPlaying(n)} />}
+      {ph === 'end' && <Btn tone="line" onClick={() => host.again()} title={t('Back to the room, points to zero', 'Vuelve a la sala, con los puntos en cero')}>{t('Play again', 'Jugar otra vez')}</Btn>}
+      {ph !== 'lobby' && <AddPlayersBtn onClick={() => setAdding(true)} />}
       <span className="flex items-center gap-2">
         <MuteBtn />
         <MusicBtn className="!h-[46px] !w-[46px]" />
@@ -74,6 +87,8 @@ function HostScreen({ host, onExit }: { host: YdHost; onExit: () => void }) {
   return (
     <ConsoleScreen bar={bar} testid="yd-console">
       {ph === 'lobby' ? <HostLobby host={host} /> : ph === 'end' ? <Podium ranking={host.ranking()} /> : <HostTurn host={host} />}
+      <Arrivals list={arrivals} />
+      {adding && ph !== 'lobby' && <AddPlayers path="/youdraw" code={host.code} note={t('New players guess right away and go on the wheel from the next round. They start with the lowest score of the moment.', 'Los nuevos adivinan de una vez y entran a la ruleta desde la próxima ronda. Empiezan con el puntaje más bajo del momento.')} onClose={() => setAdding(false)} />}
     </ConsoleScreen>
   );
 }

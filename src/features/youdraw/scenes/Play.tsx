@@ -10,6 +10,8 @@ import { t } from '@/features/classwars/i18n';
 import { buzz } from '@/components/doodlelab/fx/synth';
 import { wipe } from '@/components/doodlelab/fx/overlay';
 import { savedName, useSub, useViewport } from '@/components/doodlelab/hooks';
+import { seatId } from '@/components/doodlelab/seat';
+import { SameSeat } from '@/components/doodlelab/ui/Late';
 import { useSky } from '@/components/doodlelab/sky';
 import { AtomTimer } from '@/components/doodlelab/ui/AtomTimer';
 import { YdClient, type Pub, type PubPlayer } from '../game';
@@ -33,10 +35,7 @@ export function PlayRoute() {
   useEffect(() => {
     const name = savedName();
     if (!name) { nav(`/youdraw/join/${code}`, { replace: true }); return; }
-    let peer = '';
-    try { peer = sessionStorage.getItem('yd:peer:' + code) ?? ''; } catch { /* ignore */ }
-    if (!peer) { peer = 'p' + makeId(); try { sessionStorage.setItem('yd:peer:' + code, peer); } catch { /* ignore */ } }
-    const c = new YdClient(code.toUpperCase(), peer, name, savedPet());
+    const c = new YdClient(code.toUpperCase(), seatId('yd', code.toUpperCase(), name, makeId), name, savedPet());
     c.onSound = (s) => { sfx[s](); if (s === 'turn') buzz([60, 50, 90]); else if (s === 'ok') buzz(70); };
     setClient(c);
     if (import.meta.env.DEV) (window as unknown as { __ydc: unknown }).__ydc = c;
@@ -56,6 +55,8 @@ function PlayScreen({ client, code }: { client: YdClient; code: string }) {
   useLayoutEffect(() => { if (stage && was.current && was.current !== stage) wipe('iris', 520); if (stage) was.current = stage; }, [stage]);
   if (client.status === 'kicked') return <NoSignal off text={t('The teacher removed you from the room', 'El profe te sacó de la sala')} />;
   if (client.status === 'full') return <NoSignal off text={t('The room is full', 'La sala está llena')} />;
+  if (client.net === 'closed') return <NoSignal off text={t('You opened this room in another tab', 'Abriste esta sala en otra pestaña')} />;
+  if (client.same) return <SameSeat same={client.same} onAnswer={(me) => client.answer(me)} />;
   if (!st) return <NoSignal text={t('Finding the room…', 'Buscando la sala…')} sub={slow ? t(`Room ${code} did not answer. Check the code.`, `La sala ${code} no responde. Revisa el código.`) : undefined} />;
   if (st.ph === 'lobby') return <PhoneLobby client={client} code={code} />;
   if (st.ph === 'end') return <Podium ranking={[...st.players].sort((a, b) => b.score - a.score || a.name.localeCompare(b.name))} me={client.peer} />;
