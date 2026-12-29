@@ -66,6 +66,7 @@ test('corregir puntos: sumar, restar, escribir y deshacer; el reloj espera y el 
   await expect(undo).toBeDisabled();
   await add(0, 50); await add(0, 50); await add(1, 100); await add(1, -50); expect(await pts(page)).toEqual([100, 50]);
   await box(1).click(); await page.keyboard.type('325'); await page.waitForTimeout(400); await shot(page, info, 'fix');
+  expect(await page.locator('.np').evaluate((e) => Math.max(...[...e.querySelectorAll('button, input')].map((b) => b.getBoundingClientRect().right)) - e.getBoundingClientRect().right), 'todo cabe en la ventana').toBeLessThan(0);
   await page.locator('.np .go').click(); await expect(page.locator('.np')).toHaveCount(0); expect(await pts(page), 'lo escrito queda con un solo toque en Done').toEqual([100, 325]);
   expect(await page.locator('#tgtimer').textContent()).toBe(t0);
   await open(); await undo.click(); expect(await pts(page)).toEqual([100, 50]);
