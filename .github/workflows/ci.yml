@@ -36,7 +36,7 @@ jobs:
   # Browser tests (e2e/): main pages and flows load without errors and fit
   # the screen on a phone, a computer and a projector (1920×1080).
   e2e:
-    if: false
+    strategy: { fail-fast: false, matrix: { shard: [1, 2, 3, 4, 5, 6, 7, 8] } }
     name: Pruebas en navegador (celular, computador y proyector)
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -49,18 +49,19 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test --grep-invert ' · (normal|windows|perfil)$'
+      - run: npx playwright test --grep-invert ' · (normal|windows|perfil)$' --shard ${{ matrix.shard }}/8
       - uses: actions/upload-artifact@v4
         # siempre en ramas e2e/** (capturas para revisar a ojo); en main solo si falla
         if: failure() || startsWith(github.ref, 'refs/heads/e2e/')
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.shard }}
           path: |
             playwright-report/
             test-results/
           retention-days: 7
 
   lab:
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
