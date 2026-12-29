@@ -2,11 +2,14 @@
    random, that student chooses one of three words of the class level and draws it on the phone, and
    everyone else watches the drawing appear live and types guesses. Letters of the word are revealed
    little by little as time runs out. After the last round: black screen, red wipe, podium.
+   Students can join at any moment (they guess at once and go on the wheel from the next round) and the
+   teacher can add rounds during the game or from the podium, with the same players and points.
 
    Network: the teacher's browser runs YdHost (authoritative) and talks to every phone (YdClient)
    through the shared relay. The relay drops anything above ~30 messages/s per socket, so the host
    batches the drawing, the guess feed and the public state into one broadcast every FLUSH_MS. */
 import { cleanAv } from '@/features/games/pet';
+import { Away, nameKey } from '@/components/doodlelab/seat';
 import { Relay, type Envelope, type NetStatus } from '@/lib/relay';
 import { YD_WORDS, type YdLevel } from './words';
 
@@ -20,6 +23,8 @@ export const SPIN_LAND = 3000;
 export const RESULT_MS = 8000;
 const FLUSH_MS = 120;
 const MAX_PLAYERS = 60;
+/** Rounds of one game, with the ones added on the way. */
+export const MAX_ROUNDS = 60;
 const MAX_POINTS = 24_000;
 
 /* ----------------------------------------------------------------- drawing */
@@ -122,7 +127,7 @@ export interface Pub { ph: Phase; round: number; rounds: number; drawer: string 
 /** Guess feed: a wrong guess (g), someone got it (ok), or a line from the game (sys). */
 export interface FeedE { n?: string; av?: number; g?: string; ok?: boolean; sys?: string }
 
-interface P extends PubPlayer { drawn: number; lastGuess: number }
+interface P extends PubPlayer { drawn: number; lastGuess: number; /** Came in while this drawing was on: the round doesn't wait for them, nor does the drawer lose points. */ late?: boolean }
 
 type Wire = { k: string; [x: string]: unknown };
 const packPlayers = (ps: PubPlayer[]) => ps.map((p) => [p.peer, p.name, p.av, p.score, p.online ? 1 : 0, p.guessed ? 1 : 0, p.gain]);
@@ -152,6 +157,9 @@ export class YdHost {
   private startedAt = 0;
   private used = new Set<string>();
   private blocked = new Set<string>();
+  /** The rounds chosen in the lobby, without the ones added later. */
+  private planned = 0;
+  private away = new Away((id) => this.relay.send({ k: 'hey', all: this.phase === 'lobby' }, id), (id) => this.left(id));
   private pendingInk: InkOp[] = [];
   private pendingFeed: FeedE[] = [];
   private dirty = true;
@@ -159,6 +167,8 @@ export class YdHost {
   private off: () => void;
   private loop: ReturnType<typeof setInterval>;
   private ticker: ReturnType<typeof setInterval>;
+  /** Somebody came in with the game started. */
+  onLate: ((p: { name: string; av: number }) => void) | null = null;
   /** Sound hooks for the projector. */
   onSound: ((s: 'ok' | 'tick' | 'letter' | 'end' | 'spin' | 'start') => void) | null = null;
 
@@ -171,12 +181,12 @@ export class YdHost {
   }
   subscribe(f: () => void) { this.listeners.add(f); return () => { this.listeners.delete(f); }; }
   private bump() { this.dirty = true; this.listeners.forEach((f) => f()); }
-  close() { clearInterval(this.loop); clearInterval(this.ticker); this.off(); this.relay.close(); }
+  close() { clearInterval(this.loop); clearInterval(this.ticker); this.away.clear(); this.off(); this.relay.close(); }
 
   get mask() { return this.word ? maskWord(this.word, this.shown) : ''; }
   get list(): P[] { return [...this.players.values()]; }
   ranking(): P[] { return this.list.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name)); }
-  private guessers() { return this.list.filter((p) => p.online && p.peer !== this.drawer); }
+  private guessers() { return this.list.filter((p) => p.online && !p.late && p.peer !== this.drawer); }
 
   pub(): Pub {
     const showWord = this.phase === 'result' || this.phase === 'end';
@@ -207,17 +217,17 @@ export class YdHost {
     const d = env.d, peer = env.f;
     if (peer === '_sys') {
       if (d?.type === 'peer-leave') {
-        const p = this.players.get(d.id);
-        if (!p) return;
-        if (this.phase === 'lobby') this.players.delete(d.id);
-        else p.online = false;
-        if (d.id === this.drawer) this.drawerLeft();
-        else if (this.phase === 'draw') this.checkAllGuessed();
-        this.bump();
+        if (!this.players.has(d.id)) return;
+        if (this.phase === 'lobby') { this.players.delete(d.id); this.relay.send({ k: 'hey', all: true }, d.id); this.bump(); }
+        else this.away.drop(d.id);
       }
       return;
     }
-    if (!d || typeof d !== 'object' || this.blocked.has(peer)) return;
+    if (!d || typeof d !== 'object') return;
+    if (this.blocked.has(peer)) { if (d.k === 'hello') this.relay.send({ k: 'kick' }, peer); return; }
+    this.away.back(peer);
+    const known = this.players.get(peer);
+    if (known && !known.online) { known.online = true; this.bump(); }
     switch (d.k) {
       case 'hello': return this.hello(peer, d);
       case 'pick': if (peer === this.drawer && this.phase === 'choose') this.pick(Number(d.i) | 0); return;
@@ -236,15 +246,40 @@ export class YdHost {
     }
   }
 
+  /** A phone that has been silent for a while after dropping. Its place and points stay. */
+  private left(id: string) {
+    const p = this.players.get(id);
+    if (!p) return;
+    if (this.phase === 'lobby') this.players.delete(id); else p.online = false;
+    if (id === this.drawer) this.drawerLeft();
+    else if (this.phase === 'draw') this.checkAllGuessed();
+    this.bump();
+  }
+
+  /** The same student on another phone or browser: the seat (points, turns) goes with them. */
+  private moveSeat(from: string, to: string) {
+    this.away.back(from);
+    this.players = new Map([...this.players].map(([k, p]) => (k === from ? [to, Object.assign(p, { peer: to })] : [k, p])));
+    if (this.drawer === from) this.drawer = to;
+  }
+
   private hello(peer: string, d: Record<string, unknown>) {
     const name = String(d.name ?? '').replace(/\s+/g, ' ').trim().slice(0, 18) || 'Player';
     const av = cleanAv(d.av);
     let p = this.players.get(peer);
+    if (!p && this.phase !== 'lobby') {
+      // the name of somebody who dropped: is it them again? Their phone asks
+      const old = this.list.find((x) => (!x.online || this.away.has(x.peer)) && nameKey(x.name) === nameKey(name));
+      if (old && d.as === undefined) { this.relay.send({ k: 'same', name: old.name, av: old.av }, peer); return; }
+      if (old && d.as === true) { this.moveSeat(old.peer, peer); p = old; }
+    }
     if (!p) {
       if (this.players.size >= MAX_PLAYERS) { this.relay.send({ k: 'full' }, peer); return; }
-      p = { peer, name, av, score: 0, online: true, guessed: false, gain: 0, drawn: 0, lastGuess: 0 };
+      // late: the lowest score of the moment, and as many turns as those who have drawn the least
+      const on = this.phase === 'lobby' ? [] : this.list.filter((x) => x.online), low = (f: (x: P) => number) => (on.length ? Math.min(...on.map(f)) : 0);
+      p = { peer, name, av, score: low((x) => x.score), online: true, guessed: false, gain: 0, drawn: low((x) => x.drawn), lastGuess: 0, late: this.phase === 'draw' };
       this.players.set(peer, p);
-      if (this.phase !== 'lobby') this.say({ sys: `${name} joined`, av });
+      if (this.phase !== 'lobby') { this.say({ sys: `${name} joined`, av }); this.onLate?.({ name, av }); }
     }
     p.name = name; p.av = av; p.online = true;
     // late joiner or reconnect: bring the phone up to date (flush first so no queued op lands after the snapshot)
@@ -275,6 +310,18 @@ export class YdHost {
     this.set = { ...this.set, ...s };
     this.bump();
   }
+  /** More (or fewer) rounds with the game on: never fewer than the one being played. */
+  addRounds(n: number) {
+    if (this.phase === 'lobby' || this.phase === 'end') return;
+    this.set = { ...this.set, rounds: Math.max(this.round, Math.min(MAX_ROUNDS, this.set.rounds + n)) };
+    this.bump();
+  }
+  /** From the podium: `n` rounds more with the same players and points. */
+  keepPlaying(n: number) {
+    if (this.phase !== 'end' || this.list.filter((p) => p.online).length < 2) return;
+    this.set = { ...this.set, rounds: Math.min(MAX_ROUNDS, this.round + Math.max(1, n)) };
+    this.nextTurn();
+  }
   setAuto(on: boolean) { this.auto = on; this.bump(); }
   kick(peer: string) {
     if (!this.players.has(peer)) return;
@@ -289,6 +336,7 @@ export class YdHost {
     if (this.phase !== 'lobby' || this.list.filter((p) => p.online).length < 2) return;
     for (const p of this.players.values()) { p.score = 0; p.drawn = 0; p.gain = 0; p.guessed = false; }
     this.round = 0;
+    this.planned = this.set.rounds;
     this.used.clear();
     this.feed = [];
     this.onSound?.('start');
@@ -300,16 +348,17 @@ export class YdHost {
     const online = this.list.filter((p) => p.online);
     if (online.length < 2) { this.endGame(); return; }
     if (!sameRound) this.round++;
-    const min = Math.min(...online.map((p) => p.drawn));
-    const pool = online.filter((p) => p.drawn === min && (online.length < 3 || p.peer !== this.drawer));
-    const pickFrom = pool.length ? pool : online;
+    const here = online.filter((p) => !this.away.has(p.peer)), ready = here.length ? here : online;
+    const min = Math.min(...ready.map((p) => p.drawn));
+    const pool = ready.filter((p) => p.drawn === min && (online.length < 3 || p.peer !== this.drawer));
+    const pickFrom = pool.length ? pool : ready;
     const dr = pickFrom[Math.floor(Math.random() * pickFrom.length)];
     this.drawer = dr.peer;
     this.word = '';
     this.choices = [];
     this.shown.clear();
     this.drawerGain = 0;
-    for (const p of this.players.values()) { p.guessed = false; p.gain = 0; }
+    for (const p of this.players.values()) { p.guessed = false; p.gain = 0; p.late = false; }
     this.ink.clear();
     this.pendingInk.push(['x']);
     this.phase = 'spin';
@@ -420,7 +469,7 @@ export class YdHost {
   endRound() {
     if (this.phase !== 'draw' && this.phase !== 'choose' && this.phase !== 'spin') return;
     if (this.phase !== 'draw') { this.nextTurn(true); return; } // skip before drawing = another student, same round
-    const eligible = this.list.filter((p) => p.peer !== this.drawer && (p.online || p.guessed));
+    const eligible = this.list.filter((p) => p.peer !== this.drawer && (p.guessed || (p.online && !p.late)));
     const got = eligible.filter((p) => p.guessed).length;
     const dr = this.drawer ? this.players.get(this.drawer) : null;
     this.drawerGain = eligible.length ? Math.round((400 * got) / eligible.length / 10) * 10 : 0;
@@ -451,10 +500,12 @@ export class YdHost {
   /** Back to the lobby with the same players and settings. */
   again() {
     this.phase = 'lobby';
+    if (this.planned) this.set = { ...this.set, rounds: this.planned };
     this.round = 0;
     this.drawer = null;
     this.word = '';
-    for (const [k, p] of this.players) if (!p.online) this.players.delete(k);
+    for (const [k, p] of this.players) if (!p.online || this.away.has(k)) this.players.delete(k);
+    this.away.clear();
     for (const p of this.players.values()) { p.score = 0; p.gain = 0; p.guessed = false; }
     this.ink.clear();
     this.pendingInk.push(['x']);
@@ -477,6 +528,8 @@ export class YdClient {
   word: string | null = null;
   gain = 0;
   close_: string | null = null;
+  /** Somebody with my name dropped from this game: the host asks if it was me. */
+  same: { name: string; av: number } | null = null;
   feed: FeedE[] = [];
   ink = new Ink();
   private round = -1;
@@ -497,7 +550,9 @@ export class YdClient {
   subscribe(f: () => void) { this.listeners.add(f); return () => { this.listeners.delete(f); }; }
   private bump() { this.listeners.forEach((f) => f()); }
   close() { clearInterval(this.sendT); this.offs.forEach((f) => f()); this.relay.close(); }
-  hello() { this.relay.send({ k: 'hello', name: this.name, av: this.av }, 'host'); }
+  hello(as?: boolean) { this.relay.send({ k: 'hello', name: this.name, av: this.av, ...(as === undefined ? {} : { as }) }, 'host'); }
+  /** The answer to `same`: take that seat, or join as somebody new. */
+  answer(me: boolean) { this.same = null; this.hello(me); this.bump(); }
   setAvatar(av: number) { this.av = av; this.hello(); this.bump(); }
 
   get me(): PubPlayer | undefined { return this.st?.players.find((p) => p.peer === this.peer); }
@@ -541,6 +596,8 @@ export class YdClient {
       case 'ok': this.gain = Number(d.pts) | 0; this.onSound?.('ok'); break;
       case 'close': this.close_ = String(d.g ?? ''); this.onSound?.('close'); setTimeout(() => { this.close_ = null; this.bump(); }, 2600); break;
       case 'full': this.status = 'full'; break;
+      case 'same': this.same = { name: String(d.name ?? ''), av: cleanAv(d.av) }; break;
+      case 'hey': if (d.all) this.hello(); else this.relay.send({ k: 'here' }, 'host'); return;
       case 'kick': this.status = 'kicked'; this.relay.close(); break;
     }
     this.bump();

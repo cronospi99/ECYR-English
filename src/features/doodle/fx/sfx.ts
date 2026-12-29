@@ -39,7 +39,8 @@ export function useDoodleScore(host: DoodleHost, counting: boolean) {
   const { phase, step } = host, was = useRef('');
   useEffect(() => {
     const again = was.current !== ''; was.current = phase;
-    if (phase === 'lobby') { if (counting) band.stop(); else band.play('doodle_theme', { from: -1, at: performance.now() + (again ? 3 * band.beat : 0) }); return; }
+    if (counting) { band.stop(); return; } // the countdown is a piece of its own
+    if (phase === 'lobby') { band.play('doodle_theme', { from: -1, at: performance.now() + (again ? 3 * band.beat : 0) }); return; }
     if (phase === 'play') {
       const kind = kindOf(step), end = perfOf(host.endsAt), start = end - SPEEDS[host.speed][kind] * 1000;
       band.play(kind === 'write' ? 'd_write' : kind === 'draw' ? 'd_draw' : 'd_describe', { at: start, barAt: end - HURRY });

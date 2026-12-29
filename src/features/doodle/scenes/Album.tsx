@@ -17,8 +17,8 @@ export function Album({ client }: { client: DoodleClient }) {
   const ids = [...new Set(client.album.map((a) => a.c))].sort((a, b) => a - b);
   const at = Math.min(view, ids.length - 1), c = ids[at];
   const items = client.album.filter((a) => a.c === c).sort((a, b) => a.i - b.i);
-  const owners = ids.map((id) => client.album.find((a) => a.c === id)!.owner);
-  const face = (name: string) => client.players.find((p) => p.name === name)?.av;
+  const heads = ids.map((id) => client.album.find((a) => a.c === id)!), owners = heads.map((a) => a.owner), rounds = new Set(heads.map((a) => a.r ?? 0)).size > 1;
+  const face = (name: string) => client.players.find((p) => p.name === name || name.startsWith(`${p.name} + `))?.av;
   const go = (i: number) => { setView(i); sfx.page(); };
   const n = items.length, cols = wide ? (n <= 2 ? n : n === 4 ? 2 : n <= 6 ? 3 : n <= 8 ? 4 : 5) : w >= 700 ? 2 : 1;
   // with a single row, the drawing gets the room
@@ -29,13 +29,13 @@ export function Album({ client }: { client: DoodleClient }) {
         <Mascot pose="party" size={wide ? 96 : 66} className="mt-3 -mb-2 shrink-0" />
         <div className="min-w-0 flex-1">
           <h1 className="dd-h m-0 text-[clamp(28px,3.100vw,60px)]">{t('Mission complete!', '¡Misión cumplida!')}</h1>
-          <div className="text-[clamp(17px,1.350vw,26px)] font-semibold text-[#ffc18f]">{t('The album', 'El álbum')} · {t(`${owners[at]}'s story`, `La historia de ${owners[at]}`)}</div>
+          <div className="text-[clamp(17px,1.350vw,26px)] font-semibold text-[#ffc18f]">{t('The album', 'El álbum')} · {t(`${owners[at]}'s story`, `La historia de ${owners[at]}`)}{rounds && ` · ${t('Round', 'Ronda')} ${(heads[at]?.r ?? 0) + 1}`}</div>
         </div>
         <nav className="flex max-w-full items-center gap-2 max-[899px]:w-full" aria-label={t('Stories', 'Historias')}>
           <button type="button" disabled={at <= 0} onClick={() => go(at - 1)} className="dd-round" aria-label={t('Previous story', 'Historia anterior')}><ChevronLeft /></button>
           <div className="dd-tabs flex min-w-0 flex-1 gap-1.5 overflow-x-auto p-1">
             {owners.map((o, i) => (
-              <button key={ids[i]} type="button" aria-pressed={i === at} onClick={() => go(i)} className={cn('flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border-0 py-1 pr-4 pl-1.5 text-[clamp(16px,1.150vw,22px)] font-bold transition-colors', i === at ? 'bg-[#f4e9d3] text-[#0b2a3f]' : 'bg-[#061c2c]/50 text-[#f4e9d3]')}><PetFace av={face(o) ?? 0} size={36} />{o}</button>
+              <button key={ids[i]} type="button" aria-pressed={i === at} onClick={() => go(i)} className={cn('flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border-0 py-1 pr-4 pl-1.5 text-[clamp(16px,1.150vw,22px)] font-bold transition-colors', i === at ? 'bg-[#f4e9d3] text-[#0b2a3f]' : 'bg-[#061c2c]/50 text-[#f4e9d3]')}><PetFace av={face(o) ?? 0} size={36} />{o}{rounds && <span className="dd-num rounded-full bg-[#ee6c2b] px-2 text-[.82em] text-[#1c0d04]" aria-label={`${t('Round', 'Ronda')} ${(heads[i]!.r ?? 0) + 1}`}>{(heads[i]!.r ?? 0) + 1}</span>}</button>
             ))}
           </div>
           <button type="button" disabled={at >= ids.length - 1} onClick={() => go(at + 1)} className="dd-round" aria-label={t('Next story', 'Historia siguiente')}><ChevronRight /></button>

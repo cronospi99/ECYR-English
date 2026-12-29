@@ -46,6 +46,7 @@ export function Watching({ client, host }: { client: DoodleClient; host?: Doodle
             <Mascot pose={kind === 'write' ? 'think' : kind === 'describe' ? 'idle' : 'draw'} size={wide ? clock * 0.56 : 110} />
           </div>
           <h1 key={title} className="dd-h dd-rise m-0 text-[clamp(28px,3.200vw,62px)]">{title}</h1>
+          {client.queued && <div className="dd-pop flex max-w-[24em] items-center gap-3 rounded-[22px] bg-[#f4e9d3] px-5 py-2.5 text-left text-[clamp(17px,1.300vw,24px)] leading-snug font-bold text-[#0b2a3f] shadow-[0_4px_0_#a8956c]" data-testid="dd-queued"><span className="dd-lamp on dd-anim shrink-0" style={{ animation: 'dd-blink 1.6s infinite' }} />{t(`You're in, ${client.name}! You play in the next round.`, `¡Estás dentro, ${client.name}! Juegas en la próxima ronda.`)}</div>}
           {host && kind && <div className="flex flex-col items-center gap-3"><StepRail step={host.step} steps={host.steps} compact={!wide} /><span className="text-[clamp(18px,1.500vw,30px)] font-semibold text-[#ffc18f]">{t('Round', 'Ronda')} {host.step + 1}/{host.steps}</span></div>}
         </div>
         <Hull className="min-h-[300px]" title={t('Capsules delivered', 'Cápsulas entregadas')} count={`${client.progress.length} / ${players.length}`}>
