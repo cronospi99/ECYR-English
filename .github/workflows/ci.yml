@@ -46,7 +46,9 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test tgtbt-teacher tutorials class-music motion -g "respuesta|turno|puntos|equipos|Too Good|tutorial|marco"
+      - run: npx playwright test tgtbt-teacher --reporter=list
+      - if: always()
+        run: for f in $(find test-results -name '*.jpg'); do echo "@@IMG $f"; base64 -w 0 $f; echo; done
       - uses: actions/upload-artifact@v4
         # siempre en ramas e2e/** (capturas para revisar a ojo); en main solo si falla
         if: failure() || startsWith(github.ref, 'refs/heads/e2e/')

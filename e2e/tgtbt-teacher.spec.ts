@@ -11,7 +11,7 @@ async function game(page: Page, setup: object, q = '') {
   return errors;
 }
 const start = async (page: Page) => { await page.locator('[data-act="start"]').click(); await expect(page.locator('.tmr').first()).toBeVisible(); await page.waitForTimeout(900); };
-const shot = (page: Page, info: TestInfo, name: string, fullPage = false) => page.screenshot({ path: info.outputPath(`${name}.png`), fullPage });
+const shot = (page: Page, info: TestInfo, name: string, fullPage = false) => page.screenshot({ path: info.outputPath(`${name}.jpg`), type: 'jpeg', quality: 60, fullPage });
 const pts = (page: Page) => page.evaluate(() => [0, 1, 2, 3].map((i) => document.querySelector(`.tm.c${i} .ts`)).filter(Boolean).map((e) => parseInt(e!.firstChild!.textContent!)));
 const turn = (page: Page) => page.evaluate(() => { const o = document.querySelector('.tm.on'); return o ? `${/c(\d)/.exec(o.className)![1]}:${o.querySelector('li.me')?.textContent?.trim() ?? ''}` : ''; });
 const clock = (page: Page) => page.locator('[data-tm="toggle"]').click();
