@@ -46,7 +46,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test
+      - run: npx playwright test --grep-invert ' · (normal|windows|perfil)$'
       - uses: actions/upload-artifact@v4
         # siempre en ramas e2e/** (capturas para revisar a ojo); en main solo si falla
         if: failure() || startsWith(github.ref, 'refs/heads/e2e/')
@@ -56,3 +56,53 @@ jobs:
             playwright-report/
             test-results/
           retention-days: 7
+
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+        ref: [nuevo, antes]
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - if: matrix.ref == 'antes'
+        run: |
+          cp e2e/motion-lab.spec.ts /tmp/lab.ts && git checkout -q origin/main && cp /tmp/lab.ts e2e/motion-lab.spec.ts
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test e2e/motion-lab.spec.ts --project desktop --retries 0 --workers 1 --shard ${{ matrix.shard }}/6
+        env:
+          REF: ${{ matrix.ref }}
+          MODES: ${{ matrix.ref == 'antes' && 'windows' || 'normal,windows,perfil' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lab-${{ matrix.ref }}-${{ matrix.shard }}
+          path: |
+            lab-shots/
+            motion-rows.jsonl
+
+  daworld:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: { ref: [nuevo, antes] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - if: matrix.ref == 'antes'
+        run: git checkout -q origin/main
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: node scripts/import-da-world.mjs
+      - run: git status --short | head -40; git diff --stat | tail -5
+      - uses: actions/upload-artifact@v4
+        with: { name: daworld-${{ matrix.ref }}, path: public/modules/da-world }
