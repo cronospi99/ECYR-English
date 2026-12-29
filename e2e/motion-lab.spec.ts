@@ -26,12 +26,14 @@ test('foto del aviso · normal', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop'); await guard(page);
   for (const [k, u] of [['aviso', '/border-hop?gfxnotice=1'], ['aviso-es', '/truths?gfxnotice=1']] as const) { if (k === 'aviso-es') await page.addInitScript(() => localStorage.setItem('games:lang', 'es')); await page.goto(u); await page.getByTestId('graphics-notice').waitFor(); await page.waitForTimeout(800); const b = (await page.screenshot({ type: 'jpeg', quality: 55 })).toString('base64'); for (let i = 0; i < b.length; i += 6000) console.log(`IMG ${k} ${String(i).padStart(7, '0')} ${b.slice(i, i + 6000)}`); }
 });
-for (const [name, path, act] of GAMES) for (const mode of MODES) {
+for (const [name, path, act] of GAMES.filter((g) => !process.env.ONLY || new RegExp(process.env.ONLY).test(g[1]))) for (const mode of MODES) {
   test(`${name} · ${mode}`, async ({ page, context }, info) => {
     test.skip(info.project.name !== 'desktop'); test.setTimeout(240_000);
     const errors = await guard(page); await asTeacher(page);
     await page.emulateMedia({ reducedMotion: mode === 'windows' ? 'reduce' : 'no-preference' });
     await page.addInitScript(([calm, b]) => { sessionStorage.setItem('ecyr:intro-seen', '1'); localStorage.setItem('da-world:quality', 'low'); for (const k of ['travel-a1', 'british-royal']) localStorage.setItem('bingo:host:' + k, b!); if (calm) localStorage.setItem('ecyr:settings', JSON.stringify({ state: { reduceMotion: true }, version: 1 })); }, [mode === 'perfil' ? '1' : '', BINGO]);
+    await page.addInitScript(() => { const now = Date.now(), t = (style: string, i: number, done = false) => ({ id: 't' + i, kind: 'timer', x: 20 + (i % 4) * 300, y: 20 + Math.floor(i / 4) * 330, w: 290, h: 320, z: i, data: { total: 60, left: 60000, endAt: done ? now - 200000 : now + 55000, done, style, span: 60000 } });
+      localStorage.setItem('ecyr.screen.v1', JSON.stringify({ cur: 0, scenes: [{ id: 'a', bg: 'g:ocean', widgets: [...['sand', 'bomb', 'egg', 'rocket', 'tv', 'retro'].map((x, i) => t(x, i)), { id: 'w', kind: 'random', x: 620, y: 350, w: 420, h: 420, z: 9, data: { mode: 'number', min: 1, max: 9, skin: 'neon', removed: [], custom: '', source: 'custom', noRepeat: false, last: null } }] }] })); });
     await page.goto(path); await page.waitForLoadState('networkidle', { timeout: 40_000 }).catch(() => {}); await page.waitForTimeout(6000);
     let note = ''; if (act) await act(page).catch((e) => { note = String(e).slice(0, 120); }); await page.waitForTimeout(act ? 4000 : 0);
     const shots: Buffer[] = []; for (let i = 0; i < 5; i++) { shots.push(await page.screenshot({ type: 'jpeg', quality: 90, timeout: 60_000 })); await page.waitForTimeout(450); }

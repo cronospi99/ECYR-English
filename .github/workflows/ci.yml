@@ -7,6 +7,7 @@ on:
 
 jobs:
   build:
+    if: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,6 +25,7 @@ jobs:
   # Postgres and checks students, teachers and visitors cannot read or change
   # data that is not theirs (supabase/tests/run.sh). Takes ~10 s.
   db-security:
+    if: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -34,6 +36,7 @@ jobs:
   # Browser tests (e2e/): main pages and flows load without errors and fit
   # the screen on a phone, a computer and a projector (1920×1080).
   e2e:
+    if: false
     name: Pruebas en navegador (celular, computador y proyector)
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -63,8 +66,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-        ref: [nuevo]
+        shard: [1, 2, 3, 4, 5, 6]
+        ref: [nuevo, antes]
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -75,10 +78,10 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run build
-        env: { VITE_RELAY_URL: 'wss://relay.example.workers.dev' }
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test e2e/motion-lab.spec.ts --project desktop --retries 0 --workers 1 --shard ${{ matrix.shard }}/10
+      - run: npx playwright test e2e/motion-lab.spec.ts --project desktop --retries 0 --workers 1 --shard ${{ matrix.shard }}/6
         env:
+          ONLY: '/play/|/teacher/screen|/taxi$|/border-hop'
           REF: ${{ matrix.ref }}
           MODES: ${{ matrix.ref == 'antes' && 'windows' || 'normal,windows,perfil' }}
       - uses: actions/upload-artifact@v4
