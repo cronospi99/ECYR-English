@@ -16,12 +16,16 @@ const GAMES: [string, string, ((p: Page) => Promise<void>)?][] = [
   ['bingo', '/bingo/travel-a1/classic', async (p) => { await p.keyboard.press('a'); await p.waitForTimeout(8000); }], ['bingo-real', '/bingo/british-royal/classic'],
   ['two-truths', '/truths'], ['two-truths-docente', '/truths/host'], ['two-truths-tutorial', '/truths/tutorial'], ['clue-hunt', '/hunt/diwali'], ['clue-hunt-sala', '/hunt/diwali/host'],
   ['border-hop', '/border-hop'], ['border-hop-juego', '/border-hop', T('bh-start')], ['where-is-it', '/games/where-is-it'], ['find-them', '/games/find-them'],
-  ['roulette', '/roulette'], ['racers', '/racers'], ['run', '/run'], ['defenders', '/defenders'], ['classwars', '/classwars'], ['classwars-demo', '/classwars/demo'], ['impostor', '/impostor'], ['impostor-demo', '/impostor/demo'],
+  ['roulette', '/roulette'], ['you-draw-sala', '/youdraw/host'], ['bingo-sala', '/bingo/travel-a1/host'], ['bingo-familia', '/bingo/royal-family-tree'], ['find-them-vestir', '/games/find-them?mode=wear'], ['racers-clase', '/racers/class'], ['racers', '/racers'], ['run', '/run'], ['defenders', '/defenders'], ['classwars', '/classwars'], ['classwars-demo', '/classwars/demo'], ['impostor', '/impostor'], ['impostor-demo', '/impostor/demo'],
   ['pantalla-clase', '/teacher/screen'], ['taxi-clase', '/taxi'],
   ['jeopardy', '/modules/jeopardy/star-medic-jeopardy.html?gfx=low'], ['jeopardy-plano', '/play/jeopardy'], ['too-good', '/play/too-good-to-be-true'], ['would-you-rather', '/play/would-you-rather'], ['fast-match', '/play/fast-match'], ['word-rain', '/play/word-rain'],
   ['spelling-bee', '/play/spelling-bee'], ['sentence-builder', '/play/sentence-builder'], ['da-world', '/play/da-world'], ['taxi-rush', '/play/taxi-rush'], ['english-defenders', '/play/english-defenders'], ['diwali-bingo', '/modules/diwali/diwali-bingo.html'],
 ];
 const loops = async (page: Page) => { const all = new Set<string>(); for (const f of page.frames()) (await f.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.getComputedTiming().iterations === Infinity && Number(a.effect.getComputedTiming().duration) > 50).map((a) => (a as CSSAnimation).animationName ?? 'js')).catch(() => [])).forEach((n) => all.add(n)); return [...all].sort(); };
+test('foto del aviso · normal', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop'); await guard(page);
+  for (const [k, u] of [['aviso', '/border-hop?gfxnotice=1'], ['aviso-es', '/truths?gfxnotice=1']] as const) { if (k === 'aviso-es') await page.addInitScript(() => localStorage.setItem('games:lang', 'es')); await page.goto(u); await page.getByTestId('graphics-notice').waitFor(); await page.waitForTimeout(800); const b = (await page.screenshot({ type: 'jpeg', quality: 55 })).toString('base64'); for (let i = 0; i < b.length; i += 6000) console.log(`IMG ${k} ${String(i).padStart(7, '0')} ${b.slice(i, i + 6000)}`); }
+});
 for (const [name, path, act] of GAMES) for (const mode of MODES) {
   test(`${name} · ${mode}`, async ({ page, context }, info) => {
     test.skip(info.project.name !== 'desktop'); test.setTimeout(240_000);

@@ -7,7 +7,6 @@ on:
 
 jobs:
   build:
-    if: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,7 +24,6 @@ jobs:
   # Postgres and checks students, teachers and visitors cannot read or change
   # data that is not theirs (supabase/tests/run.sh). Takes ~10 s.
   db-security:
-    if: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -36,7 +34,6 @@ jobs:
   # Browser tests (e2e/): main pages and flows load without errors and fit
   # the screen on a phone, a computer and a projector (1920×1080).
   e2e:
-    if: false
     name: Pruebas en navegador (celular, computador y proyector)
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -61,14 +58,13 @@ jobs:
           retention-days: 7
 
   lab:
-    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6]
-        ref: [nuevo, antes]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        ref: [nuevo]
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -79,8 +75,9 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run build
+        env: { VITE_RELAY_URL: 'wss://relay.example.workers.dev' }
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test e2e/motion-lab.spec.ts --project desktop --retries 0 --workers 1 --shard ${{ matrix.shard }}/6
+      - run: npx playwright test e2e/motion-lab.spec.ts --project desktop --retries 0 --workers 1 --shard ${{ matrix.shard }}/10
         env:
           REF: ${{ matrix.ref }}
           MODES: ${{ matrix.ref == 'antes' && 'windows' || 'normal,windows,perfil' }}
@@ -92,24 +89,3 @@ jobs:
             lab-shots/
             motion-rows.jsonl
 
-  daworld:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions:
-      contents: write
-    strategy:
-      fail-fast: false
-      matrix: { ref: [nuevo] }
-    steps:
-      - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
-      - if: matrix.ref == 'antes'
-        run: git checkout -q origin/main
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm }
-      - run: npm ci
-      - run: node scripts/import-da-world.mjs
-      - run: git status --short | head -40; git diff --stat | tail -5
-      - run: |
-          git config user.name "Claude" && git config user.email "noreply@anthropic.com"
-          git add public/modules/da-world && git commit -qm "Da World y Taxi Rush: build" && git push origin HEAD:refs/heads/e2e/efectos-lab
