@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        t: ['doodle:late', 'doodle:bars', 'youdraw:late', 'youdraw:bars']
+        t: ['doodle:fullGame,calm', 'doodle:timeOut', 'doodle:late', 'youdraw:game,calm', 'youdraw:late']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
