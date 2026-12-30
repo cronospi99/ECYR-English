@@ -2,7 +2,7 @@
 import { useRef, useState } from 'react';
 import { Brush, Eraser, PaintBucket, Pencil, Rainbow, Redo2, Smile, SprayCan, Trash2, Undo2 } from 'lucide-react';
 import { t } from '@/features/classwars/i18n';
-import { TOOLS } from '@/components/draw/tools';
+import { QuickArrow, TOOLS } from '@/components/draw/tools';
 import { FilledIcon } from '@/components/draw/parts';
 import { QUICK_SHAPES, TAP_PX, isOpenShape, isQuickShape, shapePoints, snapEnd, tapShape, type QuickShape } from '@/components/draw/quickShapes';
 import { INK_COLORS, INK_H, INK_SIZES, INK_STAMPS, INK_W, inkTool, inkW, type InkTool, type Stroke, type YdClient } from '../game';
@@ -137,7 +137,7 @@ export function DrawPad({ client }: { client: YdClient }) {
           <button key={x.id} type="button" onClick={() => setTool(x.id)} aria-label={t(x.en, x.es)} title={t(x.en, x.es)} aria-pressed={tool === x.id}><x.icon size={22} /></button>
         ))}
         {QUICK_SHAPES.map((s) => {
-          const Icon = TOOLS[s].icon;
+          const Icon = s === 'arrow' ? QuickArrow : TOOLS[s].icon;
           return <button key={s} type="button" onClick={() => setTool(s)} aria-label={t(...SHAPE_NAMES[s])} title={t(...SHAPE_NAMES[s])} aria-pressed={tool === s}><Icon size={22} fill={paint && !isOpenShape(s) ? 'currentColor' : 'none'} /></button>;
         })}
         <button type="button" className="f" onClick={() => { setSolid(!paint); if (!paint && (!shape || isOpenShape(shape))) setTool('rect'); }} disabled={!client.st?.solid} aria-label={t('Filled shapes', 'Formas rellenas')} title={t('Filled shapes', 'Formas rellenas')} aria-pressed={paint}><FilledIcon size={22} on={paint} /></button>

@@ -20,7 +20,19 @@
 .dd-board>div>.bg-card{order:1}
 .dd-board>div>.justify-end{order:2}
 /* narrow phones: a row of seven keys still fits inside the panel */
-@media (max-width:379px){.dd-board>div>.bg-card button.w-11{width:42px}}
+@media (max-width:379px){
+  .dd-board>div>.bg-card button.w-11{width:42px}
+  .dd-drawing>header{gap:8px}
+  .dd-drawing>header p{font-size:15px}
+}
+/* short phones: tighter around the paper, so the colours stay in sight under the tools */
+@media (max-height:719px) and (max-width:639px){
+  .dd-drawing>header+div{margin-top:8px;gap:8px}
+  .dd-drawing .dd-telegram{padding-top:8px;padding-bottom:9px}
+  .dd-drawing .dd-board>div{gap:6px}
+  .dd-drawing .dd-board>div>.bg-card{gap:6px}
+  .dd-drawing .dd-board>div>.bg-card button.h-11{height:42px}
+}
 @media (min-width:900px) and (orientation:landscape){
   .dd-board>div{display:grid;grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:auto 1fr;gap:0 18px}
   .dd-board>div>.contents>div{grid-column:1;grid-row:1/3}

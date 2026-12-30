@@ -41,6 +41,7 @@ import {
   COMPACT_TOOLS,
   KEY_TO_TOOL,
   PALETTE,
+  QuickArrow,
   SIZE_MAX,
   SIZE_MIN,
   TEXT_MAX,
@@ -835,7 +836,7 @@ export function DrawingBoard({
           {compact && shapes && (
             <Group>
               {QUICK_SHAPES.map((s) => {
-                const Icon = TOOLS[s].icon;
+                const Icon = s === 'arrow' ? QuickArrow : TOOLS[s].icon;
                 return (
                   <ToolButton key={s} big label={`${TOOLS[s].label} (${TOOLS[s].key})`} active={tool === s} onClick={() => pickShape(s)}>
                     <Icon size={23} strokeWidth={2.1} fill={filled && !isOpenShape(s) ? 'currentColor' : 'none'} />

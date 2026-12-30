@@ -390,6 +390,7 @@ async function shapes(browser, base) {
     await noOverflow(p, 'herramientas de formas');
     const small = await p.evaluate(() => [...document.querySelectorAll('.dd-board [aria-label="Filled shapes"], .dd-board [aria-label^="Triangle"]')].map((e) => { const r = e.getBoundingClientRect(), q = document.querySelector('.dd-board').getBoundingClientRect(); return r.width >= 42 && r.height >= 42 && r.right <= q.right && r.left >= q.left; }));
     ok(small.length === 2 && small.every(Boolean), `formas ${who}: los botones caben en el panel (${small})`);
+    if (touch) { const y = await p.evaluate(() => { document.querySelector('.dd-page').scrollTo(0, 0); return document.querySelector('.dd-board [aria-label="Color Black"]').getBoundingClientRect().bottom; }); ok(y <= 640, `formas ${who}: los colores siguen a la vista en 360×640 (${y | 0})`); }
     const key = async (re) => { await p.locator('.dd-board').getByRole('button', { name: re }).click(); };
     const at = async (x, y) => { const b = await cv.boundingBox(); return { x: b.x + (b.width * x) / 1000, y: b.y + (b.height * y) / 750, id: 1 }; };
     const send = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });

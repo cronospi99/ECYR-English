@@ -51,7 +51,7 @@ export function TaskScreen({ client, isHost }: { client: DoodleClient; isHost?: 
   const draw = task.kind === 'draw';
   return (
     <div className="relative h-full">
-      <div className="dd-page flex flex-col !px-3 min-[900px]:!px-[2.200vw]" inert={task.done}>
+      <div className={cn('dd-page flex flex-col !px-3 min-[900px]:!px-[2.200vw]', draw && 'dd-drawing')} inert={task.done}>
         <header className="mx-auto flex w-full max-w-[1240px] items-center gap-3">
           {wide && task.kind !== 'write' && <Mascot pose={info.pose} size={76} className="-my-1 shrink-0" />}
           <div className="min-w-0 flex-1">

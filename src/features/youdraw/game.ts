@@ -84,7 +84,8 @@ function cleanOp(op: unknown): InkOp | null {
   for (let i = 0; i < p.length; i += 2) {
     const x = Number(p[i]), y = Number(p[i + 1]);
     if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
-    pts.push(Math.max(0, Math.min(INK_W, Math.round(x))), Math.max(0, Math.min(INK_H, Math.round(y))));
+    // a tenth of a unit, so a big circle stays smooth on the projector
+    pts.push(Math.max(0, Math.min(INK_W, Math.round(x * 10) / 10)), Math.max(0, Math.min(INK_H, Math.round(y * 10) / 10)));
   }
   return [id, c, w, pts];
 }

@@ -24,7 +24,7 @@ function geometry() {
   for (const s of QUICK_SHAPES) {
     for (const [a, b] of corners) {
       const p = shapePoints(s, a, b, 9);
-      ok(p.length % 2 === 0 && p.length <= 200 && p.every(Number.isInteger), `${s}: puntos enteros y pocos (${p.length / 2})`);
+      ok(p.length % 2 === 0 && p.length <= 200 && p.every((v) => Number.isInteger(s === 'ellipse' ? Math.round(v * 1e6) / 1e5 : v)) && JSON.stringify(p).length < 1400, `${s}: puntos cortos y pocos (${p.length / 2})`);
       if (s !== 'arrow') ok(box(p).every((v, i) => Math.abs(v - [200, 100, 700, 500][i]) <= 1), `${s}: llena justo lo que se arrastró (${box(p)})`);
       if (!isOpenShape(s)) ok(p[0] === p.at(-2) && p[1] === p.at(-1), `${s}: cerrada, el balde no se sale`);
     }

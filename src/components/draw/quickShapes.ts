@@ -60,10 +60,11 @@ export function shapePoints(shape: QuickShape, a: XY, b: XY, size: number): numb
       add(x + (w * (Math.cos(t) * k + side)) / (2 * side), y + (h * (Math.sin(t) * k - top)) / (low - top));
     }
   } else {
-    // enough sides for a smooth edge on a projector, few enough to travel light
+    // enough sides for a smooth edge on a projector, few enough to travel light; to a tenth, or it would look cut with a knife
+    const tenth = (v: number) => Math.round(v * 10) / 10;
     const n = Math.round(Math.max(24, Math.min(96, Math.sqrt(Math.max(w, h)) * 4)));
-    for (let i = 0; i < n; i++) { const t = -Math.PI / 2 + (i / n) * Math.PI * 2; add(x + (w / 2) * (1 + Math.cos(t)), y + (h / 2) * (1 + Math.sin(t))); }
+    for (let i = 0; i < n; i++) { const t = -Math.PI / 2 + (i / n) * Math.PI * 2; p.push(tenth(x + (w / 2) * (1 + Math.cos(t))), tenth(y + (h / 2) * (1 + Math.sin(t)))); }
   }
-  add(p[0]!, p[1]!);
+  p.push(p[0]!, p[1]!);
   return p;
 }
