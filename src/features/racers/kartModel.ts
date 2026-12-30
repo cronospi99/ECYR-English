@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { makeToonMaterial, type ToonActor, type Face } from '@/features/toons3d/runtime';
+import { Afar } from '@/lib/gfx/simple';
 import { RIM_COLORS, type KartStyle } from './garage';
 import type { Kart } from './kart';
 import type { KartBody } from './karts';
@@ -25,6 +26,9 @@ const BODY: Record<KartBody, { L: number; W: number; H: number; rf: number; rr: 
 /** Material classes (alpha): < .5 non-metal with roughness a·2; ≥ .5 metal with roughness (a−.5)·2. */
 const A = { paint: 0.07, plastic: 0.2, fabric: 0.42, rubber: 0.45, chrome: 0.52, metal: 0.62 } as const;
 type Cls = keyof typeof A;
+
+/** A kart seen from 13 m is under 70 pixels wide, from 30 m under 30. */
+const AFAR = [{ at: 13, cell: 0.03 }, { at: 30, cell: 0.07 }], FACE = /^(eye|mouth)/;
 
 class KGeo {
   parts: THREE.BufferGeometry[] = [];
@@ -527,8 +531,9 @@ export class KartView {
     for (const n of ['hips', 'legL', 'legR', 'chest', 'armL', 'armR', 'head']) { const p = o.getObjectByName(n); if (p) this.parts[n] = p; }
     this.legLen = this.parts.hips?.position.y ?? 0.4;
     o.position.set(this.seat.x, this.seat.y - this.legLen * s, this.seat.z);
-    o.traverse((m) => { if ((m as THREE.Mesh).isMesh) m.castShadow = true; });
+    o.traverse((m) => { if ((m as THREE.Mesh).isMesh) m.castShadow = !FACE.test(m.name); }); // (eyes and mouths lie on the head: their shadow is the head's)
     this.body.add(o);
+    this.afar[1]?.dispose(); this.afar[1] = null;
     actor.play('idle', 0);
     // a racing scarf tied round the neck: it streams out behind with the speed
     if (this.parts.head) {
@@ -538,6 +543,18 @@ export class KartView {
       this.scarf.visible = true;
     }
   }
+
+  private afar: (Afar | null)[] = [null, null];
+  /** Once a frame, how far the camera is: from 13 m on it is drawn without its smallest pieces. (Karts nobody races, like
+      the ones in the garage, never ask.) */
+  look(eye: THREE.Vector3, light = false) {
+    // (phones: half as many pixels, so half as far)
+    const d = eye.distanceTo(this.root.position) * (light ? 2 : 1), man = this.driver?.object;
+    if (!this.afar[0]) { const own = new Set<THREE.Object3D>(); man?.traverse((o) => own.add(o)); this.afar[0] = new Afar(this.body, AFAR, 0.045, (m) => m === this.scarf || own.has(m)); }
+    if (man && !this.afar[1]) this.afar[1] = new Afar(man, AFAR, 0.045, (m) => FACE.test(m.name)); // (the face is thin layers: it stays as it is)
+    for (const a of this.afar) a?.look(d);
+  }
+  shade(on: boolean) { for (const a of this.afar) a?.shade(on); }
 
   bump(impact: number) { this.squashV -= Math.min(5, impact * 0.5); }
 
@@ -711,6 +728,7 @@ export class KartView {
   dispose() {
     this.driver?.object.removeFromParent();
     this.root.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && !o.name.startsWith('toon')) m.geometry.dispose(); });
+    for (const a of this.afar) a?.dispose();
     this.mat.dispose(); this.starMat.dispose(); this.glow.dispose();
     this.extra.forEach((m) => m.dispose()); this.extraTex.forEach((x) => x.dispose());
     { const um = this.under.material as THREE.MeshBasicMaterial; um.map?.dispose(); um.dispose(); }

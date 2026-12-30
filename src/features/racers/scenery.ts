@@ -3,6 +3,7 @@
    merge-by-material step. A track's builder returns a Scenery: its group, the countdown lamps, the
    water surfaces to animate, optional moving hazards (in road coordinates) and an update hook. */
 import * as THREE from 'three';
+import type { Far } from '@/lib/gfx/zones';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Geo, U, cloud } from '@/features/run/gfx';
 import { KERB, type Track } from './track';
@@ -28,6 +29,8 @@ export interface Scenery {
   waterY: number;
   hazards?: Hazard[];
   update?(dt: number, t: number): void;
+  /** Where the camera is, every frame: what is far away takes a simpler shape. */
+  view?(eye: THREE.Vector3): void;
   dispose(): void;
 }
 
@@ -173,6 +176,7 @@ export function mergeInto(group: THREE.Group, M: ReturnType<typeof MATS>, sets: 
     if (!geo) return;
     const m = new THREE.Mesh(geo, mat);
     m.castShadow = shadow; m.receiveShadow = true;
+    m.userData.still = true; // (big and never moves: the engine cuts it into zones)
     group.add(m);
   };
   const parts = sets.parts ?? [];
@@ -189,6 +193,7 @@ export function disposeGroup(group: THREE.Group) {
     // (points and lines too: petals, confetti, fountains)
     if (!m.isMesh && !(o as THREE.Points).isPoints && !(o as THREE.Line).isLine) return;
     m.geometry.dispose();
+    for (const f of (m.userData.detail as Far[] | undefined) ?? []) f.shape.dispose();
     if ((o as THREE.InstancedMesh).isInstancedMesh) (o as THREE.InstancedMesh).dispose();
     const mats = Array.isArray(m.material) ? m.material : [m.material];
     for (const mm of mats as THREE.MeshStandardMaterial[]) { mm.map?.dispose(); mm.normalMap?.dispose(); mm.roughnessMap?.dispose(); mm.emissiveMap?.dispose(); mm.dispose(); }

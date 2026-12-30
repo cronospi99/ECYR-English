@@ -2,6 +2,7 @@
    light, keeps the shadow map still, draws the mirror and the finish, and steps the quality down
    when the device needs it. The race itself (engine.ts) never depends on it. */
 import * as THREE from 'three';
+import { ownTexture } from '@/lib/gfx/free';
 import { makeToonMaterial, toonMaterial, type ToonActor } from '@/features/toons3d/runtime';
 import type { Track } from '../track';
 import type { TrackInfo } from '../tracks';
@@ -38,11 +39,16 @@ export class Look {
   private v = new THREE.Vector3(); private a = new THREE.Vector3(); private b = new THREE.Vector3(); private sunOff = new THREE.Vector3();
   private frames: number[] = []; private at = 0;
   onChange: (() => void) | null = null;
+  /** The karts change to (and back from) the plainer shapes that cast their shadows. */
+  shade: ((on: boolean) => void) | null = null;
 
   constructor(private r: THREE.WebGLRenderer, private scene: THREE.Scene, private cam: THREE.PerspectiveCamera, private sun: THREE.DirectionalLight, private fill: THREE.HemisphereLight) {
     const gl = r.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info');
     this.gpu = String((ext && gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) || gl.getParameter(gl.RENDERER) || '');
     this.step = this.first();
+    // three.js lists what the camera sees first and asks each light for its shadow after: the picture keeps the real shapes
+    const go = sun.shadow.updateMatrices.bind(sun.shadow);
+    sun.shadow.updateMatrices = (l) => { this.shade?.(true); go(l); };
     this.toon = makeToonMaterial();
     shade(this.toon, this.U, this.prof, { kind: 'kart' }, this.reg);
     r.shadowMap.enabled = true;
@@ -205,7 +211,7 @@ export class Look {
     hide.forEach((o) => { o.visible = false; });
     this.r.shadowMap.autoUpdate = false;
     const pm = new THREE.PMREMGenerator(this.r);
-    const t = pm.fromScene(this.scene, 0, 0.5, 2600, { position: at }).texture;
+    const t = ownTexture(pm.fromScene(this.scene, 0, 0.5, 2600, { position: at }));
     pm.dispose();
     this.r.toneMapping = tm; this.r.shadowMap.autoUpdate = auto; this.r.shadowMap.needsUpdate = true;
     hide.forEach((o, i) => { o.visible = was[i]; });
@@ -230,6 +236,7 @@ export class Look {
     for (const e of this.spheres) {
       if (!e.s) {
         const m = e.o as THREE.InstancedMesh, g = m.geometry;
+        if (!m.frustumCulled) { e.s = new THREE.Sphere(new THREE.Vector3(), Infinity); continue; } // (traffic: anywhere on the map)
         if (m.isInstancedMesh) { if (!m.boundingSphere) m.computeBoundingSphere(); } else if (!g.boundingSphere) g.computeBoundingSphere();
         e.s = (m.isInstancedMesh ? m.boundingSphere! : g.boundingSphere!).clone().applyMatrix4(m.matrixWorld);
       }
@@ -248,10 +255,11 @@ export class Look {
       const y = road ? this.roadY : this.mirrorY;
       this.cam.updateMatrixWorld();
       // (the mirror uses the shadow map of the frame before: none yet right after a change of level)
-      if (y > -900 && Number.isFinite(y) && (!this.sun.castShadow || this.sun.shadow.map) && (this.turn++ % this.profile.mirrorEvery === 0 || Math.abs(y - U.rMirrorP.value.x) > 0.6)) this.mirror.render(r, this.scene, this.cam, y, [...hide, ...this.noMirror, ...this.waters, ...(road ? this.roads : []), ...this.far(this.profile.mirrorFar)]);
+      if (y > -900 && Number.isFinite(y) && (!this.sun.castShadow || this.sun.shadow.map) && (this.turn++ % this.profile.mirrorEvery === 0 || Math.abs(y - U.rMirrorP.value.x) > 0.6)) { this.shade?.(true); this.mirror.render(r, this.scene, this.cam, y, [...hide, ...this.noMirror, ...this.waters, ...(road ? this.roads : []), ...this.far(this.profile.mirrorFar)]); this.shade?.(false); } // (rippled and at half the size: the plainer karts will do)
     } else U.rMirrorP.value.y = 0;
     if (this.post) { this.post.speed = speed; this.post.render(r, this.scene, this.cam, this.sun, dt); }
     else r.render(this.scene, this.cam);
+    this.shade?.(false);
   }
 
   /** Step down while frames are slow (never up during a visit: a level that comes and goes is worse). */

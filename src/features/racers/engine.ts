@@ -21,6 +21,10 @@ import { ItemWorld, rollItem, ITEM_LIST } from './items';
 import { Gates, type GateSite } from './gates';
 import { SLOTS, makeRacer, rank, scoreOf, type HitKind, type ItemKind, type Racer, type RemoteSample } from './racer';
 import { t } from '@/lib/gameLang';
+import { closeScene, freeTree, ownTexture } from '@/lib/gfx/free';
+import { makeShapes } from '@/lib/gfx/simple';
+import { lookFrom } from '@/lib/gfx/swarm';
+import { zoneTree } from '@/lib/gfx/zones';
 import { flameColor, garage, raceEarnings, type KartStyle } from './garage';
 import { botKart, kartDef, kartParams, type KartBody, type KartId } from './karts';
 import { countIn, engineSet, engineStop, finishSong, podiumSong, setReading, sfx, startMusic, stopMusic, setMusicFast, setSong, unlock } from './audio';
@@ -219,6 +223,7 @@ export class RaceGame {
     s.add(this.sun, this.sun.target);
     this.look = new Look(r, s, this.camera, this.sun, this.hemi);
     this.look.onChange = () => this.resize();
+    this.look.shade = (on) => { for (const r of this.racers) if (r.view?.root.visible) r.view.shade(on); };
     s.add(this.sparks.points, this.smoke.points, this.skids.mesh, this.lines.mesh, this.blasts.group, this.wind.mesh);
 
     const pInfo = TOONS.find((x) => x.id === opts.toon) ?? TOONS[0];
@@ -274,10 +279,14 @@ export class RaceGame {
       r.kart = new Kart(this.track, r.kart.p);
       if (r.bot) r.bot = new Bot(SKILL[this.settings.difficulty], this.bias(r), this.track, this.line);
     }
+    lookFrom(null);
     this.meshes = buildTrackMeshes(this.track, this.worldMat, info.style);
     this.scene.add(this.meshes.group);
     this.scenery = info.build(this.track);
     this.scene.add(this.scenery.group);
+    // only the part of the place that can be seen is drawn: its big still meshes, in zones
+    const cut = this.look.tier === 'light' ? { size: 220, tris: 9000, pad: 0.5 } : { size: 150, tris: 4500, pad: 0.5 }; // (a phone minds calls more than triangles)
+    for (const g of [this.meshes.group, this.scenery.group]) zoneTree(g, cut, (m) => !m.userData.still);
     this.trackside = new Trackside(this.track, info.color, { beacons: id !== 'snow' && id !== 'canyon' });
     this.scene.add(this.trackside.group);
     this.buildItems();
@@ -329,7 +338,8 @@ export class RaceGame {
     ground.rotation.x = -Math.PI / 2; ground.position.y = -20;
     envScene.add(ground);
     this.envTex?.dispose();
-    this.envTex = pm.fromScene(envScene, 0.02, 0.1, 1000).texture;
+    this.envTex = ownTexture(pm.fromScene(envScene, 0.02, 0.1, 1000));
+    freeTree(envScene);
     s.environment = this.envTex;
     s.environmentIntensity = L.envI;
     pm.dispose();
@@ -705,6 +715,7 @@ export class RaceGame {
       this.live.out.state({ x: mk.pos.x, y: mk.pos.y, z: mk.pos.z, yaw: mk.yaw, spd: mk.fwd, drift: mk.drift, flags: (mk.boostT > 0 ? 1 : 0) | (mk.spinT > 0 ? 2 : 0) | (!mk.grounded ? 4 : 0) | (me.shield ? 8 : 0), dist: me.dist, fin: me.finished, ft: me.finishT, bank: me.bank, right: me.right, wrong: me.wrong, li: mk.loop ? this.track.loops.indexOf(mk.loop) : -1, lu: mk.loop ? mk.loopU : 0 });
     }
     if (this.state === 'podium') this.podiumFrame(dt);
+    lookFrom(this.camera);
     this.scenery?.update?.(dt, this.time);
     this.trackside?.update(this.time);
     this.items?.update(dt, this.time, this.live ? this.local : field, this.itemEvents, this.state === 'race' || this.state === 'finish', this.live ? field.filter((r) => r.remote) : []);
@@ -723,6 +734,9 @@ export class RaceGame {
     }
     this.effects(dt, tm / 1000);
     this.updateCamera(dt);
+    this.scenery?.view?.(this.camera.position);
+    makeShapes();
+    for (const r of this.racers) r.view?.look(this.camera.position, this.look.tier === 'light');
     if (this.meshes) this.meshes.pads.uniforms.uTime.value = tm / 1000;
     this.sky?.position.copy(this.camera.position);
     const focus = this.state === 'podium' ? this.track.pointAt(this.podiumS, 0) : k.pos;
@@ -1728,13 +1742,11 @@ export class RaceGame {
     this.items?.dispose();
     this.gates?.dispose();
     this.clearPodium();
-    this.meshes?.group.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) m.geometry.dispose(); });
     this.sparks.dispose(); this.smoke.dispose(); this.blasts.dispose(); this.wind.dispose(); this.skids.dispose(); this.lines.dispose();
     this.look.dispose();
     this.envTex?.dispose();
     this.worldMat.dispose();
-    this.renderer.dispose();
-    this.renderer.domElement.remove();
+    closeScene(this.renderer, [this.scene]);
   }
 }
 

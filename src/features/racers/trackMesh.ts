@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { KERB, LOOP_HW, type Frame, type Track } from './track';
 import { makeOcean } from '@/features/run/ocean';
 import { relief } from './look/textures';
+import { faceOut } from '@/lib/gfx/zones';
 
 export const BASE_Y = -0.06;
 
@@ -440,11 +441,14 @@ export function buildTrackMeshes(track: Track, world: THREE.Material, st: TrackS
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(S.pos, 3));
     g.setAttribute('uv', new THREE.Float32BufferAttribute(S.uv, 2));
+    // the kerb is only seen from above; the barrier is a thin sheet, seen from both sides
+    const kerb = S === kerbS;
+    if (kerb) faceOut(g);
     g.computeVertexNormals();
     tex.anisotropy = 16;
     // seams and bolts stand out, and worn paint shines less than the panel around it
     const rl = relief(tex, { bump: S === barS ? 2.4 : 1.2, height: (r, g, b) => Math.min(1, (r + g + b) / 1.6), rough: (r, g, b) => rough + (Math.max(r, g, b) < 0.75 ? 0.25 : 0) });
-    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tex, ...rl, normalScale: new THREE.Vector2(0.6, 0.6), roughness: 1, metalness: 0.05, side: THREE.DoubleSide }));
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tex, ...rl, normalScale: new THREE.Vector2(kerb ? -0.6 : 0.6, kerb ? -0.6 : 0.6), roughness: 1, metalness: 0.05, side: kerb ? THREE.FrontSide : THREE.DoubleSide }));
     m.receiveShadow = true; m.castShadow = S === barS;
     group.add(m);
   }
@@ -555,6 +559,7 @@ export function buildTrackMeshes(track: Track, world: THREE.Material, st: TrackS
     group.add(new THREE.Mesh(g, pads));
   }
   const oceans = buildLoopsAndWater(track, group, world);
+  for (const o of group.children) if (!(o as THREE.Mesh).geometry?.getAttribute('aDepth')) o.userData.still = true; // (nothing here moves but the water)
   return { group, pads, oceans };
 }
 

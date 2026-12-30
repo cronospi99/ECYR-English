@@ -5,6 +5,8 @@
    into a few meshes; everything that moves is instanced and animated in one update. */
 import * as THREE from 'three';
 import { Geo, U, shade } from '@/features/run/gfx';
+import { Swarm } from '@/lib/gfx/swarm';
+import { detail, faceOut, zoneInstances } from '@/lib/gfx/zones';
 import { KERB, type Frame, type Track } from '../track';
 import { side } from '../trackMesh';
 import { relief } from '../look/textures';
@@ -23,6 +25,7 @@ export interface City {
   clear(x: number, z: number, r: number): boolean;
   facades: Facades;
   updates: ((dt: number, t: number) => void)[];
+  views: ((eye: THREE.Vector3) => void)[];
   /** Extra things to dispose (textures not owned by a mesh of the group…). */
   trash: { dispose(): void }[];
 }
@@ -36,7 +39,7 @@ export function city(track: Track, seed: number): City {
   return {
     track, group: new THREE.Group(), M: MATS(), world: new Geo(), glossy: new Geo(), glass: new Geo(), glow, rand, near,
     clear: (x, z, r) => near.every((f) => Math.abs(x - f.p.x) > 60 || Math.abs(z - f.p.z) > 60 || Math.hypot(x - f.p.x, z - f.p.z) > f.w + KERB + f.apron + 2.5 + r),
-    facades: new Facades(), updates: [], trash: [],
+    facades: new Facades(), updates: [], views: [], trash: [],
   };
 }
 
@@ -47,6 +50,7 @@ export function done(c: City, lamps: THREE.MeshStandardMaterial[], extra: { wate
   return {
     group: c.group, lamps, waters: extra.waters ?? [], oceans: extra.oceans, waterY: extra.waterY, hazards: extra.hazards,
     update(dt, t) { for (const u of c.updates) u(dt, t); },
+    view(eye) { for (const v of c.views) v(eye); },
     dispose() { disposeGroup(c.group); for (const x of c.trash) x.dispose(); },
   };
 }
@@ -124,13 +128,13 @@ export class Facades {
       g.setAttribute('position', new THREE.Float32BufferAttribute(set.pos, 3));
       g.setAttribute('uv', new THREE.Float32BufferAttribute(set.uv, 2));
       g.setAttribute('color', new THREE.Float32BufferAttribute(set.col, 3));
-      g.computeVertexNormals();
+      faceOut(g).computeVertexNormals();
       const glass = kind === 'glass';
       const face = facadeTex(kind, false);
       // panes are smooth and sunk in the wall, frames and courses stand out
       const rl = relief(face, { size: 256, bump: 1.5, height: (r, gr, b) => (b > r + 0.06 ? 0.25 : (r + gr + b) / 3), rough: (r, _g, b) => (b > r + 0.06 ? (glass ? 0.07 : 0.14) : 0.86) });
-      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: face, ...rl, vertexColors: true, roughness: 1, metalness: glass ? 0.35 : 0, emissive: 0xffffff, emissiveMap: facadeTex(kind, true), emissiveIntensity: 0.5, side: THREE.DoubleSide }));
-      m.castShadow = true; m.receiveShadow = true;
+      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: face, ...rl, vertexColors: true, roughness: 1, metalness: glass ? 0.35 : 0, emissive: 0xffffff, emissiveMap: facadeTex(kind, true), emissiveIntensity: 0.5, normalScale: new THREE.Vector2(-1, -1), shadowSide: THREE.DoubleSide }));
+      m.castShadow = true; m.receiveShadow = true; m.userData.still = true;
       group.add(m);
     }
   }
@@ -205,7 +209,7 @@ export function ground(c: City, o: { cx: number; cz: number; size: number; step:
   });
   tex.anisotropy = 8;
   const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tex, vertexColors: true, roughness: 0.92 }));
-  m.receiveShadow = true;
+  m.receiveShadow = true; m.userData.still = true;
   c.group.add(m);
   return m;
 }
@@ -257,15 +261,21 @@ export function lamps(c: City, every: number, col = 0x2b2f3a, light = 0xffe2a0, 
 /* ------------------------------------------------------------------ people */
 const SKIN = [0xf1c7a5, 0xd9a47e, 0xb97a55, 0x8a5636, 0x5e3a24, 0xffd9bd];
 const SHIRT = [0xe53935, 0x1e88e5, 0xfdd835, 0x43a047, 0xfb8c00, 0x8e24aa, 0xffffff, 0x00acc1, 0xf06292, 0x3949ab, 0x2b2f3a];
-function personGeo(arms: boolean) {
+function personGeo(arms: boolean, round = 14) {
   const g = new Geo();
   g.add(U.box, 0x3a3f4b, -0.1, 0.4, 0, 0.15, 0.8, 0.18).add(U.box, 0x3a3f4b, 0.1, 0.4, 0, 0.15, 0.8, 0.18); // legs (dark)
-  g.add(U.cyl, 0xffffff, 0, 1.08, 0, 0.26, 0.62, 0.2); // shirt (tinted per person)
+  g.add(round === 14 ? U.cyl : U.cyl6, 0xffffff, 0, 1.08, 0, 0.26, 0.62, 0.2); // shirt (tinted per person)
   if (arms) for (const sx of [-1, 1]) g.add(U.box, 0xffffff, sx * 0.32, 1.5, 0, 0.11, 0.6, 0.11, 0, 0, sx * -0.45);
   else for (const sx of [-1, 1]) g.add(U.box, 0xffffff, sx * 0.3, 1.02, 0, 0.1, 0.55, 0.1);
   return g.build();
 }
-const headGeo = () => new Geo().add(U.ball, 0xffffff, 0, 1.55, 0, 0.17, 0.19, 0.17).build();
+const headGeo = (w = 12, h = 8) => new Geo().add(w === 12 ? U.ball : new THREE.SphereGeometry(1.05, w, h), 0xffffff, 0, 1.55, 0, 0.17, 0.19, 0.17).build();
+/** The same person seen from afar: legs in one piece, a square shirt, no arms, and no faces nobody can see. */
+function farPerson() {
+  const box = new THREE.BoxGeometry(1, 1, 1), ix = [...box.getIndex()!.array];
+  box.setIndex([...ix.slice(0, 12), ...ix.slice(24)]); // (no top, no bottom)
+  return new Geo().add(box, 0x3a3f4b, 0, 0.4, 0, 0.34, 0.8, 0.18).add(box, 0xffffff, 0, 1.08, 0, 0.6, 0.62, 0.34).build();
+}
 
 /** People standing at spots: cheering (bounce, arms up) or just chatting (gentle sway). The motion runs
     in the vertex shader (uTime + a per-person phase and speed): no matrices are touched per frame. */
@@ -294,10 +304,16 @@ export function crowd(c: City, spots: { x: number; y: number; z: number; ry: num
     o.position.set(s.x, s.y, s.z); o.rotation.set(0, s.ry, 0); o.updateMatrix();
     body.setMatrixAt(i, o.matrix); head.setMatrixAt(i, o.matrix);
   });
-  body.computeBoundingSphere(); head.computeBoundingSphere();
-  body.boundingSphere!.radius += 1; head.boundingSphere!.radius += 1;
   body.castShadow = true;
-  c.group.add(body, head);
+  // people stand in stretches of the road: a stretch out of sight is not drawn, and one far away has rounder-off people
+  // (from 30 m a head is under twelve pixels, from 110 m three)
+  const zones = [
+    ...zoneInstances(body, { size: 45, pad: 1, min: 40, far: [{ at: 30, shape: personGeo(cheer, 6) }, { at: 110, shape: farPerson() }] }),
+    ...zoneInstances(head, { size: 45, pad: 1, min: 40, far: [{ at: 30, shape: headGeo(6, 5) }, { at: 110, shape: headGeo(4, 3) }] }),
+  ];
+  for (const z of zones) if (!z.boundingSphere) { z.computeBoundingSphere(); z.boundingSphere!.radius += 1; }
+  c.group.add(...zones);
+  c.views.push(detail(zones));
   c.updates.push((_, t) => { uTime.value = t; });
 }
 
@@ -328,6 +344,7 @@ export function walkers(c: City, n: number, keep: (f: Frame) => boolean = () => 
   });
   body.frustumCulled = head.frustumCulled = false;
   c.group.add(body, head);
+  const swarm = new Swarm([body, head], 2);
   const o = new THREE.Object3D(), P = new THREE.Vector3();
   c.updates.push((dt, t) => {
     for (let i = 0; i < n; i++) {
@@ -340,9 +357,9 @@ export function walkers(c: City, n: number, keep: (f: Frame) => boolean = () => 
       o.rotation.set(0, f.yaw + (w.dir < 0 ? Math.PI : 0), 0);
       o.scale.setScalar(ok ? 1 : 0.001);
       o.updateMatrix();
-      body.setMatrixAt(i, o.matrix); head.setMatrixAt(i, o.matrix);
+      swarm.put(i, o.matrix);
     }
-    body.instanceMatrix.needsUpdate = head.instanceMatrix.needsUpdate = true;
+    swarm.done();
   });
 }
 
@@ -386,6 +403,7 @@ export function traffic(c: City, lanes: Lane[], fleet: { kind: VehicleKind; colo
     m.frustumCulled = false; m.castShadow = true;
     const vs = Array.from({ length: f.n }, (_, i) => { m.setColorAt(i, col.setHex(f.colors[i % f.colors.length])); const li = Math.floor(c.rand() * lanes.length); return { li, d: c.rand() * lens[li], sp: (f.speed ?? 9) * (0.8 + c.rand() * 0.4) }; });
     c.group.add(m);
+    const swarm = new Swarm([m], 6);
     c.updates.push((dt) => {
       for (let i = 0; i < f.n; i++) {
         const v = vs[i], L = lanes[v.li], len = lens[v.li];
@@ -399,9 +417,9 @@ export function traffic(c: City, lanes: Lane[], fleet: { kind: VehicleKind; colo
         o.rotation.set(0, Math.atan2(dx, dz), 0);
         o.scale.setScalar(Math.min(1, v.d / 6, (len - v.d) / 6) * 0.999 + 0.001);
         o.updateMatrix();
-        m.setMatrixAt(i, o.matrix);
+        swarm.put(i, o.matrix);
       }
-      m.instanceMatrix.needsUpdate = true;
+      swarm.done();
     });
   }
 }
@@ -568,6 +586,7 @@ export function strollers(c: City, paths: [number, number, number, number][], n:
   });
   body.frustumCulled = head.frustumCulled = false;
   c.group.add(body, head);
+  const swarm = new Swarm([body, head], 2);
   const o = new THREE.Object3D();
   c.updates.push((dt, t) => {
     for (let i = 0; i < n; i++) {
@@ -579,9 +598,9 @@ export function strollers(c: City, paths: [number, number, number, number][], n:
       o.position.set(x, y(x, z) + Math.abs(Math.sin(t * 7 + w.ph)) * 0.06, z);
       o.rotation.set(0, Math.atan2((x1 - x0) * dir, (z1 - z0) * dir), 0);
       o.updateMatrix();
-      body.setMatrixAt(i, o.matrix); head.setMatrixAt(i, o.matrix);
+      swarm.put(i, o.matrix);
     }
-    body.instanceMatrix.needsUpdate = head.instanceMatrix.needsUpdate = true;
+    swarm.done();
   });
 }
 
@@ -622,7 +641,7 @@ export function terrain(c: City, o: { cx: number; cz: number; size: number; n?: 
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   g.computeVertexNormals();
   const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: o.rough ?? 0.95 }));
-  m.receiveShadow = true;
+  m.receiveShadow = true; m.userData.still = true;
   c.group.add(m);
   return m;
 }

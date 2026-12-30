@@ -114,7 +114,7 @@ export function buildBeach(track: Track): Scenery {
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
     geo.computeVertexNormals();
     const m = new THREE.Mesh(geo, M.world);
-    m.receiveShadow = true;
+    m.receiveShadow = true; m.userData.still = true;
     group.add(m);
   }
 

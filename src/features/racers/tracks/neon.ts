@@ -221,7 +221,9 @@ export function buildNeon(track: Track): Scenery {
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
     g.setAttribute('aPhase', new THREE.Float32BufferAttribute(ph, 1));
-    group.add(new THREE.Mesh(g, tunnel));
+    const m = new THREE.Mesh(g, tunnel);
+    m.userData.still = true;
+    group.add(m);
   }
 
   /* ---------------- laser gates in the chicane (moving hazards) ---------------- */
