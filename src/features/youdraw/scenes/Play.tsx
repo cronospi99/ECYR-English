@@ -9,12 +9,12 @@ import { savedPet } from '@/features/games/pet';
 import { t } from '@/features/classwars/i18n';
 import { buzz } from '@/components/doodlelab/fx/synth';
 import { wipe } from '@/components/doodlelab/fx/overlay';
-import { savedName, useSub, useViewport } from '@/components/doodlelab/hooks';
+import { isPhone, savedName, useMedia, usePhone, useSub, useViewport } from '@/components/doodlelab/hooks';
 import { seatId } from '@/components/doodlelab/seat';
 import { SameSeat } from '@/components/doodlelab/ui/Late';
 import { useSky } from '@/components/doodlelab/sky';
 import { AtomTimer } from '@/components/doodlelab/ui/AtomTimer';
-import { YdClient, type Pub, type PubPlayer } from '../game';
+import { SHEETS, SHEET_FLAT, SHEET_TALL, YdClient, sheetRatio, type Pub, type PubPlayer } from '../game';
 import { DrawPad } from '../draw/DrawPad';
 import { InkCanvas } from '../draw/InkCanvas';
 import { sfx, usePhoneSounds } from '../sfx';
@@ -64,10 +64,10 @@ function PlayScreen({ client, code }: { client: YdClient; code: string }) {
 }
 
 /** Top line: who is on the air (or the word), the clock and my points. */
-function Bar({ client, st, drawer, children }: { client: YdClient; st: Pub; drawer?: PubPlayer; children?: ReactNode }) {
+function Bar({ client, st, drawer, slim, children }: { client: YdClient; st: Pub; drawer?: PubPlayer; slim?: boolean; children?: ReactNode }) {
   return (
-    <header className="flex h-[60px] shrink-0 items-center gap-2.5 px-0.5">
-      {st.ph === 'draw' ? <AtomTimer endsAt={client.endsAt} total={st.total} size={60} /> : <span className="dd-num grid h-[46px] min-w-[52px] place-items-center rounded-full bg-[#061c2c]/70 px-2.5 text-[17px]" aria-label={`${t('Round', 'Ronda')} ${st.round}/${st.rounds}`}>{st.round}/{st.rounds}</span>}
+    <header className={cn('flex shrink-0 items-center gap-2.5 px-0.5', slim ? 'h-[44px]' : 'h-[60px]')}>
+      {st.ph === 'draw' ? <AtomTimer endsAt={client.endsAt} total={st.total} size={slim ? 44 : 60} /> : <span className="dd-num grid h-[46px] min-w-[52px] place-items-center rounded-full bg-[#061c2c]/70 px-2.5 text-[17px]" aria-label={`${t('Round', 'Ronda')} ${st.round}/${st.rounds}`}>{st.round}/{st.rounds}</span>}
       <div className="min-w-0 flex-1">
         {children ?? (drawer && (
           <div className="flex min-w-0 items-center gap-2">
@@ -83,7 +83,7 @@ function Bar({ client, st, drawer, children }: { client: YdClient; st: Pub; draw
 
 function Turn({ client, st }: { client: YdClient; st: Pub }) {
   useSky('studio');
-  const { w, h } = useViewport();
+  const { w, h } = useViewport(), phone = usePhone();
   const drawer = st.players.find((p) => p.peer === st.drawer), mine = st.drawer === client.peer;
 
   if (st.ph === 'spin') {
@@ -107,29 +107,49 @@ function Turn({ client, st }: { client: YdClient; st: Pub }) {
     return (
       <div className="yd-page">
         <Bar client={client} st={st} drawer={drawer} />
-        <div className="yd-body !p-0 [align-content:stretch]"><div className="relative h-full w-full"><Result ink={client.ink} players={st.players} drawer={st.drawer} drawerGain={st.drawerGain} word={st.word} endsAt={st.auto ? client.endsAt : 0} me={client.peer} /></div></div>
+        <div className="yd-body !p-0 [align-content:stretch]"><div className="relative h-full w-full"><Result ink={client.ink} sheet={client.sheet} players={st.players} drawer={st.drawer} drawerGain={st.drawerGain} word={st.word} endsAt={st.auto ? client.endsAt : 0} me={client.peer} /></div></div>
       </div>
     );
   }
-  if (mine) {
-    const n = (client.word ?? '').length;
-    return (
-      <div className="yd-page">
-        <Bar client={client} st={st}><div className="dd-h text-center text-balance text-[#ffd9a0] uppercase" style={{ fontSize: Math.min(30, Math.max(17, ((w - 170) / Math.max(6, n > 14 ? n / 2 : n)) * 1.45)) }}>{client.word}</div></Bar>
-        <div className="yd-body yd-draw">
-          <DrawPad client={client} />
-          <div className="text-center text-[16px] font-semibold text-[#dbe7ea] [grid-area:auto]"><span className="dd-num">{st.players.filter((p) => p.guessed).length}/{Math.max(0, st.players.filter((p) => p.online).length - 1)}</span> {t('guessed it', 'la adivinaron')} · {t('no letters in the drawing!', '¡sin letras en el dibujo!')}</div>
-        </div>
-      </div>
-    );
-  }
+  if (mine) return <MyTurn key={st.round} client={client} st={st} />;
+  // on a phone the paper takes the shape of the sheet, so a drawing made standing up is seen big too
+  const ar = phone && client.sheet ? sheetRatio(client.sheet) : null;
   return (
     <div className="yd-page">
       <Bar client={client} st={st} drawer={drawer} />
       <div className="yd-body yd-guess">
         <div className="yd-side [grid-area:m]"><FlapWord mask={client.word || st.mask} max={w < 700 ? 40 : 46} height={h < 560 && w < h * 1.4 ? 54 : w < 700 ? 76 : 120} /></div>
-        <div className="yd-paper relative [grid-area:p]"><InkCanvas ink={client.ink} className="rounded-[14px]"><span key={st.round} className="yd-shut" aria-hidden /></InkCanvas></div>
+        <div className="yd-paper relative [grid-area:p]" style={ar ? { ['--ar' as string]: ar } : undefined}><InkCanvas ink={client.ink} sheet={SHEETS[client.sheet]} tv={!ar} className="rounded-[14px]"><span key={st.round} className="yd-shut" aria-hidden /></InkCanvas></div>
         <GuessBox client={client} />
+      </div>
+    </div>
+  );
+}
+
+/** My turn to draw: on a phone, the sheet and one bar; elsewhere, paper and tools side by side. */
+function MyTurn({ client, st }: { client: YdClient; st: Pub }) {
+  const { w } = useViewport();
+  const [desk] = useState(isPhone), flat = useMedia('(orientation: landscape)');
+  const n = (client.word ?? '').length, slim = desk && flat, room = slim ? 260 : 170;
+  const got = <><span className="dd-num">{st.players.filter((p) => p.guessed).length}/{Math.max(0, st.players.filter((p) => p.online).length - 1)}</span> {t('guessed it', 'la adivinaron')}</>;
+  const word = <div className={cn('dd-h text-center text-balance text-[#ffd9a0] uppercase', slim && 'whitespace-nowrap')} style={{ fontSize: Math.min(slim ? 27 : 30, Math.max(17, ((w - room) / Math.max(6, n > 14 && !slim ? n / 2 : n)) * 1.45)) }}>{client.word}</div>;
+  const rules = t('no letters in the drawing!', '¡sin letras en el dibujo!');
+  const blank = !client.ink.strokes.length;
+  useEffect(() => { if (desk && blank) client.setSheet(flat ? SHEET_FLAT : SHEET_TALL); }, [client, desk, flat, blank]);
+  if (desk) {
+    return (
+      <div className="yd-page">
+        <Bar client={client} st={st} slim={slim}><div className={cn('flex items-center justify-center', slim ? 'gap-4' : 'flex-col gap-0.5')}>{word}<div className="shrink-0 text-[15px] leading-none font-semibold text-[#dbe7ea]">{got}</div></div></Bar>
+        <DrawPad client={client} desk hint={rules.charAt(0).toUpperCase() + rules.slice(1)} />
+      </div>
+    );
+  }
+  return (
+    <div className="yd-page">
+      <Bar client={client} st={st}>{word}</Bar>
+      <div className="yd-body yd-draw">
+        <DrawPad client={client} />
+        <div className="text-center text-[16px] font-semibold text-[#dbe7ea] [grid-area:auto]">{got} · {rules}</div>
       </div>
     </div>
   );

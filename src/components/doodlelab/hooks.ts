@@ -34,6 +34,11 @@ export const useCalm = useReducedMotion;
 /** Two-column layouts: laptops, projectors and tablets lying down. */
 export const useWide = () => useMedia('(min-width: 900px) and (orientation: landscape)');
 
+/** Phones, standing up or lying down. Tablets and computers keep the layouts with everything in sight. */
+export const PHONE = '(max-width: 639px), (max-height: 500px) and (pointer: coarse)';
+export const usePhone = () => useMedia(PHONE);
+export const isPhone = () => matchMedia(PHONE).matches;
+
 /** Window size, for the few things sized in px (QR, portholes). */
 export function useViewport() {
   const [v, set] = useState(() => ({ w: innerWidth, h: innerHeight }));

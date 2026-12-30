@@ -11,7 +11,7 @@ import { openSrc } from './load-src.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = await openSrc(ROOT);
 const { QUICK_SHAPES, isOpenShape, shapePoints, snapEnd, tapShape } = await src.load('src/components/draw/quickShapes.ts');
-const { YdHost, YdClient, INK_W: W, INK_H: H, inkW, inkTool, inkSize } = await src.load('src/features/youdraw/game.ts');
+const { YdHost, YdClient, SHEETS, INK_W: W, INK_H: H, inkW, inkTool, inkSize } = await src.load('src/features/youdraw/game.ts');
 
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  FAIL', m); } };
@@ -64,6 +64,17 @@ async function live() {
   const pub = h.pub.bind(h); h.pub = () => { const p = pub(); delete p.solid; return p; }; h.bump(); await until(() => !D.st.solid, 'proyector viejo'); ok(!D.st.solid, 'con un proyector viejo no se ofrece el relleno');
   for (const bad of [[1, 0, 28, [1, 1]], [1, 0, -1, [1, 1]], [1, 99, 24, [1, 1]], [1, 0, 24, [1]]]) D.relay.send({ k: 'ink', o: [bad] }, 'host');
   await sleep(200); ok(h.ink.strokes.length === 8, 'lo mal formado se sigue rechazando');
+  // la hoja: la elige el celular de quien dibuja, solo con el papel en blanco
+  const st = (p) => p.st.sheet;
+  ok(h.sheet === 0 && st(G) === 0 && D.sheet === 0, 'sin celular, la hoja de siempre');
+  D.setSheet(1); await sleep(150); ok(h.sheet === 0 && D.sheet === 0, 'con algo dibujado la hoja no cambia');
+  D.clearInk(); D.setSheet(1); ok(D.sheet === 1, 'quien dibuja la ve al instante'); D.draw(40, 0, 1, [300, 20, 320, 700]);
+  await until(() => h.sheet === 1 && G.sheet === 1 && G.ink.strokes.length === 1, 'hoja nueva en todas'); ok(D.sheet === 1, 'borrar, girar y dibujar llega en orden');
+  G.relay.send({ k: 'sheet', i: 2 }, 'host'); D.relay.send({ k: 'sheet', i: 2 }, 'host'); D.relay.send({ k: 'sheet', i: 9 }, 'host'); await sleep(200); ok(h.sheet === 1, 'nadie la cambia con el dibujo empezado');
+  const back = new YdClient(c, D.peer, 'Ana', 1); await until(() => back.ink.strokes.length === 1, 'quien dibuja recarga'); back.setSheet(2); ok(back.sheet === 1, 'al volver sigue en su hoja'); back.close();
+  for (const [x, y, w, k] of SHEETS) ok(x >= 0 && y >= 0 && x + w <= W && y + k <= H, 'cada hoja cabe en el espacio del dibujo: una versión sin recargar lo ve entero');
+  // proyector que no sabe de hojas
+  { const q = h.pub; h.pub = () => { const p = q(); delete p.sheet; return p; }; h.bump(); await until(() => st(G) === undefined, 'proyector sin hojas'); ok(G.sheet === 0, 'con un proyector viejo, la hoja de siempre'); G.setSheet(1); ok(G.sheet === 0, 'y no se le pide otra'); h.pub = q; }
   [...ps, late].forEach((p) => p.close()); h.close();
 }
 

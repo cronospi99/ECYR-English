@@ -5,7 +5,7 @@ import { cn } from '@/lib/cn';
 import { PetFace } from '@/features/games/PetAvatar';
 import { t } from '@/features/classwars/i18n';
 import { useLeft, useViewport } from '@/components/doodlelab/hooks';
-import type { Ink, PubPlayer } from '../game';
+import { SHEETS, sheetRatio, type Ink, type PubPlayer } from '../game';
 import { InkCanvas } from '../draw/InkCanvas';
 import { FlapWord } from '../ui/Word';
 
@@ -19,7 +19,7 @@ function Chip({ p, gain, drew, me }: { p: PubPlayer; gain: number; drew?: boolea
   );
 }
 
-export function Result({ ink, players, drawer, drawerGain, word, endsAt, me }: { ink: Ink; players: PubPlayer[]; drawer: string | null; drawerGain: number; word: string | null; endsAt: number; me?: string }) {
+export function Result({ ink, sheet = 0, players, drawer, drawerGain, word, endsAt, me }: { ink: Ink; sheet?: number; players: PubPlayer[]; drawer: string | null; drawerGain: number; word: string | null; endsAt: number; me?: string }) {
   const left = useLeft(endsAt), { w } = useViewport();
   const gs = players.filter((p) => p.guessed).sort((a, b) => b.gain - a.gain), dr = players.find((p) => p.peer === drawer);
   const max = Math.max(46, Math.min(96, w * (w < 1000 ? 0.07 : 0.046)));
@@ -31,7 +31,7 @@ export function Result({ ink, players, drawer, drawerGain, word, endsAt, me }: {
           <div className="mb-[max(6px,1.200cqmin)] text-[max(18px,min(3.400cqw,34px))] leading-tight font-bold">{t('The word was', 'La palabra era')}</div>
           <FlapWord mask={word ?? ''} max={max} height={max * 2.8} count={false} />
         </div>
-        <div className="yd-photo" style={{ ['--ph' as string]: (word ?? '').length > 14 ? '42cqh' : '54cqh' }}><InkCanvas ink={ink} /></div>
+        <div className="yd-photo" style={{ ['--ph' as string]: (word ?? '').length > 14 ? '42cqh' : '54cqh', ...(sheet ? { ['--ar' as string]: sheetRatio(sheet) } : {}) }}><InkCanvas ink={ink} sheet={SHEETS[sheet]} /></div>
         <div className="flex w-full min-w-0 flex-col items-center gap-[max(9px,2cqmin)] text-[max(17px,min(3cqw,29px))] [grid-area:l]">
           <div className={cn('text-[1.100em] leading-tight font-extrabold', gs.length ? 'text-[#ffd9a0]' : 'text-[#ffc18f]')}>{gs.length ? t(`${gs.length} guessed it`, `${gs.length} la adivinaron`) : t('Nobody guessed it', 'Nadie la adivinó')}</div>
           <div className="grid w-full max-w-[680px] grid-cols-[repeat(auto-fit,minmax(min(100%,11.500em),1fr))] gap-2">

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Check, Download, ImagePlus, Redo2, Trash2, Undo2, X, Blend, FlipHorizontal2, FlipVertical2, Asterisk, Ban } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { Button } from '@/components/ui/Button';
@@ -51,6 +51,7 @@ import {
 } from './tools';
 import { QUICK_SHAPES, TAP_PX, isOpenShape, isQuickShape, snapEnd, tapShape } from './quickShapes';
 import { CustomColor, FilledIcon, Group, RANGE_CSS, Slider, Swatch, ToolButton } from './parts';
+import type { DeskKit } from '@/components/doodlelab/ui/DrawDesk';
 import { StampOverlay, TextEditor, type StampDraft, type TextDraft } from './overlays';
 
 export type { Background, Tool } from './engine';
@@ -85,6 +86,9 @@ export interface DrawingBoardProps {
   exportMax?: { side: number; bytes: number };
   /** Filled with a function that exports the current drawing (for time-outs without “Done”). */
   exportRef?: React.MutableRefObject<(() => string | null) | null>;
+  /** Draw the controls elsewhere: receives them and the bare surface, which fills its parent (the parent keeps
+      `aspect`). No toolbar nor “Done” of its own. */
+  desk?: (kit: DeskKit, surface: ReactNode) => ReactNode;
 }
 
 interface HistoryEntry {
@@ -129,6 +133,7 @@ export function DrawingBoard({
   fill = false,
   exportMax,
   exportRef,
+  desk,
 }: DrawingBoardProps) {
   const boardH = UNITS / aspect;
   const id = useMemo(() => Symbol('board'), []);
@@ -808,6 +813,76 @@ export function DrawingBoard({
     </Group>
   );
 
+  const layers = (
+    <>
+      <canvas ref={bgRef} className="pointer-events-none absolute inset-0 h-full w-full" />
+      <canvas ref={inkRef} className="pointer-events-none absolute inset-0 h-full w-full" />
+      <canvas
+        ref={previewRef}
+        className="absolute inset-0 h-full w-full touch-none"
+        style={{ cursor }}
+        aria-label="Drawing canvas"
+        role="img"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={(e) => finishStroke(e)}
+        onPointerCancel={(e) => finishStroke(e, true)}
+        onPointerLeave={(e) => updateCursor(e, false)}
+        onLostPointerCapture={(e) => finishStroke(e, shapes && SHAPES.includes(tool))}
+      />
+      {mirror !== 'off' && FREEHAND.includes(tool) && (
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          {mirror !== 'y' && <div className="absolute inset-y-0 left-1/2 border-l-2 border-dashed border-[color-mix(in_srgb,var(--blue)_45%,transparent)]" />}
+          {mirror !== 'x' && <div className="absolute inset-x-0 top-1/2 border-t-2 border-dashed border-[color-mix(in_srgb,var(--blue)_45%,transparent)]" />}
+        </div>
+      )}
+      <div
+        ref={cursorRef}
+        aria-hidden
+        className="pointer-events-none absolute top-0 left-0 rounded-full opacity-0"
+        style={{ boxShadow: '0 0 0 1px rgb(0 0 0 / 0.65), inset 0 0 0 1px rgb(255 255 255 / 0.9)' }}
+      />
+      {text && (
+        <TextEditor
+          draft={text}
+          boardH={boardH}
+          scale={scale}
+          size={textSize}
+          color={color}
+          opacity={opacity}
+          onChange={(value) => textRef.current && editText({ ...textRef.current, value })}
+          onCommit={commitText}
+          onCancel={() => editText(null)}
+        />
+      )}
+      {stamp && (
+        <StampOverlay
+          stamp={stamp}
+          boardH={boardH}
+          scale={scale}
+          onChange={setStamp}
+          onCommit={commitStamp}
+          onCancel={() => setStamp(null)}
+        />
+      )}
+    </>
+  );
+
+  if (desk) {
+    return desk(
+      {
+        tool, pick: (x) => (isQuickShape(x) ? pickShape(x) : setTool(x)),
+        filled, canFill: true, onFilled: () => { setFilled(!filled); if (!filled && !CLOSED_SHAPES.includes(tool)) pickShape('rect'); },
+        colors: palette.map((p) => ({ hex: p.hex, name: `Color ${p.name}` })), color, onColor: chooseColor, custom: <CustomColor value={color} onChange={chooseColor} big active={!inPalette} />,
+        sizes: COMPACT_SIZES.map((v) => ({ v, dot: 4 + v * 0.8 })), size, onSize: setSize,
+        stamps: STAMPS, stamp: sticker, onStamp: setSticker,
+        undo, redo, clear: clearAll, canUndo: hist.u > 0, canRedo: hist.r > 0, canClear: hist.u > 0 || hasBase.current,
+        extra: mirrorControl, blank: !hist.u && !hasBase.current,
+      },
+      <div ref={surfaceRef} className="relative h-full w-full touch-none overflow-hidden rounded-[14px] bg-white select-none" onContextMenu={(e) => e.preventDefault()}>{layers}</div>,
+    );
+  }
+
   return (
     <div
       ref={rootRef}
@@ -1031,56 +1106,7 @@ export function DrawingBoard({
         }}
         onContextMenu={(e) => e.preventDefault()}
       >
-        <canvas ref={bgRef} className="pointer-events-none absolute inset-0 h-full w-full" />
-        <canvas ref={inkRef} className="pointer-events-none absolute inset-0 h-full w-full" />
-        <canvas
-          ref={previewRef}
-          className="absolute inset-0 h-full w-full touch-none"
-          style={{ cursor }}
-          aria-label="Drawing canvas"
-          role="img"
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={(e) => finishStroke(e)}
-          onPointerCancel={(e) => finishStroke(e, true)}
-          onPointerLeave={(e) => updateCursor(e, false)}
-          onLostPointerCapture={(e) => finishStroke(e, shapes && SHAPES.includes(tool))}
-        />
-        {mirror !== 'off' && FREEHAND.includes(tool) && (
-          <div aria-hidden className="pointer-events-none absolute inset-0">
-            {mirror !== 'y' && <div className="absolute inset-y-0 left-1/2 border-l-2 border-dashed border-[color-mix(in_srgb,var(--blue)_45%,transparent)]" />}
-            {mirror !== 'x' && <div className="absolute inset-x-0 top-1/2 border-t-2 border-dashed border-[color-mix(in_srgb,var(--blue)_45%,transparent)]" />}
-          </div>
-        )}
-        <div
-          ref={cursorRef}
-          aria-hidden
-          className="pointer-events-none absolute top-0 left-0 rounded-full opacity-0"
-          style={{ boxShadow: '0 0 0 1px rgb(0 0 0 / 0.65), inset 0 0 0 1px rgb(255 255 255 / 0.9)' }}
-        />
-        {text && (
-          <TextEditor
-            draft={text}
-            boardH={boardH}
-            scale={scale}
-            size={textSize}
-            color={color}
-            opacity={opacity}
-            onChange={(value) => textRef.current && editText({ ...textRef.current, value })}
-            onCommit={commitText}
-            onCancel={() => editText(null)}
-          />
-        )}
-        {stamp && (
-          <StampOverlay
-            stamp={stamp}
-            boardH={boardH}
-            scale={scale}
-            onChange={setStamp}
-            onCommit={commitStamp}
-            onCancel={() => setStamp(null)}
-          />
-        )}
+        {layers}
       </div>
       </div>
 

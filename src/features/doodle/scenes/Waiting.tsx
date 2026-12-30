@@ -35,7 +35,7 @@ function SendOff({ v, icon, onEnd }: { v: string | null; icon: ReactNode; onEnd:
           initial={{ scaleX: 1, scaleY: 1, y: 40, rotate: 0 }}
           animate={{ scaleX: [1, 1.05, 0.16, 0.12], scaleY: [1, 0.96, 0.62, 0.3], y: [40, 48, 60, 90], rotate: [0, -2, 5, 0], borderRadius: ['14px', '14px', '80px', '90px'], opacity: [1, 1, 1, 0] }}
           transition={{ duration: T * 0.42, times: [0, 0.25, 0.8, 1], ease: [0.5, 0, 0.3, 1] }}>
-          {img ? <img src={v!} alt="" className="block w-full rounded-[10px] bg-white" /> : <div className="grid min-h-[130px] place-items-center px-4 py-6 text-center text-[24px] leading-tight font-bold">{v ? `“${v}”` : icon}</div>}
+          {img ? <img src={v!} alt="" className="block max-h-[52dvh] w-full rounded-[10px] bg-white object-contain" /> : <div className="grid min-h-[130px] place-items-center px-4 py-6 text-center text-[24px] leading-tight font-bold">{v ? `“${v}”` : icon}</div>}
         </motion.div>
         <motion.svg viewBox="-60 -60 120 120" className="col-start-1 row-start-1 h-[190px] w-[190px] overflow-visible"
           initial={{ scaleX: 0, scaleY: 0, y: 90 }}
