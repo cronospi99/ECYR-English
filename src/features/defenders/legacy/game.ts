@@ -20,6 +20,16 @@ const GROUND_EDGE_Z = -(5 / 2) - 1.0;
 const BACKDROP_Z = FAR_Z;
 // Length on the board (in tiles) of each thing that is thrown.
 const SHOT_SIZE = { fx_chalk: 0.4, fx_marker: 0.46, fx_hl: 0.36, fx_tack: 0.3, fx_plane: 0.52, fx_ball: 0.36, fx_shh: 0.52, fx_flask: 0.42, fx_beam: 0.8, fx_bolt: 0.6, fx_paper: 0.36, fx_arepa: 0.44, fx_binder: 0.48, fx_wave: 1.4 };
+// What a slow device saves, notch by notch: shadows and glow worked out every so many frames, how finely edges
+// are smoothed, and how many particles fly. The size of the picture is not here on purpose: it never changes.
+export const EASE = [
+  { shadows: 1, glow: 1, edges: 4, particles: 1 },
+  { shadows: 2, glow: 2, edges: 4, particles: 1 },
+  { shadows: 2, glow: 2, edges: 4, particles: 0.75 },
+  { shadows: 3, glow: 2, edges: 2, particles: 0.75 },
+  { shadows: 3, glow: 3, edges: 2, particles: 0.5 },
+  { shadows: 4, glow: 4, edges: 2, particles: 0.3 },
+];
 const _v = new THREE.Vector3(), _tint = new THREE.Color(), _white = new THREE.Color(0xffffff);
 // overshoots a little past 1 and settles: things land with weight
 const backOut = (t) => { const u = t - 1; return 1 + 2.7 * u * u * u + 1.7 * u * u; };
@@ -412,7 +422,8 @@ export class Game {
     this.safeGfx = mode ? mode === 'safe' : this.iOS;
     // algunos equipos fallan con antialias: reintenta sin él
     try {
-      this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: this.safeGfx || !this.lightGPU });
+      // (the full picture smooths its edges before it reaches the canvas: only "safe" needs the canvas to do it)
+      this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: this.safeGfx });
     } catch {
       this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: false, powerPreference: 'low-power' });
     }
@@ -542,8 +553,11 @@ export class Game {
     };
     this._onCtxRestored = () => {
       this._ctxLost = false;
-      this.maxPR = 1.5;
-      this.renderer.setPixelRatio(Math.min(devicePixelRatio, this.maxPR));
+      // the memory is given back where it does not show; only a device that keeps losing it draws smaller
+      if (this._lostCount > 1) this.maxPR = Math.min(this.maxPR, 1.5);
+      const sh = this.sunLight.shadow;
+      sh.map?.dispose(); sh.map = null; sh.mapSize.set(1024, 1024);
+      this._quality(Math.max(this.quality || 0, 3));
       this.scenery?.restoreEnv();
       this._applySize(true);
     };
@@ -559,8 +573,7 @@ export class Game {
     this.bgWall.material = this.scenery.sky;
     this.fx = new Fx(this.scene);
     if (!this.safeGfx) try { this.post = post(this.renderer, this.scene, this.camera, 0.34, this.lightGPU); } catch { this.post = null; }
-    if (localStorage.getItem('ld:gfx') === 'low' && this.post) this.post.enabled = false;
-    
+    if (localStorage.getItem('ld:gfx') === 'low' && this.post) this.post.plain = true;
 
     // aplica el escenario guardado (fondo/luces/tablero)
     this.setTheme(localStorage.getItem('ld:theme') || 'dusk');
@@ -576,17 +589,21 @@ export class Game {
   _applySize(force = false) {
     if (this.disposed || !this.renderer) return;
     const { w, h } = this._view();
-    if (!force && w === this._vw && h === this._vh) return;
+    // the sharpness follows the screen the game is on (another monitor, the projector, the browser's zoom) and nothing else
+    let pr = Math.min(devicePixelRatio, this.maxPR);
+    if (!force && w === this._vw && h === this._vh && pr === this._pr) return;
     this._vw = w; this._vh = h;
+    if (this.renderer.getPixelRatio() !== pr) this.renderer.setPixelRatio(pr);
     this.renderer.setSize(w, h, false);
     // a browser short on memory may hand back a smaller drawing buffer than asked: then three.js
     // would draw past its edge and part of the screen stays empty. Step the resolution down.
     const gl = this.renderer.getContext();
     if (gl.drawingBufferWidth && gl.drawingBufferWidth < this.canvas.width - 2 && this.renderer.getPixelRatio() > 1) {
-      this.maxPR = Math.max(1, this.renderer.getPixelRatio() - 0.5);
-      this.renderer.setPixelRatio(this.maxPR);
+      pr = this.maxPR = Math.max(1, this.renderer.getPixelRatio() - 0.5);
+      this.renderer.setPixelRatio(pr);
       this.renderer.setSize(w, h, false);
     }
+    this._pr = pr;
     this.post?.setSize(w, h);
     this._fitCamera();
     // setSize clears the canvas; outside the loop (resize events, the ResizeObserver) that
@@ -601,8 +618,10 @@ export class Game {
     if (!on && !this.post) {
       try { this.post = post(this.renderer, this.scene, this.camera, 0.34, this.lightGPU); } catch { this.post = null; }
     }
-    if (on && this.post) { this.post.dispose(); this.post = null; }
-    
+    // a computer's canvas was made without smooth edges of its own: there "safe" keeps them and drops the effects
+    if (this.post) this.post.plain = !!on;
+    if (on && this.post && this.lightGPU) { this.post.dispose(); this.post = null; }
+    this._quality(this.quality || 0);
     this._applySize(true);
   }
 
@@ -617,10 +636,10 @@ export class Game {
 
   _draw() {
     if (this._ctxLost || this.renderer.getContext().isContextLost?.()) return;
-    // phones and slowed-down devices redraw the shadows every other frame: nobody can tell
-    const sm = this.renderer.shadowMap;
-    sm.autoUpdate = !(this.lightGPU || (this.quality || 0) >= 2);
-    if (!sm.autoUpdate && (this._shadowTick = !this._shadowTick)) sm.needsUpdate = true;
+    // phones and slowed-down devices redraw the shadows every few frames: nobody can tell
+    const sm = this.renderer.shadowMap, every = Math.max(this.lightGPU ? 2 : 1, EASE[this.quality || 0].shadows);
+    sm.autoUpdate = every === 1;
+    if (!sm.autoUpdate && (this._shadowTick = ((this._shadowTick || 0) + 1) % every) === 1) sm.needsUpdate = true;
     if (this.post) this.post.render(); else this.renderer.render(this.scene, this.camera);
   }
 
@@ -1684,11 +1703,11 @@ export class Game {
 
   /**
    * Frame-rate governor: the game aims at a steady 60 fps on any device. It measures real
-   * frame times over one-second windows and, while it is below ~56 fps, steps the graphics
-   * down one notch at a time (resolution, bloom, particles, shadows) until 60 holds. It runs
-   * BEFORE the frame is drawn, so the canvas is never left empty by a resize. A device that is
-   * pinned at ~30 fps with an even rhythm is on a battery-saver cap, which no setting can beat,
-   * so the governor stops stepping down there instead of ruining the picture for nothing.
+   * frame times over one-second windows and, while it is below ~56 fps, lightens the work
+   * behind the picture one notch at a time (EASE) until 60 holds. The resolution is never one of
+   * them: it used to be, and the game went from sharp to pixelated in the middle of a battle.
+   * A device that is pinned at ~30 fps with an even rhythm is on a battery-saver cap, which no
+   * setting can beat, so the governor stops there.
    */
   _govern() {
     const now = performance.now();
@@ -1713,22 +1732,16 @@ export class Game {
     if (capped && g.level >= 3) return;
     if (++g.bad < 2) return;
     g.bad = 0; g.hold = 2000;
-    if (g.level >= 6) return;
+    if (g.level >= EASE.length - 1) return;
     this._quality(++g.level);
   }
 
-  /** Graphics notch 0 (everything) to 6 (the least): resolution, particles, bloom, shadows. */
+  /** Graphics notch, 0 (everything) to the last of EASE: shadows, glow, edges and particles. Never the size of the picture. */
   _quality(level) {
     this.quality = level;
-    this.renderer.setPixelRatio(Math.max(level > 5 ? 0.75 : 1, Math.min(devicePixelRatio, this.maxPR) * [1, 0.85, 0.72, 0.72, 0.6, 0.6, 0.48][level]));
-    this.fx.detail = [1, 1, 0.75, 0.75, 0.5, 0.5, 0.3][level];
-    if (this.post) this.post.enabled = level < 3;
-    const shadows = level < 5;
-    if (this.renderer.shadowMap.enabled !== shadows) {
-      this.renderer.shadowMap.enabled = shadows;
-      this.scene.traverse((o) => { if (o.material) o.material.needsUpdate = true; });
-    }
-    this._applySize(true);
+    const e = EASE[level];
+    this.fx.detail = e.particles;
+    this.post?.ease(e.edges, e.glow);
   }
 
   _updateSpawning(dt) {

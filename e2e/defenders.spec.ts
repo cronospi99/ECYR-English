@@ -12,21 +12,22 @@ type Game = {
   state: string; mode: string; themeId: string; sunAmount: number; killed: number; time: number; waveTimer: number;
   zombies: Unit[]; plants: Unit[]; projectiles: unknown[]; suns: unknown[]; leaving: unknown[]; cards: { id: string; cd: number }[];
   camera: { position: V & { clone(): V & { set(x: number, y: number, z: number): { project(c: unknown): V } } } };
-  renderer: { setPixelRatio(n: number): void; info: { memory: { geometries: number; textures: number } } };
+  maxPR: number; quality?: number; canvas: HTMLCanvasElement;
+  renderer: { setPixelRatio(n: number): void; getPixelRatio(): number; getContext(): WebGL2RenderingContext; info: { memory: { geometries: number; textures: number } } };
   quiz: { ask: () => Promise<{ correct: boolean }> };
   setTheme(id: string): void; selectCard(id: string): void; startStage(cfg: Record<string, unknown>): void; quitToMenu(): void;
   _placePlant(id: string, r: number, c: number): void; _spawnZombie(id: string): void; _updateSpawning(dt: number): void;
   turn: { cur: number; to: number }; turnMax: number; _updateTurn(dt: number): void;
-  _animate(): void; _raf: number; _dt: () => number; _draw: () => void; _applySize(force: boolean): void; _govern: () => void;
+  _animate(): void; _raf: number; _dt: () => number; _draw: () => void; _applySize(force: boolean): void; _govern: () => void; _quality(level: number): void; _gov?: { last: number; hold: number; level: number };
 };
 declare global { interface Window { __game: Game } }
 
-async function enter(page: Page) {
-  await page.addInitScript(() => { localStorage.setItem('ld:sound', 'off'); localStorage.setItem('ld:music', 'off'); localStorage.setItem('ld:gfx-mode', 'safe'); });
+async function enter(page: Page, gfx = 'safe') {
+  await page.addInitScript((mode) => { localStorage.setItem('ld:sound', 'off'); localStorage.setItem('ld:music', 'off'); localStorage.setItem('ld:gfx-mode', mode); }, gfx);
   await page.goto('/defenders');
   await page.waitForFunction(() => !!window.__game, null, { timeout: 120_000, polling: 250 });
   // sin tarjeta gráfica cada cuadro cuesta mucho: aquí se dibuja en pequeño y de vez en cuando (la lógica corre igual)
-  await page.evaluate(() => { const g = window.__game; g.renderer.setPixelRatio(0.25); g._applySize(true); const draw = g._draw.bind(g); let next = 0; g._draw = () => { const t = performance.now(); if (t < next) return; draw(); const e = performance.now(); next = e + 3000 + (e - t) * 8; }; g._govern = () => {}; });
+  await page.evaluate(() => { const g = window.__game; g.maxPR = 0.25; g._applySize(true); const draw = g._draw.bind(g); let next = 0; g._draw = () => { const t = performance.now(); if (t < next) return; draw(); const e = performance.now(); next = e + 3000 + (e - t) * 8; }; g._govern = () => {}; });
   await page.waitForFunction(() => !!document.querySelector('#screen-menu.visible') && !document.querySelector('#ld-fade.on'), null, { timeout: 60_000, polling: 250 });
 }
 
@@ -188,5 +189,46 @@ test('Language Defenders: los cinco escenarios aguantan un combate largo sin acu
   const b = await mem();
   expect(b.geometries - a.geometries, 'geometrías nuevas en el mismo combate').toBeLessThan(40);
   expect(b.textures - a.textures, 'texturas nuevas en el mismo combate').toBeLessThan(40);
+  expect(errors, 'errores de JavaScript').toEqual([]);
+});
+
+test('Language Defenders: la nitidez no baja nunca, ni aunque el equipo vaya lento', async ({ page }) => {
+  test.setTimeout(420_000);
+  const errors = await guard(page);
+  await enter(page, 'full');
+  // el lienzo a tamaño real, pero sin dibujar: aquí importa cuántos píxeles pide el juego, no la imagen
+  await page.evaluate(() => { const g = window.__game; g._draw = () => {}; g.maxPR = 2; g._applySize(true); });
+  const sharp = () => page.evaluate(() => {
+    const g = window.__game, c = g.canvas, gl = g.renderer.getContext(), pr = Math.min(devicePixelRatio, 2);
+    return { ancho: c.width / Math.floor(c.clientWidth * pr), alto: c.height / Math.floor(c.clientHeight * pr), real: gl.drawingBufferWidth === c.width && gl.drawingBufferHeight === c.height, nivel: g.quality ?? 0 };
+  });
+  const full = { ancho: 1, alto: 1, real: true };
+  expect(await sharp(), 'menú').toMatchObject(full);
+  await start(page);
+  await page.evaluate(() => { const g = window.__game; for (let r = 0; r < 5; r++) { g._placePlant('repeater', r, 1); g._placePlant('shooter', r, 2); g._placePlant('laserbean', r, 0); g._placePlant('nut', r, 5); } g.waveTimer = 0.1; });
+  // combate entero a ~20 cuadros por segundo: el juego aligera todo lo que puede, y el lienzo sigue igual en cada escalón
+  const slow = await page.evaluate(() => {
+    const g = window.__game, proto = Object.getPrototypeOf(g), now = performance.now, seen: string[] = [];
+    cancelAnimationFrame(g._raf);
+    g._govern = proto._govern.bind(g); g._dt = () => 1 / 20;
+    let t = now.call(performance);
+    performance.now = () => t;
+    for (let i = 0; i < 20 * 60 && g.state === 'playing'; i++) {
+      t += 48 + (i % 5);
+      g._animate(); cancelAnimationFrame(g._raf);
+      const k = `${g.quality ?? 0}: ${g.canvas.width}x${g.canvas.height}`;
+      if (seen[seen.length - 1] !== k) seen.push(k);
+    }
+    performance.now = now; delete (g as Partial<Game>)._dt;
+    g._govern = () => {};
+    return seen;
+  });
+  expect(slow.length, `el juego se aligeró: ${slow.join(' · ')}`).toBeGreaterThan(4);
+  expect(new Set(slow.map((s) => s.split(': ')[1])).size, slow.join(' · ')).toBe(1);
+  expect(await sharp(), 'en pleno combate').toMatchObject(full);
+  let s = await run(page, 60);
+  for (let i = 0; i < 12 && s.state === 'playing'; i++) s = await run(page, 60);
+  expect(s.state).toBe('won');
+  expect(await sharp(), 'al terminar').toMatchObject(full);
   expect(errors, 'errores de JavaScript').toEqual([]);
 });
