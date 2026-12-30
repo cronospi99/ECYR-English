@@ -29,7 +29,8 @@ async function enter(page: Page, gfx = 'safe') {
   await page.waitForFunction(() => !!window.__game, null, { timeout: 120_000, polling: 250 });
   // sin tarjeta gráfica cada cuadro cuesta mucho: aquí se dibuja en pequeño y de vez en cuando (la lógica corre igual)
   await page.evaluate(() => { const g = window.__game; g.maxPR = 0.25; g._applySize(true); const draw = g._draw.bind(g); let next = 0; g._draw = () => { const t = performance.now(); if (t < next) return; draw(); const e = performance.now(); next = e + 3000 + (e - t) * 8; }; g._govern = () => {}; });
-  await page.waitForFunction(() => !!document.querySelector('#screen-menu.visible') && !document.querySelector('#ld-fade.on'), null, { timeout: 60_000, polling: 250 });
+  await page.waitForFunction(() => !!document.querySelector('#screen-menu.visible') && !document.querySelector('#ld-fade.on'), null, { timeout: 150_000, polling: 250 });
+  await page.waitForFunction(() => window.__game.canvas.clientHeight > 0, null, { timeout: 60_000, polling: 250 });   // la cortina de entrada ya se quitó
 }
 
 /** Adelanta la partida `seconds` segundos de juego sin dibujar, o hasta que deje de estar en curso. */
@@ -372,43 +373,3 @@ test('Language Defenders: dos dedos a la vez, y nunca el menú de clic derecho',
   expect(await log()).not.toContain('MENU ABIERTO');
   expect(errors, 'errores de JavaScript').toEqual([]);
 });
-
-test('Language Defenders: el jefe Do Not Disturb se distrae, reacciona tarde y corre sin batería', async ({ page }) => {
-  test.setTimeout(300_000);
-  const errors = await guard(page);
-  await enter(page);
-  // se elige en Boss Exam; El Duro sigue siendo el de siempre
-  await page.evaluate(() => (document.getElementById('btn-mini-bowl') as HTMLElement).click());
-  await expect(page.locator('#mini-boss-row .diff-btn')).toHaveCount(2);
-  await expect(page.locator('#mini-boss-row .diff-btn.selected')).toContainText('El Duro');
-  await page.evaluate(() => { (document.querySelectorAll('#mini-boss-row .diff-btn')[1] as HTMLElement).click(); });
-  await expect(page.locator('#mini-desc')).toContainText('Do Not Disturb');
-  await page.evaluate(() => { (document.querySelector('#mini-levels .level-A1') as HTMLElement).click(); });
-  type Boss = Unit & { type: string; low?: boolean; up?: number };
-  expect(await page.evaluate(() => (window.__game.zombies[0] as unknown as Boss).type)).toBe('addict');
-  await run(page, 1);
-  await expect(page.locator('#wave-label')).toContainText('Do Not Disturb');
-  await page.evaluate(() => window.__game.quitToMenu());
-
-  // en la batalla: se para a ver un video, levanta la cabeza un segundo tarde y corre cuando se queda sin batería
-  await start(page);
-  await page.evaluate(() => { const g = window.__game; g.waveTimer = 9999; (g as unknown as { _spawnZombie(t: string, r: number, x: number): void })._spawnZombie('addict', 1, 3); });
-  const step = (secs: number) => page.evaluate((n) => {
-    const g = window.__game, dt = g._dt, draw = g._draw, z = g.zombies[0] as unknown as Boss, x = z.mesh.position.x; let still = 0, up = 0;
-    cancelAnimationFrame(g._raf); g._draw = () => {}; g._dt = () => 1 / 30; g.waveTimer = 9999;
-    for (let i = 0; i < n * 30; i++) { const a = z.mesh.position.x; g._animate(); cancelAnimationFrame(g._raf); if (z.mesh.position.x === a) still++; if (z.up) up++; }
-    g._dt = dt; g._draw = draw; g._raf = requestAnimationFrame(g._animate);
-    return { moved: x - z.mesh.position.x, still: still / 30, up: up / 30, low: !!z.low };
-  }, secs);
-  const calm = await step(12);
-  expect(calm.still).toBeGreaterThan(1.8); expect(calm.moved).toBeGreaterThan(0.5); expect(calm.up).toBe(0);
-  await page.evaluate(() => { const g = window.__game as unknown as { _damageZombie(z: unknown, d: number): void; zombies: { nextVideo: number }[]; time: number }; g.zombies[0]!.nextVideo = g.time + 60; g._damageZombie(g.zombies[0], 50); });
-  expect((await step(0.9)).up).toBe(0);
-  expect((await step(2)).up).toBeGreaterThan(1.2);
-  const walk = await step(2);
-  await page.evaluate(() => { const z = window.__game.zombies[0]!; z.hp = z.maxHp * 0.3; });
-  const run2 = await step(2);
-  expect(run2.low).toBe(true); expect(run2.moved).toBeGreaterThan(walk.moved * 1.4);
-  expect(errors, 'errores de JavaScript').toEqual([]);
-});
-

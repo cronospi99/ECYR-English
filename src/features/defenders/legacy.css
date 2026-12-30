@@ -688,7 +688,7 @@ button, .plant-card, .stage-card, .level-btn, .mini-btn, .alm-card, .unit-chip,
 /* ============ Mezcla de niveles / unidades / temas ============ */
 .mix-btn { margin-top:12px; background:linear-gradient(#7a4ad0,#4a2a9a); }
 .mix-box { max-width:760px; width:min(760px,96vw); }
-.mix-box .mini-desc { align-self:center; }
+.dialog-box > .mini-desc { align-self:center; }
 .mix-levels { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:8px 0 10px; }
 .mix-lvl {
   display:flex; flex-direction:column; align-items:center; gap:1px; cursor:pointer;
@@ -898,10 +898,6 @@ button, .plant-card, .stage-card, .level-btn, .mini-btn, .alm-card, .unit-chip,
 .diff-btn:hover { transform:translateY(-2px) scale(1.04); filter:brightness(1.1); }
 .diff-btn.selected { outline:4px solid #ffd83d; outline-offset:1px; transform:scale(1.06); }
 .diff-btn .db-emoji { font-size:20px; line-height:1; }
-/* Boss Exam: con cuál de los dos jefes */
-.boss-row { display:flex; justify-content:center; gap:12px; margin:0 0 14px; }
-.boss-row .diff-btn { min-width:128px; }
-.boss-row img { width:84px; height:84px; object-fit:contain; pointer-events:none; }
 .diff-btn .db-name { font-weight:800; font-size:14px; text-shadow:0 1px 0 rgba(0,0,0,.5); }
 .diff-btn .db-stars { font-size:11px; letter-spacing:1px; color:#ffe9a8; opacity:.9; }
 .diff-easy    { background:linear-gradient(#5cc24a,#2d8a28); }

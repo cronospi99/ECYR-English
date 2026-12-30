@@ -116,7 +116,6 @@ export const MARKUP = `<canvas id="game-canvas"></canvas>
     <div class="panel-wood dialog-box">
       <h2 id="mini-title">📚 Book Blitz</h2>
       <p class="mini-desc" id="mini-desc"></p>
-      <div id="mini-boss-row" class="boss-row hidden"></div>
       <div id="mini-levels" class="level-buttons compact"></div>
       <div class="diff-block">
         <span class="diff-label">⚔️ Difficulty</span>
