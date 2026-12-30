@@ -8,6 +8,7 @@
 import * as THREE from 'three';
 import { ToonActor, isLens, type ToonClip } from '@/features/toons3d/runtime';
 import { t } from '@/lib/gameLang';
+import { closeScene, freeComposer, freeTree, ownTexture } from '@/lib/gfx/free';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -226,7 +227,8 @@ export class RunGame {
     g.rotation.x = -Math.PI / 2; g.position.y = -5;
     envScene.add(g);
     this.envTex?.dispose();
-    this.envTex = pm.fromScene(envScene, 0.02, 0.1, 1000).texture;
+    this.envTex = ownTexture(pm.fromScene(envScene, 0.02, 0.1, 1000));
+    freeTree(envScene);
     pm.dispose();
     s.environment = this.envTex;
     s.environmentIntensity = t.env;
@@ -300,17 +302,16 @@ export class RunGame {
     this.ocean?.material.dispose(); this.ocean = null;
     for (const o of this.obs) this.release(o);
     this.obs = [];
-    const geos = new Set<THREE.BufferGeometry>();
-    this.world.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && m.geometry) geos.add(m.geometry); });
-    geos.forEach((g) => g.dispose());
+    const own = new Set<object>(Object.values(MAT));
+    freeTree(this.world, (x) => own.has(x)); // (the materials every world shares stay ready)
     this.world.clear();
     for (const k of ['veh0', 'veh1', 'low', 'high', 'ramp']) delete this.pools[k];
-    this.composer?.dispose();
+    freeComposer(this.composer);
     this.composer = null;
   }
 
   private setupBloom() {
-    this.composer?.dispose();
+    freeComposer(this.composer);
     this.composer = null;
     if (!this.theme.bloom || !this.bloomOk) return;
     const w = this.host.clientWidth || 1, h = this.host.clientHeight || 1;
@@ -1108,7 +1109,6 @@ export class RunGame {
     this.disposeTheme();
     this.coinMesh.geometry.dispose();
     this.envTex?.dispose();
-    this.renderer.dispose();
-    this.renderer.domElement.remove();
+    closeScene(this.renderer, [this.scene]);
   }
 }

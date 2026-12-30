@@ -9,7 +9,7 @@
      searchlights sweeping the sky and the odd shooting star.
    Everything uses the curved-world materials so it bends with the horizon like the rest. */
 import * as THREE from 'three';
-import { Geo, MAT, U, curved, pick, rnd } from './gfx';
+import { Geo, MAT, U, bends, curved, pick, rnd } from './gfx';
 import type { ThemeId } from './themes';
 
 type Kind = 'walker' | 'bird' | 'balloon' | 'dolphin' | 'boat' | 'surfer' | 'kite' | 'waver' | 'hot' | 'heli' | 'flyer' | 'drone';
@@ -66,6 +66,7 @@ export class Life {
   constructor(theme: ThemeId) {
     const add = (kind: Kind, obj: THREE.Object3D, x: number, y: number, z: number, vx = 0, vz = 0, parts?: THREE.Object3D[]) => {
       this.things.push({ kind, obj, x, y, z, vx, vz, ph: rnd() * 10, parts });
+      bends(obj);
       this.group.add(obj);
     };
     const ahead = () => -20 + rnd() * 240;
@@ -179,6 +180,7 @@ export class Life {
       const starMat = curved(new THREE.MeshBasicMaterial({ color: new THREE.Color(2.5, 2.4, 2.2), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, fog: false }));
       this.own.push(starMat);
       this.star = new THREE.Mesh(new THREE.BoxGeometry(24, 0.25, 0.25), starMat);
+      bends(this.star);
       this.group.add(this.star);
     }
   }
