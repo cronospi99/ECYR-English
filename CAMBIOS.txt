@@ -8,7 +8,7 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
-DICIEMBRE 2026 — MEJOR IMAGEN EN TWO TRUTHS Y BORDER HOP
+DICIEMBRE 2026 — MEJOR IMAGEN EN TWO TRUTHS, BORDER HOP Y FIND THEM
 ======================================================================
 
 Sin pasos en Supabase. No se cambió ningún texto, palabra ni audio.
@@ -18,9 +18,11 @@ Sin pasos en Supabase. No se cambió ningún texto, palabra ni audio.
     se hacen sombra entre ellas al caer y al estallar.
   • Border Hop: los continentes tienen relieve y dan sombra sobre el mar, y
     el fondo del océano tiene textura. Las estrellas son redondas.
-  • Two Truths mide cada cuadro y baja solo el detalle si el equipo no
-    alcanza 60 por segundo. Los celulares y equipos sencillos usan una
-    versión más liviana.
+  • Find Them: cielo con nubes y sol, hojas de los árboles con el doble de
+    detalle y filo liso, y sombra de contacto bajo los pies de cada persona.
+  • Two Truths y Find Them miden cada cuadro y bajan solos el detalle si el
+    equipo no alcanza 60 por segundo. Los celulares y equipos sencillos usan
+    una versión más liviana.
 
 
 ======================================================================

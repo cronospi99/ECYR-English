@@ -123,6 +123,9 @@ const RECIPES: Record<string, Recipe> = {
 export class Kit {
   private mats = new Map<string, T.Material>();
   private extra: T.Material[] = [];
+  /** Hojas del escenario. En un equipo que no alcanza 60 vuelven al recorte simple (ver simplifyLeaves). */
+  readonly leaves = new Set<T.MeshStandardNodeMaterial>();
+  plainLeaves = false;
   private extraGeo: T.BufferGeometry[] = [];
   private shared = new Map<string, T.BufferGeometry>();
   private derived = new Map<string, T.Material>();
@@ -145,6 +148,11 @@ export class Kit {
     return m;
   }
 
+  /** Vuelve las hojas al recorte simple, que cuesta menos. */
+  simplifyLeaves() {
+    this.plainLeaves = true;
+    for (const m of this.leaves) { m.alphaToCoverage = false; m.opacityNode = null; m.alphaTest = 0.5; m.needsUpdate = true; }
+  }
   /** Material propio (letreros, toldos): el kit lo libera al final. */
   own<M extends T.Material>(m: M): M { this.extra.push(m); return m; }
   /** Textura de un escenario (se libera al cambiar de escenario). */
@@ -178,6 +186,7 @@ export class Kit {
 
   /** Libera materiales y texturas de UN escenario (los de receta se conservan entre escenarios). */
   disposeExtra() {
+    this.leaves.clear();
     this.extra.forEach((m) => m.dispose());
     this.extra = [];
     this.extraGeo.forEach((g) => g.dispose());
