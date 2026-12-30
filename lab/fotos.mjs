@@ -20,7 +20,7 @@ for (const [dev, opts] of Object.entries(DEV)) {
   await page.evaluate(() => { const g = window.__game; g._real = g._draw.bind(g); g._draw = () => {}; g._govern = () => {}; });
   await page.waitForFunction(() => !!document.querySelector('#screen-menu.visible') && !document.querySelector('#ld-fade.on'), null, { timeout: 120000, polling: 250 });
   const shot = async (n) => { await page.evaluate(() => { const g = window.__game; cancelAnimationFrame(g._raf); g._real(); }); await page.screenshot({ path: `${out}/${dev}-${n}.png` }); await page.evaluate(() => { const g = window.__game; g._raf = requestAnimationFrame(g._animate); }); };
-  // Boss Exam: elegir jefe
+  await page.waitForTimeout(4000);
   await page.evaluate(() => { document.getElementById('btn-mini-bowl').click(); [...document.querySelectorAll('#mini-boss-row .diff-btn')][1].click(); });
   await shot('elegir-jefe');
   await page.evaluate(() => document.getElementById('btn-mini-close').click());
@@ -42,12 +42,12 @@ for (const [dev, opts] of Object.entries(DEV)) {
   // el jefe de cerca en cada momento
   if (dev === 'pc') {
     const near = async (n) => {
-      await page.evaluate(() => { document.getElementById('hud').style.visibility = 'hidden'; const g = window.__game, z = g.zombies[0], c = g.camera; g._cam = [c.position.clone(), c.quaternion.clone(), c.fov]; g._near = () => { const p = z.mesh.position; c.position.set(p.x - 1.9, 1.75, p.z + 3.3); c.lookAt(p.x, 1.12, p.z); c.fov = 40; c.updateProjectionMatrix(); }; g._near(); });
+      await page.evaluate(() => { document.getElementById('hud').style.visibility = 'hidden'; const g = window.__game, z = g.zombies[0], c = g.camera; g._cam = [c.position.clone(), c.quaternion.clone(), c.fov]; g._near = () => { const p = z.mesh.position; c.position.set(p.x - 2.3, 2.05, p.z + 3.1); c.lookAt(p.x, 1.12, p.z); c.fov = 40; c.updateProjectionMatrix(); }; g._near(); });
       await shot(n);
       await page.evaluate(() => { const g = window.__game, c = g.camera; c.position.copy(g._cam[0]); c.quaternion.copy(g._cam[1]); c.fov = g._cam[2]; c.updateProjectionMatrix(); document.getElementById('hud').style.visibility = ''; });
     };
-    await page.evaluate(() => { const g = window.__game; for (const z of g.zombies.slice(1)) z.mesh.position.x += 40; });
-    await near('jefe-camina');
+    await page.evaluate(() => { const g = window.__game; g._speech?.(); for (const z of g.zombies.slice(1)) z.mesh.position.x += 40; });
+    await run(0.1); await near('jefe-camina');
     await page.evaluate(() => { const z = window.__game.zombies[0]; z.nextVideo = 0; }); await run(1); await near('jefe-video');
     await run(1.5); await page.evaluate(() => { const g = window.__game; g._damageZombie(g.zombies[0], 50); }); await run(1.7); await near('jefe-mira');
     await run(2); await page.evaluate(() => { const g = window.__game, z = g.zombies[0]; z.hp = z.maxHp * 0.3; }); await run(1.2); await near('jefe-sin-bateria');
