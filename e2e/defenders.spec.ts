@@ -29,7 +29,8 @@ async function enter(page: Page, gfx = 'safe') {
   await page.waitForFunction(() => !!window.__game, null, { timeout: 120_000, polling: 250 });
   // sin tarjeta gráfica cada cuadro cuesta mucho: aquí se dibuja en pequeño y de vez en cuando (la lógica corre igual)
   await page.evaluate(() => { const g = window.__game; g.maxPR = 0.25; g._applySize(true); const draw = g._draw.bind(g); let next = 0; g._draw = () => { const t = performance.now(); if (t < next) return; draw(); const e = performance.now(); next = e + 3000 + (e - t) * 8; }; g._govern = () => {}; });
-  await page.waitForFunction(() => !!document.querySelector('#screen-menu.visible') && !document.querySelector('#ld-fade.on'), null, { timeout: 60_000, polling: 250 });
+  await page.waitForFunction(() => !!document.querySelector('#screen-menu.visible') && !document.querySelector('#ld-fade.on'), null, { timeout: 150_000, polling: 250 });
+  await page.waitForFunction(() => window.__game.canvas.clientHeight > 0, null, { timeout: 60_000, polling: 250 });   // la cortina de entrada ya se quitó
 }
 
 /** Adelanta la partida `seconds` segundos de juego sin dibujar, o hasta que deje de estar en curso. */
