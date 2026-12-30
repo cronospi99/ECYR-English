@@ -48,3 +48,7 @@
 .dk.flat .dk-panel.over{left:auto;right:122px;bottom:auto;top:50%;translate:0 -50%;width:min(330px,calc(100% - 130px));max-height:100%}
 }
 .dd-calm .dk-panel.over{animation:none}
+/* the symmetry keys of the shared board, on the same grid as the rest */
+.dk-panel [aria-label=Symmetry]{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:0;background:none}
+.dk-panel [aria-label=Symmetry] button{width:auto;height:44px;border-radius:14px;color:var(--ink);background:rgba(11,42,63,.08);box-shadow:none}
+.dk-panel [aria-label=Symmetry] button[aria-pressed=true]{color:var(--cream);background:var(--petrol)}

@@ -112,7 +112,7 @@ async function fold(p) { const open = p.locator('.dk-panel.over'); if (await ope
 async function desk(p, where) {
   const m = await p.evaluate(() => {
     const q = (s) => document.querySelector(s).getBoundingClientRect(), a = q('.dk-paper'), b = q('.dk-bar'), c = q('.dk-paper canvas');
-    const small = [...document.querySelectorAll('.dk button')].filter((e) => { const r = e.getBoundingClientRect(); return r.width < 43.5 || r.height < 43.5; }).map((e) => e.getAttribute('aria-label') || e.textContent);
+    const small = [...document.querySelectorAll('.dk button')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.width < 43.5 || r.height < 43.5); }).map((e) => e.getAttribute('aria-label') || e.textContent);
     return { w: a.width, h: a.height, cw: c.width, ch: c.height, in: a.left >= 0 && a.right <= innerWidth && a.top >= 0 && a.bottom <= innerHeight && b.right <= innerWidth && b.bottom <= innerHeight, apart: b.top >= a.bottom || b.left >= a.right, small };
   });
   ok(m.in && m.apart && !m.small.length && Math.abs(m.cw - m.w) < 1.5 && Math.abs(m.ch - m.h) < 1.5, `${p.who} ${where}: hoja y barra completas (${JSON.stringify(m)})`);
