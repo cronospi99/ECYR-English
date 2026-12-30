@@ -8,6 +8,28 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — MÁS ESPACIO PARA DIBUJAR EN EL CELULAR
+======================================================================
+
+Sin pasos en Supabase. Solo cambia la versión móvil de You Draw y Pass the
+Doodle: en PC, tableta y proyector las herramientas siguen igual. No se
+cambió ningún texto, pregunta ni audio que ya existiera.
+
+  • La hoja ocupa casi toda la pantalla: con el celular parado mide entre
+    1,7 y 1,9 veces lo que medía. Acostado, la hoja es ancha.
+  • Una sola barra con las herramientas: pinceles, borrador, formas,
+    stickers, tamaño y color, y deshacer. Cada grupo se despliega con un
+    toque y se guarda solo al escoger o al volver a dibujar.
+  • La última tecla de la barra abre todas las herramientas juntas y las
+    vuelve a minimizar. La hoja no se mueve ni se borra nada.
+  • Si se gira el celular con algo dibujado, la hoja se conserva; en blanco,
+    toma la forma de la pantalla.
+  • El proyector, quien adivina, quien llega tarde y el álbum ven el dibujo
+    completo y sin estirar.
+  • Pieza común: src/components/doodlelab/ui/DrawDesk.tsx.
+
+
+======================================================================
 DICIEMBRE 2026 — NUEVO JEFE EN LANGUAGE DEFENDERS: DO NOT DISTURB
 ======================================================================
 
