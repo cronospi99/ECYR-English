@@ -42,7 +42,7 @@ for (const [dev, opts] of Object.entries(DEV)) {
   // el jefe de cerca en cada momento
   if (dev === 'pc') {
     const near = async (n) => {
-      await page.evaluate(() => { document.getElementById('hud').style.visibility = 'hidden'; const g = window.__game, z = g.zombies[0], c = g.camera; g._cam = [c.position.clone(), c.quaternion.clone(), c.fov]; g._near = () => { const p = z.mesh.position; c.position.set(p.x - 2.3, 2.05, p.z + 3.1); c.lookAt(p.x, 1.12, p.z); c.fov = 40; c.updateProjectionMatrix(); }; g._near(); });
+      await page.evaluate(() => { document.getElementById('hud').style.visibility = 'hidden'; const g = window.__game, z = g.zombies[0], c = g.camera; for (const q of g.suns) q.mesh.visible = false; g._cam = [c.position.clone(), c.quaternion.clone(), c.fov]; g._near = () => { const p = z.mesh.position; c.position.set(p.x - 2.3, 2.05, p.z + 3.1); c.lookAt(p.x, 1.12, p.z); c.fov = 40; c.updateProjectionMatrix(); }; g._near(); });
       await shot(n);
       await page.evaluate(() => { const g = window.__game, c = g.camera; c.position.copy(g._cam[0]); c.quaternion.copy(g._cam[1]); c.fov = g._cam[2]; c.updateProjectionMatrix(); document.getElementById('hud').style.visibility = ''; });
     };
