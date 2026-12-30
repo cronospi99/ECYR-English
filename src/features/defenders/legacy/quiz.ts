@@ -144,7 +144,7 @@ export class Quiz {
   // batalla se arma SÓLO con esas unidades y no hay reparto unidad-actual/repaso,
   // porque todas las elegidas cuentan por igual.
   setStage(level, unit, topicKeys = null, mode = 'grammar', units = null) {
-    this.level = level;
+    this.level = level; this.home = null;
     this.mode = MODES.includes(mode) ? mode : 'grammar';
     this.mix = PASSAGE_MIX[level] ?? 0;
     this.topicKeys = topicKeys && topicKeys.length ? new Set(topicKeys) : null;
@@ -215,7 +215,7 @@ export class Quiz {
   setMix(entries, mode = 'grammar') {
     this.mode = MODES.includes(mode) ? mode : 'grammar';
     this.topicKeys = null;
-    this.units = null;
+    this.units = null; this.home = null;
     const list = (entries || []).filter(e => e && BANKS[e.level]);
     // el nivel más alto marca la proporción de pasajes de lectura de la partida
     this.level = list.length
@@ -242,6 +242,16 @@ export class Quiz {
     this.recent = [];
     this.recentCap = Math.max(4, Math.min(30, Math.floor(this.pool.length / 3)));
     this.stats = { asked: 0, correct: 0, streak: 0, bestStreak: 0 };
+  }
+
+  // Cambia EN PLENA PARTIDA de dónde salen las preguntas (mismas `entries` que setMix). Lo contestado,
+  // la racha, los turnos de la clase y la memoria de preguntas recientes siguen como estaban.
+  swapMix(entries) {
+    const { stats, recent, lastQ } = this, home = this.home || this.level;
+    this.setMix(entries, this.mode);
+    this.stats = stats; this.lastQ = lastQ;
+    this.recent = recent.slice(-this.recentCap);
+    this.home = home;     // las unidades asignadas a cada alumno son del nivel con que empezó la partida
   }
 
   // Intercala `b` dentro de `a` en la proporción pedida, reciclando `b` si se acaba
@@ -297,8 +307,9 @@ export class Quiz {
   // — lo que multiplica por tres la profundidad sin sacarle de su nivel.
   // Respeta además el modo: en vocabulario sus preguntas también son de vocabulario.
   _studentDeck(unit) {
-    const own = this._collect(u => u === unit);
-    const earlier = this._collect(u => u < unit);
+    const level = this.home || this.level;
+    const own = this._collectFrom(level, u => u === unit);
+    const earlier = this._collectFrom(level, u => u < unit);
     if (!own.length && !earlier.length) return this._deal(this.pool);
     if (!earlier.length) return this._deal(own);
     if (!own.length) return this._deal(earlier);

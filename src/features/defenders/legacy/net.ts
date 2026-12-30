@@ -92,6 +92,8 @@ export class ClassHost {
   broadcast(msg) { if (this.conns.size) this.relay?.send(msg); }
 
   start(cfg) { this.broadcast({ t: 'start', cfg }); }
+  // el docente cambió las unidades en plena batalla: también para quien juega en su dispositivo
+  units(entries) { this.broadcast({ t: 'units', entries }); }
 
   // el docente termina la sesión para todos, enviando el ranking final
   end(rows) { this.broadcast({ t: 'end', rows }); }
@@ -109,10 +111,11 @@ export class ClassHost {
 }
 
 export class ClassClient {
-  constructor(code, name, { onStart, onBoard, onStatus, onEnd, onAsk, onWait, onResult }) {
+  constructor(code, name, { onStart, onUnits, onBoard, onStatus, onEnd, onAsk, onWait, onResult }) {
     this.code = code.toUpperCase();
     this.name = name;
     this.onStart = onStart;
+    this.onUnits = onUnits;
     this.onBoard = onBoard;
     this.onStatus = onStatus;
     this.onEnd = onEnd;
@@ -190,6 +193,7 @@ export class ClassClient {
     }
     else if (msg.t === 'full') this.onStatus('full');
     else if (msg.t === 'start') this.onStart(msg.cfg);
+    else if (msg.t === 'units') this.onUnits?.(msg.entries);
     else if (msg.t === 'board') this.onBoard(msg.rows);
     else if (msg.t === 'end') this.onEnd?.(msg.rows);
     else if (msg.t === 'ask') this.onAsk?.(msg);

@@ -14,7 +14,8 @@ type Game = {
   camera: { position: V & { clone(): V & { set(x: number, y: number, z: number): { project(c: unknown): V } } } };
   maxPR: number; quality?: number; canvas: HTMLCanvasElement;
   renderer: { setPixelRatio(n: number): void; getPixelRatio(): number; getContext(): WebGL2RenderingContext; info: { memory: { geometries: number; textures: number } } };
-  quiz: { ask: () => Promise<{ correct: boolean }> };
+  totalWaves: number; waveNum: number; selectedCard: string | null;
+  quiz: { ask: () => Promise<{ correct: boolean }>; next(): { level?: string; unit: number }; stats: { asked: number; correct: number } };
   setTheme(id: string): void; selectCard(id: string): void; startStage(cfg: Record<string, unknown>): void; quitToMenu(): void;
   _placePlant(id: string, r: number, c: number): void; _spawnZombie(id: string): void; _updateSpawning(dt: number): void;
   turn: { cur: number; to: number }; turnMax: number; _updateTurn(dt: number): void;
@@ -230,5 +231,143 @@ test('Language Defenders: la nitidez no baja nunca, ni aunque el equipo vaya len
   for (let i = 0; i < 12 && s.state === 'playing'; i++) s = await run(page, 60);
   expect(s.state).toBe('won');
   expect(await sharp(), 'al terminar').toMatchObject(full);
+  expect(errors, 'errores de JavaScript').toEqual([]);
+});
+
+test('Language Defenders: más oleadas y otras unidades con la partida empezada, sin perder nada', async ({ page }) => {
+  test.setTimeout(420_000);
+  const errors = await guard(page);
+  await enter(page);
+  await start(page, 2);
+  const press = (id: string) => page.evaluate((i) => (document.getElementById(i) as HTMLElement).click(), id);
+  await page.evaluate(() => { const g = window.__game; for (let r = 0; r < 5; r++) { g._placePlant('repeater', r, 1); g._placePlant('shooter', r, 2); g._placePlant('laserbean', r, 0); g._placePlant('nut', r, 5); } g.sunAmount = 777; g.quiz.stats.asked = 5; g.quiz.stats.correct = 4; });
+
+  // − y + caben en la pantalla y cambian el total; nunca se baja de la oleada que se juega
+  for (const id of ['wave-less', 'wave-more', 'btn-units-hud', 'btn-pause']) {
+    const box = (await page.locator('#' + id).boundingBox())!, view = page.viewportSize()!;
+    expect(box.x, id).toBeGreaterThanOrEqual(0); expect(box.x + box.width, id).toBeLessThanOrEqual(view.width); expect(box.y, id).toBeGreaterThanOrEqual(0);
+  }
+  expect(await page.evaluate(() => window.__game.totalWaves)).toBe(5);
+  for (let i = 0; i < 3; i++) await press('wave-less');
+  expect(await page.evaluate(() => window.__game.totalWaves)).toBe(2);
+  await page.evaluate(() => { window.__game.waveTimer = 0.1; });
+  await run(page, 2);
+  for (let i = 0; i < 4; i++) await press('wave-less');
+  expect(await page.evaluate(() => [window.__game.waveNum, window.__game.totalWaves])).toEqual([1, 1]);
+  await expect(page.locator('#wave-label')).toContainText('Wave 1/1');
+  await press('wave-more');
+  await expect(page.locator('#wave-label')).toContainText('Wave 1/2');
+
+  // las unidades: la partida espera, lo que se juega ya viene marcado, y se suma otro nivel
+  const kept = () => page.evaluate(() => { const g = window.__game; return { plants: g.plants.length, sun: g.sunAmount, asked: g.quiz.stats.asked, correct: g.quiz.stats.correct, wave: g.waveNum, total: g.totalWaves, killed: g.killed }; });
+  const before = await kept();
+  await press('btn-units-hud');
+  await expect(page.locator('#mix-modal')).toBeVisible();
+  await expect(page.locator('#mix-title')).toContainText('Change the units');
+  await expect(page.locator('.mix-unit.selected')).toHaveCount(1);
+  expect(await page.evaluate(() => window.__game.state)).toBe('paused');
+  await press('btn-mix-close');
+  expect(await page.evaluate(() => window.__game.state)).toBe('playing');
+  await press('btn-units-hud');
+  await page.evaluate(() => {
+    const click = (e: Element | null | undefined) => (e as HTMLElement).click();
+    click([...document.querySelectorAll('.mix-unit-head')].find((b) => b.querySelector('.mu-n')!.textContent === 'Unit 3'));   // fuera la de antes
+    click([...document.querySelectorAll('.mix-unit-head')].find((b) => b.querySelector('.mu-n')!.textContent === 'Unit 5'));
+    click(document.querySelector('.mix-lvl.lvl-A2'));
+    click([...document.querySelectorAll('.mix-mini')].find((b) => b.textContent === 'None'));
+    click([...document.querySelectorAll('.mix-unit-head')].find((b) => b.querySelector('.mu-n')!.textContent === 'Unit 2'));
+  });
+  await press('btn-mix-play');
+  await expect(page.locator('#mix-modal')).toBeHidden();
+  await expect(page.locator('#topic-banner')).toContainText('A1 + A2');
+  expect(await kept()).toEqual(before);
+  const from = await page.evaluate(() => [...new Set(Array.from({ length: 60 }, () => { const q = window.__game.quiz.next(); return `${q.level}-${q.unit}`; }))].sort());
+  expect(from).toEqual(['A1-5', 'A2-2']);
+
+  // se gana, se sigue con tres oleadas más y se vuelve a ganar, con lo mismo en el tablero
+  let s = await run(page, 60);
+  for (let i = 0; i < 12 && s.state === 'playing'; i++) s = await run(page, 60);
+  expect(s.state).toBe('won');
+  const won = await kept();
+  await expect(page.locator('#btn-keep')).toBeVisible();
+  await press('btn-keep');
+  await expect(page.locator('#end-modal')).toBeHidden();
+  expect(await kept()).toEqual({ ...won, sun: won.sun + 25, total: won.wave + 3 });
+  s = await run(page, 60);
+  for (let i = 0; i < 16 && s.state === 'playing'; i++) s = await run(page, 60);
+  expect(s.state).toBe('won');
+  expect(s.killed).toBeGreaterThan(won.killed);
+  expect((await kept()).wave).toBe(won.wave + 3);
+  await page.locator('#btn-end-menu').click();
+  // en el menú, "Build your own mix" sigue siendo el de siempre
+  await page.waitForFunction(() => !!document.querySelector('#screen-menu.visible'), null, { polling: 250 });
+  await page.evaluate(() => (document.getElementById('btn-mix') as HTMLElement).click());
+  await expect(page.locator('#mix-title')).toContainText('Build your own mix');
+  await expect(page.locator('#btn-mix-play')).toContainText('Continue');
+  expect(errors, 'errores de JavaScript').toEqual([]);
+});
+
+test('Language Defenders: dos dedos a la vez, y nunca el menú de clic derecho', async ({ page }) => {
+  test.setTimeout(300_000);
+  test.skip(test.info().project.name !== 'phone', 'hace falta una pantalla táctil');
+  const errors = await guard(page);
+  await enter(page);
+  await start(page);
+  await page.evaluate(() => {
+    const g = window.__game; g.waveTimer = 9999; g.sunAmount = 500; g.suns.length = 0;
+    const w = window as unknown as { __log: string[] }; w.__log = [];
+    for (const id of ['wave-less', 'wave-more', 'shovel']) document.getElementById(id)!.addEventListener('click', () => w.__log.push(id));
+    window.addEventListener('contextmenu', (e) => w.__log.push(e.defaultPrevented ? 'menu bloqueado' : 'MENU ABIERTO'));
+  });
+  const log = () => page.evaluate(() => { const w = window as unknown as { __log: string[] }; const l = w.__log; w.__log = []; return l; });
+  const cdp = await page.context().newCDPSession(page);
+  const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', points: { x: number; y: number; id: number }[]) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points });
+  const mid = async (id: string, n: number) => { const b = (await page.locator('#' + id).boundingBox())!; return { x: b.x + b.width / 2, y: b.y + b.height / 2, id: n }; };
+  const cell = (x: number, z: number, id: number) => page.evaluate(([a, b, n]) => { const g = window.__game, p = g.camera.position.clone().set(a!, 0, b!).project(g.camera), r = document.getElementById('game-canvas')!.getBoundingClientRect(); return { x: r.left + (p.x + 1) / 2 * r.width, y: r.top + (1 - p.y) / 2 * r.height, id: n! }; }, [x, z, id]);
+
+  // dos botones a la vez: cada uno, una sola vez
+  const a = await mid('wave-more', 1), b = await mid('wave-less', 2);
+  await touch('touchStart', [a, b]);
+  await touch('touchEnd', []);
+  await page.waitForTimeout(400);
+  expect((await log()).filter((l) => l !== 'menu bloqueado').sort()).toEqual(['wave-less', 'wave-more']);
+  // un dedo solo sigue siendo un clic normal, uno solo
+  await touch('touchStart', [a]); await touch('touchEnd', []);
+  await page.waitForTimeout(400);
+  expect(await log()).toEqual(['wave-more']);
+  // un dedo quieto en el tablero mientras otro toca un botón
+  const rest = await cell(0, 0, 1);
+  await touch('touchStart', [rest]);
+  await touch('touchStart', [rest, b]);
+  await touch('touchEnd', [rest]);
+  await page.waitForTimeout(900);
+  await touch('touchEnd', []);
+  await page.waitForTimeout(300);
+  const held = await log();
+  expect(held.filter((l) => l === 'wave-less')).toHaveLength(1);
+  expect(held).not.toContain('MENU ABIERTO');
+  // uno gira la arena y el otro, a la vez, siembra con un toque
+  await page.evaluate(() => { const g = window.__game; g.quiz.ask = async () => ({ correct: true }); g.selectCard('shooter'); });
+  const l0 = await cell(-3, 2, 1);
+  await touch('touchStart', [l0]);
+  for (let i = 1; i <= 8; i++) await touch('touchMove', [{ ...l0, x: l0.x + i * 14 }]);
+  expect(await page.evaluate(() => window.__game.turn.to)).not.toBe(0);
+  const turned = { ...l0, x: l0.x + 112 }, spot = await cell(1, -1, 2);
+  await touch('touchStart', [turned, spot]);
+  await touch('touchEnd', [turned]);
+  await expect.poll(() => page.evaluate(() => window.__game.plants.length)).toBe(1);
+  await touch('touchEnd', []);
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => window.__game.plants.length)).toBe(1);
+  // el clic derecho pedido por el sistema no abre nada ni siembra
+  const blocked = await page.evaluate(() => {
+    const g = window.__game, c = document.getElementById('game-canvas')!; g.selectCard('shooter');
+    const at = { bubbles: true, cancelable: true, clientX: innerWidth / 2, clientY: innerHeight / 2, button: 2, pointerId: 9, pointerType: 'mouse' };
+    c.dispatchEvent(new PointerEvent('pointerdown', at)); c.dispatchEvent(new PointerEvent('pointerup', at));
+    return !c.dispatchEvent(new PointerEvent('contextmenu', at));
+  });
+  expect(blocked).toBe(true);
+  expect(await page.evaluate(() => window.__game.plants.length)).toBe(1);
+  expect(await log()).not.toContain('MENU ABIERTO');
   expect(errors, 'errores de JavaScript').toEqual([]);
 });

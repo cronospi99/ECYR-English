@@ -2,7 +2,7 @@
 // Language Defenders — bootstrap, menus & HUD (Teacher Esteban Yepes)
 import { TOPICS } from './data/topics';
 import { Quiz, tipsES, setTipsES, MODES, MODE_INFO, questionMode, setQuestionMode } from './quiz';
-import { Game, PLANTS, THEMES, PLANT_DESC, ZOMBIE_INFO, availablePlants, ROWS, COLS,
+import { Game, PLANTS, THEMES, PLANT_DESC, ZOMBIE_INFO, BOSSES, availablePlants, ROWS, COLS,
          DIFFICULTIES, DEFAULT_DIFFICULTY, plantStats, zombieStats, EVOLVE,
          MAX_PLANT_LEVEL } from './game';
 import { preloadSprites, spriteURL } from './sprites';
@@ -75,7 +75,7 @@ const hooks = {
   onWave(spawned, total, label) {
     const w = `${Math.round((spawned / Math.max(total, 1)) * 100)}%`, bar = $('wave-bar'), txt = $('wave-label');
     if (hudSeen.bar !== bar || hudSeen.w !== w) { bar.style.width = w; hudSeen.bar = bar; hudSeen.w = w; }
-    if (hudSeen.txt !== txt || hudSeen.label !== label) { txt.textContent = label; hudSeen.txt = txt; hudSeen.label = label; }
+    if (hudSeen.txt !== txt || hudSeen.label !== label) { txt.textContent = label; hudSeen.txt = txt; hudSeen.label = label; syncWaveSteps(); }
   },
   onCards() { renderCards(); },
   onAmmo(n) { $('ammo-count').textContent = n; },
@@ -90,15 +90,19 @@ const hooks = {
     streakTimer = setTimeout(() => el.classList.add('hidden'), 2100);
   },
   onEnd(won, stats) {
-    store.addGlobal(stats.asked, stats.correct);
+    // si se siguió jugando tras ganar, lo ya anotado no se cuenta otra vez
+    const asked = stats.asked - counted.asked, correct = stats.correct - counted.correct;
+    counted = { asked: stats.asked, correct: stats.correct };
+    store.addGlobal(asked, correct);
     const isClassic = current.mode === 'classic';
     // Las estrellas son de UNA unidad concreta: una partida a medida (mezcla de
     // niveles o de varias unidades) no corresponde a ninguna, así que no puntúa.
-    const scores = isClassic && !current.mixEntries && !(current.multiUnits && current.multiUnits.length > 1);
+    // Si se sumaron unidades en plena partida y la de la etapa siguió dentro, sí puntúa.
+    const scores = isClassic && (current.mixEntries ? !!current.keepsUnit : !(current.multiUnits && current.multiUnits.length > 1));
     if (won && scores) store.setStars(current.level, current.stages[current.stageIdx].unit, stats.stars);
     // ECYR: the platform records the battle (stars only when a single unit was played).
     bridge.end({
-      won, asked: stats.asked, correct: stats.correct,
+      won, asked, correct,
       stars: won && scores ? stats.stars : undefined,
       level: current.level,
       unit: scores ? current.stages[current.stageIdx].unit : undefined,
@@ -112,9 +116,11 @@ const hooks = {
       (won && scores && stats.accuracy < 90 ? '<br><small>Reach 90% accuracy for 3 stars ⭐</small>' : '');
     // "Next stage" sólo tiene sentido cuando se jugaba una unidad concreta
     $('btn-next').style.display = won && scores && current.stageIdx < current.stages.length - 1 ? '' : 'none';
+    $('btn-keep').classList.toggle('hidden', !(won && game.hasWaves));
     $('end-modal').classList.remove('hidden');
   },
 };
+let counted = { asked: 0, correct: 0 };   // lo que ya se anotó de la partida en curso
 
 /* ================= Cards ================= */
 function renderCards() {
@@ -301,7 +307,7 @@ function openStages(level) {
     // entrar por una etapa concreta cancela cualquier selección múltiple previa
     el.addEventListener('click', () => {
       SFX.click();
-      current.multiUnits = null; current.mixEntries = null;   // vuelve a una unidad concreta
+      current.multiUnits = null; current.mixEntries = null; current.keepsUnit = false;   // vuelve a una unidad concreta
       openPlantSelect(i);
     });
     grid.appendChild(el);
@@ -356,6 +362,7 @@ const mixTotal = () => mixLevels().reduce((a, l) => a + mixKeys(l).size, 0);
 
 function openMixPicker() {
   if (!Object.keys(mixSel).length) { mixSel = {}; mixOpen = null; }
+  mixTexts(false);
   renderMix();
   $('mix-modal').classList.remove('hidden');
 }
@@ -467,6 +474,68 @@ function renderMix() {
   $('btn-mix-play').disabled = topics === 0;
 }
 
+const mixAsEntries = () => mixLevels().filter(l => mixKeys(l).size)
+  .map(l => ({ level: l, topicKeys: [...mixKeys(l)], units: mixUnits(l) }));
+
+/* ---------- Cambiar las unidades con la partida empezada ---------- */
+// El mismo panel de la mezcla, abierto sobre la batalla en pausa. Empieza con lo que se está
+// jugando ya marcado; al aceptar, las preguntas siguientes salen sólo de lo marcado.
+let mixLive = null;    // { menu, before } mientras el panel está abierto en plena partida
+const MIX_TEXT = {};
+function mixTexts(live) {
+  const set = (id, html) => { if (!(id in MIX_TEXT)) MIX_TEXT[id] = $(id).innerHTML; $(id).innerHTML = live ? html : MIX_TEXT[id]; };
+  set('mix-title', '🎯 Change the units');
+  set('mix-desc', 'The battle waits while you choose. Add or remove levels, units and topics: the next questions come only from what you leave ticked.');
+  set('btn-mix-play', '✓ Use these units');
+}
+function playingMix() {
+  const keys = (level, ok = () => true) => new Set(levelTopics(level).filter(t => ok(t.unit)).map(keyOf));
+  if (current.mixEntries) return Object.fromEntries(current.mixEntries.map(e => [e.level, new Set(e.topicKeys)]));
+  if (current.mode !== 'classic' || game.endless) return { [current.level]: keys(current.level) };
+  const st = current.stages[current.stageIdx], some = current.multiUnits;
+  if (some) return { [current.level]: keys(current.level, u => some.includes(u)) };
+  const chosen = questionMode() === 'vocab' ? [] : topicSel.chosen.filter(k => parseInt(k, 10) === st.unit);
+  return { [current.level]: chosen.length ? new Set(chosen) : keys(current.level, u => u === st.unit) };
+}
+function openLiveUnits() {
+  if (!game || game.state !== 'playing' || classClient) return;
+  game.pause();
+  mixLive = { menu: { sel: mixSel, open: mixOpen } };
+  mixSel = playingMix(); mixOpen = mixLevels()[0] || null;
+  mixLive.before = JSON.stringify(mixAsEntries());
+  mixTexts(true);
+  renderMix();
+  $('mix-modal').classList.remove('hidden');
+}
+function closeLiveUnits() {
+  if (!mixLive) return;
+  ({ sel: mixSel, open: mixOpen } = mixLive.menu);     // la mezcla que se armó en el menú sigue ahí
+  mixLive = null;
+  $('mix-modal').classList.add('hidden');
+  game.resume();
+}
+function applyLiveUnits() {
+  const entries = mixAsEntries();
+  if (!entries.length) return;
+  if (JSON.stringify(entries) !== mixLive.before) {
+    const unit = current.stages[current.stageIdx]?.unit;
+    const single = current.mode === 'classic' && !game.endless && (current.mixEntries ? !!current.keepsUnit : !(current.multiUnits && current.multiUnits.length > 1));
+    current.keepsUnit = single && entries.some(e => e.level === current.level && e.units.includes(unit));
+    current.mixEntries = entries; current.multiUnits = null;
+    useUnits(entries);
+    if (classHost && !classTurnsActive) classHost.units(entries);
+  }
+  closeLiveUnits();
+}
+function useUnits(entries) {
+  quiz.swapMix(entries);
+  $('topic-banner').textContent = unitsBanner(entries);
+  hooks.onStreak('🎯 New units from the next question on!');
+}
+const unitsBanner = (entries) => entries.length === 1
+  ? `${entries[0].level} · ${entries[0].units.length === 1 ? 'Unit' : 'Units'} ${entries[0].units.join(', ')}`
+  : `🧩 Mix · ${entries.map(e => e.level).join(' + ')} · ${entries.reduce((a, e) => a + e.topicKeys.length, 0)} topics`;
+
 // Arranca la partida a medida: el nivel más alto manda para el arsenal de plantas.
 function playMix() {
   // sólo entran los niveles que realmente aportan temas
@@ -480,7 +549,7 @@ function playMix() {
   current = {
     level: top, levelIdx: levelIdxOf(top), stages, stageIdx, mode: 'classic',
     multiUnits: null,
-    mixEntries: levels.map(l => ({ level: l, topicKeys: [...mixKeys(l)], units: mixUnits(l) })),
+    mixEntries: mixAsEntries(),
   };
   openPlantSelect(stageIdx);
 }
@@ -531,7 +600,7 @@ function playPickedUnits() {
   // las plantas disponibles se calculan con la unidad más alta elegida
   const top = current.stages.findIndex(s => s.unit === picked[picked.length - 1]);
   current.multiUnits = picked;
-  current.mixEntries = null;   // una cosa o la otra, no ambas
+  current.mixEntries = null; current.keepsUnit = false;   // una cosa o la otra, no ambas
   openPlantSelect(Math.max(0, top));
 }
 
@@ -962,7 +1031,7 @@ function startStage(stageIdx, mode = 'classic', opts = {}) {
   // El modo (gramática / vocabulario / mixto) vale para ambos, y si se eligieron
   // varias unidades a mano, la partida sale exactamente de esas.
   const multi = isClassic ? current.multiUnits : null;
-  const mixEntries = isClassic ? current.mixEntries : null;
+  const mixEntries = current.mixEntries || null;   // (en un minijuego sólo hay mezcla si se cambió en plena partida)
   if (mixEntries) quiz.setMix(mixEntries, opts.qmode || questionMode());
   else quiz.setStage(current.level, isClassic ? st.unit : 999,
     isClassic && !multi ? topicSel.chosen : null,
@@ -977,7 +1046,7 @@ function startStage(stageIdx, mode = 'classic', opts = {}) {
     quiz.setRemote(null);
   }
   const dif = DIFFICULTIES[opts.difficulty || difficulty()];
-  $('topic-banner').textContent = !isClassic
+  $('topic-banner').textContent = !isClassic && !mixEntries
     ? `${current.level} · ${mode === 'blitz' ? 'Book Blitz' : 'Boss Exam'} — full level review`
     : mixEntries
       ? `🧩 Mix · ${mixEntries.map(e => e.level).join(' + ')} · ${mixEntries.reduce((a, e) => a + e.topicKeys.length, 0)} topics`
@@ -991,6 +1060,7 @@ function startStage(stageIdx, mode = 'classic', opts = {}) {
   show(null);
   $('hud').classList.remove('hidden');
   $('end-modal').classList.add('hidden');
+  counted = { asked: 0, correct: 0 };
   $('sun-panel').classList.toggle('hidden', !isClassic);
   $('shovel').style.display = isClassic ? '' : 'none';
   $('btn-improve').style.display = isClassic ? '' : 'none';
@@ -1001,19 +1071,44 @@ function startStage(stageIdx, mode = 'classic', opts = {}) {
     unit: st.unit,
     stageIdx,
     mode,
+    boss: bossChoice(),
     endless: !!opts.endless,   // Class Mode: oleadas infinitas hasta el tiempo o el docente
     loadout: mode === 'classic' ? current.loadout : null, // plantas elegidas por el jugador
     difficulty: opts.difficulty || difficulty(),          // Easy / Medium / Hard / Extreme
     waves: opts.waves || waveChoice(),                    // cuántas oleadas dura la batalla
   });
+  syncWaveSteps();
+  $('btn-units-hud').classList.toggle('hidden', !!classClient);   // en la batalla de clase las unidades las pone el docente
   // ECYR: a battle begins. Teacher-led sessions (Class Mode host, endless) are not graded.
-  bridge.start({
+  bridge.start(current.report = {
     level: current.level,
     unit: isClassic && !mixEntries && !(multi && multi.length > 1) ? st.unit : undefined,
     mode: classHost || classTurnsActive || opts.endless || (isClassic && students.length) ? 'class' : 'solo',
     meta: { gameMode: mode, difficulty: opts.difficulty || difficulty(), waves: opts.waves || waveChoice() },
   });
   renderCards();
+}
+
+/* ---------- Oleadas en plena partida ---------- */
+function syncWaveSteps() {
+  const on = game.hasWaves;
+  for (const id of ['wave-less', 'wave-more']) $(id).classList.toggle('hidden', !on);
+  if (!on) return;
+  $('wave-less').disabled = game.totalWaves <= game.waveFloor;
+  $('wave-more').disabled = game.totalWaves >= game.waveCeil;
+}
+function stepWaves(by) {
+  if (!game?.hasWaves || (game.state !== 'playing' && game.state !== 'paused')) return;
+  const was = game.totalWaves, n = game.setWaves(was + by);
+  if (n !== was) hooks.onStreak(`🌊 ${n} ${n === 1 ? 'wave' : 'waves'} in this battle`);
+  syncWaveSteps();
+}
+// Tras la victoria: la misma partida sigue, con lo sembrado, las ideas y los aciertos.
+function keepPlaying() {
+  if (!game.keepPlaying(3)) return;
+  $('end-modal').classList.add('hidden');
+  bridge.start({ ...current.report, meta: { ...current.report.meta, waves: 3, continued: true } });   // lo que sigue se anota aparte
+  syncWaveSteps();
 }
 
 function quitToMenu() {
@@ -1132,6 +1227,7 @@ function showClassResults(rows, isHost) {
   }).join('');
   $('btn-next').style.display = 'none';
   $('btn-retry').style.display = 'none';
+  $('btn-keep').classList.add('hidden');
   $('end-modal').classList.remove('hidden');
 }
 
@@ -1390,6 +1486,11 @@ function doJoin(code) {
     onStart: (cfg) => cfg?.play === 'turns'
       ? showStudentScreen()
       : startClassBattle(cfg.level || 'A1', cfg.minutes || 0),
+    // el docente cambió las unidades: la partida sigue, sólo cambian las preguntas siguientes
+    onUnits: (entries) => {
+      const list = (Array.isArray(entries) ? entries : []).filter(e => e && LEVELS.includes(e.level) && Array.isArray(e.topicKeys) && Array.isArray(e.units));
+      if (list.length && game && game.endless && game.state !== 'idle') useUnits(list);
+    },
     onAsk: studentAsk,
     onWait: (msg) => studentWaiting(`${msg.who} is answering…`, 'Get ready — your turn is coming.'),
     onResult: studentResult,
@@ -1433,12 +1534,30 @@ function stopClass() {
 }
 
 /* ================= Minigames ================= */
+// Boss Exam: se elige contra qué jefe. El Duro es el de siempre; la elección se recuerda.
+const bossChoice = () => { const b = localStorage.getItem('ld:boss'); return BOSSES[b] ? b : 'boss'; };
+const BOSS_DESC = { addict: 'A duel of answers against Do Not Disturb. Each right answer is a direct hit from all five teachers; each wrong one lets the scrolling go on. Get those eyes off the phone before it reaches the school!' };
+let bossText = '';
+function renderBosses() {
+  const row = $('mini-boss-row'), cur = bossChoice();
+  row.innerHTML = '';
+  for (const id of Object.keys(BOSSES)) {
+    const info = ZOMBIE_INFO[id], b = document.createElement('button');
+    b.className = 'diff-btn' + (id === cur ? ' selected' : '');
+    b.innerHTML = `<img src="${spriteURL(info.sprite)}" alt=""><span class="db-name">${info.name}</span>`;
+    b.addEventListener('click', () => { SFX.click(); localStorage.setItem('ld:boss', id); renderBosses(); });
+    row.appendChild(b);
+  }
+  $('mini-desc').textContent = BOSS_DESC[cur] || bossText;
+}
 function openMini(mode) {
   pendingMini = mode;
   $('mini-title').textContent = mode === 'blitz' ? '📚 Book Blitz' : '🔊 Boss Exam';
   $('mini-desc').textContent = mode === 'vase'
     ? 'No defenders this time: every right answer launches a flying book down the most crowded lane. Three in a row sweeps ALL five lanes — a wrong answer makes the crowd speed up.'
     : 'A duel of answers against El Duro. Each right answer is a direct hit from all five teachers; each wrong one lets him push forward. Stop him before he reaches the school!';
+  $('mini-boss-row').classList.toggle('hidden', mode !== 'boss');
+  if (mode === 'boss') { bossText = $('mini-desc').textContent; renderBosses(); }
   const wrap = $('mini-levels');
   wrap.innerHTML = '';
   for (const lvl of LEVELS) {
@@ -1542,8 +1661,13 @@ function bindUI() {
   $('btn-stages-back').addEventListener('click', () => { SFX.click(); show('screen-menu'); });
   // mezcla de niveles / unidades / temas
   $('btn-mix').addEventListener('click', () => { SFX.click(); openMixPicker(); });
-  $('btn-mix-close').addEventListener('click', () => { SFX.click(); $('mix-modal').classList.add('hidden'); });
-  $('btn-mix-play').addEventListener('click', () => { SFX.click(); playMix(); });
+  $('btn-mix-close').addEventListener('click', () => { SFX.click(); if (mixLive) closeLiveUnits(); else $('mix-modal').classList.add('hidden'); });
+  $('btn-mix-play').addEventListener('click', () => { SFX.click(); if (mixLive) applyLiveUnits(); else playMix(); });
+  // con la partida empezada: unidades de las preguntas y número de oleadas
+  $('btn-units-hud').addEventListener('click', () => { SFX.click(); openLiveUnits(); });
+  $('wave-less').addEventListener('click', () => { SFX.click(); stepWaves(-1); });
+  $('wave-more').addEventListener('click', () => { SFX.click(); stepWaves(1); });
+  $('btn-keep').addEventListener('click', () => { SFX.click(); keepPlaying(); });
   // selección múltiple de unidades
   $('btn-pick-units').addEventListener('click', () => { SFX.click(); openUnitPicker(); });
   $('btn-units-close').addEventListener('click', () => { SFX.click(); $('units-modal').classList.add('hidden'); });
@@ -1722,7 +1846,7 @@ function bindUI() {
   });
 
   $('btn-retry').addEventListener('click', () => { SFX.click(); startStage(current.stageIdx, current.mode); });
-  $('btn-next').addEventListener('click', () => { SFX.click(); $('end-modal').classList.add('hidden'); openPlantSelect(current.stageIdx + 1); });
+  $('btn-next').addEventListener('click', () => { SFX.click(); current.mixEntries = null; current.multiUnits = null; current.keepsUnit = false; $('end-modal').classList.add('hidden'); openPlantSelect(current.stageIdx + 1); });
   $('btn-end-menu').addEventListener('click', () => { SFX.click(); quitToMenu(); });
 }
 
