@@ -8,6 +8,31 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — LANGUAGE DEFENDERS: MÁS OLEADAS, OTRAS UNIDADES Y VARIOS DEDOS
+======================================================================
+
+Sin pasos en Supabase. No se cambió ningún texto, pregunta ni audio que ya
+existiera.
+
+  • Más oleadas con la partida empezada: botones − y + junto al letrero
+    "Wave", hasta 30. Se quitan solo las que no han salido.
+  • Al terminar, el botón "Keep playing: +3 waves" sigue la misma partida
+    con los mismos defensores, puntos y racha.
+  • Cambiar las unidades sin salir: botón de la diana arriba a la derecha.
+    La batalla espera mientras se marcan o desmarcan niveles, unidades y
+    temas de la app, y la siguiente pregunta ya sale de ahí. En la batalla
+    de clase el cambio llega también a los celulares de los estudiantes.
+  • Las oleadas y las unidades se cambian en la batalla clásica, sola o con
+    la clase. La carrera, Book Blitz y Boss Exam siguen como estaban.
+  • Pantalla táctil: varios dedos a la vez, cada uno con su propio toque, y
+    dos dedos ya no abren el menú del clic derecho.
+  • En celular horizontal los botones de arriba caben en una sola fila y el
+    panel de unidades se puede desplazar entero.
+  • Pruebas nuevas: oleadas y unidades en plena partida, y dos dedos a la
+    vez.
+
+
+======================================================================
 DICIEMBRE 2026 — LANGUAGE DEFENDERS NÍTIDO DE PRINCIPIO A FIN
 ======================================================================
 
