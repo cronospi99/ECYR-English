@@ -165,11 +165,37 @@ const LIGHT = new THREE.Vector3(-0.55, 0.5, 0.67).normalize();
 const LAND = new THREE.Color('#25406e'), OTHER = new THREE.Color('#1a2944');
 const MARK_LINEAR = Object.fromEntries(Object.entries(MARK_COLOR).map(([k, v]) => [k, new THREE.Color(v)])) as Record<Mark, THREE.Color>;
 
+/** Relief for the land and the sea floor: a few octaves of ridged noise fixed to the planet, drawn once into a small cube
+ *  map, so while the globe turns it costs one or two texture reads. Phones and weak PCs go without it. */
+const RELIEF_VS = 'varying vec3 vP; void main() { vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
+const RELIEF_FS = /* glsl */ `
+varying vec3 vP;
+float hash3(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yzx + 33.33); return fract((p.x + p.y) * p.z); }
+float vnoise(vec3 p) {
+  vec3 i = floor(p), f = fract(p); f = f * f * f * (f * (f * 6. - 15.) + 10.); i += 200.;
+  return mix(mix(mix(hash3(i), hash3(i + vec3(1,0,0)), f.x), mix(hash3(i + vec3(0,1,0)), hash3(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(hash3(i + vec3(0,0,1)), hash3(i + vec3(1,0,1)), f.x), mix(hash3(i + vec3(0,1,1)), hash3(i + vec3(1,1,1)), f.x), f.y), f.z);
+}
+void main() {
+  vec3 p = normalize(vP); float h = 0., a = .55, k = 7.;
+  for (int o = 0; o < 4; o++) { h += a * (1. - abs(2. * vnoise(p * k + float(o) * 11.3) - 1.)); a *= .5; k *= 2.17; }
+  gl_FragColor = vec4(h, 0., 0., 1.);
+}`;
+function bakeRelief(renderer: THREE.WebGLRenderer): THREE.WebGLCubeRenderTarget {
+  const rt = new THREE.WebGLCubeRenderTarget(640, { type: THREE.HalfFloatType, format: THREE.RedFormat, colorSpace: THREE.NoColorSpace, depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter });
+  const geo = new THREE.BoxGeometry(2, 2, 2), mat = new THREE.ShaderMaterial({ vertexShader: RELIEF_VS, fragmentShader: RELIEF_FS, side: THREE.BackSide, depthTest: false, depthWrite: false });
+  const scene = new THREE.Scene(); scene.add(new THREE.Mesh(geo, mat));
+  new THREE.CubeCamera(0.1, 10, rt).update(renderer, scene);
+  geo.dispose(); mat.dispose();
+  return rt;
+}
 const LAND_VS = /* glsl */ `
 attribute vec4 tint;
-varying vec4 vT; varying vec3 vN; varying vec3 vV;
+varying vec4 vT; varying vec3 vN; varying vec3 vV; varying vec3 vP; varying vec3 vL;
+uniform vec3 uLight;
 void main() {
-  vT = tint;
+  vT = tint; vP = position;
+  vL = normalize(uLight * mat3(modelViewMatrix)); // the light as the planet sees it, for the slopes
   vec4 mv = modelViewMatrix * vec4(position, 1.0);
   vN = normalize(normalMatrix * position);
   vV = normalize(-mv.xyz);
@@ -177,21 +203,30 @@ void main() {
 }`;
 const LAND_FS = /* glsl */ `
 uniform vec3 uLight;
-varying vec4 vT; varying vec3 vN; varying vec3 vV;
+varying vec4 vT; varying vec3 vN; varying vec3 vV; varying vec3 vP; varying vec3 vL;
+#ifdef RELIEF
+uniform samplerCube uRelief;
+#endif
 void main() {
   vec3 n = normalize(vN), v = normalize(vV);
   float nl = max(dot(n, uLight), 0.0);
   // countries in play keep their state colour almost flat (legible); the rest get studio shading
   float shade = mix(0.5 + 0.62 * nl, 0.86 + 0.2 * nl, vT.a);
   float fr = pow(1.0 - max(dot(n, v), 0.0), 3.0);
-  vec3 c = vT.rgb * shade + vec3(0.10, 0.22, 0.55) * fr * (0.55 - 0.4 * vT.a);
+  float hill = 1.0;
+#ifdef RELIEF
+  // mountains: how much the ground rises toward the light, and valleys a little deeper in tone
+  float h0 = textureCube(uRelief, vP).r, h1 = textureCube(uRelief, vP + vL * 0.006).r;
+  hill = clamp(1.0 + (h0 - h1) * 8.0 * mix(1.0, 0.3, vT.a), 0.55, 1.7) * mix(0.72 + 0.66 * h0, 1.0, vT.a * 0.8);
+#endif
+  vec3 c = vT.rgb * shade * hill + vec3(0.10, 0.22, 0.55) * fr * (0.55 - 0.4 * vT.a);
   gl_FragColor = vec4(c, 1.0);
   #include <colorspace_fragment>
 }`;
 const SEA_VS = /* glsl */ `
-varying vec2 vUv; varying vec3 vN; varying vec3 vV;
+varying vec2 vUv; varying vec3 vN; varying vec3 vV; varying vec3 vP;
 void main() {
-  vUv = uv;
+  vUv = uv; vP = position;
   vec4 mv = modelViewMatrix * vec4(position, 1.0);
   vN = normalize(normalMatrix * normal);
   vV = normalize(-mv.xyz);
@@ -199,11 +234,17 @@ void main() {
 }`;
 const SEA_FS = /* glsl */ `
 uniform sampler2D map; uniform vec3 uLight;
-varying vec2 vUv; varying vec3 vN; varying vec3 vV;
+varying vec2 vUv; varying vec3 vN; varying vec3 vV; varying vec3 vP;
+#ifdef RELIEF
+uniform samplerCube uRelief;
+#endif
 void main() {
   vec3 n = normalize(vN), v = normalize(vV);
   vec3 base = texture2D(map, vUv).rgb;
   float nl = max(dot(n, uLight), 0.0);
+#ifdef RELIEF
+  base *= 0.72 + 0.5 * textureCube(uRelief, vP.zxy, 2.0).r; // the sea floor: ridges and basins, barely there
+#endif
   // broad, faint sheen toward the light (a tight glint reads as a smudge on a map) and a thin blue limb
   float spec = pow(max(dot(n, normalize(uLight + v)), 0.0), 14.0);
   float fr = pow(1.0 - max(dot(n, v), 0.0), 3.0);
@@ -248,17 +289,25 @@ function paintOcean(canvas: HTMLCanvasElement, coasts: Float32Array) {
     const lat = 90 - (Math.acos(Math.max(-1, Math.min(1, y))) * 180) / Math.PI;
     return [((lng + 180) / 360) * W, ((90 - lat) / 180) * H];
   };
-  ctx.beginPath();
+  const path = new Path2D();
   for (let i = 0; i < coasts.length; i += 6) {
     const [ax, ay] = px(i), [bx, by] = px(i + 3);
     if (Math.abs(ax - bx) > W / 2) continue; // crosses the antimeridian
-    ctx.moveTo(ax, ay); ctx.lineTo(bx, by);
+    path.moveTo(ax, ay); path.lineTo(bx, by);
   }
-  ctx.lineJoin = ctx.lineCap = 'round';
+  // what is wide and soft goes on a small canvas and is stretched (a wide brush over every coast at full size freezes slow PCs)
+  const small = document.createElement('canvas'); small.width = W / 4; small.height = H / 4;
+  const c4 = small.getContext('2d')!;
+  ctx.lineJoin = ctx.lineCap = c4.lineJoin = c4.lineCap = 'round';
+  // the land casts a soft shadow on the water (away from the light), so it reads as a raised piece and not as a print
+  c4.setTransform(0.25, 0, 0, 0.25, 1.3 * k, 1.3 * k);
+  for (const [w, a] of [[16, 0.14], [7, 0.26]] as const) { c4.strokeStyle = `rgba(1,4,12,${a})`; c4.lineWidth = w * k; c4.stroke(path); }
   // shallow water around the coasts: wide, faint strokes, then narrower and brighter
-  for (const [w, a] of [[36, 0.06], [18, 0.08], [8, 0.11], [3, 0.15]] as const) {
-    ctx.strokeStyle = `rgba(52,112,196,${a})`; ctx.lineWidth = w * k; ctx.stroke();
-  }
+  c4.setTransform(0.25, 0, 0, 0.25, 0, 0);
+  const shallow = (g: CanvasRenderingContext2D, w: number, a: number) => { g.strokeStyle = `rgba(52,112,196,${a})`; g.lineWidth = w * k; g.stroke(path); };
+  shallow(c4, 36, 0.06); shallow(c4, 18, 0.08);
+  ctx.imageSmoothingQuality = 'high'; ctx.drawImage(small, 0, 0, W, H);
+  shallow(ctx, 8, 0.11); shallow(ctx, 3, 0.15);
 }
 
 export interface GlobeOptions { lite: boolean; reduced: boolean }
@@ -277,6 +326,8 @@ export class Globe {
   private earth = new THREE.Group();
   private sea: THREE.CanvasTexture;
   private glowTex: THREE.CanvasTexture;
+  private relief: THREE.WebGLCubeRenderTarget | null = null;
+  private uRelief: { value: THREE.CubeTexture | null } = { value: null };
   private landMat: THREE.ShaderMaterial;
   private borderMat: LineMaterial;
   private coastMat: LineMaterial | THREE.LineBasicMaterial;
@@ -320,14 +371,17 @@ export class Globe {
     this.camera.position.set(0, 0, 3);
     this.scene.add(this.earth);
 
+    if (!opts.lite) this.relief = bakeRelief(this.renderer);
+    const defines: Record<string, string> = this.relief ? { RELIEF: '1' } : {}, uRelief = this.uRelief;
+    uRelief.value = this.relief?.texture ?? null;
     // ocean
     const sc = document.createElement('canvas');
     sc.width = opts.lite ? 1024 : 2048; sc.height = sc.width / 2;
     this.sea = new THREE.CanvasTexture(sc);
     this.sea.colorSpace = THREE.SRGBColorSpace;
-    this.sea.anisotropy = Math.min(4, this.renderer.capabilities.getMaxAnisotropy());
+    this.sea.anisotropy = Math.min(opts.lite ? 4 : 8, this.renderer.capabilities.getMaxAnisotropy());
     const seaGeo = new THREE.SphereGeometry(1, opts.lite ? 96 : 144, opts.lite ? 64 : 96);
-    const seaMat = new THREE.ShaderMaterial({ vertexShader: SEA_VS, fragmentShader: SEA_FS, uniforms: { map: { value: this.sea }, uLight: { value: LIGHT } } });
+    const seaMat = new THREE.ShaderMaterial({ defines, vertexShader: SEA_VS, fragmentShader: SEA_FS, uniforms: { map: { value: this.sea }, uLight: { value: LIGHT }, uRelief } });
     this.earth.add(new THREE.Mesh(seaGeo, seaMat));
 
     // graticule, under the land
@@ -342,7 +396,7 @@ export class Globe {
     this.earth.add(gridLines);
 
     // land + lines (materials shared by the low- and high-detail maps)
-    this.landMat = new THREE.ShaderMaterial({ vertexShader: LAND_VS, fragmentShader: LAND_FS, uniforms: { uLight: { value: LIGHT } } });
+    this.landMat = new THREE.ShaderMaterial({ defines, vertexShader: LAND_VS, fragmentShader: LAND_FS, uniforms: { uLight: { value: LIGHT }, uRelief } });
     this.borderMat = new LineMaterial({ color: 0x7c9fe0, linewidth: 1.15 });
     this.coastMat = opts.lite ? new THREE.LineBasicMaterial({ color: 0x86aef0 }) : new LineMaterial({ color: 0x86aef0, linewidth: 1.05 });
     this.outlineMat = new LineMaterial({ color: 0xeef3ff, linewidth: 2 });
@@ -368,7 +422,7 @@ export class Globe {
     const starGeo = new THREE.BufferGeometry();
     starGeo.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
     starGeo.setAttribute('color', new THREE.Float32BufferAttribute(scol, 3));
-    const starMat = new THREE.PointsMaterial({ size: 0.12, sizeAttenuation: true, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false });
+    const starMat = new THREE.PointsMaterial({ size: 0.19, sizeAttenuation: true, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false });
     this.scene.add(new THREE.Points(starGeo, starMat));
 
     // marker glow
@@ -380,7 +434,9 @@ export class Globe {
     grd.addColorStop(0.6, 'rgba(255,255,255,0.25)'); grd.addColorStop(1, 'rgba(255,255,255,0)');
     gx.fillStyle = grd; gx.fillRect(0, 0, 128, 128);
     this.glowTex = new THREE.CanvasTexture(gc);
+    starMat.map = this.glowTex; // round, soft stars
 
+    if (this.relief) this.disposables.push(this.relief);
     this.disposables.push(this.sea, seaGeo, seaMat, gridGeo, gridMat, this.landMat, ...this.lineMats, ...(this.coastMat instanceof LineMaterial ? [] : [this.coastMat]), haloGeo, haloMat, starGeo, starMat, this.glowTex);
     this.applyView();
 
@@ -694,9 +750,9 @@ export class Globe {
     on('pointerup', up);
     on('pointercancel', up);
     on('wheel', (e) => { e.preventDefault(); this.zoomTarget = null; this.zoom(e.deltaY * 0.0015); }, { passive: false });
-    // context loss (GPU reset, tab in background on iOS): three restores the resources, we only redraw
+    // context loss (GPU reset, tab in background on iOS): three restores the resources (not what was drawn into the relief map), we only redraw
     const lost = () => { cancelAnimationFrame(this.raf); this.raf = 0; };
-    const restored = () => { this.paintLand(); this.kick(); };
+    const restored = () => { if (this.relief) { this.relief = bakeRelief(this.renderer); this.uRelief.value = this.relief.texture; this.disposables.push(this.relief); } this.paintLand(); this.kick(); };
     el.addEventListener('webglcontextlost', lost);
     el.addEventListener('webglcontextrestored', restored);
     this.off.push(() => { el.removeEventListener('webglcontextlost', lost); el.removeEventListener('webglcontextrestored', restored); });
