@@ -8,7 +8,7 @@
  * Cámara: arrastrar para mover, pellizcar o rueda para acercar, tocar para elegir a alguien.
  */
 import * as T from 'three/webgpu';
-import { float, mix, positionLocal, smoothstep, uniform } from 'three/tsl';
+import { float, max, mix, mx_fractal_noise_float, positionLocal, smoothstep, uniform, vec3 } from 'three/tsl';
 import { CharacterLibrary, ROCKETBOX_CHARACTERS, cacheStats, type Character } from '@/lib/characters';
 import { ACTION_CLIP, type Agent, type Crowd } from './crowd';
 import { bodyHit } from './pick';
@@ -102,7 +102,7 @@ export class FindWorld {
   private chars: Character[] = [];
   private envs = new Map<string, T.Texture>();
   private sky!: T.Mesh;
-  private skyU = { top: uniform(new T.Vector3()), mid: uniform(new T.Vector3()), horizon: uniform(new T.Vector3()) };
+  private skyU = { top: uniform(new T.Vector3()), mid: uniform(new T.Vector3()), horizon: uniform(new T.Vector3()), sun: uniform(new T.Vector3()), sunDir: uniform(new T.Vector3(0, 1, 0)) };
   private owned: { geo: T.BufferGeometry[]; mat: T.Material[] } = { geo: [], mat: [] };
   private sun = new T.DirectionalLight(0xfff1dc, 2.4);
   private hemi = new T.HemisphereLight(0xd8ecff, 0x5d5040, 1.0);
@@ -197,15 +197,25 @@ export class FindWorld {
 
   private skyMaterial() {
     const m = new T.MeshBasicNodeMaterial({ side: T.BackSide, depthWrite: false, fog: false });
-    const h = positionLocal.normalize().y;
-    m.colorNode = mix(this.skyU.horizon, mix(this.skyU.mid, this.skyU.top, smoothstep(0.12, 0.85, h)), smoothstep(-0.02, 0.22, h));
+    const dir = positionLocal.normalize(), h = dir.y;
+    const air = mix(this.skyU.horizon, mix(this.skyU.mid, this.skyU.top, smoothstep(0.12, 0.85, h)), smoothstep(-0.02, 0.22, h));
+    // el sol: un resplandor ancho y un disco suave
+    const near = max(dir.dot(this.skyU.sunDir), 0);
+    const glow = this.skyU.sun.mul(near.pow(220).mul(0.9).add(near.pow(14).mul(0.16)));
+    if (this.opts.lite) { m.colorNode = air.add(glow); return m; }
+    // nubes: ruido por octavas en un techo plano, con el lado que mira al sol más claro; se deshacen hacia el horizonte
+    const at = dir.xz.div(max(h, 0).add(0.2)).mul(1.15);
+    const puff = mx_fractal_noise_float(vec3(at.x, at.y, 3.7), 4), lit = mx_fractal_noise_float(vec3(at.x.add(this.skyU.sunDir.x.mul(0.16)), at.y.add(this.skyU.sunDir.z.mul(0.16)), 3.7), 3);
+    const cover = smoothstep(0.02, 0.5, puff).mul(smoothstep(0.02, 0.26, h)).mul(0.86);
+    const cloud = mix(this.skyU.mid, vec3(1), 0.62).mul(puff.sub(lit).mul(0.55).add(1.02).clamp(0.78, 1.16));
+    m.colorNode = mix(air, cloud, cover).add(glow.mul(float(1).sub(cover.mul(0.6))));
     return m;
   }
 
   private buildGlobal() {
     const { scene } = this;
     this.sky = new T.Mesh(this.keep(new T.SphereGeometry(300, 32, 16)), this.keepM(this.skyMaterial()));
-    this.sky.renderOrder = -1;
+    this.sky.renderOrder = 10; // de último entre lo opaco: así las nubes solo se calculan donde se ve cielo, no debajo de todo el parque
     this.sky.frustumCulled = false;
     scene.add(this.sky, this.hemi, this.sun, this.sun.target);
     if (!this.opts.lite) {
@@ -228,7 +238,8 @@ export class FindWorld {
 
   private applySky(kind: 'day' | 'golden') {
     const s = SKY[kind];
-    setRGB(this.skyU.top.value, s.top); setRGB(this.skyU.mid.value, s.mid); setRGB(this.skyU.horizon.value, s.horizon);
+    setRGB(this.skyU.top.value, s.top); setRGB(this.skyU.mid.value, s.mid); setRGB(this.skyU.horizon.value, s.horizon); setRGB(this.skyU.sun.value, s.sun);
+    this.skyU.sunDir.value.set(s.sunPos[0], s.sunPos[1], s.sunPos[2]).normalize();
     this.scene.fog = new T.Fog(s.fog, 38, 150);
     this.sun.color.set(s.sun); this.sun.intensity = s.sunI;
     this.hemi.color.set(s.hemiTop); this.hemi.groundColor.set(s.hemiBottom); this.hemi.intensity = s.hemiI;
@@ -337,15 +348,15 @@ export class FindWorld {
       if (knees.length) this.seatFits.push({ a, ...fit, knees, ankles, df: 0, dy: 0, n: 0, next: 0 });
     }
     if (this.animated.length < crowd.agents.length) this.animated = new Uint8Array(crowd.agents.length);
-    if (lite) this.makeBlobs(crowd.agents.length);
+    this.makeBlobs(crowd.agents.length, lite ? 0.55 : 0.3); // con sombras de sol, la de contacto solo asienta los pies
   }
 
-  private makeBlobs(n: number) {
+  private makeBlobs(n: number, dark: number) {
     const cv = document.createElement('canvas');
     cv.width = cv.height = 64;
     const g = cv.getContext('2d')!;
     const grd = g.createRadialGradient(32, 32, 2, 32, 32, 32);
-    grd.addColorStop(0, 'rgba(0,0,0,0.55)'); grd.addColorStop(1, 'rgba(0,0,0,0)');
+    grd.addColorStop(0, `rgba(0,0,0,${dark})`); grd.addColorStop(0.45, `rgba(0,0,0,${dark * 0.5})`); grd.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
     const tex = this.kit.ownTex(new T.CanvasTexture(cv));
     this.blobs = new T.InstancedMesh(new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }), Math.max(1, n));
@@ -827,12 +838,19 @@ export class FindWorld {
     this.frames++; this.acc += dt;
     if (this.acc < 2) return;
     this.fpsNow = this.frames / this.acc;
-    // calidad adaptativa: dos ventanas seguidas por debajo de ~28 fps → modelos LOD1, menos píxeles, sombras más chicas
-    if (this.opts.adaptive !== false && !this.opts.lite && !this.adaptiveLite) {
-      this.slowWindows = this.fpsNow < 28 ? this.slowWindows + 1 : 0;
-      if (this.slowWindows >= 2) {
+    // calidad adaptativa, para sostener 60: con dos ventanas seguidas lentas baja primero la nitidez, poco a poco, y si ya
+    // está en 1 y sigue lento → modelos LOD1, hojas simples y sombras más chicas
+    if (this.opts.adaptive !== false && !this.opts.lite && !this.adaptiveLite && !document.hidden) {
+      const px = this.renderer.getPixelRatio();
+      this.slowWindows = this.fpsNow < (px > 1 ? 54 : 50) ? this.slowWindows + 1 : 0;
+      if (this.slowWindows >= 2 && px > 1) {
+        this.slowWindows = 0;
+        this.renderer.setPixelRatio(Math.max(1, px * 0.8));
+        this.layout();
+      } else if (this.slowWindows >= 2) {
         this.adaptiveLite = true;
         for (const a of this.agents) a.c.setForceLod1(true);
+        this.kit.simplifyLeaves();
         this.renderer.setPixelRatio(1);
         if (this.sun.castShadow) { this.sun.shadow.mapSize.set(1024, 1024); this.sun.shadow.map?.dispose(); this.sun.shadow.map = null; }
         this.layout();

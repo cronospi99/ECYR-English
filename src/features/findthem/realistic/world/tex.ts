@@ -284,7 +284,7 @@ export function leafCluster(n: number, seed: number, palette: number[]): HTMLCan
   cv.width = cv.height = n;
   const g = cv.getContext('2d')!;
   const R = rng(seed);
-  const leaves = Math.round(n * 0.9);
+  const leaves = Math.round(Math.min(n, 512) * 0.9);
   for (let k = 0; k < leaves; k++) {
     // más densas en el centro: el borde queda irregular, como un racimo
     const a = R() * Math.PI * 2, rr = Math.sqrt(R()) * n * 0.46;
