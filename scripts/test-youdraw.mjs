@@ -79,7 +79,7 @@ async function open(browser, base, who, w, h, { calm, ...opts } = {}) {
   return page;
 }
 const PHONE = { isMobile: true, hasTouch: true, deviceScaleFactor: 2 };
-const shot = async (p, name) => { if (SHOTS) await p.screenshot({ path: path.join(SHOTS, `${name}.png`) }).catch(() => {}); };
+const shot = async (p, name) => { if (SHOTS) await p.screenshot({ path: path.join(SHOTS, `${name}.jpg`), quality: 78, scale: "css" }).catch(() => {}); };
 /** Scroll horizontal, elementos fuera de la ventana y botones de menos de 44 px. */
 async function fits(p, where) {
   const bad = await p.evaluate(() => {

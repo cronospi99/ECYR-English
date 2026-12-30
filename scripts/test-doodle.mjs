@@ -85,7 +85,7 @@ async function open(browser, base, who, w, h, { calm, ...opts } = {}) {
   return page;
 }
 const PHONE = { isMobile: true, hasTouch: true, deviceScaleFactor: 2 };
-const shot = async (p, name) => { if (SHOTS) await p.screenshot({ path: path.join(SHOTS, `${name}.png`) }).catch(() => {}); };
+const shot = async (p, name) => { if (SHOTS) await p.screenshot({ path: path.join(SHOTS, `${name}.jpg`), quality: 78, scale: "css" }).catch(() => {}); };
 /** Varias tomas seguidas de una transición. */
 const burst = async (p, name, n = 5, gap = 60) => { if (SHOTS) for (let i = 0; i < n; i++) { await shot(p, `${name}-t${i}`); await sleep(gap); } };
 async function noOverflow(p, where) {
