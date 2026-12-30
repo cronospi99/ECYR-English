@@ -8,6 +8,26 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — LANGUAGE DEFENDERS NÍTIDO DE PRINCIPIO A FIN
+======================================================================
+
+Sin pasos en Supabase. No se cambió ningún texto, pregunta, audio ni
+personaje.
+
+  • La resolución ya no baja durante la partida: es la misma en el menú y en
+    la última oleada. Antes, cuando el equipo no llegaba a 60 cuadros por
+    segundo, el juego recortaba puntos de la imagen y se veía pixelado.
+  • Tampoco se apagan el brillo ni el color de la escena a mitad de partida.
+  • La imagen se arma en menos pasos: cada cuadro cuesta cerca de un 10 %
+    menos con el mismo aspecto.
+  • Si el equipo va lento, lo que se aligera ahora es lo que casi no se
+    nota: cada cuánto se rehacen las sombras y el resplandor, y cuántas
+    partículas vuelan.
+  • Prueba nueva: se fuerza el juego a ir lento y se revisa que la
+    resolución no cambie en ningún momento, en PC y en celular.
+
+
+======================================================================
 DICIEMBRE 2026 — MEJOR IMAGEN EN TWO TRUTHS, BORDER HOP Y FIND THEM
 ======================================================================
 
