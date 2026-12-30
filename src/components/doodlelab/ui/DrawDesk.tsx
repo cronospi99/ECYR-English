@@ -124,7 +124,7 @@ export function DrawDesk({ kit, ratio, hint, children }: { kit: DeskKit; /** Wid
         <button type="button" onClick={() => { kit.pick('eraser'); if (!dock) show(null); }} aria-label={t('Eraser', 'Borrador')} aria-pressed={kit.tool === 'eraser'}><Eraser size={24} /></button>
         {key('shape', isQuickShape(kit.tool), 'Shapes', 'Formas', <ShapeNow size={24} fill={kit.filled && !isOpenShape(last.current.shape as QuickShape) ? 'currentColor' : 'none'} />, () => enter('shape'))}
         {key('stamp', kit.tool === 'stamp', 'Stickers', 'Stickers', <Smile size={24} />, () => enter('stamp'))}
-        {key('color', false, 'Size and colour', 'Tamaño y color', <span className="dk-ink" style={{ background: kit.color }}><i style={{ width: Math.min(20, dot), height: Math.min(20, dot) }} /></span>, () => toggle('color'))}
+        {key('color', false, 'Size and colour', 'Tamaño y color', <span className="dk-ink" style={{ background: kit.color }}><i style={{ width: 3 + dot * 0.6, height: 3 + dot * 0.6 }} /></span>, () => toggle('color'))}
         {undo}{redo}
         <button type="button" className="all" onClick={() => toggle('all')} aria-label={now === 'all' ? t('Fewer tools', 'Menos herramientas') : t('All tools', 'Todas las herramientas')} aria-expanded={now === 'all'}>{now === 'all' ? <ChevronDown size={26} /> : <ChevronUp size={26} />}</button>
       </div>
