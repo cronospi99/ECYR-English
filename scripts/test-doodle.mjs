@@ -15,6 +15,8 @@
  *  3. Movimiento reducido: sin efectos, fondo quieto y limpieza al salir.
  *  4. Llegar tarde y más rondas: tarjeta «Add players», entrar con tiempo y sin tiempo, alargar las historias,
  *     volver desde otro navegador, la copia en la revelación, otra ronda desde el final y la música a tiempo.
+ *  5. Formas: arrastradas, tocadas, rellenas y deshechas en un celular de 360 px y en portátil; llegan a quien describe,
+ *     a la revelación y al álbum.
  * En todos: 0 errores de consola y nada de scroll horizontal.
  */
 import { spawn } from 'node:child_process';
@@ -374,6 +376,62 @@ async function late(browser, base) {
   await Promise.all([host, ...all].map((p) => p.context().close()));
 }
 
+/** Formas: con el dedo en un celular pequeño y con ratón en el portátil del profe, hasta el álbum. */
+async function shapes(browser, base) {
+  const host = await open(browser, base, 'profe formas', 1366, 768), ana = await open(browser, base, 'Ana formas', 360, 640, PHONE);
+  const code = await newRoom(host, true, 'Profe'); await join(ana, code, 'Ana');
+  await host.waitForFunction(() => window.__dd.host.lobby.size === 2); await host.getByRole('button', { name: 'Slow' }).click();
+  await host.evaluate(() => { const g = window.__dd.host; g.start('slow', 3); g.addSteps(1); });
+  await waitStep(host, 0); await waitStep(ana, 0); await say(host, 'A house is next to a big tree.'); await say(ana, 'The sun is over the mountain.');
+  await waitStep(host, 1); await waitStep(ana, 1); await host.evaluate(() => { const g = window.__dd.host; clearTimeout(g.timer); g.endsAt = Date.now() + 600_000; }); await sleep(900); // sin apuro
+  const ink = (p, x, y) => p.evaluate(([X, Y]) => { const c = document.querySelectorAll('.dd-board canvas')[1]; return [...c.getContext('2d').getImageData(Math.round((X / 1000) * c.width), Math.round((Y / 750) * c.height), 1, 1).data].join(); }, [x, y]);
+  for (const p of [ana, host]) {
+    const who = p === ana ? 'celular' : 'pc', touch = p === ana, cv = p.locator('canvas[aria-label="Drawing canvas"]'), cdp = await p.context().newCDPSession(p);
+    await noOverflow(p, 'herramientas de formas');
+    const small = await p.evaluate(() => [...document.querySelectorAll('.dd-board [aria-label="Filled shapes"], .dd-board [aria-label^="Triangle"]')].map((e) => { const r = e.getBoundingClientRect(), q = document.querySelector('.dd-board').getBoundingClientRect(); return r.width >= 42 && r.height >= 42 && r.right <= q.right && r.left >= q.left; }));
+    ok(small.length === 2 && small.every(Boolean), `formas ${who}: los botones caben en el panel (${small})`);
+    if (touch) { const y = await p.evaluate(() => { document.querySelector('.dd-page').scrollTo(0, 0); return document.querySelector('.dd-board [aria-label="Color Black"]').getBoundingClientRect().bottom; }); ok(y <= 640, `formas ${who}: los colores siguen a la vista en 360×640 (${y | 0})`); }
+    const key = async (re) => { await p.locator('.dd-board').getByRole('button', { name: re }).click(); };
+    const at = async (x, y) => { const b = await cv.boundingBox(); return { x: b.x + (b.width * x) / 1000, y: b.y + (b.height * y) / 750, id: 1 }; };
+    const send = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
+    const drag = async (a, z, mid) => {
+      if (touch) await cv.evaluate((e) => e.scrollIntoView({ block: 'center' }));
+      const f = await at(...a), g = await at(...z), step = (i) => ({ x: f.x + ((g.x - f.x) * i) / 5, y: f.y + ((g.y - f.y) * i) / 5, id: 1 });
+      if (touch) { await send('touchStart', [f]); for (let i = 1; i <= 5; i++) await send('touchMove', [step(i)]); await mid?.(); await send('touchEnd', []); }
+      else { await p.mouse.move(f.x, f.y); await p.mouse.down(); for (let i = 1; i <= 5; i++) await p.mouse.move(step(i).x, step(i).y); await mid?.(); await p.mouse.up(); }
+      await sleep(60);
+    };
+    const tap = async (x, y) => { if (touch) await cv.evaluate((e) => e.scrollIntoView({ block: 'center' })); const q = await at(x, y); if (touch) await p.touchscreen.tap(q.x, q.y); else await p.mouse.click(q.x, q.y); await sleep(60); };
+    const is = async (x, y, rgb, m) => { const v = await ink(p, x, y); ok(rgb ? v === `${rgb},255` : v.endsWith(',0'), `formas ${who}: ${m} (${v})`); };
+
+    await key(/^Grosor 10$/); await key(/^Color Blue$/); await key(/^Rectangle/);
+    ok((await p.getByRole('button', { name: 'Grosor 10', exact: true }).getAttribute('aria-pressed')) === 'true', `formas ${who}: conserva el grosor elegido`);
+    await drag([150, 360], [450, 640], async () => { const seen = await p.evaluate(() => { const c = document.querySelector('canvas[aria-label="Drawing canvas"]'); return c.getContext('2d').getImageData(Math.round(0.15 * c.width), Math.round((500 / 750) * c.height), 1, 1).data[3]; }); ok(seen === 255 && (await ink(p, 150, 500)).endsWith(',0'), `formas ${who}: vista previa mientras se arrastra`); await shot(p, `30-formas-previa-${who}`); });
+    await is(150, 500, '30,136,229', 'rectángulo azul donde se arrastró'); await is(300, 500, null, 'por dentro vacío');
+    await key(/^Color Red$/); await key(/^Filled shapes$/); await key(/^Triangle/); await drag([110, 360], [490, 180]); await is(300, 320, '229,57,53', 'triángulo rojo relleno');
+    await key(/^Color Yellow$/); await key(/^Ellipse/); await tap(800, 130); await is(800, 130, '253,216,53', 'un toque pone un círculo');
+    await key(/^Star/); await tap(640, 160); await key(/^Undo/); await is(640, 160, null, 'deshacer quita la forma entera');
+    await key(/^Color Green$/); await key(/^Filled shapes$/); await key(/^Line/); await drag([60, 660], [940, 668]); await is(500, 660, '67,160,71', 'línea casi recta, queda recta');
+    await key(/^Arrow/); await drag([600, 420], [760, 300]);
+    await key(/^Fill bucket/); await key(/^Color Pink$/); await tap(300, 500); await is(300, 500, '216,27,96', 'el balde llena el rectángulo'); await is(550, 560, null, 'y no se sale');
+    await key(/^Pencil/); await drag([600, 500], [900, 560]);
+    if (SHOTS) { await noOverflow(p, 'dibujo con formas'); await shot(p, `31-formas-${who}`); if (touch) { await p.evaluate(() => document.querySelector('.dd-page').scrollTo(0, 0)); await shot(p, `31-formas-${who}-arriba`); } }
+    if (touch) for (const [w, h] of [[390, 844], [820, 1180]]) { await p.setViewportSize({ width: w, height: h }); await sleep(500); await noOverflow(p, `formas ${w}`); await shot(p, `32-formas-${w}x${h}`); }
+    if (touch) await p.setViewportSize({ width: 360, height: 640 });
+  }
+  await done(ana).click(); await done(host).click();
+  await waitStep(host, 2); await waitStep(ana, 2);
+  /** Color de un punto en la imagen que recibió otra persona. */
+  const img = (p) => p.evaluate(async () => { const i = new Image(); i.src = (window.__ddc ?? window.__dd.me).task.prompt; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); return [[800, 130], [300, 320], [300, 500], [550, 560]].map(([x, y]) => [...g.getImageData(Math.round((x / 1000) * c.width), Math.round((y / 750) * c.height), 1, 1).data].slice(0, 3)); });
+  for (const p of [ana, host]) { const v = await img(p); ok([[253, 216, 53], [229, 57, 53], [216, 27, 96], [255, 255, 255]].every((q, i) => q.every((k, j) => Math.abs(k - v[i][j]) < 22)), `${p.who}: las formas llegan a quien describe (${JSON.stringify(v)})`); }
+  await sleep(600); await shot(ana, '33-formas-describe');
+  await say(ana, 'A blue house is under the sun.'); await say(host, 'There is a house in the grass.');
+  await host.getByTestId('dd-reveal').waitFor(); await host.evaluate(() => { const g = window.__dd.host; while (g.phase === 'reveal') g.next(); });
+  await host.getByTestId('dd-album').waitFor(); await sleep(1500); await noOverflow(host, 'álbum con formas'); await shot(host, '34-formas-album');
+  ok((await host.evaluate(() => window.__dd.me.album.filter((a) => a.kind === 'draw' && a.v).length)) >= 2, 'formas: el álbum guarda los dibujos');
+  await Promise.all([host, ana].map((p) => p.context().close()));
+}
+
 /** La consola en español (los textos más largos): una fila en portátil y proyector, y nada fuera en un celular. */
 async function bars(browser, base) {
   for (const [w, hh] of [[1920, 1080], [1366, 768], [1024, 768], [390, 844]]) {
@@ -395,7 +453,7 @@ const t = Date.now();
 const base = await start();
 const browser = await launch();
 try {
-  const r = await Promise.allSettled([fullGame, timeOut, calm, late, bars].filter((f) => !ONLY || ONLY.includes(f.name)).map((f) => f(browser, base)));
+  const r = await Promise.allSettled([fullGame, timeOut, calm, late, shapes, bars].filter((f) => !ONLY || ONLY.includes(f.name)).map((f) => f(browser, base)));
   r.forEach((x, i) => { if (x.status === 'rejected') ok(false, `caso ${i + 1}: ${String(x.reason?.stack ?? x.reason).slice(0, 700)}`); });
   ok(errors.length === 0, `0 errores de consola\n   ${errors.slice(0, 8).join('\n   ')}`);
 } finally { await browser.close(); await stop(); }

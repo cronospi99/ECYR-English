@@ -32,8 +32,9 @@ const MAX_POINTS = 24_000;
 export const INK_W = 1000, INK_H = 750;
 export const INK_COLORS = ['#1b1b1f', '#ffffff', '#8a8f98', '#e53935', '#ff8f00', '#fdd835', '#43a047', '#1b5e20', '#29b6f6', '#1e40af', '#8e24aa', '#f06292', '#795548', '#f5c49a'];
 export const INK_SIZES = [4, 9, 18, 36];
-/** Drawing tools. A stroke's `w` carries both: size + INK_SIZES.length × tool (so old strokes are pencil). */
-export const INK_TOOLS = ['pencil', 'brush', 'spray', 'rainbow', 'fill', 'stamp'] as const;
+/** Drawing tools. A stroke's `w` carries both: size + INK_SIZES.length × tool (so old strokes are pencil).
+    Outlined shapes are pencil strokes (components/draw/quickShapes.ts); 'solid' is a painted shape, its points the edge. */
+export const INK_TOOLS = ['pencil', 'brush', 'spray', 'rainbow', 'fill', 'stamp', 'solid'] as const;
 export type InkTool = (typeof INK_TOOLS)[number];
 /** Stickers for the stamp tool (its `c` is the sticker, not a colour): reactions and signs, never objects. */
 export const INK_STAMPS = ['⭐', '❤️', '😀', '😢', '😡', '😱', '👍', '👎', '➡️', '⬆️', '❓', '❗', '✅', '❌'];
@@ -83,7 +84,8 @@ function cleanOp(op: unknown): InkOp | null {
   for (let i = 0; i < p.length; i += 2) {
     const x = Number(p[i]), y = Number(p[i + 1]);
     if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
-    pts.push(Math.max(0, Math.min(INK_W, Math.round(x))), Math.max(0, Math.min(INK_H, Math.round(y))));
+    // a tenth of a unit, so a big circle stays smooth on the projector
+    pts.push(Math.max(0, Math.min(INK_W, Math.round(x * 10) / 10)), Math.max(0, Math.min(INK_H, Math.round(y * 10) / 10)));
   }
   return [id, c, w, pts];
 }
@@ -123,7 +125,8 @@ export function maskWord(word: string, shown: Set<number>) {
 export type Phase = 'lobby' | 'spin' | 'choose' | 'draw' | 'result' | 'end';
 export interface Settings { level: YdLevel; time: number; reveal: number; rounds: number }
 export interface PubPlayer { peer: string; name: string; av: number; score: number; online: boolean; guessed: boolean; gain: number }
-export interface Pub { ph: Phase; round: number; rounds: number; drawer: string | null; mask: string; left: number; total: number; word: string | null; auto: boolean; set: Settings; players: PubPlayer[]; drawerGain: number }
+export interface Pub { ph: Phase; round: number; rounds: number; drawer: string | null; mask: string; left: number; total: number; word: string | null; auto: boolean; set: Settings; players: PubPlayer[]; drawerGain: number;
+  /** The projector understands painted shapes. One opened before they existed doesn't say so, and would drop them. */ solid?: boolean }
 /** Guess feed: a wrong guess (g), someone got it (ok), or a line from the game (sys). */
 export interface FeedE { n?: string; av?: number; g?: string; ok?: boolean; sys?: string }
 
@@ -192,7 +195,7 @@ export class YdHost {
     const showWord = this.phase === 'result' || this.phase === 'end';
     return {
       ph: this.phase, round: this.round, rounds: this.set.rounds, drawer: this.drawer, mask: this.mask, left: Math.max(0, this.endsAt - Date.now()), total: this.total,
-      word: showWord ? this.word || null : null, auto: this.auto, set: this.set, players: this.list, drawerGain: this.drawerGain,
+      word: showWord ? this.word || null : null, auto: this.auto, set: this.set, players: this.list, drawerGain: this.drawerGain, solid: true,
     };
   }
 

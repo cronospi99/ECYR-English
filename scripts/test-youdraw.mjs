@@ -11,6 +11,8 @@
  *  2. Movimiento reducido: la ruleta da el resultado sin girar y el fondo queda quieto.
  *  3. Llegar tarde y más rondas: entrar a mitad del dibujo y acertar, sumar y quitar rondas, quien dibuja recarga,
  *     seguir jugando desde el podio y la música a tiempo.
+ *  4. Formas: con el dedo en un celular de 360 px y con ratón en PC, vista previa, toque, relleno, deshacer, un segundo
+ *     dedo, el mismo color en las tres pantallas, quien entra tarde, y las herramientas a la vista en cada tamaño.
  * En todo: 0 errores de consola, nada de scroll horizontal, objetivos de 44 px y el fondo sin repintarse
  * mientras se dibuja.
  */
@@ -277,6 +279,93 @@ async function late(browser, base) {
   for (const p of [h, ana, beto, caro]) await p.context().close();
 }
 
+/** Formas: se arrastran con vista previa, se tocan para ponerlas y se ven igual en todas las pantallas. */
+async function shapes(browser, base) {
+  const h = await open(browser, base, 'proyector formas', 1366, 768);
+  const ana = await open(browser, base, 'Ana formas', 360, 640, PHONE), beto = await open(browser, base, 'Beto formas', 1366, 768);
+  const code = await openRoom(h);
+  await joinRoom(ana, code, 'Ana'); await joinRoom(beto, code, 'Beto');
+  await h.waitForFunction(() => window.__yd.list.length === 2);
+  await h.evaluate(() => window.__yd.configure({ rounds: 2, time: 90 }));
+  await h.getByRole('button', { name: /^Start/ }).click();
+  for (let round = 1; round <= 2; round++) {
+    await phase(h, 'spin'); await h.evaluate(() => { window.__yd.endsAt = Date.now(); }); await phase(h, 'choose');
+    const D = (await h.evaluate(() => window.__yd.players.get(window.__yd.drawer).name)) === 'Ana' ? ana : beto, G = D === ana ? beto : ana, touch = D === ana, who = touch ? 'celular' : 'pc';
+    await D.locator('.yd-pick').first().click(); await D.waitForFunction(() => window.__ydc.drawing && window.__ydc.word); await G.waitForFunction(() => window.__ydc.st.ph === 'draw'); await sleep(900);
+    await h.evaluate(() => { window.__yd.endsAt = Date.now() + 600_000; }); // sin apuro: en una máquina cargada no debe agotarse el turno
+    const cdp = await D.context().newCDPSession(D);
+    let b = await D.locator('.yd-paper').boundingBox();
+    const at = (x, y) => ({ x: b.x + (b.width * x) / 1000, y: b.y + (b.height * y) / 750 });
+    const send = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
+    /** Arrastra de a → b (coordenadas de la hoja). `mid` corre con el dedo todavía abajo. */
+    const drag = async (a, z, mid) => {
+      const from = at(...a), to = at(...z), n = 6, step = (i) => ({ x: from.x + ((to.x - from.x) * i) / n, y: from.y + ((to.y - from.y) * i) / n, id: 1 });
+      if (touch) { await send('touchStart', [step(0)]); for (let i = 1; i <= n; i++) await send('touchMove', [step(i)]); await mid?.(step(n)); await send('touchEnd', []); }
+      else { await D.mouse.move(from.x, from.y); await D.mouse.down(); for (let i = 1; i <= n; i++) { const q = step(i); await D.mouse.move(q.x, q.y); } await mid?.(step(n)); await D.mouse.up(); }
+      await sleep(60);
+    };
+    const tap = async (x, y) => { const q = at(x, y); if (touch) await D.touchscreen.tap(q.x, q.y); else await D.mouse.click(q.x, q.y); await sleep(60); };
+    const key = (name) => D.getByTestId('yd-tools').getByRole('button', { name, exact: true }).click();
+    const n = () => D.evaluate(() => window.__ydc.ink.strokes.length), ghost = () => D.evaluate(() => document.querySelector('[data-testid=yd-ghost] polygon').getAttribute('points') ?? '');
+    const last = () => D.evaluate(() => { const s = window.__ydc.ink.strokes.at(-1), xs = s.p.filter((_, i) => !(i % 2)), ys = s.p.filter((_, i) => i % 2); return { c: s.c, w: s.w, x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) }; });
+    const near = (v, list, d = 12) => list.every((q, i) => Math.abs(q - [v.x0, v.y0, v.x1, v.y1][i]) <= d);
+    /** Color de un punto de la hoja en cada pantalla. */
+    const px = (p, x, y) => p.evaluate(([X, Y]) => { const c = document.querySelector('.yd-screen canvas,.yd-paper canvas'), g = c.getContext('2d'); return [...g.getImageData(Math.round((X / 1000) * c.width), Math.round((Y / 750) * c.height), 1, 1).data].slice(0, 3).join(); }, [x, y]);
+    const all = async (x, y, rgb, m) => { const v = await Promise.all([D, h, G].map((p) => px(p, x, y))); ok(v.every((q) => q.split(',').every((k, i) => Math.abs(k - rgb[i]) < 12)), `formas ${who}: ${m} (${v.join(' | ')})`); };
+
+    // todas las herramientas a la vista, sin deslizar la página
+    const cut = await D.evaluate(() => { const r = document.querySelector('.yd-body').getBoundingClientRect(); return [...document.querySelectorAll('.yd-tools button')].filter((e) => e.getBoundingClientRect().bottom > r.bottom + 1).length; });
+    ok(cut === 0, `formas ${who}: ninguna herramienta queda escondida (${cut})`); await fits(D, 'herramientas de formas');
+    // rectángulo con borde azul: vista previa mientras se arrastra, y solo entonces viaja
+    await key('Colour 10'); await key('Rectangle');
+    await drag([80, 80], [420, 300], async () => {
+      ok((await ghost()).split(' ').length > 3 && (await n()) === 0, `formas ${who}: vista previa mientras se arrastra`); await shot(D, `formas-${who}-previa`);
+    });
+    ok((await n()) === 1 && !(await ghost()) && near(await last(), [80, 80, 420, 300]), `formas ${who}: rectángulo del tamaño arrastrado (${JSON.stringify(await last())})`);
+    // un toque pone una; relleno; casi redondo sale redondo
+    await key('Filled shapes'); await key('Colour 4'); await key('Star'); await tap(620, 190);
+    const st = await last(); ok((await n()) === 2 && near(st, [530, 100, 710, 280]) && st.c === 3 && st.w >= 24, `formas ${who}: un toque pone una estrella rellena (${JSON.stringify(st)})`);
+    await key('Colour 6'); await key('Circle'); await drag([760, 90], [950, 270]); const ci = await last(); ok(Math.abs(ci.x1 - ci.x0 - (ci.y1 - ci.y0)) < 0.5, `formas ${who}: casi redondo queda redondo`);
+    await key('Colour 7'); await key('Size 3'); await key('Arrow'); await drag([120, 480], [480, 490]); const ar = await last(); ok((await n()) === 4 && ar.w === 2, `formas ${who}: la flecha usa el grosor elegido`);
+    await key('Filled shapes'); await key('Colour 4'); await key('Triangle'); await drag([560, 420], [860, 680]);
+    await key('Colour 1'); await key('Line'); await drag([100, 600], [480, 690]);
+    ok((await n()) === 6, `formas ${who}: seis formas, seis trazos`);
+    // volver al punto de partida cancela
+    { const p = at(300, 400), q = at(420, 420); if (touch) { await send('touchStart', [{ ...p, id: 1 }]); await send('touchMove', [{ ...q, id: 1 }]); await send('touchMove', [{ x: p.x + 1, y: p.y, id: 1 }]); await send('touchEnd', []); } else { await D.mouse.move(p.x, p.y); await D.mouse.down(); await D.mouse.move(q.x, q.y); await D.mouse.move(p.x + 1, p.y); await D.mouse.up(); } }
+    ok((await n()) === 6, `formas ${who}: volver al inicio la cancela`);
+    if (touch) { // otro dedo no la daña
+      const p = at(100, 340), q = at(300, 440), o = at(800, 380);
+      await send('touchStart', [{ ...p, id: 1 }]); await send('touchMove', [{ ...q, id: 1 }]); await send('touchStart', [{ ...q, id: 1 }, { ...o, id: 2 }]); await send('touchMove', [{ ...q, id: 1 }, { x: o.x + 20, y: o.y, id: 2 }]); await send('touchEnd', [{ ...q, id: 1 }]); await send('touchEnd', []); await sleep(60);
+      ok((await n()) === 7 && near(await last(), [100, 340, 300, 440], 20), `formas ${who}: un segundo dedo no la daña (${await n()})`); await key('Undo');
+    }
+    await key('Undo'); ok((await n()) === 5, `formas ${who}: deshacer quita una forma entera`); await key('Redo'); ok((await n()) === 6, `formas ${who}: rehacer la devuelve`);
+    // el balde llena el triángulo sin salirse, y el lápiz y el borrador siguen igual
+    await key('Colour 9'); await key('Fill bucket'); await tap(710, 600); await key('Pencil'); await drag([60, 350], [200, 380]); ok((await n()) === 8, `formas ${who}: el lápiz sigue igual`);
+    await key('Eraser'); await key('Size 4'); await drag([400, 60], [440, 330]);
+    await h.waitForFunction((k) => window.__yd.ink.strokes.length === k, 9); await G.waitForFunction((k) => window.__ydc.ink.strokes.length === k, 9); await sleep(200);
+    ok((await inkOf(D, '__ydc')) === (await inkOf(h, '__yd')) && (await inkOf(D, '__ydc')) === (await inkOf(G, '__ydc')), `formas ${who}: el mismo dibujo en las tres pantallas`);
+    await all(620, 195, [229, 57, 53], 'estrella roja rellena'); await all(850, 180, [253, 216, 53], 'círculo amarillo relleno'); await all(80, 200, [30, 64, 175], 'borde azul'); await all(250, 200, [255, 255, 255], 'por dentro sigue blanco'); await all(710, 600, [41, 182, 246], 'balde dentro del triángulo'); await all(900, 600, [255, 255, 255], 'y no se sale'); await all(420, 200, [255, 255, 255], 'el borrador borra el borde');
+    await shot(D, `formas-${who}-dibuja`); await shot(h, `formas-${who}-proyector`); await shot(G, `formas-${who}-adivina`);
+    if (round === 1) {
+      const caro = await open(browser, base, 'Caro formas', 390, 844, PHONE); await caro.go(`/youdraw/join/${code}`); await caro.getByLabel('Your name').fill('Caro'); await caro.getByRole('button', { name: 'Join!' }).filter({ visible: true }).click();
+      await caro.waitForFunction(() => window.__ydc?.ink.strokes.length === 9); await sleep(700);
+      ok((await inkOf(caro, '__ydc')) === (await inkOf(D, '__ydc')) && (await px(caro, 620, 195)) === '229,57,53', 'formas: quien entra tarde ve el dibujo completo'); await shot(caro, 'formas-tarde'); await caro.context().close();
+      await D.reload({ waitUntil: 'domcontentloaded' }); await D.waitForFunction(() => window.__ydc?.drawing && window.__ydc.ink.strokes.length === 9); await D.waitForFunction(() => !document.querySelector('.intro')); await sleep(400); ok((await px(D, 850, 180)) === '253,216,53', 'formas: quien dibuja recarga y conserva las formas');
+    }
+    // cada tamaño de pantalla: todo cabe
+    const was = D.viewportSize();
+    for (const [w, y] of touch ? [[360, 560], [390, 844], [844, 390], [820, 1180]] : [[1280, 720], [1920, 1080]]) {
+      await D.setViewportSize({ width: w, height: y }); await sleep(500); await fits(D, `formas ${w}×${y}`);
+      const m = await D.evaluate(() => { const r = document.querySelector('.yd-body').getBoundingClientRect(), p = document.querySelector('.yd-paper').getBoundingClientRect(), t = document.querySelector('.yd-tools').getBoundingClientRect(); return { paper: Math.round(p.width), over: Math.round(t.bottom - r.bottom), side: t.left >= p.right || t.top >= p.bottom }; });
+      ok(m.side && m.over <= 24, `formas ${w}×${y}: hoja ${m.paper} px y herramientas a la vista (${m.over})`); console.log(`  ${w}×${y}: hoja ${m.paper} px, herramientas ${m.over} px`); await shot(D, `formas-${w}x${y}`);
+    }
+    await D.setViewportSize(was);
+    await h.getByRole('button', { name: 'End turn' }).click(); await phase(h, 'result'); await sleep(900); if (round === 1) await shot(h, 'formas-resultado');
+    if (round === 1) await h.getByRole('button', { name: 'Next round' }).click();
+  }
+  for (const p of [h, ana, beto]) await p.context().close();
+}
+
 /** La consola del docente en español (los textos más largos): cabe en una fila en portátil y proyector. */
 async function bars(browser, base) {
   for (const [w, hh] of [[1920, 1080], [1366, 768], [1280, 720], [1024, 768]]) {
@@ -294,7 +383,7 @@ async function bars(browser, base) {
 const base = await start();
 const browser = await launch();
 const t0 = Date.now();
-try { for (const f of [game, calm, late, bars]) if (!process.env.YD_ONLY || process.env.YD_ONLY.includes(f.name)) await f(browser, base); } catch (e) { fail++; console.log('  FAIL', String(e.stack || e).slice(0, 900)); }
+try { for (const f of [game, calm, late, shapes, bars]) if (!process.env.YD_ONLY || process.env.YD_ONLY.includes(f.name)) await f(browser, base); } catch (e) { fail++; console.log('  FAIL', String(e.stack || e).slice(0, 900)); }
 ok(!errors.length, 'consola sin errores: ' + [...new Set(errors)].slice(0, 6).join(' | '));
 console.log(`You Draw: ${pass} bien, ${fail} mal (${((Date.now() - t0) / 1000) | 0} s)`);
 await browser.close();

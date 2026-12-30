@@ -21,7 +21,7 @@
     "test:hunt": "node scripts/test-clue-hunt.mjs",
     "test:classwars": "node scripts/test-classwars.mjs",
     "test:class-music": "node scripts/soundtrack/build-standalone.mjs --check && node scripts/test-class-music.mjs",
-    "test:doodlelab": "node scripts/test-doodlelab-late.mjs",
+    "test:doodlelab": "node scripts/test-doodlelab-late.mjs && node scripts/test-draw-shapes.mjs",
     "test:truths": "node scripts/test-truths-live.mjs",
     "test:whereisit": "node scripts/test-where-is-it.mjs",
     "test:whereisit3d": "node scripts/test-where-is-it-3d.mjs",
