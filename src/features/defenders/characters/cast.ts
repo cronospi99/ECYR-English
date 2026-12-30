@@ -262,8 +262,9 @@ const popQuiz: Make = (h) => {
   }
   b.glow('body', 'sph', 0xff4d5e, [0.33, 0.72, -0.2], 0.05);
   const tick: TickFn = (rig, t) => {
-    rig.parts.body.position.y = 0.05 + Math.abs(Math.sin(t * 3)) * 0.02;
-    rig.glows[0].scale.setScalar(0.05 * (0.7 + Math.abs(Math.sin(t * 5)) * 0.6));
+    const arm = rig.data.arm ?? 1, up = arm * arm * (3 - 2 * arm); // (on the board: 0 just placed – 1 ready)
+    rig.parts.body.position.y = 0.05 - 0.34 * (1 - up) + Math.abs(Math.sin(t * 3)) * 0.02 * up;
+    rig.glows[0].scale.setScalar(arm < 1 ? 1e-3 : 0.05 * (0.7 + Math.abs(Math.sin(t * 5)) * 0.6));
   };
   return b.finish(h * 1.5, YAW_D, tick);
 };

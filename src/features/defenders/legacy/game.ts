@@ -1172,7 +1172,7 @@ export class Game {
     if (!id) return;
     if (!this._ghost) {
       const def = PLANTS[id], mesh = take(def.sprite, def.h);
-      mesh.userData.fx.ghost.value = 0.55;
+      mesh.userData.see(0.45);
       this.scene.add(mesh);
       this._ghost = { id, mesh };
     }
@@ -1445,7 +1445,6 @@ export class Game {
     if (now) { this._restPlant(plant); return; }
     // it does not vanish: it comes apart in light from the feet up
     if (plant.evolveGlow) plant.evolveGlow.visible = false;
-    plant.mesh.userData.fx.ghost.value = 0;
     plant.mesh.userData.fx.disCol.value.set(0xffd860);
     this.fx.ashes(plant.mesh.position, plant.def.h, 0xffd860);
     this.leaving.push(Object.assign(plant, { t: 0 }));
@@ -1892,7 +1891,7 @@ export class Game {
       if (p.def.mine) {
         p.armed = (p.armed || 0) + dt;
         const ready = p.armed >= p.def.armTime;
-        p.mesh.userData.fx.ghost.value = ready ? 0 : 0.45;   // see-through while it gets ready
+        p.mesh.userData.rig.data.arm = Math.min(1, p.armed / p.def.armTime);   // comes up from the floor while it gets ready, light on when it is
         if (!ready) continue;
         const touch = this.zombies.find(z => !z.dying && !z.flying && this._zInRow(z, p.r)
           && Math.abs(z.mesh.position.x - p.mesh.position.x) < 0.5);
