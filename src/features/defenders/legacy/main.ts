@@ -2,7 +2,7 @@
 // Language Defenders — bootstrap, menus & HUD (Teacher Esteban Yepes)
 import { TOPICS } from './data/topics';
 import { Quiz, tipsES, setTipsES, MODES, MODE_INFO, questionMode, setQuestionMode } from './quiz';
-import { Game, PLANTS, THEMES, PLANT_DESC, ZOMBIE_INFO, availablePlants, ROWS, COLS,
+import { Game, PLANTS, THEMES, PLANT_DESC, ZOMBIE_INFO, BOSSES, availablePlants, ROWS, COLS,
          DIFFICULTIES, DEFAULT_DIFFICULTY, plantStats, zombieStats, EVOLVE,
          MAX_PLANT_LEVEL } from './game';
 import { preloadSprites, spriteURL } from './sprites';
@@ -1071,6 +1071,7 @@ function startStage(stageIdx, mode = 'classic', opts = {}) {
     unit: st.unit,
     stageIdx,
     mode,
+    boss: bossChoice(),
     endless: !!opts.endless,   // Class Mode: oleadas infinitas hasta el tiempo o el docente
     loadout: mode === 'classic' ? current.loadout : null, // plantas elegidas por el jugador
     difficulty: opts.difficulty || difficulty(),          // Easy / Medium / Hard / Extreme
@@ -1533,12 +1534,30 @@ function stopClass() {
 }
 
 /* ================= Minigames ================= */
+// Boss Exam: se elige contra qué jefe. El Duro es el de siempre; la elección se recuerda.
+const bossChoice = () => { const b = localStorage.getItem('ld:boss'); return BOSSES[b] ? b : 'boss'; };
+const BOSS_DESC = { addict: 'A duel of answers against Do Not Disturb. Each right answer is a direct hit from all five teachers; each wrong one lets the scrolling go on. Get those eyes off the phone before it reaches the school!' };
+let bossText = '';
+function renderBosses() {
+  const row = $('mini-boss-row'), cur = bossChoice();
+  row.innerHTML = '';
+  for (const id of Object.keys(BOSSES)) {
+    const info = ZOMBIE_INFO[id], b = document.createElement('button');
+    b.className = 'diff-btn' + (id === cur ? ' selected' : '');
+    b.innerHTML = `<img src="${spriteURL(info.sprite)}" alt=""><span class="db-name">${info.name}</span>`;
+    b.addEventListener('click', () => { SFX.click(); localStorage.setItem('ld:boss', id); renderBosses(); });
+    row.appendChild(b);
+  }
+  $('mini-desc').textContent = BOSS_DESC[cur] || bossText;
+}
 function openMini(mode) {
   pendingMini = mode;
   $('mini-title').textContent = mode === 'blitz' ? '📚 Book Blitz' : '🔊 Boss Exam';
   $('mini-desc').textContent = mode === 'vase'
     ? 'No defenders this time: every right answer launches a flying book down the most crowded lane. Three in a row sweeps ALL five lanes — a wrong answer makes the crowd speed up.'
     : 'A duel of answers against El Duro. Each right answer is a direct hit from all five teachers; each wrong one lets him push forward. Stop him before he reaches the school!';
+  $('mini-boss-row').classList.toggle('hidden', mode !== 'boss');
+  if (mode === 'boss') { bossText = $('mini-desc').textContent; renderBosses(); }
   const wrap = $('mini-levels');
   wrap.innerHTML = '';
   for (const lvl of LEVELS) {
