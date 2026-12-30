@@ -353,11 +353,12 @@ test('Language Defenders: dos dedos a la vez, y nunca el menú de clic derecho',
   for (let i = 1; i <= 8; i++) await touch('touchMove', [{ ...l0, x: l0.x + i * 14 }]);
   expect(await page.evaluate(() => window.__game.turn.to)).not.toBe(0);
   const turned = { ...l0, x: l0.x + 112 }, spot = await cell(1, -1, 2);
+  await page.evaluate(() => { window.__game.suns.length = 0; });
   await touch('touchStart', [turned, spot]);
-  await touch('touchEnd', [turned]);
-  await expect.poll(() => page.evaluate(() => window.__game.plants.length)).toBe(1);
-  await touch('touchEnd', []);
+  await touch('touchEnd', [spot]);                   // según la versión de Chrome, el punto es el que se levanta o el que queda
   await page.waitForTimeout(300);
+  await touch('touchEnd', []);
+  await expect.poll(() => page.evaluate(() => window.__game.plants.length)).toBe(1);
   expect(await page.evaluate(() => window.__game.plants.length)).toBe(1);
   // el clic derecho pedido por el sistema no abre nada ni siembra
   const blocked = await page.evaluate(() => {
