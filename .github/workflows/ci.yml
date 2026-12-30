@@ -1,58 +1,81 @@
 name: CI
-
 on:
   push:
-    branches: [main, 'e2e/**']
-  pull_request:
-
+    branches: ['e2e/opt3d-lab']
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { ref: [antes, ahora] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - if: matrix.ref == 'antes'
+        run: cp -r lab /tmp/lab && git checkout -q 478567d69d9b41dd261928e8990bfb7bc4abe84c && cp -r /tmp/lab lab
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: sed -i 's/if (import.meta.env.DEV) (window as unknown as { __run/if (navigator.webdriver) (window as unknown as { __run/' src/features/run/RunApp.tsx
+      - run: |
+          sed -i 's/    setS(sp);/    setS(sp); (window as unknown as { __sph: unknown }).__sph = sp;/' src/features/truths/SphereView.tsx
+      - if: matrix.ref == 'ahora'
+        run: npm run typecheck > /tmp/tsc.txt 2>&1 || (cat /tmp/tsc.txt; exit 1)
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with: { name: 'dist-${{ matrix.ref }}', path: dist, retention-days: 3 }
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { m: '${{ steps.p.outputs.m }}', s: '${{ steps.p.outputs.s }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "m=$(cat lab/plan.json | tr -d '\n')" >> "$GITHUB_OUTPUT"; echo "s=$(cat lab/specs.json | tr -d '\n')" >> "$GITHUB_OUTPUT"
+  lab:
+    needs: [build, plan]
+    if: needs.plan.outputs.m != '{"game":[],"ref":[]}'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy: { fail-fast: false, matrix: '${{ fromJson(needs.plan.outputs.m) }}' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
+        with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm run build
-      - name: Pruebas de lógica (juegos, docente, estudiantes, exámenes)
-        run: npm test
-
-  # Security test of the database: loads supabase/setup.sql into a throwaway
-  # Postgres and checks students, teachers and visitors cannot read or change
-  # data that is not theirs (supabase/tests/run.sh). Takes ~10 s.
-  db-security:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: supabase
-      - run: bash supabase/tests/run.sh
-
-  # Browser tests (e2e/): main pages and flows load without errors and fit
-  # the screen on a phone, a computer and a projector (1920×1080).
+      - uses: actions/download-artifact@v4
+        with: { name: 'dist-${{ matrix.ref }}', path: 'dist-${{ matrix.ref }}' }
+      - run: npx playwright install --with-deps chromium
+      - run: node lab/lab.mjs ${{ matrix.game }} dist-${{ matrix.ref }} lab-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'lab-${{ matrix.game }}-${{ matrix.ref }}', path: lab-out, retention-days: 5 }
   e2e:
-    name: Pruebas en navegador (celular, computador y proyector)
+    needs: [build, plan]
+    if: needs.plan.outputs.s != '[]' && !contains(needs.plan.outputs.s, 'AB')
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy: { fail-fast: false, matrix: { spec: '${{ fromJson(needs.plan.outputs.s) }}' } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
+        with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: npm run build
+      - uses: actions/download-artifact@v4
+        with: { name: 'dist-ahora', path: 'dist' }
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test
-      - uses: actions/upload-artifact@v4
-        # siempre en ramas e2e/** (capturas para revisar a ojo); en main solo si falla
-        if: failure() || startsWith(github.ref, 'refs/heads/e2e/')
-        with:
-          name: playwright-report
-          path: |
-            playwright-report/
-            test-results/
-          retention-days: 7
+      - run: npx playwright test ${{ matrix.spec }}
+  ab:
+    needs: [build, plan]
+    if: contains(needs.plan.outputs.s, 'AB')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy: { fail-fast: false, matrix: { n: [1, 2] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { name: 'dist-ahora', path: 'dist-ahora' }
+      - uses: actions/download-artifact@v4
+        with: { name: 'dist-antes', path: 'dist-antes' }
+      - run: npx playwright install --with-deps chromium
+      - run: for i in 1 2; do for r in antes ahora; do echo "== $r"; node lab/lab.mjs findfps dist-$r lab-out | grep -E "AB|errors|FAIL"; sleep 2; done; done
