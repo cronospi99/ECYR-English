@@ -571,7 +571,7 @@ const doNotDisturb: Make = (h) => {
   for (let i = 0; i < 3; i++) T.add('box', 0x15161c, [0, 0.235 - i * 0.022, -0.294], [0.13, 0.008, 0.008]);
   for (const s of [-1, 1]) T.m('rubber').cap(0x2b2b33, [s * 0.1, 0.31, -0.13], [s * 0.112, 0.12, 0.105], 0.017);
   T.m('metal').cap(0x8892a6, [-0.05, 0.325, -0.2], [0.05, 0.325, -0.2], 0.011).m('rubber');
-  const cable: V3[] = [[0.1, 0.3, -0.18], [0.17, 0.35, -0.08], [0.2, 0.3, 0.05], [0.15, 0.24, 0.16], [0.07, 0.235, 0.24]];
+  const cable: V3[] = [[0.1, 0.3, -0.18], [0.17, 0.35, -0.08], [0.2, 0.3, 0.05], [0.14, 0.18, 0.15], [0.05, 0.08, 0.225]];
   for (let i = 1; i < cable.length; i++) T.cap(CASE, cable[i - 1], cable[i], 0.0095);
   T.m('auto');
   // chunky trainers, laces undone (no time for that)
@@ -596,8 +596,9 @@ const doNotDisturb: Make = (h) => {
   for (const [x, y] of [[-0.084, 0.158], [-0.048, 0.158], [-0.084, 0.122]]) P.add('cyl', 0x15161c, [x, y, 0.041], [0.015, 0.01, 0.015], [Math.PI / 2, 0, 0]);
   P.m('plastic').ring(PAD, 0.036, 0.007, [0.02, -0.05, 0.033]).m('auto');
   // what is on: a clip in the middle, its play mark, a heart button and comments nobody reads
-  P.lit('box', 0x3a2a8c, [0, 0.055, -0.0155], [0.19, 0.2, 0.003], [0, 0, 0], 0.9).lit('cone', 0xffffff, [-0.004, 0.055, -0.0175], [0.032, 0.05, 0.003], [0, 0, Math.PI / 2], 1.4);
-  for (let i = 0; i < 3; i++) P.lit('box', i ? 0x2f58e0 : 0xff4d7a, [0.02 - i * 0.012, -0.085 - i * 0.032, -0.0155], [0.13 - i * 0.024, 0.014, 0.003], [0, 0, 0], 1);
+  const clip = b.part('clip', 'phone', [0, 0, 0]);
+  clip.lit('box', 0x3a2a8c, [0, 0.055, -0.0155], [0.19, 0.2, 0.003], [0, 0, 0], 0.9).lit('cone', 0xffffff, [-0.004, 0.055, -0.0175], [0.032, 0.05, 0.003], [0, 0, Math.PI / 2], 1.4);
+  for (let i = 0; i < 3; i++) clip.lit('box', i ? 0x2f58e0 : 0xff4d7a, [0.02 - i * 0.012, -0.085 - i * 0.032, -0.0155], [0.13 - i * 0.024, 0.014, 0.003], [0, 0, 0], 1);
   // notifications: a heart, a bell and a speech bubble that will not go away
   const note = (name: string) => b.part(name, 'turn', [0, 1, 0]);
   const heart = note('n0');
@@ -634,6 +635,7 @@ const doNotDisturb: Make = (h) => {
     for (const [arm, v] of [[p.armL, handL], [p.armR, handR]] as const) v.set(0, -0.3, 0.02).applyEuler(arm.rotation).add(arm.position);
     p.phone.rotation.set(0.5 + lift * 0.25 + up * 0.2, side * 0.12 * rest, Math.sin(t * 19) * 0.2 * lift + laugh * 0.03);
     p.phone.position.addVectors(handL, handR).multiplyScalar(0.5).add(handL.set(0, 0.085, 0.012).applyEuler(p.phone.rotation));
+    p.clip.scale.setScalar(low ? 0.001 : 1);     // nothing but a red screen
     // notifications circle the head and pop to the beat; with no battery there are none
     for (let i = 0; i < 3; i++) {
       const n = p['n' + i], a = t * 0.9 + i * 2.094, k = Math.max(0.001, (1 - lift) * (0.92 + 0.22 * Math.pow(Math.abs(Math.sin(t * 2.4 + i * 1.7)), 8)));
