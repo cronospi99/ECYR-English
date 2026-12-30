@@ -51,7 +51,7 @@ export function TaskScreen({ client, isHost }: { client: DoodleClient; isHost?: 
   const draw = task.kind === 'draw';
   return (
     <div className="relative h-full">
-      <div className="dd-page flex flex-col !px-3 min-[900px]:!px-[2.200vw]" inert={task.done}>
+      <div className={cn('dd-page flex flex-col !px-3 min-[900px]:!px-[2.200vw]', draw && 'dd-drawing')} inert={task.done}>
         <header className="mx-auto flex w-full max-w-[1240px] items-center gap-3">
           {wide && task.kind !== 'write' && <Mascot pose={info.pose} size={76} className="-my-1 shrink-0" />}
           <div className="min-w-0 flex-1">
@@ -67,7 +67,7 @@ export function TaskScreen({ client, isHost }: { client: DoodleClient; isHost?: 
             <>
               <Telegram text={task.prompt ?? t('(no sentence — draw anything!)', '(sin frase: ¡dibuja lo que quieras!)')} />
               <div className="dd-panel dd-board mx-auto w-full p-2.5 min-[900px]:p-4" style={{ maxWidth: wide ? 'calc(var(--dd-board-h)*1.3334 + 384px)' : undefined, ['--dd-board-h' as string]: wide ? `calc(100dvh - ${task.prompt && task.prompt.length > 60 ? 270 : 236}px - var(--dd-bar))` : isHost ? '42dvh' : '52dvh' }}>
-                <DrawingBoard compact hideDownload aspect={4 / 3} maxHeight="var(--dd-board-h)" exportMax={MAX_DRAWING} exportRef={exportRef} onChange={(ink) => { hasInk.current = ink; }} onDone={(img) => send(img)} doneLabel={t('Done!', '¡Listo!')} />
+                <DrawingBoard compact shapes hideDownload aspect={4 / 3} maxHeight="var(--dd-board-h)" exportMax={MAX_DRAWING} exportRef={exportRef} onChange={(ink) => { hasInk.current = ink; }} onDone={(img) => send(img)} doneLabel={t('Done!', '¡Listo!')} />
               </div>
             </>
           ) : (

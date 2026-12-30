@@ -45,6 +45,16 @@ export function ToolButton({
   );
 }
 
+/** Outline or painted shapes: a square cut in two, and all painted when it is on. */
+export function FilledIcon({ size = 22, on }: { size?: number; on?: boolean }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinejoin="round" aria-hidden>
+      <path d={on ? 'M4 4H20V20H4Z' : 'M20 4V20H4Z'} fill="currentColor" stroke="none" />
+      <rect x="4" y="4" width="16" height="16" rx="2.5" />
+    </svg>
+  );
+}
+
 /** A tight group of buttons on a soft fill, so related tools read as one unit. */
 export function Group({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cn('bg-fill-2 flex shrink-0 items-center gap-0.5 rounded-[14px] p-0.5', className)}>{children}</div>;

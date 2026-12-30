@@ -53,6 +53,23 @@ personaje.
 
 
 ======================================================================
+DICIEMBRE 2026 — FORMAS EN YOU DRAW Y PASS THE DOODLE
+======================================================================
+
+Sin pasos en Supabase. No se cambió ningún texto, palabra ni audio.
+
+  • Seis formas nuevas en los dos juegos: línea, flecha, rectángulo,
+    círculo, triángulo y estrella, en una fila junto a las herramientas.
+  • Se arrastra el dedo para ponerla del tamaño que se quiera, viéndola
+    mientras se arrastra. Con un toque sale una de buen tamaño.
+  • "Filled shapes" las pone rellenas en vez de solo con borde.
+  • Usan el color y el grosor elegidos; deshacer quita la forma entera, y
+    el borrador y el balde funcionan sobre ellas.
+  • Lo casi redondo queda redondo y lo casi recto queda recto.
+  • Prueba nueva: node scripts/test-draw-shapes.mjs (va en npm test).
+
+
+======================================================================
 DICIEMBRE 2026 — MEJOR IMAGEN EN TWO TRUTHS, BORDER HOP Y FIND THEM
 ======================================================================
 
