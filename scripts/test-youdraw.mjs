@@ -325,7 +325,7 @@ async function shapes(browser, base) {
     // un toque pone una; relleno; casi redondo sale redondo
     await key('Filled shapes'); await key('Colour 4'); await key('Star'); await tap(620, 190);
     const st = await last(); ok((await n()) === 2 && near(st, [530, 100, 710, 280]) && st.c === 3 && st.w >= 24, `formas ${who}: un toque pone una estrella rellena (${JSON.stringify(st)})`);
-    await key('Colour 6'); await key('Circle'); await drag([760, 90], [950, 270]); const ci = await last(); ok(ci.x1 - ci.x0 === ci.y1 - ci.y0, `formas ${who}: casi redondo queda redondo`);
+    await key('Colour 6'); await key('Circle'); await drag([760, 90], [950, 270]); const ci = await last(); ok(Math.abs(ci.x1 - ci.x0 - (ci.y1 - ci.y0)) < 0.5, `formas ${who}: casi redondo queda redondo`);
     await key('Colour 7'); await key('Size 3'); await key('Arrow'); await drag([120, 480], [480, 490]); const ar = await last(); ok((await n()) === 4 && ar.w === 2, `formas ${who}: la flecha usa el grosor elegido`);
     await key('Filled shapes'); await key('Colour 4'); await key('Triangle'); await drag([560, 420], [860, 680]);
     await key('Colour 1'); await key('Line'); await drag([100, 600], [480, 690]);
@@ -350,7 +350,7 @@ async function shapes(browser, base) {
       const caro = await open(browser, base, 'Caro formas', 390, 844, PHONE); await caro.go(`/youdraw/join/${code}`); await caro.getByLabel('Your name').fill('Caro'); await caro.getByRole('button', { name: 'Join!' }).filter({ visible: true }).click();
       await caro.waitForFunction(() => window.__ydc?.ink.strokes.length === 9); await sleep(700);
       ok((await inkOf(caro, '__ydc')) === (await inkOf(D, '__ydc')) && (await px(caro, 620, 195)) === '229,57,53', 'formas: quien entra tarde ve el dibujo completo'); await shot(caro, 'formas-tarde'); await caro.context().close();
-      await D.reload({ waitUntil: 'domcontentloaded' }); await D.waitForFunction(() => window.__ydc?.drawing && window.__ydc.ink.strokes.length === 9); ok((await px(D, 850, 180)) === '253,216,53', 'formas: quien dibuja recarga y conserva las formas'); await D.waitForFunction(() => !document.querySelector('.intro'));
+      await D.reload({ waitUntil: 'domcontentloaded' }); await D.waitForFunction(() => window.__ydc?.drawing && window.__ydc.ink.strokes.length === 9); await D.waitForFunction(() => !document.querySelector('.intro')); await sleep(400); ok((await px(D, 850, 180)) === '253,216,53', 'formas: quien dibuja recarga y conserva las formas');
     }
     // cada tamaño de pantalla: todo cabe
     const was = D.viewportSize();

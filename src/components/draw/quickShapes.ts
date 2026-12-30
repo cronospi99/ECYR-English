@@ -62,7 +62,7 @@ export function shapePoints(shape: QuickShape, a: XY, b: XY, size: number): numb
   } else {
     // enough sides for a smooth edge on a projector, few enough to travel light; to a tenth, or it would look cut with a knife
     const tenth = (v: number) => Math.round(v * 10) / 10;
-    const n = Math.round(Math.max(24, Math.min(96, Math.sqrt(Math.max(w, h)) * 4)));
+    const n = 4 * Math.round(Math.max(6, Math.min(24, Math.sqrt(Math.max(w, h)))));
     for (let i = 0; i < n; i++) { const t = -Math.PI / 2 + (i / n) * Math.PI * 2; p.push(tenth(x + (w / 2) * (1 + Math.cos(t))), tenth(y + (h / 2) * (1 + Math.sin(t)))); }
   }
   p.push(p[0]!, p[1]!);
