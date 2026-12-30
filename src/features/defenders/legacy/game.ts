@@ -30,6 +30,8 @@ export const EASE = [
   { shadows: 3, glow: 3, edges: 2, particles: 0.5 },
   { shadows: 4, glow: 4, edges: 2, particles: 0.3 },
 ];
+// The most waves a battle can grow to while it is being played.
+const MAX_WAVES = 30;
 const _v = new THREE.Vector3(), _tint = new THREE.Color(), _white = new THREE.Color(0xffffff);
 // overshoots a little past 1 and settles: things land with weight
 const backOut = (t) => { const u = t - 1; return 1 + 2.7 * u * u * u + 1.7 * u * u; };
@@ -1115,8 +1117,8 @@ export class Game {
     // A tap acts when it is lifted; a sideways drag turns the yard instead and never plants anything.
     const c = this.canvas, held = this._held = new Map();
     c.addEventListener('pointerdown', (e) => {
-      if (this.state !== 'playing') return;
-      const p = { x: e.clientX, y: e.clientY, from: 0, drag: false, done: this._pickSun(e) };
+      if (this.state !== 'playing' || (e.pointerType === 'mouse' && e.button)) return;   // some touch boards send two fingers as a right click
+      const p = { x: e.clientX, y: e.clientY, from: 0, drag: false, slid: false, done: this._pickSun(e) };
       held.set(e.pointerId, p);
       try { c.setPointerCapture(e.pointerId); } catch { }
       if (!p.done && e.pointerType !== 'mouse') this._onMove(e);       // a finger sees the tile it is on before letting go
@@ -1125,6 +1127,7 @@ export class Game {
       const p = held.get(e.pointerId);
       if (!p || p.done) { this._onMove(e); return; }
       const dx = e.clientX - p.x, dy = e.clientY - p.y;
+      if (Math.hypot(dx, dy) > 40) p.slid = true;
       if (!p.drag && Math.abs(dx) > (e.pointerType === 'mouse' ? 8 : this.selectedCard ? 24 : 14) && Math.abs(dx) > Math.abs(dy) * 1.2 && ![...held.values()].some((o) => o.drag)) {
         p.drag = true; p.x = e.clientX; p.from = this.turn.to;
         this.highlight.visible = false; this._setGhost(null); c.style.cursor = 'grabbing';
@@ -1140,7 +1143,8 @@ export class Game {
       held.delete(e.pointerId);
       if (p.drag) { c.style.cursor = ''; if (Math.abs(this.turn.to) < this.turnMax * 0.1) this.turn.to = 0; this._turned(); return; }   // near the middle it settles straight
       if (e.pointerType !== 'mouse') this.highlight.visible = false;
-      if (act && !p.done) this._onClick(e);
+      // a second finger that slid while the first one was turning the yard is not a tap
+      if (act && !p.done && !(p.slid && [...held.values()].some((o) => o.drag))) this._onClick(e);
     };
     c.addEventListener('pointerup', (e) => lift(e, true));
     c.addEventListener('pointercancel', (e) => lift(e, false));
@@ -1790,6 +1794,32 @@ export class Game {
     const n = this.waveNum;
     const tot = this.endless ? '∞' : this.totalWaves;
     return `🌊 Wave ${n}/${tot}`;
+  }
+
+  /** Only a battle with a last wave can grow or shrink (not the class race, Book Blitz or the Boss Exam). */
+  get hasWaves() { return this.mode === 'classic' && !this.endless; }
+  /** The fewest waves it can be left with: the one being fought, or the next one if they are resting. */
+  get waveFloor() { return Math.max(1, this.waveNum + (this.waveState === 'intro' || this.waveState === 'rest' ? 1 : 0)); }
+  get waveCeil() { return Math.max(MAX_WAVES, this.waveFloor); }
+  /** More or fewer waves with the battle already on. Nothing on the board changes. Returns how many there are now. */
+  setWaves(n) {
+    if (!this.hasWaves) return 0;
+    this.totalWaves = THREE.MathUtils.clamp(Math.round(n), this.waveFloor, this.waveCeil);
+    if (this.waveState === 'spawning' || this.waveState === 'clearing') this.hooks.onWave(this.waveSpawned / Math.max(this.waveTotal, 1), 1, `${this._waveLabel()} — 📱 incoming`);
+    return this.totalWaves;
+  }
+  /** After winning: the same yard, defenders, ideas and score, with more waves to come. */
+  keepPlaying(more) {
+    if (this.state !== 'won' || !this.hasWaves) return false;
+    this.totalWaves = Math.min(this.waveNum + more, this.waveNum + MAX_WAVES);
+    this.state = 'playing';
+    this.waveState = 'rest'; this.waveTimer = 6;
+    this.sunAmount += 25;
+    this._dt();
+    this.hooks.onSun(this.sunAmount);
+    this.hooks.onWave(1, 1, '😌 Rest… next wave soon');
+    this.hooks.onCards(this.cards);
+    return true;
   }
 
   _updateWaves(dt) {

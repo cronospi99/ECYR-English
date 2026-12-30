@@ -17,7 +17,12 @@
      recargar la página con el gesto de "tirar para refrescar" durante la partida */
   -webkit-text-size-adjust:100%; text-size-adjust:100%;
   overscroll-behavior:none;
+  touch-action:pan-x pan-y;   /* se puede desplazar una lista, pero dos dedos no hacen zoom en plena partida */
 }
+#hud, #quiz-modal { touch-action:none; }
+#quiz-modal .quiz-box { touch-action:pan-y; }
+#card-tray { touch-action:pan-x; }
+img { -webkit-user-drag:none; -webkit-touch-callout:none; }
 /* Todo lo que se toca responde al primer toque: sin el retardo de 300 ms ni el
    zoom por doble toque que traen iOS y Android por defecto. */
 button, .plant-card, .stage-card, .level-btn, .mini-btn, .alm-card, .unit-chip,
@@ -239,6 +244,16 @@ button, .plant-card, .stage-card, .level-btn, .mini-btn, .alm-card, .unit-chip,
 .wave-bar-outer { height:12px; background:#3a2410; border-radius:8px; border:2px solid #2e1d09; margin:4px 0 2px; overflow:hidden; }
 .wave-bar-inner { height:100%; width:0%; background:linear-gradient(#b8e986,#7ac142); transition:width .5s; border-radius:6px; }
 #wave-label { font-size:12px; font-weight:700; opacity:.9; }
+/* más o menos oleadas con la batalla ya empezada: − y + a los lados del rótulo */
+.wave-row { display:flex; align-items:center; justify-content:center; gap:8px; }
+.wave-row #wave-label { flex:1 1 auto; min-width:0; }
+.wave-step {
+  position:relative; flex:0 0 auto; width:28px; height:28px; padding:0; border-radius:8px; pointer-events:auto; cursor:pointer;
+  font:900 18px/1 'Nunito',sans-serif; color:#ffe9a8; background:rgba(0,0,0,.28); border:2px solid rgba(255,233,168,.4);
+}
+.wave-step::after { content:''; position:absolute; inset:-8px; }   /* el dedo tiene más sitio del que se ve */
+.wave-step:active { transform:translateY(1px); }
+.wave-step:disabled { opacity:.35; cursor:default; }
 .hud-buttons { display:flex; gap:6px; pointer-events:auto; }
 .hud-btn {
   width:46px; height:46px; font-size:17px; font-weight:800; color:#ffe9a8; cursor:pointer;
