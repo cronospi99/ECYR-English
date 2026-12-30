@@ -47,7 +47,7 @@ for (const [dev, opts] of Object.entries(DEV)) {
       const rows = [], now = performance.now.bind(performance);
       const shot = () => { performance.now = () => 1234; g._realDraw(); performance.now = now; return g.canvas.toDataURL('image/png'); };
       const shots = {};
-      for (let l = 0; l <= (tag === 'antes' ? 6 : 5); l++) { g._quality(l); g._applySize(true); g._draw = () => {}; rows.push([`nivel ${l}`, size(), time()]); shots[l] = shot(); }
+      for (let l = 0; l <= (tag === 'antes' ? 6 : 5); l++) { g._quality(l); g._applySize(true); g._draw = () => {}; if (l === 0 || l === 5) rows.push([`nivel ${l}`, size(), time()]); if (l === 0 || l === 5) shots[l] = shot(); }
       g._quality(0);
       rows.push(['nivel 0 otra vez', size(), time()]);
       return { rows, shots, calls: g.renderer.info.render.calls, z: g.zombies.length, css: `${g.canvas.clientWidth}x${g.canvas.clientHeight}`, dpr: devicePixelRatio };

@@ -27,9 +27,27 @@ jobs:
         with: { name: dist, path: dist }
       - run: npx playwright install --with-deps chromium
       - run: node lab/fotos.mjs dist fotos
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: fotos, path: fotos, retention-days: 3 }
+      - if: always()
+        run: node lab/ver.mjs fotos
+  compara:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: { SOLO: '${{ matrix.solo }}' }
+    strategy: { fail-fast: false, matrix: { solo: [pc, cel] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: antes, ref: 1a74149025987cfb0c62bc0ea007ad0832b8b8ba }
+      - uses: actions/checkout@v4
+        with: { path: ahora }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: cd antes && npm ci && npm run build
+      - run: cd ahora && npm ci
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: ahora/dist }
+      - run: cd ahora && npx playwright install --with-deps chromium && cp -r ../antes/dist dist-antes
+      - run: cd ahora && node lab/lab.mjs dist-antes lab-out antes && node lab/lab.mjs dist lab-out ahora && node lab/ver.mjs lab-out si
   e2e:
     needs: build
     runs-on: ubuntu-latest
