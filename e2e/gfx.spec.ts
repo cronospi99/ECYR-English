@@ -18,7 +18,8 @@ test('los estudiantes no ven el medidor 3D', async ({ page }, info) => {
 
 for (const [game, path] of [['English Run', '/run']] as const) {
   test(`${game}: el medidor cuenta, y al salir tres veces no queda nada`, async ({ page }, info) => {
-    test.skip(info.project.name !== 'desktop'); test.setTimeout(240_000); // (sin tarjeta gráfica, cambiar de página tarda)
+    test.skip(info.project.name !== 'desktop'); test.setTimeout(240_000);
+    await page.setViewportSize({ width: 640, height: 400 }); // sin tarjeta gráfica cada cuadro lo dibuja el procesador: en grande no deja tiempo ni para cambiar de página
     const errors = await guard(page), canvas = page.locator('canvas[data-engine]');
     await open(page, `${path}?medir=1`);
     await expect(page.locator('[data-ecyr-perf]')).toBeVisible({ timeout: 20_000 });
