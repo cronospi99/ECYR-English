@@ -30,6 +30,13 @@ const MAX_POINTS = 24_000;
 /* ----------------------------------------------------------------- drawing */
 /** Drawing space: 1000 × 750 (4:3), whatever the screen. */
 export const INK_W = 1000, INK_H = 750;
+/** The sheet: which part of that space the drawer sees. A phone standing up or lying down draws on a taller or wider
+    one, as big as its screen allows; the scale is always the same, so a screen that shows the whole space (a game
+    opened before sheets existed) still sees the full drawing, never stretched. [x, y, width, height] */
+export type Sheet = readonly [number, number, number, number];
+export const SHEETS: readonly Sheet[] = [[0, 0, INK_W, INK_H], [219, 0, 562, INK_H], [0, 94, INK_W, 562]];
+export const SHEET_TALL = 1, SHEET_FLAT = 2;
+export const sheetRatio = (i: number) => { const s = SHEETS[i] ?? SHEETS[0]!; return s[2] / s[3]; };
 export const INK_COLORS = ['#1b1b1f', '#ffffff', '#8a8f98', '#e53935', '#ff8f00', '#fdd835', '#43a047', '#1b5e20', '#29b6f6', '#1e40af', '#8e24aa', '#f06292', '#795548', '#f5c49a'];
 export const INK_SIZES = [4, 9, 18, 36];
 /** Drawing tools. A stroke's `w` carries both: size + INK_SIZES.length × tool (so old strokes are pencil).
@@ -126,7 +133,8 @@ export type Phase = 'lobby' | 'spin' | 'choose' | 'draw' | 'result' | 'end';
 export interface Settings { level: YdLevel; time: number; reveal: number; rounds: number }
 export interface PubPlayer { peer: string; name: string; av: number; score: number; online: boolean; guessed: boolean; gain: number }
 export interface Pub { ph: Phase; round: number; rounds: number; drawer: string | null; mask: string; left: number; total: number; word: string | null; auto: boolean; set: Settings; players: PubPlayer[]; drawerGain: number;
-  /** The projector understands painted shapes. One opened before they existed doesn't say so, and would drop them. */ solid?: boolean }
+  /** The projector understands painted shapes. One opened before they existed doesn't say so, and would drop them. */ solid?: boolean;
+  /** The sheet of this drawing (index of SHEETS). */ sheet?: number }
 /** Guess feed: a wrong guess (g), someone got it (ok), or a line from the game (sys). */
 export interface FeedE { n?: string; av?: number; g?: string; ok?: boolean; sys?: string }
 
@@ -154,6 +162,8 @@ export class YdHost {
   drawerGain = 0;
   feed: FeedE[] = [];
   ink = new Ink();
+  /** Sheet of this turn, chosen by the drawer's screen. */
+  sheet = 0;
   /** Hidden-letter reveal: letter positions in reveal order and when each one shows (ms since the start). */
   private revealAt: { i: number; at: number }[] = [];
   private shown = new Set<number>();
@@ -195,7 +205,7 @@ export class YdHost {
     const showWord = this.phase === 'result' || this.phase === 'end';
     return {
       ph: this.phase, round: this.round, rounds: this.set.rounds, drawer: this.drawer, mask: this.mask, left: Math.max(0, this.endsAt - Date.now()), total: this.total,
-      word: showWord ? this.word || null : null, auto: this.auto, set: this.set, players: this.list, drawerGain: this.drawerGain, solid: true,
+      word: showWord ? this.word || null : null, auto: this.auto, set: this.set, players: this.list, drawerGain: this.drawerGain, solid: true, sheet: this.sheet,
     };
   }
 
@@ -234,6 +244,14 @@ export class YdHost {
     switch (d.k) {
       case 'hello': return this.hello(peer, d);
       case 'pick': if (peer === this.drawer && this.phase === 'choose') this.pick(Number(d.i) | 0); return;
+      case 'sheet': {
+        // the drawer's phone chooses it before the first stroke; with something drawn it stays, so nothing moves
+        const i = Number(d.i);
+        if (peer !== this.drawer || (this.phase !== 'choose' && this.phase !== 'draw') || !SHEETS[i] || this.ink.strokes.length || i === this.sheet) return;
+        this.sheet = i;
+        this.bump();
+        return;
+      }
       case 'ink': {
         if (peer !== this.drawer || this.phase !== 'draw' || !Array.isArray(d.o)) return;
         for (const raw of d.o.slice(0, 60)) {
@@ -361,6 +379,7 @@ export class YdHost {
     this.choices = [];
     this.shown.clear();
     this.drawerGain = 0;
+    this.sheet = 0;
     for (const p of this.players.values()) { p.guessed = false; p.gain = 0; p.late = false; }
     this.ink.clear();
     this.pendingInk.push(['x']);
@@ -535,6 +554,8 @@ export class YdClient {
   same: { name: string; av: number } | null = null;
   feed: FeedE[] = [];
   ink = new Ink();
+  /** The sheet this phone has asked for in its turn. */
+  private wish: number | null = null;
   private round = -1;
   private ph: Phase | null = null;
   private outbox: InkOp[] = [];
@@ -564,6 +585,20 @@ export class YdClient {
   pick(i: number) { if (this.choices.length) { this.relay.send({ k: 'pick', i }, 'host'); this.choices = []; this.bump(); } }
   guess(g: string) { const v = g.trim(); if (v) this.relay.send({ k: 'guess', g: v.slice(0, 40) }, 'host'); }
 
+  /** Sheet of the drawing on screen. The drawer sees at once the one just asked for. */
+  get sheet() {
+    if (this.st?.sheet === undefined) return 0; // a projector that doesn't know about sheets
+    return this.wish !== null && this.drawing ? this.wish : this.st.sheet;
+  }
+  /** Ask for a sheet (before drawing, or with the paper blank again). */
+  setSheet(i: number) {
+    if (this.st?.sheet === undefined || this.st.drawer !== this.peer || this.ink.strokes.length || (this.wish === i && this.st.sheet === i)) return;
+    this.wish = i;
+    this.sendInk(); // whatever left the paper blank goes first
+    this.relay.send({ k: 'sheet', i }, 'host');
+    this.bump();
+  }
+
   /* drawing (only while it is my turn): drawn here at once, sent in batches */
   draw(id: number, c: number, w: number, p: number[]) {
     if (!this.drawing || this.ink.points >= MAX_POINTS) return;
@@ -592,7 +627,7 @@ export class YdClient {
         if (Array.isArray(d.feed)) { this.feed.push(...(d.feed as FeedE[])); if (this.feed.length > 40) this.feed.splice(0, this.feed.length - 40); }
         break;
       }
-      case 'cv': this.ink.load(d.s as Stroke[], !!d.first); break;
+      case 'cv': this.ink.load(d.s as Stroke[], !!d.first); if (this.ink.strokes.length) this.wish = null; break; // back with a drawing begun: its sheet stands
       case 'feed': this.feed = (d.all as FeedE[]) ?? []; break;
       case 'you': this.choices = Array.isArray(d.choices) ? d.choices.map(String) : []; if (this.choices.length) this.onSound?.('turn'); break;
       case 'word': this.word = String(d.word ?? ''); break;
@@ -611,7 +646,7 @@ export class YdClient {
     if (this.status === 'connecting') this.status = 'in';
     // a new turn: forget the last word, choices and my drawing
     if (st.round !== this.round || (st.ph === 'spin' && this.ph !== 'spin') || (st.ph === 'lobby' && this.ph !== 'lobby')) {
-      this.word = null; this.gain = 0; this.choices = []; this.outbox = [];
+      this.word = null; this.gain = 0; this.choices = []; this.outbox = []; this.wish = null;
       this.ink.clear();
     }
     if (st.ph === 'lobby' && this.ph && this.ph !== 'lobby') this.feed = [];

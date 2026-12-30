@@ -6,20 +6,21 @@ import { cn } from '@/lib/cn';
 import { DrawingBoard } from '@/components/draw/DrawingBoard';
 import { t } from '@/features/classwars/i18n';
 import { IDEAS, MAX_DRAWING, TEXT_MAX, type DoodleClient } from '../game';
-import { useWide } from '@/components/doodlelab/hooks';
+import { isPhone, useMedia, useWide } from '@/components/doodlelab/hooks';
 import { buzz, sfx } from '../fx/sfx';
 import { useSky } from '@/components/doodlelab/sky';
 import { Btn } from '@/components/doodlelab/ui/kit';
+import { DrawDesk } from '@/components/doodlelab/ui/DrawDesk';
 import { KIND, KindIcon, StepRail } from '../ui/steps';
 import { AtomTimer } from '../ui/Timer';
 import { Mascot } from '@/components/doodlelab/Mascot';
 import { Waiting } from './Waiting';
 
 /** The sentence that arrived by tube. */
-function Telegram({ text }: { text: string }) {
+function Telegram({ text, slim }: { text: string; slim?: boolean }) {
   return (
-    <div className="dd-unroll dd-telegram" data-testid="dd-prompt">
-      <span className="dd-h block text-center" style={{ fontSize: text.length > 70 ? 'clamp(19px,1.900vw,30px)' : 'clamp(22px,2.300vw,38px)', lineHeight: 1.16 }}>“{text}”</span>
+    <div className={cn('dd-unroll dd-telegram', slim && 'slim')} data-testid="dd-prompt">
+      <span className="dd-h block text-center" style={{ fontSize: slim ? (text.length > 70 ? 17 : 20) : text.length > 70 ? 'clamp(19px,1.900vw,30px)' : 'clamp(22px,2.300vw,38px)', lineHeight: 1.16 }}>“{text}”</span>
     </div>
   );
 }
@@ -49,9 +50,33 @@ export function TaskScreen({ client, isHost }: { client: DoodleClient; isHost?: 
   const words = text.trim().split(/\s+/).filter(Boolean).length;
   const idea = () => { const pool = [...IDEAS.easy, ...IDEAS.mid, ...IDEAS.hard]; setText(pool[Math.floor(Math.random() * pool.length)]!); };
   const draw = task.kind === 'draw';
+  // on a phone: the sheet as big as it fits, standing up or lying down; once there is ink, turning the phone keeps it
+  const [desk] = useState(() => draw && isPhone()), flat = useMedia('(orientation: landscape)');
+  const [inked, setInked] = useState(false), sheet = useRef(1);
+  if (!inked) sheet.current = flat ? 16 / 9 : 3 / 4;
+  if (desk) {
+    const clock = <AtomTimer endsAt={task.endsAt} kind={task.kind} size={flat ? 46 : 52} />;
+    const line = <Telegram slim text={task.prompt ?? t('(no sentence — draw anything!)', '(sin frase: ¡dibuja lo que quieras!)')} />;
+    const done = <Btn className="!min-h-[46px] shrink-0 !px-[1.1rem]" onClick={() => send(exportRef.current?.() ?? null)}>{t('Done!', '¡Listo!')}</Btn>;
+    return (
+      <div className="relative h-full">
+        <div className="dd-page dd-desk" inert={task.done}>
+          {flat ? <header>{clock}<div className="min-w-0 flex-1">{line}</div>{done}</header> : (
+            <>
+              <header>{clock}<div className="min-w-0 flex-1"><div className="mb-1"><StepRail step={task.s} steps={task.steps} compact /></div><h1 className="dd-h m-0 truncate text-[19px]">{t(...info.title)}</h1></div>{done}</header>
+              {line}
+            </>
+          )}
+          <DrawingBoard compact shapes hideDownload aspect={sheet.current} exportMax={MAX_DRAWING} exportRef={exportRef} onChange={(ink) => { hasInk.current = ink; setInked(ink); }}
+            desk={(kit, surface) => <DrawDesk kit={kit} ratio={sheet.current} hint={t(...info.hint)}>{surface}</DrawDesk>} />
+        </div>
+        {task.done && <Waiting key={sent?.n ?? 0} client={client} sent={sent} icon={<KindIcon kind={task.kind} size={26} />} />}
+      </div>
+    );
+  }
   return (
     <div className="relative h-full">
-      <div className={cn('dd-page flex flex-col !px-3 min-[900px]:!px-[2.200vw]', draw && 'dd-drawing')} inert={task.done}>
+      <div className="dd-page flex flex-col !px-3 min-[900px]:!px-[2.200vw]" inert={task.done}>
         <header className="mx-auto flex w-full max-w-[1240px] items-center gap-3">
           {wide && task.kind !== 'write' && <Mascot pose={info.pose} size={76} className="-my-1 shrink-0" />}
           <div className="min-w-0 flex-1">

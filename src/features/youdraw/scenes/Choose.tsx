@@ -1,7 +1,9 @@
+import { useEffect } from 'react';
 import { PetFace } from '@/features/games/PetAvatar';
 import { t } from '@/features/classwars/i18n';
 import { AtomTimer } from '@/components/doodlelab/ui/AtomTimer';
-import { CHOOSE_SECS, type PubPlayer, type YdClient } from '../game';
+import { isPhone, useMedia } from '@/components/doodlelab/hooks';
+import { CHOOSE_SECS, SHEET_FLAT, SHEET_TALL, type PubPlayer, type YdClient } from '../game';
 
 /** Everyone else (and the projector) while the drawer reads the three words. */
 export function Choosing({ who, title }: { who: PubPlayer; title: string }) {
@@ -24,6 +26,9 @@ export function Choosing({ who, title }: { who: PubPlayer; title: string }) {
 
 /** The drawer's phone: three words to choose from. */
 export function PickWord({ client }: { client: YdClient }) {
+  // the sheet that fits this phone is known before the drawing starts
+  const flat = useMedia('(orientation: landscape)');
+  useEffect(() => { if (isPhone()) client.setSheet(flat ? SHEET_FLAT : SHEET_TALL); }, [client, flat]);
   const C = ['#ee6c2b', '#6fc0d6', '#e6b454'];
   return (
     <div className="yd-scroll grid h-full w-full place-items-center">
