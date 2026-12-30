@@ -14,6 +14,7 @@ import { initUsage } from './lib/usage';
 import { registerOfflineSupport } from './lib/sw-register';
 import { initErrorLog } from './lib/errorLog';
 import { startVersionWatch } from './lib/versionWatch';
+import { loadMeter, meterOn } from './lib/gfx/meter';
 import './styles/index.css';
 
 /** Animations stay on unless the learner turns on "Reduce motion" in Profile (opt-in). */
@@ -39,7 +40,7 @@ startVersionWatch(router);
 registerOfflineSupport();
 void useAuth.getState().init().then(startSync);
 
-createRoot(document.getElementById('root')!).render(
+const show = () => createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Motion>
       <RouterProvider router={router} />
@@ -47,3 +48,4 @@ createRoot(document.getElementById('root')!).render(
     </Motion>
   </StrictMode>,
 );
+if (meterOn()) void loadMeter().then(show); else show();

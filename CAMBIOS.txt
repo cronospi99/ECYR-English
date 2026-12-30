@@ -8,6 +8,38 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — ENGLISH RACERS Y ENGLISH RUN MÁS LIVIANOS
+======================================================================
+
+Sin pasos en Supabase. No se cambió ningún texto, palabra ni audio.
+
+  • English Racers: las pistas se dibujan por zonas. Lo que queda detrás de
+    la cámara o fuera de las sombras y reflejos ya no se envía a la tarjeta
+    gráfica. De cerca todo se ve igual; de lejos, el público, los karts y
+    sus sombras usan figuras más simples. El tráfico y los peatones que no
+    salen en pantalla tampoco se envían. En promedio, la mitad de triángulos
+    en las 11 pistas.
+  • English Run: lo que vuela lejos ya no desaparece antes de salir de la
+    pantalla.
+  • Al salir de los dos, la memoria de la tarjeta gráfica queda libre de
+    inmediato. Antes, después de entrar y salir varias veces, el navegador
+    podía dejar algún juego en negro.
+  • Language Defenders: la mina de 25 (Pop Quiz) ya no se ve con una malla
+    de puntos mientras se prepara. Ahora sale del piso y enciende su luz
+    roja cuando está lista. Antes de sembrar, la vista previa de cualquier
+    defensor es transparente y limpia. Lo demás del juego sigue igual.
+  • Medidor: abre cualquier página de la app con ?medir=1 al final de la
+    dirección (por ejemplo, /racers?medir=1) y aparece un panel con cuadros
+    por segundo, draw calls, triángulos y memoria en todos los juegos 3D de
+    esa pestaña. «Guardar como antes» deja un punto de comparación. En
+    English Racers, ?medir=1&opt=0 lo muestra como estaba antes. Se quita
+    con ?medir=0 o cerrando la pestaña. Los estudiantes no lo ven.
+  • Para juegos nuevos: src/lib/gfx (zones: cortar por zonas y detalle según
+    la distancia; swarm: cosas que se mueven; free: cierre completo).
+    Prueba: npm run test:gfx.
+
+
+======================================================================
 DICIEMBRE 2026 — TOO GOOD TO BE TRUE: TIEMPO, TURNOS Y PUNTOS
 ======================================================================
 

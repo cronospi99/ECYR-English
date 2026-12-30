@@ -79,3 +79,9 @@
     },
   };
 })();
+/* The 3D meter, only in a tab opened with ?medir=1 (src/lib/gfx/meter.ts): it has to be there before the game's canvas. */
+(function () {
+  try { if (/[?&]medir=1/.test(location.search)) sessionStorage.setItem('ecyr:medir', '1'); if (sessionStorage.getItem('ecyr:medir') !== '1' || window.ECYRPerf || window.__ecyrMeter) return; } catch (e) { return; }
+  window.__ecyrMeter = true;
+  if (document.readyState === 'loading') document.write('<script src="/modules/_bridge/perf.js"><\/script>');
+})();

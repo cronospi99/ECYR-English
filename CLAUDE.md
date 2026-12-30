@@ -66,6 +66,9 @@ lo delegas al subagente de la capa correspondiente. Tú sí haces:
   (`useReducedMotion`, `lessMotion`), en CSS `html.reduce-motion .x`, y en `public/modules` `_bridge/motion.js`.
   Nunca `prefers-reduced-motion`: un PC con las animaciones de Windows apagadas dejaba los juegos quietos
   (`npm run test:motion` lo vigila).
+- Juegos 3D: `@/lib/gfx` (`zones` corta mallas quietas grandes para que three.js no dibuje lo que no se ve y da
+  formas más simples de lejos; `swarm`, cosas en movimiento; `free`, cerrar un juego sin dejar memoria: `closeScene`,
+  `freeComposer`, `ownTexture`). Medidor en cualquier juego: `?medir=1`; sin recortes: `?opt=0`. Prueba: `npm run test:gfx`.
 - Base de datos: `supabase/`. Funciones serverless: `api/`.
 - Registro de cambios para el usuario: `CAMBIOS.txt` (añadir una entrada por entrega).
 - Publicación en Vercel (cupo de 100 despliegues al día): solo despliegan `main` (producción) y la rama de pruebas
