@@ -260,6 +260,7 @@ button, .plant-card, .stage-card, .level-btn, .mini-btn, .alm-card, .unit-chip,
   background:linear-gradient(#8a5a2b,#5a3618); border:3px solid #2e1d09; border-radius:10px;
   box-shadow:0 3px 0 #2e1d09;
 }
+.hud-top > .hud-btn, .hud-buttons > .hud-btn { flex-shrink:0; }
 .hud-btn:active { transform:translateY(2px); box-shadow:none; }
 
 /* ============ Cartas ============ */
@@ -514,12 +515,14 @@ button, .plant-card, .stage-card, .level-btn, .mini-btn, .alm-card, .unit-chip,
      seis ajustes: Improve se queda sólo con la flecha y el grupo de la derecha
      puede pasar a dos filas (arriba a la derecha sobra sitio sobre el jardín). */
   .hud-btn { width:44px; height:44px; font-size:16px; border-width:2px; }
-  .improve-btn { width:44px; height:44px; padding:0; font-size:17px; }
+  .improve-btn { width:44px; min-width:44px; height:44px; padding:0; font-size:17px; }
   .improve-btn .btn-label { display:none; }
   .shovel-btn { width:44px; height:44px; font-size:16px; }
   .hud-buttons { gap:5px; flex-wrap:wrap; justify-content:flex-end; max-width:52vw; }
   .hud-top { gap:5px; align-items:flex-start; }
   .wave-panel { min-width:0; flex:1 1 auto; }
+  .wave-step { width:26px; height:22px; font-size:16px; line-height:.9; }
+  .wave-step::after { inset:-11px -9px; }
 
   /* Cartas de plantas: un poco más grandes para acertar con el dedo */
   .plant-card { width:64px; padding:5px 2px; }
@@ -576,9 +579,20 @@ button, .plant-card, .stage-card, .level-btn, .mini-btn, .alm-card, .unit-chip,
   .quiz-question { font-size:clamp(14px,3.2vw,18px); padding:8px 10px; margin-bottom:8px; }
   .quiz-options { grid-template-columns:repeat(4,1fr) !important; gap:6px; }
   .quiz-opt { min-height:42px; font-size:13px; }
+  /* el panel de las unidades se desplaza entero: con tan poco alto, la lista no cabía */
+  .mix-box { display:block; }
+  .mix-box .mini-desc { max-width:none; margin-bottom:6px; font-size:13px; }
+  .mix-box .mix-lvl { padding:4px 10px; }
+  .mix-box .mix-body { max-height:none; overflow:visible; }
+  .mix-box > .wood-btn { width:100%; margin-top:6px; }
   /* El hueco del título NO se reduce aquí: el logo 3D vive en la escena detrás y,
      al acortarlo, el subtítulo se le montaba encima. El menú ya hace scroll. */
   .mix-body, .units-grid { max-height:30vh; }
+}
+
+/* Teléfono en horizontal con sitio a lo ancho: los ajustes, en una sola fila */
+@media (max-height:480px) and (min-width:780px) {
+  .hud-buttons { max-width:none; flex-wrap:nowrap; }
 }
 
 /* Tablet: se queda la versión de escritorio, sólo con blancos táctiles algo
@@ -674,6 +688,7 @@ button, .plant-card, .stage-card, .level-btn, .mini-btn, .alm-card, .unit-chip,
 /* ============ Mezcla de niveles / unidades / temas ============ */
 .mix-btn { margin-top:12px; background:linear-gradient(#7a4ad0,#4a2a9a); }
 .mix-box { max-width:760px; width:min(760px,96vw); }
+.mix-box .mini-desc { align-self:center; }
 .mix-levels { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:8px 0 10px; }
 .mix-lvl {
   display:flex; flex-direction:column; align-items:center; gap:1px; cursor:pointer;
