@@ -42,6 +42,7 @@ export function skipDarkLights(fragment: string): string {
 /** The same for a plain material. */
 export function frugal<T extends THREE.Material>(m: T): T { m.onBeforeCompile = (sh) => { sh.fragmentShader = skipDarkLights(sh.fragmentShader); }; return m; }
 
+const ACROSS = new THREE.Vector2(1, 0), DOWN = new THREE.Vector2(0, 1);
 /** The glow of UnrealBloomPass, kept as a picture of its own instead of painted over the scene. The last step of the
  *  chain adds it, so the full-size picture is written once, and the glow can be reused for a frame or two. */
 class Glow extends UnrealBloomPass {
@@ -49,13 +50,13 @@ class Glow extends UnrealBloomPass {
   get texture(): THREE.Texture { return this.renderTargetsHorizontal[0]!.texture; }
   from(renderer: THREE.WebGLRenderer, source: THREE.Texture): void {
     const q = this.quad, paint = (m: THREE.Material, to: THREE.WebGLRenderTarget) => { q.material = m; renderer.setRenderTarget(to); q.render(renderer); };
-    this.highPassUniforms.tDiffuse!.value = source;
+    (this.highPassUniforms as Record<string, THREE.IUniform>).tDiffuse!.value = source;
     paint(this.materialHighPassFilter, this.renderTargetBright);
     let input = this.renderTargetBright;
     this.separableBlurMaterials.forEach((m, i) => {
       const u = m.uniforms, across = this.renderTargetsHorizontal[i]!, down = this.renderTargetsVertical[i]!;
-      u.colorTexture!.value = input.texture; u.direction!.value = UnrealBloomPass.BlurDirectionX; paint(m, across);
-      u.colorTexture!.value = across.texture; u.direction!.value = UnrealBloomPass.BlurDirectionY; paint(m, down);
+      u.colorTexture!.value = input.texture; u.direction!.value = ACROSS; paint(m, across);
+      u.colorTexture!.value = across.texture; u.direction!.value = DOWN; paint(m, down);
       input = down;
     });
     const c = this.compositeMaterial.uniforms;
