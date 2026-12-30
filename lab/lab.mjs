@@ -10,6 +10,7 @@ for (let i = 0; i < 60; i++) { try { if ((await fetch(`http://localhost:${port}/
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'] });
 const DEV = { pc: { viewport: { width: 1536, height: 864 }, deviceScaleFactor: 1.25 }, cel: { viewport: { width: 412, height: 839 }, deviceScaleFactor: 2.625, hasTouch: true, isMobile: true } };
 for (const [dev, opts] of Object.entries(DEV)) {
+  if (process.env.SOLO && process.env.SOLO !== dev) continue;
   const ctx = await browser.newContext({ ...opts, serviceWorkers: 'block' });
   const page = await ctx.newPage();
   page.on('pageerror', (e) => console.log('  ERROR', e.message));
@@ -27,8 +28,8 @@ for (const [dev, opts] of Object.entries(DEV)) {
     document.querySelector('#btn-plants-start').click();
   });
   await page.waitForFunction(() => window.__game.state === 'playing', null, { timeout: 60000, polling: 250 });
-  for (const theme of dev === 'pc' ? ['dusk', 'neon'] : ['dusk']) {
-    const res = await page.evaluate(async ([theme, dev]) => {
+  for (const theme of dev === 'pc' ? (process.env.TEMAS || 'dusk').split(',') : ['dusk']) {
+    const res = await page.evaluate(async ([theme, tag]) => {
       const g = window.__game, gl = g.renderer.getContext(), px = new Uint8Array(4);
       cancelAnimationFrame(g._raf);
       let s = 12345; const rnd = Math.random; Math.random = () => ((s = (s * 16807) % 2147483647) / 2147483647);
@@ -42,23 +43,15 @@ for (const [dev, opts] of Object.entries(DEV)) {
       g._dt = dt; Math.random = rnd;
       const draw = () => { g._realDraw(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); };
       const size = () => `${g.canvas.width}x${g.canvas.height}`;
-      const time = (n = 3) => { draw(); const a = []; for (let i = 0; i < n; i++) { const t = performance.now(); draw(); a.push(performance.now() - t); } a.sort((x, y) => x - y); return Math.round(a[n >> 1]); };
+      const time = (n = 6) => { draw(); const a = []; for (let i = 0; i < n; i++) { const t = performance.now(); draw(); a.push(performance.now() - t); } return Math.round(a.reduce((x, y) => x + y, 0) / n); };
       const rows = [], now = performance.now.bind(performance);
       const shot = () => { performance.now = () => 1234; g._realDraw(); performance.now = now; return g.canvas.toDataURL('image/png'); };
       const shots = {};
-      for (let l = 0; l <= 6; l++) { g._quality(l); g._applySize(true); g._draw = () => {}; rows.push([`nivel ${l}`, size(), time()]); shots[l] = shot(); }
+      for (let l = 0; l <= (tag === 'antes' ? 6 : 5); l++) { g._quality(l); g._applySize(true); g._draw = () => {}; rows.push([`nivel ${l}`, size(), time()]); shots[l] = shot(); }
       g._quality(0);
-      const b = g.post?.bloom; if (b) { b.enabled = false; rows.push(['sin brillo', size(), time()]); b.enabled = true; }
-      const sm = g.renderer.shadowMap; const dd = g._draw; if (g.sunLight) { g.sunLight.castShadow = false; rows.push(['sin sombra del sol (recompila)', size(), time()]); g.sunLight.castShadow = true; }
-      const hide = (name, f) => { const off = []; g.scene.traverse((o) => { if (o.visible && f(o)) off.push(o); }); off.forEach((o) => (o.visible = false)); rows.push([name, size(), time()]); off.forEach((o) => (o.visible = true)); };
-      hide('sin niebla/fuego/ceniza', (o) => [5, 6, 7].includes(o.renderOrder) && o.parent === g.scenery.group);
-      hide('sin cielo', (o) => o === g.bgWall);
-      hide('sin decorados', (o) => o === g.scenery.group);
-      hide('sin personajes', (o) => g.plants.some((p) => p.mesh === o) || g.zombies.some((p) => p.mesh === o));
-      if (g.post) { g.post.enabled = false; rows.push(['sin posproceso', size(), time()]); g.post.enabled = true; }
       rows.push(['nivel 0 otra vez', size(), time()]);
       return { rows, shots, calls: g.renderer.info.render.calls, z: g.zombies.length, css: `${g.canvas.clientWidth}x${g.canvas.clientHeight}`, dpr: devicePixelRatio };
-    }, [theme, dev]);
+    }, [theme, tag.split('-')[0]]);
     console.log(`\n## ${tag} · ${dev} · ${theme} · css ${res.css} · dpr ${res.dpr} · zombis ${res.z}`);
     for (const r of res.rows) console.log(r.join(' | '));
     for (const [l, d] of Object.entries(res.shots)) fs.writeFileSync(`${out}/${tag}-${dev}-${theme}-n${l}.png`, Buffer.from(d.split(',')[1], 'base64'));

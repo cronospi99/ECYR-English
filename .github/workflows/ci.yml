@@ -3,18 +3,59 @@ on:
   push:
     branches: ['e2e/ld-nitidez']
 jobs:
-  lab:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: cd node_modules/three/examples/jsm/postprocessing && cat UnrealBloomPass.js EffectComposer.js OutputPass.js RenderPass.js ../shaders/OutputShader.js ../shaders/FXAAShader.js
+      - run: npm run typecheck
       - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: dist, retention-days: 2 }
+  antes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: 1a74149 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npm run build
+      - uses: actions/upload-artifact@v4
+        with: { name: dist-antes, path: dist, retention-days: 3 }
+  lab:
+    needs: [build, antes]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { solo: [pc, cel] } }
+    env: { SOLO: '${{ matrix.solo }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      - uses: actions/download-artifact@v4
+        with: { name: dist-antes, path: dist-antes }
       - run: npx playwright install --with-deps chromium
-      - run: node lab/lab.mjs dist lab-out antes
+      - run: node lab/lab.mjs dist-antes lab-out antes && node lab/lab.mjs dist lab-out ahora
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: lab, path: lab-out, retention-days: 3 }
+        with: { name: 'lab-${{ matrix.solo }}', path: lab-out, retention-days: 3 }
+  e2e:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { p: [desktop, phone] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test defenders.spec --project=${{ matrix.p }}
+        env: { CI: '1' }
