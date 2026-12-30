@@ -373,14 +373,14 @@
     }
 
     // ------------------------------------------------------------------ stage floor (its light ring is the clock)
-    const mirrorRT = new T.WebGLRenderTarget(16, 16, { type: T.HalfFloatType, stencilBuffer: true });
+    let mirrorRT = null, softA = null, softB = null; // the stage upside down, and twice blurred: the floor is polished, not a mirror
     const clock = { n: 30, left: 30, shown: 30, on: 0, hot: 0 };
-    const floorU = { uT, uMood, tMir: { value: mirrorRT.texture }, uMirOn: { value: 0 }, uMat: { value: new T.Matrix4() }, uN: { value: 30 }, uLeft: { value: 30 }, uClock: { value: 0 }, uHot: { value: 0 }, uPulse: { value: 99 }, uPulseC: { value: V(0.3, 1.1, 2) }, uTurn: { value: 0 }, uPower: { value: 1 },
+    const floorU = { uT, uMood, tMir: { value: null }, tSoft: { value: null }, uMirOn: { value: 0 }, uMat: { value: new T.Matrix4() }, uN: { value: 30 }, uLeft: { value: 30 }, uClock: { value: 0 }, uHot: { value: 0 }, uPulse: { value: 99 }, uPulseC: { value: V(0.3, 1.1, 2) }, uTurn: { value: 0 }, uPower: { value: 1 },
       uPool: { value: [0, 1, 2, 3, 4, 5].map(() => V()) }, uPoolC: { value: [0, 1, 2, 3, 4, 5].map(() => V()) }, uDark: { value: [0, 1, 2, 3].map(() => new T.Vector4(0, 0, 1, 0)) } };
     const floor = new T.Mesh(new T.PlaneGeometry(90, 70), new T.ShaderMaterial({
       uniforms: floorU,
       vertexShader: 'varying vec3 vW; varying vec4 vM; uniform mat4 uMat; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vM=uMat*w; gl_Position=projectionMatrix*viewMatrix*w; }',
-      fragmentShader: `varying vec3 vW; varying vec4 vM; uniform sampler2D tMir; uniform float uMirOn,uT,uN,uLeft,uClock,uHot,uPulse,uTurn,uPower; uniform vec3 uPulseC,uMood; uniform vec3 uPool[6]; uniform vec3 uPoolC[6]; uniform vec4 uDark[4]; ${NOISE} ${ROOM}
+      fragmentShader: `varying vec3 vW; varying vec4 vM; uniform sampler2D tMir,tSoft; uniform float uMirOn,uT,uN,uLeft,uClock,uHot,uPulse,uTurn,uPower; uniform vec3 uPulseC,uMood; uniform vec3 uPool[6]; uniform vec3 uPoolC[6]; uniform vec4 uDark[4]; ${NOISE} ${ROOM}
         float hexd(vec2 p){ p=abs(p); return max(dot(p,vec2(.5,.8660254)),p.x); }
         vec2 hexc(vec2 p){ vec2 s=vec2(1.,1.7320508); vec2 a=mod(p,s)-s*.5, b=mod(p-s*.5,s)-s*.5; return dot(a,a)<dot(b,b)?a:b; }
         // thinner than a pixel, a line would break into steps: it is drawn a pixel wide and that much dimmer
@@ -395,7 +395,7 @@
           c+=vec3(.05,.16,.42)*ln*(.16+.35*inside)*uPower;
           vec2 hc=p*1.15-h; float cell=h31(vec3(floor(vec2(hc.x*2.,hc.y/.8660254)+.5),1.)); c+=vec3(.02,.08,.26)*step(.86,cell)*(.5+.5*sin(uT*1.7+cell*60.))*inside*.7*smoothstep(.49,.44,he);
           float fr=pow(1.-max(v.y,0.),3.);
-          if(uMirOn>.5){ vec2 u=vM.xy/vM.w; float b=.0016+.0035*min(1.,abs(he-.25)); vec3 m=texture2D(tMir,u).rgb*.34+texture2D(tMir,u+vec2(b,b*2.)).rgb*.17+texture2D(tMir,u+vec2(-b,b*3.)).rgb*.17+texture2D(tMir,u+vec2(b*1.6,-b*2.)).rgb*.16+texture2D(tMir,u+vec2(-b*1.7,-b*3.)).rgb*.16;
+          if(uMirOn>.5){ vec2 u=vM.xy/vM.w; vec2 b=vec2(.0011,.0019); vec3 m=(texture2D(tMir,u+b).rgb+texture2D(tMir,u-b).rgb+texture2D(tMir,u+vec2(b.x,-b.y)).rgb+texture2D(tMir,u+vec2(-b.x,b.y)).rgb)*.25; m=mix(m,texture2D(tSoft,u).rgb,clamp(.42+dist*.016,0.,.88));
             c+=min(m,vec3(3.))*(.16+.6*fr)*(.7+.3*inside); } else c+=room(reflect(-v,vec3(0.,1.,0.)))*(.05+.4*fr);
           // decks and trims
           c+=vec3(.12,.55,1.25)*band(r,1.55,.05)*uPower; c+=vec3(.12,.55,1.25)*band(r,3.7,.035)*.8*uPower;
@@ -430,6 +430,7 @@
       mcam.projectionMatrix.copy(camera.projectionMatrix); mcam.updateMatrixWorld(); mcam.matrixWorldInverse.copy(mcam.matrixWorld).invert();
       floorU.uMat.value.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(mcam.projectionMatrix).multiply(mcam.matrixWorldInverse);
       floor.visible = false; const sv = shade.visible; shade.visible = false; renderer.setRenderTarget(mirrorRT); renderer.render(scene, mcam); floor.visible = true; shade.visible = sv;
+      const soft = (from, to) => { thr.uniforms.t.value = from.texture; thr.uniforms.first.value = 0; thr.uniforms.px.value.set(1 / from.width, 1 / from.height); pass(thr, to); }; soft(mirrorRT, softA); soft(softA, softB); soft(softB, softA);
     }
 
     // ------------------------------------------------------------------ podiums
@@ -765,7 +766,12 @@
       if (key.castShadow !== tier.shadow > 0 || key.shadow.mapSize.x !== tier.shadow) { key.castShadow = tier.shadow > 0; if (key.shadow.map) { key.shadow.map.dispose(); key.shadow.map = null; } if (tier.shadow) key.shadow.mapSize.set(tier.shadow, tier.shadow); }
       motes.visible = tier.motes > 0; motes.geometry.setDrawRange(0, tier.motes);
       let a = W, b = H; for (let i = 0; i < tier.levels; i++) { a = Math.max(2, a >> 1); b = Math.max(2, b >> 1); levels.push(new T.WebGLRenderTarget(a, b, Object.assign({ depthBuffer: false }, o))); }
-      if (tier.mirror) mirrorRT.setSize(Math.round(W * tier.mirror), Math.round(H * tier.mirror));
+      if (mirrorRT) { mirrorRT.dispose(); softA.dispose(); softB.dispose(); mirrorRT = null; }
+      if (tier.mirror) {
+        const mw = Math.round(W * tier.mirror), mh = Math.round(H * tier.mirror), so = Object.assign({ depthBuffer: false }, o);
+        mirrorRT = ms ? new T.WebGLMultisampleRenderTarget(mw, mh, od) : new T.WebGLRenderTarget(mw, mh, od); if (ms) mirrorRT.samples = tier.ms;
+        softA = new T.WebGLRenderTarget(mw >> 1, mh >> 1, so); softB = new T.WebGLRenderTarget(mw >> 1, mh >> 1, so); floorU.tMir.value = mirrorRT.texture; floorU.tSoft.value = softA.texture;
+      }
       uPx.value = H / 900; camera.aspect = w / h; camera.updateProjectionMatrix();
       crowd.count = tier.crowd; beams.forEach((x, i) => { x.m.visible = i < tier.beams; }); stars.geometry.setDrawRange(0, tier.stars);
       laid = ''; layout(true);
