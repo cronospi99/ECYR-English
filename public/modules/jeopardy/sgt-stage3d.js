@@ -5,7 +5,8 @@
      SGTStage.sync(state)      after every change of the game state
      SGTStage.cue(name, data)  a moment of the show: pick, suspense, reveal, win, fail, trap, wheel, finale...
    If there is no WebGL (or the computer is too slow for it) nothing here runs and the game keeps its flat board.
-   ?gfx=high|mid|low|off forces a quality; without it the arena starts high and lowers itself when frames get slow. */
+   ?gfx=ultra|high|mid|low|off forces a quality; without it the arena starts high, goes to ultra only when the graphics
+   card itself says it has time to spare, and lowers itself when frames get slow. */
 (function () {
   'use strict';
   const params = new URLSearchParams(location.search);
@@ -20,11 +21,13 @@
   api.calm = calm;
 
   const TIERS = {
-    high: { px: 2.5e6, msaa: true, mirror: 0.5, crowd: 300, beams: 10, levels: 5, stars: 1400 },
-    mid: { px: 1.5e6, msaa: false, mirror: 0.34, crowd: 180, beams: 8, levels: 4, stars: 900 },
-    low: { px: 0.85e6, msaa: false, mirror: 0, crowd: 90, beams: 5, levels: 3, stars: 500 }
+    // px: how many pixels the scene is drawn with; ss: how far past the screen's own size it may go; ms: samples on every edge
+    ultra: { px: 4.6e6, ss: 1.5, ms: 4, mirror: 0.5, shadow: 2048, crowd: 300, beams: 10, levels: 5, stars: 1400, motes: 260 },
+    high: { px: 2.5e6, ss: 1, ms: 4, mirror: 0.5, shadow: 2048, crowd: 300, beams: 10, levels: 5, stars: 1400, motes: 220 },
+    mid: { px: 1.5e6, ss: 1, ms: 2, mirror: 0.34, shadow: 1024, crowd: 180, beams: 8, levels: 4, stars: 900, motes: 120 },
+    low: { px: 0.85e6, ss: 1, ms: 0, mirror: 0, shadow: 0, crowd: 90, beams: 5, levels: 3, stars: 500, motes: 0 }
   };
-  const ORDER = ['high', 'mid', 'low'];
+  const ORDER = ['ultra', 'high', 'mid', 'low'];
   const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
   function pickTier() {
@@ -96,6 +99,7 @@
     renderer.outputEncoding = T.LinearEncoding; renderer.toneMapping = T.NoToneMapping;
     renderer.autoClear = true; renderer.setClearColor(0x02030a, 1);
     renderer.info.autoReset = false;
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; // (once a frame, not once more for the reflection)
     const scene = new T.Scene();
     const camera = new T.PerspectiveCamera(40, 16 / 9, 0.5, 400);
     const uT = { value: 0 }; // seconds, shared by every shader
@@ -138,7 +142,7 @@
       return s;
     }
     function slab(w, h, r, d, b) {
-      const g = new T.ExtrudeGeometry(roundRect(w - 2 * b, h - 2 * b, Math.max(0.01, r - b)), { depth: d - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 2, curveSegments: 5 });
+      const g = new T.ExtrudeGeometry(roundRect(w - 2 * b, h - 2 * b, Math.max(0.01, r - b)), { depth: d - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 4, curveSegments: 10 });
       g.translate(0, 0, -d + b); return g; // front face at z = 0
     }
     function canvasTex(w, h, draw) {
@@ -256,6 +260,7 @@
       const pm = new T.PMREMGenerator(renderer); scene.environment = pm.fromScene(s, 0.02).texture; pm.dispose();
     }
     const key = new T.DirectionalLight(0xffffff, 1.05); key.position.set(4, 14, 12); key.color.copy(lin('#dcecff')); scene.add(key);
+    { const c = key.shadow.camera; c.left = -13; c.right = 13; c.top = 11; c.bottom = -9; c.near = 2; c.far = 40; key.shadow.bias = -0.0005; key.shadow.normalBias = 0.035; key.shadow.radius = 2.2; key.target.position.set(0, 2, 0); scene.add(key.target); }
     const wash = new T.PointLight(0xffffff, 0, 26, 2); wash.position.set(0, 6, 4); scene.add(wash);
 
     // ------------------------------------------------------------------ board: 25 glass slabs in one draw call
@@ -370,20 +375,23 @@
     // ------------------------------------------------------------------ stage floor (its light ring is the clock)
     const mirrorRT = new T.WebGLRenderTarget(16, 16, { type: T.HalfFloatType, stencilBuffer: true });
     const clock = { n: 30, left: 30, shown: 30, on: 0, hot: 0 };
-    const floorU = { uT, uMood, tMir: { value: mirrorRT.texture }, uMirOn: { value: 0 }, uMat: { value: new T.Matrix4() }, uN: { value: 30 }, uLeft: { value: 30 }, uClock: { value: 0 }, uHot: { value: 0 }, uPulse: { value: 99 }, uPulseC: { value: V(0.3, 1.1, 2) }, uTurn: { value: 0 }, uPower: { value: 1 } };
+    const floorU = { uT, uMood, tMir: { value: mirrorRT.texture }, uMirOn: { value: 0 }, uMat: { value: new T.Matrix4() }, uN: { value: 30 }, uLeft: { value: 30 }, uClock: { value: 0 }, uHot: { value: 0 }, uPulse: { value: 99 }, uPulseC: { value: V(0.3, 1.1, 2) }, uTurn: { value: 0 }, uPower: { value: 1 },
+      uPool: { value: [0, 1, 2, 3, 4, 5].map(() => V()) }, uPoolC: { value: [0, 1, 2, 3, 4, 5].map(() => V()) }, uDark: { value: [0, 1, 2, 3].map(() => new T.Vector4(0, 0, 1, 0)) } };
     const floor = new T.Mesh(new T.PlaneGeometry(90, 70), new T.ShaderMaterial({
       uniforms: floorU,
       vertexShader: 'varying vec3 vW; varying vec4 vM; uniform mat4 uMat; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vM=uMat*w; gl_Position=projectionMatrix*viewMatrix*w; }',
-      fragmentShader: `varying vec3 vW; varying vec4 vM; uniform sampler2D tMir; uniform float uMirOn,uT,uN,uLeft,uClock,uHot,uPulse,uTurn,uPower; uniform vec3 uPulseC,uMood; ${NOISE} ${ROOM}
+      fragmentShader: `varying vec3 vW; varying vec4 vM; uniform sampler2D tMir; uniform float uMirOn,uT,uN,uLeft,uClock,uHot,uPulse,uTurn,uPower; uniform vec3 uPulseC,uMood; uniform vec3 uPool[6]; uniform vec3 uPoolC[6]; uniform vec4 uDark[4]; ${NOISE} ${ROOM}
         float hexd(vec2 p){ p=abs(p); return max(dot(p,vec2(.5,.8660254)),p.x); }
         vec2 hexc(vec2 p){ vec2 s=vec2(1.,1.7320508); vec2 a=mod(p,s)-s*.5, b=mod(p-s*.5,s)-s*.5; return dot(a,a)<dot(b,b)?a:b; }
-        float band(float r,float a,float w){ return smoothstep(w,w*.45,abs(r-a)); }
+        // thinner than a pixel, a line would break into steps: it is drawn a pixel wide and that much dimmer
+        float band(float r,float a,float w){ float q=max(w,fwidth(r)*1.35); return smoothstep(q,q*.45,abs(r-a))*min(1.,w/q); }
+        float blob(vec2 p,vec2 c,vec2 s){ vec2 q=(p-c)/s; return exp(-dot(q,q)); }
         void main(){
           vec2 p=vW.xz-vec2(0.,-1.); float r=length(p), a=atan(p.x,p.y); vec3 v=normalize(cameraPosition-vW);
           float dist=length(cameraPosition-vW); float fade=exp(-max(0.,dist-20.)*.055);
           vec3 c=vec3(.0035,.005,.018); vec2 h=hexc(p*1.15); float he=hexd(h);
           float inside=smoothstep(6.6,6.5,r);
-          float ln=smoothstep(.455,.495,he)*exp(-dist*.02);
+          float hw=length(fwidth(p))*.62; float ln=smoothstep(.455-hw,.495,he)*min(1.,.05/(hw+.03))*exp(-dist*.02);
           c+=vec3(.05,.16,.42)*ln*(.16+.35*inside)*uPower;
           vec2 hc=p*1.15-h; float cell=h31(vec3(floor(vec2(hc.x*2.,hc.y/.8660254)+.5),1.)); c+=vec3(.02,.08,.26)*step(.86,cell)*(.5+.5*sin(uT*1.7+cell*60.))*inside*.7*smoothstep(.49,.44,he);
           float fr=pow(1.-max(v.y,0.),3.);
@@ -391,9 +399,9 @@
             c+=min(m,vec3(3.))*(.16+.6*fr)*(.7+.3*inside); } else c+=room(reflect(-v,vec3(0.,1.,0.)))*(.05+.4*fr);
           // decks and trims
           c+=vec3(.12,.55,1.25)*band(r,1.55,.05)*uPower; c+=vec3(.12,.55,1.25)*band(r,3.7,.035)*.8*uPower;
-          float dash=smoothstep(.40,.44,abs(fract(a*12./6.28318+uT*.03)-.5)); c+=vec3(.4,.14,1.)*band(r,4.35,.05)*(1.-dash)*uPower*.9;
+          float aw=fwidth(r)/max(r,.2); float dw=max(.02,aw*2.2); float dash=smoothstep(.42-dw,.42+dw,abs(fract(a*12./6.28318+uT*.03)-.5)); c+=vec3(.4,.14,1.)*band(r,4.35,.05)*(1.-dash)*uPower*.9;
           // the clock: one lamp for each second, it empties from the front to the back on both sides
-          float n=max(uN,1.), fa=(3.14159-abs(a))/3.14159, sa=a/6.28318*n; float seg=smoothstep(.5,.42,abs(fract(sa)-.5));
+          float n=max(uN,1.), fa=(3.14159-abs(a))/3.14159, sa=a/6.28318*n; float sw=max(.04,aw*n*.16); float seg=smoothstep(.46+sw,.46-sw,abs(fract(sa)-.5));
           float id=floor(sa+n*.5), frac=(id+.5)/n; float lit=smoothstep(-.3,.3,uLeft-(frac*n));
           vec3 amber=mix(vec3(2.4,1.02,.12),vec3(3.,.10,.05),uHot); float beat=1.+uHot*.55*sin(uT*9.);
           float ringb=band(r,5.45,.24); vec3 idle=vec3(1.5,.62,.08)*(.35+.65*smoothstep(.6,1.,sin(a*3.-uT*1.2)));
@@ -406,9 +414,14 @@
           // light of the team that plays
           c+=vec3(.08,.36,1.1)*exp(-length(vW.xz-vec2(-7.5,1.2))*1.05)*(1.-uTurn)*1.1; c+=vec3(.50,.12,1.15)*exp(-length(vW.xz-vec2(7.5,1.2))*1.05)*uTurn*1.1;
           c+=uMood*(.02+.10*fr+.25*ln);
+          // where the beams land, and the dark under everything that stands or floats
+          for(int i=0;i<6;i++){ vec2 q=vW.xz-uPool[i].xy; c+=uPoolC[i]*exp(-dot(q,q)*.55)*uPool[i].z*(.30+.55*fr); }
+          float occ=1.; for(int i=0;i<4;i++){ occ*=1.-uDark[i].w*blob(vW.xz,uDark[i].xy,vec2(uDark[i].z)); } c*=occ;
           c*=mix(.42,1.,smoothstep(11.,5.5,r)); c*=fade; gl_FragColor=vec4(c,1.); }`
     }));
     floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, -10); scene.add(floor);
+    const shade = new T.Mesh(new T.PlaneGeometry(26, 17), new T.ShadowMaterial({ opacity: 0.55, depthWrite: false })); // the shadows that fall on it
+    shade.rotation.x = -Math.PI / 2; shade.position.set(0, 0.015, -1); shade.receiveShadow = true; shade.renderOrder = 1; scene.add(shade);
     const mcam = new T.PerspectiveCamera();
     function renderMirror() {
       const e = camera.matrixWorld.elements, p = V().setFromMatrixPosition(camera.matrixWorld);
@@ -416,12 +429,21 @@
       mcam.position.set(p.x, -p.y, p.z); mcam.up.set(u.x, -u.y, u.z); mcam.lookAt(p.x + f.x, -(p.y + f.y), p.z + f.z);
       mcam.projectionMatrix.copy(camera.projectionMatrix); mcam.updateMatrixWorld(); mcam.matrixWorldInverse.copy(mcam.matrixWorld).invert();
       floorU.uMat.value.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(mcam.projectionMatrix).multiply(mcam.matrixWorldInverse);
-      floor.visible = false; renderer.setRenderTarget(mirrorRT); renderer.render(scene, mcam); floor.visible = true;
+      floor.visible = false; const sv = shade.visible; shade.visible = false; renderer.setRenderTarget(mirrorRT); renderer.render(scene, mcam); floor.visible = true; shade.visible = sv;
     }
 
     // ------------------------------------------------------------------ podiums
-    const metal = new T.MeshStandardMaterial({ color: lin('#2b2a63'), metalness: 0.9, roughness: 0.32, envMapIntensity: 1.25, vertexColors: true });
-    const gold = new T.MeshStandardMaterial({ color: lin('#ffc23a'), metalness: 1, roughness: 0.2, envMapIntensity: 1.7, emissive: lin('#ff9a10', 0.3) });
+    // brushed metal: fine streaks and a few worn spots in the roughness (green channel), the same on both sides of the seam
+    function brushed(lo, hi, rx, ry) {
+      const S = 256, t = canvasTex(S, S, (g) => {
+        const im = g.createImageData(S, S), d = im.data;
+        for (let y = 0; y < S; y++) { const row = rnd(); let v = rnd(); for (let x = 0; x < S; x++) { if (rnd() < 0.035) v = rnd(); const wear = 0.5 + 0.5 * Math.sin(x / S * 6.2832 * 2 + 1.3) * Math.sin(y / S * 6.2832 * 3); const k = (lo + (hi - lo) * (row * 0.45 + v * 0.35 + wear * 0.2)) * 255, i = (y * S + x) * 4; d[i] = d[i + 1] = d[i + 2] = k; d[i + 3] = 255; } }
+        g.putImageData(im, 0, 0);
+      });
+      t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry); return t;
+    }
+    const metal = new T.MeshStandardMaterial({ color: lin('#2b2a63'), metalness: 0.9, roughness: 0.62, roughnessMap: brushed(0.34, 0.86, 3, 1), envMapIntensity: 1.3, vertexColors: true });
+    const gold = new T.MeshStandardMaterial({ color: lin('#ffc23a'), metalness: 1, roughness: 0.42, roughnessMap: brushed(0.3, 0.78, 2, 1), envMapIntensity: 1.75, emissive: lin('#ff9a10', 0.3) });
     const glowMat = (hex, k) => new T.MeshBasicMaterial({ color: lin(hex, k) });
     function starShape(R, r) { const s = new T.Shape(); for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r : R; s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * q, Math.sin(a) * q); } s.closePath(); return s; }
     const starGeo = (R, d) => { const g = new T.ExtrudeGeometry(starShape(R, R * 0.46), { depth: d, bevelEnabled: true, bevelThickness: d * 0.6, bevelSize: R * 0.09, bevelSegments: 3 }); g.translate(0, 0, -d / 2); return g; };
@@ -433,16 +455,20 @@
     const lampGeo = merge([[cyl(1.56, 1.56, 0.075, 8, true), at(0, 2.385, 0, 0, O)], [cyl(1.63, 1.655, 0.07, 8, true), at(0, 0.315, 0, 0, O)]]);
     const teamLampGeo = merge([[cyl(1.10, 1.14, 0.06, 8, true), at(0, 1.98, 0, 0, O)], [cyl(1.375, 1.40, 0.05, 8, true), at(0, 0.575, 0, 0, O)],
       ...[-1, 1].map((s) => [new T.BoxGeometry(0.06, 1.15, 0.06), at(s * 0.80, 1.28, 0.86, -0.13, s * 0.5)])]);
+    // gold trims: a rib on every corner of the column, two rings and a bolt at the foot of each rib
+    const trimGeo = merge([[cyl(1.535, 1.535, 0.03, 8, true), at(0, 2.445, 0, 0, O)], [cyl(1.255, 1.27, 0.05, 8, true), at(0, 0.60, 0, 0, O)],
+      ...[0, 1, 2, 3, 4, 5, 6, 7].flatMap((i) => { const a = i * Math.PI / 4 + O, s = Math.sin(a), c = Math.cos(a), m = new T.Matrix4().makeRotationY(a); return [
+        [cyl(0.026, 0.034, 1.42, 10), m.clone().multiply(at(0, 1.31, 1.115, -0.172))], [new T.SphereGeometry(0.05, 14, 10), at(s * 1.50, 0.575, c * 1.50, 0, 0, 0, 1, 0.6, 1)]]; })]);
     const teams = [0, 1].map((k) => {
       const g = new T.Group(), hex = TEAM_HEX[k], side = k ? 1 : -1;
       const lamp = glowMat('#ff9a2a', 2.4), tl = glowMat(hex, 2.2);
-      g.add(new T.Mesh(podiumGeo, metal), new T.Mesh(lampGeo, lamp), new T.Mesh(teamLampGeo, tl));
-      const tex = canvasTex(512, 360), scr = new T.Mesh(new T.PlaneGeometry(1.62, 1.14), new T.MeshBasicMaterial({ map: tex, transparent: true, color: new T.Color(0.95, 0.95, 0.95) }));
+      g.add(new T.Mesh(podiumGeo, metal), new T.Mesh(trimGeo, gold), new T.Mesh(lampGeo, lamp), new T.Mesh(teamLampGeo, tl));
+      const tex = canvasTex(1024, 720), scr = new T.Mesh(new T.PlaneGeometry(1.62, 1.14), new T.MeshBasicMaterial({ map: tex, transparent: true, color: new T.Color(0.95, 0.95, 0.95) }));
       scr.position.set(0, 1.27, 1.17); scr.rotation.x = -0.16; g.add(scr);
       // energy crystal: grows when the team scores
       const gem = new T.Mesh(new T.OctahedronGeometry(0.42, 0), new T.MeshStandardMaterial({ color: lin(hex, 0.6), emissive: lin(hex, 0.42), metalness: 0.2, roughness: 0.1, envMapIntensity: 1.5, flatShading: true }));
       gem.scale.set(1, 1.5, 1); g.add(gem);
-      const halo = new T.Mesh(new T.TorusGeometry(0.72, 0.022, 8, 48), glowMat(hex, 1.6)); g.add(halo);
+      const halo = new T.Mesh(new T.TorusGeometry(0.72, 0.022, 12, 96), glowMat(hex, 1.6)); g.add(halo);
       g.position.set(side * PODIUM_X, 0, PODIUM_Z); g.rotation.y = -side * 0.34; scene.add(g);
       return { k, side, g, lamp, tl, tex, scr, gem, halo, name: '', score: 0, shown: 0, drawn: '', boost: 0, x: side * PODIUM_X, z: PODIUM_Z, lift: 0, turn: 0, column: null };
     });
@@ -452,7 +478,7 @@
     function drawTeam(t) {
       const sig = t.name + '|' + Math.round(t.shown) + '|' + (t.turn > 0.5 ? 1 : 0); if (sig === t.drawn) return; t.drawn = sig;
       const g = t.tex.g, W = 512, H = 360, hex = t.k ? '#d7a6ff' : '#9fd6ff';
-      g.clearRect(0, 0, W, H);
+      g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, W, H);
       const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, t.k ? '#2a0f52' : '#0b2a66'); bg.addColorStop(1, '#050818');
       g.fillStyle = bg; g.beginPath(); const r = 34; g.moveTo(r, 4); g.arcTo(W - 4, 4, W - 4, H - 4, r); g.arcTo(W - 4, H - 4, 4, H - 4, r); g.arcTo(4, H - 4, 4, 4, r); g.arcTo(4, 4, W - 4, 4, r); g.closePath(); g.fill();
       g.strokeStyle = t.turn > 0.5 ? '#ffd447' : hex; g.lineWidth = t.turn > 0.5 ? 10 : 5; g.stroke();
@@ -466,16 +492,17 @@
     // ------------------------------------------------------------------ the host: the robot of the cover, now in 3D
     const bot = { g: new T.Group(), head: new T.Group(), armL: null, armR: null, face: null, mood: 'happy', drawn: '', blinkAt: 2, to: V(-7.55, 5.0, 0), pos: V(-7.55, 5.0, 0), wave: 0, cheer: 0, look: V(0, 4, 14), hop: 0 };
     {
-      const white = new T.MeshStandardMaterial({ color: lin('#dfe5f7', 0.62), metalness: 0.08, roughness: 0.27, envMapIntensity: 0.55 });
+      const white = new T.MeshPhysicalMaterial({ color: lin('#dfe5f7', 0.62), metalness: 0.05, roughness: 0.46, envMapIntensity: 0.55, clearcoat: 0.9, clearcoatRoughness: 0.12 });
       const dark = new T.MeshStandardMaterial({ color: lin('#1a1b3a'), metalness: 0.7, roughness: 0.35, envMapIntensity: 1 });
       const blue = glowMat('#35d6ff', 2.2), warm = new T.MeshStandardMaterial({ color: lin('#ffb12e'), metalness: 0.5, roughness: 0.3, emissive: lin('#ff8a10', 0.25), envMapIntensity: 1.1 });
       const ball = (r, w) => new T.SphereGeometry(r, w || 32, (w || 32) * 0.66 | 0);
       const plain = (parts, m) => new T.Mesh(merge(parts), m);
       const H = bot.head;
-      H.add(plain([[ball(1, 48), at(0, 0, 0, 0, 0, 0, 1.12, 0.94, 0.98)]], white));
-      H.add(plain([[new T.TorusGeometry(0.80, 0.055, 12, 56), at(0, 0.0, 0.50, 0, 0, 0, 1.06, 0.80, 1)]], dark));
+      H.add(plain([[ball(1, 72), at(0, 0, 0, 0, 0, 0, 1.12, 0.94, 0.98)]], white));
+      H.add(plain([[new T.TorusGeometry(1, 0.008, 8, 96), at(0, 0, -0.14, 0, 0, 0, 1.112, 0.934, 1)], [new T.TorusGeometry(0.40, 0.008, 8, 64), at(0, 0.86, 0, Math.PI / 2, 0, 0, 1.12, 0.98, 1)]], dark));
+      H.add(plain([[new T.TorusGeometry(0.80, 0.055, 16, 96), at(0, 0.0, 0.50, 0, 0, 0, 1.06, 0.80, 1)]], dark));
       // visor with drawn eyes
-      bot.face = canvasTex(512, 320);
+      bot.face = canvasTex(1024, 640);
       const vg = new T.SphereGeometry(1, 40, 28, Math.PI / 2 - 0.98, 1.96, Math.PI / 2 - 0.80, 1.60);
       const visor = new T.Mesh(vg, new T.MeshStandardMaterial({ color: lin('#05060f'), metalness: 0.35, roughness: 0.06, envMapIntensity: 1.5, emissive: new T.Color(1.9, 1.9, 1.9), emissiveMap: bot.face }));
       visor.scale.set(1.07, 0.90, 1.035); H.add(visor);
@@ -486,8 +513,8 @@
       H.add(plain([[cyl(0.022, 0.034, 0.85, 8), at(-0.93, 0.78, 0, 0, 0, 0.30)]], dark));
       bot.tip = new T.Mesh(ball(0.085, 16), blue); bot.tip.position.set(-1.06, 1.20, 0); H.add(bot.tip);
       H.position.y = 1.18; bot.g.add(H);
-      bot.g.add(plain([[ball(1, 36), at(0, -0.18, 0, 0, 0, 0, 0.66, 0.72, 0.54)], [cyl(0.30, 0.36, 0.2, 24), at(0, 0.42, 0)]], white));
-      bot.g.add(plain([[new T.TorusGeometry(0.60, 0.05, 10, 40), at(0, -0.18, 0, Math.PI / 2, 0, 0, 1.06, 0.88, 1)]], warm));
+      bot.g.add(plain([[ball(1, 56), at(0, -0.18, 0, 0, 0, 0, 0.66, 0.72, 0.54)], [cyl(0.30, 0.36, 0.2, 24), at(0, 0.42, 0)]], white));
+      bot.g.add(plain([[new T.TorusGeometry(0.60, 0.05, 14, 72), at(0, -0.18, 0, Math.PI / 2, 0, 0, 1.06, 0.88, 1)]], warm));
       const badge = new T.Mesh(starGeo(0.15, 0.05), gold); badge.position.set(0, 0.10, 0.53); badge.rotation.x = -0.28; bot.g.add(badge);
       bot.g.add(plain([[cyl(0.26, 0.40, 0.24, 24), at(0, -0.94, 0)]], dark));
       const arm = (s) => {
@@ -503,7 +530,7 @@
     }
     function drawFace(state) {
       if (state === bot.drawn) return; bot.drawn = state;
-      const g = bot.face.g, W = 512, H = 320; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+      const g = bot.face.g, W = 512, H = 320; g.setTransform(2, 0, 0, 2, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
       g.strokeStyle = g.fillStyle = '#2fe4ff'; g.lineWidth = 26; g.lineCap = 'round'; g.lineJoin = 'round'; g.shadowColor = '#2fe4ff'; g.shadowBlur = 22;
       const L = 160, R = 352, y = 158;
       const each = (f) => { f(L, -1); f(R, 1); };
@@ -525,7 +552,7 @@
       const m = new T.Mesh(merge(parts), new T.ShaderMaterial({ side: T.DoubleSide, uniforms: { uT, uMood, uPower: floorU.uPower },
         vertexShader: 'varying vec2 vUv; varying vec3 vW,vC; void main(){ vUv=uv; vC=color; vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }',
         fragmentShader: `varying vec2 vUv; varying vec3 vW,vC; uniform float uT,uPower; uniform vec3 uMood;
-          void main(){ vec3 c=vec3(.006,.008,.03); if(vC.r>.5){ float x=vUv.x*46.; float pan=smoothstep(.48,.44,abs(fract(x)-.5)); c+=vec3(.012,.018,.07)*pan*(1.-vUv.y*.6);
+          void main(){ vec3 c=vec3(.006,.008,.03); if(vC.r>.5){ float x=vUv.x*46.; float pw=fwidth(x); float pan=smoothstep(.46+max(.02,pw),.46-max(.02,pw),abs(fract(x)-.5)); c+=vec3(.012,.018,.07)*pan*(1.-vUv.y*.6);
               float top=smoothstep(.90,.95,vUv.y)*smoothstep(1.,.985,vUv.y); float run=.35+.65*pow(.5+.5*sin(vUv.x*26.-uT*1.5+vW.y),4.); c+=vec3(.10,.62,1.5)*top*run*uPower;
               float foot=smoothstep(.12,.06,abs(vUv.y-.18))*step(.5,fract(x*.5)); c+=vec3(1.3,.48,.07)*foot*.45*uPower; } c+=uMood*.03; gl_FragColor=vec4(c,1.); }` }));
       m.material.vertexColors = true; m.position.z = -1; scene.add(m);
@@ -533,7 +560,7 @@
       for (let i = -3; i <= 3; i++) {
         const a = i * 0.40, s = Math.sin(a), k = Math.cos(a), P = (r, y) => V(s * r, y, -k * r);
         const curve = new T.CatmullRomCurve3([P(28, -1), P(27.4, 7), P(24.5, 14.5), P(18, 21), P(9, 25)]);
-        ribs.push([new T.TubeGeometry(curve, 40, 0.5, 6, false)]);
+        ribs.push([new T.TubeGeometry(curve, 56, 0.5, 12, false)]);
       }
       const rm = new T.Mesh(merge(ribs), new T.ShaderMaterial({ uniforms: { uT, uMood, uPower: floorU.uPower },
         vertexShader: 'varying vec2 vUv; varying vec3 vN,vW; void main(){ vUv=uv; vN=normal; vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }',
@@ -545,7 +572,7 @@
     const crowdU = { uT, uMood, uJump: { value: 0 }, uHush: { value: 0 }, uTeam: { value: 0 } };
     let crowd;
     {
-      const g = merge([[new T.SphereGeometry(0.34, 12, 9), at(0, 0.92, 0, 0, 0, 0, 1.05, 0.92, 1)], [new T.SphereGeometry(0.36, 10, 8), at(0, 0.28, 0, 0, 0, 0, 1.15, 1.2, 0.8)],
+      const g = merge([[new T.SphereGeometry(0.34, 18, 12), at(0, 0.92, 0, 0, 0, 0, 1.05, 0.92, 1)], [new T.SphereGeometry(0.36, 16, 10), at(0, 0.28, 0, 0, 0, 0, 1.15, 1.2, 0.8)],
         [cyl(0.015, 0.02, 0.3, 4), at(-0.16, 1.34, 0, 0, 0, 0.35)], [cyl(0.015, 0.02, 0.3, 4), at(0.16, 1.34, 0, 0, 0, -0.35)], [new T.SphereGeometry(0.055, 6, 5), at(-0.215, 1.5, 0), [3, 3, 3]], [new T.SphereGeometry(0.055, 6, 5), at(0.215, 1.5, 0), [3, 3, 3]],
         ...[-0.13, 0.13].map((x) => [new T.SphereGeometry(0.062, 7, 6), at(x, 0.98, 0.29, 0, 0, 0, 1, 1.35, 0.6), [3, 3, 3]])]);
       const N = TIERS.high.crowd, seeds = new Float32Array(N * 4), m = new T.Matrix4();
@@ -582,6 +609,19 @@
     }
     const beamMood = { spread: 1, k: 0.55, speed: 0.35, c1: lin('#35b4ff', 1.5), c2: lin('#9a4bff', 1.5), converge: 0 };
     const beamNow = { k: 0.3, converge: 0, c1: lin('#35b4ff', 1.5), c2: lin('#9a4bff', 1.5), spread: 1 };
+
+    // dust that floats in the light of the beams
+    const motes = (() => {
+      const N = TIERS.ultra.motes, p = new Float32Array(N * 3), a = new Float32Array(N * 3);
+      for (let i = 0; i < N; i++) { p.set([(rnd() - 0.5) * 24, rnd() * 11, -7 + rnd() * 17], i * 3); a.set([rnd(), rnd(), rnd()], i * 3); }
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('aS', new T.BufferAttribute(a, 3));
+      const m = new T.Points(g, new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: { uT, uPx, uMood, uK: { value: 1 }, tDot: { value: dotTex } },
+        vertexShader: `attribute vec3 aS; uniform float uT,uPx,uK; uniform vec3 uMood; varying vec3 vC; void main(){ vec3 p=position; float t=uT*(.05+.07*aS.x); p.y=mod(p.y+t*2.2,11.); p.x+=sin(uT*.21+aS.y*40.)*.7; p.z+=cos(uT*.17+aS.z*40.)*.7;
+          vec4 v=viewMatrix*vec4(p,1.); gl_Position=projectionMatrix*v; float d=-v.z; gl_PointSize=clamp((16.+34.*aS.z*aS.z)/max(2.,d),1.5,9.)*uPx;
+          float tw=pow(.5+.5*sin(uT*(.5+aS.x)+aS.y*30.),3.); vC=(mix(vec3(.25,.6,1.2),vec3(.7,.35,1.1),step(.5,aS.y))+uMood)*(.10+.75*tw)*uK*smoothstep(0.,1.2,p.y)*smoothstep(11.,8.,p.y)*smoothstep(1.5,4.,d); }`,
+        fragmentShader: 'uniform sampler2D tDot; varying vec3 vC; void main(){ gl_FragColor=vec4(vC*texture2D(tDot,gl_PointCoord).a,1.); }' }));
+      m.frustumCulled = false; m.renderOrder = 6; scene.add(m); return m;
+    })();
 
     // hologram projector: the light that holds the question panel
     const holo = new T.Mesh(new T.CylinderGeometry(4.9, 0.95, 4.4, 40, 1, true), new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, uniforms: { uT, uK: { value: 0 }, uC: { value: V(0.15, 0.7, 1.5) } },
@@ -673,6 +713,9 @@
       trophy.g.add(cup, st, r1); trophy.g.visible = false; scene.add(trophy.g);
     }
 
+    // solid things cast a shadow on the floor and on each other; lamps and glass do not
+    [...teams.map((t) => t.g), bot.g, wheel.g, trophy.g].forEach((g) => g.traverse((o) => { if (o.isMesh && o.material.isMeshStandardMaterial) o.castShadow = o.receiveShadow = true; }));
+
     // shock ring that faces the camera
     const shock = (() => { const u = { uK: { value: 1 }, uC: { value: V(1, 1, 1) } }; const m = new T.Mesh(new T.PlaneGeometry(1, 1), new T.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, blending: T.AdditiveBlending, uniforms: u, vertexShader: 'varying vec2 vUv; void main(){ vUv=uv*2.-1.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'varying vec2 vUv; uniform float uK; uniform vec3 uC; void main(){ float r=length(vUv), w=.16*(1.-uK)+.01; float a=smoothstep(w,0.,abs(r-uK*.95))*pow(1.-uK,1.6); gl_FragColor=vec4(uC*a*1.5,1.); }' })); m.visible = false; m.renderOrder = 10; scene.add(m); return { m, u, t: 9, d: 0.8 }; })();
     function shockwave(pos, c, size, d) { if (calm()) return; shock.m.position.copy(pos); shock.m.scale.setScalar(size); shock.u.uC.value.copy(c); shock.t = 0; shock.d = d || 0.8; shock.m.visible = true; }
@@ -684,29 +727,43 @@
       void main(){ gl_FragColor=vec4(g(vec2(0.))*.25+(g(vec2(-1.,-1.))+g(vec2(1.,-1.))+g(vec2(-1.,1.))+g(vec2(1.,1.)))*.125+(g(vec2(-2.,0.))+g(vec2(2.,0.))+g(vec2(0.,-2.))+g(vec2(0.,2.)))*.0625,1.); }` });
     const ups = new T.ShaderMaterial({ depthTest: false, depthWrite: false, transparent: true, blending: T.AdditiveBlending, uniforms: { t: { value: null }, px: { value: new T.Vector2() } }, vertexShader: FULL_VS, fragmentShader: `varying vec2 vUv; uniform sampler2D t; uniform vec2 px; vec3 g(float x,float y){ return texture2D(t,vUv+vec2(x,y)*px).rgb; }
       void main(){ gl_FragColor=vec4((g(-1.,-1.)+g(1.,-1.)+g(-1.,1.)+g(1.,1.))*.0625+(g(-1.,0.)+g(1.,0.)+g(0.,-1.)+g(0.,1.))*.125+g(0.,0.)*.25,1.); }` });
-    const fin = new T.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { t: { value: null }, b: { value: null }, px: { value: new T.Vector2() }, aa: { value: 0 }, bk: { value: 0.75 }, flash: { value: V() }, ca: { value: 0 }, dim: { value: 1 }, uT }, vertexShader: FULL_VS, fragmentShader: `varying vec2 vUv; uniform sampler2D t,b; uniform vec2 px; uniform float aa,bk,ca,dim,uT; uniform vec3 flash;
+    // film curve and vignette, into a picture of its own; how bright each point is goes in the fourth channel, for the next pass
+    const fin = new T.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { t: { value: null }, b: { value: null }, bk: { value: 0.75 }, flash: { value: V() }, ca: { value: 0 }, dim: { value: 1 } }, vertexShader: FULL_VS, fragmentShader: `varying vec2 vUv; uniform sampler2D t,b; uniform float bk,ca,dim; uniform vec3 flash;
       vec3 aces(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
-      float lu(vec3 c){ return dot(sqrt(aces(c)),vec3(.3,.59,.11)); }
-      vec3 S(vec2 u){ if(aa<.5) return texture2D(t,u).rgb;
-        vec3 m=texture2D(t,u).rgb; float a=lu(texture2D(t,u+px*vec2(-1.,-1.)).rgb), c=lu(texture2D(t,u+px*vec2(1.,-1.)).rgb), d=lu(texture2D(t,u+px*vec2(-1.,1.)).rgb), e=lu(texture2D(t,u+px).rgb), l=lu(m);
-        float mn=min(l,min(min(a,c),min(d,e))), mx=max(l,max(max(a,c),max(d,e))); if(mx-mn<.05) return m;
-        vec2 dir=vec2(-((a+c)-(d+e)),((a+d)-(c+e))); float r=1./(min(abs(dir.x),abs(dir.y))+max((a+c+d+e)*.03,.008)); dir=clamp(dir*r,-6.,6.)*px;
-        return .5*(texture2D(t,u-dir*.1667).rgb+texture2D(t,u+dir*.1667).rgb); }
-      void main(){ vec2 q=vUv-.5; float r2=dot(q,q); vec3 c=S(vUv); if(ca>.001){ vec2 o=q*r2*ca; c.r=texture2D(t,vUv+o).r; c.b=texture2D(t,vUv-o).b; }
-        c+=texture2D(b,vUv).rgb*bk; c+=flash; c*=dim*(1.-.62*smoothstep(.18,.85,r2*1.5)); c=pow(aces(c*1.12),vec3(1./2.2)); float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.10);
-        c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233))+uT)*43758.5453)-.5)/200.; gl_FragColor=vec4(c,1.); }` });
+      void main(){ vec2 q=vUv-.5; float r2=dot(q,q); vec3 c=texture2D(t,vUv).rgb; if(ca>.001){ vec2 o=q*r2*ca; c.r=texture2D(t,vUv+o).r; c.b=texture2D(t,vUv-o).b; }
+        c+=texture2D(b,vUv).rgb*bk; c+=flash; c*=dim*(1.-.62*smoothstep(.18,.85,r2*1.5)); c=pow(aces(c*1.12),vec3(1./2.2)); float l=dot(c,vec3(.3,.59,.11)); c=clamp(mix(vec3(l),c,1.10),0.,1.);
+        gl_FragColor=vec4(c,dot(c,vec3(.299,.587,.114))); }` });
+    // The last pass, at the screen's own size: it follows every edge of the finished picture to both of its ends and blends
+    // the steps away (the idea of FXAA 3.11, long edges included), then adds a grain that keeps dark skies from banding.
+    const edge = new T.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { t: { value: null }, px: { value: new T.Vector2() }, uT }, vertexShader: FULL_VS, fragmentShader: `varying vec2 vUv; uniform sampler2D t; uniform vec2 px; uniform float uT;
+      float L(vec2 u){ return texture2D(t,u).a; }
+      vec3 smoothed(vec2 u){
+        vec4 M=texture2D(t,u); float m=M.a, n=L(u+vec2(0.,px.y)), s=L(u-vec2(0.,px.y)), e=L(u+vec2(px.x,0.)), w=L(u-vec2(px.x,0.));
+        float hi=max(m,max(max(n,s),max(e,w))), lo=min(m,min(min(n,s),min(e,w))), rg=hi-lo; if(rg<max(.028,hi*.10)) return M.rgb;
+        float ne=L(u+px), sw=L(u-px), nw=L(u+vec2(-px.x,px.y)), se=L(u+vec2(px.x,-px.y));
+        float h=abs(nw+sw-2.*w)+2.*abs(n+s-2.*m)+abs(ne+se-2.*e), v=abs(nw+ne-2.*n)+2.*abs(w+e-2.*m)+abs(sw+se-2.*s); bool hz=h>=v;
+        float a=hz?s:w, b=hz?n:e, ga=abs(a-m), gb=abs(b-m); vec2 st=hz?vec2(0.,px.y):vec2(px.x,0.); bool A=ga>=gb; if(A) st=-st;
+        float mid=.5*((A?a:b)+m), g=.25*max(ga,gb); vec2 q=u+st*.5, d=hz?vec2(px.x,0.):vec2(0.,px.y); vec2 p1=q-d, p2=q+d; float l1=L(p1)-mid, l2=L(p2)-mid; bool d1=abs(l1)>=g, d2=abs(l2)>=g;
+        float k=1.5; for(int i=0;i<9;i++){ if(d1&&d2) break; if(!d1){ p1-=d*k; l1=L(p1)-mid; d1=abs(l1)>=g; } if(!d2){ p2+=d*k; l2=L(p2)-mid; d2=abs(l2)>=g; } if(i>2) k=2.; if(i>5) k=4.; }
+        float t1=hz?u.x-p1.x:u.y-p1.y, t2=hz?p2.x-u.x:p2.y-u.y, len=t1+t2; bool near1=t1<t2; float f=.5-min(t1,t2)/len; bool ok=((near1?l1:l2)<0.)!=(m-mid<0.); if(!ok) f=0.;
+        float sub=clamp(abs((2.*(n+s+e+w)+ne+nw+se+sw)/12.-m)/rg,0.,1.); sub=smoothstep(0.,1.,sub); f=max(f,sub*sub*.6);
+        return texture2D(t,u+st*f).rgb; }
+      void main(){ vec3 c=smoothed(vUv); c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233))+fract(uT)*61.)*43758.5453)-.5)/220.; gl_FragColor=vec4(c,1.); }` });
+    let ldr = null;
     let W = 0, H = 0;
     function resize() {
       const w = innerWidth, h = innerHeight; if (!w || !h) return;
-      let dpr = Math.min(window.devicePixelRatio || 1, 2); const cap = Math.sqrt((tier.px * squeeze) / (w * h)); dpr = Math.min(dpr, cap);
+      const own = Math.min(window.devicePixelRatio || 1, 2), cap = Math.sqrt((tier.px * squeeze) / (w * h)), dpr = Math.min(own * tier.ss, cap);
       W = Math.max(2, Math.round(w * dpr)); H = Math.max(2, Math.round(h * dpr));
-      renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+      const out = Math.min(own, cap * 1.35); renderer.setPixelRatio(1); renderer.setSize(Math.max(2, Math.round(w * out)), Math.max(2, Math.round(h * out)), false); // (the canvas keeps the screen's own pixels when the scene has fewer)
+      if (ldr) ldr.dispose(); ldr = new T.WebGLRenderTarget(W, H, { depthBuffer: false, minFilter: T.LinearFilter, magFilter: T.LinearFilter }); edge.uniforms.px.value.set(1 / W, 1 / H);
       if (rt) rt.dispose(); levels.forEach((l) => l.dispose()); levels = [];
       const o = { type: T.HalfFloatType, minFilter: T.LinearFilter, magFilter: T.LinearFilter };
       const od = Object.assign({ stencilBuffer: true }, o); // three r128 only gives 24-bit depth together with a stencil
-      const ms = tier.msaa && !IOS && renderer.capabilities.isWebGL2;
-      rt = ms ? new T.WebGLMultisampleRenderTarget(W, H, od) : new T.WebGLRenderTarget(W, H, od); if (ms) rt.samples = 4;
-      fin.uniforms.aa.value = ms ? 0 : 1; fin.uniforms.px.value.set(1 / W, 1 / H);
+      const ms = tier.ms && !IOS && renderer.capabilities.isWebGL2;
+      rt = ms ? new T.WebGLMultisampleRenderTarget(W, H, od) : new T.WebGLRenderTarget(W, H, od); if (ms) rt.samples = tier.ms;
+      if (key.castShadow !== tier.shadow > 0 || key.shadow.mapSize.x !== tier.shadow) { key.castShadow = tier.shadow > 0; if (key.shadow.map) { key.shadow.map.dispose(); key.shadow.map = null; } if (tier.shadow) key.shadow.mapSize.set(tier.shadow, tier.shadow); }
+      motes.visible = tier.motes > 0; motes.geometry.setDrawRange(0, tier.motes);
       let a = W, b = H; for (let i = 0; i < tier.levels; i++) { a = Math.max(2, a >> 1); b = Math.max(2, b >> 1); levels.push(new T.WebGLRenderTarget(a, b, Object.assign({ depthBuffer: false }, o))); }
       if (tier.mirror) mirrorRT.setSize(Math.round(W * tier.mirror), Math.round(H * tier.mirror));
       uPx.value = H / 900; camera.aspect = w / h; camera.updateProjectionMatrix();
@@ -966,28 +1023,51 @@
       // trophy
       trophy.on = near(trophy.on, trophy.want, 2.6, dt); trophy.g.visible = trophy.on > 0.01; if (trophy.g.visible) { const e = trophy.on; trophy.g.position.set(trophy.x, trophy.y - 0.35 + (1 - e) * 7 + (still ? 0 : Math.sin(now * 1.5) * 0.09), 0.1); trophy.g.scale.setScalar(0.35 + 0.5 * e); trophy.g.rotation.y = still ? 0.4 : now * 1.1; trophy.ring.rotation.z = now * 2; }
       sky.position.copy(camera.position); stars.position.copy(camera.position);
+      // light and dark on the floor
+      for (let i = 0; i < 6; i++) { const b = beams[i], c = b.u.uC.value; floorU.uPool.value[i].set(b.to.x, b.to.z, b.m.visible ? beamNow.k : 0); floorU.uPoolC.value[i].copy(c); }
+      teams.forEach((t, k) => floorU.uDark.value[k].set(t.x, t.z, 1.95, 0.72)); { const y = bot.g.position.y; floorU.uDark.value[2].set(bot.g.position.x, bot.g.position.z, 1 + y * 0.12, clamp(0.62 - y * 0.075, 0, 0.6)); }
+      floorU.uDark.value[3].set(wheel.g.position.x, wheel.g.position.z, 2.4, wheel.g.visible ? 0.4 * wheel.on : 0);
     }
     const smooth = (x) => x * x * (3 - 2 * x); const tmpc = new T.Color(); let beamPh = 0, sweepAt = 2, hs = 0;
     mouse.tx = 0; mouse.ty = 0;
 
     function draw() {
       renderer.info.reset(); const mir = tier.mirror > 0 && camera.position.y < 12.5 && !asleep; floorU.uMirOn.value = mir ? 1 : 0;
-      floor.visible = camera.position.y < 14.5; if (mir) renderMirror(); renderer.setRenderTarget(rt); renderer.render(scene, camera);
+      floor.visible = camera.position.y < 14.5; shade.visible = floor.visible && tier.shadow > 0; renderer.shadowMap.needsUpdate = shade.visible; if (mir) renderMirror(); renderer.setRenderTarget(rt); renderer.render(scene, camera);
       let src = rt; levels.forEach((l, i) => { thr.uniforms.t.value = src.texture; thr.uniforms.first.value = i ? 0 : 1; thr.uniforms.px.value.set(1 / src.width, 1 / src.height); pass(thr, l); src = l; });
       renderer.autoClear = false; for (let i = levels.length - 1; i > 0; i--) { ups.uniforms.t.value = levels[i].texture; ups.uniforms.px.value.set(1 / levels[i].width, 1 / levels[i].height); pass(ups, levels[i - 1]); } renderer.autoClear = true;
-      fin.uniforms.t.value = rt.texture; fin.uniforms.b.value = levels[0].texture; fin.uniforms.bk.value = 0.36 / Math.sqrt(levels.length); pass(fin, null);
+      fin.uniforms.t.value = rt.texture; fin.uniforms.b.value = levels[0].texture; fin.uniforms.bk.value = 0.36 / Math.sqrt(levels.length); pass(fin, ldr);
+      edge.uniforms.t.value = ldr.texture; pass(edge, null);
     }
 
     // ------------------------------------------------------------------ loop and quality
     let raf = 0, last = 0, times = [], graceUntil = 0, before = 0, settled = false;
     const remember = (n) => { try { localStorage.setItem('sgt:gfx', n + ':' + Date.now()); } catch (e) { /* ignore */ } };
+    // How long the graphics card itself works on a frame (Chrome and Edge on computers): there is no other honest way to
+    // know that there is room for more. Frames alone only say "60", with the card half asleep or about to choke.
+    const gl = renderer.getContext(), clockExt = !FORCED && !MANUAL && gl.getExtension('EXT_disjoint_timer_query_webgl2');
+    let asked = [], costs = [], ticks = 0, noUltra = false;
+    function timed(f) {
+      if (!clockExt || settled || ++ticks % 6 || asked.length > 3) return f();
+      const q = gl.createQuery(); gl.beginQuery(clockExt.TIME_ELAPSED_EXT, q); f(); gl.endQuery(clockExt.TIME_ELAPSED_EXT); asked.push(q);
+    }
+    function readClock() {
+      while (asked.length && gl.getQueryParameter(asked[0], gl.QUERY_RESULT_AVAILABLE)) {
+        const q = asked.shift(); if (!gl.getParameter(clockExt.GPU_DISJOINT_EXT) && performance.now() > graceUntil) costs.push(gl.getQueryParameter(q, gl.QUERY_RESULT) / 1e6); gl.deleteQuery(q);
+      }
+      if (costs.length < 24) return; const m = costs.sort((a, b) => a - b)[18]; costs = []; api.gpu = m;
+      if (tierName === 'high' && !noUltra && m < 4 && innerWidth * innerHeight < 4.2e6) setTier('ultra'); // (ultra asks for about twice as much: 8 of the 16 ms of a frame)
+      else if (tierName === 'ultra' && m > 9) { noUltra = true; setTier('high'); }
+    }
     function setTier(n) { tierName = n; tier = TIERS[n]; api.tier = n; resize(); graceUntil = performance.now() + 2500; }
     function measure(ms) {
       if (FORCED || settled || ms > 400 || performance.now() < graceUntil) return; times.push(ms); if (times.length < 50) return;
-      const m = times.slice().sort((a, b) => a - b)[25]; times = []; if (m <= 25) return;
+      const m = times.slice().sort((a, b) => a - b)[25]; times = [];
+      if (tierName === 'ultra' && m > 18.5) { noUltra = true; setTier('high'); return; } // (never at the price of a frame)
+      if (m <= 25) return;
       const i = ORDER.indexOf(tierName);
       // Lowering did not help and frames come at a steady 30 a second: the browser is saving battery, not struggling.
-      if (before && m < 36 && m > before * 0.93) { settled = true; if (i > 0) setTier(ORDER[i - 1]); return; }
+      if (before && m < 36 && m > before * 0.93) { settled = true; if (i > 1) setTier(ORDER[i - 1]); return; }
       before = m;
       if (i < ORDER.length - 1) { setTier(ORDER[i + 1]); remember(tierName); }
       else if (squeeze > 0.6) { squeeze = 0.55; setTier(tierName); }
@@ -995,7 +1075,7 @@
     }
     function loop(t) {
       raf = requestAnimationFrame(loop); const ms = t - last; last = t; if (MANUAL) return;
-      measure(ms); try { update(Math.min(0.05, Math.max(0, ms / 1000))); draw(); } catch (e) { console.error('[sgt] 3D arena stopped', e); stopAll('error: ' + (e && e.message)); }
+      measure(ms); try { update(Math.min(0.05, Math.max(0, ms / 1000))); timed(draw); if (clockExt) readClock(); } catch (e) { console.error('[sgt] 3D arena stopped', e); stopAll('error: ' + (e && e.message)); }
     }
     function wake() { asleep = false; if (!raf && active && !document.hidden) { last = performance.now(); graceUntil = last + 2500; raf = requestAnimationFrame(loop); } }
     function halt() { if (raf) cancelAnimationFrame(raf); raf = 0; }
