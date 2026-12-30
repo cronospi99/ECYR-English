@@ -558,7 +558,7 @@ const boss: Make = (h) => {
 const doNotDisturb: Make = (h) => {
   const b = new Builder();
   const HOOD = 0x2f58e0, LINE = 0xe8f0ff, CASE = 0xff8a1e, PAD = 0xf4f4f8, SCREEN = 0x7ff0ff;
-  const L = human(b, { skin: 0x6fc3b4, zombie: SCREEN, shirt: HOOD, pants: 0x23283c, hair: 0x5a2f8a, style: 'messy', face: 'bored', bulk: 1.12, shoes: 0xf4f4f8, armL: [-1.32, 0, 0.42], armR: [-1.32, 0, -0.42], hold: 'both', lean: 0.12, look: 0.12 });
+  const L = human(b, { skin: 0x6fc3b4, zombie: SCREEN, shirt: HOOD, pants: 0x23283c, hair: 0x5a2f8a, style: 'messy', face: 'bored', bulk: 1.12, shoes: 0xf4f4f8, armL: [-1.2, 0, 0.15], armR: [-1.2, 0, -0.15], hold: 'both', lean: 0.12, look: 0.12 });
   // the hoodie: too big, hood down, one stripe across, and a pocket that hides a second phone
   const T = L.torso;
   T.m('cloth').soft(0.03).add('sph', HOOD, [0, 0.285, -0.1], [0.165, 0.075, 0.1]).add('sph', HOOD, [0, 0.03, 0.004], [0.152, 0.07, 0.132]).hard();
@@ -581,7 +581,7 @@ const doNotDisturb: Make = (h) => {
   }
   // headphones: a padded band, cups as big as the ears of a mouse, a lit ring on each
   const H = L.head;
-  H.m('plastic').ring(PAD, 0.232, 0.027, [0, 0.03, -0.01], [0, Math.PI / 2, 0], Math.PI).m('cloth').ring(0x2b2b33, 0.205, 0.02, [0, 0.045, -0.01], [0, Math.PI / 2, 0], Math.PI);
+  H.m('plastic').ring(PAD, 0.232, 0.027, [0, 0.03, -0.01], [0, 0, 0], Math.PI).m('cloth').ring(0x2b2b33, 0.205, 0.02, [0, 0.045, -0.01], [0, 0, 0], Math.PI);
   for (const s of [-1, 1]) {
     H.m('rubber').add('cyl', 0x2b2b33, [s * 0.196, -0.008, -0.004], [0.1, 0.05, 0.1], [0, 0, Math.PI / 2]);
     H.m('plastic').add('cyl', PAD, [s * 0.236, -0.008, -0.004], [0.094, 0.045, 0.094], [0, 0, Math.PI / 2]);
@@ -595,6 +595,9 @@ const doNotDisturb: Make = (h) => {
   P.m('plastic').add('box', 0x23283c, [-0.066, 0.14, 0.03], [0.085, 0.085, 0.016]).m('gloss');
   for (const [x, y] of [[-0.084, 0.158], [-0.048, 0.158], [-0.084, 0.122]]) P.add('cyl', 0x15161c, [x, y, 0.041], [0.015, 0.01, 0.015], [Math.PI / 2, 0, 0]);
   P.m('plastic').ring(PAD, 0.036, 0.007, [0.02, -0.05, 0.033]).m('auto');
+  // what is on: a clip in the middle, its play mark, a heart button and comments nobody reads
+  P.lit('box', 0x3a2a8c, [0, 0.055, -0.0155], [0.19, 0.2, 0.003], [0, 0, 0], 0.9).lit('cone', 0xffffff, [-0.004, 0.055, -0.0175], [0.032, 0.05, 0.003], [0, 0, Math.PI / 2], 1.4);
+  for (let i = 0; i < 3; i++) P.lit('box', i ? 0x2f58e0 : 0xff4d7a, [0.02 - i * 0.012, -0.085 - i * 0.032, -0.0155], [0.13 - i * 0.024, 0.014, 0.003], [0, 0, 0], 1);
   // notifications: a heart, a bell and a speech bubble that will not go away
   const note = (name: string) => b.part(name, 'turn', [0, 1, 0]);
   const heart = note('n0');
@@ -611,6 +614,7 @@ const doNotDisturb: Make = (h) => {
   const bars = [0, 1, 2, 3].map((i) => b.glow('torso', 'box', 0x8dff4a, [-0.054 + i * 0.036, 0.1, -0.295], [0.024, 0.03, 0.006]));
   b.halo('phone', SCREEN, [0, 0.02, -0.08], 0.62, 0.26);
   const CALM = new THREE.Color(SCREEN), RED = new THREE.Color(0xff3b4e), GREEN = new THREE.Color(0x8dff4a);
+  const handL = new THREE.Vector3(), handR = new THREE.Vector3();
   const ease = (d: Record<string, number>, k: string, to: number, dt: number, v: number) => (d[k] = (d[k] ?? 0) + (to - (d[k] ?? 0)) * Math.min(1, dt * v));
   const tick: TickFn = (rig, t, m, recoil, act, dt) => {
     const low = recoil > 0.5, p = rig.parts, still = m === 'idle' && !low;
@@ -623,11 +627,13 @@ const doNotDisturb: Make = (h) => {
     p.head.rotation.y = -side * (0.1 + up * 0.75) + lift * Math.sin(t * 5) * 0.35;
     p.head.rotation.z = rest * Math.sin(t * 2.1) * 0.07 + up * 0.24;
     p.torso.position.y += laugh * 0.012;
-    // thumbs: scroll, scroll, like, scroll. With the battery dying, the phone goes up looking for a charger
+    // thumbs: scroll, scroll, like, scroll. With the battery dying, it gets shaken: come on, come on
     const thumb = Math.max(0, Math.sin(t * 7)) * 0.05 * rest;
-    p.armL.rotation.x += -thumb - lift * 1.35; p.armR.rotation.x += -Math.max(0, Math.sin(t * 7 + 2.2)) * 0.05 * rest - lift * 1.35;
-    p.phone.position.set(Math.sin(t * 6) * 0.05 * lift, 0.31 - up * 0.05 + lift * 0.52, 0.29 - lift * 0.05);
-    p.phone.rotation.set(-0.42 + lift * 0.3 + up * 0.25, side * 0.16, Math.sin(t * 6) * 0.2 * lift + laugh * 0.03);
+    p.armL.rotation.x += -thumb - lift * 0.45; p.armR.rotation.x += -Math.max(0, Math.sin(t * 7 + 2.2)) * 0.05 * rest - lift * 0.45;
+    // both hands keep hold of it, wherever they go: chest high, screen up, so whoever plays sees what he is watching
+    for (const [arm, v] of [[p.armL, handL], [p.armR, handR]] as const) v.set(0, -0.3, 0.02).applyEuler(arm.rotation).add(arm.position);
+    p.phone.rotation.set(0.5 + lift * 0.25 + up * 0.2, side * 0.12 * rest, Math.sin(t * 19) * 0.2 * lift + laugh * 0.03);
+    p.phone.position.addVectors(handL, handR).multiplyScalar(0.5).add(handL.set(0, 0.085, 0.012).applyEuler(p.phone.rotation));
     // notifications circle the head and pop to the beat; with no battery there are none
     for (let i = 0; i < 3; i++) {
       const n = p['n' + i], a = t * 0.9 + i * 2.094, k = Math.max(0.001, (1 - lift) * (0.92 + 0.22 * Math.pow(Math.abs(Math.sin(t * 2.4 + i * 1.7)), 8)));
