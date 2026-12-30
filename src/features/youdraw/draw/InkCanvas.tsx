@@ -46,6 +46,13 @@ export function InkCanvas({ ink, className, children }: { ink: Ink; className?: 
       const tool = inkTool(s.w);
       const size = INK_SIZES[inkSize(s.w)];
       if (tool === 'fill') { if (from === 0) flood(cv, g, p[0] * k, p[1] * k, INK_COLORS[s.c] ?? '#000'); return; }
+      if (tool === 'solid') {
+        g.fillStyle = INK_COLORS[s.c] ?? '#000';
+        g.beginPath(); g.moveTo(p[0] * k, p[1] * k);
+        for (let i = 2; i < p.length; i += 2) g.lineTo(p[i] * k, p[i + 1] * k);
+        g.closePath(); g.fill();
+        return;
+      }
       if (tool === 'stamp') {
         if (from > 0) return;
         g.font = `${Math.round(size * 4.2 * k + 30 * k)}px system-ui, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;

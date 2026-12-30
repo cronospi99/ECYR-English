@@ -19,6 +19,8 @@
 .dd-board>div>.contents>div{order:0;border-radius:18px}
 .dd-board>div>.bg-card{order:1}
 .dd-board>div>.justify-end{order:2}
+/* narrow phones: a row of seven keys still fits inside the panel */
+@media (max-width:379px){.dd-board>div>.bg-card button.w-11{width:42px}}
 @media (min-width:900px) and (orientation:landscape){
   .dd-board>div{display:grid;grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:auto 1fr;gap:0 18px}
   .dd-board>div>.contents>div{grid-column:1;grid-row:1/3}

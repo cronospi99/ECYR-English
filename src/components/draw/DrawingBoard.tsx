@@ -48,7 +48,8 @@ import {
   TOOLS,
   TOOL_GROUPS,
 } from './tools';
-import { CustomColor, Group, RANGE_CSS, Slider, Swatch, ToolButton } from './parts';
+import { QUICK_SHAPES, TAP_PX, isOpenShape, isQuickShape, snapEnd, tapShape } from './quickShapes';
+import { CustomColor, FilledIcon, Group, RANGE_CSS, Slider, Swatch, ToolButton } from './parts';
 import { StampOverlay, TextEditor, type StampDraft, type TextDraft } from './overlays';
 
 export type { Background, Tool } from './engine';
@@ -57,6 +58,8 @@ export interface DrawingBoardProps {
   /** Shows a primary button that hands back the drawing as a compressed image data URL (webp/png, ≤ ~300 KB). */
   onDone?: (dataUrl: string) => void;
   doneLabel?: string;
+  /** Compact board: adds the short set of shapes (drag to size, tap to drop). */
+  shapes?: boolean;
   /** Image to start from (data URL or same-origin URL). */
   initial?: string;
   /** Width / height of the drawing surface (default 4/3). */
@@ -103,6 +106,9 @@ type Stroke = {
   start: { x: number; y: number };
   pen: boolean;
   bounds: Rect | null;
+  /** Shapes: the finger has left the spot it touched, so it is not a tap. */
+  far?: boolean;
+  at?: { x: number; y: number };
   style: StrokeStyle;
   mirror: Mirror;
 };
@@ -113,6 +119,7 @@ export function DrawingBoard({
   initial,
   aspect = 4 / 3,
   compact = false,
+  shapes = false,
   className,
   defaultBackground = 'white',
   maxHeight,
@@ -483,7 +490,7 @@ export function DrawingBoard({
     const pen = e.pointerType === 'pen';
     const style: StrokeStyle = { tool, color, size, k, hue: Math.random() * 360 };
     const pt: Pt = { ...u, p: pen ? e.pressure || 0.5 : 0.5 };
-    stroke.current = { pointerId: e.pointerId, tool, pts: [pt], start: u, pen, bounds: null, style, mirror: FREEHAND.includes(tool) ? mirror : 'off' };
+    stroke.current = { pointerId: e.pointerId, tool, pts: [pt], start: u, pen, bounds: null, at: { x: e.clientX, y: e.clientY }, style, mirror: FREEHAND.includes(tool) ? mirror : 'off' };
 
     const prev = previewRef.current!;
     prev.style.opacity = String(tool === 'highlighter' ? opacity * 0.42 : opacity);
@@ -535,7 +542,14 @@ export function DrawingBoard({
     } else if (SHAPES.includes(s.tool)) {
       clearPreview();
       const ctx = ctxOf(previewRef.current)!;
-      s.bounds = drawShape(ctx, { tool: s.tool, color: s.style.color, size: s.style.size, filled, constrain: e.shiftKey }, s.start, toUnits(e));
+      let end = toUnits(e);
+      if (shapes && isQuickShape(s.tool)) {
+        // back at the start: nothing to draw, and lifting the finger there cancels it
+        if (Math.hypot(e.clientX - s.at!.x, e.clientY - s.at!.y) < TAP_PX) { s.bounds = null; return; }
+        s.far = true;
+        if (!e.shiftKey) end = snapEnd(s.tool, s.start, end, UNITS, boardH);
+      }
+      s.bounds = drawShape(ctx, { tool: s.tool, color: s.style.color, size: s.style.size, filled, constrain: e.shiftKey }, s.start, end);
     }
   };
 
@@ -545,6 +559,10 @@ export function DrawingBoard({
     stroke.current = null;
     const ink = inkRef.current!;
     const prev = previewRef.current!;
+    if (shapes && isQuickShape(s.tool)) {
+      if (cancelled) { clearPreview(); return; }
+      if (!s.far) s.bounds = drawShape(ctxOf(prev)!, { tool: s.tool, color: s.style.color, size: s.style.size, filled, constrain: false }, ...tapShape(s.tool, s.start, UNITS, boardH));
+    }
     if (FREEHAND.includes(s.tool) && !TEXTURED.includes(s.tool) && s.pts.length > 1) {
       const ctx = ctxOf(s.tool === 'eraser' ? ink : prev)!;
       ctx.save();
@@ -651,9 +669,10 @@ export function DrawingBoard({
         return;
       }
       const next = KEY_TO_TOOL[key];
-      if (next && (!compact || COMPACT_TOOLS.includes(next))) {
+      if (next && (!compact || COMPACT_TOOLS.includes(next) || (shapes && isQuickShape(next)))) {
         e.preventDefault();
-        setTool(next);
+        if (shapes && isQuickShape(next)) pickShape(next);
+        else setTool(next);
       }
     };
   });
@@ -667,6 +686,13 @@ export function DrawingBoard({
   const chooseColor = (hex: string) => {
     setColor(hex);
     if (tool === 'eraser' || tool === 'eyedropper') setTool(prevTool.current);
+  };
+
+  /** The shapes of a drawing game keep the thickness in use, as every other tool there. */
+  const pickShape = (t: Tool) => {
+    const v = tool === 'eraser' ? sizes[prevTool.current] : size;
+    setSizes((s) => ({ ...s, [t]: v }));
+    setTool(t);
   };
 
   const setSize = (v: number) => {
@@ -806,6 +832,21 @@ export function DrawingBoard({
               })}
             </Group>
           ))}
+          {compact && shapes && (
+            <Group>
+              {QUICK_SHAPES.map((s) => {
+                const Icon = TOOLS[s].icon;
+                return (
+                  <ToolButton key={s} big label={`${TOOLS[s].label} (${TOOLS[s].key})`} active={tool === s} onClick={() => pickShape(s)}>
+                    <Icon size={23} strokeWidth={2.1} fill={filled && !isOpenShape(s) ? 'currentColor' : 'none'} />
+                  </ToolButton>
+                );
+              })}
+              <ToolButton big label="Filled shapes" active={filled} onClick={() => { setFilled(!filled); if (!filled && !CLOSED_SHAPES.includes(tool)) pickShape('rect'); }}>
+                <FilledIcon size={23} on={filled} />
+              </ToolButton>
+            </Group>
+          )}
           {compact && (
             <Group>
               {COMPACT_SIZES.map((s) => (
@@ -844,8 +885,8 @@ export function DrawingBoard({
         </div>
 
         {/* ------------------------------------------------ properties */}
-        <div className={cn('flex flex-wrap items-center gap-x-4 gap-y-2', compact ? 'px-0.5' : 'px-1')}>
-          <div className={cn('flex flex-wrap items-center', compact ? 'gap-2' : 'gap-1.5')} role="group" aria-label="Colours">
+        <div className={cn('flex flex-wrap items-center gap-x-4 gap-y-2', compact ? 'px-0.5' : 'px-1', shapes && 'gap-x-1.5')}>
+          <div className={cn(shapes ? 'contents' : 'flex flex-wrap items-center', compact ? 'gap-2' : 'gap-1.5')} role="group" aria-label="Colours">
             {palette.map((p) => (
               <Swatch key={p.hex} hex={p.hex} name={p.name} big={compact} active={color === p.hex} onClick={() => chooseColor(p.hex)} />
             ))}
@@ -1002,7 +1043,7 @@ export function DrawingBoard({
           onPointerUp={(e) => finishStroke(e)}
           onPointerCancel={(e) => finishStroke(e, true)}
           onPointerLeave={(e) => updateCursor(e, false)}
-          onLostPointerCapture={(e) => finishStroke(e)}
+          onLostPointerCapture={(e) => finishStroke(e, shapes && SHAPES.includes(tool))}
         />
         {mirror !== 'off' && FREEHAND.includes(tool) && (
           <div aria-hidden className="pointer-events-none absolute inset-0">
