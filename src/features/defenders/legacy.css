@@ -688,7 +688,7 @@ button, .plant-card, .stage-card, .level-btn, .mini-btn, .alm-card, .unit-chip,
 /* ============ Mezcla de niveles / unidades / temas ============ */
 .mix-btn { margin-top:12px; background:linear-gradient(#7a4ad0,#4a2a9a); }
 .mix-box { max-width:760px; width:min(760px,96vw); }
-.mix-box .mini-desc { align-self:center; }
+.dialog-box > .mini-desc { align-self:center; }
 .mix-levels { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:8px 0 10px; }
 .mix-lvl {
   display:flex; flex-direction:column; align-items:center; gap:1px; cursor:pointer;
