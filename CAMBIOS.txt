@@ -8,6 +8,24 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — STAR GALACTIC TRIVIA SIN DIENTES DE SIERRA
+======================================================================
+
+Sin pasos en Supabase. No se cambió ninguna pregunta, texto ni audio.
+
+  • Bordes lisos: las tarjetas, los números, los aros del piso y las
+    siluetas ya no se ven en escalones, también en equipos sencillos.
+  • Sombras de verdad: los atriles, el robot, la rueda y el trofeo hacen
+    sombra en el piso y entre ellos.
+  • Texturas: metal cepillado y filos dorados en los atriles, laca en el
+    robot, letras y marcadores con el doble de detalle.
+  • Efectos: el reflejo del piso es suave, los focos dejan su luz en el
+    suelo y hay polvo brillante en los rayos.
+  • El juego mide cada cuadro. Si el equipo no alcanza 60 por segundo, baja
+    solo el detalle; si le sobra fuerza, dibuja con más nitidez.
+
+
+======================================================================
 DICIEMBRE 2026 — ENGLISH RACERS Y ENGLISH RUN MÁS LIVIANOS
 ======================================================================
 
