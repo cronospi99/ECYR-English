@@ -8,6 +8,26 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — NUEVO JEFE EN LANGUAGE DEFENDERS: DO NOT DISTURB
+======================================================================
+
+Sin pasos en Supabase. El Duro sigue igual, y no se cambió ningún texto,
+pregunta ni audio que ya existiera.
+
+  • Jefe nuevo, "Do Not Disturb": un estudiante que no despega los ojos de
+    un teléfono gigante, con audífonos a todo volumen, las notificaciones
+    dándole vueltas y una mochila que es una batería.
+  • Ocupa dos carriles. Cada tanto se para a ver un video, siente los golpes
+    un segundo tarde y, cuando le queda menos del 40 % de vida, se queda sin
+    batería y corre a buscar cargador.
+  • En las batallas los dos jefes se turnan, con la misma frecuencia de
+    antes. En Boss Exam se elige contra cuál jugar; El Duro queda marcado
+    mientras no se escoja otro.
+  • Tiene su ficha en el álbum, con frases cortas en inglés.
+  • Modelado en código como los demás personajes, sin imágenes ni marcas.
+
+
+======================================================================
 DICIEMBRE 2026 — LANGUAGE DEFENDERS: MÁS OLEADAS, OTRAS UNIDADES Y VARIOS DEDOS
 ======================================================================
 
