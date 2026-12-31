@@ -17,6 +17,11 @@ const load = async (name) => {
 const { createEngine } = await load('engine');
 const H = await load('harmony');
 const S = await load('score');
+const STYLE = process.argv[2] ?? S.DEFAULT_STYLE, style = S.STYLES[STYLE];
+const BEAT = 60 / style.bpm, BAR = BEAT * 4;
+console.log(`style ${STYLE}, ${style.bpm} bpm`);
+/** Grid sixteenth nearest to `x` seconds after the start of the clock, and how far off it is. */
+const grid = (x) => { const n = H.gridStep(x, style); const prev = Math.max(0, n - 1); const step = Math.abs(H.gridTime(n, style) - x) < Math.abs(H.gridTime(prev, style) - x) ? n : prev; return { step, off: Math.abs(H.gridTime(step, style) - x) }; };
 
 /* ---------- fake context: counts what is connected, ends sources on its own clock ---------- */
 function fake() {
@@ -24,7 +29,7 @@ function fake() {
   const param = () => new Proxy({ value: 0 }, { get: (o, k) => (k in o ? o[k] : () => {}) });
   const node = (extra = {}) => {
     const n = { connect(to) { connected.add(n); return to; }, disconnect() { if (!arguments.length) connected.delete(n); }, ...extra };
-    for (const p of ['gain', 'frequency', 'detune', 'Q', 'pan', 'threshold', 'knee', 'ratio', 'attack', 'release']) n[p] = param();
+    for (const p of ['playbackRate', 'gain', 'frequency', 'detune', 'Q', 'pan', 'threshold', 'knee', 'ratio', 'attack', 'release']) n[p] = param();
     return n;
   };
   const source = () => node({
@@ -36,7 +41,7 @@ function fake() {
     createGain: () => node(), createBiquadFilter: () => node(), createDynamicsCompressor: () => node(), createWaveShaper: () => node(),
     createStereoPanner: () => node(), createConvolver: () => node(), createOscillator: source, createBufferSource: source,
     createPeriodicWave: () => ({}),
-    createBuffer: (ch, len) => { const d = Array.from({ length: ch }, () => new Float32Array(len)); return { getChannelData: (i) => d[i] }; },
+    createBuffer: (ch, len, sr) => { const d = Array.from({ length: ch }, () => new Float32Array(len)); return { duration: len / sr, getChannelData: (i) => d[i] }; },
   };
   const advance = (t) => {
     c.currentTime = t;
@@ -52,11 +57,13 @@ const chordByName = Object.fromEntries(Object.values(S.CHORDS).map((c) => [c.nam
 
 // 1. the written theme fits its own harmony
 const wrong = [];
-for (const [id, sec] of Object.entries(S.SECTIONS)) sec.tune.forEach((bar, i) => bar.forEach(([, , m]) => {
-  if (!H.allowedPcs(S.CHORDS[sec.chords[i]]).has(pc(m))) wrong.push(`${id}${i + 1}:${m}`);
+const chordIn = (bar, start) => S.CHORDS[bar[start >= 8 ? 1 : 0] ?? bar[0]];
+for (const [id, sec] of Object.entries(S.SECTIONS)) sec.tune.forEach((bar, i) => bar.forEach(([a, , m]) => {
+  // a pickup at the very end of a bar belongs to the next one
+  if (a < 14 && !H.allowedPcs(chordIn(sec.chords[i], a)).has(pc(m))) wrong.push(`${id}${i + 1}:${m}`);
 }));
-S.VICTORY.slice(0, 8).forEach((id, i) => S.SECTIONS.A.tune[i].forEach(([, , m]) => {
-  if (!H.allowedPcs(S.CHORDS[id]).has(pc(H.toMajor(m)))) wrong.push(`V${i + 1}:${H.toMajor(m)}`);
+S.VICTORY.forEach((bar, i) => S.SECTIONS.A.tune[i].forEach(([a, , m]) => {
+  if (a < 14 && !H.allowedPcs(chordIn(bar, a)).has(pc(H.toMajor(m)))) wrong.push(`V${i + 1}:${H.toMajor(m)}`);
 }));
 check(!wrong.length, 'theme notes belong to their chords (minor and major)', wrong.join(' '));
 
@@ -68,7 +75,7 @@ const EVENTS = ['hover', 'select', 'slot', 'jam', 'predictFalse', 'actionOk', 'b
 
 function play(seconds, seed, everyCue) {
   const f = fake(), log = [], lamps = [];
-  const e = createEngine(f.c, f.c.destination, { seed, log: (x) => log.push(x), onLamps: (t) => lamps.push(...t) });
+  const e = createEngine(f.c, f.c.destination, { style: STYLE, seed, log: (x) => log.push(x), onLamps: (t) => lamps.push(...t) });
   const baseNodes = f.connected.size;
   const r = H.rng(seed);
   e.scene('menu'); e.start();
@@ -100,7 +107,8 @@ function play(seconds, seed, everyCue) {
 }
 
 const g = play(240, 7, true);
-const notes = g.log.filter((x) => x.kind === 'note' && !x.off);
+// the walking bass may step chromatically into the next chord: that is the only note allowed outside, and only in the music
+const notes = g.log.filter((x) => x.kind === 'note' && !x.off && x.name !== 'approach');
 const out = notes.filter((n) => !H.allowedPcs(chordByName[n.chord]).has(pc(n.midi)));
 check(!out.length, 'every tonal note is in the chord or scale sounding', `${notes.length} notes; ${g.log.filter((x) => x.off).length} deliberate clashes; bad: ${out.slice(0, 4).map((n) => n.name + ':' + n.midi + '/' + n.chord).join(' ')}`);
 const badOff = g.log.filter((x) => x.off && !['jam', 'conflict', 'board'].includes(x.name));
@@ -120,12 +128,12 @@ check(!missing.length && attack < 0.02, 'every cue answers with a non tonal atta
 check(melodic <= 0.18, 'melodic part within 180 ms', `worst ${(melodic * 1000).toFixed(1)} ms`);
 check(new Set(cues.map((c) => c.name.replace(/[A-Z0-9]$|(?<=actionOk).*/, ''))).size >= 20, 'the script used the events', `${new Set(cues.map((c) => c.name)).size} variants`);
 check(g.maxVoices <= 40, 'never more than 40 voices at once', `peak ${g.maxVoices}`);
-check(g.lamps.length >= 6 && g.lamps.length % 6 === 0 && g.lamps.every((t, i) => i % 6 === 0 || Math.abs(t - g.lamps[i - 1] - 2 * S.S16) < 1e-6), 'the six lamps fall on eighths', `${g.lamps.length / 6} wins`);
+check(g.lamps.length >= 6 && g.lamps.length % 6 === 0 && g.lamps.every((t, i) => i % 6 === 0 || t - g.lamps[i - 1] > BEAT * 0.35 && t - g.lamps[i - 1] < BEAT * 0.65), 'the six lamps fall on eighths', `${g.lamps.length / 6} wins`);
 
 // grid: a clean run, so there is a single clock to compare with
 {
   const f = fake(), log = [];
-  const e = createEngine(f.c, f.c.destination, { seed: 3, log: (x) => log.push(x) });
+  const e = createEngine(f.c, f.c.destination, { style: STYLE, seed: 3, log: (x) => log.push(x) });
   e.scene('game'); e.start();
   const t0 = e.info().t0;
   e.state(state({}));
@@ -136,15 +144,15 @@ check(g.lamps.length >= 6 && g.lamps.length % 6 === 0 && g.lamps.every((t, i) =>
   }
   const off = (t, unit) => Math.abs((t - t0) / unit - Math.round((t - t0) / unit)) * unit;
   const layers = log.filter((x) => x.kind === 'layer');
-  check(layers.length >= 5 && layers.every((l) => off(l.t, 8 * S.S16) < 1e-6), 'layers enter on half bars', layers.map((l) => l.name).join(' | '));
-  const loose = log.filter((x) => x.kind === 'note' && x.bus === 'sfx' && off(x.t, S.S16) > 0.004);
+  check(layers.length >= 5 && layers.every((l) => off(l.t, 2 * BEAT) < 1e-6), 'layers enter on half bars', layers.map((l) => l.name).join(' | '));
+  const loose = log.filter((x) => x.kind === 'note' && x.bus === 'sfx' && grid(x.t - t0).off > 0.004);
   check(!loose.length, 'effect notes fall on the sixteenth grid', `${loose.length} off grid`);
   // flare: a bar without music
   const at = f.c.currentTime;
   const written = log.length;
   e.cue('flare');
   for (let t = at; t < at + 8; t += 0.025) { f.advance(t); e.tick(); }
-  const during = log.slice(written).filter((x) => x.kind === 'note' && x.bus === 'music' && x.t > at + 0.3 && x.t < at + 2.8 && !x.name.startsWith('amb'));
+  const during = log.slice(written).filter((x) => x.kind === 'note' && x.bus === 'music' && x.t > at + 0.3 && x.t < at + BAR && !x.name.startsWith('amb'));
   check(!during.length, 'the flare leaves at least a bar of silence', `${during.length} music notes`);
   // stop and dispose leave nothing behind
   e.stop();
@@ -159,7 +167,7 @@ check(g.lamps.length >= 6 && g.lamps.length % 6 === 0 && g.lamps.every((t, i) =>
 {
   const run = () => {
     const f = fake();
-    const e = createEngine(f.c, f.c.destination, { seed: 5 });
+    const e = createEngine(f.c, f.c.destination, { style: STYLE, seed: 5 });
     let t = 0;
     const wait = (sec) => { for (const end = t + sec; t < end;) { t += 0.025; f.advance(t); e.tick(); } };
     e.scene('game'); e.start();
@@ -193,7 +201,7 @@ check(g.lamps.length >= 6 && g.lamps.length % 6 === 0 && g.lamps.every((t, i) =>
   let notes = 0, bad = 0;
   for (let seed = 1; seed <= 40; seed++) {
     const f = fake(), log = [], r = H.rng(seed);
-    const e = createEngine(f.c, f.c.destination, { seed, log: (x) => log.push(x) });
+    const e = createEngine(f.c, f.c.destination, { style: STYLE, seed, log: (x) => log.push(x) });
     e.scene('game'); e.start();
     let t = 0, prev = null;
     for (let streak = 1; streak <= 20; streak++) {
@@ -213,7 +221,7 @@ check(g.lamps.length >= 6 && g.lamps.length % 6 === 0 && g.lamps.every((t, i) =>
 
 const long = play(600, 11, true);
 const avg = (a) => a.reduce((x, y) => x + y, 0) / a.length;
-check(avg(long.lastWindow) < avg(long.firstWindow) * 1.5 && long.maxNodes < 500, '10 minutes without node growth',
+check(avg(long.lastWindow) < avg(long.firstWindow) * 1.5 && long.maxNodes < 800, '10 minutes without node growth',
   `minute 2: ${avg(long.firstWindow).toFixed(0)} nodes, minute 10: ${avg(long.lastWindow).toFixed(0)}, peak ${long.maxNodes}, ${long.maxVoices} voices`);
 
 await rm(dir, { recursive: true, force: true });

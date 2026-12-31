@@ -1,5 +1,5 @@
 /* Pure functions over the score: which notes belong where, and which chord each half bar has. */
-import { CHORDS, SECTIONS, VICTORY, type Chord, type ChordId, type Note, type SectionId } from './score';
+import { CHORDS, SECTIONS, VICTORY, type Chord, type ChordId, type Note, type SectionId, type Style } from './score';
 
 export const mtof = (m: number) => 440 * 2 ** ((m - 69) / 12);
 const pc = (m: number) => ((m % 12) + 12) % 12;
@@ -52,7 +52,20 @@ export function rng(seed: number) {
   };
 }
 
-export type Lead = 'vibes' | 'piano' | 'celesta' | 'none';
+/** Time in seconds, from the start of the clock, of sixteenth `step` of a style. */
+export function gridTime(step: number, style: Style): number {
+  const beat = Math.floor(step / 4);
+  return (60 / style.bpm) * (beat + style.grid[step - beat * 4]!);
+}
+/** First sixteenth at or after `t` seconds. */
+export function gridStep(t: number, style: Style): number {
+  let n = Math.max(0, Math.floor(t / (60 / style.bpm)) * 4);
+  while (gridTime(n, style) < t - 1e-6) n++;
+  return n;
+}
+
+/** Who carries the tune: the style's main horn, its second voice, or nobody (the band grooves and answers). */
+export type Lead = 'horn' | 'second' | 'none';
 export interface Slot {
   chord: Chord;
   /** Theme notes of the whole bar this half bar belongs to. */
@@ -60,49 +73,56 @@ export interface Slot {
   half: 0 | 1;
   bar: number;
   section: SectionId | 'V';
+  /** Bar inside the section, and how many it has. */
+  barIn: number;
+  bars: number;
+  /** Which time round: A (first), A2 (answered), B, C (bridge), A3 (everybody back). */
+  part: 'I' | 'A' | 'A2' | 'B' | 'C' | 'A3' | 'V';
   lead: Lead;
 }
 
-/** The form, generated half bar by half bar from a seed: it always opens with the theme, then wanders A/B/bridge. */
+/** The form: intro, then rounds of A, A', B, (bridge), A with everybody. The seed varies who plays. */
 export function createForm(seed: number) {
   const slots: Slot[] = [];
   const rand = rng(seed);
-  let last: SectionId = 'C', count = 0, bar = 0;
-  function extend() {
-    let id: SectionId;
-    if (count < 2) id = 'A';
-    else if (count === 2) id = 'B';
-    else {
-      const r = rand();
-      id = last === 'C' ? (r < 0.6 ? 'A' : 'B') : last === 'B' ? (r < 0.75 ? 'A' : 'C') : r < 0.35 ? 'A' : r < 0.75 ? 'B' : 'C';
-    }
-    const r = rand();
-    const lead: Lead = count === 0 ? 'vibes' : r < 0.3 ? 'vibes' : r < 0.55 ? 'piano' : r < 0.72 ? 'celesta' : 'none';
+  let round = 0, bar = 0;
+  function push(id: SectionId, part: Slot['part'], lead: Lead) {
     const s = SECTIONS[id];
     for (let b = 0; b < s.chords.length; b++, bar++) {
-      for (const half of [0, 1] as const) slots.push({ chord: CHORDS[s.chords[b] as ChordId], notes: s.tune[b]!, half, bar, section: id, lead });
+      const ids = s.chords[b]!;
+      for (const half of [0, 1] as const) {
+        slots.push({ chord: CHORDS[(ids[half] ?? ids[0]) as ChordId], notes: s.tune[b]!, half, bar, section: id, barIn: b, bars: s.chords.length, part, lead });
+      }
     }
-    last = id;
-    count++;
+  }
+  function extend() {
+    if (!round) push('I', 'I', 'horn');
+    const swap = round > 0 && rand() < 0.5;
+    push('A', 'A', swap ? 'second' : 'horn');
+    push('A', 'A2', swap ? 'horn' : 'second');
+    push('B', 'B', 'horn');
+    if (round === 0 || rand() < 0.6) push('C', 'C', 'second');
+    push('A', 'A3', 'horn');
+    round++;
   }
   return {
     slot(i: number): Slot {
       while (i >= slots.length) extend();
       return slots[i]!;
     },
-    /** From half bar `i` on, the theme resolves to the major. */
+    /** From half bar `i` on, the hook comes back in the major. */
     resolve(i: number) {
       this.slot(i);
       slots.length = i;
       const theme = SECTIONS.A.tune;
-      for (let n = 0; n < 64; n++) {
-        const v = Math.floor(n / 2) % 8;
+      for (let n = 0; n < 128; n++) {
+        const v = Math.floor(n / 2) % 8, half = (n % 2) as 0 | 1, ids = VICTORY[v]!;
         slots.push({
-          chord: CHORDS[VICTORY[v]!], half: (n % 2) as 0 | 1, bar: bar + Math.floor(n / 2), section: 'V', lead: 'celesta',
+          chord: CHORDS[ids[half] ?? ids[0]], half, bar: bar + Math.floor(n / 2), section: 'V', barIn: v, bars: 8, part: 'V', lead: 'horn',
           notes: theme[v]!.map(([a, l, m]) => [a, l, toMajor(m)] as Note),
         });
       }
-      bar += 32;
+      bar += 64;
     },
   };
 }

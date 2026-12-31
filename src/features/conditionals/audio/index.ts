@@ -3,8 +3,10 @@
 import { ctx } from '@/features/events/audio';
 import type { DataOf, FeedbackEvent, Score, ScoreScene } from '../feedback';
 import type { Engine, Impact, RiverState } from './engine';
+import type { StyleId } from './score';
 
 export type { Impact, RiverState } from './engine';
+export type { StyleId } from './score';
 export interface RiverScore extends Score {
   /** `actions` and `aboard` are optional; send them and reload, undo and restart sound right. */
   state(state: RiverState): void;
@@ -14,7 +16,8 @@ export interface RiverScore extends Score {
   onLamps(listener: (delaysMs: number[]) => void): () => void;
 }
 
-export function createScore(): RiverScore {
+/** `style`: 'swing' (the main one, default) or 'machine'; both play the same hook. */
+export function createScore({ style }: { style?: StyleId } = {}): RiverScore {
   let audio: AudioContext | null = null;
   let engine: Engine | null = null;
   let loading = false, disposed = false, started = false, paused = false;
@@ -43,6 +46,7 @@ export function createScore(): RiverScore {
       if (disposed || !audio) return;
       engine = createEngine(audio, audio.destination, {
         seed: Date.now() % 100000,
+        style,
         onLamps: (times) => {
           const delays = times.map((t) => Math.max(0, Math.round((t - audio!.currentTime) * 1000)));
           lampListeners.forEach((f) => f(delays));

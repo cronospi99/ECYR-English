@@ -1,8 +1,9 @@
 /* The conductor: one clock of sixteenths, layers that change at half bars, and effects that take their notes from
    the chord sounding at that instant. Takes its context from outside, so it also renders offline. */
 import { ACTION_CUE, type DataOf, type FeedbackEvent, type ScoreScene, type ScoreState } from '../feedback';
-import { allowedPcs, bassNote, chordTone, contour, createForm, offNote, retrograde, snap, tonePcs, type Slot } from './harmony';
-import { ACTION_LAYER, CHORDS, MOTIF, S16, SECTIONS, SLOT, type Chord, type Layer } from './score';
+import { arrange } from './arrange';
+import { allowedPcs, chordTone, contour, createForm, gridStep, gridTime, offNote, retrograde, snap, tonePcs, type Slot } from './harmony';
+import { ACTION_LAYER, CHORDS, DEFAULT_STYLE, MOTIF, SECTIONS, SLOT, STYLES, type Chord, type Layer, type StyleId } from './score';
 import { createRig, type Bus, type Inst } from './synth';
 
 export type Impact = { tipo: 'splash' | 'wood' | 'rope' | 'net' | 'dock'; fuerza: number };
@@ -23,6 +24,7 @@ export interface LogEntry {
 }
 export interface EngineOptions {
   seed?: number;
+  style?: StyleId;
   log?: (e: LogEntry) => void;
   /** Context times at which the lamps of the far bank light up after a win. */
   onLamps?: (times: number[]) => void;
@@ -42,6 +44,8 @@ const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
 export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineOptions = {}) {
   const seed = opts.seed ?? 1947;
+  const styleId = opts.style ?? DEFAULT_STYLE, style = STYLES[styleId];
+  const beat = 60 / style.bpm, S16 = beat / 4, BAR = beat * 4;
   const rig = createRig(c, dest, seed);
   const log = opts.log;
   let form = createForm(seed);
@@ -59,17 +63,19 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
   let silentUntil = 0; // music notes are not written before this time
   const lastImpact: Record<string, number> = {};
   let curCue = 0, curName = '';
+  let holdTune = 0; // the tune waits while a new sentence is read
 
-  const slotAt = (t: number) => Math.max(0, Math.floor((t - t0 + 1e-6) / (S16 * SLOT)));
+  /** Time of sixteenth `n` of the clock. */
+  const at16 = (n: number) => t0 + gridTime(n, style);
+  const slotAt = (t: number) => Math.max(0, Math.floor((t - t0 + 1e-6) / (SLOT * S16)));
   const slotInfo = (i: number): Slot => form.slot(i);
   /** The chord in force at time `t`. */
   const chordAt = (t: number): Chord => (running ? slotInfo(slotAt(t)).chord : victoryFrom >= 0 ? CHORDS.Dmaj9 : CHORDS.Dm9);
-  /** Next sixteenth of the grid: never more than one away (179 ms). */
-  const q = (now: number) => {
-    const g = t0 + Math.ceil((now - t0) / S16 - 1e-6) * S16;
-    return Math.max(g, now + 0.003);
-  };
-  const nextBarTime = (now: number) => t0 + (Math.floor((now - t0) / (16 * S16)) + 1) * 16 * S16;
+  /** Next sixteenth of the swung grid: never more than 163 ms away. */
+  const q = (now: number) => Math.max(at16(gridStep(now - t0, style)), now + 0.003);
+  /** `k` sixteenths after the grid point `t`, following the swing. */
+  const after = (t: number, k: number) => at16(gridStep(t - t0 - 0.004, style) + k);
+  const nextBarTime = (now: number) => t0 + (Math.floor((now - t0) / BAR) + 1) * BAR;
 
   function emit(inst: Inst, t: number, midi: number, dur: number, vel: number, bus: Bus, name: string, off = false, pan = 0) {
     if ((bus === 'music' ? music : sfx) <= 0) return;
@@ -124,15 +130,17 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
     if (r() < 0.035) rig.hit(at(5), 'bandpass', 2350, 1.2, 0.011, 0.8, 'music', 1500, 0.08); // steam valve
   }
 
-  function writeSlot(i: number, start: number) {
+  /** Writes half bar `i`; with `from`, only what has not sounded yet (the turn to the ending). */
+  function writeSlot(i: number, from = 0) {
     const info = slotInfo(i), { chord, half } = info;
     const menu = scene === 'menu' || scene === 'levels';
     const victory = info.section === 'V';
     const cross = scene === 'game' && state?.phase === 'cross';
-    const slow = state?.flow === 'slow';
-    const at = (s: number) => start + s * S16;
-    const m = (inst: Inst, s: number, midi: number, len: number, vel: number, name: string, pan = 0) =>
-      emit(inst, at(s), midi, len * S16, vel, 'music', name, false, pan);
+    const reading = scene === 'game' && !cross;
+    const step0 = i * SLOT, start = at16(step0);
+    const at = (s: number) => at16(step0 + Math.floor(s)) + (s % 1) * S16;
+    /** A band is not a sequencer: a few milliseconds of give. */
+    const loose = (s: number) => at(s) + (s % 4 ? (rig.rand() - 0.5) * 0.014 : rig.rand() * 0.005);
 
     const next = wanted();
     if (next.size !== active.size || [...next].some((l) => !active.has(l))) {
@@ -140,70 +148,28 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
       log?.({ kind: 'layer', t: start, name: [...active].sort().join(',') || '(base)', chord: chord.name });
     }
 
-    // water: a slow surge per beat while the river runs, every two beats once the gate calms it
-    const calm = menu || victory || slow ? 2 : 1;
-    const swell = menu ? 0.045 : victory ? 0.03 : slow ? 0.04 : 0.085;
-    for (let beat = 0; beat < 2; beat += 1) {
-      if (calm === 2 && beat === 1) { rig.ramp(rig.water, swell * 0.35, at(4), 0.3); continue; }
-      rig.ramp(rig.water, swell, at(beat * 4), 0.12);
-      rig.ramp(rig.water, swell * 0.3, at(beat * 4 + 2), 0.2);
-    }
+    // the river is still there, under the band
+    const swell = menu ? 0.022 : victory ? 0.016 : state?.flow === 'slow' ? 0.022 : 0.045;
+    rig.ramp(rig.water, swell, at(0), 0.2);
+    rig.ramp(rig.water, swell * 0.4, at(4), 0.3);
     if (start < silentUntil - 0.01) return;
+    if (!from) ambience(at, chord, half, info.bar, menu);
 
-    // strings with mutes: the bed. The harmony opens as people reach the far bank.
-    const open = victory ? 1 : openness();
-    const padVel = menu ? 0.028 : victory ? 0.075 : 0.042;
-    const pcs = chord.tones.length;
-    for (let k = 1; k <= 3; k++) m('strings', 0, chordTone(chord, k % pcs, 53) + (k === 2 && open > 0.5 ? 12 : 0), SLOT, padVel, 'pad', (k - 2) * 0.35);
-    if (open > 0.3) m('strings', 0, chordTone(chord, pcs - 1, 65), SLOT, padVel * open * 0.8, 'open', 0.2);
-    if (half === 0 && !active.has('bass')) m('bass', 0, bassNote(chord, 38), 14, menu ? 0.08 : 0.13, 'root');
-
-    // the theme: far away in the menu, sparse while the player reads
-    const reading = scene === 'game' && !cross;
-    const lead = menu ? (info.section === 'C' || info.bar % 16 >= 8 ? 'celesta' : 'piano') : info.lead;
-    if (lead !== 'none') {
-      const vel = lead === 'piano' ? 0.19 : lead === 'celesta' ? 0.11 : 0.15;
-      const level = menu ? 1.25 : victory ? 1.25 : reading ? 0.62 : 0.85;
-      const oct = lead === 'piano' ? -12 : 0;
-      for (const [s, len, midi] of info.notes) {
-        if (s < half * SLOT || s >= (half + 1) * SLOT) continue;
-        if (reading && !victory && info.bar % 2 === 1 && s % 8 !== 0) continue;
-        m(lead, s - half * SLOT, midi + oct, len, vel * level, 'theme', 0.15);
-      }
-    }
-    // a piano in an empty hall: one soft chord now and then
-    if (half === 0 && info.bar % 4 === 2 && !cross) [0, 2, 3].forEach((k, n) => m('piano', 2 + n, chordTone(chord, k, 50), 10, menu ? 0.035 : 0.055, 'hall', -0.4));
-    ambience(at, chord, half, info.bar, menu);
-
-    if (victory) {
-      [0, 1, 2, 3].forEach((k) => m('pluck', k * 2, chordTone(chord, k + half, 62), 2, 0.06, 'glint', k % 2 ? 0.4 : -0.4));
-    }
-    if (cross) {
-      // the oar stroke lands on beats 1 and 3
-      m('pizz', 0, half ? chordTone(chord, 2, 40) : bassNote(chord, 40), 6, 0.19, 'row');
-      rig.hit(at(0), 'bandpass', 700, 1.2, 0.11, 0.35, 'music', 300, 0.09);
-      rig.hit(at(5), 'bandpass', 250, 8, 0.07, 0.12, 'music');
-    }
-    if (active.has('bass')) {
-      m('bass', 0, half ? chordTone(chord, 2, 38) : bassNote(chord, 38), 7, 0.24, 'layer:bass');
-      if (half === 1) m('bass', 6, chordTone(chord, 1, 38), 2, 0.125, 'layer:bass');
-    }
-    if (active.has('wood')) for (const [s, v] of [[2, 0.2], [6, 0.13], [7, 0.08]] as const) rig.hit(at(s), 'bandpass', s === 7 ? 760 : 560, 9, v, 0.06, 'music');
-    if (active.has('ostinato')) [0, 2, 3, 2].forEach((k, n) => m('pluck', n * 2, chordTone(chord, k, 57), 2, n ? 0.055 : 0.075, 'layer:ostinato', -0.3));
-    if (active.has('viola')) m('viola', 0, chordTone(chord, half ? 1 : 2, 60), SLOT, 0.035, 'layer:viola', 0.4);
-    if (active.has('harp') && half === 1) [0, 1, 2, 3].forEach((k) => m('pluck', 4 + k, chordTone(chord, k, 62), 2, 0.05, 'layer:harp', 0.5));
-    if (active.has('ratchet')) { rig.hit(at(0), 'bandpass', 2600, 8, 0.05, 0.02, 'music'); rig.hit(at(4), 'bandpass', 1900, 8, 0.04, 0.02, 'music'); }
-    if (active.has('mallet') && half === 0) [1, 3].forEach((k) => m('vibes', 4, chordTone(chord, k, 55), 8, 0.05, 'layer:mallet', -0.5));
-
-    // the people aboard, each with a voice of their own
-    if (riders.X) m('celesta', 2 + half * 2, chordTone(chord, half ? 2 : 4, 72), 4, 0.13 * Math.sqrt(riders.X), 'voice:X', 0.45);
-    if (riders.Y && half === 0) m('brass', 0, chordTone(chord, 1, 55), 13, 0.05 * Math.sqrt(riders.Y), 'voice:Y', -0.45);
-    if (riders.Z && half === 0) m('clarinet', 0, chordTone(chord, 0, 45), 14, 0.11 * Math.sqrt(riders.Z), 'voice:Z', 0.1);
-
-    // tides spent: a heartbeat, later a low tremor. Never loud.
-    const tn = victory ? 0 : tension();
-    if (tn > 0.3) { rig.thud(at(0), 85, 52, 0.11 * tn, 0.2, 'music'); rig.thud(at(2), 75, 50, 0.07 * tn, 0.18, 'music'); }
-    if (tn > 0.65) for (let s = 0; s < SLOT; s += 2) m('pizz', s, bassNote(chord, 45), 1, 0.05 * tn, 'tremor');
+    arrange({
+      rig, style: styleId, info, next: slotInfo(i + 1), menu, reading, cross, victory, layers: active,
+      tension: tension(), openness: openness(), riders, hush: reading && start < holdTune,
+      m(inst, s, midi, len, vel, name, pan = 0) {
+        const t = loose(s);
+        if (t >= from) emit(inst, t, midi, len * S16, vel * (0.9 + rig.rand() * 0.2), 'music', name, false, pan);
+      },
+      drum(s, kind, vel, rate = 1, pan = 0) {
+        const t = loose(s);
+        if (t >= from && music > 0) rig.drum(t, kind, vel, rate, pan);
+      },
+      noise(s, hz, qv, peak, dec, attack, to = 0) {
+        if (at(s) >= from && music > 0) rig.hit(at(s), 'bandpass', hz, qv, peak, dec, 'music', to, attack);
+      },
+    });
   }
 
   function tick() {
@@ -211,9 +177,9 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
     const now = c.currentTime;
     // after a stall (throttled tab) skip ahead instead of firing everything at once
     const behind = Math.ceil((now - t0) / (SLOT * S16)) * SLOT;
-    if (t0 + step * S16 < now - 0.05) step = Math.max(step, behind);
-    while (t0 + step * S16 < now + HORIZON) {
-      writeSlot(step / SLOT, t0 + step * S16);
+    if (at16(step) < now - 0.05) step = Math.max(step, behind);
+    while (at16(step) < now + HORIZON) {
+      writeSlot(step / SLOT);
       step += SLOT;
     }
   }
@@ -243,10 +209,11 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
   }
 
   /** Music level: held back behind the menu door and in the pause. */
-  const level = () => (paused ? 0.35 : scene === 'menu' || scene === 'levels' ? 0.62 : 1);
+  const trim = styleId === 'machine' ? 1.18 : 1; // the machine band is leaner
+  const level = () => trim * (paused ? 0.35 : scene === 'menu' || scene === 'levels' ? 1.4 : 1);
   /** Brightness and level of the music for the scene and the pause. */
   function applyTone(t: number) {
-    const hz = paused ? 480 : scene === 'menu' || scene === 'levels' ? 1700 : scene === 'victory' ? 7000 : 5200;
+    const hz = paused ? 480 : scene === 'menu' || scene === 'levels' ? 3400 : scene === 'victory' ? 7000 : 5200;
     rig.ramp(rig.tone, hz, t, 0.18);
     rig.space(scene !== 'menu' && scene !== 'levels', t);
     rig.ramp(rig.duck, level(), t, 0.15);
@@ -262,15 +229,16 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
     const now = c.currentTime;
     victoryFrom = running ? slotAt(q(now)) : 0;
     if (!running) return;
-    // turn to the major on the very next sixteenth: held minor notes let go, the rest of this half bar is rewritten
+    // turn to the major on the very next sixteenth: what was written ahead lets go and this half bar is rewritten
     const at = q(now);
     form.resolve(victoryFrom);
     rig.release(at - 0.02);
-    const left = t0 + (victoryFrom + 1) * SLOT * S16 - at;
-    const chord = slotInfo(victoryFrom).chord;
-    if (left > 0.2) [1, 2, 3].forEach((k) => emit('strings', at, chordTone(chord, k, 53), left, 0.07, 'music', 'pad'));
-    emit('bass', at, bassNote(chord, 38), Math.max(left, 1), 0.2, 'music', 'root');
-    step = (victoryFrom + 1) * SLOT; // a half bar already written ahead in minor was cancelled: write it again
+    writeSlot(victoryFrom, at);
+    emit('upright', at, 38, BAR / 2, 0.3, 'music', 'root');
+    [0, 4, 7, 11].forEach((k) => emit('brass', at, 62 + k, BAR / 4, 0.04, 'music', 'stab'));
+    rig.drum(at, 'ride', 0.3);
+    rig.drum(at, 'kick', 0.5);
+    step = (victoryFrom + 1) * SLOT;
   }
 
   function setScene(s: ScoreScene) {
@@ -288,6 +256,8 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
   function setState(s: RiverState) {
     const prev = state;
     state = s;
+    // a new sentence is about to be read: the tune steps back for a moment
+    if (prev && s.phase === 'prepare' && (s.actionsDone !== prev.actionsDone || s.phase !== prev.phase)) holdTune = c.currentTime + 1.6;
     // without the list of actions, a rewind or a restart takes back the latest ones
     if (prev && s.actionsDone < prev.actionsDone) stack.length = Math.min(stack.length, s.actionsDone);
     if (prev && (s.level !== prev.level || (s.actionsDone === 0 && s.across === 0 && prev.actionsDone > 0))) streak = 0;
@@ -313,17 +283,17 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
   function backwards(t: number, count: number) {
     const tail = retrograde(SECTIONS.A.tune.slice(0, 4)).slice(0, count);
     rig.ramp(rig.tone, 420, c.currentTime, 0.12);
-    const back = Math.max(nextBarTime(t + count * 2 * S16), t + count * 2 * S16);
+    const back = nextBarTime(after(t, count * 2));
     rig.ramp(rig.tone, paused ? 480 : 5200, back - 0.1, 0.12);
     rig.release(c.currentTime);
     silentUntil = back;
-    tail.forEach((m, i) => say(i % 2 ? 'vibes' : 'celesta', t + i * 2 * S16, m, 0.15, 0.09 + i * 0.012));
-    for (let i = 0; i < count; i++) rig.hit(t + i * 2 * S16, 'bandpass', 500 + i * 130, 3, 0.1, 0.02, 'sfx', 0, 2 * S16 * 0.9); // reversed swells
+    tail.forEach((m, i) => say(i % 2 ? 'vibes' : 'celesta', after(t, i * 2), m, 0.15, 0.09 + i * 0.012));
+    for (let i = 0; i < count; i++) rig.hit(after(t, i * 2), 'bandpass', 500 + i * 130, 3, 0.1, 0.02, 'sfx', 0, 2 * S16 * 0.9); // reversed swells
   }
 
   /** The lamps and reliefs of the far bank light up one after another, on the eighths of the resolution. */
   function lamps(first: number) {
-    const times = [0, 1, 2, 3, 4, 5].map((i) => first + i * 2 * S16);
+    const times = [0, 1, 2, 3, 4, 5].map((i) => after(first, i * 2));
     times.forEach((t, i) => {
       rig.hit(t, 'bandpass', 1250 + i * 90, 6, 0.3, 0.05);
       rig.thud(t, 170, 90, 0.16, 0.08);
@@ -339,12 +309,14 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
     curCue = now; curName = event;
     if (!running) rig.ramp(rig.out, 1, now, 0.01); // a preview after stop
     log?.({ kind: 'cue', t: now, name: event + (d.id ?? d.who ?? d.n ?? ''), cueAt: now });
-    const t = q(now), e = S16 * 2;
+    const t = q(now);
+    /** `n` eighths after the answer starts. */
+    const e8 = (n: number) => after(t, n * 2);
     switch (event as FeedbackEvent) {
       case 'hover': touch('soft', 0.6); break;
       case 'select': touch('soft', 2); sayTone('pluck', t, 2, 62, 0.1, 0.09); break;
-      case 'uiOpen': touch('brass', 0.6); sayTone('vibes', t, 0, 62, 0.3, 0.09); sayTone('vibes', t + e, 2, 62, 0.4, 0.09); break;
-      case 'uiClose': touch('brass', 0.6); sayTone('vibes', t, 2, 62, 0.3, 0.08); sayTone('vibes', t + e, 0, 62, 0.4, 0.08); break;
+      case 'uiOpen': touch('brass', 0.6); sayTone('vibes', t, 0, 62, 0.3, 0.09); sayTone('vibes', e8(1), 2, 62, 0.4, 0.09); break;
+      case 'uiClose': touch('brass', 0.6); sayTone('vibes', t, 2, 62, 0.3, 0.08); sayTone('vibes', e8(1), 0, 62, 0.4, 0.08); break;
       case 'slot': // the plate seats: the first note of the motif
         {
           touch('brass'); touch('wood', 0.6);
@@ -362,23 +334,23 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
         say('celesta', t, line.midi, 0.8, 0.24);
         say('vibes', t, line.midi - 12, 0.8, 0.13);
         sayTone('piano', t, 0, 50, 1, 0.09);
-        if (streak % MOTIF.length === MOTIF.length - 1) [1, 2, 3, 4].forEach((k, i) => sayTone('celesta', t + (i + 1) * S16, k, 67, 0.8, 0.11));
+        if (streak % MOTIF.length === MOTIF.length - 1) [1, 2, 3, 4].forEach((k, i) => sayTone('celesta', after(t, i + 1), k, 67, 0.8, 0.11));
         break;
       }
       case 'jam': // a dull wrong note that settles downwards
         streak = 0;
         touch('wood');
         clash('clarinet', t, 56, 0.14, 0.14);
-        sayTone('clarinet', t + e, 0, 48, 0.3, 0.13);
+        sayTone('clarinet', e8(1), 0, 48, 0.3, 0.13);
         break;
       case 'predictFalse': // half the motif, left hanging
         streak = 0;
         touch('brass', 0.7);
         {
           let half: Played | null = null;
-          for (let n = 0; n < 3; n++) { half = shaped(n, t + n * e, half); say('vibes', t + n * e, half.midi, 0.3, 0.13); }
+          for (let n = 0; n < 3; n++) { half = shaped(n, e8(n), half); say('vibes', e8(n), half.midi, 0.3, 0.13); }
         }
-        sayTone('vibes', t + 3 * e, 4, 62, 1.8, 0.12);
+        sayTone('vibes', e8(3), 4, 62, 1.8, 0.12);
         break;
       case 'board': {
         const w = d.who ?? 'X';
@@ -387,7 +359,7 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
         if (w === 'X') sayTone('celesta', t, 2, 72, 0.5, 0.17);
         else if (w === 'Y') sayTone('brass', t, 1, 55, 0.4, 0.11);
         else sayTone('clarinet', t, 0, 45, 0.45, 0.2);
-        if ((w === 'X' && riders.Z) || (w === 'Z' && riders.X) || (riders.X && riders.Z)) { clash('brass', t + e, 61, 0.25, 0.06); touch('brass', 0.5); }
+        if ((w === 'X' && riders.Z) || (w === 'Z' && riders.X) || (riders.X && riders.Z)) { clash('brass', e8(1), 61, 0.25, 0.06); touch('brass', 0.5); }
         break;
       }
       case 'unboard': {
@@ -404,13 +376,13 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
         for (const w of d.riders ?? []) moveRider(w, 1);
         touch('water');
         const up = d.dir !== 'back';
-        [0, 1, 2].forEach((i) => sayTone('pizz', t + i * e, up ? i : 2 - i, 45, 0.3, 0.2));
+        [0, 1, 2].forEach((i) => sayTone('pizz', e8(i), up ? i : 2 - i, 45, 0.3, 0.2));
         break;
       }
       case 'arrive':
         clearRiders();
         touch('wood');
-        [1, 2, 4].forEach((k, i) => sayTone('celesta', t + i * S16, k, 67, 0.8, 0.13));
+        [1, 2, 4].forEach((k, i) => sayTone('celesta', after(t, i), k, 67, 0.8, 0.13));
         sayTone('bass', t, 0, 38, 1, 0.22);
         break;
       case 'conflict':
@@ -418,7 +390,7 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
         touch('brass');
         clash('viola', t, 64, 0.35, 0.09);
         sayTone('viola', t, 0, 62, 0.35, 0.07);
-        sayTone('clarinet', t + 3 * e, 0, 45, 0.4, 0.12);
+        sayTone('clarinet', e8(3), 0, 45, 0.4, 0.12);
         break;
       case 'flare': { // a low blow and a bar of silence
         streak = 0;
@@ -426,7 +398,7 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
         rig.thud(now, 130, 42, 0.75, 1.1);
         rig.hit(now, 'lowpass', 2400, 0.6, 0.5, 1.2, 'sfx', 140, 0.004);
         log?.({ kind: 'attack', t: now, name: curName, bus: 'sfx', cueAt: now });
-        const back = nextBarTime(now) + 16 * S16;
+        const back = nextBarTime(now) + BAR;
         rig.ramp(rig.gate, 0, now + 0.02, 0.05);
         rig.ramp(rig.gate, 1, back - 0.05, 0.08);
         rig.release(now + 0.1);
@@ -438,7 +410,7 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
         duckFor(2.6);
         touch('water', 1.6);
         rig.hit(now, 'bandpass', 250, 0.9, 0.45, 2.4, 'sfx', 1100, 0.7);
-        [0, 1, 2, 3].forEach((i) => sayTone('brass', t + i * 2 * e, 3 - i, 50, 0.55, 0.15));
+        [0, 1, 2, 3].forEach((i) => sayTone('brass', e8(i * 2), 3 - i, 50, 0.55, 0.15));
         sayTone('bass', t, 0, 38, 2.2, 0.22);
         break;
       case 'bridgeFalls':
@@ -472,15 +444,15 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
       case 'win':
         resolve();
         touch('brass');
-        [0, 1, 2, 3, 4].forEach((k, i) => sayTone('celesta', t + i * S16, k, 62, 1.2, 0.13));
+        [0, 1, 2, 3, 4].forEach((k, i) => sayTone('celesta', after(t, i), k, 62, 1.2, 0.13));
         sayTone('brass', t, 1, 57, 1.6, 0.09);
-        lamps(t + 6 * S16);
+        lamps(after(t, 6));
         break;
       case 'doorWheel': touch('brass'); for (let i = 1; i < 8; i++) rig.hit(now + i * 0.11, 'bandpass', 1300 - i * 60, 6, 0.2, 0.04); sayTone('bass', t, 0, 38, 1.2, 0.14); break;
       case 'doorOpen':
         touch('wood', 1.4);
         rig.hit(now, 'lowpass', 180, 1, 0.5, 1.8, 'sfx', 1400, 0.4);
-        [0, 2, 3, 4].forEach((k, i) => sayTone('strings', t + i * e, k, 53, 1.2, 0.07));
+        [0, 2, 3, 4].forEach((k, i) => sayTone('strings', e8(i), k, 53, 1.2, 0.07));
         break;
       case 'pause': touch('soft', 2); paused = true; applyTone(now); break;
       case 'resume': touch('soft', 2); paused = false; applyTone(now); break;
@@ -517,7 +489,7 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
     mute(hidden: boolean) { rig.ramp(rig.out, hidden ? 0 : 1, c.currentTime, 0.02); },
     chordAt,
     allowedAt: (t: number) => tonePcs(chordAt(t)),
-    info: () => ({ running, t0, voices: rig.sounding(), layers: [...active].sort(), riders: { ...riders }, streak }),
+    info: () => ({ running, t0, style: styleId, voices: rig.sounding(), layers: [...active].sort(), riders: { ...riders }, streak }),
     dispose() { end(); disposed = true; rig.dispose(); },
   };
 }

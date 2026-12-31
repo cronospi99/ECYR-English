@@ -2,7 +2,8 @@
 import { mtof, rng } from './harmony';
 
 export type Bus = 'music' | 'sfx';
-export type Inst = 'strings' | 'viola' | 'pizz' | 'bass' | 'celesta' | 'vibes' | 'piano' | 'brass' | 'clarinet' | 'pluck';
+export type Inst = 'strings' | 'viola' | 'upright' | 'pizz' | 'bass' | 'celesta' | 'vibes' | 'piano' | 'brass' | 'trumpet' | 'clarinet' | 'pluck';
+export type Drum = 'ride' | 'tap' | 'hat' | 'kick' | 'rim' | 'block' | 'gear' | 'anvil';
 
 interface Voice { start: number; end: number; bus: Bus; sustain: boolean; kill: (t: number) => void }
 
@@ -27,7 +28,7 @@ export function createRig(c: BaseAudioContext, dest: AudioNode, seed: number) {
   }
   clip.curve = curve;
   clip.connect(dest);
-  const out = gain(1, gain(1.12, clip)); // output level: the game mix sits near -17 LUFS
+  const out = gain(1, gain(0.84, clip)); // output level: the game mix sits near -17 LUFS
   const limit = keep(c.createDynamicsCompressor());
   limit.threshold.value = -6; limit.knee.value = 3; limit.ratio.value = 20; limit.attack.value = 0.002; limit.release.value = 0.12;
   limit.connect(out);
@@ -35,7 +36,7 @@ export function createRig(c: BaseAudioContext, dest: AudioNode, seed: number) {
   glue.threshold.value = -20; glue.knee.value = 10; glue.ratio.value = 2.5; glue.attack.value = 0.012; glue.release.value = 0.25;
   glue.connect(limit);
   // less weight below 200 Hz, a touch more presence: room for reading and for phone speakers
-  const air = filter('highshelf', 1500, 0.7, glue); air.gain.value = 2.5;
+  const air = filter('highshelf', 2400, 0.7, glue); air.gain.value = -4; // presence without edge
   const low = filter('lowshelf', 210, 0.7, air); low.gain.value = -4;
   const boom = filter('peaking', 175, 0.9, low); boom.gain.value = -3;
   const master = gain(0.9, filter('highpass', 48, 0.7, filter('highpass', 48, 0.7, boom)));
@@ -59,15 +60,15 @@ export function createRig(c: BaseAudioContext, dest: AudioNode, seed: number) {
     }
     const v = keep(c.createConvolver());
     v.buffer = ir;
-    v.connect(gain(0.55, master));
+    v.connect(gain(0.5, master));
     return v;
   }
-  const hall = room(3.6), closed = room(1.3);
+  const hall = room(2.3), closed = room(1.1);
   const musicHigh = filter('highpass', 180, 0.5);
-  const toHall = gain(0, hall), toClosed = gain(0.5, closed);
+  const toHall = gain(0, hall), toClosed = gain(0.3, closed);
   musicHigh.connect(toHall); musicHigh.connect(toClosed);
   musicVol.connect(musicHigh);
-  const sfxSend = gain(0.22, hall);
+  const sfxSend = gain(0.18, hall);
   sfxVol.connect(sfxSend);
 
   const noise = c.createBuffer(1, c.sampleRate * 2, c.sampleRate);
@@ -108,11 +109,52 @@ export function createRig(c: BaseAudioContext, dest: AudioNode, seed: number) {
     o.frequency.value = hz; o.connect(gain(level, hum)); o.start(); loops.push(o);
   }
 
+  /* Plucked strings (Karplus-Strong), one buffer per note: a finger noise, then the string. */
+  const strings = new Map<string, AudioBuffer>();
+  function string(midi: number, secs: number, damp: number, soft: number) {
+    const key = `${midi}|${secs}`;
+    let b = strings.get(key);
+    if (b) return b;
+    const sr = c.sampleRate, N = Math.max(2, Math.round(sr / mtof(midi) - 0.5)), len = Math.floor(sr * secs);
+    b = c.createBuffer(1, len, sr);
+    const d = b.getChannelData(0), line = new Float32Array(N), pick = Math.max(1, Math.floor(N * 0.17));
+    let lp = 0, mean = 0;
+    for (let i = 0; i < N; i++) { lp += soft * (rand() * 2 - 1 - lp); line[i] = lp; }
+    const raw = line.slice();
+    for (let i = 0; i < N; i++) { line[i] = raw[i]! - raw[(i + N - pick) % N]!; mean += line[i]! / N; }
+    let peak = 1e-6;
+    for (let i = 0; i < N; i++) { line[i]! -= mean; peak = Math.max(peak, Math.abs(line[i]!)); }
+    for (let i = 0, p = 0; i < len; i++, p = (p + 1) % N) {
+      const v = line[p]!;
+      line[p] = damp * 0.5 * (v + line[(p + 1) % N]!);
+      d[i] = (v / peak) * 0.9 * Math.min(1, (len - i) / (sr * 0.03)) + (i < sr * 0.012 ? (rand() * 2 - 1) * 0.05 * (1 - i / (sr * 0.012)) : 0);
+    }
+    strings.set(key, b);
+    return b;
+  }
+  function render(secs: number, f: (t: number, noise: number, high: number) => number) {
+    const sr = c.sampleRate, b = c.createBuffer(1, Math.floor(sr * secs), sr), d = b.getChannelData(0);
+    let prev = 0;
+    for (let i = 0; i < d.length; i++) { const n = rand() * 2 - 1; d[i] = f(i / sr, n, (n - prev) / 2) * Math.min(1, i / (sr * 0.001), (d.length - i) / (sr * 0.01)); prev = n; }
+    return b;
+  }
+  const ring = (t: number, hz: number[]) => hz.reduce((a, f, i) => a + Math.sin(2 * Math.PI * f * t + i) / hz.length, 0);
+  const kit: Record<Drum, AudioBuffer> = {
+    ride: render(0.9, (t, _n, h) => (ring(t, [3120, 4370, 5230, 6640, 8120]) * 0.7 + h * 0.5) * Math.exp(-t * 5) + h * Math.exp(-t * 90)),
+    tap: render(0.16, (t, n, h) => (h * 0.6 + n * 0.3) * Math.exp(-t * 34) + Math.sin(2 * Math.PI * 190 * t) * 0.35 * Math.exp(-t * 45)),
+    hat: render(0.06, (t, _n, h) => h * Math.exp(-t * 90)),
+    kick: render(0.22, (t) => Math.sin(2 * Math.PI * (52 * t + (60 / 35) * (1 - Math.exp(-t * 35)))) * Math.exp(-t * 17)),
+    rim: render(0.07, (t, n) => (ring(t, [430, 1710]) * 1.4 + n * 0.3) * Math.exp(-t * 80)),
+    block: render(0.11, (t) => ring(t, [610, 940]) * 1.6 * Math.exp(-t * 48)),
+    gear: render(0.05, (t, n) => (ring(t, [1870, 2940]) + n * 0.5) * Math.exp(-t * 150)),
+    anvil: render(0.35, (t, _n, h) => ring(t, [587, 1486, 2217, 3391]) * 1.3 * Math.exp(-t * 14) + h * Math.exp(-t * 200)),
+  };
+
   const voices = new Set<Voice>();
   /** Voices overlapping the instant `t`. */
-  const sounding = (t = c.currentTime) => { let n = 0; for (const v of voices) if (v.start <= t + 0.01 && v.end > t + 0.01) n++; return n; };
+  const sounding = (t = c.currentTime, ahead = 0.01) => { let n = 0; for (const v of voices) if (v.start <= t + ahead && v.end > t + 0.01) n++; return n; };
   /** Music gives way first, so an answer to the player is never dropped. */
-  const full = (bus: Bus, t: number) => sounding(t) >= (bus === 'sfx' ? 40 : 30);
+  const full = (bus: Bus, t: number) => sounding(t, 0.12) >= (bus === 'sfx' ? 38 : 30); // counts what starts just after, too
 
   /** Registers a voice; its nodes are disconnected when the last source ends. */
   function voice(bus: Bus, start: number, end: number, sustain: boolean, sources: AudioScheduledSourceNode[], nodes: AudioNode[], out: GainNode, untie?: () => void) {
@@ -181,6 +223,34 @@ export function createRig(c: BaseAudioContext, dest: AudioNode, seed: number) {
         end = t + Math.max(dur, a) + 0.55; sustain = true;
         break;
       }
+      case 'upright': case 'pizz': {
+        const bass = inst === 'upright', lp = add(flt('lowpass', bass ? 1500 : 2400, 0.5, amp));
+        lp.frequency.setValueAtTime(bass ? 1500 : 2400, t); lp.frequency.setTargetAtTime(bass ? 750 : 1100, t + 0.02, 0.12);
+        const len = Math.min(dur, bass ? 1.1 : 0.5);
+        held(amp.gain, t, 0.004, vel * (bass ? 1.05 : 0.6), len, 0.09);
+        const s = c.createBufferSource();
+        s.buffer = string(midi, bass ? 1.3 : 0.7, bass ? 0.996 : 0.993, bass ? 0.55 : 0.75);
+        s.connect(lp); s.start(t); sources.push(s);
+        end = t + len + 0.1;
+        break;
+      }
+      case 'trumpet': {
+        // harmon mute: two narrow formants, a scoop into the note and vibrato that arrives late
+        const out2 = add(node(1, amp)), lp = add(flt('lowpass', 2300, 0.7, out2));
+        const f1 = add(flt('bandpass', 1250, 3.5, lp)), f2 = add(flt('bandpass', 1900, 5, lp)), dry = add(node(0.08, lp));
+        held(amp.gain, t, 0.025, vel * 2.4, dur, 0.07);
+        const o = osc(t, 'sawtooth', f, f1);
+        o.connect(f2); o.connect(dry);
+        o.detune.setValueAtTime(-70, t); o.detune.linearRampToValueAtTime(0, t + 0.06);
+        sources.push(o);
+        const late = add(node(0, amp));
+        late.disconnect();
+        late.gain.setValueAtTime(0, t + 0.18); late.gain.linearRampToValueAtTime(2.2, t + 0.45);
+        vibrato.connect(late); late.connect(o.detune);
+        untie = () => vibrato.disconnect(late);
+        end = t + Math.max(dur, 0.03) + 0.09;
+        break;
+      }
       case 'brass': case 'clarinet': {
         const lp = add(flt('lowpass', inst === 'brass' ? 1500 : 1900, 0.7, amp));
         const src = inst === 'brass' ? add(flt('bandpass', 1100, 1.1, lp)) : lp;
@@ -189,10 +259,10 @@ export function createRig(c: BaseAudioContext, dest: AudioNode, seed: number) {
         end = t + Math.max(dur, 0.09) + 0.3; sustain = true;
         break;
       }
-      case 'bass': case 'pizz': {
-        const lp = add(flt('lowpass', inst === 'bass' ? 1300 : 1600, 0.6, amp));
-        const dec = inst === 'bass' ? Math.max(0.5, dur) : 0.42;
-        percussive(amp.gain, t, inst === 'bass' ? 0.03 : 0.006, vel, dec);
+      case 'bass': {
+        const lp = add(flt('lowpass', 1300, 0.6, amp));
+        const dec = Math.max(0.5, dur);
+        percussive(amp.gain, t, 0.03, vel, dec);
         sources.push(osc(t, BASS, f, lp));
         end = t + dec + 0.08;
         break;
@@ -216,9 +286,10 @@ export function createRig(c: BaseAudioContext, dest: AudioNode, seed: number) {
         break;
       }
       case 'piano': {
-        const dec = Math.min(3.2, 1 + dur), lp = add(flt('lowpass', Math.min(2600, f * 5), 0.5, amp));
-        percussive(amp.gain, t, 0.008, vel, dec);
-        sources.push(osc(t, PIANO, f, lp), osc(t, 'sine', f, lp, 4));
+        const dec = Math.min(1.6, 0.35 + dur), lp = add(flt('lowpass', Math.min(4200, f * 9), 0.5, amp));
+        percussive(amp.gain, t, 0.004, vel, dec);
+        sources.push(osc(t, PIANO, f, lp));
+        part('sine', f * 2.004, 0.28, dec * 0.5); part('sine', f * 3.014, 0.14, dec * 0.3); part('sine', f * 5.07, 0.07, 0.07);
         end = t + dec + 0.08;
         break;
       }
@@ -231,6 +302,16 @@ export function createRig(c: BaseAudioContext, dest: AudioNode, seed: number) {
       }
     }
     voice(bus, t, end, sustain, sources, nodes, kill, untie);
+  }
+
+  /** A hit of the band's percussion. */
+  function drum(t: number, kind: Drum, vel: number, rate = 1, pan = 0) {
+    if (full('music', t) || vel <= 0) return;
+    const s = c.createBufferSource(), kill = node(vel, musicIn), nodes: AudioNode[] = [kill];
+    s.buffer = kit[kind]; s.playbackRate.value = rate;
+    if (pan && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = pan; p.connect(kill); s.connect(p); nodes.push(p); } else s.connect(kill);
+    s.start(t);
+    voice('music', t, t + kit[kind].duration / rate + 0.01, false, [s], nodes, kill);
   }
 
   /** Non-tonal event: filtered noise, optionally gliding. Below about 20 ms it is the "touch" of every answer. */
@@ -264,12 +345,12 @@ export function createRig(c: BaseAudioContext, dest: AudioNode, seed: number) {
   const ramp = (p: AudioParam, v: number, t: number, tc: number) => p.setTargetAtTime(v, t, tc);
 
   return {
-    c, note, hit, thud, drip, ramp, rand,
+    c, note, drum, hit, thud, drip, ramp, rand,
     water: water.gain, crackle: crackle.gain, hum: hum.gain,
     /** 0 = closed room (menu), 1 = the great hall. */
-    space(open: boolean, t: number) { toHall.gain.setTargetAtTime(open ? 0.55 : 0, t, 0.3); toClosed.gain.setTargetAtTime(open ? 0 : 0.5, t, 0.3); },
+    space(open: boolean, t: number) { toHall.gain.setTargetAtTime(open ? 0.32 : 0, t, 0.3); toClosed.gain.setTargetAtTime(open ? 0 : 0.3, t, 0.3); },
     musicVol: musicVol.gain, sfxVol: sfxVol.gain, tone: tone.frequency, gate: gate.gain, duck: duck.gain, out: out.gain,
-    sounding,
+    sounding: () => sounding(),
     /** Lets go of held music notes and cancels the ones not yet started (`all`: every voice). */
     release(t: number, all = false) { for (const v of voices) if (all || (v.bus === 'music' && (v.sustain || v.start > t))) v.kill(t); },
     dispose() {
