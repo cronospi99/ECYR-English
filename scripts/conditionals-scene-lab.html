@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Development only: the river scene alone. npx vite, then /scripts/conditionals-scene-lab.html?q=medium&flow=1 -->
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>River scene lab</title>
+<style>html,body{margin:0;height:100%;background:#071012;overflow:hidden;font:12px system-ui;color:#cac8a2}canvas{display:block;width:100vw;height:100vh}
+#ui{position:fixed;right:8px;top:8px;background:#0b1a1ccc;padding:8px;display:grid;gap:4px;width:190px}body.bare #ui{display:none}
+.tag{position:fixed;transform:translate(-50%,-150%);background:#0b1f22e0;border:1px solid #c5aa7d;padding:2px 7px;font-weight:600;pointer-events:none}</style>
+<canvas id="c"></canvas><div id="ui"></div>
+<script type="module">
+import * as THREE from 'three';
+import { createRiverScene } from '/src/features/conditionals/scene/index.ts';
+import { PEOPLE_SPOTS } from '/src/features/conditionals/scene/layout.ts';
+const q = new URLSearchParams(location.search), ui = document.getElementById('ui'), num = (k, d) => q.has(k) ? +q.get(k) : d;
+if (q.has('bare')) document.body.classList.add('bare');
+const world = createRiverScene(document.getElementById('c'), { quality: q.get('q') || 'auto', reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches });
+const size = () => world.resize({ width: innerWidth, height: innerHeight, ...(q.has('safe') ? { safe: JSON.parse(q.get('safe')) } : {}) });
+size(); addEventListener('resize', size);
+world.setFlow(num('flow', 1), true); world.setGate(num('gate', num('flow', 1) > .5 ? 0 : 1), true); world.setLevel(num('level', 0), true);
+if (q.has('crank')) world.setCrank(q.get('crank')); if (q.has('state')) world.setState(JSON.parse(q.get('state')));
+if (q.has('people')) { // plain stand-ins with the colours of the real ones, to judge how they read
+  const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .75, ...o }), look = { X: 0x2b2a30, Y: 0xd9a412, Z: 0x5b3420 };
+  for (const [k, list] of Object.entries(PEOPLE_SPOTS.near)) for (const [x, y, z, a] of list) {
+    const g = new THREE.Group(), m = (geo, mm, px, py, pz) => { const o = new THREE.Mesh(geo, mm); o.position.set(px, py, pz); o.castShadow = o.receiveShadow = true; g.add(o); };
+    m(new THREE.CylinderGeometry(.17, .29, 1.15, 14), mat(look[k]), 0, .82, 0); m(new THREE.CylinderGeometry(.14, .12, .3, 10), mat(0x1c1c1c), 0, .14, 0);
+    m(new THREE.SphereGeometry(.13, 14, 10), mat(0xb98a68), 0, 1.55, 0); m(new THREE.CylinderGeometry(.12, .22, .16, 14), mat(k === 'Y' ? 0xe0ac16 : 0x26282c), 0, 1.67, 0);
+    if (k === 'X') m(new THREE.SphereGeometry(.09, 10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(8, 4, 1.2) }), .36, .78, .15);
+    if (k === 'Y') m(new THREE.CylinderGeometry(.025, .03, 1.8, 6), mat(0x8a5c30), .34, .95, .1);
+    if (k === 'Z') { m(new THREE.BoxGeometry(.26, .36, .16), mat(0xc4231c), .34, .55, .12); m(new THREE.CylinderGeometry(.18, .2, .45, 12), mat(0xb9b4a4), 0, 1.2, 0); }
+    g.position.set(x, y, z); g.rotation.y = a; world.scene.add(g);
+  }
+}
+const tags = q.has('tags') ? ['crank', 'gate', 'planks', 'rope', 'raft', 'net'].map(n => { const e = document.createElement('div'); e.className = 'tag'; e.textContent = n; document.body.append(e); return [n, e]; }) : [];
+const slider = (n, a, b, v, f) => { const l = document.createElement('label'); l.textContent = n; const i = Object.assign(document.createElement('input'), { type: 'range', min: a, max: b, step: .01 }); i.value = v; i.oninput = () => f(+i.value); l.append(i); ui.append(l); };
+slider('flow', 0, 1, 1, v => world.setFlow(v)); slider('gate', 0, 1, 0, v => world.setGate(v)); slider('level', -.4, .55, 0, v => world.setLevel(v));
+for (const [t, f] of [['success', () => world.react('success', 'raft')], ['error', () => world.react('error', 'gate')], ['select', () => world.react('select', 'bridge')], ['splash', () => world.react('splash', { x: 0, z: -4 })], ['flare', () => world.react('flare', 'raft')], ['hologram', () => world.react('hologram', 'raft')], ['win', () => world.react('win')], ['low', () => world.setQuality('low')], ['medium', () => world.setQuality('medium')], ['high', () => world.setQuality('high')], ['auto', () => world.setQuality('auto')]]) { const b = document.createElement('button'); b.textContent = t; b.onclick = f; ui.append(b); }
+const info = document.createElement('pre'); ui.append(info);
+window.lab = { world, THREE, async still(dt = 1 / 60, n = 1) { await world.loading; for (let i = 0; i < n; i++) world.render(dt); place(); return world.stats(); } };
+function place() { for (const [n, e] of tags) { const p = world.project(n); e.style.left = p.x + 'px'; e.style.top = p.y + 'px'; } }
+let last = 0; const loop = (t) => { if (world.render(Math.min(.05, (t - last) / 1000))) info.textContent = JSON.stringify(world.stats(), null, 1); last = t; place(); requestAnimationFrame(loop); };
+if (!q.has('still')) requestAnimationFrame(loop);
+window.ready = true;
+</script></html>
