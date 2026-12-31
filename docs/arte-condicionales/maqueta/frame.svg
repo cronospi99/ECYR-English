@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <radialGradient id="r" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff6cf"/><stop offset=".35" stop-color="#d7ac5a"/><stop offset="1" stop-color="#43290c"/></radialGradient>
+    <radialGradient id="p"><stop offset="0" stop-color="#4f9a83" stop-opacity=".75"/><stop offset="1" stop-color="#4f9a83" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="#1c1105" d="M0 20H10V10H20V0H76V10H86V20H96V76H86V86H76V96H20V86H10V76H0Z"/>
+  <path fill="#f3d68f" d="M1 21H11V11H21V1H75V11H85V21H95V75H85V85H75V95H21V85H11V75H1Z"/>
+  <path fill="#b8893e" d="M2.5 22.5H12.5V12.5H22.5V2.5H73.5V12.5H83.5V22.5H93.5V73.5H83.5V83.5H73.5V93.5H22.5V83.5H12.5V73.5H2.5Z"/>
+  <path fill="#8a6128" d="M6 26H16V16H26V6H70V16H80V26H90V70H80V80H70V90H26V80H16V70H6Z"/>
+  <path fill="#241606" d="M8 28H18V18H28V8H68V18H78V28H88V68H78V78H68V88H28V78H18V68H8Z"/>
+  <path fill="#a98243" d="M10 30H20V20H30V10H66V20H76V30H86V66H76V76H66V86H30V76H20V66H10Z"/>
+  <path fill="#03100f" d="M11 31H21V21H31V11H65V21H75V31H85V65H75V75H65V85H31V75H21V65H11Z"/>
+  <path fill="#0a1d21" d="M12 32H22V22H32V12H64V22H74V32H84V64H74V74H64V84H32V74H22V64H12Z"/>
+  <g fill="url(#p)"><circle cx="11" cy="24" r="9"/><circle cx="73" cy="9" r="7"/><circle cx="84" cy="73" r="10"/><circle cx="24" cy="86" r="7"/></g>
+  <g fill="#1c1105"><circle cx="17" cy="18" r="4.6"/><circle cx="79" cy="18" r="4.6"/><circle cx="17" cy="80" r="4.6"/><circle cx="79" cy="80" r="4.6"/></g>
+  <g fill="url(#r)"><circle cx="16.5" cy="17" r="3.8"/><circle cx="78.5" cy="17" r="3.8"/><circle cx="16.5" cy="79" r="3.8"/><circle cx="78.5" cy="79" r="3.8"/></g>
+</svg>

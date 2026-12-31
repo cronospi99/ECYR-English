@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup · conditionals game</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<!-- Vistas: ?view=play | jam | cross | menu | end -->
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-letter" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100">
+      <stop offset="0" stop-color="#fff0bd"/><stop offset=".42" stop-color="#e0b561"/><stop offset=".55" stop-color="#a67a33"/><stop offset=".72" stop-color="#d6a954"/><stop offset="1" stop-color="#f7dc98"/>
+    </linearGradient>
+    <linearGradient id="g-brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0bd"/><stop offset=".3" stop-color="#d3a654"/><stop offset=".55" stop-color="#7d5621"/><stop offset=".75" stop-color="#c89b4c"/><stop offset="1" stop-color="#4a3010"/>
+    </linearGradient>
+    <linearGradient id="g-glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#bff3ea" stop-opacity=".55"/><stop offset=".25" stop-color="#bff3ea" stop-opacity=".08"/><stop offset=".75" stop-color="#bff3ea" stop-opacity=".03"/><stop offset="1" stop-color="#bff3ea" stop-opacity=".35"/>
+    </linearGradient>
+    <linearGradient id="g-liquid" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b45f08"/><stop offset=".4" stop-color="#ffd27a"/><stop offset="1" stop-color="#c2690c"/>
+    </linearGradient>
+    <radialGradient id="g-dial" cx=".5" cy=".4" r=".65">
+      <stop offset="0" stop-color="#13363a"/><stop offset="1" stop-color="#03100f"/>
+    </radialGradient>
+    <radialGradient id="g-enamel" cx=".4" cy=".3" r=".8">
+      <stop offset="0" stop-color="#173c40"/><stop offset="1" stop-color="#041113"/>
+    </radialGradient>
+  </defs>
+
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M3 18h18" stroke="currentColor" stroke-width="2.6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 3.500 5 3.500 2.500 5v14c2.500-1.500 6.500-1.500 9.500 1 3-2.500 7-2.500 9.500-1V5C19 3.500 15 3.500 12 6Zm0 0v14" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+
+  <symbol id="m-x" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="58" fill="url(#g-brass)" stroke="#1c1105" stroke-width="3"/>
+    <circle cx="60" cy="60" r="50" fill="none" stroke="#1c1105" stroke-width="2" stroke-dasharray="2 6"/>
+    <circle cx="60" cy="60" r="45" fill="url(#g-enamel)" stroke="#ffa62b" stroke-width="6"/>
+    <path d="M50 40q10-15 20 0" fill="none" stroke="#ffa62b" stroke-width="4"/>
+    <path d="M45 41h30l-4 8H49ZM47 78h26l5 11H42Z" fill="#ffa62b"/>
+    <path d="M49 49c-6 9-6 20 0 29h22c6-9 6-20 0-29Z" fill="#3a2a0c" stroke="#ffa62b" stroke-width="3.500"/>
+    <path d="M60 54c9 10 8 20 0 20s-9-10 0-20Z" fill="#ffe29a"/>
+  </symbol>
+  <symbol id="m-y" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="58" fill="url(#g-brass)" stroke="#1c1105" stroke-width="3"/>
+    <circle cx="60" cy="60" r="50" fill="none" stroke="#1c1105" stroke-width="2" stroke-dasharray="2 6"/>
+    <circle cx="60" cy="60" r="45" fill="url(#g-enamel)" stroke="#f4df4e" stroke-width="6"/>
+    <path d="M33 58c-4-16 8-27 27-27s31 11 27 27c-16-6-38-6-54 0Z" fill="#f4df4e"/>
+    <path d="M37 64c13-5 33-5 46 0l5 11c-18-7-38-7-56 0Z" fill="#f4df4e"/>
+    <path d="M60 38l8 4v6c0 5-4 8-8 10-4-2-8-5-8-10v-6Z" fill="#0a1d21"/>
+    <path d="M44 84h32" stroke="#f4df4e" stroke-width="5"/>
+  </symbol>
+  <symbol id="m-z" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="58" fill="url(#g-brass)" stroke="#1c1105" stroke-width="3"/>
+    <circle cx="60" cy="60" r="50" fill="none" stroke="#1c1105" stroke-width="2" stroke-dasharray="2 6"/>
+    <circle cx="60" cy="60" r="45" fill="url(#g-enamel)" stroke="#ff5a48" stroke-width="6"/>
+    <path d="M38 45l10-12h34v55H38Z" fill="#e8493a"/>
+    <path d="M54 41h20" stroke="#0a1d21" stroke-width="5"/>
+    <path d="M37 37l8-9 5 5-8 9Z" fill="#ff8a78"/>
+    <path d="M47 54l26 26M73 54L47 80" stroke="#8e1b14" stroke-width="5"/>
+  </symbol>
+  <symbol id="star" viewBox="0 0 100 100">
+    <path d="M50 3l12 33 35 1-28 22 10 34-29-20-29 20 10-34L3 37l35-1Z" fill="url(#g-brass)" stroke="#1c1105" stroke-width="2.500"/>
+    <path d="M50 3v50l12-17ZM97 37L50 53l19 6ZM79 93L50 53v20ZM21 93l10-34 19-6ZM3 37l47 16-12-17Z" fill="#fff3c4" opacity=".4"/>
+    <circle cx="50" cy="53" r="8" fill="url(#g-brass)" stroke="#1c1105" stroke-width="2"/>
+  </symbol>
+</svg>
+
+<div class="bg"></div>
+
+<!-- Escena 16:9: las etiquetas van en % de la imagen -->
+<div class="scene" data-on="play jam cross">
+  <div class="scene-img"></div>
+  <div class="tag gate"><span>gate</span><i></i></div>
+  <div class="tag crank"><span>crank</span><i></i></div>
+  <div class="tag planks"><span>planks</span><i></i></div>
+  <div class="tag rope"><span>rope</span><i></i></div>
+  <div class="tag raft"><span>raft</span><i></i></div>
+  <div class="tag net"><span>net</span><i></i></div>
+</div>
+
+<!-- Barra superior -->
+<header class="top" data-on="play jam cross">
+  <div class="gauge" role="img" aria-label="4 tides">
+    <svg viewBox="0 0 140 140" aria-hidden="true">
+      <circle cx="70" cy="70" r="68" fill="url(#g-brass)" stroke="#1c1105" stroke-width="2.500"/>
+      <circle cx="70" cy="70" r="59" fill="#1c1105"/>
+      <circle cx="70" cy="70" r="56" fill="url(#g-dial)" stroke="#e6bd6a" stroke-width="1.500"/>
+      <g id="ticks" stroke="#f3d68f"></g>
+      <path id="danger" fill="none" stroke="#e8493a" stroke-width="5"/>
+      <g style="transform:rotate(-67.5deg);transform-origin:70px 70px">
+        <path d="M67 80L70 22l3 58Z" fill="#ffb648" stroke="#3a2303"/>
+      </g>
+      <circle cx="70" cy="70" r="9" fill="url(#g-brass)" stroke="#1c1105" stroke-width="2"/>
+      <path d="M26 46C40 22 74 12 100 26C72 30 46 40 26 66Z" fill="#dffcf5" opacity=".09"/>
+      <g fill="#3b2709"><circle cx="70" cy="6.500" r="3"/><circle cx="70" cy="133.500" r="3"/><circle cx="6.500" cy="70" r="3"/><circle cx="133.500" cy="70" r="3"/></g>
+    </svg>
+    <div class="gauge-tag"><b>4</b><span class="deco" data-text="TIDES"></span></div>
+  </div>
+  <div class="tubes" style="display:flex">
+    <div class="tubes-rack" id="tubes"></div>
+    <span class="tubes-name">What if…?</span>
+  </div>
+  <span class="spacer"></span>
+  <button class="btn" aria-label="Notebook"><svg aria-hidden="true"><use href="#i-book"/></svg><span class="lbl-top">Notebook</span></button>
+  <button class="btn" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg><span class="lbl-top">Menu</span></button>
+</header>
+
+<!-- Máquina: jugada y atasco -->
+<main class="machine panel" data-on="play jam">
+  <!-- Centro de la consola (PC): tubo, lámpara y un engranaje pequeño -->
+  <div class="hub" aria-hidden="true">
+    <span class="lamp" data-lamp></span>
+    <svg class="gear" viewBox="0 0 44 44">
+      <circle cx="22" cy="22" r="17" fill="none" stroke="#a57b38" stroke-width="6" stroke-dasharray="6 4.68"/>
+      <circle cx="22" cy="22" r="14" fill="#0a1d21" stroke="#c4964a" stroke-width="3"/>
+      <path d="M22 9v26M9 22h26" stroke="#c4964a" stroke-width="3"/>
+      <circle cx="22" cy="22" r="5" fill="url(#g-brass)" stroke="#1c1105"/>
+    </svg>
+  </div>
+
+  <section class="socket cond">
+    <span class="deco" data-text="CONDITION"></span>
+    <span class="lamp" data-lamp data-mobile-lamp></span>
+    <div class="bed"><div class="plate"><span>If we close the gate,</span></div></div>
+  </section>
+  <section class="socket res">
+    <span class="deco" data-text="RESULT"></span>
+    <div class="bed empty" data-on="play"><span>Choose a plate</span></div>
+    <div class="bed" data-on="jam"><div class="plate red"><span>will be safer to cross the river.</span></div></div>
+  </section>
+
+  <div class="rack">
+    <button class="plate" data-play-lit><span>the current will slow down.</span></button>
+    <button class="plate"><span>the river will stop completely.</span></button>
+    <button class="plate" data-on="play"><span>will be safer to cross the river.</span></button>
+    <div class="message" data-on="jam" role="alert" style="flex-direction:column"><b>The machine jams.</b>An English verb needs a subject: "it will be safer".</div>
+  </div>
+</main>
+
+<!-- Cruce -->
+<main class="machine panel cross" data-on="cross">
+  <h2><span class="deco" data-text="WHO CROSSES?"></span></h2>
+  <p class="status">Far bank: 0/4 · seats: 2 · this crossing: 1 tide</p>
+  <div class="raft-deck">
+    <div class="seat"><svg role="img" aria-label="X lamp aboard"><use href="#m-x"/></svg><span>Seat 1</span></div>
+    <div class="seat free"><div class="ring">+</div><span>Seat 2</span></div>
+  </div>
+  <div class="crew">
+    <button class="token aboard" aria-pressed="true"><svg aria-hidden="true"><use href="#m-x"/></svg><strong>X · lamp</strong><small>1 left · rows</small></button>
+    <button class="token"><svg aria-hidden="true"><use href="#m-y"/></svg><strong>Y · guard</strong><small>1 · rows</small></button>
+    <button class="token"><svg aria-hidden="true"><use href="#m-z"/></svg><strong>Z · fuel</strong><small>1 · can't row</small></button>
+  </div>
+  <div class="actions">
+    <button class="btn">Prepare more</button>
+    <button class="btn lit">Cross (1/2)</button>
+  </div>
+</main>
+
+<!-- Menú -->
+<nav class="menu panel" data-on="menu" aria-label="Main menu">
+  <header class="title">
+    <svg class="sunburst" viewBox="0 0 340 52" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="2.500" fill="none">
+        <path d="M170 48V4M170 48l-20-42M170 48l20-42M170 48l-40-36M170 48l40-36M170 48l-58-28M170 48l58-28M170 48l-72-17M170 48l72-17"/>
+        <path d="M0 48h136M204 48h136M24 41h96M220 41h96"/>
+      </g>
+      <path d="M140 50a30 30 0 0 1 60 0Z" fill="url(#g-brass)" stroke="#1c1105" stroke-width="2"/>
+    </svg>
+    <h1 aria-label="Title to come"><span class="deco big" data-text="TITLE"></span></h1>
+    <span class="deco" data-text="TO COME" aria-hidden="true"></span>
+    <div class="neon"></div>
+  </header>
+  <button class="btn level lit"><em>A2</em><span><b>Easy</b><small>Zero and first conditionals</small></span></button>
+  <button class="btn level"><em>A2–B1</em><span><b>Medium</b><small>+ second, <i>unless</i>, <i>provided that</i></small></span></button>
+  <button class="btn level"><em>B1–C1</em><span><b>Hard</b><small>+ third, mixed, inversions</small></span></button>
+  <div class="cases" role="group" aria-label="Case">
+    <button class="btn lit" aria-pressed="true">Case 1</button>
+    <button class="btn" aria-pressed="false">Case 2</button>
+    <button class="btn" aria-pressed="false">Case 3</button>
+  </div>
+  <div class="menu-foot">
+    <button class="btn">Notebook</button>
+    <button class="btn">Settings</button>
+    <div class="lang" role="group" aria-label="Language"><button aria-pressed="true">EN</button><button aria-pressed="false">ES</button></div>
+  </div>
+</nav>
+
+<!-- Resultado -->
+<main class="end panel" data-on="end">
+  <div class="stars" role="img" aria-label="3 of 3 stars">
+    <svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg>
+  </div>
+  <h2 aria-label="Everybody got across!"><span class="deco" data-text="EVERYBODY"></span><span class="deco" data-text="GOT ACROSS!"></span></h2>
+  <div class="score">
+    <div><b>13</b><span>tides</span></div>
+    <div><b>13</b><span>best</span></div>
+  </div>
+  <p class="epilogue"><small>Epilogue · mixed conditional</small>If we hadn't closed the gate, we would still be waiting on the other bank now.</p>
+  <div class="actions">
+    <button class="btn lit">Next case</button>
+    <button class="btn">Play again</button>
+    <button class="btn">Menu</button>
+  </div>
+</main>
+
+<script>
+(() => {
+  const view = new URLSearchParams(location.search).get('view') || 'play';
+  document.body.dataset.view = view;
+  document.querySelectorAll('[data-on]').forEach(el => el.classList.toggle('on', el.dataset.on.split(' ').includes(view)));
+  if (view === 'jam') document.querySelectorAll('[data-lamp]').forEach(el => el.classList.add('alarm'));
+  if (view === 'play') document.querySelector('[data-play-lit]').classList.add('lit');
+  // La lámpara pequeña solo se usa en móvil (en PC está la del cabezal)
+  const mq = matchMedia('(max-width:700px)');
+  const lamp = () => { document.querySelector('[data-mobile-lamp]').style.display = mq.matches ? '' : 'none'; };
+  mq.addEventListener('change', lamp); lamp();
+
+  // Rotulación propia: [ancho, trazo] sobre una altura de 100
+  const G = {
+    A:[72,'M0 100L36 0L72 100M15 66H57'],
+    B:[52,'M0 0V100M0 0H27C50 0 50 40 27 40H0M27 40C60 40 60 100 27 100H0'],
+    C:[88,'M88 18A50 50 0 1 0 88 82'],
+    D:[74,'M0 0V100H24C90 100 90 0 24 0H0'],
+    E:[48,'M48 0H0V100H48M0 38H38'],
+    G:[100,'M88 18A50 50 0 1 0 100 52H60'],
+    H:[58,'M0 0V100M58 0V100M0 38H58'],
+    I:[4,'M2 0V100'],
+    L:[44,'M0 0V100H44'],
+    M:[86,'M0 100L12 0L43 66L74 0L86 100'],
+    N:[64,'M0 100V0L64 100V0'],
+    O:[100,'M50 0A50 50 0 1 0 50 100A50 50 0 1 0 50 0Z'],
+    R:[54,'M0 100V0H28C56 0 56 46 28 46H0M24 46L54 100'],
+    S:[50,'M46 14C38 -5 3 -4 3 23C3 47 48 46 48 75C48 105 8 106 0 86'],
+    T:[60,'M0 0H60M30 0V100'],
+    U:[62,'M0 0V69C0 110 62 110 62 69V0'],
+    V:[72,'M0 0L36 100L72 0'],
+    W:[104,'M0 0L24 100L52 26L80 100L104 0'],
+    Y:[64,'M0 0L32 46L64 0M32 46V100'],
+    '?':[48,'M3 22C6 -8 50 -8 48 24C47 46 24 44 24 72M24 88V100'],
+    '!':[8,'M4 0V72M4 88V100'],
+    ' ':[30,'']
+  };
+  document.querySelectorAll('.deco').forEach(el => {
+    let x = 0, parts = '';
+    for (const ch of el.dataset.text) {
+      const [w, d] = G[ch];
+      if (d) parts += `<path transform="translate(${x} 0)" d="${d}"/>`;
+      x += w + 24;
+    }
+    const W = x - 24;
+    const big = !el.closest('.socket,.gauge');
+    el.innerHTML =
+      `<svg viewBox="-10 -10 ${W + 20} 122" fill="none" stroke-miterlimit="2.5" aria-hidden="true">` +
+      `<g stroke="#020b0c" stroke-width="17" transform="translate(2 5)">${parts}</g>` +
+      `<g stroke="url(#g-letter)" stroke-width="${big ? 13 : 12}">${parts}</g>` +
+      (big ? `<g stroke="#4a3210" stroke-width="2.6">${parts}</g>` : '') +
+      `</svg>`;
+    if (!el.closest('[aria-label]')) { el.setAttribute('role', 'img'); el.setAttribute('aria-label', el.dataset.text); }
+  });
+
+  // Manómetro: 0–16 mareas en 270 grados
+  const pt = (deg, r) => [70 + r * Math.sin(deg * Math.PI / 180), 70 - r * Math.cos(deg * Math.PI / 180)];
+  let t = '';
+  for (let i = 0; i <= 16; i++) {
+    const a = -135 + i * 270 / 16, major = i % 4 === 0;
+    const [x1, y1] = pt(a, major ? 40 : 45), [x2, y2] = pt(a, 50);
+    t += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${major ? 3 : 1.4}"/>`;
+  }
+  document.getElementById('ticks').innerHTML = t;
+  const [a1, b1] = pt(84, 47.5), [a2, b2] = pt(135, 47.5);
+  document.getElementById('danger').setAttribute('d', `M${a1} ${b1}A47.5 47.5 0 0 1 ${a2} ${b2}`);
+
+  // Tubos de pistas: dos cargados y uno gastado
+  document.getElementById('tubes').innerHTML = [true, true, false].map((full, i) => `
+    <button class="tube" aria-label="What if hint ${i + 1}, ${full ? 'ready' : 'used'}">
+      <svg viewBox="0 0 48 108" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="10" y="12" width="28" height="84" rx="12" fill="#03100f"/>
+        ${full
+          ? `<rect x="13" y="34" width="22" height="60" rx="9" fill="url(#g-liquid)" style="filter:drop-shadow(0 0 6px #ffa62b)"/>
+             <ellipse cx="24" cy="35" rx="11" ry="3" fill="#ffe6ac"/>
+             <g fill="#fff3d0"><circle cx="20" cy="72" r="2"/><circle cx="28" cy="55" r="1.5"/><circle cx="23" cy="45" r="1"/></g>`
+          : `<rect x="13" y="86" width="22" height="8" rx="4" fill="#5a3a14"/>`}
+        <rect x="10" y="12" width="28" height="84" rx="12" fill="url(#g-glass)" stroke="#7fb9b0" stroke-opacity=".6"/>
+        <path d="M16 24V82" stroke="#fff" stroke-opacity=".35" stroke-width="2.5" stroke-linecap="round"/>
+        <g fill="url(#g-brass)" stroke="#1c1105" stroke-width="1.5">
+          <path d="M7 8h34v12H7ZM15 1h18v7H15ZM7 88h34v12H7ZM15 100h18v7H15Z"/>
+        </g>
+      </svg>
+    </button>`).join('');
+})();
+</script>
+</body>
+</html>

@@ -149,6 +149,16 @@ atmósfera, **con diseño propio**: sin sus personajes, logotipos, nombres, cart
 - **Bloom solo en lo que emite luz:** lámparas, neones, válvulas, chispas y el holograma.
 - **Personajes:** ver la sección 7.
 
+### Imagen propuesta (pendiente de aprobación)
+
+En `docs/arte-condicionales/`: juego, menú, cruce, atasco, final y celular. La maqueta editable está en `maqueta/`
+(`index.html?view=play|jam|cross|menu|end`). Las escenas de fondo son conceptos generados con IA: marcan luz, color y
+composición, pero el juego se construirá en 3D y no se verá idéntico.
+
+- En computador, la máquina es una consola inferior a todo el ancho: un panel lateral tapaba la orilla de llegada.
+- En celular, la escena queda arriba y la máquina abajo; el 3D necesitará una cámara vertical propia.
+- Las etiquetas (gate, raft, planks…) se proyectarán desde la posición 3D de cada objeto.
+
 ## 7. Personajes y modelos con la skill `game-creator`
 
 Pedido del usuario: usar la skill (`.claude/skills/game-creator`) para modelar bien a los personajes.
