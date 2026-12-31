@@ -147,9 +147,34 @@ atmósfera, **con diseño propio**: sin sus personajes, logotipos, nombres, cart
 - **Color:** verde azulado profundo, latón, ámbar y rojo de neón. La lectura va siempre sobre fondo oscuro y liso.
 - **Cine:** cámara lenta en las consecuencias, foco suave, viñeta, grano leve y barras de cine en las escenas.
 - **Bloom solo en lo que emite luz:** lámparas, neones, válvulas, chispas y el holograma.
-- **Personajes:** los 3D realistas que ya tenemos, con ropa y objetos de época.
+- **Personajes:** ver la sección 7.
 
-## 7. Técnica
+## 7. Personajes y modelos con la skill `game-creator`
+
+Pedido del usuario: usar la skill (`.claude/skills/game-creator`) para modelar bien a los personajes.
+
+- La skill esculpe figuras con telas simuladas, botas, cinturones, barcas, cuerdas, rocas y faroles
+  (`references/assets.md`, `scripts/sculpt/sailor.py` y `boat.py`). Pero sus figuras salen **en una sola pose, sin
+  esqueleto**, así que no caminan ni gesticulan.
+- En Taxi Rush la skill dio la luz, la lluvia y la calle mojada. Las personas de ese juego son los modelos Rocketbox.
+
+**Propuesta: unir las dos cosas**
+
+| Parte | De dónde sale |
+|---|---|
+| Cuerpo, cara y animaciones | Modelos realistas que ya tenemos (Rocketbox) |
+| Vestuario de época: impermeables, gorras, delantales de cuero, botas | Esculpido con la skill y ajustado al esqueleto |
+| Lámparas, bidones, remos, balsa, cuerdas, puente, compuerta | Esculpido con la skill |
+| Luz, bruma, cámara y sonido | Método de la skill, como en Taxi Rush |
+
+- Silueta y color por grupo: X con capa y lámpara ámbar; Y con impermeable amarillo y remo; Z con delantal y bidón rojo.
+- La skill recomienda hasta 55.000 triángulos para el protagonista. Con seis personas a la vista es demasiado para
+  nuestros límites: se harán versiones de unos 8.000 en media y 3.000 en baja, con el detalle en la textura.
+- **Primero, un solo personaje de prueba** caminando y sentado en la balsa. Si la ropa se deforma mal, se cambia de
+  método antes de hacer los demás.
+- Conservar el aviso «Copyright (c) 2026 Enrique Rocha (@soyenriquerocha) – MIT» en lo que adapte su código.
+
+## 8. Técnica
 
 - **Three.js** con WebGL, como la mayoría de nuestros juegos 3D, y módulo propio que solo se descarga al entrar.
 - **Jolt Physics** (`jolt-physics` 1.1.2, licencia MIT): cerca de 0,9 MB comprimidos. Trae flotación, cuerdas,
@@ -172,11 +197,11 @@ atmósfera, **con diseño propio**: sin sus personajes, logotipos, nombres, cart
 | Demasiado texto en celular | Una oración a la vez y máximo cuatro tarjetas |
 | Parecerse demasiado al juego de referencia | Revisión de arte antes de publicar |
 
-## 8. Orden de trabajo
+## 9. Orden de trabajo
 
 1. **Prototipo jugable sin arte:** río plano, figuras simples y la lógica completa. Aquí se decide si es divertido.
 2. **Contenido:** oraciones por nivel, revisadas por el corrector de inglés.
-3. **Una sola imagen definitiva:** agua, luz, bloom e interfaz. Se aprueba antes de seguir.
+3. **Una sola imagen definitiva:** agua, luz, bloom, interfaz y un personaje vestido. Se aprueba antes de seguir.
 4. **Física:** puente, tablas, cuerda y balsa con Jolt.
 5. **Mapa completo:** personajes, animaciones, sonido, voces y tutorial.
 6. **Pruebas y publicación.**
