@@ -117,6 +117,8 @@ export const router = createBrowserRouter([
   { path: 'racers/*', element: page(() => import('./features/racers/RacersApp')), errorElement: <RouteError /> },
   { path: 'taxi/*', element: page(() => import('./features/taxilive/TaxiLiveApp')), errorElement: <RouteError /> },
   { path: 'defenders/*', element: page(() => import('./features/defenders/DefendersApp')), errorElement: <RouteError /> },
+  // Unlisted prototype (not in the catalog yet).
+  { path: 'games/conditionals', element: page(() => import('./features/conditionals/ConditionalsPage')), errorElement: <RouteError /> },
   { path: 'games/where-is-it', element: page(() => import('./features/whereisit/WhereIsItPage')), errorElement: <RouteError /> },
   { path: 'games/find-them', element: page(() => import('./features/findthem/FindThemPage')), errorElement: <RouteError /> },
   { path: 'games/find-them/realistic', element: page(() => import('./features/findthem/realistic/RealisticPage')), errorElement: <RouteError /> },

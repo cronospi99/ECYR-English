@@ -8,6 +8,23 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — PROTOTIPO DEL JUEGO DE CONDICIONALES (EL RÍO)
+======================================================================
+
+Sin pasos en Supabase. Es un prototipo sin arte: está en /games/conditionals,
+no aparece en el catálogo y el nombre es provisional.
+
+- Lógica con condicionales en inglés, del zero al mixed: se elige una condición
+  («If we…») y su resultado, y la acción cambia el río de verdad.
+- Fácil (4 personas), Medio (6 personas y «What if…?») y Difícil (3 casos, una
+  sola cuerda, retroceso explicando la causa y regla de las orillas).
+- Regla de la balsa: X+X, X+Y y Y+Z pueden ir juntos; X+Z no. Reman X y Y.
+- Ayuda en español, glosario al tocar las palabras y cuaderno de errores.
+- Prueba automática: npm run test:conditionals (recorre todos los estados;
+  ninguno deja al jugador sin salida).
+- Plan completo del juego: docs/plan-juego-condicionales.md
+
+======================================================================
 DICIEMBRE 2026 — TAXI RUSH DE NOCHE CON LLUVIA, FIND THEM! Y WEAR THEM!
 ======================================================================
 
