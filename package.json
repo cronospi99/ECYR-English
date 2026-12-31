@@ -50,7 +50,8 @@
     "test:linguaskill": "node scripts/test-linguaskill.mjs",
     "test:animations": "node scripts/test-grammar-animations.mjs",
     "test:tutorials": "node scripts/test-tutorials.mjs",
-    "test:conditionals": "node scripts/test-conditionals.mjs",
+    "test:conditionals": "node scripts/test-conditionals.mjs && node scripts/test-conditionals-flow.mjs",
+    "test:conditionals-physics": "node scripts/test-conditionals-physics.mjs",
     "test:impostor": "node scripts/test-impostor.mjs",
     "impostor:units": "node scripts/build-impostor-units.mjs"
   },
@@ -58,11 +59,15 @@
     "node": ">=20"
   },
   "dependencies": {
+    "@fontsource/alegreya-sans": "^6.0.2",
     "@fontsource/bungee": "^5.3.1",
+    "@fontsource/pathway-gothic-one": "^6.0.2",
+    "@fontsource/poiret-one": "^6.0.2",
     "@fontsource/vt323": "^5.3.1",
     "@supabase/supabase-js": "^2.117.3",
     "clsx": "^2.1.1",
     "d3-geo": "^3.1.2",
+    "jolt-physics": "^1.1.2",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.55.0",
     "motion": "^12.43.0",
