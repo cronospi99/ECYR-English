@@ -40,6 +40,10 @@ export interface ScoreState {
   best: number;
   whatIfLeft: number;
   sweptAway: boolean;
+  /** Actions in force, oldest first. */
+  actions: ActionCue[];
+  /** Who is on the raft, also while it is crossing. */
+  aboard: Kind[];
 }
 export interface Score {
   unlock(): void;

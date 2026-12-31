@@ -2,7 +2,7 @@
 import { KINDS, type Kind } from './rules';
 import type { Target, ViewProps } from './view';
 
-const FILL: Record<Kind, string> = { X: '#f2a93b', Y: '#4cc2a5', Z: '#d9544d' };
+const FILL: Record<Kind, string> = { X: '#ffa62b', Y: '#f4df4e', Z: '#ff6a58' };
 
 export default function View2D({ scene: s, holo, lights, onPick }: ViewProps) {
   const v = s.vars;
@@ -16,16 +16,16 @@ export default function View2D({ scene: s, holo, lights, onPick }: ViewProps) {
   let seat = 0;
   return (
     <svg className="cnd-svg" viewBox="0 0 240 150" role="img" aria-label="Diagram of the river">
-      <rect x="0" y="0" width="70" height="150" fill="#49603f" />
-      <rect x="170" y="0" width="70" height="150" fill="#49603f" />
-      <rect x="70" y="0" width="100" height="150" fill={`rgb(20, ${water + 40}, ${water + 80})`} />
+      <rect x="0" y="0" width="70" height="150" fill="#24383c" />
+      <rect x="170" y="0" width="70" height="150" fill="#24383c" />
+      <rect x="70" y="0" width="100" height="150" fill={`rgb(10, ${water + 20}, ${water + 30})`} />
       {tag(40, 146, 'bank')}
       {tag(200, 146, 'bank')}
       {[86, 120, 154].map((x) => (
         <path key={x} d={`M${x} 55 v${v.current === 'strong' ? 26 : 8} m-4 -5 l4 5 l4 -5`} stroke="#bfe4ee" strokeWidth="1.5" fill="none" />
       ))}
       <g {...thing('gate')}>
-        <rect x="66" y={8} width="108" height={v.current === 'slow' ? 9 : 4} fill={v.current === 'slow' ? '#8a6036' : '#8aa0ab'} />
+        <rect x="66" y={8} width="108" height={v.current === 'slow' ? 9 : 4} fill={v.current === 'slow' ? '#8a6128' : '#5f7a78'} />
         {tag(198, 14, v.current === 'slow' ? 'gate closed' : 'gate open')}
       </g>
       <g {...thing('crank')}>

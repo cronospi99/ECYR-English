@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs><radialGradient id="r" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffe9df"/><stop offset=".4" stop-color="#c5aa7d"/><stop offset="1" stop-color="#43180c"/></radialGradient></defs>
+  <path fill="#1c0705" d="M0 20H10V10H20V0H76V10H86V20H96V76H86V86H76V96H20V86H10V76H0Z"/>
+  <path fill="#ff9d8a" d="M1 21H11V11H21V1H75V11H85V21H95V75H85V85H75V95H21V85H11V75H1Z"/>
+  <path fill="#d63a30" d="M3 23H13V13H23V3H73V13H83V23H93V73H83V83H73V93H23V83H13V73H3Z"/>
+  <path fill="#7c1a17" d="M7 27H17V17H27V7H69V17H79V27H89V69H79V79H69V89H27V79H17V69H7Z"/>
+  <path fill="#ff6a55" d="M9 29H19V19H29V9H67V19H77V29H87V67H77V77H67V87H29V77H19V67H9Z"/>
+  <path fill="#1b0e10" d="M11 31H21V21H31V11H65V21H75V31H85V65H75V75H65V85H31V75H21V65H11Z"/>
+  <g fill="url(#r)" stroke="#1c0705"><circle cx="17" cy="18" r="4.2"/><circle cx="79" cy="18" r="4.2"/><circle cx="17" cy="78" r="4.2"/><circle cx="79" cy="78" r="4.2"/></g>
+</svg>

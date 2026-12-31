@@ -1,0 +1,62 @@
+/* Hangs the score (audio/) and the buzz on the feedback bus. */
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { createScore, type Impact, type RiverScore } from '../audio';
+import { buzz, feedback, type ScoreScene, type ScoreState } from '../feedback';
+import { getSettings, useSettings } from './settings';
+
+export function useScore(scene: ScoreScene, state: ScoreState | null, paused: boolean) {
+  const settings = useSettings();
+  const [score, setScore] = useState<RiverScore | null>(null);
+  const unlocked = useRef(false);
+  /** Beats on which to light the lamps of the far bank; null while there is no sound. */
+  const [lamps, setLamps] = useState<number[] | null>(null);
+
+  // the score is small (its synth is fetched at the first tap), so it is there before any tap
+  useEffect(() => {
+    const made = createScore();
+    const off = made.onLamps(setLamps);
+    setScore(made);
+    return () => { off(); made.stop(); made.dispose(); };
+  }, []);
+
+  useEffect(() => feedback.on(({ name, data }) => {
+    if (name === 'doorWheel') setLamps(null);
+    score?.cue(name, data);
+    if (getSettings().vibration) buzz(name);
+  }), [score]);
+
+  useEffect(() => {
+    if (!score) return;
+    // browsers only allow sound after a first touch or key
+    const first = () => {
+      unlocked.current = true;
+      score.unlock();
+      score.start();
+    };
+    if (unlocked.current || navigator.userActivation?.hasBeenActive) { first(); return; }
+    const off = () => { removeEventListener('pointerdown', go, true); removeEventListener('keydown', go, true); };
+    const go = () => { off(); first(); };
+    addEventListener('pointerdown', go, true);
+    addEventListener('keydown', go, true);
+    return off;
+  }, [score]);
+
+  useEffect(() => {
+    score?.setMusic(settings.musicOn ? settings.music / 100 : 0);
+    score?.setSfx(settings.sfxOn ? settings.sfx / 100 : 0);
+  }, [score, settings.music, settings.musicOn, settings.sfx, settings.sfxOn]);
+
+  useEffect(() => { score?.scene(scene); }, [score, scene]);
+  const key = state && JSON.stringify(state);
+  useEffect(() => { if (key) score?.state(JSON.parse(key) as ScoreState); }, [score, key]);
+
+  // the hidden tab is handled by the score itself
+  useEffect(() => {
+    if (!score || !paused) return;
+    score.pause();
+    return () => score.resume();
+  }, [score, paused]);
+
+  const impact = useCallback((hit: Impact) => score?.impact(hit), [score]);
+  return { lamps, impact };
+}

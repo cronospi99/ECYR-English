@@ -21,7 +21,7 @@ fs.writeFileSync(path.join(work, 'index.html'), `<!DOCTYPE html>
 <link rel="icon" href="data:,">
 <title>Conditionals prototype</title>
 <meta name="claude:search" content="A playable prototype of a logic puzzle for practising English conditionals, from zero to mixed. Players choose if-clauses and results to repair a river crossing and get everyone to the far bank. Grey-box graphics, with optional Spanish help.">
-<style>html,body{margin:0;background:#0d1418}</style>
+<style>html,body{margin:0;background:#0f130e}</style>
 </head>
 <body>
 <div id="root"></div>
@@ -33,6 +33,11 @@ import Game from '@/features/conditionals/Game';
 createRoot(document.getElementById('root')!).render(<Game />);
 `);
 
+// the menu pictures travel inside the page too (see ui/assets.ts)
+const pictures = path.join(ROOT, 'public/images/conditionals');
+const art = Object.fromEntries(fs.readdirSync(pictures).filter((f) => f.endsWith('.webp'))
+  .map((f) => [f.slice(0, -5), `data:image/webp;base64,${fs.readFileSync(path.join(pictures, f)).toString('base64')}`]));
+
 const result = await build({
   configFile: false,
   root: work,
@@ -40,7 +45,7 @@ const result = await build({
   plugins: [react()],
   resolve: { alias: { '@': path.join(ROOT, 'src') } },
   build: {
-    target: 'es2022', write: false, modulePreload: false, cssCodeSplit: false, chunkSizeWarningLimit: 3000,
+    target: 'es2022', write: false, assetsInlineLimit: 1_000_000, modulePreload: false, cssCodeSplit: false, chunkSizeWarningLimit: 3000,
     rolldownOptions: { output: { codeSplitting: false } },
   },
 });
@@ -54,7 +59,7 @@ html = html
   .replace(/<script type="module"[^>]*src="[^"]*"[^>]*><\/script>/, '')
   .replace(/<link rel="stylesheet"[^>]*>/g, '')
   .replace('</head>', () => `<style>${css}</style>\n</head>`)
-  .replace('</body>', () => `<script type="module">${js}</script>\n</body>`);
+  .replace('</body>', () => `<script>window.__CND_ART__=${JSON.stringify(art)}</script>\n<script type="module">${js}</script>\n</body>`);
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 if (!html.startsWith('<!DOCTYPE html>')) throw new Error('the page must start with <!DOCTYPE html>');
 fs.writeFileSync(OUT, html);

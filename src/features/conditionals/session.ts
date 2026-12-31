@@ -134,6 +134,8 @@ function textsOf(s: Session, id: ActionId) {
 }
 export const isKnown = (s: Session, id: ActionId) => s.quick && s.known.includes(textsOf(s, id).key);
 
+export const actionName = (id: ActionId): Tx => ACTIONS[id].name;
+
 /** Carries an action out on the board (the sentence has been dealt with). */
 function act(s: Session, id: ActionId): Session {
   const { res } = textsOf(s, id);

@@ -1,6 +1,7 @@
 /* What the scene needs to draw, and nothing else. The 3D view and the 2D
    sketch receive only this, so the final art can replace them without touching
    the rules. */
+import type { Cue } from './feedback';
 import type { ActionId, Counts, Kind, State, Stumble, Vars } from './rules';
 import type { WhatIfId } from './sentences';
 
@@ -47,6 +48,41 @@ export interface ViewProps {
   lights: readonly Target[];
   onPick: (p: Pick) => void;
 }
+
+/* ---------- the contract a 3D scene plugs into (see ui/Stage.tsx) ---------- */
+
+export type Quality = 'high' | 'medium' | 'low';
+/** Position inside the canvas, in CSS pixels. */
+export interface ScenePoint { x: number; y: number; visible: boolean }
+
+export interface SceneController {
+  /** The board to draw; the scene animates towards it. */
+  applyState(scene: SceneState): void;
+  /** Starts the animation of something that happened; null drops the running one. */
+  play(event: SceneEvent | null): void;
+  /** River current: 0 calm, 1 strong. */
+  setFlow(flow: number): void;
+  /** Upstream gate: 0 closed, 1 open. */
+  setGate(open: number): void;
+  /** Outlines what the pointed condition is about. */
+  highlight(targets: readonly Target[]): void;
+  /** An imagined change, drawn as a ghost. */
+  setHolo(holo: WhatIfId | null): void;
+  setReducedMotion(reduced: boolean): void;
+  setQuality(quality: Quality): void;
+  /** Where the brass label of a thing goes, or null if the thing is not there. */
+  project(name: Target): ScenePoint | null;
+  /** Anything else the interface felt (see feedback.ts). */
+  react(cue: Cue): void;
+  /** Draws one frame. The interface owns the loop and stops it when paused. */
+  frame(dt: number): void;
+  resize(width: number, height: number): void;
+  /** A tap at (x, y) CSS pixels: skips a running animation or says what was touched. */
+  tap(x: number, y: number): Pick | null;
+  dispose(): void;
+}
+/** May throw (no WebGL); the interface then draws the flat sketch. */
+export type SceneFactory = (canvas: HTMLCanvasElement, onLost: () => void) => SceneController | Promise<SceneController>;
 
 export const toScene = (s: State, people: Counts, seats: number, load: Counts): SceneState => ({
   vars: s.vars, people, far: s.far, raftSide: s.raftSide, tides: s.tides, seats, load,
