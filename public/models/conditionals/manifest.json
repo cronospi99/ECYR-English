@@ -1,0 +1,122 @@
+{
+  "generatedBy": "scripts/conditionals-people",
+  "copyright": "Cuerpo y clips base: Microsoft Rocketbox, Copyright (c) 2020 Microsoft (MIT). Vestuario: código adaptado de game-creator, Copyright (c) 2026 Enrique Rocha (@soyenriquerocha) – MIT",
+  "characters": {
+    "watchman-y": {
+      "high": {
+        "file": "watchman-y.glb",
+        "bytes": 459616,
+        "textures": {
+          "color": [
+            1024,
+            155960
+          ],
+          "normal": [
+            1024,
+            142424
+          ],
+          "orm": [
+            512,
+            40111
+          ]
+        },
+        "triangles": {
+          "lod0": {
+            "collar": 290,
+            "roll": 144,
+            "oar": 188,
+            "body": 1430,
+            "head": 2120,
+            "coat": 2949,
+            "hat": 682,
+            "total": 7803
+          },
+          "lod1": {
+            "collar": 109,
+            "roll": 54,
+            "oar": 92,
+            "body": 590,
+            "head": 739,
+            "coat": 1059,
+            "hat": 250,
+            "total": 2893
+          }
+        }
+      },
+      "lite": {
+        "file": "watchman-y.lite.glb",
+        "bytes": 158208,
+        "textures": {
+          "color": [
+            512,
+            52883
+          ],
+          "normal": [
+            512,
+            46240
+          ],
+          "orm": [
+            256,
+            12605
+          ]
+        },
+        "triangles": {
+          "lod1": {
+            "collar": 109,
+            "roll": 54,
+            "oar": 92,
+            "body": 590,
+            "head": 739,
+            "coat": 1059,
+            "hat": 250,
+            "total": 2893
+          }
+        }
+      },
+      "clips": {
+        "file": "watchman-y.clips.glb",
+        "bytes": 98224,
+        "clips": {
+          "m_idle": {
+            "duration": 6,
+            "loop": true,
+            "speed": 0,
+            "root": "static",
+            "rootY": 0.8952
+          },
+          "m_walk": {
+            "duration": 1.2,
+            "loop": true,
+            "speed": 1.0117,
+            "root": "xy",
+            "rootY": 0.8979
+          },
+          "m_step": {
+            "duration": 1.9,
+            "loop": false,
+            "speed": 0,
+            "root": "xyz",
+            "rootY": 0.8952,
+            "travel": 0.8
+          },
+          "m_row": {
+            "duration": 2.6,
+            "loop": true,
+            "speed": 0,
+            "root": "static",
+            "rootY": 0.8202,
+            "water": -0.25
+          },
+          "m_cheer": {
+            "duration": 2.4,
+            "loop": true,
+            "speed": 0,
+            "root": "static",
+            "rootY": 0.8202
+          }
+        }
+      },
+      "totalBytes": 716048
+    }
+  }
+}
