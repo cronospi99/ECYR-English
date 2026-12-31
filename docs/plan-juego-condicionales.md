@@ -159,6 +159,14 @@ composición, pero el juego se construirá en 3D y no se verá idéntico.
 - En celular, la escena queda arriba y la máquina abajo; el 3D necesitará una cámara vertical propia.
 - Las etiquetas (gate, raft, planks…) se proyectarán desde la posición 3D de cada objeto.
 
+### Ajuste de dirección (referencias del usuario, tras aprobar la imagen)
+
+La distribución aprobada se mantiene; cambian el lugar y los materiales. El río corre **dentro de una galería art déco bajo
+el mar**: ventanales remachados con una ciudad propia al fondo, mármol verde con incrustaciones de latón, acero verde
+desconchado, cobre con verdín, tubos de vidrio con líquido verde y ámbar, lámparas enjauladas, filtraciones y vapor.
+Acentos: ámbar y verde luminoso; el rojo queda para errores y la puerta de llegada. Sin marcas, armas en primera persona ni
+elementos de juegos existentes. La música, original y adaptativa, sigue las decisiones de la partida.
+
 ## 7. Personajes y modelos con la skill `game-creator`
 
 Pedido del usuario: usar la skill (`.claude/skills/game-creator`) para modelar bien a los personajes.
