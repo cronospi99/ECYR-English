@@ -1,0 +1,282 @@
+/* Instruments and the mix. Everything is synthesized; works on a live or an offline context. */
+import { mtof, rng } from './harmony';
+
+export type Bus = 'music' | 'sfx';
+export type Inst = 'strings' | 'viola' | 'pizz' | 'bass' | 'celesta' | 'vibes' | 'piano' | 'brass' | 'clarinet' | 'pluck';
+
+interface Voice { start: number; end: number; bus: Bus; sustain: boolean; kill: (t: number) => void }
+
+/** Ceiling of the soft clipper: about -1.4 dBFS, whatever the game throws at it. */
+const CEIL = 0.85;
+
+export function createRig(c: BaseAudioContext, dest: AudioNode, seed: number) {
+  const rand = rng(seed ^ 0x5eed);
+  const made: AudioNode[] = [], loops: AudioScheduledSourceNode[] = [];
+  const keep = <T extends AudioNode>(n: T) => { made.push(n); return n; };
+  const gain = (v: number, to?: AudioNode) => { const g = keep(c.createGain()); g.gain.value = v; if (to) g.connect(to); return g; };
+  const filter = (type: BiquadFilterType, f: number, q: number, to?: AudioNode) => {
+    const n = keep(c.createBiquadFilter()); n.type = type; n.frequency.value = f; n.Q.value = q; if (to) n.connect(to); return n;
+  };
+
+  // master: rumble filter -> glue -> limiter -> soft ceiling
+  const clip = keep(c.createWaveShaper());
+  const curve = new Float32Array(1025);
+  for (let i = 0; i < curve.length; i++) {
+    const x = (i / 512) - 1, a = Math.abs(x), k = 0.6;
+    curve[i] = Math.sign(x) * (a < k ? a : k + (CEIL - k) * Math.tanh((a - k) / (CEIL - k)));
+  }
+  clip.curve = curve;
+  clip.connect(dest);
+  const out = gain(1, gain(1.12, clip)); // output level: the game mix sits near -17 LUFS
+  const limit = keep(c.createDynamicsCompressor());
+  limit.threshold.value = -6; limit.knee.value = 3; limit.ratio.value = 20; limit.attack.value = 0.002; limit.release.value = 0.12;
+  limit.connect(out);
+  const glue = keep(c.createDynamicsCompressor());
+  glue.threshold.value = -20; glue.knee.value = 10; glue.ratio.value = 2.5; glue.attack.value = 0.012; glue.release.value = 0.25;
+  glue.connect(limit);
+  // less weight below 200 Hz, a touch more presence: room for reading and for phone speakers
+  const air = filter('highshelf', 1500, 0.7, glue); air.gain.value = 2.5;
+  const low = filter('lowshelf', 210, 0.7, air); low.gain.value = -4;
+  const boom = filter('peaking', 175, 0.9, low); boom.gain.value = -3;
+  const master = gain(0.9, filter('highpass', 48, 0.7, filter('highpass', 48, 0.7, boom)));
+
+  // music: in -> tone filter -> gate (flare) -> duck -> volume
+  const musicVol = gain(1, master);
+  const duck = gain(1, musicVol);
+  const gate = gain(1, duck);
+  const tone = filter('lowpass', 5200, 0.5, gate);
+  const musicIn = gain(1, tone);
+  const sfxVol = gain(1, master);
+  const sfxIn = gain(1, sfxVol);
+
+  // two marble rooms from seeded, darkened impulses: the great hall of the game, a closer one behind the menu door
+  function room(seconds: number) {
+    const L = Math.floor(c.sampleRate * seconds), ir = c.createBuffer(2, L, c.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = ir.getChannelData(ch);
+      let lp = 0;
+      for (let i = 0; i < L; i++) { lp += 0.35 * (rand() * 2 - 1 - lp); d[i] = lp * (1 - i / L) ** 3; }
+    }
+    const v = keep(c.createConvolver());
+    v.buffer = ir;
+    v.connect(gain(0.55, master));
+    return v;
+  }
+  const hall = room(3.6), closed = room(1.3);
+  const musicHigh = filter('highpass', 180, 0.5);
+  const toHall = gain(0, hall), toClosed = gain(0.5, closed);
+  musicHigh.connect(toHall); musicHigh.connect(toClosed);
+  musicVol.connect(musicHigh);
+  const sfxSend = gain(0.22, hall);
+  sfxVol.connect(sfxSend);
+
+  const noise = c.createBuffer(1, c.sampleRate * 2, c.sampleRate);
+  { const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = rand() * 2 - 1; }
+
+  const lfo = (hz: number, depth: number) => {
+    const o = c.createOscillator(), g = gain(depth);
+    o.frequency.value = hz; o.connect(g); o.start(); loops.push(o); made.push(o);
+    return g;
+  };
+  const vibrato = lfo(5.1, 7); // cents
+  const tremolo = lfo(4.6, 0.28);
+
+  const wave = (partials: number[]) => c.createPeriodicWave(new Float32Array(partials.length + 1), new Float32Array([0, ...partials]));
+  const PIANO = wave([1, 0.45, 0.22, 0.1, 0.06, 0.03]);
+  // bass and bass clarinet carry strong upper partials: a phone speaker cannot play the fundamental, the ear rebuilds it
+  const BASS = wave([0.6, 0.7, 0.55, 0.5, 0.48, 0.42, 0.34, 0.26, 0.19, 0.13, 0.09, 0.06]);
+  const REED = wave([0.65, 0.05, 0.6, 0.04, 0.62, 0.03, 0.48, 0.02, 0.34, 0.01, 0.22, 0, 0.12]);
+
+  // looping beds: water, record crackle
+  function loop(buffer: AudioBuffer, type: BiquadFilterType, f: number, q: number, level: number, to: AudioNode) {
+    const s = keep(c.createBufferSource()), g = gain(level, to);
+    s.buffer = buffer; s.loop = true; s.connect(filter(type, f, q, g)); s.start(); loops.push(s);
+    return g;
+  }
+  const water = loop(noise, 'bandpass', 430, 0.8, 0, musicIn);
+  const dust = c.createBuffer(1, c.sampleRate * 7, c.sampleRate);
+  {
+    const d = dust.getChannelData(0);
+    for (let n = 0; n < 90; n++) { const at = Math.floor(rand() * (d.length - 40)), a = rand() ** 3; for (let i = 0; i < 24; i++) d[at + i] = a * (rand() * 2 - 1) * (1 - i / 24); }
+  }
+  const crackle = loop(dust, 'bandpass', 1700, 0.6, 0, musicIn);
+
+  // the lamps of the gallery hum on D and A, barely there
+  const hum = gain(0, musicIn);
+  for (const [hz, level] of [[146.83, 1], [220, 0.5], [293.66, 0.18]] as const) {
+    const o = keep(c.createOscillator());
+    o.frequency.value = hz; o.connect(gain(level, hum)); o.start(); loops.push(o);
+  }
+
+  const voices = new Set<Voice>();
+  /** Voices overlapping the instant `t`. */
+  const sounding = (t = c.currentTime) => { let n = 0; for (const v of voices) if (v.start <= t + 0.01 && v.end > t + 0.01) n++; return n; };
+  /** Music gives way first, so an answer to the player is never dropped. */
+  const full = (bus: Bus, t: number) => sounding(t) >= (bus === 'sfx' ? 40 : 30);
+
+  /** Registers a voice; its nodes are disconnected when the last source ends. */
+  function voice(bus: Bus, start: number, end: number, sustain: boolean, sources: AudioScheduledSourceNode[], nodes: AudioNode[], out: GainNode, untie?: () => void) {
+    const v: Voice = {
+      start, end, bus, sustain,
+      kill(t) {
+        out.gain.setTargetAtTime(0, t, 0.06);
+        const stop = t + 0.4;
+        if (stop < v.end) { v.end = stop; sources.forEach((s) => s.stop(stop)); }
+      },
+    };
+    voices.add(v);
+    sources[0]!.onended = () => {
+      voices.delete(v);
+      untie?.();
+      sources.forEach((s) => s.disconnect());
+      nodes.forEach((n) => n.disconnect());
+    };
+    sources.forEach((s) => s.stop(end));
+  }
+  const node = (v: number, to: AudioNode) => { const g = c.createGain(); g.gain.value = v; g.connect(to); return g; };
+  const osc = (t: number, type: OscillatorType | PeriodicWave, f: number, to: AudioNode, detune = 0) => {
+    const o = c.createOscillator();
+    if (typeof type === 'string') o.type = type as OscillatorType; else o.setPeriodicWave(type);
+    o.frequency.value = f; o.detune.value = detune; o.connect(to); o.start(t);
+    return o;
+  };
+  const flt = (type: BiquadFilterType, f: number, q: number, to: AudioNode) => {
+    const n = c.createBiquadFilter(); n.type = type; n.frequency.value = f; n.Q.value = q; n.connect(to); return n;
+  };
+  const percussive = (g: AudioParam, t: number, a: number, peak: number, dec: number) => {
+    g.setValueAtTime(0, t); g.linearRampToValueAtTime(peak, t + a);
+    g.exponentialRampToValueAtTime(peak * 0.001, t + a + dec); g.linearRampToValueAtTime(0, t + a + dec + 0.02);
+  };
+  const held = (g: AudioParam, t: number, a: number, peak: number, dur: number, rel: number) => {
+    g.setValueAtTime(0, t); g.linearRampToValueAtTime(peak, t + Math.min(a, dur));
+    g.setValueAtTime(peak, t + Math.max(dur, a)); g.linearRampToValueAtTime(0, t + Math.max(dur, a) + rel);
+  };
+
+  /** One tonal note. `dur` in seconds, `vel` 0..1, `pan` -1..1. */
+  function note(inst: Inst, t: number, midi: number, dur: number, vel: number, bus: Bus = 'music', pan = 0) {
+    if (full(bus, t) || vel <= 0) return;
+    const f = mtof(midi);
+    let into: AudioNode = bus === 'music' ? musicIn : sfxIn;
+    const nodes: AudioNode[] = [];
+    if (pan && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = pan; p.connect(into); nodes.push(p); into = p; }
+    const kill = node(1, into), amp = node(0, kill);
+    nodes.push(kill, amp);
+    const sources: AudioScheduledSourceNode[] = [];
+    let end = t + dur, sustain = false, untie: (() => void) | undefined;
+    const add = <T extends AudioNode>(n: T) => { nodes.push(n); return n; };
+    const part = (type: OscillatorType | PeriodicWave, hz: number, level: number, decay: number) => {
+      const g = add(node(0, amp));
+      percussive(g.gain, t, 0.004, level, decay);
+      sources.push(osc(t, type, hz, g));
+    };
+    switch (inst) {
+      case 'strings': case 'viola': {
+        const lp = add(flt('lowpass', inst === 'viola' ? 1800 : 1350, 0.4, amp));
+        const a = inst === 'viola' ? 0.35 : 0.55;
+        held(amp.gain, t, a, vel * 0.5, dur, 0.5);
+        sources.push(osc(t, 'sawtooth', f, lp, -6), osc(t, 'sawtooth', f, lp, 6));
+        const tied = sources.map((s) => (s as OscillatorNode).detune);
+        tied.forEach((d) => vibrato.connect(d));
+        untie = () => tied.forEach((d) => vibrato.disconnect(d));
+        end = t + Math.max(dur, a) + 0.55; sustain = true;
+        break;
+      }
+      case 'brass': case 'clarinet': {
+        const lp = add(flt('lowpass', inst === 'brass' ? 1500 : 1900, 0.7, amp));
+        const src = inst === 'brass' ? add(flt('bandpass', 1100, 1.1, lp)) : lp;
+        held(amp.gain, t, 0.09, vel * (inst === 'brass' ? 1.1 : 0.7), dur, 0.25);
+        sources.push(osc(t, inst === 'brass' ? ('sawtooth' as const) : REED, f, src));
+        end = t + Math.max(dur, 0.09) + 0.3; sustain = true;
+        break;
+      }
+      case 'bass': case 'pizz': {
+        const lp = add(flt('lowpass', inst === 'bass' ? 1300 : 1600, 0.6, amp));
+        const dec = inst === 'bass' ? Math.max(0.5, dur) : 0.42;
+        percussive(amp.gain, t, inst === 'bass' ? 0.03 : 0.006, vel, dec);
+        sources.push(osc(t, BASS, f, lp));
+        end = t + dec + 0.08;
+        break;
+      }
+      case 'celesta': {
+        const dec = Math.min(2.2, 0.7 + dur);
+        percussive(amp.gain, t, 0.003, vel, dec);
+        part('sine', f, 0.8, dec); part('sine', f * 2, 0.16, dec * 0.5); part('sine', f * 4, 0.12, 0.12);
+        end = t + dec + 0.08;
+        break;
+      }
+      case 'vibes': {
+        const dec = Math.min(2.8, 0.9 + dur);
+        percussive(amp.gain, t, 0.008, vel, dec);
+        const am = add(node(1, amp));
+        tremolo.connect(am.gain);
+        untie = () => tremolo.disconnect(am.gain);
+        sources.push(osc(t, 'sine', f, am));
+        part('sine', f * 4, 0.1, 0.18);
+        end = t + dec + 0.08;
+        break;
+      }
+      case 'piano': {
+        const dec = Math.min(3.2, 1 + dur), lp = add(flt('lowpass', Math.min(2600, f * 5), 0.5, amp));
+        percussive(amp.gain, t, 0.008, vel, dec);
+        sources.push(osc(t, PIANO, f, lp), osc(t, 'sine', f, lp, 4));
+        end = t + dec + 0.08;
+        break;
+      }
+      case 'pluck': {
+        percussive(amp.gain, t, 0.003, vel, 0.5);
+        const lp = add(flt('lowpass', 2000, 0.8, amp));
+        sources.push(osc(t, 'triangle', f, lp));
+        end = t + 0.58;
+        break;
+      }
+    }
+    voice(bus, t, end, sustain, sources, nodes, kill, untie);
+  }
+
+  /** Non-tonal event: filtered noise, optionally gliding. Below about 20 ms it is the "touch" of every answer. */
+  function hit(t: number, type: BiquadFilterType, f0: number, q: number, peak: number, dec: number, bus: Bus = 'sfx', f1 = 0, a = 0.002) {
+    if (full(bus, t) || peak <= 0) return;
+    const s = c.createBufferSource(), kill = node(1, bus === 'music' ? musicIn : sfxIn), amp = node(0, kill), f = flt(type, f0, q, amp);
+    s.buffer = noise; s.loop = true;
+    if (f1) { f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + a + dec); }
+    percussive(amp.gain, t, a, peak, dec);
+    s.connect(f); s.start(t, rand() * 1.5);
+    voice(bus, t, t + a + dec + 0.04, false, [s], [f, amp, kill], kill);
+  }
+  /** A body blow: a sine that falls in pitch, too short and bent to read as a note. */
+  function thud(t: number, f0: number, f1: number, peak: number, dec: number, bus: Bus = 'sfx') {
+    if (full(bus, t) || peak <= 0) return;
+    const kill = node(1, bus === 'music' ? musicIn : sfxIn), amp = node(0, kill), o = osc(t, 'sine', f0, amp);
+    o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dec * 0.5);
+    percussive(amp.gain, t, 0.004, peak, dec);
+    voice(bus, t, t + dec + 0.05, false, [o], [amp, kill], kill);
+  }
+
+  /** A drop into the channel: a tiny chirp that lands on `midi`. Ambience, far to one side. */
+  function drip(t: number, midi: number, peak: number) {
+    if (full('music', t)) return;
+    const f = mtof(midi), kill = node(1, musicIn), amp = node(0, kill), o = osc(t, 'sine', f * 0.8, amp);
+    o.frequency.setValueAtTime(f * 0.8, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.025);
+    percussive(amp.gain, t, 0.003, peak, 0.12);
+    voice('music', t, t + 0.16, false, [o], [amp, kill], kill);
+  }
+
+  const ramp = (p: AudioParam, v: number, t: number, tc: number) => p.setTargetAtTime(v, t, tc);
+
+  return {
+    c, note, hit, thud, drip, ramp, rand,
+    water: water.gain, crackle: crackle.gain, hum: hum.gain,
+    /** 0 = closed room (menu), 1 = the great hall. */
+    space(open: boolean, t: number) { toHall.gain.setTargetAtTime(open ? 0.55 : 0, t, 0.3); toClosed.gain.setTargetAtTime(open ? 0 : 0.5, t, 0.3); },
+    musicVol: musicVol.gain, sfxVol: sfxVol.gain, tone: tone.frequency, gate: gate.gain, duck: duck.gain, out: out.gain,
+    sounding,
+    /** Lets go of held music notes and cancels the ones not yet started (`all`: every voice). */
+    release(t: number, all = false) { for (const v of voices) if (all || (v.bus === 'music' && (v.sustain || v.start > t))) v.kill(t); },
+    dispose() {
+      for (const v of voices) v.kill(c.currentTime);
+      loops.forEach((s) => { try { s.stop(); } catch { /* already stopped */ } });
+      made.forEach((n) => n.disconnect());
+    },
+  };
+}
+export type Rig = ReturnType<typeof createRig>;

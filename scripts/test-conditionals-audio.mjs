@@ -1,0 +1,221 @@
+/* Checks the river's score without hearing it: harmony, latency, grid, voice count, hanging notes and node leaks,
+   on a fake AudioContext with its own clock. node scripts/test-conditionals-audio.mjs */
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { rolldown } from 'rolldown';
+
+const dir = await mkdtemp(join(tmpdir(), 'river-audio-'));
+const base = resolve(import.meta.dirname, '../src/features/conditionals/audio');
+const load = async (name) => {
+  const b = await rolldown({ input: join(base, `${name}.ts`), logLevel: 'silent' });
+  const file = join(dir, `${name}.mjs`);
+  await b.write({ file, format: 'esm' });
+  return import(pathToFileURL(file).href);
+};
+const { createEngine } = await load('engine');
+const H = await load('harmony');
+const S = await load('score');
+
+/* ---------- fake context: counts what is connected, ends sources on its own clock ---------- */
+function fake() {
+  const connected = new Set(), playing = new Set();
+  const param = () => new Proxy({ value: 0 }, { get: (o, k) => (k in o ? o[k] : () => {}) });
+  const node = (extra = {}) => {
+    const n = { connect(to) { connected.add(n); return to; }, disconnect() { if (!arguments.length) connected.delete(n); }, ...extra };
+    for (const p of ['gain', 'frequency', 'detune', 'Q', 'pan', 'threshold', 'knee', 'ratio', 'attack', 'release']) n[p] = param();
+    return n;
+  };
+  const source = () => node({
+    stopAt: Infinity, onended: null,
+    start() { playing.add(this); }, stop(t = 0) { this.stopAt = t; }, setPeriodicWave() {},
+  });
+  const c = {
+    currentTime: 0, sampleRate: 8000, destination: node(),
+    createGain: () => node(), createBiquadFilter: () => node(), createDynamicsCompressor: () => node(), createWaveShaper: () => node(),
+    createStereoPanner: () => node(), createConvolver: () => node(), createOscillator: source, createBufferSource: source,
+    createPeriodicWave: () => ({}),
+    createBuffer: (ch, len) => { const d = Array.from({ length: ch }, () => new Float32Array(len)); return { getChannelData: (i) => d[i] }; },
+  };
+  const advance = (t) => {
+    c.currentTime = t;
+    for (const s of [...playing]) if (s.stopAt <= t) { playing.delete(s); s.onended?.(); }
+  };
+  return { c, connected, playing, advance };
+}
+
+let failures = 0;
+const check = (ok, name, detail = '') => { if (!ok) failures++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${detail ? `  (${detail})` : ''}`); };
+const pc = (m) => ((m % 12) + 12) % 12;
+const chordByName = Object.fromEntries(Object.values(S.CHORDS).map((c) => [c.name, c]));
+
+// 1. the written theme fits its own harmony
+const wrong = [];
+for (const [id, sec] of Object.entries(S.SECTIONS)) sec.tune.forEach((bar, i) => bar.forEach(([, , m]) => {
+  if (!H.allowedPcs(S.CHORDS[sec.chords[i]]).has(pc(m))) wrong.push(`${id}${i + 1}:${m}`);
+}));
+S.VICTORY.slice(0, 8).forEach((id, i) => S.SECTIONS.A.tune[i].forEach(([, , m]) => {
+  if (!H.allowedPcs(S.CHORDS[id]).has(pc(H.toMajor(m)))) wrong.push(`V${i + 1}:${H.toMajor(m)}`);
+}));
+check(!wrong.length, 'theme notes belong to their chords (minor and major)', wrong.join(' '));
+
+/* ---------- a scripted game with random cue times ---------- */
+const state = (o) => ({ level: 'medium', phase: 'prepare', actionsDone: 0, flow: 'fast', across: 0, total: 6, tidesUsed: 0, best: 11, whatIfLeft: 3, sweptAway: false, ...o });
+const IDS = ['placeCrank', 'closeGate', 'cutRope', 'collectPlanks', 'reinforce', 'guide', 'recoverRope', 'fetchPlanks'];
+const EVENTS = ['hover', 'select', 'slot', 'jam', 'predictFalse', 'actionOk', 'board', 'unboard', 'cross', 'arrive', 'conflict', 'flare',
+  'raftSwept', 'bridgeFalls', 'whatIf', 'rewind', 'tide', 'star', 'win', 'uiOpen', 'uiClose', 'doorWheel', 'doorOpen', 'pause', 'resume'];
+
+function play(seconds, seed, everyCue) {
+  const f = fake(), log = [], lamps = [];
+  const e = createEngine(f.c, f.c.destination, { seed, log: (x) => log.push(x), onLamps: (t) => lamps.push(...t) });
+  const baseNodes = f.connected.size;
+  const r = H.rng(seed);
+  e.scene('menu'); e.start();
+  let nextCue = 3, i = 0, maxVoices = 0, maxNodes = 0, t = 0, done = 0, gameAt = false;
+  const firstWindow = [], lastWindow = [];
+  while (t < seconds) {
+    t += 0.025;
+    f.advance(t);
+    e.tick();
+    if (!gameAt && t > 20) { gameAt = true; e.scene('game'); e.state(state({})); }
+    if (t > nextCue && t > 21 && everyCue) {
+      nextCue = t + 0.2 + r() * 2.5;
+      const name = i < EVENTS.length * 3 ? EVENTS[i++ % EVENTS.length] : EVENTS[Math.floor(r() * EVENTS.length)];
+      if (name === 'actionOk') { const id = IDS[done % IDS.length]; e.cue(name, { id }); done = (done + 1) % 8; e.state(state({ actions: IDS.slice(0, done), aboard: [], actionsDone: done, flow: done > 1 ? 'slow' : 'fast', tidesUsed: done * 2 })); }
+      else if (name === 'board' || name === 'unboard') e.cue(name, { who: 'XYZ'[Math.floor(r() * 3)] });
+      else if (name === 'cross') { e.state(state({ phase: 'cross', actionsDone: done, flow: 'slow', across: Math.floor(r() * 6), tidesUsed: 14 })); e.cue(name, { riders: ['X', 'Y'], dir: r() < 0.5 ? 'across' : 'back' }); }
+      else if (name === 'star') e.cue(name, { n: 1 + Math.floor(r() * 3) });
+      else if (name === 'win') { e.cue(name); e.scene('victory'); }
+      else e.cue(name);
+      if (name === 'uiClose') { e.scene('game'); e.state(state({ actionsDone: done })); }
+      e.impact({ tipo: ['splash', 'wood', 'rope', 'net', 'dock'][Math.floor(r() * 5)], fuerza: r() });
+    }
+    maxVoices = Math.max(maxVoices, e.info().voices);
+    maxNodes = Math.max(maxNodes, f.connected.size);
+    if (t > 60 && t < 120) firstWindow.push(f.connected.size);
+    if (t > seconds - 60) lastWindow.push(f.connected.size);
+  }
+  return { f, e, log, lamps, baseNodes, maxVoices, maxNodes, firstWindow, lastWindow };
+}
+
+const g = play(240, 7, true);
+const notes = g.log.filter((x) => x.kind === 'note' && !x.off);
+const out = notes.filter((n) => !H.allowedPcs(chordByName[n.chord]).has(pc(n.midi)));
+check(!out.length, 'every tonal note is in the chord or scale sounding', `${notes.length} notes; ${g.log.filter((x) => x.off).length} deliberate clashes; bad: ${out.slice(0, 4).map((n) => n.name + ':' + n.midi + '/' + n.chord).join(' ')}`);
+const badOff = g.log.filter((x) => x.off && !['jam', 'conflict', 'board'].includes(x.name));
+check(!badOff.length, 'clashes only on wrong answer, conflict or X with Z');
+
+const cues = g.log.filter((x) => x.kind === 'cue');
+let attack = 0, melodic = 0, missing = [];
+for (const c of cues) {
+  if (/^(pause|resume)/.test(c.name)) continue;
+  const hits = g.log.filter((x) => x.kind === 'attack' && x.cueAt === c.cueAt);
+  if (!hits.length) missing.push(c.name);
+  else attack = Math.max(attack, Math.min(...hits.map((h) => h.t)) - c.t);
+  const mine = g.log.filter((x) => x.kind === 'note' && x.bus === 'sfx' && x.cueAt === c.cueAt);
+  if (mine.length) melodic = Math.max(melodic, Math.min(...mine.map((h) => h.t)) - c.t);
+}
+check(!missing.length && attack < 0.02, 'every cue answers with a non tonal attack under 20 ms', `${cues.length} cues, worst ${(attack * 1000).toFixed(1)} ms ${missing.slice(0, 3)}`);
+check(melodic <= 0.18, 'melodic part within 180 ms', `worst ${(melodic * 1000).toFixed(1)} ms`);
+check(new Set(cues.map((c) => c.name.replace(/[A-Z0-9]$|(?<=actionOk).*/, ''))).size >= 20, 'the script used the events', `${new Set(cues.map((c) => c.name)).size} variants`);
+check(g.maxVoices <= 40, 'never more than 40 voices at once', `peak ${g.maxVoices}`);
+check(g.lamps.length >= 6 && g.lamps.length % 6 === 0 && g.lamps.every((t, i) => i % 6 === 0 || Math.abs(t - g.lamps[i - 1] - 2 * S.S16) < 1e-6), 'the six lamps fall on eighths', `${g.lamps.length / 6} wins`);
+
+// grid: a clean run, so there is a single clock to compare with
+{
+  const f = fake(), log = [];
+  const e = createEngine(f.c, f.c.destination, { seed: 3, log: (x) => log.push(x) });
+  e.scene('game'); e.start();
+  const t0 = e.info().t0;
+  e.state(state({}));
+  let done = 0, next = 2.13;
+  for (let t = 0.025; t < 40; t += 0.025) {
+    f.advance(t); e.tick();
+    if (t > next && done < 6) { next += 4.77; e.cue('actionOk', { id: IDS[done] }); e.state(state({ actionsDone: ++done, flow: done > 1 ? 'slow' : 'fast' })); }
+  }
+  const off = (t, unit) => Math.abs((t - t0) / unit - Math.round((t - t0) / unit)) * unit;
+  const layers = log.filter((x) => x.kind === 'layer');
+  check(layers.length >= 5 && layers.every((l) => off(l.t, 8 * S.S16) < 1e-6), 'layers enter on half bars', layers.map((l) => l.name).join(' | '));
+  const loose = log.filter((x) => x.kind === 'note' && x.bus === 'sfx' && off(x.t, S.S16) > 0.004);
+  check(!loose.length, 'effect notes fall on the sixteenth grid', `${loose.length} off grid`);
+  // flare: a bar without music
+  const at = f.c.currentTime;
+  const written = log.length;
+  e.cue('flare');
+  for (let t = at; t < at + 8; t += 0.025) { f.advance(t); e.tick(); }
+  const during = log.slice(written).filter((x) => x.kind === 'note' && x.bus === 'music' && x.t > at + 0.3 && x.t < at + 2.8 && !x.name.startsWith('amb'));
+  check(!during.length, 'the flare leaves at least a bar of silence', `${during.length} music notes`);
+  // stop and dispose leave nothing behind
+  e.stop();
+  for (let t = f.c.currentTime; t < at + 20; t += 0.1) { f.advance(t); e.tick(); }
+  check(e.info().voices === 0, 'no hanging notes after stop', `${e.info().voices} voices`);
+  e.dispose();
+  f.advance(f.c.currentTime + 10);
+  check(f.playing.size === 0 && f.connected.size === 0, 'dispose frees every node and source', `${f.playing.size} playing, ${f.connected.size} connected`);
+}
+
+// state is the truth: loading half way gives the same layers and voices as playing up to there
+{
+  const run = () => {
+    const f = fake();
+    const e = createEngine(f.c, f.c.destination, { seed: 5 });
+    let t = 0;
+    const wait = (sec) => { for (const end = t + sec; t < end;) { t += 0.025; f.advance(t); e.tick(); } };
+    e.scene('game'); e.start();
+    return { e, wait };
+  };
+  const acts = ['place-crank', 'close-gate', 'untie-rope', 'collect-planks', 'reinforce', 'tie-guide'];
+  const at = (n, o) => state({ actions: acts.slice(0, n), actionsDone: n, flow: n > 1 ? 'slow' : 'fast', aboard: [], ...o });
+  const cueOf = ['placeCrank', 'closeGate', 'cutRope', 'collectPlanks', 'reinforce', 'guide'];
+  const sound = (x) => JSON.stringify([x.e.info().layers, x.e.info().riders]);
+  const played = run();
+  played.e.state(at(0));
+  acts.forEach((_, i) => { played.e.cue('actionOk', { id: cueOf[i] }); played.e.state(at(i + 1)); played.wait(2); });
+  played.e.state(at(6, { phase: 'cross', aboard: ['X'] })); played.e.cue('board', { who: 'X' });
+  played.e.state(at(6, { phase: 'cross', aboard: ['X', 'Y'] })); played.e.cue('board', { who: 'Y' }); played.wait(4);
+  const loaded = run();
+  loaded.e.state(at(6, { phase: 'cross', aboard: ['X', 'Y'] })); loaded.wait(4);
+  check(sound(played) === sound(loaded) && loaded.e.info().layers.length === 6, 'loading half way sounds like having played there', sound(loaded));
+  loaded.e.state(at(6, { phase: 'cross', aboard: ['X', 'Y'] })); loaded.wait(3);
+  check(sound(played) === sound(loaded), 'sending the same state again changes nothing');
+  played.e.state(at(1)); played.wait(4);
+  const undo = run(); undo.e.state(at(1)); undo.wait(4);
+  check(sound(played) === sound(undo) && played.e.info().layers.join() === 'ratchet', 'undo leaves the layers of what is still done', sound(played));
+  played.e.state(at(0)); played.wait(4);
+  check(!played.e.info().layers.length && !played.e.info().riders.X, 'restart goes back to the bare theme', sound(played));
+  played.e.state(at(2, { level: 'hard' })); played.wait(4);
+  check(played.e.info().layers.join() === 'bass,ratchet', 'a change of level follows the new state', sound(played));
+}
+
+// the melody of the right answers keeps the shape of the motif, whatever chord it lands on
+{
+  let notes = 0, bad = 0;
+  for (let seed = 1; seed <= 40; seed++) {
+    const f = fake(), log = [], r = H.rng(seed);
+    const e = createEngine(f.c, f.c.destination, { seed, log: (x) => log.push(x) });
+    e.scene('game'); e.start();
+    let t = 0, prev = null;
+    for (let streak = 1; streak <= 20; streak++) {
+      for (const end = t + 0.5 + r() * 6; t < end;) { t += 0.025; f.advance(t); e.tick(); }
+      if (streak === 1 || r() < 0.3) { e.cue('slot'); if (streak === 1) prev = { n: 0, midi: log.findLast((x) => x.name === 'slot' && x.midi).midi }; }
+      e.cue('actionOk', { id: 'placeCrank' });
+      const midi = log.findLast((x) => x.name === 'actionOk' && x.inst === 'celesta' && x.vel === 0.24).midi;
+      const n = streak % 8 || 7;
+      notes++;
+      if (Math.sign(midi - prev.midi) !== Math.sign(S.MOTIF[n] - S.MOTIF[prev.n]) && S.MOTIF[n] !== S.MOTIF[prev.n]) bad++;
+      prev = { n, midi };
+    }
+    e.dispose();
+  }
+  check(!bad, 'the motif goes up and down as written', `${notes} notes, ${bad} against the contour`);
+}
+
+const long = play(600, 11, true);
+const avg = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+check(avg(long.lastWindow) < avg(long.firstWindow) * 1.5 && long.maxNodes < 500, '10 minutes without node growth',
+  `minute 2: ${avg(long.firstWindow).toFixed(0)} nodes, minute 10: ${avg(long.lastWindow).toFixed(0)}, peak ${long.maxNodes}, ${long.maxVoices} voices`);
+
+await rm(dir, { recursive: true, force: true });
+console.log(failures ? `${failures} FAILED` : 'all checks passed');
+process.exit(failures ? 1 : 0);
