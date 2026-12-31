@@ -140,7 +140,8 @@ Los niveles coinciden con el curso: first y second están en A2, third en B1, mi
 Inspiración: el art déco submarino y retrofuturista de los años 40 y 50 de *BioShock 1 y 2*. Se toma la época y la
 atmósfera, **con diseño propio**: sin sus personajes, logotipos, nombres, carteles, tipografías ni sonidos.
 
-- **Lugar:** un pueblo ribereño art déco medio inundado, de noche, con niebla y neones.
+- **Guía completa:** `docs/arte-condicionales/GUIA.md` reúne lo aprobado y las referencias posteriores; manda sobre esta sección.
+- **Lugar:** un canal dentro de una galería art déco bajo el mar.
 - **Menú:** puerta de bronce con remaches que se abre girando una rueda; detrás, el agua.
 - **Interfaz:** marcos de latón con esquinas escalonadas, manómetros para las mareas y tubos de vidrio para las pistas.
   Las oraciones se arman en una máquina con placas de metal y dos ranuras: *condition* y *result*.
@@ -149,7 +150,7 @@ atmósfera, **con diseño propio**: sin sus personajes, logotipos, nombres, cart
 - **Bloom solo en lo que emite luz:** lámparas, neones, válvulas, chispas y el holograma.
 - **Personajes:** ver la sección 7.
 
-### Imagen propuesta (pendiente de aprobación)
+### Imagen aprobada
 
 En `docs/arte-condicionales/`: juego, menú, cruce, atasco, final y celular. La maqueta editable está en `maqueta/`
 (`index.html?view=play|jam|cross|menu|end`). Las escenas de fondo son conceptos generados con IA: marcan luz, color y
