@@ -14,10 +14,10 @@ Base: commit `a7c6670`. Carpeta: `src/features/conditionals/`. Orden: 1) río, 2
   En vertical la consola baja a 40dvh durante el viaje (`--tall`, `.k-sail`) para que la escena crezca: falta volver a mirarlo en 390x844.
 - [~] 3. Cámara interactiva escrita: scene/orbit.ts (MapView: ventana sobre la toma más amplia; no puede atravesar nada), ui/mapView.ts (gestos y teclas),
   ui/MapButtons.tsx, `hands` en view.ts y en los dos adaptadores, Stage.tsx, CSS. Compila. Prueba nueva `scripts/test-conditionals-view.mjs [river|lift] [desk|phone]`:
-  río PC 30/31, río teléfono 32/32, ascensor PC 31/31, ascensor teléfono 31/32 (botones sobre la leyenda y un fallo de la propia prueba; ambos corregidos, falta repetir).
-  Pendiente de entender: una vez «river phone» se quedó 170 s sin llegar al tablero (no se repitió en 11 arranques; si vuelve, la prueba imprime qué hay en pantalla).
-  La vista movida conserva su tamaño cuando la consola cambia de alto (`MapView.wide` + `seat`); prueba agregada, falta correrla.
-  Falta: captura vista.jpg (4 medidas) y dibujos por vista.
+  34 + 35 ok en el río (PC, teléfono) y 37 + 38 en el ascensor. Límites del ascensor: `HOUSE` en scene-lift/camera.ts (no se ve fuera del hotel).
+  La vista movida conserva su tamaño cuando la consola cambia de alto (`MapView.wide` + `seat`).
+  Dibujos medidos con la vista normal, cerca y lejos: media <= 93, baja <= 74 (río y ascensor).
+  Falta: vista.jpg del ascensor, partida dibujada Easy -> Medium -> Try another way en los dos mapas.
 
 ## Diseño decidido (río)
 - `physics/tuning.ts`: `cross` 1.2 -> ~5.8 s (balsa vacía: 1.2 como antes). `physics/river.ts` `raftRail`: posición = integral de una velocidad

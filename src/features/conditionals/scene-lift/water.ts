@@ -30,7 +30,7 @@ const merge = (list: Raw[]) => {
 /** The lobby but for the shaft, whose glass keeps it dry. */
 export function lobbyGrid(step: number) {
   const S = SLAB.side, x0 = SHAFT.x0 - 0.1, x1 = SHAFT.x1 + 0.1, z1 = DOOR.z + 0.03;
-  return merge([sheet(2, WALL, 7, -S, x0, 0, step), sheet(2, WALL, 7, x1, S, 0, step), sheet(2, z1, 7, x0, x1, 0, step), sheet(2, WALL, SHAFT.z0 - 0.1, x0, x1, 0, step), sheet(2, 7, 24, -S, S, 0, step * 3)]);
+  return merge([sheet(2, WALL, 7, -S, x0, 0, step), sheet(2, WALL, 7, x1, S, 0, step), sheet(2, z1, 7, x0, x1, 0, step), sheet(2, WALL, SHAFT.z0 - 0.1, x0, x1, 0, step), sheet(2, 7, 44, -S, S, 0, step * 3)]);
 }
 export function lobbyMaterial(u: Uniforms, w: LiftWater, fine: boolean, refract: boolean) {
   return new THREE.ShaderMaterial({
