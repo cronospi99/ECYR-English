@@ -86,6 +86,11 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
 ### 2d. Otros modos (aprobados)
 - Diseño y orden en **`docs/plan-modos.md`**. Van después del río jugable y del ascensor, uno por uno, empezando por Deduction.
 
+### 2e. Portada
+- [x] Portada aprobada por el usuario: `public/covers/consequence-engine.webp` y `-2x.webp`. Sirve de referencia de color y de
+      acabado para el menú (cobre rojizo, óxido verde, tubos esmeralda, letras de latón).
+- [ ] Ponerla en la sección de juegos, solo cuando el usuario autorice publicar el juego.
+
 ### 3. Personajes
 - [x] Módulo `people/` (`loadPeople`, `create`, `play`, `lampPosition`, `dispose`) y los tres grupos con variantes.
 - [ ] Revisar dentro del juego que el amarillo de Y no se vea ocre (`fill` en `people/looks.ts`).
