@@ -3,6 +3,8 @@
 Escrita el 25 de diciembre de 2026 y puesta al día el 26, al publicar Find Them!, Wear Them! y el estilo nocturno de
 Taxi Rush.
 
+**Juego de condicionales (en construcción, fuera de `main`):** ver `docs/RELEVO-CONDICIONALES.md`.
+
 ## Dónde está cada cosa
 
 - Todo está en `main`, que es producción (ecyr-english.vercel.app). Subir a `main` publica de forma automática (Vercel).
