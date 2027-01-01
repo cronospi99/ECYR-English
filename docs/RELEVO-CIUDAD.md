@@ -15,7 +15,7 @@ Todo se pinta en el vidrio, en el mismo shader: **0 llamadas de dibujo y 0 triá
 | Ascensores con luz en algunas torres y balizas lentas en las agujas | sí | sí |
 | Faro lejano cuyo haz gira | sí | sí |
 | Tranvía de tres vagones dentro de un tubo de vidrio | sí | sí |
-| Submarinos de cobre con faro | 1 carril | 3 carriles, a distinta profundidad |
+| Submarinos de cobre con faro | 1 carril | 3 carriles, a distinta profundidad y en los dos sentidos |
 | Burbujas que suben de dos respiraderos | no | sí |
 
 - También cambió: solo se dibujan ventanas enteras, y con borde suave. Las pequeñas salían como una «×» al suavizar bordes.
@@ -41,7 +41,20 @@ No se tocaron `vault/`, `scene-lift/`, `physics/`, `ui/`, `session.ts` ni `rules
 
 ## Comprobado
 
-PRUEBAS
+Con `tsc`, `npm run build` y Chromium sin tarjeta gráfica (en GitHub), en las tres calidades, computador y celular vertical y horizontal:
+
+| Prueba | Antes | Ahora |
+|---|---|---|
+| Escena del río | pasa; 67 / 70 / 72 llamadas y 104.052 / 214.371 / 214.373 triángulos (baja / media / alta) | pasa, con las mismas cifras |
+| Ascensor | 26 de 26 | 26 de 26 |
+| Compuerta | fallan 3 tiempos de la película | fallan los mismos 3 |
+
+- Los 3 tiempos de la compuerta fallan también en `10c95f9` sin la ciudad: ese equipo tarda 5 a 10 s en el primer cuadro. Presupuesto,
+  memoria, contexto perdido y consola pasan. Conviene repetirla en un equipo con tarjeta gráfica.
+- Costo del vidrio, medido por software: cada píxel cuesta 1,8 veces lo de antes en media y alta, y 1,2 en baja. El vidrio es cerca del 4 % de la
+  pantalla en el río. El shader tarda el doble en compilar, una sola vez, al cargar (0,24 a 0,48 s por software).
+- 6 s cuadro a cuadro: ningún píxel cambia de claro a oscuro más de 3 veces por segundo.
+- **Falta medir los FPS en un equipo real.** Nada de lo anterior los demuestra.
 
 ## Para unirlo
 
