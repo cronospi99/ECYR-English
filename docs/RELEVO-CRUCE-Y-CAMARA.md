@@ -7,8 +7,8 @@ dice qué falta para que Duet lo termine. Lee antes `CLAUDE.md` y `docs/RELEVO-C
 
 | Pedido de Esteban | Estado | Dónde |
 |---|---|---|
-| Al pasar de nivel la pantalla queda en la orilla y «nada sucede» | **Arreglado en código**; ver «1» | `ui/sceneAdapter.ts`, `ui/liftAdapter.ts` |
-| El cruce parece cámara rápida: verlo lento y suave | **En curso** | ver «2» |
+| Al pasar de nivel la pantalla queda en la orilla y «nada sucede» | **Terminado, probado y en producción**; ver «1» | `ui/sceneAdapter.ts`, `ui/liftAdapter.ts` |
+| El cruce parece cámara rápida: verlo lento y suave | **En curso**, avance guardado | ver «2» y `docs/RELEVO-CRUCE-AVANCE.md` |
 | Poder hacer zoom, alejar y mover la vista del mapa | **En curso o sin empezar** | ver «3» |
 
 Lo que esté a medias se guarda en la rama `claude/trusting-hawking-w76maz` con un commit que empieza por
