@@ -93,12 +93,14 @@ export default function Stage(props: Props) {
     // the piece itself can be touched too, not only its marker
     const nearest = (e: MouseEvent) => {
       const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      const spots = latest.current.spots, hit = scene.current?.pick(x, y).map((name) => spots.find((s) => PIECE[s.step] === name)).find(Boolean);
+      if (hit) return hit.step;
       let best: StepId | null = null, far = 60;
-      for (const s of latest.current.spots) { const at = scene.current?.project(PIECE[s.step]), d = at?.visible ? Math.hypot(at.x - x, at.y - y) : Infinity; if (d < far) { far = d; best = s.step; } }
+      for (const s of spots) { const at = scene.current?.project(PIECE[s.step]), d = at?.visible ? Math.hypot(at.x - x, at.y - y) : Infinity; if (d < far) { far = d; best = s.step; } }
       return best;
     };
     canvas.addEventListener('click', (e) => { const step = nearest(e); if (step) { feedback.emit('select'); latest.current.onPick(step); } });
-    canvas.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') canvas.style.cursor = nearest(e) ? 'pointer' : 'default'; });
+    canvas.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !e.buttons) canvas.style.cursor = nearest(e) ? 'pointer' : 'default'; });
     void import('../../../scene-lock').then(async (m) => {
       const c = m.createLockScene(canvas, { quality: latest.current.quality, reducedMotion: latest.current.still, onImpact: (hit) => latest.current.onImpact(hit) });
       if (!gone) { scene.current = c; c.resize(frameOf(el)); apply(); }
