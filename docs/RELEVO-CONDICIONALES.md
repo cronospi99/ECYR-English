@@ -1,6 +1,6 @@
 # Relevo para Duet: juego de condicionales (el río)
 
-**Estado al 1 de enero de 2027, 03:45 UTC.** El mapa del río ya se juega completo con la escena final. Se actualiza en cada avance; el último commit que toca este archivo dice qué
+**Estado al 1 de enero de 2027, 07:06 UTC.** El mapa del río ya se juega completo con la escena final. Se actualiza en cada avance; el último commit que toca este archivo dice qué
 tan reciente es. Si una sesión se corta por el límite de uso, lo que haya sin guardar se pierde, pero lo de aquí no.
 
 ## Empieza aquí
@@ -12,6 +12,22 @@ tan reciente es. Si una sesión se corta por el límite de uso, lo que haya sin 
    `docs/plan-juego-condicionales.md` (reglas y plan) y este archivo.
 4. `npm install`, `npm run dev` y abre `/games/conditionals` (ruta sin enlace en la app).
 5. Haz la lista «Qué falta» de arriba abajo. Responde siempre al usuario en español.
+
+## Quién hace qué
+
+Actualizado por Claude Code el 1 de enero de 2027, 07:06 UTC. **Las cuatro ramas de Duet (nombres, tutorial, Deduction y ciudad) ya
+están unidas aquí.** El reparto sirve tal como lo propuso Duet.
+
+| Quién | Qué | Archivos que toca |
+|---|---|---|
+| Claude Code | Menús, compuerta 3D, botón del tutorial, entrada de Deduction en la barra de modos | `Game.tsx`, `menus.css`, `conditionals.css`, `modes.ts`, `feedback.ts`, `vault/`, `ui/` (`Menu`, `Overlays`, `Victory`, `Stage`, `Door`, `Fade`, `Deco`, `Art`, `bits`, `flow`, `progress`, `useScore`) |
+| Claude Code | The Pressure Lift: escena, personas y física | `scene-lift/`, `physics/lift/`, `ui/liftAdapter.ts`, `ui/liftPeople.ts` |
+| Claude Code | Partida para los dos mapas y registro de mapas; que suba a la balsa la persona que se toca | `session.ts`, `rules.ts`, `maps/index.ts`, `ui/text.tsx`, `ui/scenePeople.ts`, `ui/Crossing.tsx`, `ui/Who.tsx` |
+| Duet | Lo que ya hizo: `modes/deduction/` (pantalla y escena), `tutorial/`, `scene/sea.ts`, `crew.ts`. Claude Code no los edita; si hace falta un cambio, lo anota aquí | |
+| Libre | Sequence, Balance y Testimony: nadie los ha empezado. Quien tome uno lo anota aquí antes | `modes/<modo>/` |
+
+- Lógica y oraciones de `modes/deduction/`: sin cambios después de `10c95f9`.
+- `audio/synth.ts`: corregido el error al cerrar el juego a mitad de una nota.
 
 ## Qué pidió el usuario
 
@@ -25,8 +41,9 @@ tan reciente es. Si una sesión se corta por el límite de uso, lo que haya sin 
 - Estados que deben funcionar: inicio, pausa, reinicio, victoria, cambio de nivel y varios tamaños de pantalla.
 - Personajes hechos con la skill `game-creator` y los cuerpos Rocketbox.
 - Música: eligió la **versión B, «Máquina en marcha»**. La primera le pareció aburrida y demasiado calmada.
-- **X, Y y Z son provisionales:** tendrán nombres propios, que el usuario dará más adelante. Primero se pule el juego; no
-  inventes nombres. Lo visible debe salir de una sola tabla; los ids internos X/Y/Z no cambian.
+- **Nombres de los personajes** (pedidos por el usuario): X, Catherine y Jessica; Y, Patrick y Simon; Z, Thomas y Henry (estos dos,
+  propuesta de Duet). Salen solo de `crew.ts`; los ids internos X/Y/Z no cambian.
+- Un tutorial detallado pero corto, y más vida en la ciudad de fondo: hechos por Duet. El agua del río le gustó: no se toca.
 - El nombre del juego es **Consequence Engine**. Está en una sola constante, `GAME_TITLE` en `ui/Menu.tsx`.
 
 ## Qué está hecho
@@ -92,8 +109,8 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
 - Diseño y orden en **`docs/plan-modos.md`**. Van después del río jugable y del ascensor, uno por uno, empezando por Deduction.
 - [x] Lógica de Deduction: `modes/worlds.ts` y `modes/deduction/` (6 casos); prueba `npm run test:conditionals-deduction`.
 - [x] Deduction: oraciones (`modes/deduction/sentences.ts`) escritas, auditadas y corregidas.
-- [ ] Deduction: interfaz y escena. La escena debe mostrar un cojín seco en el banco (`can`), un círculo seco en suelo mojado y musgo
-  en las tablas del puente (`oar`).
+- [x] Deduction: interfaz y escena, hechas por Duet (`docs/RELEVO-DEDUCTION.md`).
+- [ ] Deduction: abrirlo desde la barra de modos.
 
 ### 2e. Portada
 - [x] Portada aprobada por el usuario: `public/covers/consequence-engine.webp` y `-2x.webp`. Sirve de referencia de color y de
@@ -122,7 +139,7 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
       No afirmes FPS que no se hayan medido en un equipo real.
 
 ### 5. Solo con permiso del usuario
-- [ ] Nombres propios de los personajes, y volver a auditar las oraciones donde aparezcan.
+- [x] Nombres propios de los personajes (`docs/RELEVO-NOMBRES.md`).
 - [ ] Enlazarlo en la sección de juegos, portada y nombre, entrada en `CAMBIOS.txt` y subir a `main` (publica solo).
 
 ## Comprobaciones
