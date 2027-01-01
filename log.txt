@@ -1,0 +1,6 @@
+h-strain 0 {"tier":"medium","scale":1,"size":[1366,768],"calls":54,"triangles":7872,"geometries":0,"textures":1,"programs":0} 7s
+h-smoke 0 {"tier":"medium","scale":1,"size":[1366,768],"calls":54,"triangles":7872,"geometries":0,"textures":1,"programs":0} 7s
+h-smoke 1 null 9s
+h-cold 0 {"tier":"medium","scale":1,"size":[1366,768],"calls":54,"triangles":7872,"geometries":0,"textures":1,"programs":0} 6s
+h-cold 1 null 7s
+h-late 0 {"tier":"medium","scale":1,"size":[1366,768],"calls":54,"triangles":7872,"geometries":0,"textures":1,"programs":0} 5s
