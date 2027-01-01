@@ -1,0 +1,4 @@
+     operators, 1080p: 132 / 132 px
+     operators, phone: 73 / 73 px
+     operators, phone on its side: 49 / 49 px
+ok   life: 13/13
