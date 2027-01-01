@@ -24,7 +24,7 @@ for (let i = 0; i < 400; i++) {
   ok(Math.abs(-n.x / n.y - sx) < 1e-3 && Math.abs(-n.z / n.y - sz) < 1e-3, `normal at ${x},${z}`);
 }
 
-const server = await createServer({ configFile: false, root: ROOT, logLevel: 'error', cacheDir: path.join(os.tmpdir(), 'river-scene-vite'), server: { port: 0, hmr: false }, optimizeDeps: { entries: ['scripts/conditionals-scene-lab.html'], include: ['three'] } });
+const server = await createServer({ configFile: false, root: ROOT, logLevel: 'error', cacheDir: path.join(os.tmpdir(), 'river-scene-vite'), server: { port: 0, hmr: false }, resolve: { alias: { '@': path.join(ROOT, 'src') } }, optimizeDeps: { entries: ['scripts/conditionals-scene-lab.html'], include: ['three'] } });
 await server.listen();
 const base = server.resolvedUrls.local[0];
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
