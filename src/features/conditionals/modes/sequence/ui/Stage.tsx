@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { t } from '@/lib/gameLang';
 import { feedback } from '../../../feedback';
 import type { Level } from '../../../ui/settings';
-import type { LockScene } from '../../../scene-lock';
+import type { LockImpact, LockScene } from '../../../scene-lock';
 import type { Plant, StepId } from '../machine';
 import type { Moment } from '../reel';
 import { callouts } from './callouts';
@@ -28,6 +28,9 @@ interface Props {
   still: boolean;
   /** Part of the stage that stays in sight: a panel takes the rest. */
   room: 'all' | 'ending';
+  onKind: (kind: Kind) => void;
+  /** Blows and splashes of the scene, for the ear. */
+  onImpact: (hit: LockImpact) => void;
 }
 const PATIENCE = 60_000;
 
@@ -63,6 +66,8 @@ export default function Stage(props: Props) {
     c.setFocus(p.close && p.lit ? PIECE[p.lit] : 'all');
   };
   useEffect(() => { latest.current = props; apply(); });
+  const { onKind } = props;
+  useEffect(() => { onKind(kind); }, [kind, onKind]);
   useEffect(() => { scene.current?.setQuality(props.quality); }, [props.quality]);
   useEffect(() => { if (scene.current && host.current) scene.current.resize(frameOf(host.current)); }, [props.room]);
 
@@ -82,7 +87,7 @@ export default function Stage(props: Props) {
     const observer = new ResizeObserver(() => { if (el.clientWidth && el.clientHeight) scene.current?.resize(frameOf(el)); });
     const stop = feedback.on(({ name }) => {
       const c = scene.current;
-      if (name === 'actionOk') c?.react('success'); else if (name === 'jam' || name === 'conflict') c?.react('error'); else if (name === 'win') c?.react('win');
+      if (name === 'actionOk') c?.react('success'); else if (name === 'jam' || name === 'conflict') c?.react('error');
     });
     canvas.addEventListener('webglcontextlost', () => fail('the context was lost'));
     // the piece itself can be touched too, not only its marker
@@ -95,7 +100,7 @@ export default function Stage(props: Props) {
     canvas.addEventListener('click', (e) => { const step = nearest(e); if (step) { feedback.emit('select'); latest.current.onPick(step); } });
     canvas.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') canvas.style.cursor = nearest(e) ? 'pointer' : 'default'; });
     void import('../../../scene-lock').then(async (m) => {
-      const c = m.createLockScene(canvas, { quality: latest.current.quality, reducedMotion: latest.current.still });
+      const c = m.createLockScene(canvas, { quality: latest.current.quality, reducedMotion: latest.current.still, onImpact: (hit) => latest.current.onImpact(hit) });
       if (!gone) { scene.current = c; c.resize(frameOf(el)); apply(); }
       await c.loading;
       if (gone) { c.dispose(); return; }

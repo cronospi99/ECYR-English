@@ -27,7 +27,7 @@ write('index.html', `<!DOCTYPE html>
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>Consequence Engine</title>
-<meta name="claude:search" content="Consequence Engine: a playable logic game for practising English. Choose if-clauses and results to get everyone across a broken bridge (zero to mixed conditionals), or solve deduction cases with must, might and can't. Optional Spanish help and an animated tutorial.">
+<meta name="claude:search" content="Consequence Engine: a playable logic game for practising English. Choose if-clauses and results to get everyone across a broken bridge (zero to mixed conditionals), solve deduction cases with must, might and can't, or run a tidal lock by saying what happens before, after or until something else. Optional Spanish help and an animated tutorial.">
 <style>html,body{margin:0;background:#0f130e}</style>
 </head>
 <body>

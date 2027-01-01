@@ -25,7 +25,7 @@ import { cuesFor, scoreState, soundOf, voicesAt } from './ui/cues';
 import Ending from './ui/Ending';
 import { CaseFile, Confirm, Notebook, Pause } from './ui/Panels';
 import { discover, nextCase, saveStars, starsOf } from './ui/progress';
-import Stage, { type Spot } from './ui/Stage';
+import Stage, { type Kind, type Spot } from './ui/Stage';
 import { usePlayer } from './ui/usePlayer';
 import '../../conditionals.css';
 import '../../menus.css';
@@ -38,7 +38,7 @@ const watchMotion = (f: () => void) => { const m = matchMedia(reduced); m.addEve
 const small = '(max-width: 700px), (orientation: landscape) and (max-height: 500px)';
 const watchSmall = (f: () => void) => { const m = matchMedia(small); m.addEventListener('change', f); return () => m.removeEventListener('change', f); };
 /** How long the load is watched on its way before the score. */
-const CHEER = 4200;
+const CHEER = { '3d': 6800, drawing: 4200 };
 const NO_CUES: readonly Cue[] = [];
 /** `?case=crates` opens that case: for whoever reviews the game. */
 const asked = () => { const id = new URLSearchParams(location.search).get('case'); return CASES.some((c) => c.id === id) ? id : null; };
@@ -54,6 +54,7 @@ export default function SequenceGame({ onExit }: { onExit: () => void }) {
   const [over, setOver] = useState<Over[]>(() => (asked() ? ['file'] : []));
   const [hint, setHint] = useState<S.Hint | null>(null);
   const [cheered, setCheered] = useState(false);
+  const [kind, setKind] = useState<Kind>('3d');
   const [pointed, setPointed] = useState<StepId | null>(null);
   const [fine, setFine] = useState(0);
   const top = over[over.length - 1] ?? null, paused = over.some((o) => o !== 'file');
@@ -94,14 +95,14 @@ export default function SequenceGame({ onExit }: { onExit: () => void }) {
   }, [won]);
 
   const voices = useMemo(() => (reel && !play.rewinding && !(play.done && !end) ? voicesAt(cues, cues[play.passed - 1]?.at ?? -1) : null), [reel, cues, play.passed, play.done, play.rewinding, end]);
-  const { lamps } = useScore(!s ? 'levels' : won ? 'victory' : 'game', s && scoreState(s, voices, won), paused, 'lock');
+  const { lamps, impact } = useScore(!s ? 'levels' : won ? 'victory' : 'game', s && scoreState(s, voices, won), paused, 'lock');
 
   useEffect(() => {
     if (!won || cheered) return;
     const done = () => setCheered(true);
-    const late = setTimeout(done, still ? 200 : CHEER), arm = setTimeout(() => { addEventListener('pointerdown', done); addEventListener('keydown', done); }, 500);
+    const late = setTimeout(done, still ? 200 : CHEER[kind]), arm = setTimeout(() => { addEventListener('pointerdown', done); addEventListener('keydown', done); }, 500);
     return () => { clearTimeout(late); clearTimeout(arm); removeEventListener('pointerdown', done); removeEventListener('keydown', done); };
-  }, [won, cheered, still]);
+  }, [won, cheered, still, kind]);
 
   // working out a hard case takes a moment: do it while its file is read
   const id = s?.caseId;
@@ -140,7 +141,7 @@ export default function SequenceGame({ onExit }: { onExit: () => void }) {
       <Defs />
       <main className={`cnd-screen cnd-play${won || !s ? ' won' : ''}`} inert={depth > 0 || won || !s} aria-hidden={!s || undefined}>
         <div className="cnd-world">
-          <Stage plant={plant} moment={moment} spots={spots} onPick={(step) => s && act(S.touch(s, step))} lit={lit} close={phone && p?.k === 'say'} quality={quality} paused={paused} still={still} room={won && cheered ? 'ending' : 'all'} />
+          <Stage plant={plant} moment={moment} spots={spots} onPick={(step) => s && act(S.touch(s, step))} lit={lit} close={phone && p?.k === 'say'} quality={quality} paused={paused} still={still} room={won && cheered ? 'ending' : 'all'} onKind={setKind} onImpact={impact} />
         </div>
         {s && !won && (
           <>

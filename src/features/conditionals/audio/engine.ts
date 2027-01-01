@@ -9,7 +9,7 @@ import { CHORDS, DEFAULT_STYLE, MOTIF, SLOT, STYLES, type Chord, type ChordId, t
 import { createRig, type Bus, type Inst } from './synth';
 
 /** The river's five and the lift's own: metal, cable, sliding door, spark, brake, bucket of water, arrival bell. */
-export type Impact = { tipo: 'splash' | 'wood' | 'rope' | 'net' | 'dock' | 'metal' | 'cable' | 'door' | 'spark' | 'brake' | 'bucket' | 'bell'; fuerza: number };
+export type Impact = { tipo: 'splash' | 'wood' | 'rope' | 'net' | 'dock' | 'metal' | 'cable' | 'door' | 'spark' | 'brake' | 'bucket' | 'bell' | 'steam'; fuerza: number };
 export interface LogEntry {
   kind: 'note' | 'attack' | 'cue' | 'layer';
   t: number;
@@ -714,6 +714,7 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
     else if (tipo === 'spark') { for (let i = 0; i < 5; i++) rig.hit(now + i * 0.028 + rig.rand() * 0.015, 'highpass', 2600 + rig.rand() * 1500, 0.8, 0.24 * v, 0.022); if (runaway) screech(now, f); }
     else if (tipo === 'brake') { screech(now, f); if (f > 0.5) drag(); }
     else if (tipo === 'bucket') bucket(now, v);
+    else if (tipo === 'steam') { rig.hit(now, 'highpass', 2300 * r, 0.7, 0.3 * v, 0.55, 'sfx', 0, 0.05); rig.hit(now, 'bandpass', 420 * r, 1.2, 0.35 * v, 0.3, 'sfx', 700, 0.03); }
     else { rig.thud(now, 120 * r, 55, 0.4 * v, 0.2); rig.hit(now, 'lowpass', 600, 0.8, 0.4 * v, 0.14); }
   }
 

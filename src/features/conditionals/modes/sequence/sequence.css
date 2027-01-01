@@ -104,6 +104,9 @@
   .seq-strip { padding-inline: 20px; }
   .seq-cases .ded-case { aspect-ratio: 1.35; }
 }
+/* the machine at work is the show: on a phone it takes more of the screen */
+@media (orientation: portrait) and (min-width: 701px) { .cnd .cnd-console.seq-console { --desk: 52dvh; } .cnd .cnd-console.seq-console:is(.p-run, .p-end) { --desk: 40dvh; } }
+@media (orientation: portrait) and (max-width: 700px) { .cnd .cnd-console.seq-console:is(.p-run, .p-end) { --desk: max(44dvh, 336px); } }
 @media (orientation: landscape) and (max-height: 500px) {
   .seq-desk { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 6px; display: grid; }
   .seq-desk > .cnd-scroll { grid-row: 1; }
@@ -118,3 +121,4 @@
 .cnd.still .seq-strip li { animation: none; }
 .cnd.still .seq-arm { transition: none; }
 .cnd.paused .seq-deck * { animation-play-state: paused; }
+.seq-cases header p { text-wrap: balance; }

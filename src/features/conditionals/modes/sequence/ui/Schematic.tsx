@@ -21,7 +21,7 @@ export default function Schematic({ plant, lit, ref }: { plant: Plant; lit: stri
     draw(m) {
       const el = svg.current;
       if (!el) return;
-      const p = poseOf(m, plant), now = performance.now() / 1000, w = was.current, dt = Math.min(0.1, now - w.last);
+      const p = poseOf(m), now = performance.now() / 1000, w = was.current, dt = Math.min(0.1, now - w.last);
       w.last = now;
       const gone = m.lock.load !== 'chamber' && !m.fault ? 1 : 0;
       w.out = gone ? Math.min(1, w.out + dt / 1.6) : 0;

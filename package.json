@@ -56,6 +56,7 @@
     "test:conditionals-lift-flow": "node scripts/test-conditionals-lift-flow.mjs",
     "test:conditionals-deduction": "node scripts/test-conditionals-deduction.mjs",
     "test:conditionals-sequence": "node scripts/test-conditionals-sequence.mjs",
+    "test:conditionals-sequence-ui": "node scripts/test-conditionals-sequence-ui.mjs",
     "test:impostor": "node scripts/test-impostor.mjs",
     "impostor:units": "node scripts/build-impostor-units.mjs"
   },
