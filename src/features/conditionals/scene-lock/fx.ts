@@ -53,7 +53,7 @@ export function createLockFx(u: Uniforms, amount: number) {
   const uFrom = vec4s(STREAMS), uTo = vec4s(STREAMS), p: number[] = [], uv: number[] = [], idx: number[] = [], rows = 10;
   for (let i = 0; i < STREAMS; i++) for (const side of [0, 1]) for (let j = 0; j <= rows; j++) { const o = p.length / 3; for (const e of [-1, 1]) { p.push(e, j / rows, side); uv.push(i, 0); } if (j < rows) idx.push(o, o + 1, o + 2, o + 1, o + 3, o + 2); }
   const fall = new THREE.BufferGeometry(); fall.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); fall.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); fall.setIndex(idx);
-  add(new THREE.Mesh(fall, new THREE.ShaderMaterial({
+  const falls = add(new THREE.Mesh(fall, new THREE.ShaderMaterial({
     ...blend, side: THREE.DoubleSide, uniforms: { uTime: u.uTime, uFoamTex: u.uFoamTex, uFrom, uTo },
     vertexShader: `uniform vec4 uFrom[${STREAMS}],uTo[${STREAMS}]; varying vec2 q; varying float s,k,t; void main(){ int i=int(uv.x+.5); vec4 a=uFrom[i], b=uTo[i]; t=position.y; float h=a.y-b.y; s=b.w; k=position.x; float w=a.w*(.5+.5*sqrt(b.w))*(.7+.6*t);
       vec3 P=vec3(mix(a.x,b.x,t),a.y-h*(length(a.xz-b.xz)>.05?t*t:t),mix(a.z,b.z,t)); if(position.z<.5) P.y+=position.x*w; else P.x+=position.x*w; if(length(a.xz-b.xz)<.4) { P=vec3(mix(a.x,b.x,t),a.y-h*t,mix(a.z,b.z,t)); if(position.z<.5) P.x+=position.x*w; else P.z+=position.x*w; } q=vec2(position.x*w*1.1+uv.x*.3+position.z*.5,sqrt(t)*max(length(a.xyz-b.xyz),.2)); gl_Position=s<.01?vec4(2.,2.,2.,1.):projectionMatrix*viewMatrix*vec4(P,1.); }`,
@@ -68,7 +68,7 @@ export function createLockFx(u: Uniforms, amount: number) {
 
   // bubbles: from uAt (w = spread) up to uUp.x; uUp.y = how many, uUp.z = size
   const uAt = vec4s(BUBBLERS.length), uUp = vec4s(BUBBLERS.length);
-  add(new THREE.Points(cloud(Math.round(300 * amount), 17), new THREE.ShaderMaterial({
+  const foam = add(new THREE.Points(cloud(Math.round(300 * amount), 17), new THREE.ShaderMaterial({
     ...blend, uniforms: { uTime: u.uTime, uPx, uAt, uUp },
     vertexShader: `attribute vec4 s; uniform float uTime,uPx; uniform vec4 uAt[${BUBBLERS.length}],uUp[${BUBBLERS.length}]; varying float a; void main(){ int i=int(s.w*${(BUBBLERS.length - 0.01).toFixed(2)}); vec4 e=uAt[i], k=uUp[i]; float own=fract(s.w*${(BUBBLERS.length - 0.01).toFixed(2)}), rise=max(k.x-e.y,.05), v=.9+.8*s.y, c=s.x+uTime*v/rise, t=fract(c), n=floor(c), r=fract(s.z+n*.618)*6.283, w=sqrt(fract(own*7.+n*.382));
       vec3 p=e.xyz+vec3(cos(r)*w,0.,sin(r)*w)*e.w*(.45+.75*t); p.y+=t*rise; p.x+=sin(uTime*3.+s.z*40.)*.06; a=step(own,k.y)*smoothstep(0.,.06,t)*smoothstep(1.,.95,t); vec4 m=viewMatrix*vec4(p,1.); gl_Position=projectionMatrix*m; gl_PointSize=a<.02?0.:clamp((.05+.13*s.y*s.z)*k.z*(.7+.5*t)*uPx/-m.z,1.5,26.); }`,
@@ -87,18 +87,18 @@ export function createLockFx(u: Uniforms, amount: number) {
     fragmentShader: `varying vec4 vC; void main(){ ${DOT} gl_FragColor=vec4(vC.rgb,vC.a*(1.-d)*(1.3-.6*d)); }`,
   })), 10);
   burst.visible = false; uB.value.forEach((v) => { v.w = 9; });
-  let slot = 0;
+  let slot = 0, quiet = false;
   return {
     group, uPx,
     /** Ambient particles off (less motion); streams, smoke and what tells something stay. */
-    calm(on: boolean) { dust.visible = drops.visible = !on; },
+    calm(on: boolean) { quiet = on; dust.visible = !on; },
     stream(i: number, x: number, y: number, z: number, width: number, tx: number, ty: number, tz: number, power: number) { uFrom.value[i].set(x, y, z, width); uTo.value[i].set(tx, ty, tz, Math.abs(y - ty) < 0.05 ? 0 : power); },
     hush(i: number) { uTo.value[i].w = 0; },
     bubbles(who: Bubbler, x: number, y: number, z: number, spread: number, top: number, rate: number, size = 1) { const i = BUBBLERS.indexOf(who); uAt.value[i].set(x, y, z, spread); uUp.value[i].set(top, top - y < 0.15 ? 0 : rate, size, 0); },
     smoke(who: Chimney, x: number, y: number, z: number, size: number, color: readonly [number, number, number], rate: number) { const i = CHIMNEYS.indexOf(who); uVent.value[i].set(x, y, z, size); uHue.value[i].set(color[0], color[1], color[2], rate); },
     still() { uUp.value.forEach((v) => { v.y = 0; }); uHue.value.forEach((v) => { v.w = 0; }); uTo.value.forEach((v) => { v.w = 0; }); },
     fire(kind: BurstKind, x: number, y: number, z: number, size = 1) { uB.value[slot].set(x, y, z, 0); uK.value[slot].set(kind === 'splash' ? 0 : kind === 'spark' ? 1 : 2, size); slot = (slot + 1) % BURSTS; burst.visible = true; },
-    step(dt: number) { let on = false; for (const v of uB.value) { v.w += dt; on ||= v.w < 1.6; } burst.visible = on; steam.visible = uHue.value.some((v) => v.w > 0.01); },
+    step(dt: number) { let on = false; for (const v of uB.value) { v.w += dt; on ||= v.w < 1.6; } burst.visible = on; steam.visible = uHue.value.some((v) => v.w > 0.01); falls.visible = uTo.value.some((v) => v.w > 0.01); drops.visible = falls.visible && !quiet; foam.visible = uUp.value.some((v) => v.y > 0.01); },
     dispose() { group.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose(); (m.material as THREE.Material | undefined)?.dispose(); }); group.removeFromParent(); },
   };
 }

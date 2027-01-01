@@ -161,7 +161,7 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
     head.visible = fine;
     cast.fx.dispose(); cast.fx = createLockFx(u, fine ? 1 : 0.5); cast.fx.calm(calm); scene.add(cast.fx.group);
     for (const o of [...tiny, ...weights.flat()]) o.traverse((m) => { if ((m as THREE.Mesh).isMesh && !m.userData.skin && m.name !== 'glow') m.castShadow = false; });
-    for (const o of leaves) o.traverse((m) => { if ((m as THREE.Mesh).isMesh && !m.userData.skin) m.castShadow = fine; });
+    for (const o of [...leaves, ...boats]) o.traverse((m) => { if ((m as THREE.Mesh).isMesh && !m.userData.skin) m.castShadow = fine; });
     operators?.lod(fine ? 0 : 1); divers?.lod(1); divers?.shadows(fine);
     key.shadow.mapSize.setScalar(T.shadow); key.shadow.normalBias = 110 / T.shadow;
     key.shadow.map?.dispose(); key.shadow.map = null;
