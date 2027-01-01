@@ -11,6 +11,8 @@ export interface WaterUniforms {
   uGrab: { value: THREE.Texture | null }; uScreen: { value: THREE.Vector2 };
   /** raft: x, z, cos, sin. */
   uRaft: { value: THREE.Vector4 };
+  /** Speed of the raft across the river, -1..1. */
+  uWake: { value: number };
   /** things floating: x, z, radius, strength. */
   uFloat: { value: THREE.Vector4[] };
   /** foam at the bridge, foam at the net, gate opening 0..1, open water beyond (1 = lake). */
@@ -21,7 +23,7 @@ export interface WaterUniforms {
   uDrip: { value: THREE.Vector3[] };
 }
 export const createWaterUniforms = (): WaterUniforms => ({
-  uGrab: { value: null }, uScreen: { value: new THREE.Vector2(1, 1) }, uRaft: { value: new THREE.Vector4(-3.9, 0, 1, 0) },
+  uGrab: { value: null }, uScreen: { value: new THREE.Vector2(1, 1) }, uRaft: { value: new THREE.Vector4(-3.9, 0, 1, 0) }, uWake: { value: 0 },
   uFloat: { value: Array.from({ length: MAX_FLOATERS }, () => new THREE.Vector4(0, 0, 0, 0)) },
   uFoamAt: { value: new THREE.Vector4(1, 1, 1, 0) }, uRing: { value: new THREE.Vector4(0, 0, 99, 0) },
   uDrip: { value: LEAKS.map((l) => new THREE.Vector3(l[0] + l[3], l[2], Math.min(1, l[4] * 5))) },
@@ -43,7 +45,7 @@ void main(){
 }`;
 const FRAG = /* glsl */ `
 uniform float uTime,uFlow,uLevel,uRun; uniform vec3 uMoon,uMoonCol; uniform sampler2D uWaterTex,uFoamTex,uGrab; uniform vec2 uScreen;
-uniform vec3 uDrip[4]; uniform vec4 uRaft,uFloat[${MAX_FLOATERS}],uFoamAt,uRing;
+uniform vec3 uDrip[4]; uniform float uWake; uniform vec4 uRaft,uFloat[${MAX_FLOATERS}],uFoamAt,uRing;
 varying vec3 vP,vS; varying float vDepth; varying vec2 vUvw;
 ${LAMP_GLSL}
 #ifdef FINE
@@ -132,6 +134,8 @@ void main(){
     float ne=down-(${RIVER.netZ.toFixed(1)})+.35*cos(vP.x*.52); amt+=uFoamAt.y*(.10+.95*fl)*(smoothstep(-2.1,-.1,ne)*exp(-max(ne,0.)*.55))*(.45+.8*big);
     vec2 rp=q-uRaft.xy; rp=vec2(rp.x*uRaft.z-rp.y*uRaft.w,rp.x*uRaft.w+rp.y*uRaft.z); float rd=box(rp,vec2(1.5,1.7));
     amt+=smoothstep(.55+.35*fl,0.,rd)*(.30+.45*fl)+fl*.35*smoothstep(1.5,.6,abs(rp.x))*smoothstep(1.6,1.8,rp.y)*exp(-(rp.y-1.7)*.7);
+    float wk=abs(uWake); if(wk>.02){ float aft=-rp.x*sign(uWake)-1.45, side=abs(rp.y); // foam left behind, wider and thinner with the distance, and a little pushed at the front
+      amt+=wk*(smoothstep(0.,.3,aft)*exp(-max(aft,0.)*.45)*smoothstep(2.1+.22*aft,.9,side)*(.35+.4*big)+smoothstep(.45,.05,-aft-2.95)*step(2.8,-aft)*smoothstep(1.9,1.4,side)*.35); }
     for(int i=0;i<${MAX_FLOATERS};i++){ vec4 o=uFloat[i]; if(o.w<=0.) continue; vec2 d=q-o.xy; amt+=o.w*smoothstep(o.z+.55,o.z*.6,length(d*vec2(1.,d.y>0.?.6:1.)))*(.35+.4*fl); }
     for(int i=0;i<4;i++){ vec2 d=q-uDrip[i].xy; d.y-=.25*fl; amt+=uDrip[i].z*1.15*smoothstep(.62,.08,length(d*vec2(1.,.8))); }
     amt+=near*(.35+.35*fl)+ring*1.3;

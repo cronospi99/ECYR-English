@@ -51,10 +51,10 @@ export const TUNING = {
   impacts: { perSecond: 12, gap: 0.05 },
 } as const;
 
-/** Natural length of each event in seconds. Only the two film moments go over 1.2. */
+/** Natural length of each event in seconds. Only the two film moments and the crossing, which is there to be watched, go over 1.2. */
 export const DURATION = {
   bridgeFalls: 2.5, raftSwept: 2.5,
-  untieRope: 1.2, planksDrift: 1.2, launchRaft: 0.6, cross: 1.2, tieRope: 1.1, untieGuide: 1.2, collectPlanks: 1.2,
+  untieRope: 1.2, planksDrift: 1.2, launchRaft: 0.6, cross: 6.4, tieRope: 1.1, untieGuide: 1.2, collectPlanks: 1.2,
   recoverRope: 1.0, fetchRaft: 1.2, reinforce: 1.1, untieRaft: 1.0,
 } as const;
 export type EventName = keyof typeof DURATION;

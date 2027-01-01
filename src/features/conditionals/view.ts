@@ -84,6 +84,8 @@ export interface SceneController {
   /* Only the final scene has these. */
   /** Something is still moving (crossing, people walking). */
   busy?(): boolean;
+  /** People are crossing (or riding): from the press of the button until they can get off. */
+  voyage?(): boolean;
   /** Ends every movement at once. */
   finish?(): void;
   /** Everybody made it: lamps, cheers, the far bank. */

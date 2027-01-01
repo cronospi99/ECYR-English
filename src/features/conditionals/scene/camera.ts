@@ -10,6 +10,8 @@ export interface Frame {
   width: number; height: number;
   /** Part of it that the interface leaves free. By default the preset decides. */
   safe?: { x: number; y: number; width: number; height: number };
+  /** The picture stays where it was and travels to its new place, instead of jumping there. */
+  ease?: boolean;
 }
 export type Shape = 'wide' | 'short' | 'tall';
 type V = readonly [number, number, number];
@@ -42,6 +44,8 @@ export function focusPoints(name: string, at: (name: string) => THREE.Vector3 | 
   if (name === 'gate') return { points: [[-8.6, 0, RIVER.gateZ], [6.4, 0, RIVER.gateZ], [0, 6.4, RIVER.gateZ], [0, 0, RIVER.gateZ + 3]], pitch: 12, yaw: -5 };
   const c = at(name);
   if (!c) return null;
+  // the crossing: from one bank to the other with the raft, turning a little as if somebody followed it with the eyes
+  if (name === 'sail') return { points: [[c.x - 4.1, -0.5, 1.9], [c.x + 4.1, -0.5, 1.9], [c.x - 4.1, 2.7, -1], [c.x + 4.1, 2.7, -1]], pitch: 21, yaw: (-17 * c.x) / 3.9, fov: 17 };
   if (name === 'raft') return { points: around(c, 3.5, 2.4, 1), pitch: 22, yaw: c.x < 0 ? -9 : 9 }; // people stand on it
   if (name === 'crank') return { points: around(c, 2.8, 1.9, 2.2), pitch: 16, yaw: -8 };
   return { points: around(c, name === 'rope' ? 3.6 : 3.2, 1.6, 1.6), pitch: 24, yaw: c.x < 0 ? 8 : -8 };

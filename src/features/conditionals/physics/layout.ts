@@ -67,7 +67,7 @@ export const LANDING = {
   /** Which side each one keeps to: going down to the raft and coming up from it. */
   lanes: [0.05, 0.65],
   /** Hinge at `edge`; `rest` = how high its end stays over the deck, on its rollers. Angles and seconds to lift it. */
-  ramp: { z: 0.35, length: 0.95, width: 1.12, rest: 0.06, up: 1.42, seconds: 0.35 },
+  ramp: { z: 0.35, length: 0.95, width: 1.12, rest: 0.06, up: 1.42, seconds: 0.55 },
 } as const;
 /** Height of each step of the flight: 0 = the first one under the quay, `treads` = the landing. */
 export const treadY = (k: number) => LANDING.quay - ((LANDING.quay - LANDING.y) * (k + 1)) / (LANDING.treads + 1);

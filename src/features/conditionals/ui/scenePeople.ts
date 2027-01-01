@@ -6,7 +6,6 @@
 import * as THREE from 'three';
 import { loadPeople, type ClipName, type Person } from '../people';
 import { finish, still, stroll, Walk, type Footfall, type Place } from '../people/walk';
-import { SEATS } from '../physics';
 import { LANDING, treadY } from '../physics/layout';
 import { KINDS, type Counts, type Kind } from '../rules';
 import type { RiverScene } from '../scene';
@@ -28,12 +27,18 @@ interface One {
   /** Where the state wants them, and where they stand or come from. */
   where: Where | null; home: Where | null;
   seat: XZ; /** The place they still have while they wait to move to another. */ standing: XZ | null; wait: number; way: Fall[] | null; small?: boolean; plain?: boolean; lean: number; face: number;
+  /** Rowing, or ready to. */ rows?: boolean; oar?: { bone: THREE.Object3D; p: THREE.Vector3; q: THREE.Quaternion; lent: boolean };
 }
 
-/** Quickest pace, and the one of somebody the raft is waiting for. */
-const HURRY = 2.15, RUSH = 3; // walking at life speed would keep the class waiting
+/** Their pace (1.4 m/s, how anybody walks), and the one of somebody the raft is waiting for: hardly quicker, nobody trots. */
+const HURRY = 1.2, RUSH = 1.25;
 /** Seconds between two people on the steps. */
-const GAP = 0.66;
+const GAP = 1.15;
+/** Where they travel, looking ahead: [forward, to the right]. Who rows stands by the right-hand side, where the oar
+ *  reaches the water (further out when the planks are on); who does not, on the other one. */
+const ROWERS: readonly (readonly number[])[] = [[], [-0.25], [-0.85, 0.35], [-1.05, -0.3, 0.45]];
+const GUESTS: readonly (readonly (readonly [number, number])[])[] = [[], [[0.3, -0.5]], [[-0.35, -0.6], [0.7, -0.5]], [[-0.6, -0.75], [0.6, -0.6], [0, 0.3]]];
+const ROW_Z = { bare: 1.15, planked: 1.45 };
 const LANTERN = 0.7;
 const SIGN = { near: -1, far: 1 } as const;
 const L = LANDING, TOP = L.top + 0.22, MOUTH = L.top + 0.6;
@@ -47,9 +52,9 @@ export async function createPeople(view: RiverScene, lite: boolean) {
   const kit = await loadPeople(view.renderer, { lite });
   const all = new Map<string, One>();
   const lanterns: THREE.PointLight[] = [];
-  const v = new THREE.Vector3(), under = new THREE.Vector3(), q = new THREE.Quaternion(), yAxis = new THREE.Vector3(0, 1, 0);
+  const v = new THREE.Vector3(), under = new THREE.Vector3(), q = new THREE.Quaternion(), under2 = new THREE.Quaternion(), yAxis = new THREE.Vector3(0, 1, 0);
   const raft = view.objects.raft, stage = view.gangways, deck = stage.deck;
-  let aboard: string[] = [], rowing = false, side: 0 | 1 = 0, clock = 0, rush = false;
+  let aboard: string[] = [], side: 0 | 1 = 0, clock = 0, rush = false;
   /** When the last one took the steps, going down and coming up: each way has its own side. */
   const taken = [-9, -9];
 
@@ -79,7 +84,8 @@ export async function createPeople(view: RiverScene, lite: boolean) {
       o.person.root.position.set(x, groundAt(x, z), z);
       o.person.root.rotation.set(0, yaw, 0);
     }
-    o.person.play(rowing && o.where === 'raft' && o.kind !== 'Z' ? 'row' : restClip(o), { fade: 0.2 });
+    if (o.where !== 'raft') o.rows = false;
+    o.person.play(o.rows ? 'row' : restClip(o), { fade: o.rows ? 0.35 : 0.2, speed: o.rows ? 0 : 1 });
   }
 
   /* ---------- ways ---------- */
@@ -188,6 +194,7 @@ export async function createPeople(view: RiverScene, lite: boolean) {
     if (going) { o.walk.change(way, restClip(o)); return; }
     const down = o.where === 'raft' ? 0 : 1, steep = (f: Fall) => f.node !== undefined && f.node > 0, t = o.home === o.where ? -1 : length(way, steep) / HURRY;
     o.wait = 0;
+    o.rows = false;
     if (t >= 0) {
       const ready = down ? (1 - stage.down[o.where === 'near' ? 0 : 1]) * L.ramp.seconds : 0;
       const enter = Math.max(clock + t, taken[down] + GAP, clock + t + ready);
@@ -198,7 +205,8 @@ export async function createPeople(view: RiverScene, lite: boolean) {
   }
   /** Who takes which place of the deck: those already there move as little as they can. */
   function seats() {
-    const places = SEATS[Math.min(3, aboard.length)], who = aboard.slice(0, 3).map((id) => all.get(id)!), entry = (side ? 1 : -1) * 1.1;
+    const who = aboard.slice(0, 3).map((id) => all.get(id)!), entry = (side ? 1 : -1) * 1.1, ahead = side ? -1 : 1, rower = (o: One) => o.kind !== 'Z', n = who.filter(rower).length;
+    const places = [...ROWERS[n].map((x) => [x, stage.planked ? ROW_Z.planked : ROW_Z.bare] as const), ...GUESTS[who.length - n]].map(([x, z]) => [x * ahead, z * ahead] as const);
     let best: number[] = [], least = Infinity;
     const go = (order: number[]) => {
       if (order.length === who.length) {
@@ -206,14 +214,43 @@ export async function createPeople(view: RiverScene, lite: boolean) {
         if (cost < least - 1e-6) { least = cost; best = order; }
         return;
       }
-      for (let p = 0; p < places.length; p++) if (!order.includes(p)) go([...order, p]);
+      for (let p = 0; p < places.length; p++) if (!order.includes(p) && p < n === rower(who[order.length])) go([...order, p]);
     };
     go([]);
     return who.map((_, n): XZ => { const [x, z] = places[best[n]], o = who[n]; return deck.level(x, z, facing(), o.walk.stance(o.kind === 'Z' ? 'rest' : 'idle')); });
   }
+  /** Who rows takes the stance, in two short steps, and waits with the blade over the water. */
+  function ready() {
+    for (const o of all.values()) {
+      if (o.where !== 'raft' || o.kind === 'Z' || o.way) continue;
+      const here: Fall = { ...deckPlace(o.seat), deck: o.seat, yaw: o.face, time: 0, tag: 'deck' }, way: Fall[] = [];
+      finish(way, deckPlace(o.seat), undefined, o.face, o.walk.beat * 1.15, 'deck');
+      way.push({ ...way[0] });
+      for (const f of way) f.deck = o.seat;
+      o.rows = true;
+      o.way = [here, ...way];
+      o.wait = 0;
+    }
+  }
+  /** The clip rows on an empty floor: here the oar goes down and out until the blade is in the water. */
+  function dip(o: One) {
+    const bone = o.person.bone('Oar');
+    if (!bone) return;
+    const oar = (o.oar ??= { bone, p: new THREE.Vector3(), q: new THREE.Quaternion(), lent: false }), k = o.person.root.scale.y;
+    oar.lent = true; oar.p.copy(bone.position); oar.q.copy(bone.quaternion);
+    o.person.root.updateMatrixWorld(true);
+    const at = bone.getWorldPosition(new THREE.Vector3()), turn = bone.getWorldQuaternion(new THREE.Quaternion()), down = v.set(0, -1, 0).applyQuaternion(turn).clone();
+    const roll = q.setFromAxisAngle(new THREE.Vector3(Math.sin(o.face), 0, Math.cos(o.face)), stage.planked ? -0.17 : -0.05), hands = at.clone().addScaledVector(down, -0.24);
+    at.sub(hands).applyQuaternion(roll).add(hands).addScaledVector(down.applyQuaternion(roll), Math.max(0, (o.seat[2] ?? 0.15) + 0.22 - 0.29 * k) / 0.9 + (stage.planked ? 0.12 : 0));
+    bone.parent!.getWorldQuaternion(under2).invert();
+    bone.position.copy(bone.parent!.worldToLocal(at));
+    bone.quaternion.copy(under2.multiply(roll.multiply(turn)));
+  }
+  const undip = (o: One) => { const a = o.oar; if (a?.lent) { a.lent = false; a.bone.position.copy(a.p); a.bone.quaternion.copy(a.q); } };
 
   function place(c: Crowd, ids: readonly string[], now = false) {
     aboard = [...ids];
+    for (const o of all.values()) if (o.rows) { o.rows = false; if (!o.way) o.person.play(restClip(o)); }
     side = c.raftSide;
     raft.updateMatrixWorld();
     const moved: One[] = [];
@@ -257,7 +294,7 @@ export async function createPeople(view: RiverScene, lite: boolean) {
   }
   function advance(o: One, dt: number) {
     if (o.wait > 0) { o.wait -= dt * (rush ? RUSH / HURRY : 1); if (o.home === 'raft') onRaft(o); return; }
-    if (!o.walk.busy) { o.walk.start(o.way!, restClip(o)); o.standing = null; }
+    if (!o.walk.busy) { o.walk.start(o.way!, o.rows ? 'row' : restClip(o)); o.standing = null; }
     if (o.walk.advance(dt, rush ? RUSH : HURRY)) {
       const arrived = o.where === 'far' && o.home !== 'far';
       settle(o, true);
@@ -292,22 +329,22 @@ export async function createPeople(view: RiverScene, lite: boolean) {
     finish() { for (const o of all.values()) if (o.way) settle(o); },
     /** The raft is waiting for them. */
     hurry(on: boolean) { rush = on; },
+    ready,
     /** For the tests: the soles of everybody, the ground each one is on, and where the bodies are. */
     trace: () => [...all].map(([id, o]) => ({ id, walking: o.walk.busy, where: o.where, at: o.person.root.position.toArray(), feet: o.walk.soles() })),
-    /** Every frame: the riders follow the raft, which the physics moves. */
-    update(dt: number, sailing: boolean) {
+    /** Every frame: the riders follow the raft, which the physics moves. `stroke` = how far into which stroke they are. */
+    update(dt: number, stroke: number) {
       clock += dt;
       raft.updateMatrixWorld();
-      if (sailing !== rowing) {
-        rowing = sailing;
-        for (const o of all.values()) if (o.where === 'raft') o.person.play(sailing && o.kind !== 'Z' ? 'row' : restClip(o));
-      }
       for (const o of all.values()) {
         if (o.way) { if (dt > 0) advance(o, dt); } else if (o.where === 'raft') { o.lean = Math.min(1, o.lean + dt * 3); onRaft(o); }
-        o.walk.free();
+        const pulls = o.rows && !o.walk.busy;
+        o.walk.free(); undip(o);
+        if (pulls) o.person.seek(Math.max(0, stroke)); // the clip goes with the raft, not with the clock
         o.person.update(dt);
         o.walk.plant(dt);
         if (stage.planked && o.home === 'raft' && !o.walk.busy) o.walk.stand(dt || 1, (p, yaw) => { const top = (o.standing ?? o.seat)[2] ?? 0, { x, z } = raft.worldToLocal(p); return deck.shoe(x + Math.sin(yaw) * 0.05, z + Math.cos(yaw) * 0.05, yaw) - top; });
+        if (pulls) dip(o);
       }
       detail();
       for (const light of lanterns) {
