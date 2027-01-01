@@ -81,7 +81,7 @@ async function say(id, plan) {
   if (!step) return null;
   if (run.view === '3d') await touch(`[data-anchor="${step}"]`); else await card(`[data-action="${step}"]`);
   await phase('say');
-  const kinds = await page.locator('[data-kind]').evaluateAll((all) => all.map((e) => e.dataset.kind));
+  const kinds = await page.locator('[data-card][data-kind]').evaluateAll((all) => all.map((e) => e.dataset.kind));
   assert.equal(kinds.length, 4, `${id}: four cards`);
   assert.equal(kinds.filter((k) => k === 'slip').length, 1, `${id}: one of them is broken`);
   await fits(`${id}, ${step}`);
@@ -161,7 +161,7 @@ try {
     await touch('[data-testid="notebook"]'); for (const tab of ['rules', 'review', 'case']) { await touch(`#seq-tab-${tab}`); await fits(`notebook, ${tab}`); } await touch('[data-testid="close"]');
     // lines that no good plan can hold are marked
     await touch('[data-action="close-inner"]'); await phase('say');
-    const wrong = await page.evaluate(() => { const r = window.R.caseRules('maiden'); return [...document.querySelectorAll('[data-kind]')].map((e) => e.dataset.kind).find((k) => k !== 'slip' && r.worth([], window.P.readSentence(k)) === 'wrong'); });
+    const wrong = await page.evaluate(() => { const r = window.R.caseRules('maiden'); return [...document.querySelectorAll('[data-card][data-kind]')].map((e) => e.dataset.kind).find((k) => k !== 'slip' && r.worth([], window.P.readSentence(k)) === 'wrong'); });
     assert.ok(wrong); await touch(`[data-kind="${wrong}"]`); await phase('plan'); await pull(); await phase('run'); await skip(); await page.waitForSelector('[data-over]');
     assert.equal(await page.locator('.seq-tape .bad').count(), 1); assert.match(await text('[data-testid="why"]'), /^You said/);
     await touch('[data-testid="pause"]'); await touch('[data-testid="restart"]'); await touch('[data-testid="yes"]'); await touch('[data-testid="start"]'); await phase('plan');

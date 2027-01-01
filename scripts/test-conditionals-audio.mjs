@@ -1,6 +1,6 @@
 /* Checks the river's score without hearing it: harmony, latency, grid, voice count, hanging notes and node leaks,
    on a fake AudioContext with its own clock. node scripts/test-conditionals-audio.mjs */
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -19,6 +19,8 @@ const H = await load('harmony');
 const S = await load('score');
 const { LIFT, LIFT_LAYER } = await load('arrange-lift');
 const { DOCK } = await load('arrange-dock');
+const { LOCK, LOCK_VOICE } = await load('arrange-lock');
+const { LOCK_BPM } = await load('lock-time');
 const { RIVER } = await load('arrange');
 const STYLE = process.argv[2] ?? S.DEFAULT_STYLE, style = S.STYLES[STYLE];
 const BEAT = 60 / style.bpm, BAR = BEAT * 4;
@@ -337,7 +339,7 @@ for (const fast of [false, true]) {
 
 /* ---------- every map: its own tune ---------- */
 {
-  const MAPS = { river: RIVER, lift: LIFT, dock: DOCK };
+  const MAPS = { river: RIVER, lift: LIFT, dock: DOCK, lock: LOCK };
   for (const [name, map] of Object.entries(MAPS)) {
     const bad = [];
     for (const [id, sec] of [...Object.entries(map.sections), ['victory', map.victory]]) sec.tune.forEach((bar, i) => bar.forEach(([a, , m]) => {
@@ -349,12 +351,12 @@ for (const fast of [false, true]) {
   const line = (map) => map.sections.A.tune.flatMap((bar, i) => bar.map(([a, , m]) => [i * 16 + a, m]));
   const turns = (map) => { const n = line(map); return new Set(n.slice(4).map((_, i) => n.slice(i, i + 5).map((x, j, w) => (j ? x[1] - w[j - 1][1] : 0)).join())); };
   const rhythm = (map) => map.sections.A.tune.map((bar) => bar.map(([a, l]) => `${a}:${l}`).join()).join('|');
-  const pairs = [['river', 'lift'], ['river', 'dock'], ['lift', 'dock']];
+  const pairs = [['river', 'lift'], ['river', 'dock'], ['lift', 'dock'], ['river', 'lock'], ['lift', 'lock'], ['dock', 'lock']];
   const shared = pairs.map(([x, y]) => [...turns(MAPS[x])].filter((t) => turns(MAPS[y]).has(t)).length);
-  check(shared.every((n) => !n) && pairs.every(([x, y]) => rhythm(MAPS[x]) !== rhythm(MAPS[y])), 'the three maps have different melodies', `shared five note turns: ${shared.join(' ')}`);
+  check(shared.every((n) => !n) && pairs.every(([x, y]) => rhythm(MAPS[x]) !== rhythm(MAPS[y])), 'the four maps have different melodies', `shared five note turns: ${shared.join(' ')}`);
   const has = (bars) => bars.some((b) => b.map((n) => n[2]).join().startsWith(S.MOTIF.slice(0, 4).join())); // a major ending raises the fifth note
-  check([LIFT, DOCK].every((m) => !has(m.sections.A.tune) && !has(m.sections.B.tune) && m.sections.C.tune.filter((b) => has([b])).length === 1 && has(m.victory.tune)),
-    'lift and dock quote the motif of the game once, and in the victory');
+  check([LIFT, DOCK, LOCK].every((m) => !has(m.sections.A.tune) && !has(m.sections.B.tune) && m.sections.C.tune.filter((b) => has([b])).length === 1 && has(m.victory.tune)),
+    'lift, dock and lock quote the motif of the game once, and in the victory');
 }
 
 /* ---------- the lift: counterweight, floors and brake ---------- */
@@ -435,6 +437,71 @@ for (const fast of [false, true]) {
   check(g.most() <= 40, 'dock: never more than 40 voices', `peak ${g.most()}`);
   g.e.stop(); g.wait(8); g.e.dispose(); g.f.advance(g.f.c.currentTime + 10);
   check(g.f.playing.size === 0 && g.f.connected.size === 0, 'dock: dispose frees every node and source');
+}
+
+/* ---------- the tidal lock: the plan makes no comment, the machine plays a canon ---------- */
+{
+  const run = () => {
+    const f = fake(), log = [];
+    const e = createEngine(f.c, f.c.destination, { map: 'lock', seed: 23, log: (x) => log.push(x) });
+    let t = 0, most = 0;
+    const wait = (s) => { for (const end = t + s; t < end;) { t += 0.025; f.advance(t); e.tick(); most = Math.max(most, e.info().voices); } };
+    e.scene('game'); e.start();
+    return { f, e, log, wait, most: () => most };
+  };
+  const st = (lock, o) => state({ best: 7, actionsDone: lock.lines, lock: { voices: [], running: [], ...lock }, ...o });
+  const spoke = (x, from) => [...new Set(x.log.slice(from).filter((l) => l.kind === 'note' && l.name.startsWith('voice:')).map((l) => l.name.slice(6)))];
+  const beat = 30 / LOCK_BPM * 4; // one beat of the replay: half a bar
+  check(LOCK.style.bpm === LOCK_BPM && LOCK_BPM >= 108, 'lock: quick, and the replay beats with the score', `${LOCK_BPM} bpm`);
+  const MACHINE = await readFile(resolve(base, '../modes/sequence/machine.ts'), 'utf8');
+  const jobs = [...new Set([...(MACHINE.match(/type StepId[^;]*;/)?.[0] ?? '').matchAll(/'([a-z-]+)'/g)].map((x) => x[1]))];
+  check(jobs.length >= 10 && jobs.every((j) => LOCK_VOICE[j]), 'lock: every job has a voice of its own', `${jobs.length} jobs${jobs.filter((j) => !LOCK_VOICE[j]).map((j) => ` missing ${j}`)}`);
+  check(new Set(Object.values(LOCK_VOICE).map((v) => `${v.inst}${v.floor}`)).size === Object.keys(LOCK_VOICE).length, 'lock: no two voices sound alike');
+
+  // planning: the same for a sentence that helps and for one that does not, and none of the voices of the jobs
+  const plan = (extra) => { const x = run(); for (let i = 0; i <= 4; i++) { x.e.state(st({ lines: i, ...extra })); x.e.cue('select'); x.e.cue('actionOk', {}); x.wait(4); } return x; };
+  const good = plan({});
+  check(JSON.stringify(good.log) === JSON.stringify(plan({ sound: false, order: ['fill', 'open-outer'] }).log), 'lock: planning sounds the same whether the plan is right or wrong');
+  check(!spoke(good, 0).length, 'lock: no job is heard before the lever');
+  const spring = (lines) => { const x = run(); x.e.state(st({ lines })); x.wait(12); return x.log.filter((l) => l.name === 'spring').length; };
+  const wound = [0, 2, 4, 6].map(spring);
+  check(wound[0] === 0 && wound.every((n, i) => !i || n > wound[i - 1]), 'lock: each sentence winds the spring a little more', wound.join(' '));
+
+  // the lever: the voices come in one by one, in the order of the jobs, and nobody leaves
+  const g = run(), order = jobs.slice(0, 8), entered = [], counts = [];
+  g.e.state(st({ lines: 7 })); g.wait(6); g.e.cue('cross'); g.e.state(st({ lines: 7 }, { phase: 'cross' })); g.wait(beat);
+  check(!spoke(g, 0).length, 'lock: after the lever the canon waits for the first job');
+  for (let i = 0; i < order.length; i++) {
+    const n = g.log.length;
+    g.e.cue('board', { id: order[i] }); g.e.state(st({ lines: 7, voices: order.slice(0, i + 1), running: ['fill', 'drain', 'charge', 'heat'].filter((x) => x === order[i]) }, { phase: 'cross' }));
+    g.wait(beat * 4);
+    const now = spoke(g, n); counts.push(now.length);
+    for (const id of now) if (!entered.includes(id)) entered.push(id);
+  }
+  check(entered.join() === order.join(), 'lock: the voices enter in the order in which the jobs are done', entered.join(' '));
+  check(counts.every((n, i) => n === i + 1), 'lock: each voice stays, so the canon grows', counts.join(' '));
+  // the canon: what the first voice says, the second says half a bar later
+  const c = run(); c.e.state(st({ lines: 3, voices: ['close-inner', 'release'] }, { phase: 'cross' })); c.wait(20);
+  const line = (id) => c.log.filter((l) => l.name === `voice:${id}` && l.t > 4 && l.t < 16).map((l) => Math.round((l.t - c.log[0].t) / (beat / 8)));
+  const first = line('close-inner'), second = new Set(line('release'));
+  const late = first.filter((s) => second.has(s + 8)).length;
+  check(first.length > 20 && late / first.length > 0.85, 'lock: the second voice repeats the first half a bar later', `${late} of ${first.length}`);
+
+  // accidents and instruments answer, and the clock recovers its tempo
+  for (const id of ['surge', 'strain', 'drop', 'vacuum', 'hose', 'overflow']) { const n = g.log.length; g.e.cue('conflict', { id }); if (g.log.length === n) check(false, `lock: the accident "${id}" is heard`); g.wait(1); }
+  for (const id of ['bell', 'needle', 'light', 'tide', 'valve', 'home']) { const n = g.log.length; g.e.cue('arrive', { id }); if (g.log.length === n) check(false, `lock: the signal "${id}" is heard`); g.wait(1); }
+  g.wait(6);
+  const ticks = g.log.filter((l) => l.kind === 'drum' && l.bus === 'music' && l.name === 'block').map((l) => l.t);
+  const last = ticks.slice(-8), gaps = last.slice(1).map((t, i) => t - last[i]);
+  if (ticks.length) check(gaps.every((x) => Math.abs(x - beat / 2) < 0.02), 'lock: after an accident the clock catches its tempo again', gaps.map((x) => x.toFixed(3)).join(' '));
+
+  g.e.state(st({ lines: 7, voices: order, running: [] }, { phase: 'cross', across: 3, total: 3 })); g.e.cue('win'); g.e.scene('victory'); g.wait(12);
+  const notes = [...g.log, ...good.log].filter((x) => x.kind === 'note' && !x.off && x.name !== 'approach');
+  const out = notes.filter((n) => !chordByName[n.chord] || !H.allowedPcs(chordByName[n.chord]).has(pc(n.midi)));
+  check(!out.length, 'lock: every tonal note is in the chord or scale sounding', `${notes.length} notes ${out.slice(0, 4).map((n) => `${n.name}:${n.midi}/${n.chord}`).join(' ')}`);
+  check(g.most() <= 40, 'lock: never more than 40 voices', `peak ${g.most()}`);
+  g.e.stop(); g.wait(8); g.e.dispose(); g.f.advance(g.f.c.currentTime + 10);
+  check(g.f.playing.size === 0 && g.f.connected.size === 0, 'lock: dispose frees every node and source', `${g.f.playing.size} ${g.f.connected.size}`);
 }
 
 const long = play(600, 11, true);

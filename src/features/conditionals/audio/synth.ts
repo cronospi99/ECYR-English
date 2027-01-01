@@ -173,7 +173,7 @@ export function createRig(c: BaseAudioContext, dest: AudioNode, seed: number) {
     voices.add(v);
     sources[0]!.onended = () => {
       voices.delete(v);
-      untie?.();
+      try { untie?.(); } catch { /* already gone: the score was closed mid-note */ }
       sources.forEach((s) => s.disconnect());
       nodes.forEach((n) => n.disconnect());
     };
@@ -283,7 +283,7 @@ export function createRig(c: BaseAudioContext, dest: AudioNode, seed: number) {
         percussive(amp.gain, t, 0.008, vel, dec);
         const am = add(node(1, amp));
         tremolo.connect(am.gain);
-        untie = () => { try { tremolo.disconnect(am.gain); } catch { /* already gone: the score was closed mid-note */ } };
+        untie = () => tremolo.disconnect(am.gain);
         sources.push(osc(t, 'sine', f, am));
         part('sine', f * 4, 0.1, 0.18);
         end = t + dec + 0.08;
