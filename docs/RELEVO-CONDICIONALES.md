@@ -74,7 +74,7 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
 - [ ] `vault/`: la compuerta y todo el fondo del menú modelados en 3D. Referencia: `docs/arte-condicionales/menu-base.jpg`.
 - [ ] Al pulsar **Play**: gira el volante, salen los cerrojos, se abre la puerta, el agua inunda la pantalla, fundido a negro y
       aparece el mapa. Se puede saltar. Liberar la escena del menú antes de crear la del mapa.
-- [ ] Sonido de la apertura, afinado con la música (`audio/`).
+- [x] Sonido de la apertura en `audio/door.ts` (`score.doorPlan()` da los tiempos). Falta conectarlo en `ui/Menu.tsx`.
 - [ ] Play entra en la primera dificultad sin completar; «Levels» aparte para elegir.
 - [ ] Registro de mapas: al completar uno, fundido a negro y paso al siguiente. Hoy solo existe el río; el ascensor está en construcción.
 - [ ] Barra de modos en «Levels» (`modes.ts`): Conditions abierto; Deduction, Testimony, Balance y Sequence con «Coming soon»

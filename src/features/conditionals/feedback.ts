@@ -6,7 +6,9 @@ import type { ActionId, DifficultyId, Kind } from './rules';
 export type FeedbackEvent =
   | 'hover' | 'select' | 'slot' | 'jam' | 'predictFalse' | 'actionOk' | 'board' | 'unboard' | 'cross' | 'arrive'
   | 'conflict' | 'flare' | 'raftSwept' | 'bridgeFalls' | 'whatIf' | 'rewind' | 'tide' | 'star' | 'win'
-  | 'uiOpen' | 'uiClose' | 'doorWheel' | 'doorOpen' | 'pause' | 'resume';
+  | 'uiOpen' | 'uiClose' | 'doorWheel' | 'doorOpen' | 'pause' | 'resume'
+  // the opening of the hatch and the change of map (timing: score.doorPlan)
+  | 'wheel' | 'bolt' | 'leak' | 'unseal' | 'flood' | 'submerged' | 'black' | 'reveal' | 'map-complete';
 
 /** Ids carried by `actionOk`. */
 export const ACTION_CUE = {
@@ -22,6 +24,9 @@ export interface FeedbackData {
   unboard: { who: Kind };
   cross: { riders: Kind[]; dir: 'across' | 'back' };
   star: { n: number };
+  wheel: { fast: boolean };
+  bolt: { index: 0 | 1 | 2 | 3 };
+  flood: { fast: boolean };
 }
 export type DataOf<E extends FeedbackEvent> = E extends keyof FeedbackData ? FeedbackData[E] : undefined;
 export type Cue = { [E in FeedbackEvent]: { name: E; data: DataOf<E> } }[FeedbackEvent];

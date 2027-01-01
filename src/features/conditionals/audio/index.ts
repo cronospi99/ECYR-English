@@ -2,15 +2,20 @@
    needed, the context is the app's shared one and only wakes inside a tap (`unlock`). */
 import { ctx } from '@/features/events/audio';
 import type { DataOf, FeedbackEvent, Score, ScoreScene } from '../feedback';
+import { doorTimes, type DoorPlan } from './door';
 import type { Engine, Impact, RiverState } from './engine';
 import type { StyleId } from './score';
 
+export type { DoorPlan } from './door';
 export type { Impact, RiverState } from './engine';
 export type { StyleId } from './score';
 export interface RiverScore extends Score {
   /** `actions` and `aboard` are optional; send them and reload, undo and restart sound right. */
   state(state: RiverState): void;
   impact(hit: Impact): void;
+  /** When to emit the cues of the hatch (ms from now), on the beat of the menu tune. Works without sound too.
+      To skip: emit `black`, then `reveal` (or only `reveal`). */
+  doorPlan(options?: { fast?: boolean }): DoorPlan;
   /** After a win: the delays in ms (from the call) at which the six lamps of the far bank should light, on the
       beat of the music. Never called if audio was not unlocked, so keep a fallback. Returns the unsubscribe. */
   onLamps(listener: (delaysMs: number[]) => void): () => void;
@@ -91,6 +96,7 @@ export function createScore({ style }: { style?: StyleId } = {}): RiverScore {
       run((e) => e.cue(event, data));
     },
     impact(hit) { if (engine) engine.impact(hit); },
+    doorPlan({ fast = false } = {}) { return engine?.doorPlan(fast) ?? doorTimes(fast, 0, style); },
     onLamps(f) { lampListeners.add(f); return () => { lampListeners.delete(f); }; },
     preview(event) { this.unlock(); run((e) => e.cue(event)); },
     dispose() {

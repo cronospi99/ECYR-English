@@ -5,7 +5,7 @@ export type Bus = 'music' | 'sfx';
 export type Inst = 'strings' | 'viola' | 'upright' | 'pizz' | 'bass' | 'celesta' | 'vibes' | 'piano' | 'brass' | 'trumpet' | 'clarinet' | 'pluck';
 export type Drum = 'ride' | 'tap' | 'hat' | 'kick' | 'rim' | 'block' | 'gear' | 'anvil';
 
-interface Voice { start: number; end: number; bus: Bus; sustain: boolean; kill: (t: number) => void }
+interface Voice { start: number; end: number; bus: Bus; sustain: boolean; tag: string; kill: (t: number) => void }
 
 /** Ceiling of the soft clipper: about -1.4 dBFS, whatever the game throws at it. */
 const CEIL = 0.85;
@@ -46,9 +46,12 @@ export function createRig(c: BaseAudioContext, dest: AudioNode, seed: number) {
   const duck = gain(1, musicVol);
   const gate = gain(1, duck);
   const tone = filter('lowpass', 5200, 0.5, gate);
-  const musicIn = gain(1, tone);
+  // the camera under water muffles music and effects alike
+  const wetMusic = filter('lowpass', 18000, 0.4, tone);
+  const musicIn = gain(1, wetMusic);
   const sfxVol = gain(1, master);
-  const sfxIn = gain(1, sfxVol);
+  const wetSfx = filter('lowpass', 18000, 0.4, sfxVol);
+  const sfxIn = gain(1, wetSfx);
 
   // two marble rooms from seeded, darkened impulses: the great hall of the game, a closer one behind the menu door
   function room(seconds: number) {
@@ -151,6 +154,7 @@ export function createRig(c: BaseAudioContext, dest: AudioNode, seed: number) {
   };
 
   const voices = new Set<Voice>();
+  let tag = ''; // voices made while it is set can be let go together
   /** Voices overlapping the instant `t`. */
   const sounding = (t = c.currentTime, ahead = 0.01) => { let n = 0; for (const v of voices) if (v.start <= t + ahead && v.end > t + 0.01) n++; return n; };
   /** Music gives way first, so an answer to the player is never dropped. */
@@ -159,7 +163,7 @@ export function createRig(c: BaseAudioContext, dest: AudioNode, seed: number) {
   /** Registers a voice; its nodes are disconnected when the last source ends. */
   function voice(bus: Bus, start: number, end: number, sustain: boolean, sources: AudioScheduledSourceNode[], nodes: AudioNode[], out: GainNode, untie?: () => void) {
     const v: Voice = {
-      start, end, bus, sustain,
+      start, end, bus, sustain, tag,
       kill(t) {
         out.gain.setTargetAtTime(0, t, 0.06);
         const stop = t + 0.4;
@@ -351,6 +355,12 @@ export function createRig(c: BaseAudioContext, dest: AudioNode, seed: number) {
     space(open: boolean, t: number) { toHall.gain.setTargetAtTime(open ? 0.32 : 0, t, 0.3); toClosed.gain.setTargetAtTime(open ? 0 : 0.3, t, 0.3); },
     musicVol: musicVol.gain, sfxVol: sfxVol.gain, tone: tone.frequency, gate: gate.gain, duck: duck.gain, out: out.gain,
     sounding: () => sounding(),
+    /** Runs `make` marking its voices, for `drop`. */
+    tagged(name: string, make: () => void) { tag = name; try { make(); } finally { tag = ''; } },
+    /** Fades out (or cancels) every voice of a tag. */
+    drop(name: string, t: number) { for (const v of voices) if (v.tag === name) v.kill(t); },
+    /** Cuts the highs of both buses, as heard from under water. */
+    under(hz: number, t: number, tc: number) { for (const f of [wetMusic, wetSfx]) f.frequency.setTargetAtTime(hz, t, tc); },
     /** Lets go of held music notes and cancels the ones not yet started (`all`: every voice). */
     release(t: number, all = false) { for (const v of voices) if (all || (v.bus === 'music' && (v.sustain || v.start > t))) v.kill(t); },
     dispose() {

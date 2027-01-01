@@ -219,6 +219,49 @@ check(g.lamps.length >= 6 && g.lamps.length % 6 === 0 && g.lamps.every((t, i) =>
   check(!bad, 'the motif goes up and down as written', `${notes} notes, ${bad} against the contour`);
 }
 
+// the hatch, the flood and the change of map
+for (const fast of [false, true]) {
+  const f = fake(), log = [];
+  const e = createEngine(f.c, f.c.destination, { style: STYLE, seed: 9, log: (x) => log.push(x) });
+  let t = 0;
+  const until = (end) => { while (t < end) { t = Math.min(end, t + 0.005); f.advance(t); e.tick(); } };
+  e.scene('menu'); e.start(); until(7.31);
+  const label = fast ? 'fast' : 'normal';
+  const p = e.doorPlan(fast), from = t, t0 = e.info().t0;
+  const events = [['wheel', p.wheel, { fast }], ...p.bolts.map((ms, index) => ['bolt', ms, { index }]), ['leak', p.leak], ['unseal', p.unseal], ['flood', p.flood, { fast }], ['submerged', p.submerged], ['black', p.black], ['reveal', p.reveal]].sort((a, b) => a[1] - b[1]);
+  // timers of a browser fire a little late
+  for (const [name, ms, data] of events) { until(from + ms / 1000 + 0.008); if (name === 'black') e.scene('game'); e.cue(name, data); }
+  until(t + 4);
+  const bolts = log.filter((x) => x.kind === 'note' && x.name === 'bolt' && x.inst === 'bass');
+  check(bolts.length === 4 && bolts.every((b) => grid(b.t - t0).step % 2 === 0 && grid(b.t - t0).off < 0.02) && bolts.every((b, i) => !i || grid(b.t - t0).step - grid(bolts[i - 1].t - t0).step === 2),
+    `${label}: the four bolts fall on consecutive eighths`, bolts.map((b) => b.chord).join(' '));
+  const tonal = log.filter((x) => x.kind === 'note' && !x.off && x.name !== 'approach');
+  check(tonal.every((n) => H.allowedPcs(chordByName[n.chord]).has(pc(n.midi))), `${label}: every note fits the cadence or the chord`);
+  const first = log.find((x) => x.kind === 'note' && x.name === 'reveal' && x.inst === 'bass');
+  check(first?.chord === 'Dm9' && Math.abs(e.info().t0 - first.t) < 1e-6, `${label}: the cadence resolves on the first downbeat of the map`, `${(first.t - from).toFixed(2)} s after the start`);
+  check(log.some((x) => x.kind === 'note' && x.bus === 'music' && x.t > first.t + 1), `${label}: the music is back after the reveal`);
+}
+// skipping half way, pause in the middle and a sequence left unfinished
+{
+  const f = fake(), log = [];
+  const e = createEngine(f.c, f.c.destination, { style: STYLE, seed: 4, log: (x) => log.push(x) });
+  let t = 0;
+  const wait = (s) => { for (const end = t + s; t < end;) { t += 0.01; f.advance(t); e.tick(); } };
+  e.scene('menu'); e.start(); wait(3);
+  e.cue('wheel', {}); wait(0.4); e.cue('bolt', { index: 0 }); e.cue('flood', {}); e.cue('submerged');
+  const before = f.playing.size;
+  e.cue('black'); e.cue('reveal'); wait(0.7);
+  check(f.playing.size < before + 10, 'skipping lets the door sounds go', `${before} sources before, ${f.playing.size} after 0.7 s`);
+  e.cue('wheel', {}); e.cue('flood', {}); e.cue('pause'); wait(0.5); e.cue('resume');
+  e.cue('black'); wait(10);
+  const n = log.length; wait(3);
+  check(log.slice(n).some((x) => x.kind === 'note' && x.bus === 'music'), 'an unfinished sequence does not leave the game mute');
+  e.setSfx(0); const m = log.length; e.cue('wheel', {}); e.cue('bolt', { index: 1 });
+  check(!log.slice(m).some((x) => x.kind === 'note' && x.bus === 'sfx'), 'effects off: the hatch is silent');
+  e.stop(); wait(6);
+  check(e.info().voices === 0, 'nothing hangs after stop', `${e.info().voices} voices`);
+}
+
 const long = play(600, 11, true);
 const avg = (a) => a.reduce((x, y) => x + y, 0) / a.length;
 check(avg(long.lastWindow) < avg(long.firstWindow) * 1.5 && long.maxNodes < 800, '10 minutes without node growth',
