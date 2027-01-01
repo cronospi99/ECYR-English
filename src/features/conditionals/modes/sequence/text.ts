@@ -123,6 +123,13 @@ export const tidyEs = (s: string) => again(s, 'la cabina', [['calentaremos la ca
 /** "Until" always goes last: "Until the bell rings, we’ll let the water in" would also say when it starts. */
 const shownIn = (line: string, order: Order): Order => (readSentence(line).say === 'until' ? 'back' : order);
 
+/** Both orders are practised. The same sentence is always written in the same one. */
+export function orderOf(line: string): Order {
+  let n = 7;
+  for (let i = 0; i < line.length; i++) n = (n * 31 + line.charCodeAt(i)) | 0;
+  return (n >>> 3) % 2 ? 'front' : 'back';
+}
+
 /** A right sentence, in either order ("until" has only one). */
 export function sequenceLine(caseId: string, line: string, order: Order = 'front'): Line {
   const p = pieces(caseId, line), shown = shownIn(line, order);

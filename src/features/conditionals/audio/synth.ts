@@ -2,7 +2,7 @@
 import { mtof, rng } from './harmony';
 
 export type Bus = 'music' | 'sfx';
-export type Inst = 'strings' | 'viola' | 'upright' | 'pizz' | 'bass' | 'celesta' | 'vibes' | 'piano' | 'brass' | 'trumpet' | 'clarinet' | 'pluck' | 'prepared';
+export type Inst = 'strings' | 'viola' | 'upright' | 'pizz' | 'bass' | 'celesta' | 'vibes' | 'piano' | 'brass' | 'trumpet' | 'clarinet' | 'pluck' | 'prepared' | 'marimba';
 export type Drum = 'ride' | 'tap' | 'hat' | 'kick' | 'rim' | 'block' | 'gear' | 'anvil';
 
 interface Voice { start: number; end: number; bus: Bus; sustain: boolean; tag: string; kill: (t: number) => void }
@@ -303,6 +303,14 @@ export function createRig(c: BaseAudioContext, dest: AudioNode, seed: number) {
         percussive(amp.gain, t, 0.003, vel, dec);
         sources.push(osc(t, PIANO, f, lp));
         part('sine', f * 2.76, 0.3, 0.09); part('sine', f * 5.4, 0.16, 0.04); part('triangle', f * 1.006, 0.35, dec * 0.5);
+        end = t + dec + 0.08;
+        break;
+      }
+      case 'marimba': {
+        // rosewood: the bar, its tuned fourth partial and the knock of the mallet; low bars ring longer
+        const dec = Math.min(1.1, 0.34 + 26 / f + dur * 0.3);
+        percussive(amp.gain, t, 0.002, vel, dec);
+        part('sine', f, 1, dec); part('sine', f * 3.93, 0.2, dec * 0.28); part('sine', f * 9.2, 0.06, 0.03); part('triangle', f * 0.5, 0.1, 0.05);
         end = t + dec + 0.08;
         break;
       }

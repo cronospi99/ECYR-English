@@ -28,7 +28,7 @@ export interface LogEntry {
 export interface EngineOptions {
   seed?: number;
   style?: StyleId;
-  /** 'river' (default), 'lift' or 'dock': each has its own tune, harmony, groove and tempo. */
+  /** 'river' (default), 'lift', 'dock' or 'lock': each has its own tune, harmony, groove and tempo. */
   map?: ScoreMap;
   log?: (e: LogEntry) => void;
   /** Context times at which the lamps of the far bank light up after a win. */
@@ -46,6 +46,8 @@ export type RiverState = ScoreState & {
   lift?: { balance: number; floor: number };
   /** Deduction: the lines of the notebook, in the order written. */
   dock?: { lines: readonly ('must' | 'cant')[] };
+  /** Sequence: sentences in the plan and, while the machine works, its jobs in the order they began and those still running. */
+  lock?: { lines: number; voices: readonly string[]; running: readonly string[] };
 };
 const HORIZON = 0.2;
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
