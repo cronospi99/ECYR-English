@@ -21,5 +21,5 @@ export const MODES: readonly Mode[] = [
   { id: 'deduction', title: ['Deduction', 'Deducción'], topic: 'must / might / can\'t', level: 'B1–C1', state: 'ready', maps: ['crank', 'lamp', 'raft', 'oar', 'rope', 'can'], load: () => import('./modes/deduction/DeductionGame') },
   { id: 'sequence', title: ['Sequence', 'Secuencia'], topic: 'before / after / until', level: 'A2–B2', state: 'ready', maps: ['maiden', 'homecoming', 'crates', 'silent', 'high-water', 'one-breath'], load: () => import('./modes/sequence/SequenceGame') },
   { id: 'balance', title: ['Balance', 'Equilibrio'], topic: 'comparatives, too / enough', level: 'A2–B1', state: 'ready', maps: ['lead', 'straight', 'odd', 'shelves', 'law', 'arm'], load: () => import('./modes/balance/BalanceGame') },
-  { id: 'testimony', title: ['Testimony', 'Testimonios'], topic: 'reported speech', level: 'B1–B2', state: 'soon', maps: [] },
+  { id: 'testimony', title: ['Testimony', 'Testimonios'], topic: 'reported speech', level: 'B1–B2', state: 'ready', maps: ['bell', 'cake', 'key', 'valve', 'compass', 'watch'], load: () => import('./modes/testimony/TestimonyGame') },
 ];

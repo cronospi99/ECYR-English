@@ -56,6 +56,7 @@
     "test:conditionals-lift-flow": "node scripts/test-conditionals-lift-flow.mjs",
     "test:conditionals-deduction": "node scripts/test-conditionals-deduction.mjs",
     "test:conditionals-balance": "node scripts/test-conditionals-balance.mjs && node scripts/check-conditionals-balance-text.mjs && node scripts/test-conditionals-audio-ballast.mjs",
+    "test:conditionals-testimony": "node scripts/test-conditionals-testimony.mjs && node scripts/test-conditionals-audio-records.mjs",
     "test:conditionals-sequence": "node scripts/test-conditionals-sequence.mjs",
     "test:conditionals-sequence-ui": "node scripts/test-conditionals-sequence-ui.mjs",
     "test:impostor": "node scripts/test-impostor.mjs",

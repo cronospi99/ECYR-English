@@ -15,5 +15,5 @@ export function look(name: string, f: Frame): Look {
   if (name === 'press') return { points: [...box(DESK.press - 1.9, DESK.press + 1.6, DESK.y - 0.35, 2.55, DESK.z, DESK.z - 0.4)], pitch: 13, yaw: -9, fov: 24 };
   if (name.startsWith('drawers:')) { const s = Number(name.slice(8)); return { points: box(s < 0 ? -9.9 : 4.4, s < 0 ? -4.4 : 9.9, 0.9, 4.75, -3.3), pitch: 4, yaw: s * -7, fov: 24 }; }
   if (name.startsWith('box:')) { const [x0, x1, y0, y1, yaw = 0, pitch = 6] = name.slice(4).split(',').map(Number); return { points: box(x0, x1, y0, y1, z + 1), pitch, yaw, fov: 26 }; } // for pictures
-  return tall ? { points: box(-4.9, 4.9, 0.0, 6.2, -0.4, z), pitch: 7, yaw: 0, fov: 26 } : { points: [...box(-9.4, 9.4, 0.5, 5.3, z), [0, 0.35, DESK.z + 0.7]], pitch: 6, yaw: 0, fov: 27 };
+  return tall ? { points: box(-4.9, 4.9, 0.0, 6.2, -0.4, z), pitch: 7, yaw: 0, fov: 26 } : { points: [...box(-6.4, 6.4, 0.9, 4.5, z), [0, 0.72, DESK.z + 0.7]], pitch: 6, yaw: 0, fov: 26 };
 }

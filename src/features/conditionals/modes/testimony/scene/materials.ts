@@ -53,6 +53,6 @@ export function pipeMaterial(u: Uniforms, pulse: { value: THREE.Vector4 }) {
     transparent: true, depthWrite: false, uniforms: { ...u, uPulse: pulse } as unknown as Record<string, THREE.IUniform>,
     vertexShader: 'varying vec3 vP,vN; void main(){ vP=position; vN=normal; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
     fragmentShader: `uniform vec4 uPulse; varying vec3 vP,vN; ${LAMP_GLSL} void main(){ vec3 V=normalize(cameraPosition-vP), N=normalize(vN); float f=1.-max(dot(N,V),0.), e=f*f*f; vec3 q=vP-uPulse.xyz; float near=exp(-dot(q,q)*2.2)*uPulse.w;
-      vec3 m=lampMirror(vP,reflect(-V,N),.12,8)*.10; vec3 c=vec3(.06,.17,.145)*(.25+e*2.6)+m/(1.+1.6*m.r)+vec3(1.1,.62,.20)*near*(.25+e); gl_FragColor=vec4(c,clamp(.10+.55*e+near*.3+m.r*.5,0.,.9)); }`,
+      vec3 m=lampMirror(vP,reflect(-V,N),.12,8)*.10; vec3 c=vec3(.08,.23,.195)*(.45+e*3.)+m/(1.+1.6*m.r)+vec3(1.1,.62,.20)*near*(.25+e); gl_FragColor=vec4(c,clamp(.16+.6*e+near*.3+m.r*.5,0.,.9)); }`,
   });
 }

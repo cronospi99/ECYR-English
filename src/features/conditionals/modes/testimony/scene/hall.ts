@@ -7,7 +7,7 @@ import { BRASS, BRONZE, COPPER, DARK, FLOOR as WHITE, IRON, PALE, banner, fan, g
 import { along, plate, strip, turned } from '../../../vault/solids';
 import { BANK, BOOTH, CEILING, CELL, LAMPS, LIT, SIDE, WALL, WINDOW, tubePath } from './layout';
 
-const GOLD: RGB = [0.74, 0.44, 0.15], WALNUT: RGB = [0.24, 0.125, 0.06], OAK: RGB = [0.33, 0.185, 0.09], GREEN: RGB = [0.045, 0.125, 0.09], FACE: P3 = [Math.PI / 2, 0, 0], CARD: RGB = [0.5, 0.42, 0.26];
+const GOLD: RGB = [0.74, 0.44, 0.15], WALNUT: RGB = [0.24, 0.125, 0.06], OAK: RGB = [0.33, 0.185, 0.09], GREEN: RGB = [0.045, 0.125, 0.09], FACE: P3 = [Math.PI / 2, 0, 0], CARD: RGB = [1.15, 0.98, 0.64];
 const trace = <T extends THREE.Path>(o: T, pts: readonly (readonly [number, number])[]) => { pts.forEach(([x, y], i) => (i ? o.lineTo(x, y) : o.moveTo(x, y))); o.closePath(); return o; };
 const extrude = (s: THREE.Shape, depth: number) => raw(new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false }));
 /** Window of steps, wide and low, as the front of a theatre. */
@@ -58,7 +58,7 @@ function bank(b: Builder, s: 1 | -1, fine: boolean) {
     const x = s * (x0 + (i + 0.5) * CELL.w), y = y0 + (j + 0.5) * CELL.h, q = ((i * 7 + j * 13 + (s > 0 ? 3 : 0)) % 9) / 9, tone: RGB = [OAK[0] * (0.62 + q * 0.5), OAK[1] * (0.6 + q * 0.5), OAK[2] * (0.6 + q * 0.5)], g = front(i, j);
     g.uv = []; for (let k = 0; k < g.p.length; k += 3) g.uv.push(q * 3.1 + g.p[k + 1] * 0.9, q * 5.3 + i * 0.37 + g.p[k] * 0.5); // the grain runs along the drawer
     b.add('wood', g, { at: [x, y, z - 0.05], color: tone });
-    if (fine || j < 10) { b.add('metal', frame, { at: [x, y + 0.095, z + 0.035], color: BRASS, kind: -0.1 }); b.add('stone', card, { at: [x, y + 0.095, z + 0.051], color: CARD, kind: KIND.paint }); b.add('metal', pull, { at: [x, y - 0.075, z + 0.035], color: GOLD }); }
+    if (fine || j < 10) { b.add('metal', frame, { at: [x, y + 0.095, z + 0.035], color: BRASS, kind: -0.1 }); b.add('wood', card, { at: [x, y + 0.095, z + 0.051], color: CARD }); b.add('metal', pull, { at: [x, y - 0.075, z + 0.035], color: GOLD }); }
   }
   for (let i = 0; i <= cols; i += 2) b.box('metal', s * (x0 + i * CELL.w), (y0 + y1) / 2, z + 0.03, 0.06, y1 - y0, 0.09, { color: i % 4 ? BRONZE : BRASS, b: 0.012, solid: false });
   // rail and ladder
@@ -74,7 +74,7 @@ function booth(b: Builder, i: number, fine: boolean) {
   b.box('stone', x, floor - 0.06, (front + back) / 2, w, 0.1, d, { color: DARK, b: 0 }); b.box('metal', x, top + 0.36, (front + back) / 2, w, 0.06, d, { color: BRONZE, b: 0 });
   // light of the booth: a fan of glass over the head of the witness and two bars
   for (let k = -3; k <= 3; k++) { const a = k * 0.34; b.add('glow', strip([Math.sin(a) * 0.3, Math.cos(a) * 0.3], [Math.sin(a) * 0.74, Math.cos(a) * 0.74], 0.1, 0.04, 0.008), { at: [x, top - 0.72, back + 0.04], color: [1.9, 0.85, 0.24], kind: LIT.booth[i] }); }
-  b.box('glow', x, (sill + top) / 2 - 0.3, back + 0.03, w - 0.62, top - sill - 1.0, 0.02, { color: [0.62, 0.3, 0.095], kind: LIT.booth[i], b: 0, solid: false }); for (const q of [-1, 0, 1]) b.box('metal', x + q * 0.33, (sill + top) / 2 - 0.3, back + 0.06, 0.03, top - sill - 1.0, 0.03, { color: BRONZE, b: 0, solid: false }); // alabaster behind the witness
+  for (let q = -3; q <= 3; q++) for (let j = 0; j < 4; j++) { const v = (1 - Math.abs(q) * 0.24) * (0.3 + j * 0.13); b.box('glow', x + q * 0.27, sill + 0.06 + (j + 0.5) * 0.36, back + 0.03, 0.245, 0.335, 0.02, { color: [0.95 * v, 0.44 * v, 0.13 * v], kind: LIT.booth[i], b: 0, solid: false }); } // alabaster behind the witness
   for (const s of [-1, 1]) b.box('glow', x + s * (hw - 0.16), (sill + top) / 2 - 0.2, back + 0.05, 0.05, top - sill - 0.9, 0.04, { color: [1.7, 0.8, 0.24], kind: LIT.booth[i], b: 0, solid: false });
   // counter: marble with a frame, and the horn that comes out of it
   b.box('stone', x, sill / 2 + 0.02, front - 0.1, w, sill - 0.04, 0.34, { color: GREEN, kind: KIND.marble, b: 0.03 }); b.box('wood', x, sill + 0.03, front - 0.02, w + 0.02, 0.09, 0.62, { color: WALNUT, b: 0.025 }); b.box('metal', x, sill - 0.05, front + 0.1, w, 0.06, 0.08, { color: BRASS, b: 0.015, solid: false }); b.box('metal', x, 0.16, front + 0.1, w, 0.3, 0.08, { color: BRONZE, b: 0.02, solid: false });
