@@ -26,7 +26,7 @@ rama, `claude/consequence-testimony`, que sale de `claude/consequence-balance`: 
 | Duet | Balance, The Ballast Room | `claude/consequence-balance` | Terminado, `docs/RELEVO-BALANCE.md` |
 | Duet | Pulido de menús, victoria y ascensor | `claude/consequence-balance` | Terminado |
 | Claude Code | `vault/` (apertura aprobada: no cambiarla), `scene/`, `people/`, `session.ts`, `rules.ts`, `maps/` y unir las ramas | `claude/trusting-hawking-w76maz` | |
-| Claude Code | **Terminado y en producción:** más modelado en The Ballast Room y The Records Room, embarcadero del río con escalera y pasarela, y aviso para devolver la balsa. Las carpetas quedan libres | `main` | Pendiente: regrabar los clips del tutorial, que muestran el muelle anterior (`node scripts/film-conditionals-tutorial.mjs`) |
+| Claude Code | **Terminado y en producción:** más modelado en The Ballast Room y The Records Room, embarcadero del río con escalera y pasarela, y aviso para devolver la balsa. Las carpetas quedan libres | `main` | Los clips del tutorial ya muestran el muelle nuevo |
 
 - Archivos compartidos: `modes.ts`, `audio/maps.ts` y `package.json`. Cada quien agrega solo sus líneas.
 - Lógica y oraciones de `modes/deduction/`: sin cambios después de `10c95f9`.
