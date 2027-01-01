@@ -2,7 +2,7 @@
 
 Propuesta del 1 de enero de 2027. **Decisión del usuario:** el foco es el modo de condicionales. Los otros temas
 quedan como modos de juego para desarrollar después: aparecen en el menú cerrados («Coming later») y no se construye su lógica.
-Los mapas y acertijos nuevos siguen como propuesta.
+Los acertijos nuevos del río y el mapa 3 siguen como propuesta.
 Arte y sonido: `docs/arte-condicionales/GUIA.md`. Regla fija: la oración es la acción; la gramática cambia lo que pasa.
 
 ## Nombre
@@ -22,11 +22,7 @@ Deduction, Testimony (reported speech), Balance (comparativos) y Sequence (orden
 | Prepositions of place | A1–A2 | Conectar tubos y sentar personas según las instrucciones |
 
 ## Mapa 2: The Pressure Lift
-Pozo vertical de un hotel sumergido: cabina de latón, contrapeso, tanques de lastre y tres pisos que se inundan.
-**Solo condicionales**, como el río. Los comparativos quedan para el modo Balance.
-- **Contrapeso:** la cabina sube solo si pesa menos que el contrapeso; si la diferencia es demasiada, salta el freno.
-- **Esclusa:** nunca pueden estar abiertas dos puertas a la vez.
-- **Un solo generador:** alimenta dos de tres circuitos (luz, bomba, cabina).
+**Aprobado y en construcción:** `docs/plan-ascensor.md`. Solo condicionales.
 
 ## Mapa 3: The Records Room
 Archivo con tubos neumáticos y un apagón sin explicar. Es para los modos Deduction y Testimony, no para condicionales.
