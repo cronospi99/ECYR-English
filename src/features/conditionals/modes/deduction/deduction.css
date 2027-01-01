@@ -212,3 +212,9 @@
   .cnd .ded-cards .cnd-btn.cnd-plate { min-height: 44px; line-height: 1.12; }
 }
 .cnd.still .ded-curtain { transition: none; }
+/* the ending: people on one side, the score on the other */
+.ded-picture.ending img:not(.back) { width: 60%; }
+@media (orientation: portrait) {
+  .ded-picture.ending img:not(.back) { width: 100%; height: 34%; }
+  .ded-ending .cnd-rig-end { align-self: end; }
+}

@@ -310,7 +310,7 @@ export async function createDeductionScene(canvas: HTMLCanvasElement, onLost: ()
       }
       const sway = 0.94 + 0.06 * Math.sin(time * 9.3) * Math.sin(time * 5.1);
       post.intensity = lit && view.tier !== 'low' ? 15 * sway : 0;
-      flame.scale.setScalar(sway);
+      flame.scale.setScalar(sway * (view.tier === 'low' ? 2.1 : 1)); // without its light, a bigger flame
       eye.intensity += ((eyeTo ? 5.5 : 0) - eye.intensity) * Math.min(1, dt * 5);
       flash = Math.max(0, flash - dt);
       mats.web.uniforms.uTime.value = time;
