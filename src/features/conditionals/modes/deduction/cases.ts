@@ -188,7 +188,7 @@ function can(): Case {
       { id: 'bell-in-fog' },
     ],
     clues: [
-      // The bench is wet all over: nobody was sitting there in the rain.
+      // The cushion on the bench is dry: nobody rowed in the rain.
       { id: 'wet-bench', spot: 'raft', holds: not(is({ route: 'raft', sky: 'rain' })), says: ['in-the-rain', 'over-the-bridge'] },
       { id: 'wrapped-bell', spot: 'bell', holds: not(is({ route: 'raft', sky: 'fog' })), says: ['in-the-fog', 'in-the-rain'] },
       { id: 'folded-blanket', spot: 'blanket', holds: not(is({ asleep: 'Y' })), says: ['y-asleep', 'x-asleep'] },

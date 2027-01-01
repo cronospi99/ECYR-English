@@ -110,7 +110,7 @@ export const CASE_TEXT: { [I in CaseId]: CaseText<CaseKeys[I]> } = {
     question: L('Where is the crank, and who has it?', '¿Dónde está la manivela y quién la tiene?'),
     known: {
       'guard-off-raft': L(`${Y} never takes the crank onto the raft.`, `${Y} nunca lleva la manivela a la balsa.`),
-      'lamp-always-lit': L(`${X}’s lamp is always on.`, `La lámpara de ${X} siempre está encendida.`),
+      'lamp-always-lit': L(`${X} always carries a lamp, and it is always on.`, `${X} siempre lleva una lámpara, y siempre está encendida.`),
     },
     clues: {
       'full-hands': L(`${Z} is holding the fuel can with both hands.`, `${Z} sujeta el bidón con las dos manos.`),
@@ -139,12 +139,12 @@ export const CASE_TEXT: { [I in CaseId]: CaseText<CaseKeys[I]> } = {
     title: L('The Dark Lamp', 'La lámpara apagada'),
     question: L('Why is the dock lamp out, and where is the fuel can?', '¿Por qué está apagada la lámpara del muelle y dónde está el bidón?'),
     known: {
-      'bridge-means-filled': L('The can is only left on the bridge after somebody fills the lamp.', 'El bidón solo se deja en el puente después de llenar la lámpara.'),
-      'full-can-is-heavy': L('The fuel can is very heavy. It makes the raft lean.', 'El bidón pesa mucho. Inclina la balsa.'),
+      'bridge-means-filled': L('When the can is on the bridge, the lamp is always full.', 'Cuando el bidón está en el puente, la lámpara siempre está llena.'),
+      'full-can-is-heavy': L('The fuel can is very heavy. It makes the raft lean to one side.', 'El bidón pesa mucho. Inclina la balsa hacia un lado.'),
     },
     clues: {
       'dry-glass': L('There are no drops of water on the lamp.', 'No hay gotas de agua en la lámpara.'),
-      'shut-door': L('The latch on the lamp’s little door is down.', 'El pestillo de la puertita de la lámpara está bajado.'),
+      'shut-door': L('The lamp’s little door is locked.', 'La puertita de la lámpara tiene el seguro puesto.'),
       'level-raft': L('The raft is sitting flat on the water.', 'La balsa está plana sobre el agua.'),
     },
     leads: { 'level-raft': L('The can might be on the raft. Let’s look there.', 'Puede que el bidón esté en la balsa. Miremos allí.') },
@@ -156,9 +156,9 @@ export const CASE_TEXT: { [I in CaseId]: CaseText<CaseKeys[I]> } = {
       'can-on-bridge': be('The can', 'on the bridge', es('el bidón', 'estar en el puente', 'esté en el puente')),
     },
     endings: [
-      be('The lamp', 'empty, and the can is at the gate', es('la lámpara', 'estar vacía, y el bidón está en la compuerta', 'esté vacía, y el bidón está en la compuerta')),
-      be('The lamp', 'empty, and the can is on the raft', es('la lámpara', 'estar vacía, y el bidón está en la balsa', 'esté vacía, y el bidón está en la balsa')),
-      be('The lamp', 'wet, and the can is at the gate', es('la lámpara', 'estar mojada, y el bidón está en la compuerta', 'esté mojada, y el bidón está en la compuerta')),
+      be('The lamp', 'empty, and the can must be at the gate', es('la lámpara', 'estar vacía, y el bidón debe de estar en la compuerta', 'esté vacía, y el bidón esté en la compuerta')),
+      be('The lamp', 'empty, and the can must be on the raft', es('la lámpara', 'estar vacía, y el bidón debe de estar en la balsa', 'esté vacía, y el bidón esté en la balsa')),
+      be('The lamp', 'wet, and the can must be at the gate', es('la lámpara', 'estar mojada, y el bidón debe de estar en la compuerta', 'esté mojada, y el bidón esté en la compuerta')),
     ],
     closing: L('The lamp was empty. The can is at the gate, so the lamp can be filled.', 'La lámpara estaba vacía. El bidón está en la compuerta, así que se puede llenar.'),
     vars: {
@@ -171,12 +171,12 @@ export const CASE_TEXT: { [I in CaseId]: CaseText<CaseKeys[I]> } = {
     title: L('The Raft in the Net', 'La balsa en la red'),
     question: L('Who used the raft last, when, and how did they leave it?', '¿Quién usó la balsa por última vez, cuándo y cómo la dejó?'),
     known: {
-      'rain-at-midnight': L('It rained hard at midnight. The dock was dry again long before dawn.', 'Llovió fuerte a medianoche. El muelle ya estaba seco mucho antes del amanecer.'),
-      'light-at-dawn': L('At dawn it was light, so nobody needed a lamp.', 'Al amanecer había luz, así que nadie necesitaba lámpara.'),
+      'rain-at-midnight': L('It only rained at midnight, and the ground was dry again long before dawn. Walking here in the rain leaves muddy footprints.', 'Solo llovió a medianoche, y el suelo ya estaba seco mucho antes del amanecer. Caminar hasta aquí con lluvia deja huellas de barro.'),
+      'light-at-dawn': L('Whoever rows at dusk or at midnight takes a hand lamp. At dawn nobody takes one.', 'Quien rema al anochecer o a medianoche lleva una lámpara de mano. Al amanecer nadie la lleva.'),
     },
     clues: {
       'no-wet-prints': L('There are no muddy footprints on the dock.', 'No hay huellas de barro en el muelle.'),
-      'lamp-on-raft': L('There is a hand lamp on the raft.', 'Hay una lámpara de mano en la balsa.'),
+      'lamp-on-raft': L('The last rower’s hand lamp is still on the raft.', 'La lámpara de mano de quien remó por última vez sigue en la balsa.'),
       'gate-book': L(`The gate book says ${Z} was at the gate from dusk until after midnight.`, `El libro de la compuerta dice que ${Z} estuvo allí desde el anochecer hasta pasada la medianoche.`),
       'knot-in-rope': L('The raft’s rope still has a knot in it.', 'La cuerda de la balsa todavía tiene un nudo.'),
       'mended-plank': L(`${Y}’s tools are next to a plank that was mended at dusk.`, `Las herramientas de ${Y} están junto a una tabla reparada al anochecer.`),
@@ -186,9 +186,9 @@ export const CASE_TEXT: { [I in CaseId]: CaseText<CaseKeys[I]> } = {
       'at-midnight': past('The last trip', 'begun', 'began', 'at midnight', es('el último viaje', 'haber empezado a medianoche', 'haya empezado a medianoche')),
       'at-dawn': past('The last trip', 'begun', 'began', 'at dawn', es('el último viaje', 'haber empezado al amanecer', 'haya empezado al amanecer')),
       'at-dusk': past('The last trip', 'begun', 'began', 'at dusk', es('el último viaje', 'haber empezado al anochecer', 'haya empezado al anochecer')),
-      'z-used-it': past(Z, 'taken', 'took', 'the raft last', es(Z, 'haber usado la balsa en último lugar', 'haya usado la balsa en último lugar')),
-      'y-used-it': past(Y, 'taken', 'took', 'the raft last', es(Y, 'haber usado la balsa en último lugar', 'haya usado la balsa en último lugar')),
-      'forgot-to-tie': past('The last rower', 'gone', 'went', 'away without tying the raft', es('quien remó', 'haberse ido sin amarrar la balsa', 'se haya ido sin amarrar la balsa')),
+      'z-used-it': past(Z, 'taken', 'took', 'the raft out last', es(Z, 'haber sido la última persona en usar la balsa', 'haya sido la última persona en usar la balsa')),
+      'y-used-it': past(Y, 'taken', 'took', 'the raft out last', es(Y, 'haber sido la última persona en usar la balsa', 'haya sido la última persona en usar la balsa')),
+      'forgot-to-tie': past('The last rower', 'gone', 'went', 'off without tying up the raft', es('quien remó por última vez', 'haberse ido sin amarrar la balsa', 'se haya ido sin amarrar la balsa')),
     },
     endings: [
       past(X, 'taken', 'took', 'the raft at dusk and tied it loosely', es(X, 'haber usado la balsa al anochecer y haberla atado flojo', 'haya usado la balsa al anochecer')),
@@ -197,7 +197,7 @@ export const CASE_TEXT: { [I in CaseId]: CaseText<CaseKeys[I]> } = {
     ],
     closing: L(`${X} used the raft at dusk, and the loose knot slowly came undone. Everyone is fine.`, `${X} usó la balsa al anochecer y el nudo flojo se fue soltando. Todos están bien.`),
     vars: {
-      who: { name: L('Who used it last', 'Quién la usó al final'), values: who },
+      who: { name: L('Who used it last', 'Quién la usó por última vez'), values: who },
       when: { name: L('When', 'Cuándo'), values: { dusk: L('at dusk', 'al anochecer'), midnight: L('at midnight', 'a medianoche'), dawn: L('at dawn', 'al amanecer') } },
       how: { name: L('How it was left', 'Cómo quedó'), values: { forgot: L('not tied at all', 'sin amarrar'), loose: L('tied loosely', 'con el nudo flojo') } },
     },
@@ -205,56 +205,56 @@ export const CASE_TEXT: { [I in CaseId]: CaseText<CaseKeys[I]> } = {
 
   oar: {
     title: L('The Missing Oar', 'El remo perdido'),
-    question: L('Who took the oar, where to, and was the dock lamp still on?', '¿Quién se llevó el remo, adónde, y seguía encendida la lámpara del muelle?'),
+    question: L('Who took the oar, where did it go, and was the dock lamp still on?', '¿Quién se llevó el remo, adónde fue a parar, y seguía encendida la lámpara del muelle?'),
     known: {
-      'no-bridge-in-the-dark': L('Nobody walks on the broken bridge in the dark.', 'Nadie camina por el puente roto a oscuras.'),
-      'only-x-has-a-hand-lamp': L(`Only ${X} has a hand lamp.`, `Solo ${X} tiene una lámpara de mano.`),
+      'no-bridge-in-the-dark': L('When the dock lamp is out, nobody goes onto the broken bridge, not even with a hand lamp.', 'Con la lámpara del muelle apagada, nadie sube al puente roto, ni siquiera con una lámpara de mano.'),
+      'only-x-has-a-hand-lamp': L(`Only ${X} has a hand lamp. Without a light, nobody can find anything on the dock.`, `Solo ${X} tiene una lámpara de mano. Sin luz, nadie encuentra nada en el muelle.`),
       'x-stays-by-the-lamp': L(`${X} never walks away from the hand lamp.`, `${X} nunca se aleja de la lámpara de mano.`),
       'z-stays-by-the-can': L(`${Z} never walks away from the fuel can.`, `${Z} nunca se aleja del bidón.`),
-      'rain-before-dark': L('It rained all evening, until the dock lamp went out.', 'Llovió toda la tarde, hasta que se apagó la lámpara del muelle.'),
+      'rain-before-dark': L('The oar was there when the rain started. It rained until the dock lamp went out.', 'El remo estaba allí cuando empezó a llover. Llovió hasta que se apagó la lámpara del muelle.'),
     },
     clues: {
       'still-net': L('There is nothing at all in the net.', 'No hay absolutamente nada en la red.'),
       'hidden-hook': L('The hook for the oar is hidden behind some crates.', 'El gancho del remo está escondido detrás de unas cajas.'),
-      'lamp-ring-on-bridge': L(`${X}’s lamp has left fresh marks only at the foot of the bridge.`, `La lámpara de ${X} dejó marcas recientes solo al pie del puente.`),
-      'dry-ring-of-can': L('The ground under the fuel can is dry.', 'El suelo debajo del bidón está seco.'),
-      'dusty-planks': L('The dust on the bridge planks has no footprints.', 'El polvo de las tablas del puente no tiene huellas.'),
+      'lamp-ring-on-bridge': L(`${X}’s hand lamp has left fresh marks only at the foot of the bridge.`, `La lámpara de mano de ${X} dejó marcas recientes solo al pie del puente.`),
+      'dry-ring-of-can': L(`There is a dry ring on the wet ground, the size of ${Z}’s fuel can.`, `En el suelo mojado hay un círculo seco, del tamaño del bidón de ${Z}.`),
+      'dusty-planks': L('There are no footprints in the soft moss on the bridge planks.', 'No hay huellas en el musgo blando de las tablas del puente.'),
     },
-    leads: { 'dusty-planks': L('The oar might have gone to the bridge. Let’s check the planks.', 'Puede que el remo haya ido al puente. Revisemos las tablas.') },
+    leads: { 'dusty-planks': L('The oar might have gone onto the bridge. Let’s check the planks.', 'Puede que el remo haya ido a parar al puente. Revisemos las tablas.') },
     props: {
-      'to-the-net': past('The oar', 'gone', 'went', 'to the net', es('el remo', 'haber ido a parar a la red', 'haya ido a parar a la red')),
-      'to-the-bridge': past('The oar', 'gone', 'went', 'to the bridge', es('el remo', 'haber ido a parar al puente', 'haya ido a parar al puente')),
+      'to-the-net': past('The oar', 'gone', 'went', 'into the net', es('el remo', 'haber ido a parar a la red', 'haya ido a parar a la red')),
+      'to-the-bridge': past('The oar', 'gone', 'went', 'onto the bridge',es('el remo', 'haber ido a parar al puente', 'haya ido a parar al puente')),
       'to-the-gate': past('The oar', 'gone', 'went', 'to the gate', es('el remo', 'haber ido a parar a la compuerta', 'haya ido a parar a la compuerta')),
       'before-dark': past('The oar', 'gone', 'went', 'missing before the lamp went out', es('el remo', 'haber desaparecido antes de que se apagara la lámpara', 'haya desaparecido antes de que se apagara la lámpara')),
       'x-took-it': past(X, 'taken', 'took', 'the oar', es(X, 'haberse llevado el remo', 'se haya llevado el remo')),
       'z-took-it': past(Z, 'taken', 'took', 'the oar', es(Z, 'haberse llevado el remo', 'se haya llevado el remo')),
     },
     endings: [
-      past(Y, 'taken', 'took', 'the oar to the gate before dark', es(Y, 'haber llevado el remo a la compuerta antes del apagón', 'haya llevado el remo a la compuerta antes del apagón')),
-      past(X, 'taken', 'took', 'the oar to the bridge before dark', es(X, 'haber llevado el remo al puente antes del apagón', 'haya llevado el remo al puente antes del apagón')),
-      past(Z, 'taken', 'took', 'the oar to the gate after dark', es(Z, 'haber llevado el remo a la compuerta después del apagón', 'haya llevado el remo a la compuerta después del apagón')),
+      past(Y, 'taken', 'took', 'the oar to the gate before the lamp went out', es(Y, 'haber llevado el remo a la compuerta antes de que se apagara la lámpara', 'haya llevado el remo a la compuerta antes de que se apagara la lámpara')),
+      past(X, 'taken', 'took', 'the oar onto the bridge before the lamp went out', es(X, 'haber llevado el remo al puente antes de que se apagara la lámpara', 'haya llevado el remo al puente antes de que se apagara la lámpara')),
+      past(Z, 'taken', 'took', 'the oar to the gate after the lamp went out', es(Z, 'haber llevado el remo a la compuerta después de que se apagara la lámpara', 'haya llevado el remo a la compuerta después de que se apagara la lámpara')),
     ],
-    closing: L(`${Y} took the oar to the gate before dark, to help, and forgot to say so.`, `${Y} llevó el remo a la compuerta antes del apagón, para ayudar, y olvidó avisar.`),
+    closing: L(`${Y} took the oar to the gate before the lamp went out, to help, and forgot to say so.`, `${Y} llevó el remo a la compuerta antes de que se apagara la lámpara, para ayudar, y olvidó avisar.`),
     vars: {
       who: { name: L('Who took it', 'Quién se lo llevó'), values: who },
-      place: { name: L('Where it went', 'Adónde fue'), values: { bridge: L('to the bridge', 'al puente'), gate: L('to the gate', 'a la compuerta'), net: L('to the net', 'a la red') } },
+      place: { name: L('Where it went', 'Adónde fue'), values: { bridge: L('onto the bridge', 'al puente'), gate: L('to the gate', 'a la compuerta'), net: L('into the net', 'a la red') } },
       light: { name: L('When it was taken', 'Cuándo se lo llevaron'), values: { before: L('before the lamp went out', 'antes de que se apagara la lámpara'), after: L('after the lamp went out', 'después de que se apagara la lámpara') } },
     },
   },
 
   rope: {
-    title: L('The Broken Rope', 'La cuerda rota'),
-    question: L('How did the bridge rope give way, and where was everyone working?', '¿Cómo cedió la cuerda del puente y dónde trabajaba cada quien?'),
+    title: L('The Fallen Rope', 'La cuerda caída'),
+    question: L('How did the bridge rope come down, and where was everyone working?', '¿Cómo se cayó la cuerda del puente y dónde trabajaba cada quien?'),
     known: {
       'one-each': L(`${X}, ${Y} and ${Z} worked in three different places: bridge, gate and raft.`, `${X}, ${Y} y ${Z} trabajaron en tres lugares distintos: puente, compuerta y balsa.`),
       'only-wind-rubs': L('The rope can only rub against the posts when it is windy.', 'La cuerda solo puede rozar contra los postes cuando hay viento.'),
-      'lamp-leaves-soot': L(`At the gate, ${X}’s lamp leaves black marks on the low ceiling.`, `En la compuerta, la lámpara de ${X} deja marcas negras en el techo bajo.`),
+      'lamp-leaves-soot': L(`${X} always works with a lamp. At the gate, it leaves black marks on the low ceiling.`, `${X} siempre trabaja con una lámpara. En la compuerta, deja marcas negras en el techo bajo.`),
       'can-leaves-a-ring': L(`${Z} always takes the fuel can to work, and it leaves a ring on the floor.`, `${Z} siempre lleva el bidón al trabajo, y este deja un círculo en el suelo.`),
-      'wind-kills-a-flame': L('On the open bridge, the wind blows out any lamp.', 'En el puente descubierto, el viento apaga cualquier lámpara.'),
+      'wind-kills-a-flame': L('Rain doesn’t put the lamps out, but on the open bridge the wind does.', 'La lluvia no apaga las lámparas, pero en el puente descubierto el viento sí.'),
     },
     clues: {
       'frayed-end': L('The end of the rope is rough and full of loose threads.', 'La punta de la cuerda está áspera y llena de hilos sueltos.'),
-      'knot-in-ring': L('The knot is still tied to the iron ring.', 'El nudo sigue atado a la argolla de hierro.'),
+      'knot-in-ring': L('The knot is still on the iron ring.', 'El nudo sigue en la argolla de hierro.'),
       'lamp-burnt-all-night': L(`${X}’s lamp stayed on all night.`, `La lámpara de ${X} estuvo encendida toda la noche.`),
       'clean-ceiling': L('The ceiling at the gate is perfectly clean.', 'El techo de la compuerta está perfectamente limpio.'),
       'no-ring-at-gate': L('There is no ring on the floor by the gate wheel.', 'No hay ningún círculo en el suelo junto a la rueda de la compuerta.'),
@@ -274,7 +274,7 @@ export const CASE_TEXT: { [I in CaseId]: CaseText<CaseKeys[I]> } = {
       done('The rope', 'damaged', 'damage', `by the wind while ${Y} was on the bridge`, es('la cuerda', `haber sido dañada por el viento mientras ${Y} estaba en el puente`, `haya sido dañada por el viento mientras ${Y} estaba en el puente`)),
       done('The rope', 'untied', 'untie', `by hand while ${Z} was on the bridge`, es('la cuerda', `haber sido desatada a mano mientras ${Z} estaba en el puente`, `haya sido desatada a mano mientras ${Z} estaba en el puente`)),
     ],
-    closing: L('Nobody broke it: the wind rubbed the rope until it gave way.', 'Nadie la rompió: el viento la fue rozando hasta que cedió.'),
+    closing: L('Nobody broke it: the wind rubbed it against the posts until it gave way.', 'Nadie la rompió: el viento la fue rozando contra los postes hasta que cedió.'),
     vars: {
       X: { name: L(`Where ${X} was`, `Dónde estaba ${X}`), values: jobs },
       Y: { name: L(`Where ${Y} was`, `Dónde estaba ${Y}`), values: jobs },
@@ -290,11 +290,11 @@ export const CASE_TEXT: { [I in CaseId]: CaseText<CaseKeys[I]> } = {
     known: {
       'one-job-each': L('One person moved the can, one held the light and one was asleep.', 'Una persona movió el bidón, otra sostuvo la luz y otra dormía.'),
       'no-bridge-in-rain': L('Nobody crosses the bridge in the rain.', 'Nadie cruza el puente bajo la lluvia.'),
-      'z-never-rows': L(`${Z} never rows the raft.`, `${Z} nunca rema en la balsa.`),
+      'z-never-rows': L(`If the can went by raft, the person who rowed moved it. ${Z} never rows.`, `Si el bidón fue en balsa, lo movió quien remaba. ${Z} nunca rema.`),
       'bell-in-fog': L('In fog, the person who is rowing always rings the raft’s bell.', 'Con niebla, quien rema siempre toca la campana de la balsa.'),
     },
     clues: {
-      'wet-bench': L('The rower’s bench is wet all over, with no dry patch.', 'El banco de remar está mojado por completo, sin ninguna zona seca.'),
+      'wet-bench': L('The cushion on the rower’s bench is completely dry.', 'El cojín del banco de remar está completamente seco.'),
       'wrapped-bell': L('The raft’s bell is still wrapped in cloth.', 'La campana de la balsa sigue envuelta en tela.'),
       'folded-blanket': L(`${Y}’s blanket is still neatly folded.`, `La manta de ${Y} sigue bien doblada.`),
       'muddy-boots': L(`${Z}’s boots are covered in fresh mud.`, `Las botas de ${Z} están cubiertas de barro fresco.`),
@@ -312,10 +312,10 @@ export const CASE_TEXT: { [I in CaseId]: CaseText<CaseKeys[I]> } = {
     },
     endings: [
       done('The can', 'taken', 'take', `across on the raft by ${Y} while ${X} was asleep`, es('el bidón', `haber sido llevado en la balsa por ${Y} mientras ${X} dormía`, `haya sido llevado en la balsa por ${Y} mientras ${X} dormía`)),
-      done('The can', 'brought', 'bring', `over the bridge by ${Z} while ${X} was asleep`, es('el bidón', `haber sido llevado por el puente por ${Z} mientras ${X} dormía`, `haya sido llevado por el puente por ${Z} mientras ${X} dormía`)),
+      done('The can', 'brought', 'bring', `over the bridge by ${Z} while ${X} was asleep`, es('el bidón', `haber cruzado el puente en manos de ${Z} mientras ${X} dormía`, `haya cruzado el puente en manos de ${Z} mientras ${X} dormía`)),
       done('The can', 'taken', 'take', `across on the raft by ${Y} while ${Z} was asleep`, es('el bidón', `haber sido llevado en la balsa por ${Y} mientras ${Z} dormía`, `haya sido llevado en la balsa por ${Y} mientras ${Z} dormía`)),
     ],
-    closing: L(`${Y} rowed the can across while ${Z} held the light. ${X} slept through it all.`, `${Y} cruzó el bidón remando mientras ${Z} sostenía la luz. ${X} no se enteró: dormía.`),
+    closing: L(`${Y} rowed the can across while ${Z} held the light. ${X} slept through it all.`, `${Y} llevó el bidón remando al otro lado mientras ${Z} sostenía la luz. ${X} no se enteró: dormía.`),
     vars: {
       moved: { name: L('Who moved the can', 'Quién movió el bidón'), values: who },
       light: { name: L('Who held the light', 'Quién sostuvo la luz'), values: who },
@@ -352,7 +352,7 @@ function broken(f: Form, say: Certainty, slip: Slip): { modal: string; verb: str
   if (slip === 'mustnt')
     return say !== 'cant' ? null : {
       modal: 'mustn’t', verb: verbOf(f),
-      why: [`"Mustn’t" means it is not allowed. For "impossible" use "can’t": "${right}".`, `"Mustn’t" significa que está prohibido. Para "es imposible" usa "can’t": "${right}".`],
+      why: [`"Mustn’t" usually means that something is not allowed. When you are sure it is not true, use "can’t": "${right}".`, `"Mustn’t" normalmente significa que algo está prohibido. Si es seguro que no es verdad, se usa "can’t": "${right}".`],
     };
   if (f.g === 'present') {
     if (slip === 'with-to') return wrong(`to ${f.base}`, `No "to" after "${modal}"`, `Después de "${modal}" no va "to"`);
@@ -392,8 +392,8 @@ export function slipLine(caseId: string, prop: string | null, say: Certainty, sl
 export type Message = 'right' | 'under' | 'over' | 'against' | 'dead-end' | 'new-place' | 'wrong-conclusion' | 'spent';
 export const MESSAGES: Record<Message, Line> = {
   right: L('Good deduction. It goes in the notebook.', 'Buena deducción. Queda anotada en el cuaderno.'),
-  under: L('That is true, but you can be surer than that.', 'Es cierto, pero puedes estar más seguro.'),
-  over: L('You can’t be so sure yet. This could have happened instead.', 'Todavía no puedes estar tan seguro. Pudo haber pasado esto otro.'),
+  under: L('That is true, but you can be surer than that.', 'Es cierto, pero se puede afirmar con más seguridad.'),
+  over: L('You can’t be so sure yet. This is possible too.', 'Todavía no se puede asegurar tanto. Esto también es posible.'),
   against: L('That can’t be right. Look at these clues again.', 'Eso no puede ser. Mira otra vez estas pistas.'),
   'dead-end': L('Yes, it is possible. But it doesn’t lead anywhere new.', 'Sí, es posible. Pero no lleva a ningún sitio nuevo.'),
   'new-place': L('Good thinking. Now there is a new place to look.', 'Bien pensado. Ahora hay un lugar nuevo que mirar.'),

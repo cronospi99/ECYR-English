@@ -91,7 +91,9 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
 ### 2d. Otros modos (aprobados)
 - Diseño y orden en **`docs/plan-modos.md`**. Van después del río jugable y del ascensor, uno por uno, empezando por Deduction.
 - [x] Lógica de Deduction: `modes/worlds.ts` y `modes/deduction/` (6 casos); prueba `npm run test:conditionals-deduction`.
-- [ ] Deduction: oraciones (`modes/deduction/sentences.ts`, en curso), auditoría de inglés, interfaz y escena.
+- [x] Deduction: oraciones (`modes/deduction/sentences.ts`) escritas, auditadas y corregidas.
+- [ ] Deduction: interfaz y escena. La escena debe mostrar un cojín seco en el banco (`can`), un círculo seco en suelo mojado y musgo
+  en las tablas del puente (`oar`).
 
 ### 2e. Portada
 - [x] Portada aprobada por el usuario: `public/covers/consequence-engine.webp` y `-2x.webp`. Sirve de referencia de color y de

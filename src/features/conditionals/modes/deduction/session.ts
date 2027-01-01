@@ -20,7 +20,7 @@ export const LEVEL: Record<DeductionLevel, { three: number; two: number; undos: 
 export type Slip = 'with-to' | 'inflected' | 'mustnt' | 'past-form' | 'had' | 'no-been' | 'no-ing' | 'no-participle';
 export const SLIPS: Record<Grammar, readonly Slip[]> = {
   present: ['with-to', 'inflected', 'mustnt'],
-  past: ['past-form', 'had', 'mustnt'],
+  past: ['past-form', 'had'],
   continuous: ['no-been', 'no-ing'],
   passive: ['no-been', 'no-participle'],
 };
