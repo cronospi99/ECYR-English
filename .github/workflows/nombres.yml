@@ -1,0 +1,47 @@
+# Temporary: looks at the names of the characters in a real browser. Only on this branch; removed before merging.
+name: Nombres
+on:
+  push:
+    branches: ['claude/consequence-nombres']
+    paths: ['scripts/nombres-ci/**', '.github/workflows/nombres.yml']
+permissions:
+  contents: write
+concurrency: { group: nombres, cancel-in-progress: true }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        run:
+          - { id: wide, cmd: 'node scripts/nombres-ci/river.mjs 1366x768 medium en real medium' }
+          - { id: wide-es, cmd: 'node scripts/nombres-ci/river.mjs 1366x768 easy es real low' }
+          - { id: side, cmd: 'node scripts/nombres-ci/river.mjs 844x390 medium en real low' }
+          - { id: tall, cmd: 'node scripts/nombres-ci/river.mjs 390x844 medium en real low' }
+          - { id: tall-es, cmd: 'node scripts/nombres-ci/river.mjs 390x844 hard es real low' }
+          - { id: plain, cmd: 'node scripts/nombres-ci/river.mjs 1366x768 medium en 2d; node scripts/nombres-ci/river.mjs 1366x768 medium en grey' }
+          - { id: deduction, cmd: 'node scripts/test-conditionals-deduction-ui.mjs desktop phone side' }
+          - { id: deduction-look, cmd: 'node scripts/nombres-ci/deduction.mjs' }
+          - { id: tutorial, cmd: 'node scripts/shoot-conditionals-tutorial.mjs shots 1366x768 844x390 390x844' }
+          - { id: tutorial-es, cmd: 'node scripts/shoot-conditionals-tutorial.mjs shots/es 1366x768 390x844 --lang es' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: |
+          git config user.email ci@example.com; git config user.name ci
+          for b in deduction tutorial ciudad; do git merge --no-edit origin/claude/consequence-$b; done
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          set +e; bash -c "${{ matrix.run.cmd }}" > out.txt 2>&1; r=$?; cat out.txt
+          echo "::notice title=${{ matrix.run.id }} exit $r::$(grep -v '^::' out.txt | tail -n 30 | cut -c1-400 | sed 's/%/%25/g' | awk '{printf "%s%%0A",$0}')"
+          exit $r
+      - if: always()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          [ -d shots ] || exit 0
+          tar -cf s.tar -C shots . && base64 -w0 s.tar > s.b64 && jq -n --rawfile c s.b64 '{content:$c,encoding:"base64"}' > s.json
+          echo "::notice title=blob ${{ matrix.run.id }}::$(gh api repos/$GITHUB_REPOSITORY/git/blobs --input s.json --jq .sha)"
