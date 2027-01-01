@@ -187,21 +187,22 @@ export function surface(u: Uniforms, kind: Surface, o: THREE.MeshStandardMateria
         { float occ=1.-.8*vSurf.y; outgoingLight-=(reflectedLight.indirectDiffuse+reflectedLight.indirectSpecular)*(1.-occ);
           if(wet>.02){ vec3 V=normalize(cameraPosition-vWP), Nw=inverseTransformDirection(normal,viewMatrix), R=reflect(-V,Nw);
             float F=.035+.965*pow(1.-max(dot(V,Nw),0.),5.);
-            vec3 mir=lampMirror(vWP,R,.05+roughnessFactor*.34,${COUNT})*F*wet*1.9; outgoingLight+=mir/(1.+1.5*max(mir.r,max(mir.g,mir.b)))*occ; // never burns if(gold>.02) outgoingLight+=min(lampMirror(vWP,R,.11,${COUNT}),vec3(2.))*vec3(.9,.74,.48)*gold*.26*occ; } }
+            vec3 mir=lampMirror(vWP,R,.05+roughnessFactor*.34,${COUNT})*F*wet*1.9; outgoingLight+=mir/(1.+1.5*max(mir.r,max(mir.g,mir.b)))*occ; if(gold>.02) outgoingLight+=min(lampMirror(vWP,R,.11,${COUNT}),vec3(2.))*vec3(.9,.74,.48)*gold*.26*occ; } }
         #include <opaque_fragment>`)
-      .replace('#include <aomap_fragment>', kind === 'metal' ? '' : 'reflectedLight.directSpecular=min(reflectedLight.directSpecular*.07,vec3(.16)); // the lamps are mirrored by shape further down');
+      .replace('#include <aomap_fragment>', kind === 'metal' ? '' : 'reflectedLight.directSpecular=min(reflectedLight.directSpecular*.07,vec3(.06)); // the lamps are mirrored by shape further down');
   };
   m.customProgramCacheKey = () => `river-${kind}`;
   return m;
 }
+const LIT = new WeakSet<THREE.Material>(); // not in userData: clone() would copy the mark without the shader
 /** People stand out without washing the picture: a soft fill that keeps the colour of their clothes, and a thin cold
  *  edge from the great window. Call it once per character (safe to repeat); it only touches their own materials. */
 export function lightPerson(root: THREE.Object3D) {
   root.traverse((o) => {
     const list = (o as THREE.Mesh).material;
     for (const m of (Array.isArray(list) ? list : list ? [list] : []) as THREE.MeshStandardMaterial[]) {
-      if (!m.isMeshStandardMaterial || m.userData.lit) continue;
-      m.userData.lit = true;
+      if (!m.isMeshStandardMaterial || LIT.has(m)) continue;
+      LIT.add(m);
       const before = m.onBeforeCompile.bind(m), key = m.customProgramCacheKey();
       m.onBeforeCompile = (s, r) => {
         before(s, r);

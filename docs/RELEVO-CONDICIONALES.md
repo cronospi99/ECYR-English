@@ -1,6 +1,6 @@
 # Relevo para Duet: juego de condicionales (el río)
 
-**Estado al 1 de enero de 2027, 02:30 UTC.** Se actualiza en cada avance; el último commit que toca este archivo dice qué
+**Estado al 1 de enero de 2027, 02:40 UTC.** Se actualiza en cada avance; el último commit que toca este archivo dice qué
 tan reciente es. Si una sesión se corta por el límite de uso, lo que haya sin guardar se pierde, pero lo de aquí no.
 
 ## Empieza aquí
@@ -38,7 +38,7 @@ Todo en `src/features/conditionals/`.
 | Reglas, mapa y oraciones | `rules.ts`, `maps/river.ts`, `sentences.ts`, `session.ts` | Terminado. Inglés auditado dos veces. No tocar salvo error |
 | Música y efectos | `audio/` | Terminado. `createScore()` da la B; `{ style: 'swing' }`, la A |
 | Física | `physics/` | Terminado. Jolt con respaldo cinemático. `physics/layout.ts` es la **única fuente de medidas** |
-| Escena 3D | `scene/` | Aceptada; quedan retoques cortos |
+| Escena 3D | `scene/` | Terminada |
 | Interfaz | `Game.tsx`, `ui/`, `feedback.ts` | Funciona completa; faltan ajustes visuales |
 | Unión escena + física | `ui/sceneAdapter.ts`, `ui/Stage.tsx`, `ui/flags.ts` | Empezada. Se ve con `?scene=real`; por defecto sale la vista de bloques |
 | Personaje Y | `public/models/conditionals/`, `scripts/conditionals-people/` | Terminado, con retoques pendientes |
@@ -50,8 +50,8 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
 
 ### 1. Escena (`scene/`)
 - [x] Segunda ronda aceptada: encuadre, ventanal, puente roto, color, agua, materiales y `setFocus` para celular.
-- [ ] Retoques: incrustaciones del suelo más finas y de latón (parecen pintura amarilla), luz de relleno para las personas,
-      ciudad más déco, brillo quemado del suelo en vertical `far`.
+- [x] Retoques de suelo, ciudad, luz de las personas y brillo en vertical.
+- **Conectar** `view.lightPerson(personaje)` una vez por persona (y otra si se clona su material).
 - En celular empieza en `setFocus('near')`: con `'all'` las personas miden 23 px.
 - Límites de la escena sola: media ≤120 llamadas de dibujo y 300.000 triángulos; baja ≤75 y 120.000. Brillo: tabla de la
   guía, sección 5.
