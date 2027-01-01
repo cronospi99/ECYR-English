@@ -62,6 +62,11 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
 - [ ] Cifras modernas (`lining-nums`): el 0 parece una «o».
 - [ ] Puntos suspensivos que quedan solos en una línea.
 
+- [ ] **Pasada de precisión gráfica** pedida por el usuario: pausa, ajustes y cuaderno se ven planos; material real (latón con
+      bisel, mármol, remaches), jerarquía e iconos en los botones, cinco estados con relieve, perillas en vez de deslizadores
+      genéricos y título grabado.
+- Propuesta de nombre, otros temas, segundo mapa y acertijos: `docs/ideas-mapas-logica.md` (sin aprobar).
+
 ### 3. Personajes
 - [x] Módulo `people/` (`loadPeople`, `create`, `play`, `lampPosition`, `dispose`) y los tres grupos con variantes.
 - [ ] Revisar dentro del juego que el amarillo de Y no se vea ocre (`fill` en `people/looks.ts`).
