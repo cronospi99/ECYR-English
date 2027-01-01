@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- The Balance mode on its own, for whoever works on it: `npm run dev` and open /scripts/conditionals-balance-game.html
+     ?case=lead|straight|odd|shelves|law|arm opens a case · ?view=2d without WebGL · ?fps=1 frame counter. It is not part of the app. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="data:," />
+    <title>Balance · lab</title>
+    <style>html, body { margin: 0; background: #0f130e; }</style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      import { createElement } from 'react';
+      import { createRoot } from 'react-dom/client';
+      import Game from '/src/features/conditionals/modes/balance/BalanceGame.tsx';
+      const root = createRoot(document.getElementById('root'));
+      root.render(createElement(Game, { onExit: () => root.unmount() }));
+    </script>
+  </body>
+</html>

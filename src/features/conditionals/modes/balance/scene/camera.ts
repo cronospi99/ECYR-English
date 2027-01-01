@@ -13,6 +13,7 @@ export function look(name: Focus | string, f: Frame, c: { left: number; right: n
   if (name === 'all') return tall ? { points: box(x - 4.1, x + 4.1, 0.1, 9.6, 3.2), pitch: 7, yaw: -4, fov: 26 } : { points: box(x - 4.4, TANK.x1 + 0.2, 0.1, 9.6, 3.2), pitch: 7, yaw: 0, fov: 26 };
   if (name === 'bench') return { points: [[x - Math.max(c.left, c.counter), 0.35, 3.2], [x + Math.max(c.right, c.counter), 0.35, 3.2], [x - c.left, 3, 0], [x + c.right, 3, 0], [x, SCALE.dial + SCALE.dialR + 0.35, 0]], pitch: 8, yaw: -3, fov: 24 };
   if (name === 'trial') return { points: [...box(TRIAL.x - 1.5, TRIAL.x + 1.5, 0.2, TRIAL.top + 1.5, 0)], pitch: 6, yaw: 4, fov: 24 };
+  if (name.startsWith('box:')) { const [x0, x1, y0, y1] = name.slice(4).split(',').map(Number); return { points: [[x0, y0, 0.5], [x1, y0, 0.5], [x0, y1, 0], [x1, y1, 0]], pitch: 7, yaw: -4, fov: 26 }; } // for pictures
   const r = c.boom ? 4.4 : 2.9, l = 2.9, mid = TANK.x;
   if (name === 'load') return { points: [[mid - l, 5.0, 0.5], [mid + r, 5.0, 0.5], [mid, c.roof ? 10.3 : 9.0, 0]], pitch: 5, yaw: 0, fov: 24 };
   if (name === 'dive') return { points: [[mid - (tall ? l : 4.4), 0.25, 1.7], [mid + (tall ? r : 4.4), 0.25, 1.7], [mid, c.roof ? 10.3 : 8.9, 0]], pitch: 6, yaw: 0, fov: 26 };

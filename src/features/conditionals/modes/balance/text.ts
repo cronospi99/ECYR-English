@@ -18,7 +18,7 @@ const NUMBER: Record<string, { one: string; many: string; es: string; esMany: st
 export const THINGS: Record<string, { en: string; es: string }> = {
   anchor: { en: 'the anchor', es: 'el ancla' }, bell: { en: 'the bell', es: 'la campana' }, wheel: { en: 'the wheel', es: 'el timón' },
   lantern: { en: 'the lantern', es: 'el farol' }, horn: { en: 'the horn', es: 'la bocina' },
-  trunk: { en: 'the trunk', es: 'el baúl' }, sack: { en: 'the sack', es: 'el saco' }, drum: { en: 'the drum', es: 'el bidón' },
+  trunk: { en: 'the trunk', es: 'el baúl' }, sack: { en: 'the sack', es: 'el saco' }, drum: { en: 'the drum', es: 'el tambor' },
   basket: { en: 'the basket', es: 'la canasta' }, suitcase: { en: 'the suitcase', es: 'la maleta' },
   small: { en: 'the small barrel', es: 'el barril pequeño' }, medium: { en: 'the medium barrel', es: 'el barril mediano' }, big: { en: 'the big barrel', es: 'el barril grande' },
 };
