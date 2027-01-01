@@ -7,6 +7,8 @@ export const WALL = ROOM.z0;
 /** The slab of the upper floor: front edge, and how far the picture goes on to the sides. */
 export const SLAB = { front: 4.1, side: 19 } as const;
 export const CEILING = 11.55;
+/** How far towards the camera the side walls come (at x = ±SLAB.side). */
+export const FLANK = 20;
 /** Pilasters of the back wall; the lift stands in the wide bay, the exit in the one on its right. */
 export const PILLARS = [-16.1, -11.5, -6.9, -2.3, 4.1, 8.7, 13.3, 17.9] as const;
 export const EXIT = { x: 6.4, y: FLOOR.deck, z: WALL + 0.1, w: 2.5, h: 3.3 } as const;

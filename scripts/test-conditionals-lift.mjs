@@ -184,6 +184,18 @@ for (const [s, n] of [[ready, 'down'], [above, 'up']]) for (const e of ['runaway
   ok(resting(ph, s), `${e} ${n} leaves everything as it was`);
   ok(e === 'runaway' ? sparks > 0.9 && move > 3 && kinds.includes('spark') : sparks === 0 && move < 0.06, `${e} ${n} sparks ${sparks.toFixed(2)} move ${move.toFixed(2)}`);
 }
+// No automatic picture looks past the hotel: from side to side there is a wall, above a frieze and below the floor.
+{
+  const { Shot, solveShot } = await at('scene/camera.ts'), { look, freeArea } = await at('scene-lift/camera.ts'), { CEILING, FLANK, SLAB } = await at('scene-lift/layout.ts');
+  const THREE = await jiti.import('three'), places = { cabin: [0, 0, 0], panel: [-4.6, 2, -2.4], generator: [-7.5, 2.2, -1], pump: [6.5, 1.9, 0], sea: [6.9, 1.5, -1], cable: [-2, 7, 0], exit: [6.4, 7.9, -3], winch: [-9, 1, 0] };
+  for (const [w, heights] of [[1024, [300, 354, 420, 600]], [1280, [380, 430, 540, 720]], [1366, [361, 433, 546, 768]], [1920, [520, 640, 790, 1080]], [390, [183, 264, 436, 620]], [844 * 0.49, [390]]]) for (const h of heights) for (const name of ['all', 'bottom', 'top', ...Object.keys(places)]) for (const y of name === 'cabin' ? [0, 3, 6] : [0]) {
+    const f = { width: w, height: h }, c = places[name], s = solveShot({ ...f, safe: freeArea(f) }, look(name, f, () => c && new THREE.Vector3(c[0], c[1] + y, c[2])), new Shot());
+    const ray = (i, j) => new THREE.Vector3(s.ox + (i * w * s.perPx) / 2, s.oy + (j * h * s.perPx) / 2, -1).applyQuaternion(s.quat), wall = (d) => s.pos.clone().addScaledVector(d, (d.x < 0 ? -SLAB.side - s.pos.x : SLAB.side - s.pos.x) / d.x);
+    const open = [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]].filter(([i, j]) => { const d = ray(i, j), back = s.pos.z + (d.z * (-3.2 - s.pos.z)) / d.z, t = (back - s.pos.z) / d.z; return Math.abs(s.pos.x + d.x * t) > SLAB.side && wall(d).z > FLANK && (d.y > 0 || s.pos.y + d.y * ((SLAB.side - Math.abs(s.pos.x)) / Math.abs(d.x)) > 0); });
+    const up = ray(0, 1), t = (4.75 - s.pos.z) / up.z;
+    ok(!open.length && (s.pos.y + up.y * t < CEILING + 10.6), `${name} at ${Math.round(w)}x${h} looks past the hotel ${JSON.stringify(open)}`);
+  }
+}
 // A ride is there to be watched: 4 to 5 seconds on the way, and neither the speed nor the push ever leap.
 for (const [from, to, o, what] of [[ready, above, { weight: 5, force: 1 }, 'up, lively'], [ready, above, { weight: 3, force: 0 }, 'up, gentle'], [above, ready, { weight: 2, force: 0.5 }, 'down'], [above, ready, {}, 'by the winch']]) {
   const ph = make(from), at = [], dt = 1 / 60;

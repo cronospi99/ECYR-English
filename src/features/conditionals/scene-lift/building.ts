@@ -3,9 +3,9 @@
 import * as THREE from 'three';
 import { Builder, lathe, prism, random, raw, sheet, tube, type RGB, type Raw } from '../scene/builder';
 import { KIND } from '../scene/materials';
-import { BRASS, BRONZE, COPPER, DARK, FLOOR as WHITE, GREEN, AMBER, IRON, LAMP, PAINT, PALE, STONE, TIMBER, chevron, fan, gauge, lantern, pipe, rail, rivets, valve, vial } from '../scene/kit';
+import { BRASS, BRONZE, COPPER, DARK, FLOOR as WHITE, GREEN, AMBER, IRON, LAMP, PAINT, PALE, STONE, TIMBER, archFrame, chevron, fan, gauge, lantern, pipe, rail, rivets, valve, vial } from '../scene/kit';
 import { DECK_THICKNESS, DOOR, FLOOR, SHAFT, WHEEL } from '../physics/lift/layout';
-import { CEILING, COLUMNS, DRAIN, EXIT, LIT, PILLARS, SLAB, WALL } from './layout';
+import { CEILING, COLUMNS, DRAIN, EXIT, FLANK, LIT, PILLARS, SLAB, WALL } from './layout';
 import { buildPlant } from './plant';
 
 const FRONT: [number, number, number] = [Math.PI / 2, 0, 0];
@@ -87,6 +87,36 @@ function sofa(b: Builder, x: number, y: number, z: number, w: number, ry = 0) {
   put('stone', 0, 0.3, 0, w, 0.34, 0.85, VELVET, 0.5); put('stone', 0, 0.62, -0.34, w, 0.62, 0.22, VELVET, 0.5);
   for (const k of [-1, 1]) { put('stone', k * (w / 2 + 0.06), 0.42, 0.03, 0.24, 0.56, 0.9, VELVET, 0.5); put('metal', k * (w / 2 + 0.06), 0.72, 0.03, 0.26, 0.05, 0.92, BRASS, 0); }
   put('metal', 0, 0.09, 0, w + 0.3, 0.07, 0.9, BRASS, 0);
+}
+
+/** The two side walls of the atrium. A low, wide screen looks past the ends of the back wall: there is always hotel there.
+    Marble pilasters, a tall window with the light of the sea between them, and the mouldings of the front going on. */
+function flanks(b: Builder, fine: boolean) {
+  const S = SLAB.side, top = CEILING + 10.6, deck = FLOOR.deck, step = fine ? 2.3 : 4.6;
+  // what the last pilasters leave open beside them
+  b.box('stone', (-S + PILLARS[0]) / 2, CEILING / 2, WALL - 0.25, PILLARS[0] + S, CEILING, 0.5, { color: PAINT, kind: KIND.paint, solid: false });
+  b.box('stone', (S + PILLARS[7]) / 2, CEILING / 2, WALL - 0.25, S - PILLARS[7], CEILING, 0.5, { color: PAINT, kind: KIND.paint, solid: false });
+  for (const s of [-1, 1] as const) {
+    const ry = (-s * Math.PI) / 2, x = (d: number) => s * (S - d);
+    b.add('stone', sheet(-s as 1 | -1, 0, top, WALL, FLANK, s * S, step), { color: PAINT, kind: KIND.paint });
+    b.walls.push([Math.min(s * S, s * (S + 0.5)), 0, WALL, Math.max(s * S, s * (S + 0.5)), CEILING, FLANK]);
+    const long = (y: number, h: number, d: number, color: RGB, name = 'metal') => b.box(name, x(d / 2), y, (WALL + FLANK) / 2, d, h, FLANK - WALL, { color, kind: name === 'metal' ? 0 : KIND.marble, b: 0, solid: false });
+    long(0.45, 0.9, 0.16, DARK, 'stone'); long(0.94, 0.08, 0.22, BRASS);
+    long(deck - 0.2, 0.5, 0.2, DARK, 'stone'); long(deck + 0.07, 0.07, 0.3, BRASS); long(deck - 0.5, 0.12, 0.28, BRONZE);
+    long(CEILING - 0.2, 0.5, 0.24, DARK, 'stone'); long(CEILING - 0.48, 0.1, 0.32, BRASS);
+    for (let k = 0, z = WALL + 1.1; z < FLANK; z += 4.6, k++) {
+      b.box('stone', x(0.2), CEILING / 2, z, 0.4, CEILING, 1.1, { color: DARK, kind: KIND.marble, b: 0.05, solid: false });
+      for (const q of [-1, 0, 1]) for (const [y0, y1] of [[1.2, deck - 0.8], [deck + 0.5, CEILING - 0.8]]) b.box('metal', x(0.44), (y0 + y1) / 2, z + q * 0.32, 0.08, y1 - y0 - Math.abs(q) * 0.5, 0.09, { color: q ? BRONZE : BRASS, b: 0, solid: false });
+      if (fine && k < 4) { fan(b, x(0.42), deck - 1.15, z, ry, 0.5, 7); fan(b, x(0.42), CEILING - 1.2, z, ry, 0.5, 7); }
+      if (z + 4.6 > FLANK) break;
+      for (const y of [1.3, deck + 0.75]) { // a window on each floor
+        archFrame(b, x(0), y, z + 2.3, ry, 2.7, 3.55, 0.16, 0.2, BRASS);
+        b.add('glow', sheet(-s as 1 | -1, y + 0.08, y + 3.4, z + 1.06, z + 3.54, s * (S - 0.03), 9), { color: [0.03, 0.125, 0.12], kind: LIT.deck });
+        for (const q of [-0.62, 0, 0.62]) b.box('metal', x(0.08), y + 1.75, z + 2.3 + q, 0.1, 3.4, 0.06, { color: BRONZE, b: 0, solid: false });
+        for (const q of [1.0, 2.1]) b.box('metal', x(0.08), y + q, z + 2.3, 0.1, 0.06, 2.5, { color: BRONZE, b: 0, solid: false });
+      }
+    }
+  }
 }
 
 function shaft(b: Builder, fine: boolean) {
@@ -267,6 +297,7 @@ export function buildHotel(fine: boolean) {
   palm(b, -14.2, deck, 0.4, 2.0, 1.2, 51); palm(b, 9.6, deck, -0.2, 1.9, 1.15, 52); palm(b, -7.4, deck, 1.4, 1.5, 0.95, 54);
   rail(b, x0 - 0.05, -2.9, x0 - 0.05, -1.45, deck); rail(b, x1 + 0.05, -2.9, x1 + 0.05, -1.45, deck);
 
+  flanks(b, fine);
   shaft(b, fine);
   buildPlant(b, fine);
   b.shade(2.2, fine ? 12 : 8);
