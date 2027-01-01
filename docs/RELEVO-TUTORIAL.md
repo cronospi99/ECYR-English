@@ -6,7 +6,7 @@ publica sin su permiso.**
 
 ## Qué es
 
-Diez capítulos y 27 frases cortas, cerca de 1:25, con la voz de Ava y subtítulos en inglés o español. Cuenta el mapa del río:
+Diez capítulos y 26 frases cortas, cerca de 1:20, con la voz de Ava y subtítulos en inglés o español. Cuenta el mapa del río:
 
 | Capítulo | Qué enseña |
 |---|---|
@@ -22,7 +22,8 @@ Diez capítulos y 27 frases cortas, cerca de 1:25, con la voz de Ava y subtítul
 | You win | Estrellas y otras formas de ganar |
 
 Nada está escrito a mano que el juego pueda contradecir: placas, oraciones y números salen de una partida real (`tutorial/story.ts`,
-con `session.ts`), y los nombres, de `crew.ts`. El fondo son diez clips de la escena real del juego.
+con `session.ts`), y los nombres, de `crew.ts`. El fondo son diez clips de la escena real del juego, grabados ya con la ciudad nueva de
+`claude/consequence-ciudad`: conviene unir las dos ramas juntas.
 
 ## Archivos: todos nuevos
 

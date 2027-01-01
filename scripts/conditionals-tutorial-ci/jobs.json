@@ -1,30 +1,14 @@
 [
  {
-  "name": "f-wide",
-  "run": "timeout 20m node scripts/shoot-conditionals-tutorial.mjs out 1366x768"
+  "name": "g-still",
+  "run": "timeout 20m node scripts/shoot-conditionals-tutorial.mjs out 390x844 844x390 --still yes --per 2 --dpr 2"
  },
  {
-  "name": "f-phones",
-  "run": "timeout 20m node scripts/shoot-conditionals-tutorial.mjs out 844x390 390x844 --dpr 2"
+  "name": "g-cross",
+  "run": "timeout 20m node scripts/shoot-conditionals-tutorial.mjs out 1366x768 844x390 --at 49,50,51,52,53,54,55,56,57,58 --dpr 2"
  },
  {
-  "name": "f-es",
-  "run": "timeout 20m node scripts/shoot-conditionals-tutorial.mjs out 1920x1080 844x390 --lang es"
- },
- {
-  "name": "f-still",
-  "run": "timeout 20m node scripts/shoot-conditionals-tutorial.mjs out 1366x768 390x844 --still yes"
- },
- {
-  "name": "f-voice",
-  "run": "timeout 20m node scripts/shoot-conditionals-tutorial.mjs out 1366x768 --voice yes"
- },
- {
-  "name": "f-voice-phone",
-  "run": "timeout 20m node scripts/shoot-conditionals-tutorial.mjs out 390x844 --voice yes"
- },
- {
-  "name": "f-old",
-  "run": "npm run -s build | tail -2; timeout 15m npx playwright test e2e/tutorials.spec.ts"
+  "name": "g-img",
+  "run": "timeout 20m node scripts/shoot-conditionals-tutorial.mjs out 1366x768 --dpr 2 --at 20.9,28.4,49.2,76.5"
  }
 ]

@@ -48,7 +48,7 @@ function Background({ c, l }: { c: Clock; l: Lay }) {
   const near = on === 'river' && !c.on('powers') ? 1.03 + 0.03 * Math.sin(c.t / 5) : 1;
   // the machine hides the lower half: the raft that fills up is brought above it
   const lift = on === 'board' && l.kind !== 'tall' ? easeInOut(clamp01(crossUp(c))) : 0, zoom = l.kind === 'short' ? 0.35 : 0.2;
-  const move = lift > 0 ? `translateY(${-lift * (l.kind === 'short' ? 314 : 180)}px) scale(${1 + zoom * lift})` : near === 1 ? undefined : `scale(${near})`;
+  const move = lift > 0 ? `translateY(${-lift * (l.kind === 'short' ? 244 : 116)}px) scale(${1 + zoom * lift})` : near === 1 ? undefined : `scale(${near})`;
   return (
     <div className="absolute overflow-hidden" style={box(l.film)}>
       <div className="absolute inset-0" style={{ transformOrigin: lift > 0 ? '50% 0' : undefined, transform: move, filter: dark > 0.02 ? `blur(${7 * dark}px) brightness(${1 - 0.5 * dark})` : undefined }}>
