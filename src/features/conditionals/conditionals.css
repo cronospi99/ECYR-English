@@ -351,6 +351,7 @@
   .cnd-cross > .cnd-actions { grid-area: actions; flex-direction: column; align-items: stretch; justify-content: center; margin: 0; }
   .cnd-cross .cnd-token { max-width: 250px; }
   .cnd-cross .cnd-token .cnd-medal { width: 84px; height: 84px; }
+  .cnd-cross:has(.cnd-news) .cnd-token .cnd-medal { width: 64px; height: 64px; }
 }
 
 /* wide screens: while choosing, the plates speak for themselves and the machine stays at about a quarter of the screen */
