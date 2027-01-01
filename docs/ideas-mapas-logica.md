@@ -1,11 +1,11 @@
 # Juego de lógica: temas, segundo mapa y acertijos (propuesta)
 
-Propuesta del 1 de enero de 2027. **El usuario aún no ha elegido**: no construir nada de aquí sin su visto bueno.
+Propuesta del 1 de enero de 2027. El nombre ya está elegido; **temas, mapas y acertijos
+siguen sin aprobar**: no construirlos sin su visto bueno.
 Arte y sonido: `docs/arte-condicionales/GUIA.md`. Regla fija: la oración es la acción; la gramática cambia lo que pasa.
 
 ## Nombre
-Provisional en el menú: **Brasswater** («Every sentence moves the machine»). Otras opciones: The Consequence Engine,
-If the Tide Turns, Tidelock. El nombre no debe decir «conditionals», porque habrá más temas.
+**Consequence Engine**, elegido por el usuario. Subtítulo: «Every sentence moves the machine».
 
 ## Otros temas de gramática
 | Tema | Nivel | Acertijo que lo usa de verdad |

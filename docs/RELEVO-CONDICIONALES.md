@@ -1,6 +1,6 @@
 # Relevo para Duet: juego de condicionales (el río)
 
-**Estado al 1 de enero de 2027, 02:51 UTC.** Se actualiza en cada avance; el último commit que toca este archivo dice qué
+**Estado al 1 de enero de 2027, 03:01 UTC.** Se actualiza en cada avance; el último commit que toca este archivo dice qué
 tan reciente es. Si una sesión se corta por el límite de uso, lo que haya sin guardar se pierde, pero lo de aquí no.
 
 ## Empieza aquí
@@ -27,7 +27,7 @@ tan reciente es. Si una sesión se corta por el límite de uso, lo que haya sin 
 - Música: eligió la **versión B, «Máquina en marcha»**. La primera le pareció aburrida y demasiado calmada.
 - **X, Y y Z son provisionales:** tendrán nombres propios, que el usuario dará más adelante. Primero se pule el juego; no
   inventes nombres. Lo visible debe salir de una sola tabla; los ids internos X/Y/Z no cambian.
-- El nombre del juego lo dará después: está en una sola constante, `GAME_TITLE` en `ui/Menu.tsx`.
+- El nombre del juego es **Consequence Engine**. Está en: está en una sola constante, `GAME_TITLE` en `ui/Menu.tsx`.
 
 ## Qué está hecho
 
@@ -65,7 +65,16 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
 - [ ] **Pasada de precisión gráfica** pedida por el usuario: pausa, ajustes y cuaderno se ven planos; material real (latón con
       bisel, mármol, remaches), jerarquía e iconos en los botones, cinco estados con relieve, perillas en vez de deslizadores
       genéricos y título grabado.
-- Propuesta de nombre, otros temas, segundo mapa y acertijos: `docs/ideas-mapas-logica.md` (sin aprobar).
+- Propuesta de otros temas, segundo mapa y acertijos: `docs/ideas-mapas-logica.md` (sin aprobar).
+
+### 2b. Menú en 3D y paso entre mapas (pedido del usuario)
+- Título elegido: **Consequence Engine**.
+- [ ] `vault/`: la compuerta y todo el fondo del menú modelados en 3D. Referencia: `docs/arte-condicionales/menu-base.jpg`.
+- [ ] Al pulsar **Play**: gira el volante, salen los cerrojos, se abre la puerta, el agua inunda la pantalla, fundido a negro y
+      aparece el mapa. Se puede saltar. Liberar la escena del menú antes de crear la del mapa.
+- [ ] Sonido de la apertura, afinado con la música (`audio/`).
+- [ ] Play entra en la primera dificultad sin completar; «Levels» aparte para elegir.
+- [ ] Registro de mapas: al completar uno, fundido a negro y paso al siguiente. Hoy solo existe el río.
 
 ### 3. Personajes
 - [x] Módulo `people/` (`loadPeople`, `create`, `play`, `lampPosition`, `dispose`) y los tres grupos con variantes.
