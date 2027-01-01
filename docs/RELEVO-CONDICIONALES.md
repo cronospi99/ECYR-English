@@ -15,12 +15,12 @@ tan reciente es. Si una sesión se corta por el límite de uso, lo que haya sin 
 
 ## Quién hace qué
 
-Actualizado por Duet el 1 de enero de 2027, 10:20 UTC. **Duet lleva Testimony.** Lo demás que tenía Duet está terminado y
-sumado en una sola rama, `claude/consequence-balance`, que sale de `197f490`: unir esa basta.
+Actualizado por Duet el 1 de enero de 2027, 11:30 UTC. **Los cinco modos están terminados.** Todo lo de Duet está sumado en una sola
+rama, `claude/consequence-testimony`, que sale de `claude/consequence-balance`: unir esa basta. No publicar sin permiso de Esteban.
 
 | Quién | Qué | Rama | Estado |
 |---|---|---|---|
-| Duet | **Testimony, The Records Room** | `claude/consequence-testimony` (sale de `claude/consequence-balance`) | **En curso: no empezarlo.** Toca `modes/testimony/`, su escena propia, su música en `audio/` y su nota `docs/RELEVO-TESTIMONY.md` |
+| Duet | Testimony, The Records Room | `claude/consequence-testimony` | Terminado, `docs/RELEVO-TESTIMONY.md` |
 | Duet | Sequence, The Tidal Lock: pantalla y música | `claude/consequence-balance` | Terminado, `docs/RELEVO-SEQUENCE.md` |
 | Duet | Esclusa 3D de Sequence | `claude/consequence-balance` | Terminada, `docs/RELEVO-ESCLUSA.md` |
 | Duet | Balance, The Ballast Room | `claude/consequence-balance` | Terminado, `docs/RELEVO-BALANCE.md` |
