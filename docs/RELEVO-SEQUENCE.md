@@ -1,15 +1,55 @@
 # Relevo de Sequence (The Tidal Lock)
 
-Idea aprobada: `docs/plan-modos-mapas.md`. Avance de la escena: `docs/arte-condicionales/esclusa-avance.webp`.
+Idea aprobada: `docs/plan-modos-mapas.md`. 
+**Estado: se juega completo, abierto en el menú, sin publicar.** Rama `claude/consequence-sequence`, hecha sobre
+`claude/trusting-hawking-w76maz` (6e8d8ea) y con `claude/consequence-esclusa` ya unida. La escena tiene su nota: `docs/RELEVO-ESCLUSA.md`.
 
 | Parte | Dónde | Estado |
 |---|---|---|
-| Lógica, 6 casos | `modes/sequence/` (`machine`, `plan`, `solver`, `cases`, `reel`, `session`) | Terminada. `npm run test:conditionals-sequence` |
-| Oraciones y textos | `text.ts`, `story.ts` | Escritos, auditados y corregidos (`docs/auditoria-sequence-ingles.md`) |
-| Escena 3D | `scene-lock/`, `physics/lock/layout.ts` | A medias: se ve y sigue la película; faltan fallos y salida |
-| Interfaz | `SequenceGame.tsx` y `ui/` | **Sin empezar** |
-| Música | `audio/arrange-lock.ts` + una línea en `audio/maps.ts` | Sin empezar. Las voces entran en el orden en que se ejecutan las maniobras |
-| Abrir el modo | `modes.ts` | Cerrado («Coming soon») hasta que se juegue entero |
+| Lógica, 6 casos | `modes/sequence/` (`machine`, `plan`, `solver`, `cases`, `reel`, `session`) | Terminada |
+| Oraciones y textos | `text.ts`, `story.ts` | Terminados. Nuevo `orderOf(line)`: la explicación cita la oración en el mismo orden que la tira |
+| Interfaz | `SequenceGame.tsx`, `sequence.css`, `ui/` | Terminada |
+| Música | `audio/arrange-lock.ts`, `audio/lock-time.ts` | Terminada |
+| Escena 3D | `scene-lock/`, `physics/lock/` | La cierra su hilo |
+| Portadas de los casos | `public/images/conditionals/sequence/` | Sacadas de la escena con `scripts/shot-conditionals-sequence.mjs` |
+| Abrir el modo | `modes.ts` | Abierto (`ready`) |
+
+## Para unir
+1. Unir `claude/consequence-esclusa` y luego `claude/consequence-sequence` sobre la rama de integración. Antes, si el clon es parcial:
+   `git fetch --unshallow`.
+2. Fuera de `modes/sequence/` solo hay líneas añadidas: `modes.ts` (la entrada `sequence`), `package.json` (una orden),
+   `audio/maps.ts`, `audio/score.ts` (6 acordes), `audio/synth.ts` (instrumento `marimba` y un cierre más seguro de las notas),
+   `audio/engine.ts` (`lock` en el estado, golpe `steam`) y la descripción en `scripts/build-conditionals-standalone.mjs`. Si chocan
+   con otro modo, se quedan las dos líneas.
+3. Si cambió `scene-lock/`, repetir las portadas: `node scripts/shot-conditionals-sequence.mjs`.
+4. Pasar las pruebas de abajo y `npm run build`. No publicar hasta que el usuario lo diga: el juego sale completo.
+
+## Pruebas
+| Orden | Qué mira |
+|---|---|
+| `npm run test:conditionals-sequence` | Lógica, 15 partes |
+| `node scripts/check-conditionals-sequence-text.mjs` | 333 oraciones y 718 rotas |
+| `npm run test:conditionals-sequence-ui` | La partida en el navegador. `desktop phone side tablet`: los 6 casos hasta las 3 estrellas; `keyboard`: solo teclado; `accident`: fallo, repetición y arreglo; `scene`: con la escena 3D; `lost`: se pierde WebGL y sigue el dibujo. Ninguna admite errores de consola, botones menores de 44 px ni textos cortados |
+| `node scripts/test-conditionals-audio.mjs` | Apartado `lock:`: las voces entran en el orden de las maniobras, planear suena igual acierte o no, 40 voces como tope, todo se libera al salir |
+
+Página de trabajo: `npx vite` y `/scripts/conditionals-sequence-lab.html?case=maiden` (`&view=2d` sin WebGL, `&fps=1` contador).
+
+## Interfaz: cómo está hecha
+- `SequenceGame.tsx` guarda la sesión y los paneles. Toda jugada pasa por `act`, que avisa al sonido (`ui/cues.ts`).
+- `ui/usePlayer.ts` es el reloj de la película: pausa, lento, saltar, repetir y rebobinar. Un paso dura `LOCK_BEAT`, medio compás de la música.
+- `ui/Stage.tsx` pone la escena; si no hay WebGL o se pierde, `ui/Schematic.tsx` dibuja la misma esclusa en 2D. `ui/callouts.ts` reparte los
+  marcadores en dos columnas para que no tapen la cámara.
+- `ui/Board.tsx` es la consola: trabajos, cuatro tarjetas o película con explicación. `Tape.tsx` es la tira perforada del plan y `Lever.tsx` la palanca.
+- `ui/words.ts` une cada trabajo con su pieza de la escena y guarda el glosario que se toca dentro de las oraciones.
+- Se guarda en `conditionals:sequence:stars:<caso>` y `conditionals:sequence:rules`.
+
+## Música: cómo está hecha
+Mi dórico a 116. La marimba hace tic tac y las cuerdas suben como la marea. Al planear, cada oración da una vuelta más al resorte, sea buena o
+mala. Con la palanca, cada trabajo es una voz (`LOCK_VOICE`) que entra en canon al empezar, así que el orden se oye. Un accidente arrastra el reloj.
+
+## Sin comprobar
+- Ningún celular, tableta ni computador real: ni fluidez, ni tacto, ni cómo suena. La música se midió (volumen parejo con el río y el muelle), nadie la ha oído.
+- Firefox y Safari. Todo se probó en Chromium sin tarjeta gráfica.
 
 ## Lógica: cómo se usa
 - `touch` (gratis) da 4 tarjetas: 3 correctas y 1 rota. `answer` cuesta 1 marea; una rota atasca gratis. `pull` ejecuta: si falla, 2 mareas
@@ -20,34 +60,3 @@ Idea aprobada: `docs/plan-modos-mapas.md`. Avance de la escena: `docs/arte-condi
 - Textos: `sequenceLine`, `brokenLine`, `manoeuvre` (`text.ts`); `storyOf`, `faultLine`, `reasonLine`, `hintLine`, `NOTEBOOK`, `rulesFound`,
   `UI`, `PARTS` (`story.ts`). *Until* sale siempre al final. El tipo de error `until-for-by` ahora se llama `missing-time`.
 - Casos Hard: 7 oraciones es el mínimo exacto. Puede ser largo; acortarlos exige simplificar la esclusa o dar algo hecho al empezar.
-
-## Interfaz: lo pensado
-Lista de maniobras, 4 tarjetas, **plan escrito como una tira perforada de la máquina** (tachar y deshacer), palanca, reproducción con pausa y
-cámara lenta, explicación del fallo con la oración que faltó, pista, cuaderno y victoria. Un esquema 2D sirve de respaldo sin WebGL.
-Modelo a seguir: `modes/deduction/`.
-
-## Escena: API (`scene-lock/index.ts`)
-`createLockScene(canvas, { quality, reducedMotion, onReady })`: `setPlant(plant)` primero y `setMoment(momentAt(reel, t))` en cada cuadro;
-`render(dt)`, `resize({ width, height, safe? })`, `setFocus`, `setQuality`, `setReducedMotion`, `setPaused`, `highlight`, `project`, `react`,
-`stats`, `dispose`. Nombres: `load craft inner outer hook bell gauge signal fill vent pump net`; focos extra `all tower sea`.
-
-- Cifras: media 70–80 llamadas y 240.000–253.000 triángulos (tope 120 / 300.000); baja 60 y 99.600 (tope 75 / 120.000).
-- Medidas solo en `physics/lock/layout.ts`. Una unidad de agua son 1,25 m; el mar está en y = 5,3; el dintel, a 4,31: la carga se sumerge para salir.
-- `Moment` no da el progreso del viaje ni de los fallos: la escena los anima con su reloj y lo reinicia al desaparecer `fault` o al volver a `chamber`.
-- En `surge` el nivel pasa de golpe a 4: suavizarlo. `LAMPS` exige exactamente 10 lámparas. Los 8 grupos de luz (`LIT`) están ocupados.
-- Página de prueba: `npx vite` y `/scripts/conditionals-lock-lab.html?q=medium&case=crates` (`&still` para avanzar a mano con `lab.still(dt, n)`;
-  `lab.at({ inner: 0, water: 2 }, { running: ['fill'] })` pone un instante).
-
-## Escena: qué falta
-- [ ] Maniobras: manguera de carga, cuerdas de las cajas, tapa de la válvula, chorro de llenado, succión, calor gradual de la estufa; cajas que salen al mar.
-- [ ] Señales rematadas: aguja, lámpara, campana, placa de marea (6) y de resorte (5).
-- [ ] Regreso a la ciudad: existen `HOME`, los raíles y `buildCradle`, pero nada se mueve por ellos.
-- [ ] Los 15 fallos, visibles y sin heridos (`dry-pump` y `unfinished` no ocurren en ningún caso).
-- [ ] `onImpact` y `pick`.
-- [ ] Salida triunfal: cámara que acompaña, burbujas, faros y cobre que no se vea verdoso.
-- [ ] Operarios: girar volante, señalar, agarrarse (mover huesos de los brazos); Y sigue algo quemado.
-- [ ] Dos buzos en la cabina y mantas del fallo `cold` (`buildBlanket` existe).
-- [ ] Detalles por caso: campana rota, junta que gotea, agujero del casco.
-- [ ] Encuadre con la consola real: pasar `safe` o bajar la zona libre a ~58 % en `freeArea` (`camera.ts`). Medir el brillo otra vez.
-- [ ] `scripts/test-conditionals-lock-scene.mjs`; menos movimiento, pérdida de contexto y móvil.
-- Escrito pero sin conectar ni probar: `fx.ts`, `spillMaterial`, `uWhirl`, `Hose`, `buildCradle`, `buildBlanket`.
