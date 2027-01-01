@@ -15,18 +15,20 @@ tan reciente es. Si una sesión se corta por el límite de uso, lo que haya sin 
 
 ## Quién hace qué
 
-Actualizado por Claude Code el 1 de enero de 2027, 07:06 UTC. **Las cuatro ramas de Duet (nombres, tutorial, Deduction y ciudad) ya
-están unidas aquí.** El reparto sirve tal como lo propuso Duet.
+Actualizado por Duet el 1 de enero de 2027, 08:50 UTC. **Claude Code llegó a su límite a las 08:35 y Duet siguió desde
+`6e8d8ea` en cuatro ramas.** Claude Code: al volver, no edites los archivos de una fila de Duet hasta unir su rama; cada rama
+trae su propia nota de estado. El orden de unión queda anotado aquí cuando terminen.
 
-| Quién | Qué | Archivos que toca |
-|---|---|---|
-| Claude Code | Menús, compuerta 3D, botón del tutorial, entrada de Deduction en la barra de modos | `Game.tsx`, `menus.css`, `conditionals.css`, `modes.ts`, `feedback.ts`, `vault/`, `ui/` (`Menu`, `Overlays`, `Victory`, `Stage`, `Door`, `Fade`, `Deco`, `Art`, `bits`, `flow`, `progress`, `useScore`) |
-| Claude Code | The Pressure Lift: escena, personas y física | `scene-lift/`, `physics/lift/`, `ui/liftAdapter.ts`, `ui/liftPeople.ts` |
-| Claude Code | Partida para los dos mapas y registro de mapas; que suba a la balsa la persona que se toca | `session.ts`, `rules.ts`, `maps/index.ts`, `ui/text.tsx`, `ui/scenePeople.ts`, `ui/Crossing.tsx`, `ui/Who.tsx` |
-| Duet | Lo que ya hizo: `modes/deduction/` (pantalla y escena), `tutorial/`, `scene/sea.ts`, `crew.ts`. Claude Code no los edita; si hace falta un cambio, lo anota aquí | |
-| Claude Code | **Sequence, The Tidal Lock** (plan aprobado por el usuario): lógica y escena 3D en curso | `modes/sequence/`, `scene-lock/`, `physics/lock/` |
-| Sin empezar | Balance (The Ballast Room) y Testimony (The Records Room), aprobados: `docs/plan-modos-mapas.md`. Quien tome uno lo anota aquí antes | `modes/<modo>/` |
+| Quién | Qué | Rama | Archivos que toca |
+|---|---|---|---|
+| Duet 1 | Retoques de menús, victoria y ascensor; recorrido completo (menú, río, ascensor, Deduction, tutorial) | `claude/consequence-pulido` | `Game.tsx`, `ui/`, `conditionals.css`, `menus.css`, `feedback.ts`, `scene-lift/`, `physics/lift/` y esta nota |
+| Duet 2 | **Sequence, The Tidal Lock:** pantalla y música | la suya | `modes/sequence/`, su archivo de música en `audio/` |
+| Duet 3 | Esclusa 3D de Sequence | la suya | `scene-lock/`, `physics/lock/` |
+| Duet 4 | **Balance, The Ballast Room** | la suya | `modes/balance/` |
+| Claude Code | `vault/` (apertura aprobada: no cambiarla), `scene/`, `people/`, `session.ts`, `rules.ts`, `maps/` y unir las ramas | `claude/trusting-hawking-w76maz` | |
+| Sin empezar | Testimony (The Records Room), aprobado: `docs/plan-modos-mapas.md`. Quien lo tome lo anota aquí antes | | `modes/testimony/` |
 
+- Archivos compartidos: `modes.ts`, `audio/maps.ts` y `package.json`. Cada quien agrega solo sus líneas.
 - Lógica y oraciones de `modes/deduction/`: sin cambios después de `10c95f9`.
 - `audio/synth.ts`: corregido el error al cerrar el juego a mitad de una nota.
 
