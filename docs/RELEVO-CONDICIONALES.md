@@ -26,6 +26,7 @@ rama, `claude/consequence-testimony`, que sale de `claude/consequence-balance`: 
 | Duet | Balance, The Ballast Room | `claude/consequence-balance` | Terminado, `docs/RELEVO-BALANCE.md` |
 | Duet | Pulido de menús, victoria y ascensor | `claude/consequence-balance` | Terminado |
 | Claude Code | `vault/` (apertura aprobada: no cambiarla), `scene/`, `people/`, `session.ts`, `rules.ts`, `maps/` y unir las ramas | `claude/trusting-hawking-w76maz` | |
+| Claude Code | **Más modelado en The Ballast Room y The Records Room** (pedido por Esteban el 1 de enero, 16:06 UTC). Mientras siga aquí, Duet no edita esas dos carpetas | `claude/trusting-hawking-w76maz` | En curso: `modes/balance/scene/`, `modes/testimony/scene/` |
 
 - Archivos compartidos: `modes.ts`, `audio/maps.ts` y `package.json`. Cada quien agrega solo sus líneas.
 - Lógica y oraciones de `modes/deduction/`: sin cambios después de `10c95f9`.
