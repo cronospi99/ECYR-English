@@ -99,7 +99,7 @@ export function applyShot(camera: THREE.PerspectiveCamera, s: Shot, f: Frame) {
   const hw = (f.width / 2) * s.perPx, hh = (f.height / 2) * s.perPx;
   // the ground at the lower edge of a tall picture is near the lens: it is never cut off
   const down = -q.set(0, s.oy - hh, -1).applyQuaternion(s.quat).y, ground = down > 0 ? s.pos.y / down : Infinity;
-  camera.near = Math.max(1.5, Math.min(s.dist * 0.22, ground * 0.9));
+  camera.near = Math.max(0.3, Math.min(Math.max(1.5, s.dist * 0.22), ground * 0.9));
   camera.far = 160;
   const n = camera.near;
   camera.projectionMatrix.makePerspective((s.ox - hw) * n, (s.ox + hw) * n, (s.oy + hh) * n, (s.oy - hh) * n, n, camera.far, camera.coordinateSystem);
