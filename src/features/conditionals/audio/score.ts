@@ -1,7 +1,7 @@
 /* The score as pure data: styles, chords, the tune and its form. Original composition for the river puzzle:
    D minor with dorian and phrygian colour. One hook (A4-E5-D5, A4-F4 / G4-D5-C5), played by two bands. */
-export type StyleId = 'swing' | 'machine' | 'lift';
-export type ScoreMap = 'river' | 'lift';
+/** The two ways the river can be played. The other maps carry their own style (arrange-<map>.ts). */
+export type StyleId = 'swing' | 'machine';
 export interface Style {
   bpm: number;
   /** Where the four sixteenths of a beat fall (0..1): unequal in swing, so off-beat eighths come late. */
@@ -12,8 +12,6 @@ export const STYLES: Record<StyleId, Style> = {
   swing: { bpm: 116, grid: [0, 0.305, 0.61, 0.805] },
   /** "Maquina en marcha": straight eighths, gears and a habanera bass. */
   machine: { bpm: 104, grid: [0, 0.25, 0.5, 0.75] },
-  /** Map 2: the same pulse as the machine, with a gentle swing. */
-  lift: { bpm: 104, grid: [0, 0.29, 0.58, 0.79] },
 };
 export const DEFAULT_STYLE: StyleId = 'machine';
 /** Sixteenths per half bar: the unit at which the arrangement may change. */
@@ -42,6 +40,20 @@ export const CHORDS = {
   G9: c('G9', 7, [0, 4, 7, 10, 14], MIX),
   Fmaj7: c('Fmaj7', 5, [0, 4, 7, 11, 14], ION),
   'Bbmaj7#11': c('Bbmaj7#11', 10, [0, 4, 7, 11, 18], LYD),
+  // the other maps
+  D7b9: c('D7b9', 2, [0, 4, 7, 10, 13], PHD),
+  Bbm6: c('Bbm6', 10, [0, 3, 7, 9], DOR),
+  F9: c('F9', 5, [0, 4, 7, 10, 14], MIX),
+  Gm6: c('Gm6', 7, [0, 3, 7, 9, 14], DOR),
+  Cm9: c('Cm9', 0, [0, 3, 7, 10, 14], DOR),
+  Cm6: c('Cm6', 0, [0, 3, 7, 9, 14], DOR),
+  Eb9: c('Eb9', 3, [0, 4, 7, 10, 14], MIX),
+  Ab9: c('Ab9', 8, [0, 4, 7, 10, 14], MIX),
+  Am7b5: c('Am7b5', 9, [0, 3, 6, 10], LOC),
+  Cmaj7: c('Cmaj7', 0, [0, 4, 7, 11, 14], ION),
+  Bm7: c('Bm7', 11, [0, 3, 7, 10], AEO),
+  D13: c('D13', 2, [0, 4, 7, 10, 21], MIX),
+  G6: c('G6', 7, [0, 4, 7, 9, 14], ION),
   // the ending: the same hook, in major
   Dmaj9: c('Dmaj9', 2, [0, 4, 7, 11, 14], ION),
   Gmaj7: c('Gmaj7', 7, [0, 4, 7, 11], LYD),
@@ -89,33 +101,6 @@ export const SECTIONS = {
   },
 } as const satisfies Record<string, Section>;
 export type SectionId = keyof typeof SECTIONS;
-
-/** Map 2, the Pressure Lift: the same tune over other harmony (every note of the tune still belongs). */
-export const LIFT_CHORDS: Record<SectionId, readonly Bar[]> = {
-  I: [['Dm6'], ['Dm6'], ['G9'], ['A7b9']],
-  A: [['Bbmaj7#11'], ['Em7b5'], ['Ebmaj7#11'], ['A7b9'], ['Dm6'], ['G9'], ['Gm9', 'A7b9'], ['Dmmaj7']],
-  B: [['Dm9'], ['Am7'], ['Fmaj7'], ['Bbmaj7'], ['Ebmaj7'], ['Em7b5'], ['Gm9'], ['A7sus', 'A7b9']],
-  C: [['Dmmaj7'], ['G9'], ['Bbmaj7#11'], ['A7sus']],
-};
-
-/** What each action of the lift leaves in its music (ids of maps/lift.ts). The three circuits replace one another,
-    like the generator's. */
-export type LiftLayer = 'bass' | 'dynamo' | 'pump' | 'clamp' | 'glint' | 'drain' | 'doorTop' | 'doorBottom' | 'tank' | 'counter' | 'oil' | 'brake' | 'bail';
-const CIRCUITS: LiftLayer[] = ['pump', 'clamp', 'glint'];
-const feed = (...add: LiftLayer[]) => ({ add, drop: CIRCUITS });
-export const LIFT_LAYER: Record<string, { add?: LiftLayer[]; drop?: LiftLayer[] }> = {
-  'free-cable': { add: ['bass'] }, 'start-generator': { add: ['dynamo', 'pump', 'glint'] },
-  'feed-pump-light': feed('pump', 'glint'), 'feed-pump-brake': feed('pump', 'clamp'), 'feed-brake-light': feed('clamp', 'glint'),
-  'feed-all': { drop: ['dynamo', ...CIRCUITS] }, 'drain-lobby': { add: ['drain'] }, 'close-top': { add: ['doorTop'] }, 'open-bottom': { add: ['doorBottom'] },
-  'fill-half': { add: ['tank'], drop: ['counter'] }, 'fill-full': { add: ['tank', 'counter'] }, 'oil-brake': { add: ['oil'] }, 'tighten-brake': { add: ['brake'] },
-  'bail-cabin': { add: ['bail'] }, 'winch-down': {},
-};
-/** While the lift pack still sends the river's cue names, these stand in for them. */
-const LIFT_ALIAS: Record<string, string> = {
-  untieRaft: 'free-cable', placeCrank: 'start-generator', closeGate: 'feed-pump-light', crossBridge: 'feed-all', recoverRope: 'drain-lobby',
-  launch: 'open-bottom', collectPlanks: 'fill-half', guide: 'oil-brake', reinforce: 'tighten-brake', fetchPlanks: 'bail-cabin', fetchRaft: 'winch-down',
-};
-export const liftAction = (id: string) => LIFT_ALIAS[id] ?? id;
 
 /** Small big band ending: the chords under the A tune turned major. */
 export const VICTORY: readonly Bar[] = [['Dmaj9'], ['Gmaj7'], ['Em9'], ['A13'], ['Dmaj9'], ['Gmaj7'], ['Em9', 'A13'], ['Dmaj9']];

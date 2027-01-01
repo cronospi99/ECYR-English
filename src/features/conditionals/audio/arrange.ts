@@ -1,11 +1,17 @@
-/* The two bands. Each call writes one half bar (eight sixteenths) from what the board looks like now. */
-import { bassNote, chordTone, snap, allowedPcs, type Slot } from './harmony';
-import type { StyleId } from './score';
+/* Map 1, the River Crossing, in its two bands. Each call writes one half bar (eight sixteenths) from what the board looks like now. */
+import { ACTION_CUE } from '../feedback';
+import type { RiverState } from './engine';
+import { bassNote, chordTone, snap, allowedPcs, RIVER_VICTORY, type Slot } from './harmony';
+import type { MapScore } from './map';
+import { ACTION_LAYER, MOTIF, SECTIONS } from './score';
 import type { Drum, Inst, Rig } from './synth';
 
 export interface Band {
   rig: Rig;
-  style: StyleId;
+  /** 'swing' or 'machine' on the river. */
+  style: string;
+  /** What the game last sent, for what a map reads from it. */
+  state: RiverState | null;
   info: Slot;
   next: Slot;
   /** A tonal note on sixteenth `s` of this half bar, lasting `len` sixteenths. */
@@ -166,3 +172,26 @@ export function arrange(b: Band) {
   // the oar lands with each half bar while crossing
   if (b.cross) { b.noise(0, 700, 1.2, 0.1, 0.3, 0.07, 300); d(0, 'kick', 0.18); }
 }
+
+const cueId = (id: string) => (ACTION_CUE as Record<string, string>)[id] ?? id;
+
+export const RIVER: MapScore = {
+  style: null,
+  sections: SECTIONS,
+  victory: RIVER_VICTORY,
+  spell: MOTIF,
+  finale: { bass: 38, chord: [62, 66, 69, 73] },
+  water: 1,
+  gain: (style) => (style === 'machine' ? 1.18 : 1), // the machine band is leaner
+  layers(state, actions) {
+    const w = new Set<string>();
+    for (const id of actions) {
+      const l = ACTION_LAYER[cueId(id)];
+      if (l?.add) w.add(l.add);
+      if (l?.drop) w.delete(l.drop);
+    }
+    if (state?.flow === 'slow') w.add('bass');
+    return w;
+  },
+  arrange,
+};

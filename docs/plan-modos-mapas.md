@@ -101,7 +101,7 @@ Topes de cada escena: los del ascensor (media ≤120 llamadas y 300.000 triángu
 
 ## Orden propuesto
 1. [ ] Terminar menú, compuerta y ascensor dentro del juego.
-2. [ ] Música propia del ascensor y del muelle nocturno.
+2. [ ] Música propia del ascensor y del muelle nocturno: compuesta (`audio/arrange-lift.ts`, `audio/arrange-dock.ts`); falta conectarla y que el usuario la apruebe.
 3. [ ] **Sequence**: es la que más se parece a mover una máquina y reutiliza agua y compuertas.
 4. [ ] **Balance**: hereda el batiscafo de Sequence.
 5. [ ] **Testimony**: la escena más distinta y el inglés más delicado.

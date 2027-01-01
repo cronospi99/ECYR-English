@@ -103,10 +103,10 @@ function Conditions({ onExit, onMode, atModes }: { onExit?: () => void; onMode: 
   const party = flow.screen === 'victory' && celebrated !== flow.run;
   const onCelebrated = useCallback(() => setCelebrated(flow.run), [flow.run]);
   const { lamps, impact, doorPlan } = useScore(
-    session?.mapId ?? flow.target?.mapId ?? 'river',
     flow.screen === 'title' ? 'menu' : flow.screen === 'levels' ? 'levels' : flow.screen === 'victory' ? 'victory' : 'game',
     session && flow.screen !== 'title' && flow.screen !== 'levels' ? scoreState(session, sailing?.who ?? null) : null,
     paused,
+    session?.mapId ?? flow.target?.mapId ?? 'river',
   );
 
   // black between places: closed, then the change, then open once there is something to see

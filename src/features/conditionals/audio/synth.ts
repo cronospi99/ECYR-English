@@ -2,7 +2,7 @@
 import { mtof, rng } from './harmony';
 
 export type Bus = 'music' | 'sfx';
-export type Inst = 'strings' | 'viola' | 'upright' | 'pizz' | 'bass' | 'celesta' | 'vibes' | 'piano' | 'brass' | 'trumpet' | 'clarinet' | 'pluck';
+export type Inst = 'strings' | 'viola' | 'upright' | 'pizz' | 'bass' | 'celesta' | 'vibes' | 'piano' | 'brass' | 'trumpet' | 'clarinet' | 'pluck' | 'prepared';
 export type Drum = 'ride' | 'tap' | 'hat' | 'kick' | 'rim' | 'block' | 'gear' | 'anvil';
 
 interface Voice { start: number; end: number; bus: Bus; sustain: boolean; tag: string; kill: (t: number) => void }
@@ -294,6 +294,15 @@ export function createRig(c: BaseAudioContext, dest: AudioNode, seed: number) {
         percussive(amp.gain, t, 0.004, vel, dec);
         sources.push(osc(t, PIANO, f, lp));
         part('sine', f * 2.004, 0.28, dec * 0.5); part('sine', f * 3.014, 0.14, dec * 0.3); part('sine', f * 5.07, 0.07, 0.07);
+        end = t + dec + 0.08;
+        break;
+      }
+      case 'prepared': {
+        // a piano with felt and screws on the strings: a short knock, partials out of true
+        const dec = Math.min(0.7, 0.18 + dur), lp = add(flt('lowpass', 3400, 0.8, amp));
+        percussive(amp.gain, t, 0.003, vel, dec);
+        sources.push(osc(t, PIANO, f, lp));
+        part('sine', f * 2.76, 0.3, 0.09); part('sine', f * 5.4, 0.16, 0.04); part('triangle', f * 1.006, 0.35, dec * 0.5);
         end = t + dec + 0.08;
         break;
       }

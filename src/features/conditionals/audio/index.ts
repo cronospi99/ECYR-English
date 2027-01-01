@@ -4,11 +4,13 @@ import { ctx } from '@/features/events/audio';
 import type { DataOf, FeedbackEvent, Score, ScoreScene } from '../feedback';
 import { doorTimes, type DoorPlan } from './door';
 import type { Engine, Impact, RiverState } from './engine';
-import type { ScoreMap, StyleId } from './score';
+import type { ScoreMap } from './maps';
+import type { StyleId } from './score';
 
 export type { DoorPlan } from './door';
 export type { Impact, RiverState } from './engine';
-export type { ScoreMap, StyleId } from './score';
+export type { ScoreMap } from './maps';
+export type { StyleId } from './score';
 export interface RiverScore extends Score {
   /** `actions` and `aboard` are optional; send them and reload, undo and restart sound right. */
   state(state: RiverState): void;
@@ -25,8 +27,8 @@ export interface RiverScore extends Score {
   onLamps(listener: (delaysMs: number[]) => void): () => void;
 }
 
-/** `style`: 'machine' (the user's choice, default) or 'swing'; both play the same hook.
-    `map`: 'river' (default) or 'lift', which has its own band. */
+/** `style` is the river's: 'machine' (the user's choice, default) or 'swing'.
+    `map`: 'river' (default), 'lift' or 'dock' (Deduction), each with its own tune and band. */
 export function createScore({ style, map: first = 'river' }: { style?: StyleId; map?: ScoreMap } = {}): RiverScore {
   let map: ScoreMap = first;
   let audio: AudioContext | null = null;

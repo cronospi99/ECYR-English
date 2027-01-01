@@ -77,7 +77,7 @@ export function poseAt(t: number, plan: Plan, p: Pose): Pose {
   p.level = 0.09 * ease(un, fl, t) + 0.35 * ease(0.1, 0.6, f) + 1.3 * ease(0.62, 1.15, f);
   // from the free side to the hinge, one after another
   for (let k = 0; k < BULBS.n; k++) { const off = un + (fl - un) * 0.55 + (F * 0.55 + (fl - un) * 0.4) * (1 - k / (BULBS.n - 1)); p.bulbs[k] = 1 - ease(off, off + 0.07, t); }
-  p.line = 1.25 * ease(0.78, 1.12, f); p.black = ease(sub + (end - sub) * 0.35, end - 0.03, t);
+  p.line = 1.25 * ease(0.55, 1.18, f); p.black = ease(sub + (end - sub) * 0.35, end - 0.03, t);
   // the eye leans towards the works while they turn and gives ground when the door does
   p.back = -3.1 * ease(w, hits[1], t) * (1 - ease(lk, un + 0.35 * (fl - un), t)) + 0.8 * ease(un, stop, t);
   let hit = 0; for (const s of p.struck) hit += 0.12 * Math.exp(-s * 9);

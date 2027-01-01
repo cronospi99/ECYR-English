@@ -1,5 +1,5 @@
 /* Pure functions over the score: which notes belong where, and which chord each half bar has. */
-import { CHORDS, SECTIONS, VICTORY, type Bar, type Chord, type ChordId, type Note, type SectionId, type Style } from './score';
+import { CHORDS, SECTIONS, VICTORY, type Chord, type ChordId, type Note, type Section, type SectionId, type Style } from './score';
 
 export const mtof = (m: number) => 440 * 2 ** ((m - 69) / 12);
 const pc = (m: number) => ((m % 12) + 12) % 12;
@@ -52,6 +52,12 @@ export function rng(seed: number) {
   };
 }
 
+/** The same chord `n` semitones higher. */
+export const transpose = (c: Chord, n: number): Chord => (n ? { ...c, name: `${c.name}+${n}`, root: pc(c.root + n) } : c);
+
+/** The river's ending: its own hook turned major. */
+export const RIVER_VICTORY: Section = { chords: VICTORY, tune: SECTIONS.A.tune.map((bar) => bar.map(([a, l, m]) => [a, l, toMajor(m)] as Note)) };
+
 /** Time in seconds, from the start of the clock, of sixteenth `step` of a style. */
 export function gridTime(step: number, style: Style): number {
   const beat = Math.floor(step / 4);
@@ -81,13 +87,16 @@ export interface Slot {
   lead: Lead;
 }
 
-/** The form: intro, then rounds of A, A', B, (bridge), A with everybody. The seed varies who plays. */
-export function createForm(seed: number, chords?: Record<SectionId, readonly Bar[]>) {
+/** The form: intro, then rounds of A, A', B, (bridge), A with everybody. The seed varies who plays.
+    Each map brings its own sections and ending. */
+export function createForm(seed: number, sections: Record<SectionId, Section> = SECTIONS, victory: Section = RIVER_VICTORY) {
   const slots: Slot[] = [];
   const rand = rng(seed);
   let round = 0, bar = 0;
+  /** [from half bar, semitones]: the key the score has climbed to. */
+  let keys: [number, number][] = [];
   function push(id: SectionId, part: Slot['part'], lead: Lead) {
-    const s = { tune: SECTIONS[id].tune, chords: chords?.[id] ?? SECTIONS[id].chords };
+    const s = sections[id];
     for (let b = 0; b < s.chords.length; b++, bar++) {
       const ids = s.chords[b]!;
       for (const half of [0, 1] as const) {
@@ -105,22 +114,27 @@ export function createForm(seed: number, chords?: Record<SectionId, readonly Bar
     push('A', 'A3', 'horn');
     round++;
   }
+  function slot(i: number): Slot {
+    while (i >= slots.length) extend();
+    const s = slots[i]!;
+    let up = 0;
+    for (const [from, n] of keys) if (from <= i) up = n;
+    return up ? { ...s, chord: transpose(s.chord, up), notes: s.notes.map(([a, l, m]) => [a, l, m + up] as Note) } : s;
+  }
   return {
-    slot(i: number): Slot {
-      while (i >= slots.length) extend();
-      return slots[i]!;
+    slot,
+    /** From half bar `i` on, everything sounds `semitones` higher than written. */
+    raise(i: number, semitones: number) {
+      keys = keys.filter(([from]) => from < i);
+      keys.push([i, semitones]);
     },
-    /** From half bar `i` on, the hook comes back in the major. */
+    /** From half bar `i` on, the ending. */
     resolve(i: number) {
-      this.slot(i);
+      slot(i);
       slots.length = i;
-      const theme = SECTIONS.A.tune;
       for (let n = 0; n < 128; n++) {
-        const v = Math.floor(n / 2) % 8, half = (n % 2) as 0 | 1, ids = VICTORY[v]!;
-        slots.push({
-          chord: CHORDS[ids[half] ?? ids[0]], half, bar: bar + Math.floor(n / 2), section: 'V', barIn: v, bars: 8, part: 'V', lead: 'horn',
-          notes: theme[v]!.map(([a, l, m]) => [a, l, toMajor(m)] as Note),
-        });
+        const v = Math.floor(n / 2) % 8, half = (n % 2) as 0 | 1, ids = victory.chords[v]!;
+        slots.push({ chord: CHORDS[(ids[half] ?? ids[0]) as ChordId], half, bar: bar + Math.floor(n / 2), section: 'V', barIn: v, bars: 8, part: 'V', lead: 'horn', notes: victory.tune[v]! });
       }
       bar += 64;
     },

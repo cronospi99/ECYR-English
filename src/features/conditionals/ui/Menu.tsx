@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { t, tx, type Tx } from '@/lib/gameLang';
 import { feedback } from '../feedback';
+import { MAPS, type MapId } from '../maps';
 import type { DifficultyId } from '../rules';
 import * as S from '../session';
 import { MODES, type ModeId } from '../modes';
@@ -13,6 +14,7 @@ import { Emblem, Star } from './Art';
 import { Btn, LangSwitch } from './bits';
 import { Lock, ModeMark, Rig } from './Deco';
 import type { Screen } from './flow';
+import { lastTarget } from './progress';
 import { read, starsKey, waysKey } from './storage';
 
 /** The only place the provisional name is written. */
@@ -45,7 +47,7 @@ interface Props {
   onMode: (id: ModeId) => void;
   onPlay: () => void;
   onHard: () => void;
-  onChoose: (d: DifficultyId, variant: number) => void;
+  onChoose: (mapId: MapId, d: DifficultyId, variant: number) => void;
   onBack: () => void;
   onSettings: () => void;
   onDoorDone: () => void;
@@ -55,16 +57,20 @@ interface Props {
 export default function Menu({ screen, cases, still, paused, quality, quick, doorPlan, onStart, onMode, onPlay, onHard, onChoose, onBack, onSettings, onDoorDone, onExit }: Props) {
   const [picked, setPicked] = useState<DifficultyId>('easy');
   const [hover, setHover] = useState(false);
+  // each map has its own levels and stars; opens on the last one played
+  const open = MAPS.filter((m) => m.enabled);
+  const [map, setMap] = useState<MapId>(() => lastTarget().mapId ?? 'river');
   const head = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     if (screen === 'levels') head.current?.focus({ preventScroll: true });
     if (screen === 'title') document.querySelector<HTMLElement>('[data-testid="play"]')?.focus({ preventScroll: true });
   }, [screen]);
-  const found = (d: DifficultyId) => Array.from({ length: S.caseCount(d) }, (_, v) => read<string[]>(waysKey(d, v), []).length).reduce((a, b) => a + b, 0);
-  const ways = (d: DifficultyId) => Array.from({ length: S.caseCount(d) }, (_, v) => S.rulesFor(d, v).ways().length).reduce((a, b) => a + b, 0);
-  const stars = (d: DifficultyId, v: number) => read<number>(starsKey(d, v), 0);
+  const total = (d: DifficultyId, of: (variant: number) => number) => Array.from({ length: S.caseCount(d, map) }, (_, v) => of(v)).reduce((a, b) => a + b, 0);
+  const found = (d: DifficultyId) => total(d, (v) => read<string[]>(waysKey(d, v, map), []).length);
+  const ways = (d: DifficultyId) => total(d, (v) => S.rulesFor(d, v, map).ways().length);
+  const stars = (d: DifficultyId, v: number) => read<number>(starsKey(d, v, map), 0);
   // a level with several cases shows their average: three only when all are perfect
-  const levelStars = (d: DifficultyId) => Math.floor(Array.from({ length: S.caseCount(d) }, (_, v) => stars(d, v)).reduce((a, b) => a + b, 0) / S.caseCount(d));
+  const levelStars = (d: DifficultyId) => Math.floor(total(d, (v) => stars(d, v)) / S.caseCount(d, map));
   return (
     <main className={`cnd-screen cnd-menu-screen ${screen}`}>
       <Door opening={screen === 'opening'} quick={quick} still={still} paused={paused} hover={hover} quality={quality} doorPlan={doorPlan} onOpened={onDoorDone} />
@@ -112,13 +118,23 @@ export default function Menu({ screen, cases, still, paused, quality, quick, doo
             })}
           </ul>
           <h2 className="cnd-heading" tabIndex={-1} ref={head}>{t('Choose a level', 'Elige un nivel')}</h2>
+          {open.length > 1 && (
+            <div className="cnd-maps" role="group" aria-label={t('Map', 'Mapa')}>
+              {open.map((m, i) => (
+                <button key={m.id} type="button" data-map={m.id} aria-pressed={m.id === map} onClick={() => { feedback.emit('select'); setMap(m.id); }}>
+                  <small>{t('Map', 'Mapa')} {i + 1}</small>
+                  <b>{tx([m.title.en, m.title.es])}</b>
+                </button>
+              ))}
+            </div>
+          )}
           <div className="cnd-banners">
             <span className="cnd-rod" aria-hidden />
             {(Object.keys(DIFFICULTY) as DifficultyId[]).map((d) => (
               <button key={d} type="button" className={`cnd-banner${(cases ? d === 'hard' : d === picked) ? ' lit' : ''}`} data-level={d}
                 aria-expanded={d === 'hard' ? cases : undefined}
                 onFocus={() => setPicked(d)} onPointerEnter={(e) => { if (e.pointerType === 'mouse') { setPicked(d); feedback.emit('hover'); } }}
-                onClick={() => { feedback.emit('select'); if (d === 'hard') onHard(); else onChoose(d, 0); }}>
+                onClick={() => { feedback.emit('select'); if (d === 'hard') onHard(); else onChoose(map, d, 0); }}>
                 <span className="cnd-rings" aria-hidden><i /><i /></span>
                 <span className="cnd-cloth">
                   <span className={`cnd-bulb${found(d) > 0 || (cases ? d === 'hard' : d === picked) ? ' on' : ''}`} aria-hidden />
@@ -136,8 +152,8 @@ export default function Menu({ screen, cases, still, paused, quality, quick, doo
           </div>
           {cases && (
             <div className="cnd-cases" role="group" aria-label={t('Case', 'Caso')}>
-              {Array.from({ length: S.caseCount('hard') }, (_, v) => (
-                <Btn key={v} data-case={v} autoFocus={v === 0} onClick={() => onChoose('hard', v)}>
+              {Array.from({ length: S.caseCount('hard', map) }, (_, v) => (
+                <Btn key={v} data-case={v} autoFocus={v === 0} onClick={() => onChoose(map, 'hard', v)}>
                   <span>{t('Case', 'Caso')} {v + 1}</span><Stars n={stars('hard', v)} />
                 </Btn>
               ))}

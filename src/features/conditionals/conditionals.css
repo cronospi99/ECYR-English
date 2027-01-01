@@ -657,3 +657,32 @@
 .cnd.still *, .cnd.still *::before, .cnd.still *::after { animation: none !important; transition: none !important; }
 .cnd.still .cnd-lamps i::after { opacity: 1; }
 .cnd.paused .cnd-play *, .cnd.paused .cnd-play *::before, .cnd.paused .cnd-play *::after { animation-play-state: paused !important; }
+
+/* ---------- the gauges of the Pressure Lift (ui/LiftBoard.tsx) ---------- */
+.cnd-lift { display: flex; flex-direction: column; gap: 6px; flex: none; margin: 8px 0; padding: 7px 8px; border: 2px solid var(--brass); border-radius: 10px; background: var(--steel-1); box-shadow: inset 0 0 18px #0009; font-size: var(--t-small); }
+.cnd-lift p, .cnd-lift ul { margin: 0; padding: 0; list-style: none; }
+.cnd-lift-scale { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; }
+.cnd-lift-scale p { display: flex; flex-direction: column; align-items: center; min-width: 62px; line-height: 1.1; }
+.cnd-lift-scale p span { letter-spacing: .1em; text-transform: uppercase; color: var(--brass-hi); }
+.cnd-lift-scale p b { font: 400 30px/1 var(--f-label); color: #ffd08a; text-shadow: 0 0 10px #ff8a2a99; }
+.cnd-lift-scale p small { opacity: .85; white-space: nowrap; }
+.cnd-lift-dial { width: 100%; max-width: 170px; }
+.cnd-lift-dial .arc { fill: none; stroke: var(--brass); stroke-width: 3; }
+.cnd-lift-dial .tick { stroke: var(--brass-hi); stroke-width: 1.5; }
+.cnd-lift-dial .hold { stroke: #ff5a3c; stroke-width: 3.5; stroke-linecap: round; }
+.cnd-lift-dial .needle { fill: #f4e6c4; transform-origin: 80px 78px; transition: transform .45s cubic-bezier(.3, 1.5, .5, 1); }
+.cnd-lift-dial .pin { fill: var(--brass); stroke: #1c0d07; stroke-width: 2; }
+.cnd-lift ul.cnd-lift-state { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.cnd-lift-state li { padding: 1px 8px; border: 1px solid #6b5230; border-radius: 10px; opacity: .8; }
+.cnd-lift-state li[data-on='true'] { opacity: 1; border-color: #ffd08a; background: rgba(255, 138, 42, .16); }
+.cnd-lift-state li.wide { flex: 1 1 100%; opacity: 1; text-align: center; }
+.cnd-lift ul.cnd-lift-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 4px; }
+.cnd-lift-people li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; column-gap: 5px; padding: 2px 6px 2px 3px; border: 1px solid #6b5230; border-radius: 8px; line-height: 1.1; }
+.cnd-lift-people .cnd-medal { width: 22px; height: 22px; grid-row: span 2; }
+.cnd-lift-people span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cnd-lift-people b { grid-column: 3; grid-row: 1 / span 2; font: 400 20px/1 var(--f-label); color: #ffd08a; }
+.cnd-lift-people small { grid-column: 2; font-size: 12px; opacity: .8; }
+.cnd-lift-people li[data-floor='deck'] { border-color: #2f7a6c; background: rgba(47, 122, 108, .22); }
+.cnd-lift-people li[data-aboard='true'] { border-color: #ffd08a; background: rgba(255, 138, 42, .18); }
+.cnd-lift ul.cnd-lift-missing { display: flex; flex-direction: column; gap: 1px; color: #ffb59a; }
+.still .cnd-lift-dial .needle { transition: none; }

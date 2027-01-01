@@ -8,6 +8,7 @@ import * as S from '../session';
 import { Dials, Fan, Hub, Nixie } from './Art';
 import { Btn } from './bits';
 import Crossing from './Crossing';
+import LiftBoard from './LiftBoard';
 import { En, Gloss, Heading, Plate, Why } from './text';
 
 export type Aim<W extends World = RiverWorld> = W['action'] | 'board' | null;
@@ -253,6 +254,7 @@ export default function Console<W extends World>({ s, set, point, pointed, coach
     );
   }
 
+  const gauges = S.onMap(s, 'lift') && p.k !== 'end' ? <LiftBoard s={s} /> : null;
   const flow = sockets?.alarm ? 'cut' : sockets?.lit ? 'amber' : 'green';
   return (
     <section
@@ -285,6 +287,8 @@ export default function Console<W extends World>({ s, set, point, pointed, coach
             {word && <Gloss word={word} help={help} />}
           </div>
         )}
+        {/* choosing who rides, the scale comes first: it is what the choice is about */}
+        {p.k === 'cross' && gauges}
         {sockets && (
           <div className="cnd-sockets">
             <div className="cnd-socket"><span className="cnd-label">{t('Condition', 'Condición')}</span><div className="cnd-bed">{sockets.cond}</div></div>
@@ -293,6 +297,7 @@ export default function Console<W extends World>({ s, set, point, pointed, coach
           </div>
         )}
         {body}
+        {p.k !== 'cross' && gauges}
       </div>
     </section>
   );

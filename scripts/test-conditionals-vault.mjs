@@ -22,6 +22,7 @@ async function lab(query, size = { width: 480, height: 270 }) {
 }
 const dark = async (page) => { const src = `data:image/png;base64,${(await page.screenshot()).toString('base64')}`; return page.evaluate(async (s) => { const i = new Image(); i.src = s; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, c.width, c.height).data.reduce((m, v, k) => (k % 4 < 3 && v > m ? v : m), 0); }, src); };
 const gone = (page) => page.evaluate(() => { const r = vault.renderer; vault.dispose(); vault.dispose(); return { ...r.info.memory }; });
+const cues_ok = (c) => c.length === 10 && c.at(-1)[1] <= 3;
 const names = ['wheel', 'bolt', 'bolt', 'bolt', 'bolt', 'leak', 'unseal', 'flood', 'submerged', 'black'];
 
 { // the gears: counted teeth, turned together, never one tooth inside another
@@ -48,6 +49,10 @@ for (const [q, draws, tris] of [['low', 55, 90000], ['medium', 90, 220000]]) { /
   check('cues near their time', r.cues.every(([, t, ms]) => ms >= t * 1000 - 5 && ms < t * 1000 + 700), JSON.stringify(r.cues)); check('length', r.ms >= 6910 && r.ms < 8600, r.ms);
   check('ends in total black', (await dark(page)) === 0, await dark(page));
   await page.evaluate(() => vault.reset()); await page.waitForTimeout(400); check('comes back to the closed door', (await dark(page)) > 90); await page.close();
+}
+{ // the short one, for whoever has seen it already
+  const page = await lab('q=low'), ms = await page.evaluate(async () => { await lab.open({ quick: true }); return performance.now() - t0; });
+  check('the short film stays under three seconds of plan', ms >= 2590 && ms < 4000 && cues_ok(await page.evaluate(() => cues)), ms); await page.close();
 }
 { // a plan of its own, short; then cut halfway
   const page = await lab('q=low&x=1'), plan = { wheel: 100, spin: 500, bolts: [500, 700, 900, 1100], leak: 1100, unseal: 1300, flood: 1400, submerged: 1700, black: 2000, reveal: 2400 };

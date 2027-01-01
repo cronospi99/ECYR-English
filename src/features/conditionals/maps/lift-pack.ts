@@ -22,7 +22,7 @@ const LIGHTS: MapPack<LiftWorld>['lights'] = {
 };
 
 export const LIFT_PACK: MapPack<LiftWorld> = {
-  id: 'lift', enabled: false, title: LIFT_INTRO.title, def: LIFT,
+  id: 'lift', enabled: true, title: LIFT_INTRO.title, def: LIFT,
 
   intro: { story: LIFT_INTRO.story, goal: LIFT_INTRO.goal, rules: (d) => (LIFT.difficulties[d].lever ? [LIFT_INTRO.leverRule] : []) },
   help: LIFT_HELP,

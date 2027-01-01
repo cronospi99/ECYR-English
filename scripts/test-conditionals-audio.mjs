@@ -17,6 +17,9 @@ const load = async (name) => {
 const { createEngine } = await load('engine');
 const H = await load('harmony');
 const S = await load('score');
+const { LIFT, LIFT_LAYER } = await load('arrange-lift');
+const { DOCK } = await load('arrange-dock');
+const { RIVER } = await load('arrange');
 const STYLE = process.argv[2] ?? S.DEFAULT_STYLE, style = S.STYLES[STYLE];
 const BEAT = 60 / style.bpm, BAR = BEAT * 4;
 console.log(`style ${STYLE}, ${style.bpm} bpm`);
@@ -53,7 +56,8 @@ function fake() {
 let failures = 0;
 const check = (ok, name, detail = '') => { if (!ok) failures++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${detail ? `  (${detail})` : ''}`); };
 const pc = (m) => ((m % 12) + 12) % 12;
-const chordByName = Object.fromEntries(Object.values(S.CHORDS).map((c) => [c.name, c]));
+// the lift climbs a tone upstairs: its chords then carry the "+2"
+const chordByName = Object.fromEntries(Object.values(S.CHORDS).flatMap((c) => [c, H.transpose(c, 2)]).map((c) => [c.name, c]));
 
 // 1. the written theme fits its own harmony
 const wrong = [];
@@ -265,16 +269,10 @@ for (const fast of [false, true]) {
 
 /* ---------- map 2, the Pressure Lift ---------- */
 {
-  const bad = [];
-  for (const [id, sec] of Object.entries(S.SECTIONS)) sec.tune.forEach((bar, i) => bar.forEach(([a, , m]) => {
-    if (a < 14 && !H.allowedPcs(chordIn(S.LIFT_CHORDS[id][i], a)).has(pc(m))) bad.push(`${id}${i + 1}:${m}`);
-  }));
-  check(!bad.length, 'lift: the same tune belongs to its new harmony', bad.join(' '));
-
   const ACTIONS = ['free-cable', 'start-generator', 'feed-pump-light', 'feed-pump-brake', 'feed-brake-light', 'feed-all', 'drain-lobby', 'close-top', 'open-bottom', 'fill-half', 'fill-full', 'oil-brake', 'tighten-brake', 'bail-cabin', 'winch-down'];
   const source = await (await import('node:fs/promises')).readFile(resolve(base, '../maps/lift.ts'), 'utf8');
   const declared = [...source.slice(source.indexOf('export type LiftAction'), source.indexOf('export type LiftStumble')).matchAll(/'([a-z-]+)'/g)].map((m) => m[1]);
-  check(declared.length === ACTIONS.length && declared.every((a) => a in S.LIFT_LAYER), 'lift: every action of maps/lift.ts has its entry', declared.filter((a) => !(a in S.LIFT_LAYER)).join(' '));
+  check(declared.length === ACTIONS.length && declared.every((a) => a in LIFT_LAYER), 'lift: every action of maps/lift.ts has its entry', declared.filter((a) => !(a in LIFT_LAYER)).join(' '));
 
   const rig = (opts) => {
     const f = fake(), log = [];
@@ -325,7 +323,7 @@ for (const fast of [false, true]) {
   const t0 = m.e.info().t0, marks = [];
   let most = 0, early = 0;
   for (let i = 0; i < 300; i++) { m.wait(1); most = Math.max(most, m.f.connected.size); if (i === 60) early = m.f.connected.size; }
-  for (const x of m.log) if (x.kind === 'note' && x.bus === 'music') { const bar = Math.floor((x.t - t0 + 0.02) / (4 * 60 / 104)); (marks[bar] ??= []).push(`${x.inst}${x.midi}@${Math.round((((x.t - t0) / (60 / 104 / 2)) % 8))}`); }
+  for (const x of m.log) if (x.kind === 'note' && x.bus === 'music') { const bar = Math.floor((x.t - t0 + 0.02) / (4 * 60 / LIFT.style.bpm)); (marks[bar] ??= []).push(`${x.inst}${x.midi}@${Math.round((((x.t - t0) / (60 / LIFT.style.bpm / 2)) % 8))}`); }
   const bars = marks.filter(Boolean).map((b) => b.sort().join());
   const repeats = bars.filter((b, i) => i && b === bars[i - 1]).length;
   check(new Set(bars).size > bars.length * 0.85 && repeats === 0, 'lift: no mechanical repetition', `${new Set(bars).size} different bars of ${bars.length}, ${repeats} repeated back to back`);
@@ -335,6 +333,108 @@ for (const fast of [false, true]) {
   const x = rig({ map: undefined }); x.e.scene('game'); x.e.start(); x.wait(2);
   const first = x.e.info().style; x.e.setMap('lift'); x.wait(3); const second = x.e.info().style; x.e.setMap('river'); x.wait(3);
   check(first !== 'lift' && second === 'lift' && x.e.info().style === first && x.e.info().map === 'river', 'river is the default and setMap goes there and back');
+}
+
+/* ---------- every map: its own tune ---------- */
+{
+  const MAPS = { river: RIVER, lift: LIFT, dock: DOCK };
+  for (const [name, map] of Object.entries(MAPS)) {
+    const bad = [];
+    for (const [id, sec] of [...Object.entries(map.sections), ['victory', map.victory]]) sec.tune.forEach((bar, i) => bar.forEach(([a, , m]) => {
+      if (a < 14 && !H.allowedPcs(chordIn(sec.chords[i], a)).has(pc(m))) bad.push(`${id}${i + 1}:${m}`);
+    }));
+    check(!bad.length, `${name}: its tune belongs to its harmony`, bad.join(' '));
+  }
+  // steps between notes and rhythm of the main theme: no shared five note turn, no shared bar rhythm habit
+  const line = (map) => map.sections.A.tune.flatMap((bar, i) => bar.map(([a, , m]) => [i * 16 + a, m]));
+  const turns = (map) => { const n = line(map); return new Set(n.slice(4).map((_, i) => n.slice(i, i + 5).map((x, j, w) => (j ? x[1] - w[j - 1][1] : 0)).join())); };
+  const rhythm = (map) => map.sections.A.tune.map((bar) => bar.map(([a, l]) => `${a}:${l}`).join()).join('|');
+  const pairs = [['river', 'lift'], ['river', 'dock'], ['lift', 'dock']];
+  const shared = pairs.map(([x, y]) => [...turns(MAPS[x])].filter((t) => turns(MAPS[y]).has(t)).length);
+  check(shared.every((n) => !n) && pairs.every(([x, y]) => rhythm(MAPS[x]) !== rhythm(MAPS[y])), 'the three maps have different melodies', `shared five note turns: ${shared.join(' ')}`);
+  const has = (bars) => bars.some((b) => b.map((n) => n[2]).join().startsWith(S.MOTIF.slice(0, 4).join())); // a major ending raises the fifth note
+  check([LIFT, DOCK].every((m) => !has(m.sections.A.tune) && !has(m.sections.B.tune) && m.sections.C.tune.filter((b) => has([b])).length === 1 && has(m.victory.tune)),
+    'lift and dock quote the motif of the game once, and in the victory');
+}
+
+/* ---------- the lift: counterweight, floors and brake ---------- */
+{
+  const run = () => {
+    const f = fake(), log = [];
+    const e = createEngine(f.c, f.c.destination, { map: 'lift', seed: 31, log: (x) => log.push(x) });
+    let t = 0;
+    const wait = (s) => { for (const end = t + s; t < end;) { t += 0.025; f.advance(t); e.tick(); } };
+    e.scene('game'); e.start();
+    return { f, e, log, wait };
+  };
+  const apart = (balance) => {
+    const x = run(); x.e.state(state({ actions: [], lift: { balance, floor: 0 } })); x.wait(20);
+    const of = (name) => x.log.filter((n) => n.name === name).map((n) => n.midi);
+    const avg = (a) => a.reduce((p, q) => p + q, 0) / a.length;
+    return avg(of('voice:tank')) - avg(of('voice:cabin'));
+  };
+  const [heavy, near, level, light] = [1, 0.35, 0, -1].map(apart);
+  check(heavy > near && near > Math.abs(level) && heavy > 12 && light < -12, 'the two counterweight voices close in as the sides even out, and swap', [heavy, near, level, light].map((n) => n.toFixed(1)).join(' '));
+  const x = run(); x.e.state(state({ actions: [], lift: { balance: 0.5, floor: 0 } })); x.wait(6);
+  const before = x.log.length;
+  x.e.state(state({ actions: [], lift: { balance: 0.5, floor: 1 } })); x.wait(6);
+  const up = x.log.slice(before).filter((n) => n.kind === 'note' && n.bus === 'music' && n.name === 'root');
+  check(up.length && up.at(-1).chord.endsWith('+2') && x.log.some((n) => n.name === 'climb'), 'a floor up: the key climbs, with a run', up.at(-1)?.chord);
+  check(x.log.filter((n) => n.kind === 'note' && !n.off && n.name !== 'approach').every((n) => H.allowedPcs(chordByName[n.chord]).has(pc(n.midi))), 'upstairs every note still fits');
+  x.e.state(state({ actions: [], lift: { balance: 0.5, floor: 0 } })); x.wait(6);
+  check(!x.log.filter((n) => n.name === 'root').at(-1).chord.includes('+'), 'and it comes down again');
+  // the brake drags the bar, then the pulse is back
+  const beats = (from) => { const t = x.log.slice(from).filter((n) => n.name === 'root' && n.inst === 'upright').map((n) => n.t); return t.slice(1).map((v, i) => v - t[i]); };
+  const beat = 60 / LIFT.style.bpm, mark = x.log.length;
+  x.e.impact({ tipo: 'brake', fuerza: 1 }); x.wait(14);
+  const gaps = beats(mark), slow = Math.max(...gaps), last = gaps.slice(-4);
+  check(slow > beat * 1.25 && slow < beat * 1.8 && last.every((g) => Math.abs(g - beat) < 0.03), 'the brake slows the bar and lets it go again', `longest beat ${slow.toFixed(2)} s, usual ${beat.toFixed(2)}`);
+  const again = x.log.length;
+  x.e.cue('conflict'); x.wait(14);
+  check(Math.max(...beats(again)) > beat * 1.25, 'a ride that goes wrong drags the bar too');
+  x.e.cue('actionOk', { id: 'tighten-brake' }); x.wait(2);
+  const t0 = x.e.info().t0;
+  check(t0 > 0 && x.e.info().voices > 0, 'the band plays on after the drag');
+  x.e.stop(); x.wait(8); check(x.e.info().voices === 0, 'nothing hangs after a drag');
+}
+
+/* ---------- the night dock ---------- */
+{
+  const run = () => {
+    const f = fake(), log = [];
+    const e = createEngine(f.c, f.c.destination, { map: 'dock', seed: 17, log: (x) => log.push(x) });
+    let t = 0, most = 0;
+    const wait = (s) => { for (const end = t + s; t < end;) { t += 0.025; f.advance(t); e.tick(); most = Math.max(most, e.info().voices); } };
+    e.scene('game'); e.start();
+    return { f, e, log, wait, most: () => most };
+  };
+  const st = (kinds, o) => state({ actions: kinds.map(() => 'guide'), actionsDone: kinds.length, dock: { lines: kinds }, ...o });
+  check(DOCK.style.bpm >= 96 && DOCK.style.grid[2] > 0.6, 'dock: swung and never slow', `${DOCK.style.bpm} bpm`);
+  const g = run(); g.e.state(st([])); g.wait(8);
+  const inst = new Set(g.log.filter((x) => x.kind === 'note' && x.bus === 'music').map((x) => x.inst));
+  check(['upright', 'clarinet', 'prepared'].every((i) => inst.has(i)), 'dock: bass, clarinet and prepared piano from the start', [...inst].join(' '));
+  const kinds = [], counts = [];
+  for (let i = 0; i < 7; i++) { kinds.push(i % 2 ? 'cant' : 'must'); g.e.cue('actionOk', { id: 'guide', say: kinds[i] }); g.e.state(st(kinds)); g.wait(5); counts.push(g.e.info().layers.length); }
+  check(counts.join() === '1,2,3,4,5,6,7', 'dock: each line of the notebook adds a voice', counts.join(' '));
+  const verdict = (say, event) => { const x = run(); x.e.state(st([])); x.wait(4); const n = x.log.length; x.e.cue(event, { id: 'guide', say }); return x.log.slice(n).filter((l) => l.kind === 'note' && l.bus === 'sfx'); };
+  const must = verdict('must', 'actionOk'), might = verdict('might', 'whatIf'), cant = verdict('cant', 'actionOk');
+  const third = (l) => { const c = chordByName[l.chord]; return pc(l.midi - c.root) === 3 || pc(l.midi - c.root) === 4; };
+  check(must.some(third) && new Set(must.map((l) => l.t)).size === 1, 'dock: "must" lands as one firm chord');
+  check(might.length >= 6 && !might.some(third) && might.some((l) => pc(l.midi - chordByName[l.chord].root) === 5) && might.some((l) => l.dur > 1.5), 'dock: "might" hangs on a suspended fourth');
+  check(cant.length && cant.filter((l) => l.inst === 'prepared').length >= 4 && cant.every((l) => l.dur <= 0.2), 'dock: "can\'t" shuts dry');
+  // before the play nothing depends on what the answer is
+  // before the play the engine is told nothing about the answer: two boards that differ only in the truth sound alike
+  const before = (extra) => { const x = run(); x.e.state(st(['must'], extra)); x.wait(4); x.e.cue('slot'); x.e.cue('select'); x.wait(2); return JSON.stringify(x.log.map((l) => [l.name, l.midi, l.t.toFixed(3)])); };
+  check(before({}) === before({ answer: 'cant' }), 'dock: choosing a clue or a claim sounds the same whatever the truth');
+  g.e.state(st(kinds, { phase: 'cross' })); g.wait(6); g.e.cue('win'); g.e.scene('victory'); g.wait(10);
+  const end = new Set(g.log.filter((x) => x.name.startsWith('line:') && x.t > g.f.c.currentTime - 6).map((x) => x.name));
+  check(end.size === 7, 'dock: the conclusion brings every voice together', [...end].join(' '));
+  const notes = g.log.filter((x) => x.kind === 'note' && !x.off && x.name !== 'approach');
+  const out = notes.filter((n) => !H.allowedPcs(chordByName[n.chord]).has(pc(n.midi)));
+  check(!out.length, 'dock: every tonal note is in the chord or scale sounding', `${notes.length} notes ${out.slice(0, 4).map((n) => `${n.name}:${n.midi}/${n.chord}`).join(' ')}`);
+  check(g.most() <= 40, 'dock: never more than 40 voices', `peak ${g.most()}`);
+  g.e.stop(); g.wait(8); g.e.dispose(); g.f.advance(g.f.c.currentTime + 10);
+  check(g.f.playing.size === 0 && g.f.connected.size === 0, 'dock: dispose frees every node and source');
 }
 
 const long = play(600, 11, true);

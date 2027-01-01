@@ -5,7 +5,7 @@ import { doorTimes } from '../audio/door';
 import { buzz, feedback, type ScoreScene, type ScoreState } from '../feedback';
 import { getSettings, useSettings } from './settings';
 
-export function useScore(map: ScoreMap, scene: ScoreScene, state: ScoreState | null, paused: boolean) {
+export function useScore(scene: ScoreScene, state: ScoreState | null, paused: boolean, map: ScoreMap = 'river') {
   const settings = useSettings();
   const [score, setScore] = useState<RiverScore | null>(null);
   const unlocked = useRef(false);

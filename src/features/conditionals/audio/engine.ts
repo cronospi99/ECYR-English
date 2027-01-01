@@ -1,11 +1,11 @@
 /* The conductor: one clock of sixteenths, layers that change at half bars, and effects that take their notes from
    the chord sounding at that instant. Takes its context from outside, so it also renders offline. */
-import { ACTION_CUE, type DataOf, type FeedbackEvent, type ScoreScene, type ScoreState } from '../feedback';
-import { arrange, type Band } from './arrange';
-import { arrangeLift } from './arrange-lift';
-import { doorTimes } from './door';
+import type { DataOf, FeedbackEvent, ScoreScene, ScoreState } from '../feedback';
+import { doorTimes, soundBolt, soundFlood, soundLeak, soundUnseal, soundWheel } from './door';
 import { allowedPcs, chordTone, contour, createForm, gridStep, gridTime, offNote, retrograde, snap, tonePcs, type Slot } from './harmony';
-import { ACTION_LAYER, CHORDS, DEFAULT_STYLE, LIFT_CHORDS, LIFT_LAYER, liftAction, MOTIF, SECTIONS, SLOT, STYLES, type Chord, type ScoreMap, type StyleId } from './score';
+import type { Fx, MapScore } from './map';
+import { MAPS, type ScoreMap } from './maps';
+import { CHORDS, DEFAULT_STYLE, MOTIF, SLOT, STYLES, type Chord, type ChordId, type Style, type StyleId } from './score';
 import { createRig, type Bus, type Inst } from './synth';
 
 /** The river's five and the lift's own: metal, cable, sliding door, spark, brake, bucket of water, arrival bell. */
@@ -28,7 +28,7 @@ export interface LogEntry {
 export interface EngineOptions {
   seed?: number;
   style?: StyleId;
-  /** 'river' (default) or 'lift'. The lift has its own band and tempo grid. */
+  /** 'river' (default), 'lift' or 'dock': each has its own tune, harmony, groove and tempo. */
   map?: ScoreMap;
   log?: (e: LogEntry) => void;
   /** Context times at which the lamps of the far bank light up after a win. */
@@ -42,22 +42,33 @@ export type RiverState = ScoreState & {
   actions?: readonly string[];
   /** Who is on the raft now. */
   aboard?: readonly Who[];
+  /** Lift: (cabin - tank) / the heavier of the two, -1..1, and the floor of the cabin (0 lobby, 1 deck). */
+  lift?: { balance: number; floor: number };
+  /** Deduction: the lines of the notebook, in the order written. */
+  dock?: { lines: readonly ('must' | 'cant')[] };
 };
-const cueId = (id: string) => (ACTION_CUE as Record<string, string>)[id] ?? id;
 const HORIZON = 0.2;
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
 export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineOptions = {}) {
   const seed = opts.seed ?? 1947;
   let mapId: ScoreMap = opts.map ?? 'river';
-  const styleOf = (m: ScoreMap) => (m === 'lift' ? 'lift' : opts.style ?? DEFAULT_STYLE);
-  let styleId = styleOf(mapId), style = STYLES[styleId];
-  let beat = 60 / style.bpm, S16 = beat / 4, BAR = beat * 4;
-  const newForm = (s: number) => createForm(s, mapId === 'lift' ? LIFT_CHORDS : undefined);
+  let map: MapScore = MAPS[mapId];
+  const styleOf = (): [string, Style] => (map.style ? [mapId, map.style] : [opts.style ?? DEFAULT_STYLE, STYLES[opts.style ?? DEFAULT_STYLE]]);
+  let [styleId, style] = styleOf();
+  let key = 0; // semitones the map has climbed
+  const newForm = (s: number) => {
+    const f = createForm(s, map.sections, map.victory);
+    if (key) f.raise(0, key);
+    return f;
+  };
   const rig = createRig(c, dest, seed);
   const log = opts.log;
   let form = newForm(seed);
-  let t0 = c.currentTime + 0.05;
+  /* The clock is a list of stretches at a steady tempo: one, except while the brake drags it. */
+  let clock = [{ step: 0, time: c.currentTime + 0.05, style }];
+  const t0 = () => clock[0]!.time;
+  const restart = (time: number) => { clock = [{ step: 0, time, style }]; };
   let step = 0; // next sixteenth to schedule
   let running = false, paused = false, disposed = false;
   let music = 1, sfx = 1;
@@ -74,19 +85,32 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
   let holdTune = 0; // the tune waits while a new sentence is read
 
   /** Time of sixteenth `n` of the clock. */
-  const at16 = (n: number) => t0 + gridTime(n, style);
-  const slotAt = (t: number) => Math.max(0, Math.floor((t - t0 + 1e-6) / (SLOT * S16)));
+  const at16 = (n: number) => {
+    let s = clock[0]!;
+    for (const x of clock) if (x.step <= n) s = x;
+    return s.time + gridTime(n - s.step, s.style);
+  };
+  const stretch = (t: number) => {
+    let s = clock[0]!;
+    for (const x of clock) if (x.time <= t + 1e-6) s = x;
+    return s;
+  };
+  /** First sixteenth at or after `t`. */
+  const stepAt = (t: number) => { const s = stretch(t); return s.step + gridStep(t - s.time, s.style); };
+  const sixteenth = (t: number) => 60 / stretch(t).style.bpm / 4;
+  const slotAt = (t: number) => { const s = stretch(t); return Math.max(0, s.step / SLOT + Math.floor((t - s.time + 1e-6) / (SLOT * sixteenth(t)))); };
   const slotInfo = (i: number): Slot => form.slot(i);
   /** The chord in force at time `t`. */
-  const chordAt = (t: number): Chord => door?.chord ?? (running ? slotInfo(slotAt(t)).chord : victoryFrom >= 0 ? CHORDS.Dmaj9 : CHORDS.Dm9);
+  const chordAt = (t: number): Chord => door?.chord ?? (running ? slotInfo(slotAt(t)).chord : victoryFrom >= 0 ? CHORDS[map.victory.chords[0]![0] as ChordId] : CHORDS.Dm9);
   /** The hatch is opening or the map is changing. */
-  let door: { since: number; chord: Chord | null; under: boolean; dark: boolean } | null = null;
+  let door: { since: number; chord: Chord | null; under: boolean; dark: boolean; fast: boolean } | null = null;
   let revealedAt = -9;
   /** Next sixteenth of the swung grid: never more than 163 ms away. */
-  const q = (now: number) => Math.max(at16(gridStep(now - t0, style)), now + 0.003);
+  const q = (now: number) => Math.max(at16(stepAt(now)), now + 0.003);
   /** `k` sixteenths after the grid point `t`, following the swing. */
-  const after = (t: number, k: number) => at16(gridStep(t - t0 - 0.004, style) + k);
-  const nextBarTime = (now: number) => t0 + (Math.floor((now - t0) / BAR) + 1) * BAR;
+  const after = (t: number, k: number) => at16(stepAt(t - 0.004) + k);
+  const nextBarTime = (now: number) => at16((Math.floor(slotAt(now) / 2) + 1) * 2 * SLOT);
+  const barLength = () => sixteenth(c.currentTime) * 16;
 
   function emit(inst: Inst, t: number, midi: number, dur: number, vel: number, bus: Bus, name: string, off = false, pan = 0) {
     if ((bus === 'music' ? music : sfx) <= 0) return;
@@ -96,6 +120,11 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
   /** Effect note: snapped to the chord or scale sounding when it starts. */
   const say = (inst: Inst, t: number, midi: number, dur: number, vel: number, pan = 0) =>
     emit(inst, t, snap(midi, allowedPcs(chordAt(t))), dur, vel, 'sfx', curName, false, pan);
+  /** The suspended chord: root, fourth and fifth, from the scale sounding. */
+  const saySus = (inst: Inst, t: number, degree: 0 | 1 | 2, floor: number, dur: number, vel: number, pan = 0) => {
+    const chord = chordAt(t);
+    say(inst, t, floor + ((chord.root + [0, 5, 7][degree]! - floor) % 12 + 12) % 12, dur, vel, pan);
+  };
   const sayTone = (inst: Inst, t: number, i: number, floor: number, dur: number, vel: number, pan = 0) =>
     emit(inst, t, chordTone(chordAt(t), i, floor), dur, vel, 'sfx', curName, false, pan);
   const clash = (inst: Inst, t: number, near: number, dur: number, vel: number) =>
@@ -115,23 +144,7 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
   const tension = () => (state && state.best > 0 ? clamp((state.tidesUsed - state.best * 0.6) / (state.best * 0.9)) : 0);
   const openness = () => (state && state.total > 0 ? clamp(state.across / state.total) : 0);
 
-  function wanted(): Set<string> {
-    const w = new Set<string>();
-    if (scene !== 'game' && scene !== 'victory') return w;
-    for (const id of state?.actions ?? stack) {
-      if (mapId === 'lift') {
-        const l = LIFT_LAYER[liftAction(id)];
-        l?.drop?.forEach((x) => w.delete(x));
-        l?.add?.forEach((x) => w.add(x));
-        continue;
-      }
-      const l = ACTION_LAYER[cueId(id)];
-      if (l?.add) w.add(l.add);
-      if (l?.drop) w.delete(l.drop);
-    }
-    if (state?.flow === 'slow') w.add('bass');
-    return w;
-  }
+  const wanted = (): Set<string> => (scene === 'game' || scene === 'victory' ? map.layers(state, state?.actions ?? stack) : new Set());
 
   /** The gallery under the sea: hull pressure, drops, a distant jet, a valve letting go. All very low. */
   function ambience(at: (s: number) => number, chord: Chord, half: number, bar: number, menu: boolean) {
@@ -155,6 +168,7 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
     const cross = scene === 'game' && state?.phase === 'cross';
     const reading = scene === 'game' && !cross;
     const step0 = i * SLOT, start = at16(step0);
+    const S16 = sixteenth(start);
     const at = (s: number) => at16(step0 + Math.floor(s)) + (s % 1) * S16;
     /** A band is not a sequencer: a few milliseconds of give. */
     const loose = (s: number) => at(s) + (s % 4 ? (rig.rand() - 0.5) * 0.014 : rig.rand() * 0.005);
@@ -166,15 +180,14 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
     }
 
     // the river is still there, under the band
-    const swell = (mapId === 'lift' ? 0.6 : 1) * (menu ? 0.022 : victory ? 0.016 : state?.flow === 'slow' ? 0.022 : 0.045);
+    const swell = map.water * (menu ? 0.022 : victory ? 0.016 : state?.flow === 'slow' ? 0.022 : 0.045);
     rig.ramp(rig.water, swell, at(0), 0.2);
     rig.ramp(rig.water, swell * 0.4, at(4), 0.3);
     if (start < silentUntil - 0.01 || door?.chord) return; // the bolts have the harmony
     if (!from) ambience(at, chord, half, info.bar, menu);
 
-    const play: (b: Band) => void = mapId === 'lift' ? arrangeLift : arrange;
-    play({
-      rig, style: styleId, info, next: slotInfo(i + 1), menu, reading, cross, victory, layers: active,
+    map.arrange({
+      rig, style: styleId, state, info, next: slotInfo(i + 1), menu, reading, cross, victory, layers: active,
       tension: tension(), openness: openness(), riders, hush: reading && start < holdTune,
       m(inst, s, midi, len, vel, name, pan = 0) {
         const t = loose(s);
@@ -198,7 +211,7 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
     // a sequence nobody finished must not leave the music muted
     if (door && now - door.since > 9) reveal(false);
     // after a stall (throttled tab) skip ahead instead of firing everything at once
-    const behind = Math.ceil((now - t0) / (SLOT * S16)) * SLOT;
+    const behind = Math.ceil(stepAt(now) / SLOT) * SLOT;
     if (at16(step) < now - 0.05) step = Math.max(step, behind);
     while (at16(step) < now + HORIZON) {
       writeSlot(step / SLOT);
@@ -206,16 +219,26 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
     }
   }
 
+  /** The brake bites: the next half bars slow down, then the works catch up their pulse. */
+  function drag() {
+    if (!running || !map.drag || clock.some((x) => x.step >= step && x.style !== style)) return;
+    clock = clock.filter((x) => x.step < step);
+    [...map.drag, 1].forEach((f, i) => {
+      const from = step + i * SLOT;
+      clock.push({ step: from, time: at16(from), style: f === 1 ? style : { bpm: style.bpm * f, grid: style.grid } });
+    });
+  }
+
   function begin() {
     if (running || disposed) return;
     running = true;
-    t0 = c.currentTime + 0.08;
+    restart(c.currentTime + 0.08);
     step = 0;
     form = newForm(seed);
     victoryFrom = -1;
     rig.ramp(rig.out, 1, c.currentTime, 0.05);
-    rig.ramp(rig.crackle, 0.035, t0, 0.5);
-    rig.ramp(rig.hum, 0.0045, t0, 1);
+    rig.ramp(rig.crackle, 0.035, t0(), 0.5);
+    rig.ramp(rig.hum, 0.0045, t0(), 1);
     applyTone(c.currentTime);
     tick();
   }
@@ -232,7 +255,7 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
   }
 
   /** Music level: held back behind the menu door and in the pause. */
-  const level = () => (door?.dark ? 0 : 1) * (styleId === 'machine' ? 1.18 : 1) * // the machine band is leaner
+  const level = () => (door?.dark ? 0 : 1) * map.gain(styleId) *
     (riding > 0.5 ? 0.85 : 1) * (paused ? 0.35 : scene === 'menu' || scene === 'levels' ? 1.4 : 1);
   /** Brightness and level of the music for the scene and the pause. */
   function applyTone(t: number) {
@@ -258,8 +281,9 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
     form.resolve(victoryFrom);
     rig.release(at - 0.02);
     writeSlot(victoryFrom, at);
-    emit('upright', at, 38, BAR / 2, 0.3, 'music', 'root');
-    [0, 4, 7, 11].forEach((k) => emit('brass', at, 62 + k, BAR / 4, 0.04, 'music', 'stab'));
+    const bar = barLength(), { bass, chord } = map.finale;
+    emit('upright', at, bass + key, bar / 2, 0.3, 'music', 'root');
+    chord.forEach((n) => emit('brass', at, n + key, bar / 4, 0.04, 'music', 'stab'));
     rig.drum(at, 'ride', 0.3);
     rig.drum(at, 'kick', 0.5);
     step = (victoryFrom + 1) * SLOT;
@@ -272,15 +296,29 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
     if (s === 'menu' || s === 'levels') door = null;
     if (s === 'victory') resolve();
     else {
-      if ((was === 'victory' || victoryFrom >= 0) && c.currentTime - revealedAt > 1.5) { victoryFrom = -1; form = newForm(seed + Math.floor(c.currentTime)); if (running) { rig.release(c.currentTime); t0 = c.currentTime + 0.08; step = 0; } }
-      if (s === 'menu' || s === 'levels') { stack = []; riders.X = riders.Y = riders.Z = 0; streak = 0; state = null; }
+      if (s === 'menu' || s === 'levels') { stack = []; riders.X = riders.Y = riders.Z = 0; streak = 0; state = null; key = 0; }
+      if ((was === 'victory' || victoryFrom >= 0) && c.currentTime - revealedAt > 1.5) { victoryFrom = -1; form = newForm(seed + Math.floor(c.currentTime)); if (running) { rig.release(c.currentTime); restart(c.currentTime + 0.08); step = 0; } }
     }
     applyTone(c.currentTime);
+  }
+
+  /** The map has climbed (or come down): the key changes on the next half bar, with a run that way. */
+  function climb(semitones: number) {
+    if (semitones === key) return;
+    const up = semitones > key;
+    key = semitones;
+    form.raise(running ? step / SLOT : 0, key);
+    if (!running || victoryFrom >= 0) return;
+    for (let i = 0; i < 6; i++) {
+      const t = at16(step - 6 + i), k = up ? i : 5 - i;
+      if (t > c.currentTime) emit('vibes', t, chordTone(chordAt(t), k, 62), 0.4, 0.07 + i * 0.012, 'music', 'climb');
+    }
   }
 
   function setState(s: RiverState) {
     const prev = state;
     state = s;
+    if (map.shift) climb(map.shift(s));
     // a new sentence is about to be read: the tune steps back for a moment
     if (prev && s.phase === 'prepare' && (s.actionsDone !== prev.actionsDone || s.phase !== prev.phase)) holdTune = c.currentTime + 1.6;
     // without the list of actions, a rewind or a restart takes back the latest ones
@@ -297,7 +335,7 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
   /* ---------------------------------------------------------------- effects */
   type Played = { n: number; midi: number };
   let line: Played | null = null; // last note of the melody the right answers are spelling
-  const motifNote = (n: number) => MOTIF[Math.min(n, MOTIF.length - 1)]!;
+  const motifNote = (n: number) => map.spell[Math.min(n, map.spell.length - 1)]!;
   /** Note `n` of the motif over the chord at `t`, going the same way as the written one did from `from`. */
   function shaped(n: number, t: number, from: Played | null): Played {
     const set = allowedPcs(chordAt(t));
@@ -306,14 +344,14 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
 
   /** The music runs backwards: a swallowed filter and the theme read from the end. */
   function backwards(t: number, count: number) {
-    const tail = retrograde(SECTIONS.A.tune.slice(0, 4)).slice(0, count);
+    const tail = retrograde(map.sections.A.tune.slice(0, 4)).slice(0, count);
     rig.ramp(rig.tone, 420, c.currentTime, 0.12);
     const back = nextBarTime(after(t, count * 2));
     rig.ramp(rig.tone, paused ? 480 : 5200, back - 0.1, 0.12);
     rig.release(c.currentTime);
     silentUntil = back;
     tail.forEach((m, i) => say(i % 2 ? 'vibes' : 'celesta', after(t, i * 2), m, 0.15, 0.09 + i * 0.012));
-    for (let i = 0; i < count; i++) rig.hit(after(t, i * 2), 'bandpass', 500 + i * 130, 3, 0.1, 0.02, 'sfx', 0, 2 * S16 * 0.9); // reversed swells
+    for (let i = 0; i < count; i++) rig.hit(after(t, i * 2), 'bandpass', 500 + i * 130, 3, 0.1, 0.02, 'sfx', 0, 2 * sixteenth(t) * 0.9); // reversed swells
   }
 
   /** The lamps and reliefs of the far bank light up one after another, on the eighths of the resolution. */
@@ -335,60 +373,50 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
   /** On the beat: a cue that arrives right on an eighth (the game following `doorPlan`) plays at once. */
   function onEighth(now: number) {
     if (!running) return now + 0.003;
-    const n = gridStep(now - t0 - 0.05, style);
+    const n = stepAt(now - 0.05);
     return Math.max(at16(n + (n % 2)), now + 0.003);
   }
-  const enterDoor = () => (door ??= { since: c.currentTime, chord: null, under: false, dark: false });
+  const enterDoor = () => (door ??= { since: c.currentTime, chord: null, under: false, dark: false, fast: false });
+  const attack = (now: number) => log?.({ kind: 'attack', t: now, name: curName, bus: 'sfx', cueAt: curCue });
 
+  /* The noises of the works are the door's own (door.ts); the score puts its notes on top. */
   function wheel(now: number, fast: boolean) {
-    enterDoor().since = now;
-    const spin = fast ? 0.55 : 1.3;
-    touch('brass', 0.8);
-    // the ratchet gathers speed
-    for (let x = 0.04, gap = fast ? 0.11 : 0.19; x < spin; x += gap, gap = Math.max(0.04, gap * 0.82)) {
-      rig.hit(now + x, 'bandpass', 1500 + x * 500, 9, 0.16 + 0.1 * (x / spin), 0.025);
-      rig.hit(now + x, 'bandpass', 520, 6, 0.16, 0.035);
-    }
-    rig.hit(now, 'bandpass', 90, 1.4, 0.4, 0.25, 'sfx', 320, spin);
-    sayTone('bass', onEighth(now), 0, 38, spin, 0.2);
+    const d = enterDoor();
+    d.since = now;
+    d.fast = fast;
+    if (sfx > 0) soundWheel(rig, now, fast);
+    attack(now);
+    sayTone('bass', onEighth(now), 0, 38, doorTimes(fast).spin / 1000, 0.2);
   }
   function bolt(now: number, index: number) {
-    const i = Math.max(0, Math.min(3, index)), t = onEighth(now);
+    const i = Math.max(0, Math.min(3, index)) as 0 | 1 | 2 | 3, t = onEighth(now);
     const d = enterDoor();
     if (!d.chord) rig.release(now); // the menu band stops for the cadence
-    d.chord = CADENCE[i]!;
-    rig.thud(now, 210 - i * 12, 55, 0.5, 0.16);
-    rig.hit(now, 'bandpass', 820 + i * 130, 5, 0.6, 0.07);
-    rig.hit(now, 'bandpass', 2500, 6, 0.18, 0.025);
-    log?.({ kind: 'attack', t: now, name: curName, bus: 'sfx', cueAt: curCue });
-    emit('bass', t, CADENCE_BASS[i]!, 0.5, 0.3, 'sfx', curName);
-    say('clarinet', t, CADENCE_TOP[i]! - 12, 0.24, 0.18);
-    say('vibes', t, CADENCE_TOP[i]!, 0.5, 0.13);
+    d.chord = CADENCE[i];
+    if (sfx > 0) soundBolt(rig, now, i);
+    attack(now);
+    emit('bass', t, CADENCE_BASS[i], 0.5, 0.3, 'sfx', curName);
+    say('clarinet', t, CADENCE_TOP[i] - 12, 0.24, 0.18);
+    say('vibes', t, CADENCE_TOP[i], 0.5, 0.13);
     [1, 3].forEach((k) => sayTone('pizz', t, k, 55, 0.25, 0.14));
     if (i === 3) rig.drum(t, 'anvil', 0.12);
   }
   function leak(now: number) {
     enterDoor();
-    [0, 0.07, 0.19].forEach((x, i) => rig.hit(now + x, 'bandpass', [2300, 3100, 1800][i]!, 1.6, 0.2 - i * 0.04, 0.4, 'sfx', [1500, 2000, 1100][i]!, 0.012));
+    if (sfx > 0) soundLeak(rig, now);
     sayTone('vibes', onEighth(now), 2, 74, 0.4, 0.07);
-    log?.({ kind: 'attack', t: now, name: curName, bus: 'sfx', cueAt: curCue });
+    attack(now);
   }
   function unseal(now: number) {
-    enterDoor();
-    touch('wood', 1.2);
-    rig.thud(now, 95, 36, 0.6, 0.7);
-    rig.hit(now, 'bandpass', 150, 12, 0.5, 1.1, 'sfx', 95, 0.12); // the hinge groans
-    rig.hit(now + 0.05, 'bandpass', 430, 16, 0.3, 0.8, 'sfx', 300, 0.08);
+    const { fast } = enterDoor();
+    if (sfx > 0) soundUnseal(rig, now, fast);
+    attack(now);
     sayTone('brass', onEighth(now), 0, 45, 0.8, 0.13);
   }
   function flood(now: number, fast: boolean) {
-    enterDoor();
-    const len = fast ? 0.6 : 1.7, up = fast ? 0.15 : 0.6;
-    rig.hit(now, 'lowpass', 260, 0.7, 0.42, len, 'sfx', 3200, up);
-    rig.hit(now + 0.04, 'bandpass', 700, 0.8, 0.28, len, 'sfx', 1600, up);
-    rig.thud(now, 120, 40, 0.35, 0.6);
-    for (let i = 0; i < (fast ? 3 : 9); i++) rig.hit(now + up * 0.5 + i * 0.09 + rig.rand() * 0.05, 'bandpass', 500 + rig.rand() * 1300, 2.5, 0.14, 0.12);
-    log?.({ kind: 'attack', t: now, name: curName, bus: 'sfx', cueAt: curCue });
+    enterDoor().fast = fast;
+    if (sfx > 0) soundFlood(rig, now, fast);
+    attack(now);
   }
   function bubbles(now: number, count: number, over: number) {
     for (let i = 0; i < count; i++) {
@@ -426,10 +454,11 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
     stack = [];
     riders.X = riders.Y = riders.Z = 0;
     streak = 0;
+    key = 0;
     if (running) {
       rig.release(now);
       form = newForm(seed);
-      t0 = t;
+      restart(t);
       step = 0;
     }
     rig.under(380, now, 0.005);
@@ -459,13 +488,16 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
   function cue<E extends FeedbackEvent>(event: E, data?: DataOf<E>) {
     if (disposed) return;
     const now = c.currentTime;
-    const d = (data ?? {}) as { id?: string; who?: Who; riders?: Who[]; dir?: string; n?: number; index?: number; fast?: boolean };
+    const d = (data ?? {}) as { id?: string; say?: string; who?: Who; riders?: Who[]; dir?: string; n?: number; index?: number; fast?: boolean };
     curCue = now; curName = event;
     if (!running) rig.ramp(rig.out, 1, now, 0.01); // a preview after stop
     log?.({ kind: 'cue', t: now, name: event + (d.id ?? d.who ?? d.n ?? d.index ?? ''), cueAt: now });
     const t = q(now);
     /** `n` eighths after the answer starts. */
     const e8 = (n: number) => after(t, n * 2);
+    if (event === 'actionOk') { stack.push(String(d.id ?? '')); streak++; }
+    const fx: Fx = { rig, now, t, after, say, sayTone, saySus, touch, duck: duckFor, bell, bucket, screech, drag };
+    if (map.answer?.(event, d, fx)) return;
     switch (event as FeedbackEvent) {
       case 'wheel': rig.tagged('door', () => wheel(now, !!d.fast)); break;
       case 'bolt': rig.tagged('door', () => bolt(now, d.index ?? 0)); break;
@@ -489,10 +521,7 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
         }
         break;
       case 'actionOk': {
-        stack.push(String(d.id ?? ''));
-        streak++;
         touch('brass'); touch('wood');
-        if (mapId === 'lift') liftSound(liftAction(String(d.id ?? '')));
         const n = (streak % MOTIF.length) || MOTIF.length - 1; // note N of the theme for the N-th right answer
         line = shaped(n, t, streak > 1 ? line : (line ?? shaped(0, t, null)));
         say('celesta', t, line.midi, 0.8, 0.24);
@@ -545,7 +574,6 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
       }
       case 'arrive':
         clearRiders();
-        if (mapId === 'lift') bell(now);
         touch('wood');
         [1, 2, 4].forEach((k, i) => sayTone('celesta', after(t, i), k, 67, 0.8, 0.13));
         sayTone('bass', t, 0, 38, 1, 0.22);
@@ -563,7 +591,7 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
         rig.thud(now, 130, 42, 0.75, 1.1);
         rig.hit(now, 'lowpass', 2400, 0.6, 0.5, 1.2, 'sfx', 140, 0.004);
         log?.({ kind: 'attack', t: now, name: curName, bus: 'sfx', cueAt: now });
-        const back = nextBarTime(now) + BAR;
+        const back = nextBarTime(now) + barLength();
         rig.ramp(rig.gate, 0, now + 0.02, 0.05);
         rig.ramp(rig.gate, 1, back - 0.05, 0.08);
         rig.release(now + 0.1);
@@ -655,17 +683,6 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
       emit('vibes', at, m - 12, 1.6, 0.11, 'sfx', 'bell');
     });
   }
-  /** The noise of the machine an action works on. */
-  function liftSound(id: string) {
-    const now = c.currentTime;
-    if (sfx <= 0) return;
-    if (id === 'bail-cabin') { bucket(now, 0.8); bucket(now + 0.45, 0.6); }
-    else if (id === 'oil-brake' || id === 'tighten-brake') screech(now, 0.25);
-    else if (id.startsWith('fill')) rig.hit(now, 'lowpass', 400, 0.8, 0.3, 0.9, 'sfx', 1800, 0.25);
-    else if (id === 'drain-lobby') rig.hit(now, 'bandpass', 1200, 2, 0.25, 0.9, 'sfx', 250, 0.1);
-    else if (id === 'feed-all') { rig.thud(now + 0.15, 200, 40, 0.4, 0.5); rig.hit(now + 0.15, 'highpass', 2600, 0.7, 0.2, 0.25); }
-    else if (id === 'winch-down') for (let i = 0; i < 10; i++) rig.hit(now + i * 0.08, 'bandpass', 900 - i * 30, 8, 0.22, 0.03);
-  }
   function bucket(now: number, v: number) {
     rig.hit(now, 'bandpass', 520, 4, 0.7 * v, 0.12); // the pail
     rig.hit(now + 0.02, 'bandpass', 1300, 1, 0.3 * v, 0.28, 'sfx', 420, 0.01);
@@ -693,7 +710,7 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
     else if (tipo === 'cable') { rig.hit(now, 'bandpass', 180 * r, 14, 2.2 * v, 0.28, 'sfx', 260, 0.015); rig.hit(now + 0.05, 'bandpass', 950 * r, 10, 0.4 * v, 0.1); }
     else if (tipo === 'door') { rig.hit(now, 'bandpass', 520 * r, 2.5, 0.6 * v, 0.3, 'sfx', 900 * r, 0.06); rig.thud(now + 0.3, 160 * r, 60, 0.4 * v, 0.12); rig.hit(now + 0.3, 'bandpass', 1100, 7, 0.3 * v, 0.03); }
     else if (tipo === 'spark') { for (let i = 0; i < 5; i++) rig.hit(now + i * 0.028 + rig.rand() * 0.015, 'highpass', 2600 + rig.rand() * 1500, 0.8, 0.24 * v, 0.022); if (runaway) screech(now, f); }
-    else if (tipo === 'brake') screech(now, f);
+    else if (tipo === 'brake') { screech(now, f); if (f > 0.5) drag(); }
     else if (tipo === 'bucket') bucket(now, v);
     else { rig.thud(now, 120 * r, 55, 0.4 * v, 0.2); rig.hit(now, 'lowpass', 600, 0.8, 0.4 * v, 0.14); }
   }
@@ -713,13 +730,15 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
     setMap(m: ScoreMap) {
       if (m === mapId) return;
       mapId = m;
-      styleId = styleOf(m); style = STYLES[styleId];
-      beat = 60 / style.bpm; S16 = beat / 4; BAR = beat * 4;
+      map = MAPS[m];
+      [styleId, style] = styleOf();
+      key = 0;
       const now = c.currentTime;
       ride(0);
       form = newForm(seed);
       victoryFrom = -1; stack = []; streak = 0; door = null; silentUntil = 0;
-      if (running) { rig.release(now); t0 = now + 0.08; step = 0; }
+      if (running) { rig.release(now); step = 0; }
+      restart(now + 0.08);
       applyTone(now);
     },
     setMusic(v: number) { music = clamp(v); rig.ramp(rig.musicVol, music, c.currentTime, 0.08); },
@@ -731,11 +750,11 @@ export function createEngine(c: BaseAudioContext, dest: AudioNode, opts: EngineO
     doorPlan(fast = false) {
       // straight bands start on the next eighth, swing on the next beat
       const now = c.currentTime, unit = style.grid[2] === 0.5 ? 2 : 4;
-      const n = running ? Math.ceil(gridStep(now - t0 + 0.01, style) / unit) * unit : 0;
-      return doorTimes(fast, running ? Math.round((at16(n) - now) * 1000) : 0, styleId);
+      const n = running ? Math.ceil(stepAt(now + 0.01) / unit) * unit : 0;
+      return doorTimes(fast, running ? Math.round((at16(n) - now) * 1000) : 0, opts.style);
     },
     allowedAt: (t: number) => tonePcs(chordAt(t)),
-    info: () => ({ running, t0, style: styleId, map: mapId, voices: rig.sounding(), layers: [...active].sort(), riders: { ...riders }, streak }),
+    info: () => ({ running, t0: t0(), style: styleId, map: mapId, voices: rig.sounding(), layers: [...active].sort(), riders: { ...riders }, streak }),
     dispose() { end(); disposed = true; rig.dispose(); },
   };
 }

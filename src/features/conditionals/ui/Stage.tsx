@@ -2,7 +2,7 @@
    final scene, then the plain board, then the flat sketch. What is drawn comes
    from a SceneController (view.ts). */
 import { useEffect, useRef, useState } from 'react';
-import { t, type Tx, tx } from '@/lib/gameLang';
+import { tx, type Tx } from '@/lib/gameLang';
 import type { Impact } from '../audio';
 import { feedback } from '../feedback';
 import { mapOf, type MapId } from '../maps';
@@ -30,7 +30,7 @@ const CHEER = 2300, WAIT = 14_000;
 const LIFT_LABELS: readonly LiftPiece[] = ['cable', 'brake', 'tank', 'generator', 'pump', 'lever', 'door-top', 'door-bottom'];
 const LABELS: Record<MapId, readonly (readonly [string, string])[]> = {
   river: ['gate', 'crank', 'planks', 'rope', 'raft', 'net'].map((n) => [n, n] as const),
-  lift: LIFT_LABELS.map((n) => [n, mapOf('lift').parts[n].en.toLowerCase().replace(/^the /, '')] as const),
+  lift: LIFT_LABELS.map((n) => [n, mapOf('lift').parts[n].en.replace(/^the | \(.*\)$/g, '')] as const),
 };
 const LOADING: Record<MapId, Tx> = { river: ['Opening the sluice…', 'Abriendo la esclusa…'], lift: ['Calling the lift…', 'Llamando al ascensor…'] };
 const showFps = new URLSearchParams(location.search).has('fps');
