@@ -66,7 +66,7 @@ export function cabinPanes(u: Uniforms, uWarm: { value: number }, uSmoke: { valu
     transparent: true, depthWrite: false, uniforms: { uTime: u.uTime, uFoamTex: u.uFoamTex, uWarm, uSmoke },
     vertexShader: 'varying vec3 vL,vN,vV; varying vec2 q; void main(){ vL=position; q=uv; vN=normalMatrix*normal; vec4 m=modelViewMatrix*vec4(position,1.); vV=-m.xyz; gl_Position=projectionMatrix*m; }',
     fragmentShader: `uniform float uTime,uWarm,uSmoke; uniform sampler2D uFoamTex; varying vec3 vL,vN,vV; varying vec2 q; void main(){ float f=1.-max(dot(normalize(vN),normalize(vV)),0.); vec2 p=vec2(q.x*8.,q.y); vec2 e=min(fract(p),1.-fract(p)); float n=texture2D(uFoamTex,vec2(q.x*2.2,q.y*.35)).b, edge=1.-smoothstep(.0,.42,min(e.x,e.y)+n*.16-.08), ice=clamp(edge+n*.35-.05,0.,1.)*(1.-uWarm);
-      float s=texture2D(uFoamTex,vec2(q.x*1.6+uTime*.05,q.y*.5-uTime*.16)).b; vec3 c=mix(vec3(.10,.24,.29),vec3(.62,.30,.09),uWarm)*(.5+.8*f); float a=mix(.34,.20,uWarm)+.35*f*f; c=mix(c,vec3(.50,.74,.78),ice); a=max(a,ice*.86); c=mix(c,vec3(.10,.095,.085)*(.6+1.1*s),uSmoke); a=mix(a,.94,uSmoke); c+=vec3(.5,.6,.55)*smoothstep(.06,.0,abs(fract(q.x*4.+q.y*.25)-.5))*.10; gl_FragColor=vec4(c,a); }`,
+      float s=texture2D(uFoamTex,vec2(q.x*1.6+uTime*.05,q.y*.5-uTime*.16)).b; vec3 c=mix(vec3(.10,.24,.29),vec3(.62,.30,.09),uWarm)*(.5+.8*f); float a=mix(.34,.20,uWarm)+.35*f*f; c=mix(c,vec3(.25,.40,.43)*(.75+.5*n),ice); a=max(a,ice*.86); c=mix(c,vec3(.10,.095,.085)*(.6+1.1*s),uSmoke); a=mix(a,.94,uSmoke); c+=vec3(.5,.6,.55)*smoothstep(.06,.0,abs(fract(q.x*4.+q.y*.25)-.5))*.10; gl_FragColor=vec4(c,a); }`,
   }));
   m.renderOrder = 1; m.name = 'panes'; m.userData.skin = true; return m;
 }

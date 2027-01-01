@@ -56,7 +56,7 @@ export function createPing() {
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, uniforms: { uAge, uHue, uSize },
     vertexShader: 'uniform float uSize; varying vec2 q; void main(){ q=position.xy; vec4 m=modelViewMatrix*vec4(0.,0.,0.,1.); m.xy+=position.xy*uSize; gl_Position=projectionMatrix*m; }',
-    fragmentShader: 'uniform float uAge; uniform vec3 uHue; varying vec2 q; void main(){ float d=length(q); if(d>1.) discard; float a=0.; for(int i=0;i<3;i++){ float t=uAge*.95-float(i)*.27; if(t>0.&&t<1.){ float r=.20+.78*(1.-(1.-t)*(1.-t)); a+=smoothstep(.055,.0,abs(d-r))*(1.-t)*(1.-t); } } a+=.55*exp(-d*d*9.)*exp(-uAge*3.); gl_FragColor=vec4(uHue*a,1.); }',
+    fragmentShader: 'uniform float uAge; uniform vec3 uHue; varying vec2 q; void main(){ float d=length(q); if(d>1.) discard; float a=0.; for(int i=0;i<3;i++){ float t=uAge*.95-float(i)*.27; if(t>0.&&t<1.){ float r=.20+.78*(1.-(1.-t)*(1.-t)); a+=smoothstep(.036,.0,abs(d-r))*(1.-t)*(1.-t); } } a+=.55*exp(-d*d*9.)*exp(-uAge*3.); gl_FragColor=vec4(uHue*a,1.); }',
   }));
   mesh.visible = false; mesh.frustumCulled = false; mesh.renderOrder = 20; mesh.layers.set(1); mesh.userData.skin = true; mesh.name = 'ping';
   return {

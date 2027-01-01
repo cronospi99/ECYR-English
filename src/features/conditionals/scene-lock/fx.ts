@@ -5,12 +5,12 @@ import { random } from '../scene/builder';
 import { LAMP_GLSL, type Uniforms } from '../scene/materials';
 import { LAMPS } from './layout';
 
-export const STREAMS = 10, VENTS = 5, BURSTS = 3;
+export const STREAMS = 10, VENTS = 3, BURSTS = 3;
 /** Places that give bubbles, and places that give smoke. */
 export type Bubbler = 'inlet' | 'tower' | 'hose' | 'mouth' | 'craft';
 const BUBBLERS: readonly Bubbler[] = ['inlet', 'tower', 'hose', 'mouth', 'craft'];
-export type Chimney = 'vent' | 'pump' | 'stove' | 'left' | 'right';
-const CHIMNEYS: readonly Chimney[] = ['vent', 'pump', 'stove', 'left', 'right'];
+export type Chimney = 'vent' | 'pump' | 'stove';
+const CHIMNEYS: readonly Chimney[] = ['vent', 'pump', 'stove'];
 export type BurstKind = 'splash' | 'spark' | 'dust';
 const DOT = 'float d=length(gl_PointCoord-.5)*2.; if(d>1.) discard;';
 const cloud = (n: number, seed: number) => {
@@ -37,7 +37,7 @@ export function createLockFx(u: Uniforms, amount: number) {
   })), 6);
 
   // smoke and steam: each place has its colour (w = how much), its rise and its size
-  const puffs = Math.max(6, Math.round(13 * amount)), quad = new THREE.InstancedBufferGeometry(), uVent = vec4s(VENTS), uHue = vec4s(VENTS);
+  const puffs = Math.max(6, Math.round(17 * amount)), quad = new THREE.InstancedBufferGeometry(), uVent = vec4s(VENTS), uHue = vec4s(VENTS);
   quad.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3)); quad.setIndex([0, 1, 2, 0, 2, 3]);
   quad.setAttribute('s', new THREE.InstancedBufferAttribute(Float32Array.from({ length: puffs * VENTS * 4 }, random(9)), 4)); quad.instanceCount = puffs * VENTS;
   const steam = add(new THREE.Mesh(quad, new THREE.ShaderMaterial({

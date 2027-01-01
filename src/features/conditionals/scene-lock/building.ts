@@ -83,7 +83,7 @@ function glassSun(b: Builder, fine: boolean) {
 }
 /** The sea: its bed and the glass wall that holds it; what lives in it is in outside.ts. */
 function sea(b: Builder, fine: boolean) {
-  const bed = sheet(2, WALL, SEA_GLASS.z, 0.4, SIDE, 0, fine ? 0.7 : 1.4);
+  const bed = sheet(2, WALL, SEA_GLASS.z, 0.4, SIDE + 7, 0, fine ? 0.7 : 1.4);
   for (let k = 0; k < bed.p.length; k += 3) { const [x, , z] = [bed.p[k], 0, bed.p[k + 2]]; bed.p[k + 1] = 0.22 + 0.16 * Math.sin(x * 1.1 + z) + 0.1 * Math.sin(x * 2.7 - z * 1.9) + (z < -4 ? (-4 - z) * 0.35 : 0); }
   b.add('stone', bed, { color: [0.16, 0.19, 0.14] });
   reef(b, fine);

@@ -38,6 +38,7 @@ const TIERS: Record<Tier, Preset> = {
   medium: { fine: true, dpr: 1.5, pixels: 1.6e6, shadow: 1536, refract: true, mips: 4, lamps: 5 },
   high: { fine: true, dpr: 2, pixels: 3e6, shadow: 2048, refract: true, mips: 5, lamps: 5 },
 };
+const CHAMBER_HAZE = LAMPS.findIndex((l) => l.group === 'chamber');
 const ORDER: Tier[] = ['low', 'medium', 'high'];
 /** What can be touched. */
 const NAMES = ['load', 'craft', 'hook', 'inner', 'outer', 'bell', 'gauge', 'signal', 'fill', 'vent', 'pump', 'net'] as const;
@@ -64,7 +65,7 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
   // ---------------------------------------------------------------- the place
   const hall = assemble(buildLockHall(T.fine), mats); hall.name = 'hall';
   const city = new THREE.Mesh(new THREE.PlaneGeometry(SIDE * 2, CEILING), cityMaterial(u, T.fine)); city.position.set(0, CEILING / 2, WALL - 0.62);
-  const deep = new THREE.Mesh(new THREE.PlaneGeometry(SIDE + 4, 6.6), deepMaterial(u, uOut)); deep.position.set(SIDE / 2 + 2.4, 2.4, WALL - 0.05);
+  const deep = new THREE.Mesh(new THREE.PlaneGeometry(40, 6.6), deepMaterial(u, uOut)); deep.position.set(20.4, 2.4, WALL - 0.05);
   const craft = buildCraft(mats, T.fine), hook = buildHook(mats, T.fine), chains = new Chains(mats, T.fine), bell = buildBell(mats, T.fine), needle = buildNeedle(mats), fly = buildFlywheel(mats, T.fine);
   hook.rotation.y = CRAFT.yaw; craft.scale.setScalar(CRAFT.scale);
   // the other loads, and what lives outside
@@ -244,8 +245,10 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
     const go = show.step(dt, time, calm);
     u.uTime.value = time;
     // the lamp of the chamber goes with the load: the copper keeps its colour out at sea and in the hall
-    const gone = Math.min(1, Math.max(go.leaving, go.homing) * 5); lamps[1].position.copy(CHAMBER_LAMP).lerp(P.copy(go.craft).add(V.set(0.9, 1.7, 2.7)), gone); lamps[1].intensity = 30 + 34 * gone;
-    gain.value[LIT.chamber] = 1 - 0.5 * Math.min(1, Math.max(0, (level.tower.value - 3.2) / 1.8));
+    const gone = Math.min(1, Math.max(go.leaving, go.homing) * 5); lamps[1].position.copy(CHAMBER_LAMP).lerp(P.copy(go.craft).add(V.set(0.9, 1.7, 2.7)), gone);
+    // and it steps back when the load comes up to it on the water, so that nothing burns
+    const near = Math.min(1, Math.max(0, (level.tower.value - 2.2) / 2.2)) * (1 - gone); lamps[1].position.y += near * 1.9; lamps[1].position.z += near * 1.6; lamps[1].intensity = 30 - 9 * near + 34 * gone;
+    gain.value[LIT.chamber] = 1 - 0.55 * near; post['final'].uniforms.uHaze.value[CHAMBER_HAZE] = LAMPS[CHAMBER_HAZE].haze * (1 - 0.85 * near);
     ride(go.leaving > 0 || go.homing > 0);
     aim(false, dt);
     if (go.shake.x || go.shake.y) { camera.position.add(go.shake); camera.updateMatrixWorld(true); }
