@@ -40,7 +40,11 @@ export default function Crossing({ s, set, help, onWord }: Props) {
     );
   }
 
-  const riders = KINDS.flatMap((k) => Array.from({ length: p.load[k] }, (_, i) => ({ k, i })));
+  const { far, raftSide } = s.state, people = rules.def.people;
+  // the same people as in the scene (ui/scenePeople.ts): the first `far` of each group are across, and the last of them come back
+  const riders = KINDS.flatMap((k) => Array.from({ length: p.load[k] }, (_, i) => ({ k, i, name: crewName(k, far[k] - (raftSide ? p.load[k] : 0) + i) })));
+  /** Who of a group is on this bank; the whole group if nobody is. */
+  const here = (k: (typeof KINDS)[number]): [number, number] => (!bank[k] ? [0, people[k]] : raftSide ? [0, far[k]] : [far[k], people[k]]);
   return (
     <div className="cnd-body cnd-cross">
       <Heading>{s.state.raftSide === 0 ? t('Who crosses?', '¿Quién cruza?') : t('Who goes back?', '¿Quién vuelve?')}</Heading>
@@ -65,10 +69,10 @@ export default function Crossing({ s, set, help, onWord }: Props) {
         {Array.from({ length: seats }, (_, n) => {
           const r = riders[n];
           return r ? (
-            <button key={n} type="button" className="cnd-seat full" data-seat={r.k} aria-label={t(`Remove ${crewName(r.k, r.i)} from seat ${n + 1}`, `Quitar a ${crewName(r.k, r.i)} del puesto ${n + 1}`)}
+            <button key={n} type="button" className="cnd-seat full" data-seat={r.k} aria-label={t(`Remove ${r.name} from seat ${n + 1}`, `Quitar a ${r.name} del puesto ${n + 1}`)}
               onClick={() => set(S.toggleRider(s, r.k, r.i))}>
               <Medallion kind={r.k} />
-              <span>{t('Seat', 'Puesto')} {n + 1}</span>
+              <span>{r.name}</span>
             </button>
           ) : (
             <span key={n} className="cnd-seat"><i aria-hidden>+</i><span>{t('Seat', 'Puesto')} {n + 1}</span></span>
@@ -77,18 +81,18 @@ export default function Crossing({ s, set, help, onWord }: Props) {
       </div>
 
       <div className="cnd-crew" role="group" aria-label={t('People on this bank', 'Personas en esta orilla')}>
-        {KINDS.filter((k) => rules.def.people[k] > 0).map((k) => {
+        {KINDS.filter((k) => people[k] > 0).map((k) => {
           const waiting = bank[k] - p.load[k];
-          const canAdd = waiting > 0 && aboard < seats;
+          const canAdd = waiting > 0 && aboard < seats, [from, to] = here(k);
           return (
             <button key={k} type="button" className="cnd-token" data-kind-person={k} data-waiting={waiting} aria-pressed={p.load[k] > 0}
               disabled={!canAdd && p.load[k] === 0}
               onPointerEnter={(e) => { if (e.pointerType === 'mouse') feedback.emit('hover'); }}
               onClick={() => set(S.toggleRider(s, k, canAdd ? p.load[k] : p.load[k] - 1))}>
               <Medallion kind={k} />
-              <strong>{crewTitle(k)}</strong>
+              <strong>{crewTitle(k, from, to)}</strong>
               <small>{t(`${waiting} left`, `quedan ${waiting}`)}</small>
-              <small>{crewSkill(k)}</small>
+              <small>{crewSkill(k, to - from)}</small>
             </button>
           );
         })}

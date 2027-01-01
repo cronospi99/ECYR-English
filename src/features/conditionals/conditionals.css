@@ -349,7 +349,9 @@
   .cnd-cross > .cnd-deck { grid-area: deck; }
   .cnd-cross > .cnd-crew { grid-area: crew; align-self: center; }
   .cnd-cross > .cnd-actions { grid-area: actions; flex-direction: column; align-items: stretch; justify-content: center; margin: 0; }
-  .cnd-cross .cnd-token .cnd-medal { width: 92px; height: 92px; }
+  .cnd-cross .cnd-token { max-width: 250px; }
+  .cnd-cross .cnd-token .cnd-medal { width: 84px; height: 84px; }
+  .cnd-cross:has(.cnd-news) .cnd-token .cnd-medal { width: 64px; height: 64px; }
 }
 
 /* wide screens: while choosing, the plates speak for themselves and the machine stays at about a quarter of the screen */
@@ -402,7 +404,7 @@
 .cnd-who { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .cnd-who > span { position: absolute; left: 0; top: 0; width: clamp(30px, 3.6dvh, 44px); aspect-ratio: 1; visibility: hidden; }
 .cnd-who .cnd-medal { display: block; width: 100%; height: 100%; filter: drop-shadow(0 3px 3px #000a); }
-.cnd-who b { position: absolute; right: -6px; bottom: -4px; min-width: 19px; padding: 0 4px; border: 2px solid var(--brass-hi); border-radius: 10px; background: var(--shadow-1); font: 700 13px/15px var(--f-text); text-align: center; color: var(--cream); }
+.cnd-who b { position: absolute; left: 50%; top: calc(100% - 5px); transform: translateX(-50%); padding: 0 7px 1px; border: 2px solid var(--brass-hi); border-radius: 11px; background: var(--shadow-1); font: 700 clamp(13px, min(1.9dvh, 3.3vw), 17px)/1.15 var(--f-text); white-space: nowrap; color: var(--cream); }
 .cnd-fps { position: absolute; left: 6px; top: 45%; z-index: 6; margin: 0; padding: 4px 8px; border: 1px solid var(--brass); border-radius: 6px; background: rgba(9, 13, 11, .88); font: 700 13px/1.35 var(--f-text); color: #9ae5cd; white-space: pre; pointer-events: none; }
 
 /* ---------- the ending: the scene stays, the score comes in beside it ---------- */
@@ -531,6 +533,7 @@
   .cnd-tag i::after { margin-top: 4px; }
   .cnd-legend { gap: 0 8px; left: 4px; bottom: 3px; max-width: calc(100% - 8px); padding: 2px 8px; border-radius: 10px; }
   .cnd-legend .cnd-medal { width: 18px; height: 18px; }
+  .cnd-play:has(.cnd-crew) .cnd-legend { display: none; } /* the crossing says the same, and the scene needs the room */
   .cnd-seat i, .cnd-seat .cnd-medal { width: 48px; height: 48px; }
   .cnd-token .cnd-medal { width: 54px; height: 54px; }
   .cnd-sunburst { height: 26px; }
