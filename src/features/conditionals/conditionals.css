@@ -47,6 +47,8 @@
 .cnd-btn:hover:not(:disabled) { filter: drop-shadow(0 0 7px rgba(214, 178, 121, .75)); }
 .cnd-btn:active:not(:disabled) { transform: translateY(2px); filter: none; }
 .cnd-btn:disabled { border-image-source: url(./ui/art/frame.svg); }
+/* not yet: it still answers a touch, and says what is missing */
+.cnd-go.wait { opacity: .5; }
 .cnd-icon { width: 24px; height: 24px; flex: none; color: var(--brass-hi); }
 .cnd-lang { display: inline-flex; gap: 3px; padding: 3px; border: 2px solid var(--brass); border-radius: 8px; background: var(--steel-1); flex: none; }
 .cnd-lang button { min-width: 44px; min-height: 44px; padding: 0 8px; border: 2px solid transparent; border-radius: 5px; background: none; font-weight: 700; }
@@ -307,6 +309,19 @@
 /* ---------- the crossing ---------- */
 .cnd-cross > .cnd-status { flex: 1 1 260px; }
 .cnd-cross > .cnd-ask { flex: 0 1 auto; }
+/* what to do now: every text shares one cell, so the room does not change */
+.cnd-said { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
+.cnd-said > * { flex: 1 1 280px; min-width: 0; }
+.cnd-order { display: grid; padding: 3px 10px; border-left: 4px solid var(--amber); border-radius: 4px; background: var(--steel-3); line-height: 1.2; }
+.cnd-order p { grid-area: 1 / 1; align-self: center; margin: 0; }
+.cnd-order .room { visibility: hidden; }
+.cnd-order.warn { border-left-color: var(--red); }
+.cnd-order.nudge { box-shadow: 0 0 0 2px var(--amber); }
+.cnd-token.free .cnd-medal { box-shadow: 0 0 0 2px rgba(214, 178, 121, .55); border-radius: 50%; }
+.cnd-token.nudge { border-color: var(--amber); background: var(--steel-2); }
+.cnd-token.nudge .cnd-medal { box-shadow: 0 0 0 4px var(--amber), 0 0 14px 6px rgba(255, 196, 90, .6); animation: cnd-nudge .5s ease-in-out 3; }
+@keyframes cnd-nudge { 50% { transform: scale(1.09); } }
+.cnd-token small.away { font-style: italic; }
 .cnd-news { display: flex; flex-direction: column; gap: 6px; }
 .cnd-deck { display: flex; justify-content: center; align-items: center; gap: 14px; padding: 6px 12px; border: 3px solid var(--brass); border-radius: 8px; background: var(--shadow-1); box-shadow: inset 0 6px 14px #000; }
 .cnd-seat { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 72px; font-size: var(--t-small); border: 0; background: none; padding: 0; }
@@ -324,10 +339,10 @@
 
 /* wide screens: the machine laid out like a ship's console */
 @media (min-width: 1000px) and (min-height: 600px) {
-  .cnd-cross { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(220px, 280px); grid-template-areas: 'ask status actions' 'news news actions' 'deck crew actions'; column-gap: 20px; }
+  .cnd-cross { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(220px, 280px); grid-template-areas: 'ask status actions' 'said said actions' 'deck crew actions'; row-gap: 4px; column-gap: 20px; }
   .cnd-cross > .cnd-ask { grid-area: ask; }
   .cnd-cross > .cnd-status { grid-area: status; text-align: left; }
-  .cnd-cross > .cnd-news { grid-area: news; }
+  .cnd-cross > .cnd-said { grid-area: said; }
   .cnd-cross > .cnd-deck { grid-area: deck; }
   .cnd-cross > .cnd-crew { grid-area: crew; align-self: center; }
   .cnd-cross > .cnd-actions { grid-area: actions; flex-direction: column; align-items: stretch; justify-content: center; margin: 0; }
@@ -349,6 +364,9 @@
   .cnd-console:is(.k-plan, .k-predict) { max-height: max(24dvh, 230px); }
   .cnd.large .cnd-console:is(.k-plan, .k-predict) { max-height: max(28dvh, 250px); }
   .cnd .cnd-console:has(.cnd-words, .cnd-why, .cnd-help[aria-pressed='true']) { max-height: 36dvh; }
+  /* the crossing also says what to do: a little more machine, so that nobody is cut */
+  .cnd .cnd-console.k-cross.k-cross:not(:has(.cnd-lift-scale)) { max-height: 41dvh; }
+  .cnd.large .cnd-console.k-cross.k-cross:not(:has(.cnd-lift-scale)) { max-height: 43dvh; }
   .cnd-console:is(.k-plan, .k-predict) .cnd-scroll { justify-content: safe center; padding-block: 5px; gap: 6px; }
   .cnd-console:is(.k-plan, .k-predict) .cnd-ask { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .cnd-console:is(.k-plan, .k-predict) .cnd-body > .cnd-rack { flex: 1 1 0; order: 1; }
@@ -378,6 +396,12 @@
   .cnd-menu-screen .cnd-lang button { min-height: max(44px, 5.6dvh); min-width: 64px; }
 }
 /* big desktop */
+/* a low computer screen: smaller discs, so that the instruction and everybody fit */
+@media (min-width: 1000px) and (min-height: 600px) and (max-height: 700px) {
+  .cnd .cnd-console.k-cross.k-cross:not(:has(.cnd-lift-scale)) { max-height: 49dvh; }
+  .cnd.large .cnd-console.k-cross.k-cross:not(:has(.cnd-lift-scale)) { max-height: 52dvh; }
+  .cnd-cross .cnd-token .cnd-medal, .cnd-cross:has(.cnd-news) .cnd-token .cnd-medal, .cnd-cross .cnd-seat i, .cnd-cross .cnd-seat .cnd-medal { width: 48px; height: 48px; }
+}
 @media (min-width: 1600px) and (min-height: 900px) {
   .cnd-finial .cnd-fan { width: 270px; height: 68px; }
 }
@@ -629,7 +653,7 @@
   .cnd-seat { min-width: 48px; min-height: 44px; justify-content: center; }
   .cnd-deck { padding: 2px 8px; }
   .cnd-token .cnd-medal { width: 40px; height: 40px; }
-  .cnd-token small { display: none; }
+  .cnd-token small:not(.away) { display: none; }
   .cnd-token { padding: 1px 2px; }
   .cnd-go { min-width: 0; }
   .cnd-cross > .cnd-ask { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -642,7 +666,7 @@
   .cnd-console:is(.k-plan, .k-predict) .cnd-actions { margin-right: auto; }
   .cnd-console .cnd-rack { gap: 4px; }
   .cnd-rod { left: 0; right: 0; }
-  .cnd-token small, .cnd-seat > span { display: none; }
+  .cnd-token small:not(.away), .cnd-seat > span { display: none; }
   .cnd-seat { min-width: 44px; min-height: 44px; justify-content: center; }
   .cnd .cnd-settings { width: min(780px, 100%); gap: 2px; padding-block: 0 4px; }
   .cnd-settings .cnd-sets { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
@@ -764,6 +788,11 @@
 }
 @media (max-width: 700px), (max-height: 500px) {
   .cnd-cross > .cnd-actions { position: sticky; bottom: -6px; z-index: 2; margin-top: 2px; padding: 6px 0 8px; background: linear-gradient(transparent, var(--steel-1) 9px); }
+  /* the people come first: what has just been said goes under them */
+  .cnd-said { display: contents; }
+  .cnd-said > * { flex: 0 0 100%; }
+  .cnd-said > .cnd-news { order: 1; }
+  .cnd-cross > .cnd-actions { order: 2; }
   .cnd-svg-t { font-size: 9.5px; }
 }
 /* the flat sketch on a phone uses the height it has */
@@ -790,3 +819,27 @@
   .cnd-cross > .cnd-actions > .cnd-recall { grid-row: 2; grid-column: 1 / -1; }
   .cnd-cross > .cnd-crew .cnd-token { padding-block: 2px; }
 }
+/* phone on its side: the crossing packs tighter, so that who can ride is never under the keys */
+@media (orientation: landscape) and (max-height: 500px) {
+  .cnd-cross { row-gap: 2px; }
+  .cnd-cross .cnd-order { padding-block: 1px; font-size: var(--t-small); line-height: 1.15; }
+  .cnd-cross > .cnd-deck { padding-block: 0; border-width: 2px; }
+  .cnd-cross .cnd-token .cnd-medal { width: 30px; height: 30px; }
+  .cnd-cross .cnd-token { padding-block: 0; line-height: 1.1; font-size: var(--t-small); }
+  .cnd-cross > .cnd-actions { margin-top: 0; padding: 3px 0 5px; }
+}
+@media (orientation: landscape) and (max-height: 500px) { .cnd.large .cnd-cross .cnd-token .cnd-medal { width: 22px; height: 22px; } }
+@media (orientation: portrait) and (max-width: 700px) { .cnd.large .cnd-console.k-cross.k-cross:not(:has(.cnd-lift-scale)) { max-height: 68dvh; } }
+/* phone on its side, in the lift: the scale gives up some height so that the names are read */
+@media (orientation: landscape) and (max-height: 500px) {
+  .cnd-console .cnd-lift-scale.strip { padding-block: 0; margin-bottom: 0; }
+  .cnd-console .cnd-lift-scale.strip p b { font-size: 24px; }
+  .cnd-console .cnd-lift-scale.strip .cnd-lift-dial { width: 60px; height: auto; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .cnd-console .cnd-cross { row-gap: 1px; }
+  .cnd-console .cnd-cross > .cnd-status { flex: 1 1 150px; line-height: 1.1; font-size: 13px; }
+}
+/* the lift has its scale above the crossing: it needs the room of the instruction too */
+@media (min-width: 701px) and (min-height: 501px) { .cnd .cnd-console.k-cross.k-cross:has(.cnd-lift-scale) { max-height: max(52dvh, 405px); } }
+@media (orientation: portrait) and (max-width: 700px) { .cnd .cnd-console.k-cross.k-cross:has(.cnd-lift-scale) { max-height: 70dvh; } }

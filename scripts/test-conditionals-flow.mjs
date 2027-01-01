@@ -89,6 +89,7 @@ for (const [d, v] of [['easy', 0], ['medium', 0], ['hard', 0], ['hard', 1], ['ha
         else {
           const k = ['X', 'Y', 'Z'].filter((x) => S.rules(s).here(s.state)[x] > p.load[x]);
           const seats = S.rules(s).seats(s.state), on = p.load.X + p.load.Y + p.load.Z;
+          if (!on) ok(S.depart(s, rnd) === s, '0 on board: the button answers and no tide is spent');
           next = on < seats && k.length && (on === 0 || rnd() < 0.7) ? S.toggleRider(s, k[pick(k.length)], p.load[k[0]] ?? 0) : S.cross(s, rnd);
           if (next === s && on) next = S.setLoad(s, { X: 0, Y: 0, Z: 0 });
         }

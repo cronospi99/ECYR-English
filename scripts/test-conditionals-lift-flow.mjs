@@ -112,6 +112,12 @@ if (part === 'people') {
   for (const [mapId, d] of [['river', 'easy'], ['river', 'medium'], ['river', 'hard'], ['lift', 'easy'], ['lift', 'medium'], ['lift', 'hard']]) {
     const s = ready(mapId, d), name = `${mapId} ${d}`, r = S.rules(s);
     ok(s.phase.k === 'cross', `${name}: reaches the vehicle`);
+    // 0 on board: "not yet". Nothing moves and no tide is spent, and the crossing says what is missing
+    const boarding = (x) => S.packFor(x).boarding({ state: x.state, rules: S.rules(x), difficulty: d }, S.aboardOf(x).map((id) => ({ k: R.kindOf(id), name: id })));
+    ok(S.depart(s) === s, `${name}: 0 on board spends nothing`);
+    ok(boarding(s).state === 'empty' && boarding(s).say.every(Boolean), `${name}: says who has to get on`);
+    ok(boarding(S.toggleRider(s, 'X', 'X0')).state === 'ready', `${name}: a lamp carrier is enough to press`);
+    ok(boarding(S.toggleRider(s, 'Z', 'Z0')).state === (mapId === 'river' ? 'warn' : 'ready'), `${name}: a fuel carrier alone`);
     // whoever is touched is the one who gets on, and gets off
     for (const k of KINDS) for (const id of S.bankOf(s, k, 0)) {
       const on = S.toggleRider(s, k, id);

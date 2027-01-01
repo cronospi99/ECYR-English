@@ -48,6 +48,32 @@ export const RIVER_PACK: MapPack<RiverWorld> = {
     experiment: ['Before the trip: find the law', 'Antes del viaje: descubre la ley'],
   },
 
+  boarding({ state, rules }, riders) {
+    const back = state.raftSide === 1;
+    if (!riders.length) {
+      return {
+        state: 'empty',
+        say: back
+          ? ['The raft is on this side now, but the others still need it. Touch someone who can row, then press Go back.', 'La balsa está ahora en esta orilla, pero los demás todavía la necesitan. Toca a alguien que pueda remar y pulsa Volver a cruzar.']
+          : ['Touch the people who will cross. Somebody must row.', 'Toca a las personas que van a cruzar. Alguien tiene que remar.'],
+      };
+    }
+    if (riders.every((r) => !rules.def.rowers.includes(r.k))) {
+      const names = riders.map((r) => r.name), full = riders.length >= rules.seats(state);
+      const who = (and: string) => names.join(` ${and} `);
+      return {
+        state: 'warn',
+        say: [
+          `${who('and')} can’t row. ${full ? 'Take one person off and add someone who can.' : 'Add someone who can.'}`,
+          `${who('y')} no ${names.length > 1 ? 'pueden' : 'puede'} remar. ${full ? 'Baja a una persona y sube a alguien que sí pueda.' : 'Sube a alguien que sí pueda.'}`,
+        ],
+      };
+    }
+    return { state: 'ready', say: back ? ['Ready? Press Go back.', '¿Listos? Pulsa Volver a cruzar.'] : ['Ready? Press Cross.', '¿Listos? Pulsa Cruzar.'] };
+  },
+  drives: ({ rules }, k) => rules.def.rowers.includes(k),
+  elsewhere: () => ['on the other bank', 'en la otra orilla'],
+
   actions: ACTIONS,
   lights: LIGHTS,
   touches,
