@@ -1,0 +1,4 @@
+     low:maiden: 3 accidents; 62 draws (beat 0), 110162 triangles at most; closest pictures drop/spill 3.5%, surge/spill 6.4%, surge/drop 7.7%; after going back 0.3%
+ok   low:maiden: 7/7
+     medium:maiden: 3 accidents; 75 draws (beat 0), 259195 triangles at most; closest pictures drop/spill 3.4%, surge/spill 6.5%, surge/drop 7.3%; after going back 0.3%
+ok   medium:maiden: 7/7
