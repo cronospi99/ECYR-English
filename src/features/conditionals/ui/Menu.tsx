@@ -4,9 +4,11 @@ import { t, tx, type Tx } from '@/lib/gameLang';
 import { feedback } from '../feedback';
 import type { DifficultyId } from '../rules';
 import * as S from '../session';
+import { MODES } from '../modes';
 import { art } from './assets';
-import { Emblem, Fan, Star, Sunburst } from './Art';
+import { Emblem, Star } from './Art';
 import { Btn, LangSwitch } from './bits';
+import { Lock, ModeMark, Rig } from './Deco';
 import type { Screen } from './flow';
 import { read, starsKey, waysKey } from './storage';
 
@@ -94,19 +96,20 @@ export default function Menu({ screen, cases, still, onPlay, onHard, onChoose, o
   const found = (d: DifficultyId) => Array.from({ length: S.caseCount(d) }, (_, v) => read<string[]>(waysKey(d, v), []).length).reduce((a, b) => a + b, 0);
   const ways = (d: DifficultyId) => Array.from({ length: S.caseCount(d) }, (_, v) => S.rulesFor(d, v).ways().length).reduce((a, b) => a + b, 0);
   const stars = (d: DifficultyId, v: number) => read<number>(starsKey(d, v), 0);
+  // a level with several cases shows their average: three only when all are perfect
+  const levelStars = (d: DifficultyId) => Math.floor(Array.from({ length: S.caseCount(d) }, (_, v) => stars(d, v)).reduce((a, b) => a + b, 0) / S.caseCount(d));
   return (
     <main className={`cnd-screen cnd-menu-screen ${screen}`}>
       <Door opening={screen === 'opening'} still={still} onOpened={onDoorDone} />
       {screen === 'title' && (
-        <div className="cnd-panel cnd-menu">
+        <Rig className="cnd-menu">
+        <div className="cnd-panel">
           <header className="cnd-title">
-            <Fan />
             <div className="cnd-nameplate">
-              <Sunburst />
               <h1 aria-label={GAME_TITLE}>{GAME_TITLE.split(/ (.*)/).filter(Boolean).map((line) => <span key={line} className="cnd-deco cnd-big" aria-hidden>{line}</span>)}</h1>
             </div>
             <p className="cnd-subtitle">{GAME_SUBTITLE}</p>
-            <div className="cnd-neon" />
+            <div className="cnd-filament" aria-hidden><i /></div>
           </header>
           <p className="cnd-lead">{t('A broken bridge, a fast river and people who must get across. The world obeys your sentences: spend as few tides as you can.',
             'Un puente roto, un río con fuerza y gente que tiene que cruzar. El mundo obedece tus oraciones: gasta las menos mareas posibles.')}</p>
@@ -117,9 +120,27 @@ export default function Menu({ screen, cases, still, onPlay, onHard, onChoose, o
             <LangSwitch />
           </div>
         </div>
+        </Rig>
       )}
       {screen === 'levels' && (
         <div className="cnd-panel cnd-menu levels">
+          <ul className="cnd-modes" aria-label={t('Game modes', 'Modos de juego')}>
+            {MODES.map((mode) => {
+              const soon = mode.state === 'soon';
+              return (
+                <li key={mode.id}>
+                  <button type="button" data-mode={mode.id} aria-pressed={!soon} aria-disabled={soon || undefined}
+                    title={`${mode.topic} · ${mode.level}`}
+                    aria-label={`${tx(mode.title)}: ${mode.topic}, ${mode.level}${soon ? `. ${t('Coming soon', 'Muy pronto')}` : ''}`}>
+                    <ModeMark id={mode.id} />
+                    <span><b>{tx(mode.title)}</b><small>{soon ? t('Coming soon', 'Muy pronto') : mode.level}</small></span>
+                    {soon && <Lock />}
+                    <i aria-hidden />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
           <h2 className="cnd-heading" tabIndex={-1} ref={head}>{t('Choose a level', 'Elige un nivel')}</h2>
           <div className="cnd-banners">
             <span className="cnd-rod" aria-hidden />
@@ -130,12 +151,13 @@ export default function Menu({ screen, cases, still, onPlay, onHard, onChoose, o
                 onClick={() => { feedback.emit('select'); if (d === 'hard') onHard(); else onChoose(d, 0); }}>
                 <span className="cnd-rings" aria-hidden><i /><i /></span>
                 <span className="cnd-cloth">
+                  <span className={`cnd-bulb${found(d) > 0 || (cases ? d === 'hard' : d === picked) ? ' on' : ''}`} aria-hidden />
                   <Emblem level={d} />
                   <b>{tx(DIFFICULTY[d].name)}</b>
                   <em>{DIFFICULTY[d].cefr}</em>
                   <small>{tx(DIFFICULTY[d].text)}</small>
                   <small className="cnd-record">
-                    {d !== 'hard' && <Stars n={stars(d, 0)} />}
+                    <Stars n={levelStars(d)} />
                     <span>{t('Ways found', 'Formas encontradas')}: {found(d)}/{ways(d)}</span>
                   </small>
                 </span>

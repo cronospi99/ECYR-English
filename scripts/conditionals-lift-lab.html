@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Development only: the lift scene alone. npx vite, then /scripts/conditionals-lift-lab.html?q=medium&people=lobby -->
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lift scene lab</title>
+<style>html,body{margin:0;height:100%;background:#071012;overflow:hidden;font:12px system-ui;color:#cac8a2}canvas{display:block;width:100vw;height:100vh}
+#ui{position:fixed;right:8px;top:8px;background:#0b1a1ccc;padding:8px;display:grid;gap:4px;width:180px}body.bare #ui{display:none}</style>
+<canvas id="c"></canvas><div id="ui"></div>
+<script type="module">
+import * as THREE from 'three';
+import { createLiftScene } from '/src/features/conditionals/scene-lift/index.ts';
+import { channelsOf, pose, still, BODIES, STRIDE, LEVELS, PEOPLE, SEATS } from '/src/features/conditionals/physics/lift/layout.ts';
+const q = new URLSearchParams(location.search), ui = document.getElementById('ui'), json = (k, d) => (q.has(k) ? JSON.parse(q.get(k)) : d);
+if (q.has('bare')) document.body.classList.add('bare');
+const world = createLiftScene(document.getElementById('c'), { quality: q.get('q') || 'auto', reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches });
+const size = () => world.resize({ width: innerWidth, height: innerHeight, ...(q.has('safe') ? { safe: json('safe') } : {}) });
+size(); addEventListener('resize', size);
+const OPTIONS = { cable: ['jammed', 'free'], power: ['off', 'pump-light', 'pump-brake', 'brake-light'], lobby: ['high', 'low'], doors: ['top', 'closed', 'bottom'], tank: ['empty', 'half', 'full'], brake: ['rusted', 'worn', 'tight'], cabin: ['dry', 'wet'] };
+const state = { vars: { ...Object.fromEntries(Object.entries(OPTIONS).map(([k, v]) => [k, v[0]])), ...json('vars', {}) }, raftSide: +(q.get('side') || 0), tides: 0 };
+/** Between two floors: channel `lift` by hand, with the extras of a trip. */
+const rows = new Float32Array(BODIES * STRIDE), levels = new Float32Array(LEVELS);
+let lift = q.has('lift') ? +q.get('lift') : null, extra = json('extra', {});
+function apply() { world.setState(state); const c = channelsOf(state); if (lift !== null) c[0] = lift; pose(c, { ...still(), ...extra }, 0, rows, levels); world.applyTransforms(rows, levels); }
+apply();
+const people = [];
+if (q.has('people')) { // people=lobby|deck|X,Y,Z in the cabin with ride=XYZ
+  const { loadPeople } = await import('/src/features/conditionals/people/index.ts');
+  const kit = await loadPeople(world.renderer, { lite: q.get('q') === 'low' }), ride = (q.get('ride') || '').split('').filter(Boolean), floor = q.get('people'), used = {};
+  ride.forEach((k, i) => { const p = kit.create(k, 0), [x, z] = SEATS[ride.length][i]; used[k] = 1; people.push({ p, seat: [x, z] }); });
+  if (PEOPLE[floor]) for (const [k, spots] of Object.entries(PEOPLE[floor])) spots.forEach(([x, y, z, a], i) => { if (i < (used[k] || 0)) return; const p = kit.create(k, i); p.root.position.set(x, y, z); p.root.rotation.y = a; people.push({ p }); });
+  for (const { p } of people) { world.lightPerson(p.root); p.play('idle', { fade: 0 }); p.update(Math.random() * 2); world.scene.add(p.root); }
+}
+const walk = (dt) => people.forEach(({ p, seat }) => { if (seat) p.root.position.copy(world.objects.cabin.position).add(new THREE.Vector3(seat[0], .03, seat[1])); p.update(dt); });
+if (q.has('focus')) world.setFocus(q.get('focus'), true);
+for (const [k, list] of Object.entries(OPTIONS)) { const s = document.createElement('select'); s.title = k; for (const v of list) s.append(new Option(`${k}: ${v}`, v, false, state.vars[k] === v)); s.onchange = () => { state.vars[k] = s.value; apply(); }; ui.append(s); }
+const r = Object.assign(document.createElement('input'), { type: 'range', min: 0, max: 1, step: .01, value: lift ?? 0 }); r.oninput = () => { lift = +r.value; apply(); }; ui.append(r);
+for (const f of ['all', 'bottom', 'cabin', 'top', 'panel', 'brake', 'sea', 'pump', 'tank', 'exit', 'winch', 'lever']) { const b = document.createElement('button'); b.textContent = f; b.onclick = () => { world.setFocus(f); world.react('select', f); }; ui.append(b); }
+for (const t of ['low', 'medium', 'high', 'auto']) { const b = document.createElement('button'); b.textContent = t; b.onclick = () => world.setQuality(t); ui.append(b); }
+const info = document.createElement('pre'); ui.append(info);
+window.lab = { world, THREE, state, people, OPTIONS, set(v, side = state.raftSide, l = null, e = {}) { Object.assign(state.vars, v); state.raftSide = side; lift = l; extra = e; apply(); },
+  async still(dt = 1 / 60, n = 1) { await world.loading; for (let i = 0; i < n; i++) { apply(); world.render(dt); walk(dt); } world.render(0); return world.stats(); } };
+let last = 0; const loop = (t) => { const dt = Math.min(.05, (t - last) / 1000); apply(); walk(dt); if (world.render(dt)) info.textContent = JSON.stringify(world.stats(), null, 1); last = t; requestAnimationFrame(loop); };
+if (!q.has('still')) requestAnimationFrame(loop);
+window.ready = true;
+</script></html>

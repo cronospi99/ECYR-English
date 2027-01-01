@@ -15,9 +15,9 @@ export const DRAIN = { x: 7.0, z: 1.5, w: 2.0, d: 1.0 } as const;
 export const INLET = { x: 6.9, y: 1.55, z: -1.0, reach: 0.9 } as const;
 export const COLUMNS = [-14.4, -9.2, 9.9, 15.0] as const;
 
-/** Lit groups of the glow mesh (index into uGain). `dial` and `vial` keep the numbers the kit uses. */
-export const LIT = { lobby: 0, exit: 1, pump: 2, brake: 3, dial: 4, vial: 5, light: 6, deck: 7 } as const;
-export const CIRCUIT: Record<'pump' | 'brake' | 'light', RGB> = { pump: [0.1, 2.3, 0.95], brake: [3.3, 0.42, 0.07], light: [2.7, 1.4, 0.36] };
+/** Lit groups of the glow mesh (index into uGain). `deck`, `dial` and `vial` keep the numbers the kit uses. */
+export const LIT = { deck: 0, exit: 1, pump: 2, brake: 3, dial: 4, vial: 5, light: 6, lobby: 7 } as const;
+export const CIRCUIT: Record<'pump' | 'brake' | 'light', RGB> = { pump: [0.05, 1.45, 0.55], brake: [2.3, 0.24, 0.03], light: [1.5, 0.66, 0.13] };
 
 export interface LampSpot { x: number; z: number; y0: number; y1: number; r: number; c: RGB; haze: number; group: 'lobby' | 'deck' | 'exit' | 'cabin' | 'sea' }
 /** Same number and shape as the lamps of the river: the shared shaders read them from the same uniforms. */

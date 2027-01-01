@@ -27,6 +27,7 @@ import { useScore } from './ui/useScore';
 import Victory from './ui/Victory';
 import { LIGHTS, toScene, touches, type Pick } from './view';
 import './conditionals.css';
+import './menus.css';
 
 const reduced = '(prefers-reduced-motion: reduce)';
 const watchMotion = (f: () => void) => { const m = matchMedia(reduced); m.addEventListener('change', f); return () => m.removeEventListener('change', f); };
@@ -201,8 +202,9 @@ export default function Game({ onExit }: { onExit?: () => void }) {
         </div>
       )}
       <Particles count={count} />
-      {over === 'pause' && (
+      {over === 'pause' && session && (
         <Pause
+          s={session}
           onResume={() => dispatch({ type: 'close' })}
           onRestart={() => dispatch({ type: 'restart', progress })}
           onSettings={() => dispatch({ type: 'open', overlay: 'settings' })}

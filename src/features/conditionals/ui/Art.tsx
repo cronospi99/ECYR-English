@@ -19,6 +19,10 @@ export function Defs() {
         <linearGradient id="g-cap" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#3a2a16" /><stop offset=".3" stopColor="#fff0c0" /><stop offset=".45" stopColor="#d2a971" /><stop offset=".8" stopColor="#6d5126" /><stop offset=".92" stopColor="#4f8577" /><stop offset="1" stopColor="#241a0c" />
         </linearGradient>
+        <linearGradient id="g-copper" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#f2b98a" /><stop offset=".3" stopColor="#d98a55" /><stop offset=".7" stopColor="#8a4b2b" /><stop offset="1" stopColor="#3d1f14" />
+        </linearGradient>
+        <radialGradient id="g-ember"><stop offset="0" stopColor="#ffd08a" /><stop offset=".45" stopColor="#ff8a2a" stopOpacity=".7" /><stop offset="1" stopColor="#ff8a2a" stopOpacity="0" /></radialGradient>
         <radialGradient id="g-dial" cx=".5" cy=".4" r=".65"><stop offset="0" stopColor="#284746" /><stop offset="1" stopColor="#0f130e" /></radialGradient>
         <radialGradient id="g-enamel" cx=".4" cy=".3" r=".8"><stop offset="0" stopColor="#357077" /><stop offset="1" stopColor="#161913" /></radialGradient>
       </defs>
@@ -74,10 +78,15 @@ export function Star({ on = true }: { on?: boolean }) {
 }
 
 export const BookIcon = () => (
-  <svg viewBox="0 0 24 24" aria-hidden focusable="false" className="cnd-icon"><path d="M12 6C9 3.5 5 3.5 2.5 5v14c2.5-1.5 6.5-1.5 9.5 1 3-2.5 7-2.5 9.5-1V5C19 3.5 15 3.5 12 6Zm0 0v14" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
+  <svg viewBox="0 0 24 24" aria-hidden focusable="false" className="cnd-icon">
+    <path d="M2 4.5C5 3 9 3 12 5.5c3-2.5 7-2.5 10-1V20c-3-1.5-7-1.5-10 1-3-2.5-7-2.5-10-1Z" fill="url(#g-brass)" stroke="#1c1105" strokeWidth="1.4" />
+    <path d="M12 6v14M5 8.5l4.5.8M5 12l4.5.8M19 8.5l-4.5.8M19 12l-4.5.8" stroke="#3d1f14" strokeWidth="1.5" />
+  </svg>
 );
 export const PauseIcon = () => (
-  <svg viewBox="0 0 24 24" aria-hidden focusable="false" className="cnd-icon"><path d="M3 6h18M6 12h12M3 18h18" stroke="currentColor" strokeWidth="2.6" /></svg>
+  <svg viewBox="0 0 24 24" aria-hidden focusable="false" className="cnd-icon">
+    <g fill="url(#g-brass)" stroke="#1c1105" strokeWidth="1.4"><rect x="5" y="3" width="5.5" height="18" rx="1.5" /><rect x="13.5" y="3" width="5.5" height="18" rx="1.5" /></g>
+  </svg>
 );
 
 export function Sunburst() {
@@ -239,16 +248,36 @@ export function Fan() {
   );
 }
 
-/** One emblem per level: cog, anchor, lantern. */
+/** One emblem per level: cog, anchor, lantern; all in the same fine double line. */
 export function Emblem({ level }: { level: 'easy' | 'medium' | 'hard' }) {
+  const teeth = Array.from({ length: 10 }, (_, i) => i * 36);
   return (
-    <svg className="cnd-emblem" viewBox="0 0 64 64" aria-hidden focusable="false">
-      <circle cx="32" cy="32" r="30" fill="none" stroke="url(#g-brass)" strokeWidth="2.5" />
-      <g fill="none" stroke="url(#g-brass)" strokeWidth="4" strokeLinejoin="round">
-        {level === 'easy' && <><circle cx="32" cy="32" r="14" strokeWidth="6" /><circle cx="32" cy="32" r="21" strokeDasharray="7 9.5" strokeWidth="7" /><circle cx="32" cy="32" r="4" /></>}
-        {level === 'medium' && <><circle cx="32" cy="16" r="5" /><path d="M32 21v30M22 28h20M14 38q2 14 18 14t18-14M14 38l-4 7M14 38l8 4M50 38l4 7M50 38l-8 4" /></>}
-        {level === 'hard' && <><path d="M25 17q7-12 14 0M21 20h22l-3 6H24ZM22 46h20l4 7H18Z" /><path d="M25 26q-7 10 0 20h14q7-10 0-20Z" /><path d="M32 30q6 7 0 12-6-5 0-12Z" fill="url(#g-brass)" stroke="none" /></>}
-      </g>
+    <svg className="cnd-emblem" viewBox="0 0 64 64" aria-hidden focusable="false" fill="none" stroke="url(#g-brass)" strokeLinejoin="round" strokeLinecap="round">
+      <circle cx="32" cy="32" r="30" strokeWidth="2.2" />
+      <circle cx="32" cy="32" r="26.5" strokeWidth=".8" strokeDasharray="1 3.2" />
+      {level === 'easy' && (
+        <g strokeWidth="2">
+          {teeth.map((a) => <path key={a} d="M29.3 15.2 30.2 10.5h3.6l.9 4.7" transform={`rotate(${a} 32 32)`} />)}
+          <circle cx="32" cy="32" r="17" /><circle cx="32" cy="32" r="12" strokeWidth="1.1" /><circle cx="32" cy="32" r="4.5" />
+          <path d="M32 20v7.5M32 36.500V44M20 32h7.500M36.500 32H44" />
+        </g>
+      )}
+      {level === 'medium' && (
+        <g strokeWidth="2">
+          <circle cx="32" cy="13.500" r="4" /><circle cx="32" cy="13.500" r="1.4" strokeWidth="1" />
+          <path d="M30.4 17.500v30M33.600 17.500v30M22 23h20M22 26h20M22 23v3M42 23v3" />
+          <path d="M13 36q2 16 19 18 17-2 19-18M17.500 38q3 10 14.500 12 11.500-2 14.500-12M13 36l-3 7 7.500-5M51 36l3 7-7.500-5" />
+          <path d="M26 17q14 8 0 16t6 16" strokeWidth="1" strokeDasharray="2.400 1.600" />
+        </g>
+      )}
+      {level === 'hard' && (
+        <g strokeWidth="2">
+          <path d="M26 15q6-10 12 0M28.500 15h7l3 5h-13ZM22 20h20l-2.500 4h-15ZM21 45h22l3 5H18ZM20 50h24v3.500H20Z" />
+          <path d="M25 24q-7 10.500 0 21h14q7-10.500 0-21Z" /><path d="M28 24q-4 10.500 0 21M36 24q4 10.500 0 21" strokeWidth="1" />
+          <path d="M32 28.500q6 8 0 12.500-6-4.500 0-12.500Z" fill="url(#g-brass)" stroke="none" />
+          <path d="M14 34.500h5M45 34.500h5M16 26l4 2.500M48 26l-4 2.500M16 43l4-2.500M48 43l-4-2.500" strokeWidth="1.2" />
+        </g>
+      )}
     </svg>
   );
 }

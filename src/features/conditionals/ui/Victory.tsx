@@ -1,11 +1,12 @@
 /* Everybody is across: stars, score, the mixed-conditional epilogue and what next. */
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { t, tx } from '@/lib/gameLang';
 import { feedback } from '../feedback';
 import { wayKey, type DifficultyId } from '../rules';
 import * as S from '../session';
-import { Fan, Star } from './Art';
+import { Star } from './Art';
 import { Btn } from './bits';
+import { Rig } from './Deco';
 import type { Target } from './flow';
 import { ReviewList } from './Overlays';
 import { read, starsKey, waysKey, write } from './storage';
@@ -61,13 +62,14 @@ export default function Victory({ s, set, still, lamps, onAgain, onLevels }: Pro
 
   return (
     <main className="cnd-screen cnd-victory">
+      <Rig className="cnd-rig-end">
       <div className="cnd-panel cnd-end">
         <div className="cnd-lamps" aria-hidden>{Array.from({ length: 6 }, (_, i) => <i key={i} style={{ animationDelay: `${lamps?.[i] ?? i * 220}ms` }} />)}</div>
-        <Fan />
         <p className="cnd-stars" role="img" aria-label={`${stars} / 3 ${t('stars', 'estrellas')}`}>
           {[0, 1, 2].map((i) => <span key={i} style={{ animationDelay: `${0.45 + i * 0.38}s` }}><Star on={i < stars} /></span>)}
         </p>
         <h2 tabIndex={-1}><span className="cnd-deco">{t('Everybody got across!', '¡Todos cruzaron!')}</span></h2>
+        <div className="cnd-fill" style={{ '--v': stars / 3 } as CSSProperties} aria-hidden><i /></div>
         <p className="cnd-sr" data-testid="result">{t(`Tides used: ${s.state.tides}. Best possible: ${rules.optimum}.`, `Mareas usadas: ${s.state.tides}. Mejor posible: ${rules.optimum}.`)}</p>
         <div className="cnd-score" aria-hidden>
           <div><b>{s.state.tides}</b><span>{t('tides', 'mareas')}</span></div>
@@ -110,6 +112,7 @@ export default function Victory({ s, set, still, lamps, onAgain, onLevels }: Pro
         <details><summary>{t('Your path', 'Tu camino')}</summary><ol>{s.path.map((x, i) => <li key={i}>{tx(x.text)} <small>({x.tides > 0 ? '+' : ''}{x.tides})</small></li>)}</ol></details>
         <details><summary>{t('Laws you found', 'Leyes que descubriste')}</summary><ul>{S.notebook(s).map((l) => <li key={l.en} lang="en">{l.en}</li>)}</ul></details>
       </div>
+      </Rig>
     </main>
   );
 }

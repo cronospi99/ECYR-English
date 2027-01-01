@@ -55,6 +55,10 @@ export function createLiftScene(canvas: HTMLCanvasElement, { quality = 'auto', r
   const cable = new Cable(mats.rope), brake = buildBrake(mats, T.fine), tangle = buildTangle(mats, T.fine);
   brake.position.set(BRAKE.x, BRAKE.y, BRAKE.z); brake.scale.setScalar(1.2);
   const cases = [buildCase(mats, T.fine, 0.95, [0.16, 0.085, 0.04]), buildCase(mats, T.fine, 0.72, [0.05, 0.115, 0.1]), buildCase(mats, T.fine, 0.8, [0.14, 0.1, 0.055])];
+  // a pair of pilot lights over each door: green when it is open, a dim ember when it is shut
+  const pilots = new THREE.InstancedMesh(new THREE.SphereGeometry(0.105, 12, 8), new THREE.MeshBasicMaterial(), 4), OPEN = new THREE.Color(0.06, 1.7, 0.6), SHUT = new THREE.Color(0.34, 0.09, 0.02), tint = new THREE.Color();
+  for (let i = 0; i < 4; i++) { pilots.setMatrixAt(i, new THREE.Matrix4().makeTranslation((i % 2 ? 1 : -1) * (DOOR.width / 2 + 0.2), (i < 2 ? FLOOR.lobby : FLOOR.deck) + DOOR.height + 0.36, DOOR.z + 0.16)); pilots.setColorAt(i, SHUT); }
+  scene.add(pilots);
   const AFLOAT = [[-7.6, 3.9, 0.5], [7.4, 4.0, -0.5], [-1.0, 4.9, 1.2]] as const;
   scene.add(hotel, outside, cabin, tank, wheel, cog, lever, ...doors, cable.root, brake, tangle, ...cases);
 
@@ -136,6 +140,7 @@ export function createLiftScene(canvas: HTMLCanvasElement, { quality = 'auto', r
     fx.calm(calm);
     scene.add(fx.group);
     lamps.forEach((l, i) => { l.visible = i < T.lamps; });
+    for (const o of [...leaves, ...cases, brake, tangle, lever, cog]) o.traverse((m) => { if ((m as THREE.Mesh).isMesh && !m.userData.skin && m.name !== 'glow') m.castShadow = T.fine; }); // small things
     key.shadow.mapSize.setScalar(T.shadow); key.shadow.normalBias = 110 / T.shadow;
     key.shadow.map?.dispose(); key.shadow.map = null;
     resize(frame);
@@ -143,14 +148,12 @@ export function createLiftScene(canvas: HTMLCanvasElement, { quality = 'auto', r
   // ---------------------------------------------------------------- lens
   const shot = new Shot(), from = new Shot(), to = new Shot(), seen = new THREE.Vector3(0, -99, 0);
   let focus = 'all', travel = 1;
-  const seeing = (name: string) => look(name, frame, (n) => (n === 'cabin' ? V.copy(seen) : pointOf(n, V)));
-  function solve() { solveShot({ ...frame, safe: freeArea(frame) }, seeing(focus), to); }
+  const where = (name: string) => (name === 'cabin' ? V.copy(cabin.position) : pointOf(name, V));
+  function solve() { solveShot({ ...frame, safe: freeArea(frame) }, look(focus, frame, () => (where(focus) ? V.copy(seen) : null)), to); }
   /** Solves where the lens should be now and moves it there; `cut` = without travelling. */
   function aim(cut = false, dt = 0) {
-    if (focus === 'cabin') {
-      const y = cabin.position.y; // follows the cabin a little late, without its shakes
-      if (cut) { seen.copy(cabin.position); solve(); } else if (Math.abs(y - seen.y) > 0.01) { seen.copy(cabin.position).setY(seen.y + (y - seen.y) * (1 - Math.exp(-dt * 5))); solve(); }
-    } else if (cut) solve();
+    const at = where(focus); // follows what moves a little late, without its shakes
+    if (cut) { if (at) seen.copy(at); solve(); } else if (at && Math.abs(at.y - seen.y) > 0.01) { seen.lerp(at, 1 - Math.exp(-dt * 5)); solve(); }
     travel = cut ? 1 : Math.min(1, travel + dt / 0.55);
     if (travel >= 1) shot.copy(to); else shot.mix(from, to, travel * travel * (3 - 2 * travel));
     applyShot(camera, shot, frame);
@@ -158,9 +161,9 @@ export function createLiftScene(canvas: HTMLCanvasElement, { quality = 'auto', r
   }
   function setFocus(name: string, now = false) {
     const asked = ALIAS[name] ?? name;
-    if (asked === 'cabin') seen.copy(cabin.position);
-    const next = look(asked, frame, (n) => pointOf(n, V)) ? asked : 'all';
+    const next = look(asked, frame, where) ? asked : 'all';
     if (next === focus) return;
+    const at = where(next); if (at) seen.copy(at);
     focus = next; from.copy(shot); solve(); travel = 0; dirty = true;
     if (now || calm || paused) aim(true);
   }
@@ -249,6 +252,8 @@ export function createLiftScene(canvas: HTMLCanvasElement, { quality = 'auto', r
     leaves.forEach((l, i) => place(l, BODY.lowerLeft + i));
     const c = BODY.cabinHook * STRIDE, t = BODY.tankHook * STRIDE;
     cable.set(rows[c], rows[c + 1], rows[t], rows[t + 1]);
+    for (let i = 0; i < 4; i++) { const at = rows[(i < 2 ? BODY.lowerRight : BODY.upperRight) * STRIDE]; pilots.setColorAt(i, tint.lerpColors(SHUT, OPEN, THREE.MathUtils.clamp((at - DOOR.leaf / 2) / DOOR.slide, 0, 1))); }
+    pilots.instanceColor!.needsUpdate = true;
     brake.show(shown.vars.brake); brake.grip(levels[LEVEL.grip]);
     tangle.visible = shown.vars.cable === 'jammed';
     line.position.y = (rows[c + 1] + WHEEL.y) / 2;
@@ -290,10 +295,10 @@ export function createLiftScene(canvas: HTMLCanvasElement, { quality = 'auto', r
     g[LIT.pump] = 0.025 + levels[LEVEL.pump] * flow; g[LIT.brake] = 0.025 + levels[LEVEL.brake] * flow; g[LIT.light] = 0.025 + levels[LEVEL.light];
     LAMPS.forEach((l, i) => { if (l.group !== 'sea') u.uLampC.value[i].set(...l.c as [number, number, number]).multiplyScalar(l.group === 'lobby' || l.group === 'cabin' ? lit : l.group === 'exit' ? g[LIT.exit] : g[LIT.deck]); });
     const y = cabin.position.y; u.uLampA.value[CABIN_LAMP].y = y + 2.2; u.uLampB.value[CABIN_LAMP] = y + 2.5;
-    lamps[0].intensity = 62 * (0.35 + 0.65 * lit); lamps[3].intensity = 44 * (0.35 + 0.65 * lit); lamps[2].position.y = y + 2.2; lamps[2].intensity = 11 * (0.5 + 0.5 * lit); lamps[4].intensity = 46 + 50 * won(0);
+    lamps[0].intensity = 62 * (0.35 + 0.65 * lit); lamps[3].intensity = 44 * (0.35 + 0.65 * lit); lamps[2].position.set(0, y + 2.3, 0.95); lamps[2].intensity = 7 * (0.5 + 0.5 * lit); lamps[4].intensity = 46 + 50 * won(0);
     const grind = levels[LEVEL.sparks];
     if (flame <= 0) flash.position.set(BRAKE.x, BRAKE.y - 0.2, 1.1);
-    flash.intensity = (flame > 0 ? 45 * Math.min(1, flame * 1.6) : 34 * grind) * (calm ? 1 : 0.8 + 0.2 * Math.sin(time * 37));
+    flash.intensity = (flame > 0 ? 45 * Math.min(1, flame * 1.6) : 15 * grind) * (calm ? 1 : 0.8 + 0.2 * Math.sin(time * 37));
     post.look.warm = Math.max(0.5 * Math.sin(Math.min(1, warm) * Math.PI) * (calm ? 0.5 : 1), 0.3 * won(0));
     post.look.alarm = 0.8 * Math.sin(Math.min(1, alarm) * Math.PI) * (calm ? 0.6 : 1);
   }
@@ -369,7 +374,7 @@ export function createLiftScene(canvas: HTMLCanvasElement, { quality = 'auto', r
       ray.setFromCamera(new THREE.Vector2((x / frame.width) * 2 - 1, 1 - (y / frame.height) * 2), camera);
       for (const n of ['cabin', 'tank', 'brake', 'lever', 'wheel', 'door-bottom', 'door-top', 'panel', 'generator', 'pump', 'sea', 'winch', 'drain', 'exit', 'cable']) {
         const o = n in anchors ? null : objects[n];
-        if (o) box.setFromObject(o); else if (n === 'cable') { box.min.set(-0.3, cabin.position.y + 3.3, -0.3); box.max.set(0.3, WHEEL.y, 0.3); } else { const r = n === 'sea' || n === 'exit' ? 1.5 : 0.95; box.setFromCenterAndSize(pointOf(n, P)!, V.set(r * 2, r * 1.9, 1)); if (n === 'drain') box.max.y = 0.2; }
+        if (o) { box.setFromObject(o); if (n === 'lever' || n === 'brake') box.expandByScalar(0.25); } else if (n === 'cable') { box.min.set(-0.3, cabin.position.y + 3.3, -0.3); box.max.set(0.3, WHEEL.y, 0.3); } else { const r = n === 'sea' || n === 'exit' ? 1.5 : 0.95; box.setFromCenterAndSize(pointOf(n, P)!, V.set(r * 2, r * 1.9, 1)); if (n === 'drain') box.max.y = 0.2; }
         const h = ray.ray.intersectBox(box, V);
         if (h) hits.push({ n, d: h.distanceTo(ray.ray.origin) });
       }
@@ -388,7 +393,7 @@ export function createLiftScene(canvas: HTMLCanvasElement, { quality = 'auto', r
       textures.forEach((t) => t.dispose());
       const gone = new Set<{ dispose(): void }>();
       scene.traverse((o) => { const m = o as THREE.Mesh; if (m.geometry) gone.add(m.geometry); if (m.material) for (const q of Array.isArray(m.material) ? m.material : [m.material]) gone.add(q); });
-      Object.values(mats).forEach((m) => gone.add(m));
+      Object.values(mats).forEach((m) => gone.add(m)); pilots.dispose();
       gone.forEach((x) => x.dispose());
       key.shadow.map?.dispose(); key.dispose();
       scene.clear();

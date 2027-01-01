@@ -2,6 +2,7 @@
 import { useEffect, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { setGameLang, t, useGameLang } from '@/lib/gameLang';
 import { feedback } from '../feedback';
+import { Rig } from './Deco';
 
 /** A riveted brass button. It answers hover and tap through the feedback bus. */
 export function Btn({ lit, className = '', onClick, onPointerEnter, silent, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { lit?: boolean; silent?: boolean }) {
@@ -38,6 +39,7 @@ export function Dialog({ label, className = '', children }: { label: string; cla
   }, []);
   return (
     <div className="cnd-veil">
+      <Rig className={`cnd-rig-dialog ${className.replace(/cnd-/, 'rig-')}`} crown={!/notes|settings/.test(className)}>
       <div
         ref={box} role="dialog" aria-modal="true" aria-label={label} className={`cnd-panel cnd-dialog ${className}`}
         onKeyDown={(e) => {
@@ -50,6 +52,7 @@ export function Dialog({ label, className = '', children }: { label: string; cla
       >
         {children}
       </div>
+      </Rig>
     </div>
   );
 }

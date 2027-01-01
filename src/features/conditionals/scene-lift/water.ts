@@ -82,10 +82,10 @@ export function liquidMaterial(u: Uniforms, gain: number) {
     fragmentShader: `uniform float uTime,uDeep,uGain,uStirred; uniform sampler2D uFoamTex,uWaterTex; varying vec3 vL,vN,vV,vW; void main(){
       float h=vL.y*uDeep, top=(1.-vL.y)*uDeep, f=max(dot(normalize(vN),normalize(vV)),0.); vec2 q=vec2(vW.x+vW.z*.7,vW.y);
       float n=texture2D(uFoamTex,q*vec2(.33,.2)+vec2(uTime*.012,-uTime*.02)).b, ca=texture2D(uWaterTex,q*.6+uTime*.03).b;
-      vec3 c=mix(vec3(.010,.16,.085),vec3(.045,.58,.32),smoothstep(0.,1.5,h))*(.55+.7*n);
+      vec3 c=mix(vec3(.004,.15,.045),vec3(.020,.62,.19),smoothstep(0.,1.5,h))*(.6+.6*n);
       float s=sin(q.x*41.+floor(vW.y*3.+uTime*.9)*12.9), bub=smoothstep(.93,1.,sin(vW.y*26.-uTime*(3.2+uStirred*5.)+q.x*9.)*s); c+=vec3(.16,.5,.34)*bub*(.35+uStirred);
-      c+=vec3(.25,.75,.50)*smoothstep(.05,.0,top)*.8+vec3(.03,.10,.07)*ca; if(vL.y>.99) c=vec3(.10,.46,.29)*(.7+.9*n)+vec3(.3,.4,.33)*uStirred*n;
-      gl_FragColor=vec4(c*uGain,mix(.9,.66,f)); }`,
+      c+=vec3(.25,.95,.45)*smoothstep(.05,.0,top)*.9+vec3(.03,.10,.07)*ca; if(vL.y>.99) c=vec3(.05,.50,.20)*(.7+.9*n)+vec3(.3,.4,.33)*uStirred*n;
+      gl_FragColor=vec4(c*uGain,mix(.97,.86,f)); }`,
   });
 }
 export const liquidBox = (w: number, d: number) => new THREE.BoxGeometry(w, 1, d).translate(0, 0.5, 0);

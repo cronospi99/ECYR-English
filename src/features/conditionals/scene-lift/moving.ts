@@ -28,7 +28,7 @@ export function buildCabin(mats: Mats, fine: boolean) {
   for (let k = -6; k <= 6; k++) { const a = k * 0.24, l = Math.min(Math.abs((w - 0.1) / Math.sin(a || 1e-3)), (h - 0.9) / Math.cos(a)); bar(b, sun[0] + Math.sin(a) * 0.3, sun[1] + Math.cos(a) * 0.3, Math.sin(a) * l, sun[1] + Math.cos(a) * l, z, 0.028, k % 2 ? BRONZE : BRASS); }
   for (const r of [0.3, 0.85, 1.4]) for (let k = 0; k < 10; k++) { const a = -1.5 + k * 0.3, c = a + 0.3, e = (v: number) => Math.max(-w + 0.1, Math.min(w - 0.1, v)); bar(b, e(Math.sin(a) * r), sun[1] + Math.cos(a) * r, e(Math.sin(c) * r), sun[1] + Math.cos(c) * r, z, 0.026, BRASS); }
   for (const s of [-1, 1]) { for (const y of [0.45, 0.95]) b.box('metal', s * (w - 0.07), y, 0, 0.045, 0.045, CABIN.depth - 0.2, { color: BRASS, b: 0, solid: false }); for (let k = -2; k <= 2; k++) b.box('metal', s * (w - 0.07), 1.2, k * 0.42, 0.024, 2.2, 0.024, { color: BRONZE, b: 0, solid: false }); }
-  for (let k = -3; k <= 3; k++) b.add('glow', prism([[-0.15, 0.5], [0.15, 0.5], [0.15, h - 0.42], [-0.15, h - 0.42]], 0.02), { at: [k * 0.31, 0, z - 0.05], color: k % 2 ? [0.95, 0.40, 0.085] : [1.15, 0.56, 0.15], kind: LIT.lobby }); // amber glass behind them
+  for (let k = -3; k <= 3; k++) b.add('glow', prism([[-0.15, 0.5], [0.15, 0.5], [0.15, h - 0.42], [-0.15, h - 0.42]], 0.02), { at: [k * 0.31, 0, z - 0.05], color: k % 2 ? [0.46, 0.17, 0.03] : [0.60, 0.25, 0.05], kind: LIT.lobby }); // amber glass behind them
   b.box('metal', 0, 0.45, z, CABIN.width - 0.2, 0.06, 0.05, { color: BRASS, b: 0, solid: false });
   b.box('stone', 0, 0.24, z - 0.02, CABIN.width - 0.24, 0.4, 0.04, { color: [0.045, 0.11, 0.085], kind: 0.5, solid: false });
   b.box('glow', 0, h - 0.17, 0, 1.3, 0.05, 1.3, { color: [3.4, 1.85, 0.65], kind: LIT.lobby, b: 0, solid: false });
@@ -132,7 +132,7 @@ export function buildBrake(mats: Mats, fine: boolean) {
     root.add(group);
   }
   const lampAt = new Builder(fine); // lit while it has power
-  for (const s of [-1, 1]) { lampAt.add('glow', lathe([[0.1, 0], [0.13, 0.05], [0.1, 0.13], [0, 0.17]], 10), { at: [s * 0.86, 0.12, -0.08], rot: FRONT, color: [3.3, 0.42, 0.07], kind: LIT.brake }); lampAt.add('metal', lathe([[0.16, -0.16], [0.18, 0], [0.13, 0.03]], 10), { at: [s * 0.86, 0.12, -0.08], rot: FRONT, color: BRONZE }); }
+  for (const s of [-1, 1]) { lampAt.add('glow', lathe([[0.1, 0], [0.13, 0.05], [0.1, 0.13], [0, 0.17]], 10), { at: [s * 0.86, 0.12, -0.08], rot: FRONT, color: [2.6, 0.27, 0.035], kind: LIT.brake }); lampAt.add('metal', lathe([[0.16, -0.16], [0.18, 0], [0.13, 0.03]], 10), { at: [s * 0.86, 0.12, -0.08], rot: FRONT, color: BRONZE }); }
   const lamps = assemble(lampAt, mats); lamps.name = 'lamps'; root.add(lamps);
   return Object.assign(root, { show(look: BrakeLook) { root.children.forEach((g) => { g.visible = g.name === look || g.name === 'lamps'; }); }, grip(g: number) { for (const s of shoes) s.position.x = s.userData.side * (0.03 + 0.13 * (1 - g)); } });
 }

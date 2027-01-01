@@ -95,6 +95,7 @@ function shaft(b: Builder, fine: boolean) {
   b.box('stone', mid, bottom - 0.15, 0, w + 0.5, 0.3, 3.3, { color: STONE });
   for (const x of [x0 - 0.15, x1 + 0.15]) b.box('stone', x, bottom / 2 - 0.02, 0, 0.3, -bottom, 3.3, { color: STONE });
   b.box('stone', mid, bottom / 2 - 0.02, z1 + 0.16, w, -bottom, 0.3, { color: STONE });
+  b.box('stone', mid, bottom / 2 + 0.05, z0 - 0.16, w + 0.3, -bottom + 0.2, 0.2, { color: STONE });
   // corner mains of old copper with collars, and brass hoops all the way up
   const n = fine ? 12 : 7;
   for (const x of [x0 - 0.06, x1 + 0.06]) for (const z of [z0 - 0.06, z1 + 0.06]) {
@@ -182,12 +183,18 @@ export function buildHotel(fine: boolean) {
   b.add('stone', sheet(-2, WALL, 6, -S, S, CEILING, 1.6), { color: PAINT, kind: KIND.paint });
   for (const [y, z, h, c] of [[CEILING - 0.2, 4.2, 0.5, DARK], [CEILING + 0.25, 4.7, 0.5, PALE]] as const) b.box('stone', 0, y, z, S * 2, h, 0.6, { color: c, kind: c === DARK ? KIND.marble : 0, solid: false });
   b.box('metal', 0, CEILING - 0.46, 4.25, S * 2, 0.1, 0.7, { color: BRASS, solid: false });
+  // above the beam, only seen on upright screens: a marble frieze with a great sunrise
+  b.box('stone', 0, CEILING + 5.5, 4.75, S * 2, 10.2, 0.5, { color: DARK, kind: KIND.marble, solid: false });
+  for (const [y, c] of [[CEILING + 0.9, BRASS], [CEILING + 1.15, BRONZE], [CEILING + 6.2, BRASS]] as const) b.box('metal', 0, y, 5.03, S * 2, 0.1, 0.12, { color: c, b: 0, solid: false });
+  for (let k = -8; k <= 8; k++) { const a = k * 0.185, l = 3.9 - Math.abs(k % 2) * 0.8; b.box('metal', 0.9 + Math.sin(a) * (1.0 + l / 2), CEILING + 1.3 + Math.cos(a) * (1.0 + l / 2), 5.03, 0.13, l, 0.12, { rot: [0, 0, -a], color: k % 2 ? BRONZE : BRASS, b: 0, solid: false }); }
+  fan(b, 0.9, CEILING + 1.25, 5.0, 0, 0.95, 9);
+  for (const x of [-9, -6, 7.8, 10.8]) for (let k = 0; k < 4; k++) b.add('metal', chevron(1.5, 1.0, 0.16), { at: [x, CEILING + 1.5 + k * 0.85, 5.0], color: k % 2 ? BRONZE : BRASS });
   for (const x of PILLARS) b.add('stone', prism([[0, 0], [0.55, 0], [1.2, 0.9], [2.6, 1.5], [7, 1.7], [7, 2.1], [0, 2.1]], 0.4), { at: [x + 0.2, CEILING - 2.0, WALL], rot: [0, -Math.PI / 2, 0], color: PAINT, kind: KIND.paint });
   for (const x of [-9.2, 11.4]) lantern(b, x, 9.15, 1.2, 0.95);
 
   // ---- way out: a lit doorway with steps, a sunrise over it
   {
-    const { x, y, z, w, h } = EXIT, hw = w / 2, seg = fine ? 16 : 8, warm: RGB = [1.25, 0.60, 0.17];
+    const { x, y, z, w, h } = EXIT, hw = w / 2, seg = fine ? 16 : 8, warm: RGB = [0.50, 0.19, 0.035];
     b.box('stone', x, deck + 2.77, WALL - 0.05, 3.4, 5.55, 0.3, { color: DARK, kind: KIND.marble });
     for (const s of [-1, 1]) b.box('stone', x + s * 1.85, deck + 2.77, WALL - 0.25, 0.95, 5.55, 0.5, { color: PAINT, kind: KIND.paint, solid: false });
     const lit = new THREE.Shape(); arch(lit, hw, 0, h, 1.0);
@@ -198,7 +205,7 @@ export function buildHotel(fine: boolean) {
       for (let k = 0; k < 3; k++) b.box('metal', x + s * (hw - 0.08 - k * 0.17), y + 1.35 + 0.08 * k, z + 0.26, 0.05, 2.5 + 0.2 * k, 0.05, { color: k ? BRONZE : BRASS, b: 0, solid: false });
       for (let k = 0; k < 6; k++) b.box('metal', x + s * (hw - 0.25), y + 0.3 + k * 0.45, z + 0.26, 0.4, 0.045, 0.05, { rot: [0, 0, s * 0.5], color: BRASS, b: 0, solid: false });
     }
-    b.add('glow', prism([[-0.5, 1.0], [0.5, 1.0], [0.34, 2.5], [0, 2.85], [-0.34, 2.5]], 0.02), { at: [x, y, z + 0.06], color: [2.0, 1.08, 0.36], kind: LIT.exit });
+    b.add('glow', prism([[-0.5, 1.0], [0.5, 1.0], [0.34, 2.5], [0, 2.85], [-0.34, 2.5]], 0.02), { at: [x, y, z + 0.06], color: [1.5, 0.72, 0.19], kind: LIT.exit });
     for (let k = -6; k <= 6; k++) { const a = k * 0.2; b.box('metal', x + Math.sin(a) * 1.72, y + h - 0.95 + Math.cos(a) * 1.72, z + 0.16, 0.09, 0.62 - Math.abs(k) * 0.02, 0.1, { rot: [0, 0, -a], color: k % 2 ? BRONZE : BRASS, b: 0.01, solid: false }); }
     for (const s of [-1, 1]) { b.add('glow', lathe([[0.1, 0], [0.14, 0.12], [0.14, 0.6], [0.09, 0.74]], 8), { at: [x + s * 2.15, y + 1.9, z + 0.5], color: [4.6, 2.2, 0.62], kind: LIT.exit }); b.add('metal', lathe([[0.03, -0.9], [0.05, -0.2], [0.18, -0.08], [0.2, 0]], 8), { at: [x + s * 2.15, y + 1.9, z + 0.5], color: BRASS }); b.add('metal', lathe([[0.2, 0], [0.08, 0.1], [0, 0.34]], 8), { at: [x + s * 2.15, y + 2.64, z + 0.5], color: BRASS }); }
     b.box('stone', x, deck + 0.02, z + 1.7, 2.2, 0.03, 2.6, { color: [0.12, 0.1, 0.05], kind: 0.5, b: 0, solid: false });

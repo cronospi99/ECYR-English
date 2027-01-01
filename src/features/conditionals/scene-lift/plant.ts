@@ -71,7 +71,7 @@ export const PARTS: Record<Part, (b: Builder, fine: boolean, n: number) => void>
     b.box('stone', x, 0.14, z, 1.5, 0.28, 1.4, { color: STONE });
     b.add('metal', lathe([[0.55, 0], [0.6, 0.1], [0.5, 0.2], [0.46, 0.75], [0.56, 0.84], [0.56, 0.94], [0.2, 1.0], [0, 1.0]], n), { at: [x, 0.28, z], color: COPPER, kind: 0.1 });
     b.add('metal', gear(12, 0.34, 0.1), { at: [x, 0.78, z + 0.5], color: BRASS }); valve(b, x, 0.78, z + 0.72, 0.25);
-    b.add('glow', lathe([[0.19, 0], [0.19, 0.95]], 12), { at: [x, 1.32, z], color: [0.1, 1.9, 0.75], kind: LIT.pump });
+    b.add('glow', lathe([[0.19, 0], [0.19, 0.95]], 12), { at: [x, 1.32, z], color: [0.06, 1.4, 0.55], kind: LIT.pump });
     for (const q of [1.24, 2.22]) b.add('metal', lathe([[0, 0], [0.27, 0], [0.27, 0.12], [0.2, 0.17], [0, 0.17]], 12), { at: [x, q, z], color: BRASS });
     for (let k = 0; k < 4; k++) { const a = k * 1.571 + 0.4; b.box('metal', x + Math.cos(a) * 0.23, 1.8, z + Math.sin(a) * 0.23, 0.035, 1.0, 0.035, { color: BRONZE, b: 0, solid: false }); }
     gauge(b, x - 0.5, 1.5, z + 0.25, 0.19, 0.5);
