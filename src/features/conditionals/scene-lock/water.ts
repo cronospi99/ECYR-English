@@ -21,10 +21,10 @@ const VERT = `uniform float uTop,uTime,uFoot,uSwell,uStir,uWhirl; varying vec3 v
 
 /** `inside` = the water of the tower. The surface is that of the river of the first map (same waves, mirrors and foam),
  *  in sea green; the face against the glass is smooth, with slow curtains of light. */
-export function waterMaterial(u: Uniforms, w: LockWater, face: boolean, inside: boolean, fine: boolean, refract: boolean) {
+export function waterMaterial(u: Uniforms, w: LockWater, face: boolean, inside: boolean, fine: boolean, refract: boolean, uTop: { value: number } = { value: SEA_Y }) {
   return new THREE.ShaderMaterial({
     transparent: !refract, depthWrite: refract || !face, side: THREE.DoubleSide,
-    uniforms: { ...u, ...w, uTop: { value: SEA_Y }, uFoot: { value: inside ? CHAMBER.floor : 0.2 }, uSwell: { value: inside ? 0.16 : 0.34 } } as unknown as Record<string, THREE.IUniform>,
+    uniforms: { ...u, ...w, uTop, uFoot: { value: inside ? CHAMBER.floor : 0.2 }, uSwell: { value: inside ? 0.16 : 0.34 } } as unknown as Record<string, THREE.IUniform>,
     defines: { INSIDE_: inside ? '1.' : '0.', ...(fine ? { FINE: '' } : {}), ...(refract ? { REFRACT: '' } : {}) },
     vertexShader: VERT,
     fragmentShader: /* glsl */ `
@@ -34,7 +34,7 @@ varying vec3 vP,vS; varying float vDepth; ${LAMP_GLSL}
 vec3 through(vec2 off, vec3 body){
   #ifdef REFRACT
     vec2 uv=gl_FragCoord.xy/uScreen; vec4 g=texture2D(uGrab,uv+off); if(g.a<vDepth) g=texture2D(uGrab,uv); float th=clamp(g.a-vDepth,0.,12.);
-    vec3 k=exp(-th*${inside ? 'vec3(.155,.040,.052)' : 'vec3(.115,.045,.055)'}); return g.rgb*k+body*(1.-k);
+    vec3 k=exp(-th*${inside ? 'vec3(.088,.034,.044)' : 'vec3(.070,.036,.046)'}); return g.rgb*k+body*(1.-k);
   #else
     return body;
   #endif
@@ -100,3 +100,5 @@ export function seaTop() {
   for (let j = 0; j < nz; j++) for (let k = 0; k < nx; k++) { const o = j * (nx + 1) + k, q = o + nx + 1; i.push(o, o + 1, q, o + 1, q + 1, q); }
   return grid(p, i);
 }
+/** Dry floor that can get wet: the hall in front of the lock and beside it. */
+export const spillFloor = () => new THREE.PlaneGeometry(26, 13).rotateX(-Math.PI / 2).translate(-4, 0.025, 0.4);

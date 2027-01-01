@@ -7,6 +7,7 @@ import type { Uniforms } from '../scene/materials';
 import { assemble, type Mats } from '../scene/props';
 import { along, turned } from '../vault/solids';
 import { LOADS } from '../physics/lock/layout';
+import { helmet } from './details';
 import { LIT } from './layout';
 
 const TAU = Math.PI * 2, FACE: P3 = [Math.PI / 2, 0, 0];
@@ -30,9 +31,11 @@ export class Crates {
     this.group.name = 'crates'; this.group.userData.anchor = new THREE.Vector3(0, 1.1, 0.5);
     for (const c of buildCrate(mats, fine).children as THREE.Mesh[]) { const i = new THREE.InstancedMesh(c.geometry, c.material as THREE.Material, PILE.length); i.name = c.name; i.castShadow = c.castShadow; i.receiveShadow = true; i.frustumCulled = false; this.group.add(i); this.list.push(i); }
   }
-  put(k: number, p: THREE.Vector3, q: THREE.Quaternion) { this.m.compose(p, q, ONE); for (const i of this.list) { i.setMatrixAt(k, this.m); i.instanceMatrix.needsUpdate = true; } }
+  /** Middle of them all, for the lens and the labels. */
+  middle = new THREE.Vector3(); private all = PILE.map(() => new THREE.Vector3());
+  put(k: number, p: THREE.Vector3, q: THREE.Quaternion) { this.all[k].copy(p); this.middle.set(0, 0, 0); for (const a of this.all) this.middle.addScaledVector(a, 1 / PILE.length); (this.group.userData.anchor as THREE.Vector3).copy(this.middle).add(FRONTWARD); this.m.compose(p, q, ONE); for (const i of this.list) { i.setMatrixAt(k, this.m); i.instanceMatrix.needsUpdate = true; } }
 }
-const ONE = new THREE.Vector3(1, 1, 1);
+const ONE = new THREE.Vector3(1, 1, 1), FRONTWARD = new THREE.Vector3(0, 0.2, 0.5);
 /** Rings in the floor that hold the ropes of the crates. */
 export function buildRings(mats: Mats) {
   const b = new Builder(false);
@@ -54,6 +57,7 @@ export function buildCabin(mats: Mats, fine: boolean) {
   b.add('metal', lathe([[0.2, foot + 0.24], [0.27, foot + 0.34], [0.29, foot + 0.72], [0.2, foot + 0.98], [0.07, foot + 1.02], [0.06, high + 0.5]], fine ? 16 : 9), { at: [0, 0, -0.35], color: IRON, kind: -0.3 }); b.add('glow', lathe([[0.13, 0], [0, 0.02]], 12), { at: [0, foot + 0.55, -0.055], rot: FACE, color: [4.6, 1.7, 0.3], kind: LIT.craft });
   for (const s of [-1, 1]) b.add('glow', lathe([[0, high + 0.06], [0.08, high + 0.05], [0.07, high - 0.06], [0, high - 0.09]], 10), { at: [s * 0.5, -0.06, 0.55], color: [2.6, 1.35, 0.45], kind: LIT.craft });
   b.add('metal', along('x', turned([[0.1, r - 0.06], [0.1, r + 0.1], [0.06, r + 0.16], [0, r + 0.16]], 12, 0.01)), { at: [0, high + 0.2, 0], color: BRASS });
+  for (const s of [-1, 1]) helmet(b, s * 0.45, -0.72, 1.17, s * 0.28, fine ? 16 : 9); // the helmets of the two divers, hung on the drum
   const g = assemble(b, mats); g.name = 'cabin'; g.userData.anchor = new THREE.Vector3(0, 0.1, 1.0); return g;
 }
 /** Windows of the cabin: frost and a blue dusk when it is cold, clear and golden when it is warm, grey in the smoke. */

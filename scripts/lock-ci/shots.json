@@ -1,4 +1,9 @@
-[{"name":"a-maiden","q":"q=medium&case=maiden","js":"return lab.still(1/30,3)"},
-{"name":"a-crates","q":"q=medium&case=crates","js":"lab.at({water:2,inner:0}); return lab.still(1/30,3)"},
-{"name":"b-breath","q":"q=medium&case=one-breath","js":"return lab.still(1/30,3)"},
-{"name":"b-low","q":"q=low&case=crates","js":"lab.at({water:2,inner:0}); return lab.still(1/30,3)"}]
+[{"name":"a-maiden","q":"q=medium&case=maiden","js":["await lab.world.loading; const r=lab.film(); lab.play(r,1.6); return [r.length, r.frames.map(f=>f.move.step||f.move.k).join()]","lab.play(lab.film(),2.9)","lab.play(lab.film(),99,0.01); return lab.world.stats()","lab.world.advance(2.2)","lab.world.advance(2)"]},
+{"name":"b-crates","q":"q=medium&case=crates","js":["await lab.world.loading; const r=lab.film(); window.r=r; lab.play(r,2.0); return [r.length, r.frames.map(f=>f.at.toFixed(1)+(f.move.step||f.move.k)).join()]","lab.play(r,4.4)","lab.play(r,r.length,2.5); return lab.world.stats()","lab.world.advance(4)"]},
+{"name":"c-home","q":"q=medium&case=homecoming","js":["await lab.world.loading; const r=lab.film(); window.r=r; lab.play(r,0.3); return [r.length, r.frames.map(f=>f.at.toFixed(1)+(f.move.step||f.move.k)).join()]","lab.play(r,4)","lab.play(r,r.length,2.0); return lab.world.stats()","lab.world.advance(4)"]},
+{"name":"d-breath","q":"q=medium&case=one-breath","js":["await lab.world.loading; const r=lab.film(); window.r=r; lab.play(r,2.5); return [r.length, r.frames.map(f=>f.at.toFixed(1)+(f.move.step||f.move.k)).join()]","lab.play(r,5)","lab.play(r,r.length,1.0); return lab.world.stats()","lab.world.advance(5)"]},
+{"name":"e-surge","q":"q=medium&case=maiden","js":["await lab.world.loading; const r=lab.film('surge',l=>l.water===1&&!l.inner); window.r=r; lab.play(r,99,0.7); return lab.world.stats()","lab.world.advance(1.2)","lab.world.advance(3)"]},
+{"name":"e-spill","q":"q=medium&case=homecoming","js":["await lab.world.loading; const r=lab.film('spill',l=>l.water===4&&!l.outer&&l.held); window.r=r; lab.play(r,99,0.9); return lab.world.stats()","lab.world.advance(3)"]},
+{"name":"f-drop","q":"q=medium&case=maiden","js":["await lab.world.loading; const r=lab.film('drop',l=>!l.inner&&!l.water); window.r=r; lab.play(r,99,0.5); return lab.world.stats()","lab.world.advance(2)"]},
+{"name":"f-snap","q":"q=medium&case=crates","js":["await lab.world.loading; const r=lab.film('snap'); window.r=r; lab.play(r,99,0.35); return lab.world.stats()","lab.world.advance(1.5)"]},
+{"name":"f-topple","q":"q=medium&case=crates","js":["await lab.world.loading; const r=lab.film('drop',l=>!l.inner&&!l.water); window.r=r; lab.play(r,99,0.45); return lab.world.stats()","lab.world.advance(2)"]}]

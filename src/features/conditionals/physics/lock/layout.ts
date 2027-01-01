@@ -56,3 +56,19 @@ export const TIDE_MARK = { x: 4.5, y: 6.18, z: 2.14, step: 0.27 } as const;
 export const SPRING_MARK = { x: -3.72, y: 7.95, z: 1.0, step: 0.24 } as const;
 /** How much the sea goes down when the tide turns. */
 export const EBB = 0.85;
+
+/* ---------- where things end up ---------- */
+/** Crates once they float: place of each one in the tower (x, z), and where the net gathers them at the end. */
+export const ADRIFT: readonly (readonly [number, number])[] = [[-1.72, -0.5], [-0.58, -1.25], [0.62, -1.2], [1.78, -0.42], [-0.72, 0.85], [0.68, 0.95]];
+export const NETTED: readonly (readonly [number, number])[] = [[11.2, -1.5], [12.25, -2.35], [11.15, -2.75], [12.5, -1.15], [10.35, -2.05], [13.25, -2.0]];
+/** Crates that were let go on a dry floor: where the three of the top land (x, height of the middle, z, turn). */
+export const TOPPLED: readonly (readonly [number, number, number, number])[] = [[-1.05, 0.43, 0.1, 0.05], [0.1, 0.43, -0.2, -0.2], [1.1, 0.43, 0.05, 0.2], [-1.9, 0.43, 1.25, 0.55], [1.85, 0.43, 1.3, -0.5], [0.1, 0.43, 1.9, 0.9]];
+/** End of the air pipe over the deck, with its lid; end of the charging hose; seam that drips in an old lock. */
+export const VENT_MOUTH = { x: -4.15, y: DECK_Y + 2.2, z: 0.7 } as const;
+export const HOSE_REEL = { x: -3.05, y: 6.35, z: 1.05 } as const;
+/** End of the filling main inside the tower. */
+export const INLET = { x: 3.2, y: 1.3, z: 1.25 } as const;
+/** Top of the cradle over the rails, and how high the floor of the tower stands over that of the hall. */
+export const CRADLE = { top: 0.56, step: 0.2 } as const;
+/** Quay of the city where the divers step out. */
+export const QUAY: readonly (readonly [number, number])[] = [[-7.35, 1.15], [-6.45, 1.5]];

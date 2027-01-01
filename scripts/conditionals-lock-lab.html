@@ -7,14 +7,27 @@
 import { createLockScene } from '/src/features/conditionals/scene-lock/index.ts';
 import { startOf } from '/src/features/conditionals/modes/sequence/machine.ts';
 import { CASES } from '/src/features/conditionals/modes/sequence/cases.ts';
+import { createLock } from '/src/features/conditionals/modes/sequence/plan.ts';
+import { reelOf, momentAt } from '/src/features/conditionals/modes/sequence/reel.ts';
 const q = new URLSearchParams(location.search), canvas = document.getElementById('c'), world = createLockScene(canvas, { quality: q.get('q') || 'auto' });
 const size = () => { const h = +(q.get('h') || innerHeight); canvas.style.height = `${h}px`; world.resize({ width: innerWidth, height: h, ...(q.has('safe') ? { safe: JSON.parse(q.get('safe')) } : {}) }); };
 size(); addEventListener('resize', size);
-const plant = (CASES.find((c) => c.id === q.get('case')) ?? CASES[0]).plant; world.setPlant(plant);
+const def = CASES.find((c) => c.id === q.get('case')) ?? CASES[0], plant = def.plant; world.setPlant(plant);
 /** A moment by hand: lab.at({ water: 2, outer: 1 }, { running: ['fill'] }). */
 const at = (lock = {}, more = {}) => { const l = { ...startOf(plant), ...lock }; world.setMoment({ lock: l, water: l.water, air: l.air, running: [], hand: null, told: [], done: [], ...more }); };
 at();
-window.lab = { world, at, plant, async still(dt = 1 / 30, n = 2) { await world.loading; for (let i = 0; i < n; i++) world.render(dt); return world.stats(); } };
-if (!q.has('still')) { let last = 0; const loop = (t) => { world.render(Math.min(.05, (t - last) / 1000)); last = t; requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+/** The reel of an order that ends like that: film('surge', (l, move) => l.water === 2), or film() for one that goes well. */
+const rules = createLock(plant, def.steps), seen = rules.explore([]), faults = [...new Set(seen.faults.map((f) => f.fault))];
+function film(fault, test = () => true) {
+  if (!fault) return reelOf(plant, def.steps, { moves: seen.path(seen.good) });
+  const f = seen.faults.find((x) => x.fault === fault && test(seen.nodes[x.node].lock, x.move.step)) ?? seen.faults.find((x) => x.fault === fault);
+  return reelOf(plant, def.steps, { moves: [...seen.path(f.node), f.move], fault });
+}
+/** Plays a reel up to `t` beats and then `more` seconds, without drawing. `pace` = seconds of a beat. */
+function play(reel, t = reel.length, more = 0, pace = 0.9, dt = 1 / 30) { for (let s = 0; s < t; s += dt / pace) { world.setMoment(momentAt(reel, s)); world.advance(dt); } world.setMoment(momentAt(reel, t + (t >= reel.length ? 1 : 0))); world.advance(more); }
+/** In the page itself: ?film=surge or ?film=good plays it again and again. */
+let show = q.get('film') ? film(q.get('film') === 'good' ? null : q.get('film')) : null, clock = 0;
+window.lab = { world, at, plant, film, play, faults, momentAt, async still(dt = 1 / 30, n = 2) { await world.loading; for (let i = 0; i < n; i++) world.render(dt); return world.stats(); } };
+if (!q.has('still')) { let last = 0; const loop = (t) => { const dt = Math.min(.05, (t - last) / 1000); if (show) { clock += dt / 0.9; if (clock > show.length + 9) clock = 0; world.setMoment(momentAt(show, clock)); } world.render(dt); last = t; requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
 window.ready = true;
 </script></html>
