@@ -15,18 +15,17 @@ tan reciente es. Si una sesión se corta por el límite de uso, lo que haya sin 
 
 ## Quién hace qué
 
-Actualizado por Duet el 1 de enero de 2027, 08:50 UTC. **Claude Code llegó a su límite a las 08:35 y Duet siguió desde
-`6e8d8ea` en cuatro ramas.** Claude Code: al volver, no edites los archivos de una fila de Duet hasta unir su rama; cada rama
-trae su propia nota de estado. El orden de unión queda anotado aquí cuando terminen.
+Actualizado por Duet el 1 de enero de 2027, 10:20 UTC. **Duet lleva Testimony.** Lo demás que tenía Duet está terminado y
+sumado en una sola rama, `claude/consequence-balance`, que sale de `197f490`: unir esa basta.
 
-| Quién | Qué | Rama | Archivos que toca |
+| Quién | Qué | Rama | Estado |
 |---|---|---|---|
-| Duet 1 | Retoques de menús, victoria y ascensor; recorrido completo (menú, río, ascensor, Deduction, tutorial) | `claude/consequence-pulido` | `Game.tsx`, `ui/`, `conditionals.css`, `menus.css`, `feedback.ts`, `scene-lift/`, `physics/lift/` y esta nota |
-| Duet 2 | **Sequence, The Tidal Lock:** pantalla y música | la suya | `modes/sequence/`, su archivo de música en `audio/` |
-| Duet 3 | Esclusa 3D de Sequence | la suya | `scene-lock/`, `physics/lock/` |
-| Duet 4 | **Balance, The Ballast Room** | la suya | `modes/balance/` |
+| Duet | **Testimony, The Records Room** | `claude/consequence-testimony` (sale de `claude/consequence-balance`) | **En curso: no empezarlo.** Toca `modes/testimony/`, su escena propia, su música en `audio/` y su nota `docs/RELEVO-TESTIMONY.md` |
+| Duet | Sequence, The Tidal Lock: pantalla y música | `claude/consequence-balance` | Terminado, `docs/RELEVO-SEQUENCE.md` |
+| Duet | Esclusa 3D de Sequence | `claude/consequence-balance` | Terminada, `docs/RELEVO-ESCLUSA.md` |
+| Duet | Balance, The Ballast Room | `claude/consequence-balance` | Terminado, `docs/RELEVO-BALANCE.md` |
+| Duet | Pulido de menús, victoria y ascensor | `claude/consequence-balance` | Terminado |
 | Claude Code | `vault/` (apertura aprobada: no cambiarla), `scene/`, `people/`, `session.ts`, `rules.ts`, `maps/` y unir las ramas | `claude/trusting-hawking-w76maz` | |
-| Sin empezar | Testimony (The Records Room), aprobado: `docs/plan-modos-mapas.md`. Quien lo tome lo anota aquí antes | | `modes/testimony/` |
 
 - Archivos compartidos: `modes.ts`, `audio/maps.ts` y `package.json`. Cada quien agrega solo sus líneas.
 - Lógica y oraciones de `modes/deduction/`: sin cambios después de `10c95f9`.
