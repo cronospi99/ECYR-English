@@ -7,6 +7,7 @@ import {
 } from './layout';
 import type { State } from '../rules';
 import { DURATION, STEP, TUNING, type EventName } from './tuning';
+import { strokesAt, VOYAGE, wayAt } from './voyage';
 
 export type RiverState = Pick<State, 'vars' | 'raftSide'>;
 export type ImpactKind = 'splash' | 'wood' | 'rope' | 'net' | 'dock';
@@ -38,6 +39,8 @@ export interface RiverPhysics {
   readonly paused: boolean;
   /** Net: x where it is hit and how deep it bulges (m). Reused array. */
   readonly net: Float32Array;
+  /** Strokes rowed on the crossing that is being shown (a whole number = the blades are about to go in); -1 = nobody rows. */
+  readonly stroke: number;
   /** Advances to the next frame (seconds since the last one). */
   update(dt: number): void;
   /** BODIES rows of STRIDE numbers (see BODY), already interpolated. Always the same array. */
@@ -70,6 +73,8 @@ export interface RiverOptions {
 
 const START: Phys = { bridge: 'hanging', rope: 'bridge', planks: 'bridge', drift: 'net', raft: 'shore', side: 0 };
 const ridersOf = (r: number | readonly Rider[]): readonly Rider[] => (typeof r === 'number' ? SEATS[clamp(Math.round(r), 0, 3)] : r.slice(0, 3));
+/** Nobody watches an empty raft: it goes over quickly. */
+const lengthOf = (c: { event: EventName; o: PlayOptions }) => (c.event === 'cross' && c.o.riders !== undefined && !ridersOf(c.o.riders).length ? VOYAGE.empty : DURATION[c.event]);
 const RECORD_EVERY = 2, RECORD_FRAMES = 240;
 
 /** The events that lead from one state to another, in order. */
@@ -143,10 +148,10 @@ export function createRiver(options: RiverOptions, engine: Engine = kinematicEng
     const s = r.start, x0 = s[0], z0 = s[2], yaw0 = yawOf(s, 0);
     raftSpot(r.to, clock, spot);
     if (r.name === 'cross') {
-      const u = smooth(p / 0.94), bow = Math.sin(Math.PI * clamp(p, 0, 1));
+      const u = wayAt(p), bow = Math.sin(Math.PI * u); // with the way, not the clock: no drifting aside before it moves
       out[0] = x0 + (spot[0] - x0) * u;
       out[1] = z0 + (spot[1] - z0) * u + bow * bow * (r.guided ? 0.14 : 0.75);
-      out[2] = yaw0 + (spot[2] - yaw0) * u + (r.guided ? 0.02 : 0.11) * Math.sin(p * Math.PI * 6) * bow;
+      out[2] = yaw0 + (spot[2] - yaw0) * u + (r.guided ? 0.015 : 0.05) * Math.sin(2 * Math.PI * strokesAt(p)) * bow;
     } else if (r.name === 'launchRaft') {
       const u = r.raftGoesOn ? p * p : Math.sin(Math.PI * smooth(p)) ** 2;
       out[0] = x0 + (r.raftGoesOn ? 0.9 : 0.55) * u;
@@ -298,9 +303,12 @@ export function createRiver(options: RiverOptions, engine: Engine = kinematicEng
       if (name === 'launchRaft' && r.time < dt * 1.5) hit('dock', -5.4, 0.1, 0, 0.45);
       if (name === 'cross') {
         const side = Math.sign(now[0] - r.start[0]) || 1;
-        if (!struck && r.p > 0.8) { struck = true; hit('dock', side * (RAFT_X + 1.5), 0.1, 0, 0.55); }
-        const beatNow = Math.floor(r.p * 4), before = Math.floor((r.time - dt) / r.length * 4);
-        if (beatNow !== before && beatNow < 4) hit(r.guided ? 'rope' : 'splash', now[0], r.guided ? 1.5 : 0, r.guided ? -1.95 : 1.6, 0.3);
+        if (!struck && wayAt(r.p) > 0.985) { struck = true; hit('dock', side * (RAFT_X + 1.5), 0.1, 0, 0.35); }
+        // the blades go in on the right-hand side of the rowers; the guide rope creaks at the end of each pull
+        if (riders.length) for (const [at, kind] of [[0.08, 'splash'], [0.5, 'rope']] as const) {
+          const a = strokesAt((r.time - dt) / r.length) - at, b = strokesAt(r.p) - at;
+          if (Math.floor(b) !== Math.floor(a) && b >= 0 && b < VOYAGE.strokes - 0.5 && (kind === 'splash' || r.guided)) hit(kind, now[0] + (kind === 'rope' ? 0 : side * 0.5), kind === 'rope' ? 1.5 : 0, kind === 'rope' ? -1.95 : side * 2.05, kind === 'rope' ? 0.2 : 0.3);
+        }
       }
     }
     if (r.from.rope !== r.to.rope && r.time - dt < r.length * 0.64 && r.time >= r.length * 0.64 && name !== 'bridgeFalls') {
@@ -351,7 +359,7 @@ export function createRiver(options: RiverOptions, engine: Engine = kinematicEng
     if (o.riders !== undefined) riders = ridersOf(o.riders);
     const rnd = random();
     const breakAt = o.x !== undefined ? clamp(Math.round(o.x / 0.845 + (PLANKS - 1) / 2), 1, PLANKS - 2) : 3 + Math.floor(rnd() * 7);
-    const length = DURATION[cue.event];
+    const length = lengthOf(cue);
     run = {
       name: cue.event, from: phys, to: after(phys, cue.event, o), length, time: 0, p: 0,
       planksGoOn: cue.event === 'bridgeFalls' && next === 'planksDrift' && phys.planks === 'bridge',
@@ -386,7 +394,10 @@ export function createRiver(options: RiverOptions, engine: Engine = kinematicEng
     clearTimeout(s.timer);
     if (options.watchdog === false) return;
     s.endsAt = seconds;
-    s.timer = setTimeout(() => { if (show === s && !frozen) api.skip(); }, seconds * 1000 + 1500);
+    // a slow computer takes longer than that and is not stopped: only when nothing has moved since the last look
+    let seen = -1;
+    const look = () => { if (show !== s || frozen) return; if (beat === seen) { api.skip(); return; } seen = beat; s.timer = setTimeout(look, 1500); };
+    s.timer = setTimeout(look, seconds * 1000);
   }
 
   function step() {
@@ -471,6 +482,7 @@ export function createRiver(options: RiverOptions, engine: Engine = kinematicEng
     get busy() { return !!show; },
     get paused() { return frozen; },
     net,
+    get stroke() { return run?.name === 'cross' && riders.length ? strokesAt((run.time - STEP + Math.min(STEP, spare)) / run.length) : -1; },
     update(dt) {
       if (frozen || dead || !(dt > 0)) return;
       spare += Math.min(dt, justBack ? STEP : TUNING.maxFrame);
@@ -491,7 +503,7 @@ export function createRiver(options: RiverOptions, engine: Engine = kinematicEng
       if (show) api.skip();
       const list = (typeof event === 'string' ? [event] : event).map((c) => (typeof c === 'string' ? { event: c, o: { ...o, duracionMax: undefined } } : { event: c.event, o: c as PlayOptions }));
       if (!list.length) return Promise.resolve('done');
-      const natural = list.reduce((s, c) => s + DURATION[c.event], 0), wanted = Math.min(natural, o.duracionMax ?? natural);
+      const natural = list.reduce((s, c) => s + lengthOf(c), 0), wanted = Math.min(natural, o.duracionMax ?? natural);
       return new Promise((done) => {
         show = { cues: list, done, speed: natural / Math.max(STEP, wanted), debt: 0, last: null, unload: false, endsAt: 0 };
         taped = 0; tick = 0;
@@ -532,8 +544,9 @@ export function createRiver(options: RiverOptions, engine: Engine = kinematicEng
     },
     reverse(seconds, state, o = {}) {
       if (show) api.skip();
-      const to = physOf(state), frames = Math.min(taped, RECORD_FRAMES, Math.round(seconds / (STEP * RECORD_EVERY)));
-      const length = Math.min(o.duracionMax ?? 1.2, 1.2);
+      // a crossing is undone whole, or the raft would leap the rest of the way
+      const to = physOf(state), over = to.side !== phys.side, frames = Math.min(taped, RECORD_FRAMES, over ? RECORD_FRAMES : Math.round(seconds / (STEP * RECORD_EVERY)));
+      const most = over ? 2 : 1.2, length = Math.min(o.duracionMax ?? most, most);
       riders = [];
       if (frames < 2 || length < 0.05 || dead) { taped = 0; settle(to); return Promise.resolve('skipped'); }
       return new Promise((done) => {

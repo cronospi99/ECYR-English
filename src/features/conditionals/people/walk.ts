@@ -101,7 +101,7 @@ export class Walk {
     root.position.set(0, 0, 0); root.quaternion.identity();
     const raw = ['L', 'R'].map((s) => ({ thigh: person.bone(`Bip01 ${s} Thigh`)!, shin: person.bone(`Bip01 ${s} Calf`)!, ankle: person.bone(`Bip01 ${s} Foot`)!, p: [] as THREE.Vector3[] }));
     person.measure('walk', phases, () => { for (const f of raw) f.p.push(f.ankle.getWorldPosition(new THREE.Vector3())); });
-    const ends = (['idle', 'rest'] as const).filter((c) => person.has(c)).map((c) => { let at: XZ[] = []; person.measure(c, [0], () => { at = raw.map((f) => { f.ankle.getWorldPosition(H); return [H.x, H.z] as const; }); }); return [c, at] as const; });
+    const ends = (['idle', 'rest', 'row'] as const).filter((c) => person.has(c)).map((c) => { let at: XZ[] = []; person.measure(c, [0], () => { at = raw.map((f) => { f.ankle.getWorldPosition(H); return [H.x, H.z] as const; }); }); return [c, at] as const; });
     root.position.copy(was); root.quaternion.copy(turned); root.updateMatrixWorld(true);
     for (const f of raw) {
       // along the ground, as if the body went on: flat while the foot is down

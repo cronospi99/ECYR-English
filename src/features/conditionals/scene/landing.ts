@@ -176,7 +176,7 @@ class DeckMap {
     const c = Math.cos(yaw), q = Math.sin(yaw);
     for (let i = -8; i <= 8; i++) for (let j = -8; j <= 8; j++) {
       const px = x + i * 0.04, pz = z + j * 0.04;
-      if (Math.abs(px) > 1.05 || Math.abs(pz) > 1.2) continue;
+      if (Math.abs(px) > 1.05 || Math.abs(pz) > 1.6) continue;
       let top = -9, low = 9, bad = 0;
       for (const [fx, fz] of feet) { const sx = px + c * fx + q * fz, sz = pz - q * fx + c * fz, h = this.shoe(sx, sz, yaw); top = Math.max(top, h); low = Math.min(low, h); bad = Math.max(bad, this.rough(sx, sz, yaw)); }
       const cost = Math.hypot(i, j) * 0.04 + Math.max(0, top - low - 0.012) * 12 + bad * 5;
@@ -195,6 +195,8 @@ export class Gangways {
   readonly down = [0, 0];
   /** The raft carries the planks. */
   planked = false;
+  /** Casting off: both stay folded although the raft is still there. */
+  away = false;
   readonly deck = new DeckMap();
   private wood: THREE.InstancedMesh; private metal: THREE.InstancedMesh; private chain: THREE.InstancedMesh;
   private fresh = true;
@@ -225,7 +227,7 @@ export class Gangways {
     this.planked = rows[p + 7] > 0 && Math.hypot(rows[p] - rows[k0], rows[p + 2] - rows[k0 + 2]) < 1.7 && Math.abs(rows[p + 1] - rows[k0 + 1]) < 0.5;
     raft.updateMatrixWorld();
     for (const side of [0, 1] as const) {
-      const want = this.docked(rows, side) ? 1 : 0, r = this.ramps[side], s = side ? -1 : 1;
+      const want = !this.away && this.docked(rows, side) ? 1 : 0, r = this.ramps[side], s = side ? -1 : 1;
       this.down[side] = now || this.fresh ? want : THREE.MathUtils.clamp(this.down[side] + Math.sign(want - this.down[side]) * (dt / R.seconds), 0, 1);
       // the angle at which the rollers touch the deck, found in three short steps
       let low = -0.1;

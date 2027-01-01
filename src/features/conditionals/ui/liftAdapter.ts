@@ -120,7 +120,9 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact, onRide
         }
       }
       const turned = !!prev && prev.shown.raftSide !== shown.raftSide;
+      const again = party && !!prev && s.tides < prev.shown.tides; // another level or another try: the celebration is over
       prev = { key, shown, crowd, on };
+      if (again) { party = false; focus(look()); frameFor(); }
       // «Who goes back?»: look at the floor the cabin is on now (with less motion there is no trip to follow)
       if (turned && !party && asked === 'raft' && !clockwork.busy) focus(look());
     },
@@ -169,8 +171,9 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact, onRide
     setQuality: (q) => view.setQuality(q),
     setFocus(name) {
       // 'hold': the result of an action is being shown, the camera stays
-      if (party || name === 'hold' || name === asked) return;
+      if (name === 'hold' || name === asked) return;
       asked = name;
+      if (party) return; // kept for when the celebration ends
       closeUp = !small() && SMALL.includes(name) ? 2.6 : 0;
       focus(look());
     },

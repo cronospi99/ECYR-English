@@ -177,36 +177,50 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
   }
   // ---------------------------------------------------------------- lens
   const shot = new Shot(), from = new Shot(), to = new Shot(), seen = new THREE.Vector3(1e9, 0, 0);
-  let focus = 'all', travel = 1;
+  let focus = 'all', travel = 1, pace = 0.55;
+  /** Where the eyes are on the raft that crosses: behind it, and never with a jerk. */
+  const eyes = [0, 0];
   /** Solves where the lens should be now and moves it there; `cut` = without travelling. */
   function aim(cut = false, dt = 0) {
-    const moving = focus === 'all' ? null : pointOf(focus, V);
-    if (cut || (moving && Math.hypot(moving.x - seen.x, moving.z - seen.z) > 0.02)) { // follow what drifts, not what bobs
+    const sails = focus === 'sail', moving = focus === 'all' ? null : pointOf(sails ? 'raft' : focus, V);
+    if (sails) {
+      const k = cut ? 1 : 1 - Math.exp(-6 * dt);
+      eyes[0] += (moving!.x - eyes[0]) * k; eyes[1] += (eyes[0] - eyes[1]) * k;
+      solveShot(frame, focusPoints(focus, () => V.set(eyes[1], 0, 0)), to);
+    } else if (cut || (moving && Math.hypot(moving.x - seen.x, moving.z - seen.z) > 0.02)) { // follow what drifts, not what bobs
       if (moving) seen.copy(moving).setY(seen.y > -50 && seen.y < 50 && !cut ? seen.y : moving.y);
       solveShot(frame, focusPoints(focus, () => (moving ? V.copy(seen) : null)), to);
     }
-    travel = cut ? 1 : Math.min(1, travel + dt / 0.55);
+    travel = cut ? 1 : Math.min(1, travel + dt / pace);
     if (travel >= 1) shot.copy(to); else shot.mix(from, to, travel * travel * (3 - 2 * travel));
     applyShot(camera, shot, frame);
     fx.uPx.value = (1.3 * canvas.height) / (frame.height * shot.perPx);
   }
   function setFocus(name: string, now = false) {
-    const next = name === 'all' || focusPoints(name, (n) => pointOf(n, V)) ? name : 'all';
+    const next = name === 'all' || focusPoints(name, (n) => pointOf(n === 'sail' ? 'raft' : n, V)) ? name : 'all';
     if (next === focus) return;
+    pace = next === 'sail' || focus === 'sail' ? 1.6 : 0.55;
     focus = next; from.copy(shot); seen.set(1e9, 1e9, 0);
-    const p = pointOf(focus, V); if (p) seen.copy(p);
+    const p = pointOf(focus === 'sail' ? 'raft' : focus, V); if (p) { seen.copy(p); eyes.fill(p.x); if (focus === 'sail') seen.set(p.x, 0, 0); }
     solveShot(frame, focusPoints(focus, () => (p ? V.copy(seen) : null)), to);
     travel = 0; dirty = true;
     if (now || calm || paused) aim(true);
   }
   function resize(f: Frame) {
+    const old = frame, soft = !!f.ease && ready && !calm && f.width === old.width;
     frame = f;
     const area = f.width * f.height, dpr = Math.min(window.devicePixelRatio || 1, T.dpr, Math.sqrt(T.pixels / area)) * (auto ? governor.scale : 1);
     renderer.setPixelRatio(1);
     renderer.setSize(Math.max(2, Math.round(f.width * dpr)), Math.max(2, Math.round(f.height * dpr)), false);
     post.setSize(canvas.width, canvas.height);
     w.uScreen.value.set(canvas.width, canvas.height);
-    aim(true);
+    if (soft) { // the top edge stays: what changes is how much there is below it
+      shot.oy += ((old.height - f.height) / 2) * shot.perPx;
+      from.copy(shot); travel = 0;
+      const p = pointOf(focus === 'sail' ? 'raft' : focus, V);
+      solveShot(frame, focusPoints(focus, () => (!p ? null : focus === 'sail' ? V.set(eyes[1], 0, 0) : V.copy(seen))), to);
+      aim();
+    } else aim(true);
     const shape = shapeOf(f.width, f.height); // small screens see more dark wall: open the light a little
     post.look.vignette = shape === 'wide' ? 0.5 : 0.2;
     post.look.exposure = shape === 'short' ? 0.9 : shape === 'tall' ? 0.84 : 0.82;
@@ -275,7 +289,7 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
   const ease = (a: number, b: number, rate: number, dt: number) => b + (a - b) * Math.exp(-rate * dt);
   const place = (o: THREE.Object3D, i: number) => { const k = i * STRIDE; o.position.set(rows[k], rows[k + 1], rows[k + 2]); o.quaternion.set(rows[k + 3], rows[k + 4], rows[k + 5], rows[k + 6]); };
   /** Puts the picture where the rows say. */
-  let moved = 0;
+  let moved = 0, wasX = 1e9;
   function pose() {
     if (foreign > 0) foreign--;
     else { // nobody moves things: rest poses on our own waves
@@ -321,6 +335,9 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
     pose();
     const o0 = rows, yaw = Math.atan2(2 * (o0[3] * o0[5] + o0[6] * o0[4]), 1 - 2 * (o0[3] * o0[3] + o0[4] * o0[4]));
     w.uRaft.value.set(raft.position.x, raft.position.z, Math.cos(yaw), Math.sin(yaw));
+    // the wake: only behind a raft that goes over, and as strong as it is quick
+    const gone = raft.position.x - wasX, speed = dt > 0 && Math.abs(gone) < 0.5 && Math.abs(raft.position.z) < 1.6 ? THREE.MathUtils.clamp(gone / dt / 2.2, -1, 1) : 0;
+    wasX = raft.position.x; w.uWake.value = ease(w.uWake.value, speed, 3, dt);
     w.uRing.value.z += dt;
     let n = 0;
     for (let k = 0; k < PLANKS && n < MAX_FLOATERS; k++) { // foam around what floats or hangs into the water
