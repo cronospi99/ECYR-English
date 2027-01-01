@@ -6,7 +6,7 @@ import type { Fault, SignalId, StepId } from './machine';
 import { isSignal, readSentence, type Connector } from './plan';
 import type { Hint, Reason } from './session';
 import { CASES } from './cases';
-import { INSTRUMENTS, LOADS, basePhrase, manoeuvre, sequenceLine, signalClause, tidyEn, tidyEs } from './text';
+import { INSTRUMENTS, LOADS, basePhrase, manoeuvre, orderOf, sequenceLine, signalClause, tidyEn, tidyEs } from './text';
 
 const X = crewName('X');
 const Y = crewName('Y');
@@ -158,8 +158,8 @@ export function faultLine(caseId: string, fault: Fault): Line {
 /* ---------- explanations: why ---------- */
 
 const quote = (caseId: string, lines: readonly string[]) => ({
-  en: lines.map((x) => `“${sequenceLine(caseId, x).en}”`).join(' '),
-  es: lines.map((x) => `«${sequenceLine(caseId, x).es}»`).join(' '),
+  en: lines.map((x) => `“${sequenceLine(caseId, x, orderOf(x)).en}”`).join(' '),
+  es: lines.map((x) => `«${sequenceLine(caseId, x, orderOf(x)).es}»`).join(' '),
 });
 
 export function reasonLine(caseId: string, r: Reason): Line {

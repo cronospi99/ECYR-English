@@ -3,6 +3,7 @@ import { RIVER } from './arrange';
 import { BALLAST } from './arrange-ballast';
 import { DOCK } from './arrange-dock';
 import { LIFT } from './arrange-lift';
+import { LOCK } from './arrange-lock';
 import type { MapScore } from './map';
 
 export const MAPS = {
@@ -10,5 +11,6 @@ export const MAPS = {
   lift: LIFT,
   dock: DOCK,
   ballast: BALLAST,
+  lock: LOCK,
 } satisfies Record<string, MapScore>;
 export type ScoreMap = keyof typeof MAPS;

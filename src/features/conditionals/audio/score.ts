@@ -54,6 +54,13 @@ export const CHORDS = {
   Bm7: c('Bm7', 11, [0, 3, 7, 10], AEO),
   D13: c('D13', 2, [0, 4, 7, 10, 21], MIX),
   G6: c('G6', 7, [0, 4, 7, 9, 14], ION),
+  // the lock: E dorian by day, E major at sea
+  B7b9: c('B7b9', 11, [0, 4, 7, 10, 13], PHD),
+  Emaj9: c('Emaj9', 4, [0, 4, 7, 11, 14], ION),
+  Amaj7: c('Amaj7', 9, [0, 4, 7, 11, 14], LYD),
+  'C#m7': c('C#m7', 1, [0, 3, 7, 10], AEO),
+  'F#m9': c('F#m9', 6, [0, 3, 7, 10, 14], DOR),
+  B13: c('B13', 11, [0, 4, 7, 10, 21], MIX),
   // the ending: the same hook, in major
   Dmaj9: c('Dmaj9', 2, [0, 4, 7, 11, 14], ION),
   Gmaj7: c('Gmaj7', 7, [0, 4, 7, 11], LYD),
