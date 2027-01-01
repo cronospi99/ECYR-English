@@ -143,6 +143,10 @@ for (const map of ['river', 'lift'].filter((m) => !only || only === m)) for (con
     ok(`${name}: on the crossing the camera of the game is back`, seen && !seen.moved);
     await drag(mid[0], mid[1], mid[0] + 60, mid[1]); await page.waitForTimeout(700);
     ok(`${name}: unless they take it on the way`, (await eye()).moved && (await phase()) === 'k-sail');
+    // a drag that ends on the "Tap to skip" button is a drag too
+    const sk = await page.evaluate(() => { const r = document.querySelector('[data-testid="skip-trip"]')?.getBoundingClientRect(); return r && [r.x + r.width / 2, r.y + r.height / 2]; });
+    if (sk) { await drag(sk[0], sk[1] - 50, ...sk); await page.waitForTimeout(250); }
+    ok(`${name}: and no drag skips the trip`, sk && (await phase()) === 'k-sail');
     await press(...mid); await page.waitForTimeout(600);
     ok(`${name}: and a touch skips the trip`, (await phase()) !== 'k-sail');
     // to the end, looking somewhere else all the time; then the next level and, from there, another try
