@@ -38,7 +38,7 @@ vec3 city(vec2 p, float w, float seed, float tall, float px){
   float body=max(solid,max(needle,crown));
   vec2 g=vec2(x/.27,p.y/.40), c=floor(g), f=abs(fract(g)-.5); float r=h2(c+id*13.+seed), floorOn=h1(c.y*3.1+id*7.+seed);
   // one window in three is somebody's: it goes on and off in its own time, with a soft fade
-  float who=h2(c*1.3+id*5.+seed*3.), n=18.+floor(who*97.)*.5, n2=floor(n), at=turn(n2)*n2+who*61., e0=mod(floor(at),n2), e1=mod(e0+1.,n2), want=.60+.34*floorOn;
+  float who=h2(c*1.3+id*5.+seed*3.), n=18.+floor(fract(who*97.)*42.), at=turn(1.)*n+who*61., e0=mod(floor(at),n), e1=mod(e0+1.,n), want=.60+.34*floorOn;
   float lit=step(want,r); lit=mix(lit,mix(step(.52,h2(c+e0*1.7+id)),step(.52,h2(c+e1*1.7+id)),smoothstep(.94,1.,fract(at))),step(.68,who)*step(.45,r));
   float kc=(c.y+.5)*.40/top, hc=.17/top; // only whole windows: none cut by a corner or a ledge
   float pane=soft(f.x*.27,.081,px)*soft(f.y*.40,.122,px)*(1.-1.4*dot(f,f))*step(abs(c.x+.5)*.27+.12,w*(.25+.13*b)*(kc+hc<q1?1.:kc+hc<q2?.76:.52))*step(kc+hc,q3)*(1.-step(abs(kc-q1),hc)-step(abs(kc-q2),hc)), on=lit*(.45+.9*h2(c*1.7+seed))*pane;
@@ -51,7 +51,7 @@ vec3 city(vec2 p, float w, float seed, float tall, float px){
 }
 // a small copper submarine, one every 'gap' metres of its lane; 'laps' is how many cross in a period (five different ones)
 void boat(inout vec3 c, vec2 p, float gap, float laps, float dir, float y, float size, vec3 dark, float shine, float px){
-  p.x=p.x*dir-turn(1.)*laps*gap; float id=mod(floor(p.x/gap),5.), k=h1(id+y); vec2 e=vec2((fract(p.x/gap)-.5)*gap+4.*(k-.5),p.y-y-.7*(h1(id*3.+y)-.5)-.10*wave(60.+floor(k*30.),k))/(size*(.8+.4*k)); px/=size;
+  if(shine<=0.) return; p.x=p.x*dir-turn(1.)*laps*gap; float id=mod(floor(p.x/gap),5.), k=h1(id+y); vec2 e=vec2((fract(p.x/gap)-.5)*gap+4.*(k-.5),p.y-y-.7*(h1(id*3.+y)-.5)-.10*wave(60.+floor(k*30.),k))/(size*(.8+.4*k)); px/=size;
   float ahead=e.x-.50; if(abs(e.y)>1.6||e.x<-2.2||ahead>4.5) return;
   float beam=step(0.,ahead)*exp(-pow((e.y+.05*ahead)/(.05+.17*ahead),2.))*exp(-ahead*.75)*smoothstep(0.,.10,ahead+.06); c+=vec3(.30,.42,.32)*beam*shine*.62;
   float round=e.x>0.?e.x/.52:e.x/.62, hull=smoothstep(px,-px,abs(e.y)-.185*sqrt(max(0.,1.-round*round)))*step(abs(round),1.), dome=smoothstep(px,-px,length((e-vec2(.06,.17))*vec2(1.,1.25))-.12);
@@ -98,7 +98,7 @@ void main(){
     for(int i=0;i<5;i++){ // a slow school of fish
       float k=float(i), sp=(6.+floor(2.5*h1(k+3.)))*34./PERIOD; vec2 f=vec2(mod(uTime*sp+k*5.3+h1(k)*9.,34.)-17.,5.2+1.1*h1(k+7.)+lift*.6+.25*wave(57.,k*.16)); if(side) f.x-=1.; vec2 e=(q+d*4.-f); float s=.55+.5*h1(k+1.); e/=s;
       float fish=smoothstep(.06,-.02,length(e*vec2(1.,3.4))-.42), tail=smoothstep(.05,-.02,abs(e.y)-.55*(-e.x-.34))*step(-.68,e.x)*step(e.x,-.34);
-      c=mix(c,mist*.16,max(fish,tail)*.8); }
+      c=mix(c,mist*.16,max(fish,tail)*.8*go); }
   #endif
   { float s1=q.x+d.x*30.-(q.y+d.y*30.)*.34+3.*wave(7.,0.), s2=q.x+d.x*30.+(q.y+d.y*30.)*.5-7.+2.*wave(5.,.32); // two slow beams from the city
     c+=vec3(.16,.24,.20)*(exp(-s1*s1*1.6)+.7*exp(-s2*s2*2.2))*smoothstep(0.,.9,v); }
