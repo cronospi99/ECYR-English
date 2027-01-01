@@ -1,0 +1,4 @@
+     medium:silent: 6 accidents; 79 draws (beat 1), 261057 triangles at most; closest pictures drop/spill 3.4%, drop/bubbles 5.1%, spill/bubbles 6%; after going back 0.3%
+ok   medium:silent: 7/7
+     medium:high-water: 9 accidents; 77 draws (beat 1), 259661 triangles at most; closest pictures bubbles/hose 2.1%, drop/spill 3.6%, spill/late 3.7%; after going back 0.3%
+ok   medium:high-water: 7/7
