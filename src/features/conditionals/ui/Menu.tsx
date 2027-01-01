@@ -103,7 +103,7 @@ export default function Menu({ screen, cases, still, onPlay, onHard, onChoose, o
             <Fan />
             <div className="cnd-nameplate">
               <Sunburst />
-              <h1><span className="cnd-deco cnd-big">{GAME_TITLE}</span></h1>
+              <h1 aria-label={GAME_TITLE}>{GAME_TITLE.split(/ (.*)/).filter(Boolean).map((line) => <span key={line} className="cnd-deco cnd-big" aria-hidden>{line}</span>)}</h1>
             </div>
             <p className="cnd-subtitle">{GAME_SUBTITLE}</p>
             <div className="cnd-neon" />
@@ -122,11 +122,13 @@ export default function Menu({ screen, cases, still, onPlay, onHard, onChoose, o
         <div className="cnd-panel cnd-menu levels">
           <h2 className="cnd-heading" tabIndex={-1} ref={head}>{t('Choose a level', 'Elige un nivel')}</h2>
           <div className="cnd-banners">
+            <span className="cnd-rod" aria-hidden />
             {(Object.keys(DIFFICULTY) as DifficultyId[]).map((d) => (
               <button key={d} type="button" className={`cnd-banner${(cases ? d === 'hard' : d === picked) ? ' lit' : ''}`} data-level={d}
                 aria-expanded={d === 'hard' ? cases : undefined}
                 onFocus={() => setPicked(d)} onPointerEnter={(e) => { if (e.pointerType === 'mouse') { setPicked(d); feedback.emit('hover'); } }}
                 onClick={() => { feedback.emit('select'); if (d === 'hard') onHard(); else onChoose(d, 0); }}>
+                <span className="cnd-rings" aria-hidden><i /><i /></span>
                 <span className="cnd-cloth">
                   <Emblem level={d} />
                   <b>{tx(DIFFICULTY[d].name)}</b>

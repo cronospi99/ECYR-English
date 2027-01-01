@@ -14,7 +14,10 @@ export function Defs() {
           <stop offset="0" stopColor="#bff3ea" stopOpacity=".55" /><stop offset=".25" stopColor="#bff3ea" stopOpacity=".08" /><stop offset=".75" stopColor="#bff3ea" stopOpacity=".03" /><stop offset="1" stopColor="#bff3ea" stopOpacity=".35" />
         </linearGradient>
         <linearGradient id="g-liquid" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#1f7f70" /><stop offset=".4" stopColor="#a8ffe9" /><stop offset=".65" stopColor="#62cfbb" /><stop offset="1" stopColor="#2a8f7e" />
+          <stop offset="0" stopColor="#35b39c" /><stop offset=".4" stopColor="#e4fff8" /><stop offset=".62" stopColor="#8ff5dc" /><stop offset="1" stopColor="#3cc0a6" />
+        </linearGradient>
+        <linearGradient id="g-cap" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#3a2a16" /><stop offset=".3" stopColor="#fff0c0" /><stop offset=".45" stopColor="#d2a971" /><stop offset=".8" stopColor="#6d5126" /><stop offset=".92" stopColor="#4f8577" /><stop offset="1" stopColor="#241a0c" />
         </linearGradient>
         <radialGradient id="g-dial" cx=".5" cy=".4" r=".65"><stop offset="0" stopColor="#284746" /><stop offset="1" stopColor="#0f130e" /></radialGradient>
         <radialGradient id="g-enamel" cx=".4" cy=".3" r=".8"><stop offset="0" stopColor="#357077" /><stop offset="1" stopColor="#161913" /></radialGradient>
@@ -121,6 +124,32 @@ export function Gauge({ tides, best }: { tides: number; best: number }) {
   );
 }
 
+/** Gears and pipes that tie the tide gauge to the edge of the screen. */
+export function Plumbing() {
+  const gear = (cx: number, cy: number, r: number) => (
+    <g>
+      <circle cx={cx} cy={cy} r={r} fill="none" stroke="url(#g-brass)" strokeWidth="9" strokeDasharray={`${(r * Math.PI) / 9} ${(r * Math.PI) / 11}`} />
+      <circle cx={cx} cy={cy} r={r - 5} fill="url(#g-enamel)" stroke="url(#g-brass)" strokeWidth="4" />
+      <path d={`M${cx - r + 5} ${cy}h${2 * r - 10}M${cx} ${cy - r + 5}v${2 * r - 10}`} stroke="url(#g-brass)" strokeWidth="3.5" />
+      <circle cx={cx} cy={cy} r="5" fill="url(#g-cap)" stroke="#161008" />
+    </g>
+  );
+  return (
+    <svg className="cnd-plumbing" viewBox="0 0 200 180" aria-hidden focusable="false">
+      {/* from the left edge and from the ceiling */}
+      <g fill="none" strokeLinecap="butt">
+        <path d="M-90 92H52M56 -40V46" stroke="#161008" strokeWidth="22" />
+        <path d="M-90 92H52M56 -40V46" stroke="#8c6a36" strokeWidth="17" />
+        <path d="M-90 87H52M51 -40V46" stroke="#f2deaa" strokeWidth="3" />
+        <path d="M-90 98H52M62 -40V46" stroke="#3d6e62" strokeWidth="2.5" />
+      </g>
+      <g fill="url(#g-cap)" stroke="#161008" strokeWidth="1.5"><rect x="-4" y="77" width="12" height="30" rx="2" /><rect x="41" y="16" width="30" height="11" rx="2" /></g>
+      {gear(38, 136, 26)}
+      {gear(12, 108, 13)}
+    </svg>
+  );
+}
+
 /** One "What if…?" tube: full while the hint is there to use. */
 export function Tube({ full }: { full: boolean }) {
   return (
@@ -135,7 +164,13 @@ export function Tube({ full }: { full: boolean }) {
       <rect x="10" y="12" width="28" height="84" rx="12" fill="url(#g-glass)" stroke="#7fb9b0" strokeOpacity=".6" />
       <path d="M16 24V82" stroke="#fff" strokeOpacity=".35" strokeWidth="2.5" strokeLinecap="round" />
       <g fill="#dffcf5" opacity=".35"><circle cx="31" cy="24" r="1.4" /><circle cx="29" cy="29" r=".9" /><circle cx="19" cy="80" r="1.1" /></g>
-      <g fill="url(#g-brass)" stroke="#1c1105" strokeWidth="1.5"><path d="M7 8h34v12H7ZM15 1h18v7H15ZM7 88h34v12H7ZM15 100h18v7H15Z" /></g>
+      {/* caps: turned brass, lit from one side, with a rim above and below */}
+      <g fill="url(#g-cap)" stroke="#161008" strokeWidth="1.2">
+        <rect x="16" y="0" width="16" height="7" rx="3" /><rect x="6" y="6" width="36" height="15" rx="4" />
+        <rect x="6" y="87" width="36" height="15" rx="4" /><rect x="16" y="101" width="16" height="7" rx="3" />
+      </g>
+      <g stroke="#fff4cf" strokeOpacity=".7" strokeWidth="1.2"><path d="M9 9h30M9 90h30" /></g>
+      <g stroke="#160f06" strokeOpacity=".8" strokeWidth="1.6"><path d="M7 17h34M7 98h34" /></g>
     </svg>
   );
 }

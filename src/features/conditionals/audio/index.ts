@@ -16,7 +16,7 @@ export interface RiverScore extends Score {
   onLamps(listener: (delaysMs: number[]) => void): () => void;
 }
 
-/** `style`: 'swing' (the main one, default) or 'machine'; both play the same hook. */
+/** `style`: 'machine' (the user's choice, default) or 'swing'; both play the same hook. */
 export function createScore({ style }: { style?: StyleId } = {}): RiverScore {
   let audio: AudioContext | null = null;
   let engine: Engine | null = null;

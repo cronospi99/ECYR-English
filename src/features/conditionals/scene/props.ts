@@ -1,9 +1,9 @@
 /* Things that move: gate, crank, bridge boards, raft, ropes and net. */
 import * as THREE from 'three';
-import { Builder, bevelBox, grain, lathe, random, tube } from './builder';
+import { Builder, grain, lathe, prism, random, tube, type Raw } from './builder';
 import { BRASS, BRONZE, COPPER, DARK, OLD, PAINT, PALE, TIMBER, gauge, gear } from './kit';
 import { RIVER } from './layout';
-import { PLANKS, PLANK_SIZE, STRIDE } from '../physics/layout';
+import { BODY, BREAK, BRIDGE_Z, PLANKS, PLANK_SIZE, STRIDE } from '../physics/layout';
 import { KIND, surface, type Uniforms } from './materials';
 
 export type Mats = Record<'stone' | 'metal' | 'wood' | 'rope', THREE.MeshStandardMaterial> & { glow: THREE.ShaderMaterial };
@@ -62,35 +62,86 @@ export function buildCrank(mats: Mats, fine: boolean) {
   return g;
 }
 
-/** Every plank in one instanced mesh, posed from rows of numbers (x y z, quaternion, visible). */
+/** A weathered board along Z from z0 to z1, sawn or snapped at each end (`jag` = depth of the splinters). */
+function plank(z0: number, z1: number, jag0: number, jag1: number, seed: number): Raw {
+  const [w, h] = PLANK_SIZE, r = random(seed), end = (z: number, jag: number, dir: number, n: number) => Array.from({ length: n + 1 }, (_, i): [number, number] => [(-0.5 + i / n) * w + (i && i < n ? (r() - 0.5) * 0.05 : 0), z + dir * jag * (i % 2 ? r() * 0.45 : 0.55 + r() * 0.45)]);
+  const a = end(z0, jag0, 1, jag0 > 0.1 ? 8 : 4), c = end(z1, jag1, -1, jag1 > 0.1 ? 8 : 4).reverse();
+  const g = prism([...a, [w / 2 - 0.02, z0 + (z1 - z0) * 0.6], ...c, [-w / 2 + 0.025, z0 + (z1 - z0) * 0.35]].map(([x, z]) => [x, -z] as const), h);
+  for (const q of [g.p, g.n]) for (let k = 0; k < q.length; k += 3) { const y = q[k + 1]; q[k + 1] = q[k + 2] - (q === g.p ? h / 2 : 0); q[k + 2] = -y; } // lay it down
+  g.uv = grain(g, w, h, 1.9, seed);
+  return g;
+}
+/** How each plank ended up: 0 whole, 1 snapped in the middle, 2 only one half left. Fixed, so a plank is the same one wherever it goes. */
+const WEAR = [0, 0, 0, 1, 0, 0, 2, 0, 1, 0, 2, 0, 2, 0];
+/** Every plank, posed from rows of numbers (x y z, quaternion, visible): one instanced mesh per kind of wear. */
 export class Planks {
-  mesh: THREE.InstancedMesh;
-  private size: THREE.Vector3[] = [];
-  private q = new THREE.Quaternion(); private p = new THREE.Vector3(); private m = new THREE.Matrix4(); private none = new THREE.Vector3(0, 0, 0);
-  constructor(material: THREE.Material, public count: number, fine: boolean) {
-    this.mesh = new THREE.InstancedMesh(Planks.geometry(fine), material, count);
-    this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    this.mesh.castShadow = this.mesh.receiveShadow = true;
-    this.mesh.frustumCulled = false;
-    const r = random(21), c = new THREE.Color();
-    for (let i = 0; i < count; i++) { // each board keeps its own wear: tone, length, a couple of broken ends
-      const t = 0.8 + r() * 0.55;
-      this.mesh.setColorAt(i, c.setRGB(OLD[0] * t * 1.6, OLD[1] * t * 1.6, OLD[2] * t * 1.6));
-      this.size.push(new THREE.Vector3(0.86 + r() * 0.1, 1, i % PLANKS === 9 ? 0.78 : 0.93 + r() * 0.09));
+  mesh = new THREE.Group();
+  private at: { m: THREE.InstancedMesh; k: number }[] = [];
+  private size: THREE.Vector3[] = []; private lean: THREE.Quaternion[] = [];
+  private q = new THREE.Quaternion(); private p = new THREE.Vector3(); private m = new THREE.Matrix4(); private none = new THREE.Vector3(0, 0, 0); private flat = new THREE.Quaternion(); private t = new THREE.Quaternion();
+  constructor(material: THREE.Material, public count: number, worn = true) {
+    const kind = (i: number) => (worn ? WEAR[i % PLANKS] : 0), r = random(21), c = new THREE.Color(), e = new THREE.Euler();
+    const sets = [0, 1, 2].map((v) => {
+      const n = Array.from({ length: count }, (_, i) => i).filter((i) => kind(i) === v).length;
+      if (!n) return null;
+      const m = new THREE.InstancedMesh(Planks.geometry(v), material, n);
+      m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.name = `planks-${v}`;
+      this.mesh.add(m);
+      return m;
+    }), used = [0, 0, 0];
+    for (let i = 0; i < count; i++) { // each board keeps its own wear: tone, length, how crooked it hangs
+      const v = kind(i), m = sets[v]!, t = 1.05 + r() * 0.85, grey = 0.55 + r() * 0.45, hang = worn ? 1 : 0;
+      this.at.push({ m, k: used[v]++ });
+      m.setColorAt(this.at[i].k, c.setRGB((0.27 - 0.03 * grey) * t, (0.205 + 0.022 * grey) * t, (0.135 + 0.055 * grey) * t));
+      this.size.push(new THREE.Vector3(0.84 + r() * 0.12, 1, 0.92 + r() * 0.1));
+      this.lean.push(new THREE.Quaternion().setFromEuler(e.set((r() - 0.5) * 0.12 * hang, (r() - 0.5) * (v ? 0.4 : 0.24) * hang + (v === 2 && i % 4 === 2 ? Math.PI : 0), (r() - 0.5) * (v ? 0.5 : 0.3) * hang)));
     }
   }
-  static geometry(fine: boolean) {
-    const [w, h, d] = PLANK_SIZE, g = bevelBox(w, h, d, fine ? 0.018 : 0), b = new Builder();
-    g.uv = grain(g, w, h, d, 4);
-    b.add('wood', g);
+  static geometry(kind: number) {
+    const b = new Builder(false), L = PLANK_SIZE[2] / 2;
+    if (kind === 0) b.add('wood', plank(-L, L, 0.07, 0.09, 5));
+    if (kind === 1) { b.add('wood', plank(-L, 0.02, 0.05, 0.3, 11), { at: [0, -0.10, 0.02], rot: [0.2, 0.05, 0] }); b.add('wood', plank(0.16, L, 0.34, 0.08, 17), { at: [0.04, -0.13, 0], rot: [-0.27, -0.1, 0.06] }); }
+    if (kind === 2) { b.add('wood', plank(-L, 0.12, 0.06, 0.46, 29), { at: [0, -0.38, -0.12], rot: [0.44, 0, 0.06] }); b.add('wood', plank(-0.1, 0.42, 0.2, 0.3, 31), { matrix: new THREE.Matrix4().makeRotationY(0.12).scale(new THREE.Vector3(0.22, 0.7, 1)).setPosition(0.26, -0.3, 0.02) }); }
     return b.geometry('wood');
   }
-  setRows(a: Float32Array, first: number) {
+  /** Planks near the raft lie flat (they are its deck); anywhere else they are crooked. */
+  setRows(a: Float32Array, first: number, raft: THREE.Vector3) {
     for (let i = 0; i < this.count; i++) {
-      const o = (first + i) * STRIDE;
-      this.m.compose(this.p.set(a[o], a[o + 1], a[o + 2]), this.q.set(a[o + 3], a[o + 4], a[o + 5], a[o + 6]), a[o + 7] ? this.size[i] : this.none);
-      this.mesh.setMatrixAt(i, this.m);
+      const o = (first + i) * STRIDE, { m, k } = this.at[i], far = THREE.MathUtils.clamp(Math.hypot(a[o] - raft.x, a[o + 2] - raft.z) - 2.3, 0, 1);
+      this.q.set(a[o + 3], a[o + 4], a[o + 5], a[o + 6]);
+      const turned = Math.abs(this.lean[i].y) > 0.8; // boards that show the other half keep that turn
+      this.flat.set(0, turned ? 1 : 0, 0, turned ? 0 : 1);
+      this.q.multiply(this.t.slerpQuaternions(this.flat, this.lean[i], far));
+      this.m.compose(this.p.set(a[o], a[o + 1], a[o + 2]), this.q, a[o + 7] ? this.size[i] : this.none);
+      m.setMatrixAt(k, this.m);
     }
+    for (const c of this.mesh.children) (c as THREE.InstancedMesh).instanceMatrix.needsUpdate = true;
+  }
+}
+/** Tufts of torn strands along the bridge ropes, thicker where one of them breaks. */
+const TUFTS: readonly (readonly [row: number, size: number])[] = [
+  [BODY.rope + 3, 0.7], [BODY.rope + 6, 1], [BODY.rope + 9, 0.6], [BODY.rope + 11, 1.1], [BODY.rope + 14, 0.8],
+  [BODY.spare + 2, 0.7], [BODY.spare + BREAK - 1, 1.5], [BODY.spare + BREAK, 1.5], [BODY.spare + 7, 0.9], [BODY.spare + 10, 1.2], [BODY.spare + 13, 0.8],
+];
+export class Frays {
+  mesh: THREE.InstancedMesh;
+  private m = new THREE.Matrix4(); private p = new THREE.Vector3(); private q = new THREE.Quaternion(); private s = new THREE.Vector3(); private up = new THREE.Vector3(0, 1, 0);
+  constructor(material: THREE.Material) {
+    const b = new Builder(false), r = random(41);
+    for (let k = 0; k < 7; k++) {
+      const a = k * 0.9 + r(), l = 0.2 + r() * 0.42, o = 0.05 + r() * 0.13, x = Math.cos(a), z = Math.sin(a);
+      b.add('rope', tube([[x * 0.03, 0.03, z * 0.03], [x * o, -l * 0.35, z * o], [x * o * (0.6 + r()), -l, z * o * (0.6 + r())]], 0.009 + r() * 0.008, 4, 3), { color: [0.5, 0.4, 0.25] });
+    }
+    this.mesh = new THREE.InstancedMesh(b.geometry('rope'), material, TUFTS.length);
+    this.mesh.name = 'frays'; this.mesh.castShadow = true; this.mesh.frustumCulled = false;
+  }
+  setRows(a: Float32Array) {
+    TUFTS.forEach(([row, size], i) => {
+      const o = row * STRIDE, hang = a[o + 7] > 0 && Math.abs(a[o + 2] - BRIDGE_Z) < 1.3 && Math.abs(a[o]) < 6 ? size : 0; // only while it is the bridge's rope
+      this.m.compose(this.p.set(a[o], a[o + 1] - 0.02, a[o + 2]), this.q.setFromAxisAngle(this.up, i * 2.1), this.s.setScalar(hang));
+      this.mesh.setMatrixAt(i, this.m);
+    });
     this.mesh.instanceMatrix.needsUpdate = true;
   }
 }
@@ -100,7 +151,7 @@ export function buildRaft(mats: Mats, fine: boolean) {
   g.name = 'raft';
   const b = new Builder(fine), r = random(3);
   const tint = (k: number) => [OLD[0] * k, OLD[1] * k, OLD[2] * k] as const;
-  for (let i = 0; i < 9; i++) b.board('wood', -1.24 + i * 0.31, 0.235 + r() * 0.012, 0, 0.29, 0.1, 3.05, i + 2, { color: tint(1.2 + r() * 0.7), rot: [0, (r() - 0.5) * 0.012, 0] });
+  for (let i = 0; i < 9; i++) b.board('wood', -1.24 + i * 0.31, 0.235 + r() * 0.012, 0, 0.312, 0.1, 3.05, i + 2, { color: tint(0.85 + r() * 0.85) });
   b.board('wood', 0, 0.21, 0, 2.74, 0.1, 3.02, 21, { color: tint(0.62) }); // closes the joints: thinner than a pixel from afar, they flickered
   for (const z of [-1.1, 0, 1.1]) b.board('wood', 0, 0.12, z, 2.7, 0.14, 0.2, z + 30, { color: TIMBER });
   for (const s of [-1, 1]) {
@@ -200,7 +251,7 @@ export function buildNet(mats: Mats, u: Uniforms, fine: boolean, uHit = { value:
     side: THREE.DoubleSide, uniforms: { uTime: u.uTime, uFlow: u.uFlow, uMoonCol: u.uMoonCol, uHit },
     vertexShader: 'uniform float uTime,uFlow; uniform vec2 uHit; varying vec2 q; varying float d; void main(){ q=uv; vec3 p=position; float k=smoothstep(0.,.9,uv.y)*smoothstep(6.3,4.5,abs(p.x)); p.z+=k*(.05+.22*uFlow)*(1.+.4*sin(uTime*2.3+p.x*1.3))+smoothstep(6.3,4.5,abs(p.x))*uHit.y*exp(-pow((p.x-uHit.x)/1.8,2.)); d=uv.y; gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.); }',
     fragmentShader: `uniform vec3 uMoonCol; varying vec2 q; varying float d; void main(){ vec2 a=vec2(q.x+q.y,q.x-q.y)*4.6; vec2 f=abs(fract(a)-.5), w=fwidth(a); vec2 l=smoothstep(vec2(.5)-w-.075,vec2(.5)-.045,f);
-      float k=max(l.x,l.y), knot=l.x*l.y; if(k<.42) discard; gl_FragColor=vec4((vec3(.150,.115,.068)*(.8+.6*knot)+uMoonCol*.035)*mix(1.,.5,smoothstep(.1,1.,d)),1.); }`,
+      float k=max(l.x,l.y), knot=l.x*l.y; if(k<.42) discard; gl_FragColor=vec4((vec3(.105,.080,.045)*(.8+.6*knot)+uMoonCol*.018)*mix(1.,.5,smoothstep(.1,1.,d)),1.); }`,
   });
   const mesh = new THREE.Mesh(geo, m);
   mesh.name = 'net-mesh';

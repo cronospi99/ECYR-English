@@ -12,7 +12,7 @@ export const STYLES: Record<StyleId, Style> = {
   /** "Maquina en marcha": straight eighths, gears and a habanera bass. */
   machine: { bpm: 104, grid: [0, 0.25, 0.5, 0.75] },
 };
-export const DEFAULT_STYLE: StyleId = 'swing';
+export const DEFAULT_STYLE: StyleId = 'machine';
 /** Sixteenths per half bar: the unit at which the arrangement may change. */
 export const SLOT = 8;
 

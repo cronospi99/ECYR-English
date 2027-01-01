@@ -8,6 +8,7 @@
 <script type="module">
 import * as THREE from 'three';
 import { createRiverScene } from '/src/features/conditionals/scene/index.ts';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { PEOPLE_SPOTS } from '/src/features/conditionals/scene/layout.ts';
 const q = new URLSearchParams(location.search), ui = document.getElementById('ui'), num = (k, d) => q.has(k) ? +q.get(k) : d;
 if (q.has('bare')) document.body.classList.add('bare');
@@ -16,9 +17,20 @@ const size = () => world.resize({ width: innerWidth, height: innerHeight, ...(q.
 size(); addEventListener('resize', size);
 world.setFlow(num('flow', 1), true); world.setGate(num('gate', num('flow', 1) > .5 ? 0 : 1), true); world.setLevel(num('level', 0), true);
 if (q.has('crank')) world.setCrank(q.get('crank')); if (q.has('state')) world.setState(JSON.parse(q.get('state')));
-if (q.has('people')) { // plain stand-ins with the colours of the real ones, to judge how they read
+if (q.has('focus')) world.setFocus(q.get('focus'), true);
+if (q.has('people')) { // the real ones where they exist; plain stand-ins with their colours for the rest
+  const real = {}, bank = q.get('people') || 'near', base = '/public/models/conditionals/';
+  try {
+    const list = (await (await fetch(base + 'manifest.json')).json()).characters;
+    for (const [name, c] of Object.entries(list)) {
+      const k = name.slice(-1).toUpperCase(), load = (f) => new GLTFLoader().loadAsync(base + f);
+      const [body, clips] = await Promise.all([load((q.get('q') === 'low' ? c.lite : c.high).file), load(c.clips.file)]);
+      real[k] = { scene: body.scene, idle: clips.animations.find((a) => /idle/.test(a.name)) };
+    }
+  } catch (e) { console.info('no people yet', e); }
   const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .75, ...o }), look = { X: 0x2b2a30, Y: 0xd9a412, Z: 0x5b3420 };
-  for (const [k, list] of Object.entries(PEOPLE_SPOTS.near)) for (const [x, y, z, a] of list) {
+  for (const [k, list] of Object.entries(PEOPLE_SPOTS[bank])) for (const [x, y, z, a] of list) {
+    if (real[k]) { const { clone } = await import('three/addons/utils/SkeletonUtils.js'), o = clone(real[k].scene); o.traverse((m) => { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; if (/lod1/i.test(m.name) && q.get('q') !== 'low') m.visible = false; }); if (real[k].idle) { const mix = new THREE.AnimationMixer(o); mix.clipAction(real[k].idle).play(); mix.update(x * 3 + 20); } o.position.set(x, y, z); o.rotation.y = a; world.scene.add(o); continue; }
     const g = new THREE.Group(), m = (geo, mm, px, py, pz) => { const o = new THREE.Mesh(geo, mm); o.position.set(px, py, pz); o.castShadow = o.receiveShadow = true; g.add(o); };
     m(new THREE.CylinderGeometry(.17, .29, 1.15, 14), mat(look[k]), 0, .82, 0); m(new THREE.CylinderGeometry(.14, .12, .3, 10), mat(0x1c1c1c), 0, .14, 0);
     m(new THREE.SphereGeometry(.13, 14, 10), mat(0xb98a68), 0, 1.55, 0); m(new THREE.CylinderGeometry(.12, .22, .16, 14), mat(k === 'Y' ? 0xe0ac16 : 0x26282c), 0, 1.67, 0);

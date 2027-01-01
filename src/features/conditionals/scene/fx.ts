@@ -30,7 +30,7 @@ export function createFx(u: Uniforms, amount: number) {
     vertexShader: `attribute vec4 s; uniform float uTime,uPx; uniform vec3 uSpot[${spots.length}]; varying vec3 vC; ${LAMP_GLSL}
       void main(){ int k=int(s.w*${(spots.length + 1).toFixed(1)}); vec3 p=k<${spots.length}?uSpot[k]+(s.xyz-.5)*vec3(5.,4.5,5.):vec3((s.x-.5)*22.,1.5+s.y*6.,-15.+s.z*24.);
         p+=vec3(sin(uTime*.13+s.x*40.),sin(uTime*.09+s.y*50.)-.2,cos(uTime*.11+s.z*60.))*.6;
-        float tw=.5+.5*sin(uTime*(.5+s.z)+s.x*90.); vC=(min(lampLight(p),vec3(1.2))*.30+vec3(.02,.06,.06))*tw;
+        float tw=.5+.5*sin(uTime*(.5+s.z)+s.x*90.); vC=(min(lampLight(p),vec3(1.2))*.30+vec3(.045,.05,.035))*tw;
         vec4 m=viewMatrix*vec4(p,1.); gl_Position=projectionMatrix*m; gl_PointSize=clamp((.018+.022*s.y)*uPx/-m.z,1.,5.); }`,
     fragmentShader: `varying vec3 vC; void main(){ ${DOT} gl_FragColor=vec4(vC*(1.-d*d),1.); }`,
   })));
@@ -45,7 +45,7 @@ export function createFx(u: Uniforms, amount: number) {
     ...blend, uniforms: { uTime: u.uTime, uFoamTex: u.uFoamTex, uLampA: u.uLampA, uLampB: u.uLampB, uLampC: u.uLampC, uVent: { value: VENTS.map((v) => new THREE.Vector3(...v)) } },
     vertexShader: `attribute vec4 s; uniform float uTime; uniform vec3 uVent[${VENTS.length}]; varying vec2 q; varying float a; varying vec3 vC; varying float vS; ${LAMP_GLSL}
       void main(){ int k=gl_InstanceID%${VENTS.length}; float t=fract(s.x+uTime*(.13+.05*s.y)); vec3 p=uVent[k]+vec3((s.z-.5)*.5+sin(t*5.+s.w*6.)*.22*t,t*(k<2?3.0:2.3),(s.w-.5)*.4+t*.35);
-        float puff=.55+.45*sin(uTime*.31+float(k)*2.1); a=smoothstep(0.,.12,t)*pow(1.-t,1.5)*puff; vC=vec3(.10,.20,.20)+min(lampLight(p),vec3(.8))*.22; q=position.xy; vS=s.y*7.+t*.25;
+        float puff=.55+.45*sin(uTime*.31+float(k)*2.1); a=smoothstep(0.,.12,t)*pow(1.-t,1.5)*puff; vC=vec3(.14,.17,.14)+min(lampLight(p),vec3(.8))*.22; q=position.xy; vS=s.y*7.+t*.25;
         vec4 m=viewMatrix*vec4(p,1.); m.xy+=position.xy*(.22+t*.95); gl_Position=projectionMatrix*m; }`,
     fragmentShader: 'uniform sampler2D uFoamTex; varying vec2 q; varying float a,vS; varying vec3 vC; void main(){ float d=dot(q,q); if(d>1.) discard; float n=texture2D(uFoamTex,q*.16+vS).b; gl_FragColor=vec4(vC*(.6+.8*n),a*(1.-d)*(1.-d)*smoothstep(.15,.8,n)*.42); }',
   })));

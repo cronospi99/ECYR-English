@@ -28,14 +28,14 @@ void main(){
   vec3 r=normalize(vP-cameraPosition); bool side=abs(vN.x)>.5;
   float along=side?abs(r.x):abs(r.z); vec2 q=side?vec2(vP.z,vP.y):vec2(vP.x,vP.y), d=side?vec2(r.z,r.y)/along:vec2(r.x,r.y)/along;
   d.x=clamp(d.x,-3.5,3.5); d.y*=.16; float px=max(fwidth(q.x),fwidth(q.y))*1.2;
-  float lift=side?1.:0.; q.y+=lift*1.4; // the city's foot stays under the sill
+  float lift=side?1.:0., tall=side?1.:1.42; q.y+=lift*1.4; // the city's foot stays under the sill
   float v=clamp((q.y+d.y*8.)/12.,0.,1.);
   vec3 c=mix(vec3(.018,.080,.092),vec3(.115,.385,.395),smoothstep(-.1,1.,v)); vec3 mist=c;
   c+=vec3(.10,.28,.27)*smoothstep(.62,1.1,v)*(.6+.4*texture2D(uFoamTex,q*.07+uTime*.01).r);
-  vec2 p=q+d*46.; vec2 t=city(p*.62+vec2(0.,.4),4.2,31.,9.6,px); c=mix(c,mist*.74,t.x*.75); c+=vec3(.36,.28,.11)*t.y*.40;
-  p=q+d*26.; t=city(p*.78,4.8,7.,8.6,px); c=mix(c,mist*.46,t.x*.9); c+=vec3(.95,.72,.28)*t.y*.50;
+  vec2 p=q+d*46.; vec2 t=city(p*.62+vec2(0.,.4),4.2,31.,9.6*tall,px); c=mix(c,mist*.74,t.x*.75); c+=vec3(.50,.38,.14)*t.y*.5;
+  p=q+d*26.; t=city(p*.78,4.8,7.,8.6*tall,px); c=mix(c,mist*.46,t.x*.9); c+=vec3(1.10,.78,.28)*t.y*.72;
   #ifdef FINE
-    p=q+d*12.; t=city(p,6.6,63.,5.6,px); c=mix(c,mist*.22+vec3(.002,.012,.013),t.x*.95); c+=vec3(1.25,.80,.28)*t.y*.62;
+    p=q+d*12.; t=city(p,6.6,63.,5.6*tall,px); c=mix(c,mist*.22+vec3(.002,.012,.013),t.x*.95); c+=vec3(1.35,.84,.28)*t.y*.80;
     for(int i=0;i<5;i++){ // a slow school of fish
       float k=float(i), sp=.35+.12*h1(k+3.); vec2 f=vec2(mod(uTime*sp+k*5.3+h1(k)*9.,34.)-17.,5.2+1.1*h1(k+7.)+lift*.6+.25*sin(uTime*.6+k)); if(side) f.x-=1.; vec2 e=(q+d*4.-f); float s=.55+.5*h1(k+1.); e/=s;
       float fish=smoothstep(.06,-.02,length(e*vec2(1.,3.4))-.42), tail=smoothstep(.05,-.02,abs(e.y)-.55*(-e.x-.34))*step(-.68,e.x)*step(e.x,-.34);

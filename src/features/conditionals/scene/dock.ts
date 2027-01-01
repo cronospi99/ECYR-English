@@ -7,7 +7,7 @@ import { Builder, lathe, prism, random, raw, sheet, tube, type RGB } from './bui
 import { GLOW, KIND } from './materials';
 import { RIVER } from './layout';
 import { POSTS } from '../physics/layout';
-import { AMBER, BRASS, BRONZE, COPPER, DARK, FLOOR, GREEN, IRON, LAMP, OLD, PAINT, PALE, STONE, TIMBER, archFrame, chevron, fan, gauge, gear, lantern, pipe, rail, relief, rivets, rounded, sconce, vial, type P3 } from './kit';
+import { AMBER, BRASS, BRONZE, COPPER, DARK, FLOOR, GREEN, IRON, LAMP, OLD, PAINT, PALE, STONE, TIMBER, archFrame, banner, chevron, fan, gauge, gear, lantern, pipe, rail, relief, rivets, rounded, sconce, valve, vial, type P3 } from './kit';
 
 function tower(b: Builder, side: number, fine: boolean) {
   const x = side * 7.75, z = -15.7;
@@ -45,11 +45,24 @@ function tower(b: Builder, side: number, fine: boolean) {
   b.box('metal', px - side * 0.66, 2.0, -15.95, 0.09, 6, 0.5, { color: BRONZE, solid: false });
   for (const s of [-1, 1]) b.box('metal', px + s * 0.5, 2.2, -14.6, 0.06, 3.2, 0.08, { color: BRASS, solid: false });
   b.box('stone', side * 6.35, 0.1, -13.55, 1.1, 2.4, 0.9, { color: STONE, b: 0.12 }); // buttress in the water
-  vial(b, side * 9.95, 2.6, -13.6, 1.9, 0.2, side < 0 ? GREEN : AMBER);
-  vial(b, side * 10.55, 2.6, -13.6, 1.5, 0.2, side < 0 ? AMBER : GREEN);
-  b.box('metal', side * 10.25, 1.9, -13.75, 1.5, 1.4, 0.8, { color: COPPER, kind: 0.15, b: 0.08 });
-  fan(b, side * 10.25, 1.45, -13.34, 0, 0.5, 7);
-  pipe(b, [[side * 9.95, 4.55, -13.6], [side * 9.95, 5.3, -13.6], [side * 9.3, 5.3, -13.6], [side * 9.3, 5.3, -15.2]], 0.11);
+  // a small plant beside each tower: thick tubes of liquid over a riveted tank, fed by copper pipes with valves
+  const g0 = side < 0 ? GREEN : AMBER, g1 = side < 0 ? AMBER : GREEN;
+  vial(b, side * 9.75, 2.62, -13.7, 2.5, 0.31, g0);
+  vial(b, side * 10.6, 2.62, -13.7, 1.95, 0.31, g1);
+  vial(b, side * 11.35, 2.62, -13.7, 1.45, 0.24, g0);
+  b.box('metal', side * 10.5, 1.9, -13.8, 2.4, 1.4, 1.0, { color: COPPER, kind: 0.12, b: 0.1 });
+  b.box('metal', side * 10.5, 2.52, -13.8, 2.55, 0.12, 1.12, { color: BRASS, solid: false });
+  fan(b, side * 10.0, 1.42, -13.29, 0, 0.55, 7);
+  gauge(b, side * 10.95, 1.95, -13.3, 0.27, side * 0.8);
+  valve(b, side * 11.5, 1.95, -13.2, 0.24);
+  pipe(b, [[side * 9.75, 5.2, -13.7], [side * 9.75, 6.0, -13.7], [side * 9.2, 6.0, -14.4], [side * 9.2, 6.0, -15.2]], 0.16);
+  pipe(b, [[side * 10.6, 4.65, -13.7], [side * 10.6, 5.5, -13.7], [side * 12.2, 5.5, -13.7], [side * 12.2, 9.4, -13.7]], 0.19, 0.16);
+  pipe(b, [[side * 11.35, 4.15, -13.7], [side * 11.35, 4.7, -13.7], [side * 12.6, 4.7, -13.7]], 0.12, 0.2);
+  valve(b, side * 12.2, 6.5, -13.42, 0.32);
+  // copper mains up the shaft of the tower and over the pier, into the frame of the gate
+  pipe(b, [[side * 6.0, 1.3, -13.75], [side * 6.0, 3.3, -13.75], [side * 6.0, 5.0, -14.1], [side * 6.0, 7.4, -14.1]], 0.14, 0.14);
+  pipe(b, [[side * 9.62, 2.7, -14.6], [side * 9.62, 8.2, -14.6]], 0.13, 0.2, BRONZE);
+  valve(b, side * 6.0, 2.55, -13.5, 0.27);
   const lx = side * 7.05, lz = -13.9; // lantern on the shoulder of the tower
   b.box('metal', lx, 4.72, lz + 0.02, 0.5, 0.12, 0.5, { color: BRASS, solid: false });
   b.add('glow', lathe([[0.13, 0], [0.17, 0.1], [0.17, 0.6], [0.12, 0.72]], fine ? 12 : 8), { at: [lx, 4.98, lz], color: LAMP, kind: GLOW.warm });
@@ -211,6 +224,8 @@ export function buildDock(fine: boolean) {
   rail(b, -6.42, -13.2, -6.42, -9.35, 1.2);
   rail(b, -6.42, -6.5, -6.42, -2.75, 1.2);
   arrival(b);
+  banner(b, -11.75, 6.75, -10.7, 1.55, 3.1);
+  banner(b, 11.75, 6.75, -11.4, 1.55, 3.1);
   // bollards and mooring rings
   const bollard = lathe([[0.24, 0], [0.24, 0.07], [0.17, 0.12], [0.11, 0.2], [0.1, 0.46], [0.17, 0.52], [0.19, 0.58], [0.1, 0.64], [0.07, 0.7], [0.12, 0.76], [0.13, 0.84], [0.08, 0.93], [0, 0.96]], fine ? 14 : 9);
   for (const z of [-11.6, -10.1, -6.2, -4.9, -3.6, 3.2, 4.6, 6.0, 7.4]) b.add('metal', bollard, { at: [6.62, 1.2, z], color: BRASS });

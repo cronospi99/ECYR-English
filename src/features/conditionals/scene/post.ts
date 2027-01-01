@@ -74,7 +74,7 @@ export class Post {
         float z=eye(vUv), d=min(z/cosv,170.); vec3 P=uEye+ray*d;
         float fall=.16, y0=uEye.y, dy=ray.y*fall; float dens=.0135*exp(-(y0-1.)*fall)*(abs(dy)>1e-4?(1.-exp(-d*dy))/dy:d)+.0042*max(d-18.,0.);
         float back=smoothstep(-12.,-26.,P.z); dens+=back*.16;
-        vec3 mist=mix(vec3(.005,.015,.016),vec3(.045,.130,.135),smoothstep(10.,46.,d)*.65+.35*back);
+        vec3 mist=mix(vec3(.010,.011,.008),mix(vec3(.062,.074,.056),vec3(.045,.125,.128),back),smoothstep(10.,46.,d)*.65+.35*back);
         float k=1.-exp(-dens*haze); c=mix(c,mist,k);
         vec3 halo=vec3(0.);
         for(int i=0;i<LAMPS_N;i++){ vec3 q=vec3(uLampA[i].x,.5*(uLampA[i].y+uLampB[i]),uLampA[i].z)-uEye; float along=dot(q,ray), off=sqrt(max(dot(q,q)-along*along,.0))+.32;
@@ -84,8 +84,8 @@ export class Post {
         c*=exposure; vec2 v=(vUv-.5)*vec2(1.05,1.); float vg=1.-vignette*smoothstep(.16,.62,dot(v,v)*1.45);
         c*=vg; c+=vec3(.16,.012,.006)*alarm*smoothstep(.05,.5,dot(v,v))+vec3(.10,.055,.016)*warm*smoothstep(.55,.0,dot(v,v));
         c=tone(c); float l=dot(c,vec3(.3,.59,.11));
-        c=mix(c*vec3(.93,1.02,1.045),c*vec3(1.045,1.,.93),smoothstep(.04,.5,l)); // cool shade, warm light
-        c*=1.-.44*smoothstep(.42,1.,l); // lamps stay below paper white, so the labels win
+        c=mix(c*vec3(1.035,1.,.93),c*vec3(1.05,1.,.92),smoothstep(.04,.5,l)); // olive shade, warm light; the blue is only in the sea
+        c*=1.-.49*smoothstep(.40,1.,l); // lamps stay below paper white, so the labels win
         c=pow(c,vec3(1./2.12));
         float g=fract(sin(dot(gl_FragCoord.xy+fract(uTime*7.)*61.,vec2(12.9898,78.233)))*43758.5453)-.5;
         c+=g*grain*(1.-.6*l);

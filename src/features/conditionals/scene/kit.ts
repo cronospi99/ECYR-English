@@ -1,12 +1,12 @@
 /* The vocabulary of the gallery: colours and the art deco pieces everything is built from. Original design. */
 import * as THREE from 'three';
 import { type Builder, lathe, prism, raw, type RGB, type Raw } from './builder';
-import { GLOW } from './materials';
+import { GLOW, KIND } from './materials';
 
-export const STONE: RGB = [0.082, 0.1, 0.092], PALE: RGB = [0.18, 0.195, 0.17], DARK: RGB = [0.022, 0.055, 0.046], PAINT: RGB = [0.056, 0.145, 0.12], FLOOR: RGB = [1, 1, 1];
-export const BRASS: RGB = [0.78, 0.47, 0.15], BRONZE: RGB = [0.38, 0.23, 0.1], COPPER: RGB = [0.52, 0.24, 0.12], IRON: RGB = [0.075, 0.08, 0.078];
-export const TIMBER: RGB = [0.17, 0.115, 0.07], OLD: RGB = [0.25, 0.178, 0.115];
-export const LAMP: RGB = [6.5, 2.9, 0.75], GREEN: RGB = [0.16, 2.5, 1.35], AMBER: RGB = [3.4, 1.35, 0.32];
+export const STONE: RGB = [0.118, 0.106, 0.08], PALE: RGB = [0.225, 0.205, 0.158], DARK: RGB = [0.026, 0.046, 0.034], PAINT: RGB = [0.088, 0.118, 0.074], FLOOR: RGB = [1, 1, 1];
+export const BRASS: RGB = [0.78, 0.47, 0.15], BRONZE: RGB = [0.4, 0.245, 0.105], COPPER: RGB = [0.52, 0.24, 0.12], IRON: RGB = [0.075, 0.08, 0.078];
+export const TIMBER: RGB = [0.13, 0.086, 0.052], OLD: RGB = [0.19, 0.132, 0.084];
+export const LAMP: RGB = [6.5, 2.9, 0.75], GREEN: RGB = [0.1, 1.9, 0.92], AMBER: RGB = [3.0, 1.05, 0.2];
 export type P3 = readonly [number, number, number];
 
 export const chevron = (w: number, h: number, t: number): Raw => prism([[-w / 2, h], [0, h - w * 0.42], [w / 2, h], [w / 2, h - t], [0, h - w * 0.42 - t], [-w / 2, h - t]], 0.09);
@@ -91,6 +91,33 @@ export function vial(b: Builder, x: number, y: number, z: number, h: number, r: 
   b.add('glow', lathe([[r, 0], [r, h]], n), { at: [x, y, z], color, kind: GLOW.vial });
   for (const q of [-0.09, h - 0.05]) b.add('metal', lathe([[0, 0], [r * 1.35, 0], [r * 1.35, 0.13], [r * 1.05, 0.17], [0, 0.17]], n), { at: [x, y + q, z], color: BRASS });
   for (let k = 0; k < 3; k++) { const a = k * 2.094 + 0.5; b.box('metal', x + Math.cos(a) * r * 1.14, y + h / 2, z + Math.sin(a) * r * 1.14, 0.03, h, 0.03, { color: BRONZE, b: 0, solid: false }); }
+}
+/** Heavy green banner with our own emblem: one path that forks in two, inside a ring. Faces +Z; hangs from (x, y). */
+export function banner(b: Builder, x: number, y: number, z: number, w = 1.5, h = 3.3) {
+  const nx = b.bevel ? 10 : 6, ny = b.bevel ? 8 : 4, g: Raw = { p: [], n: [], i: [], uv: [] }, k = w / 1.5;
+  const fold = (u: number, v: number) => Math.sin(u * 9.4 + v * 1.3) * 0.05 * (0.3 + v) + Math.sin(u * 21) * 0.012, foot = (u: number) => h - Math.abs(u - 0.5) * 0.9 * w;
+  for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
+    const u = i / nx, v = j / ny, e = 0.01, sx = (fold(u + e, v) - fold(u - e, v)) / (2 * e * w), l = Math.hypot(sx, 1);
+    g.p.push((u - 0.5) * w, -foot(u) * v, fold(u, v)); g.n.push(-sx / l, 0, 1 / l); g.uv!.push(u, foot(u) * v);
+  }
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const o = j * (nx + 1) + i, q = o + nx + 1; g.i.push(o, q, o + 1, o + 1, q, q + 1); }
+  b.add('stone', g, { at: [x, y, z], color: [0.05, 0.165, 0.085], kind: KIND.cloth });
+  b.box('metal', x, y + 0.04, z, w + 0.36, 0.09, 0.09, { color: BRASS, solid: false });
+  for (const s of [-1, 1]) b.add('metal', lathe([[0, -0.1], [0.08, -0.03], [0.08, 0.03], [0, 0.1]], 8), { at: [x + s * (w / 2 + 0.2), y + 0.04, z], rot: [0, 0, Math.PI / 2], color: BRASS });
+  const n = b.bevel ? 20 : 12, R = 0.42 * k, cy = y - h * 0.4, f = z + 0.09, ring: [number, number][] = [];
+  for (const r of [R, R * 0.86]) for (let i = 0; i <= n; i++) { const a = ((r === R ? i : n - i) / n) * Math.PI * 1.999; ring.push([Math.sin(a) * r, Math.cos(a) * r]); }
+  const put = (q: Raw, dx: number, dy: number, rz = 0) => b.add('metal', q, { at: [x + dx, cy + dy, f], rot: [0, 0, rz], color: BRASS, kind: -0.3 });
+  put(prism(ring, 0.03), 0, 0);
+  const bar = (l: number) => prism([[-0.035 * k, 0], [0.035 * k, 0], [0.035 * k, l], [-0.035 * k, l]], 0.03), dot = prism(Array.from({ length: 8 }, (_, i) => [Math.cos(i * 0.785) * 0.085 * k, Math.sin(i * 0.785) * 0.085 * k] as const), 0.035);
+  put(bar(R * 0.72), 0, -R * 0.72); for (const s of [-1, 1]) { put(bar(R * 0.6), 0, 0, s * 0.72); put(dot, -s * R * 0.42, R * 0.48); }
+  for (let i = -2; i <= 2; i++) put(prism([[-0.02 * k, R * 1.12], [0.02 * k, R * 1.12], [0.045 * k, R * 1.5], [-0.045 * k, R * 1.5]], 0.03), 0, 0, i * 0.3); // small sunrise
+}
+/** Hand wheel of a valve, axis towards +Z before `ry`. */
+export function valve(b: Builder, x: number, y: number, z: number, r: number, ry = 0, color: RGB = [0.42, 0.1, 0.05]) {
+  const T = new THREE.Matrix4(), M = new THREE.Matrix4(), base = new THREE.Matrix4().makeRotationY(ry).setPosition(x, y, z), n = b.bevel ? 16 : 9, rim: [number, number][] = [[r * 0.84, -0.03], [r, -0.03], [r, 0.03], [r * 0.84, 0.03], [r * 0.84, -0.03]];
+  b.add('metal', lathe(rim, n), { matrix: M.copy(base).multiply(T.makeRotationX(Math.PI / 2)), color, kind: 0.05 });
+  b.add('metal', lathe([[0.05, -0.22], [0.05, 0.02], [r * 0.24, 0.02], [r * 0.2, 0.07], [0, 0.08]], 8), { matrix: M.copy(base).multiply(T.makeRotationX(Math.PI / 2)), color: BRASS });
+  for (let k = 0; k < 4; k++) b.add('metal', prism([[-0.022, 0], [0.022, 0], [0.018, r * 0.9], [-0.018, r * 0.9]], 0.03), { matrix: M.copy(base).multiply(T.makeRotationZ((k * Math.PI) / 2 + 0.4)), color, kind: 0.05 });
 }
 /** Hanging lamp of stepped glass drums. */
 export function lantern(b: Builder, x: number, y: number, z: number, k = 1) {

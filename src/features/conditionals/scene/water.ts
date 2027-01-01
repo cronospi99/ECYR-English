@@ -2,7 +2,7 @@
    colour and (medium and high) refraction of what was drawn before it. */
 import * as THREE from 'three';
 import { WAVE_GLSL } from './waves';
-import { LAMP_GLSL, LAMPS, SMALL_LAMPS, type Uniforms } from './materials';
+import { LAMP_GLSL, SMALL_LAMPS, type Uniforms } from './materials';
 import { RIVER } from './layout';
 import { LEAKS } from './dock';
 
@@ -95,36 +95,38 @@ void main(){
   // ---- light coming back from below
   vec3 lamps=lampLight(vP);
   float crest=clamp(S.x*2.2+.35+a.x*.8,0.,1.);
-  vec3 deep=vec3(.0040,.0230,.0250), murk=vec3(.012,.074,.072);
+  vec3 deep=vec3(.0034,.0135,.0150), murk=vec3(.011,.046,.046);
   vec3 body=mix(deep,murk,crest*.62)*(.55+uMoonCol*.75)+murk*lamps*.55;
-  body+=vec3(.010,.050,.046)*pow(max(dot(normalize(uMoon+N*.6),-V)*.5+.5,0.),3.)*crest;
+  body+=vec3(.008,.032,.030)*pow(max(dot(normalize(uMoon+N*.6),-V)*.5+.5,0.),3.)*crest;
   float near=0.;
   #if defined(REFRACT) && !defined(CHUTE) && !defined(LAKE)
     vec2 uv=gl_FragCoord.xy/uScreen; float d0=texture2D(uGrab,uv).a-vDepth;
     vec2 off=N.xz*vec2(.045,.06)*clamp(d0,0.,1.2)*14./vDepth; vec4 g=texture2D(uGrab,uv+off);
     float th=g.a-vDepth; if(th<0.){ g=texture2D(uGrab,uv); th=max(d0,0.); }
     vec3 gone=exp(-th*vec3(1.75,.78,.72)); body=body*(1.-gone*.75)+g.rgb*gone;
-    near=smoothstep(.42,.0,max(d0,0.))*step(d0,6.);
+    near=smoothstep(.42,.0,max(d0,0.))*step(d0,6.)*smoothstep(.10,.45,shore);
   #else
     body*=mix(.62,1.,smoothstep(0.,1.5,shore));
   #endif
 
   // ---- mirror
-  vec3 refl=mirror(vP,R);
+  // the long streaks of a wet mirror: slopes across the view count less than slopes along it
+  vec3 Rl=reflect(-V,normalize(vec3(N.x*.34,N.y,N.z*1.15))); Rl.y=abs(Rl.y);
+  vec3 refl=mirror(vP,normalize(mix(R,Rl,.6)));
   float wall=step(6.,abs(vP.x+R.x*3.))*step(R.y*3.,.8); refl=mix(refl,vec3(.012,.020,.019),wall*.8);
-  refl+=lampMirror(vP,R,.075+.05*uFlow,${LAMPS.length})*1.5;
-  vec3 H=normalize(uMoon+V); refl+=uMoonCol*pow(max(dot(N,H),0.),480.)*(4.+3.*uFlow);
+  refl+=lampMirror(vP,Rl,.070+.035*uFlow,${SMALL_LAMPS})*2.1;
+  vec3 H=normalize(uMoon+V); refl+=uMoonCol*pow(max(dot(N,H),0.),480.)*(1.4+1.*uFlow)*smoothstep(8.,-6.,vP.z);
   body*=.80+.75*clamp(.5+N.x*1.6-N.z*2.6,0.,1.); // slopes that look at the great window are lighter
   vec3 col=mix(body,refl,F);
   // thin film of sparkle that keeps the surface readable from above
-  col+=min(lampMirror(vP,R,.030+.022*uFlow,${SMALL_LAMPS}),vec3(3.4))*.17;
+  col+=min(lampMirror(vP,Rl,.030+.018*uFlow,${SMALL_LAMPS}),vec3(3.4))*.20;
 
   // ---- foam
   float foam=0.;
   #ifndef LAKE
     float fl=uFlow, down=vP.z;
     float big=texture2D(uFoamTex,(q-vec2(0.,run*.8))*vec2(.09,.05)).b, amt=0.;
-    amt+=smoothstep(.9,.0,shore+.5*(big-.5))*(.20+.42*fl);
+    float torn=smoothstep(.50,.78,texture2D(uFoamTex,vec2(q.x*.02+.3*sign(q.x),(q.y-run*.35)*.071)).b+.25*(big-.5)); amt+=smoothstep(.55,.05,shore+.4*(big-.5))*torn*(.10+.42*fl); // only here and there along the walls
     float br=down-(${RIVER.bridgeZ.toFixed(1)}); amt+=uFoamAt.x*fl*(smoothstep(-1.3,.2,br)*exp(-max(br,0.)*.42))*(.38+.75*big);
     float ga=down-(${RIVER.gateZ.toFixed(1)}); amt+=uFoamAt.z*fl*exp(-max(ga,0.)*.30)*(.75+.55*big)+.12*exp(-max(ga,0.)*.9);
     float ne=down-(${RIVER.netZ.toFixed(1)})+.35*cos(vP.x*.52); amt+=uFoamAt.y*(.10+.95*fl)*(smoothstep(-2.1,-.1,ne)*exp(-max(ne,0.)*.55))*(.45+.8*big);
@@ -145,11 +147,11 @@ void main(){
       #endif
       vec3 f1=texture2D(uFoamTex,fq*vec2(.42,.27)).rgb, f2=texture2D(uFoamTex,(fq+vec2(.0,run*.22))*vec2(.95,.62)+.4).rgb;
       float w=f1.r*.62+f2.r*.42+f1.g*.12; float th=1.02-amt*.86;
-      foam=smoothstep(th,th+.30,w)*(.55+.45*f2.g)*smoothstep(.02,.2,amt);
+      foam=smoothstep(th,th+.42,w)*(.55+.45*f2.g)*smoothstep(.02,.2,amt);
       foam=max(foam,smoothstep(.75,1.15,amt)*(.35+.5*f2.g));
     }
-    vec3 lit=vec3(.070,.112,.112)+uMoonCol*(.12+.34*max(dot(N,uMoon),0.))+lamps*.62;
-    col=mix(col,lit*.92,clamp(foam,0.,1.)*.88);
+    vec3 lit=vec3(.082,.102,.092)+uMoonCol*(.12+.34*max(dot(N,uMoon),0.))+lamps*.62;
+    col=mix(col,lit*.92,clamp(foam,0.,1.)*mix(.55,.84,smoothstep(.1,.9,shore)));
   #endif
   gl_FragColor=vec4(min(col,vec3(1.05)),1.); // under the bloom threshold: only lamps bloom
 }`;

@@ -20,3 +20,4 @@ dev*.log
 
 # Fuentes de Microsoft Rocketbox (scripts/rocketbox/convert.mjs)
 .cache/
+__pycache__/

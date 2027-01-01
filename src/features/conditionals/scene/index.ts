@@ -2,14 +2,14 @@
    physics. No React here. Units, axes and positions: ./layout.ts. */
 import * as THREE from 'three';
 import { LEAKS, buildDock, glassGeometry } from './dock';
-import { assemble, buildCrank, buildGate, buildNet, buildRaft, buildRing, createMats, Planks, Rope } from './props';
+import { assemble, buildCrank, buildGate, buildNet, buildRaft, buildRing, createMats, Frays, Planks, Rope } from './props';
 import { LAMPS, MOON, createEnvironment, createUniforms, glowMaterial, loadTextures } from './materials';
 import { MAX_FLOATERS, chuteGrid, createWaterUniforms, riverGrid, waterMaterial } from './water';
 import { seaMaterial } from './sea';
 import { Post } from './post';
 import { createFx, type Fx } from './fx';
 import { createMarks } from './marks';
-import { frameCamera, shapeOf, type Frame } from './camera';
+import { Shot, applyShot, focusPoints, shapeOf, solveShot, type Frame } from './camera';
 import { CRANK } from './layout';
 import { WAVE_PERIOD, waveHeight } from './waves';
 import { BODIES, BODY, BREAK, BRIDGE_Z, NODES, PLANKS, STRIDE, raftPose, raftSpot, restPose, type Phys } from '../physics/layout';
@@ -81,15 +81,15 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
   const glass = new THREE.Mesh(glassGeometry(), seaMaterial(u, T.fine));
   const uHit = { value: new THREE.Vector2() };
   const gate = buildGate(mats, T.fine), crank = buildCrank(mats, T.fine), raft = buildRaft(mats, T.fine), net = buildNet(mats, u, T.fine, uHit), ring = buildRing(mats, T.fine);
-  const planks = new Planks(mats.wood, PLANKS * 2, T.fine);
-  const rope = new Rope(mats.rope, 0.05, 80, 7), spare = new Rope(mats.rope, 0.05, 80, 6), line = new Rope(mats.rope, 0.036, 14, 5);
-  scene.add(still, glass, gate, crank, planks.mesh, raft, net, ring, rope.mesh, spare.mesh, line.mesh);
+  const planks = new Planks(mats.wood, PLANKS * 2);
+  const rope = new Rope(mats.rope, 0.05, 80, 7), spare = new Rope(mats.rope, 0.05, 80, 6), line = new Rope(mats.rope, 0.036, 14, 5), frays = new Frays(mats.rope);
+  scene.add(still, glass, gate, crank, planks.mesh, raft, net, ring, rope.mesh, spare.mesh, line.mesh, frays.mesh);
 
   const river = new THREE.Mesh(riverGrid(...T.grid)), lake = new THREE.Mesh(new THREE.PlaneGeometry(26, 6.4, 8, 4).rotateX(-Math.PI / 2).translate(0, 2.2, -19.8)), chute = new THREE.Mesh(chuteGrid());
   for (const m of [river, lake, chute]) { m.layers.set(1); m.frustumCulled = false; scene.add(m); }
 
   // ---------------------------------------------------------------- lights
-  const sea = new THREE.DirectionalLight(new THREE.Color(0.36, 0.92, 0.95), 1.15);
+  const sea = new THREE.DirectionalLight(new THREE.Color(0.84, 0.88, 0.7), 1.0);
   sea.position.copy(MOON).multiplyScalar(34).add(new THREE.Vector3(0, 0, -2));
   sea.target.position.set(0, 0, -2);
   sea.castShadow = true;
@@ -98,9 +98,9 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
   const fill = new THREE.DirectionalLight(new THREE.Color(1, 0.9, 0.74), 0.3);
   fill.position.set(-3, 12, 22);
   const lamp = (x: number, y: number, z: number, c: [number, number, number], power: number, far: number) => { const l = new THREE.PointLight(new THREE.Color(...c), power, far, 2); l.position.set(x, y, z); return l; };
-  const WARM: [number, number, number] = [1, 0.56, 0.22], SEA: [number, number, number] = [0.25, 0.92, 0.95];
+  const WARM: [number, number, number] = [1, 0.56, 0.22], SEA: [number, number, number] = [0.34, 0.8, 0.82];
   // in order of importance: 'low' keeps the first three
-  const lamps = [lamp(-11.1, 4.4, -2.1, WARM, 62, 17), lamp(10.9, 3.2, -5.5, [1, 0.66, 0.32], 52, 16), lamp(0, 6.4, -10.6, [1, 0.62, 0.28], 40, 14), lamp(-10.7, 4.8, 4.6, SEA, 20, 15), lamp(10.7, 4.8, 1.0, SEA, 20, 15)];
+  const lamps = [lamp(-11.1, 4.4, -2.1, WARM, 62, 17), lamp(10.9, 3.2, -5.5, [1, 0.66, 0.32], 52, 16), lamp(0, 6.4, -10.6, [1, 0.62, 0.28], 40, 14), lamp(-10.7, 4.8, 4.6, SEA, 12, 15), lamp(10.7, 4.8, 1.0, SEA, 12, 15)];
   const flash = lamp(0, 2, 0, [1, 0.45, 0.12], 0, 12); // flames, sparks and the ending
   scene.add(sea, sea.target, fill, ...lamps, flash);
   scene.traverse((o) => { if ((o as THREE.Light).isLight) o.layers.enableAll(); });
@@ -110,6 +110,7 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
   scene.environment = env.texture;
 
   // ---------------------------------------------------------------- state
+  const V = new THREE.Vector3();
   let post: Post, fx: Fx;
   let frame: Frame = { width: canvas.clientWidth || 960, height: canvas.clientHeight || 540 };
   let time = 40, flow = 1, flowTo = 1, gateAt = 0, gateTo = 0, level = 0, levelTo = 0, last = 0;
@@ -150,7 +151,6 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
       marks.clearAll();
       swapGeometry(still, assemble(buildDock(T.fine), mats)); swapGeometry(gate, buildGate(mats, T.fine)); swapGeometry(crank, buildCrank(mats, T.fine));
       swapGeometry(raft, buildRaft(mats, T.fine)); swapGeometry(net, buildNet(mats, u, T.fine)); swapGeometry(ring, buildRing(mats, T.fine));
-      planks.mesh.geometry.dispose(); planks.mesh.geometry = Planks.geometry(T.fine);
       (glass.material as THREE.Material).dispose(); glass.material = seaMaterial(u, T.fine);
       river.geometry.dispose(); river.geometry = riverGrid(...T.grid);
       built = T.fine;
@@ -172,6 +172,30 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
     sea.shadow.map?.dispose(); sea.shadow.map = null;
     resize(frame);
   }
+  // ---------------------------------------------------------------- lens
+  const shot = new Shot(), from = new Shot(), to = new Shot(), seen = new THREE.Vector3(1e9, 0, 0);
+  let focus = 'all', travel = 1;
+  /** Solves where the lens should be now and moves it there; `cut` = without travelling. */
+  function aim(cut = false, dt = 0) {
+    const moving = focus === 'all' ? null : pointOf(focus, V);
+    if (cut || (moving && Math.hypot(moving.x - seen.x, moving.z - seen.z) > 0.02)) { // follow what drifts, not what bobs
+      if (moving) seen.copy(moving).setY(seen.y > -50 && seen.y < 50 && !cut ? seen.y : moving.y);
+      solveShot(frame, focusPoints(focus, () => (moving ? V.copy(seen) : null)), to);
+    }
+    travel = cut ? 1 : Math.min(1, travel + dt / 0.55);
+    if (travel >= 1) shot.copy(to); else shot.mix(from, to, travel * travel * (3 - 2 * travel));
+    applyShot(camera, shot, frame);
+    fx.uPx.value = (1.3 * canvas.height) / (frame.height * shot.perPx);
+  }
+  function setFocus(name: string, now = false) {
+    const next = name === 'all' || focusPoints(name, (n) => pointOf(n, V)) ? name : 'all';
+    if (next === focus) return;
+    focus = next; from.copy(shot); seen.set(1e9, 1e9, 0);
+    const p = pointOf(focus, V); if (p) seen.copy(p);
+    solveShot(frame, focusPoints(focus, () => (p ? V.copy(seen) : null)), to);
+    travel = 0; dirty = true;
+    if (now || calm || paused) aim(true);
+  }
   function resize(f: Frame) {
     frame = f;
     const area = f.width * f.height, dpr = Math.min(window.devicePixelRatio || 1, T.dpr, Math.sqrt(T.pixels / area)) * (auto ? governor.scale : 1);
@@ -179,11 +203,10 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
     renderer.setSize(Math.max(2, Math.round(f.width * dpr)), Math.max(2, Math.round(f.height * dpr)), false);
     post.setSize(canvas.width, canvas.height);
     w.uScreen.value.set(canvas.width, canvas.height);
-    fx.uPx.value = canvas.height * 1.7;
-    frameCamera(camera, f);
+    aim(true);
     const shape = shapeOf(f.width, f.height); // small screens see more dark wall: open the light a little
     post.look.vignette = shape === 'wide' ? 0.5 : 0.2;
-    post.look.exposure = shape === 'short' ? 0.98 : shape === 'tall' ? 0.78 : 0.76;
+    post.look.exposure = shape === 'short' ? 0.98 : shape === 'tall' ? 0.86 : 0.86;
     dirty = true;
   }
 
@@ -213,9 +236,9 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
     let step: (() => void) | undefined;
     const pose = (change: Partial<Phys>) => { ghost.set(rows); restPose(ghost, { ...phys, ...change }, time, heightAt); };
     if (name === 'raft' || name === 'planks' || name === 'bridge') {
-      const p = new Planks(marks.holo, PLANKS, T.fine), change: Partial<Phys> = name === 'bridge' ? { bridge: 'hanging', rope: 'bridge', planks: 'bridge' } : { planks: 'raft' };
-      root.add(p.mesh); p.mesh.userData.own = true;
-      step = () => { pose(change); p.setRows(ghost, BODY.plank); };
+      const p = new Planks(marks.holo, PLANKS, name !== 'bridge'), change: Partial<Phys> = name === 'bridge' ? { bridge: 'hanging', rope: 'bridge', planks: 'bridge' } : { planks: 'raft' };
+      root.add(p.mesh); p.mesh.children.forEach((m) => { m.userData.own = true; });
+      step = () => { pose(change); p.setRows(ghost, BODY.plank, raft.position); };
       if (name === 'bridge') root.position.y = 0.02;
     } else if (name === 'rope') {
       const r = new Rope(marks.holo, 0.075, 80, 6); r.mesh.userData.own = true; root.add(r.mesh);
@@ -249,6 +272,7 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
   const ease = (a: number, b: number, rate: number, dt: number) => b + (a - b) * Math.exp(-rate * dt);
   const place = (o: THREE.Object3D, i: number) => { const k = i * STRIDE; o.position.set(rows[k], rows[k + 1], rows[k + 2]); o.quaternion.set(rows[k + 3], rows[k + 4], rows[k + 5], rows[k + 6]); };
   /** Puts the picture where the rows say. */
+  let moved = 0;
   function pose() {
     if (foreign > 0) foreign--;
     else { // nobody moves things: rest poses on our own waves
@@ -256,7 +280,8 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
     }
     place(raft, BODY.raft); place(ring, BODY.ring);
     ring.visible = rows[BODY.ring * STRIDE + 7] > 0;
-    planks.setRows(rows, BODY.plank);
+    planks.setRows(rows, BODY.plank, raft.position);
+    frays.setRows(rows);
     let x = 0, y = 0, z = 0, n = 0;
     boards.forEach((b, k) => { place(b, BODY.plank + k); b.visible = rows[(BODY.plank + k) * STRIDE + 7] > 0; if (b.visible && k >= 3 && k < 7) { x += b.position.x; y += b.position.y; z += b.position.z; n++; } });
     if (n) pile.position.set(x / n, y / n + 0.1, z / n);
@@ -276,8 +301,10 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
       line.setRows(seg, 0, 4);
     }
     for (const h of holograms.values()) h.step?.();
+    aim(false, moved);
   }
   function step(dt: number, waterTime?: number) {
+    moved = paused ? 1 : dt;
     time = waterTime ?? (time + dt) % WAVE_PERIOD;
     flow = ease(flow, flowTo, 1.1, dt); level = ease(level, levelTo, 0.9, dt);
     const g0 = gateAt; gateAt += THREE.MathUtils.clamp(gateTo - gateAt, -dt * 0.55, dt * 0.55);
@@ -358,7 +385,6 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
     textures = t; ready = true; dirty = true; onReady?.();
   });
 
-  const V = new THREE.Vector3();
   return {
     scene, camera, renderer, objects,
     /** Lights the characters may borrow: `flash` follows flames. */
@@ -387,6 +413,9 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
     /** Something pushes the net: where (x) and how deep (m). */
     setNetHit(x: number, depth: number) { uHit.value.set(x, depth); },
     resize,
+    /** Where to look: 'all', 'near', 'raft', 'far' or the name of an object. Travels in about half a second; at once with less motion. */
+    setFocus,
+    get focus() { return focus; },
     /** Where the label of an object goes, in CSS pixels of the canvas. */
     project(name: string | THREE.Vector3) {
       const p = typeof name === 'string' ? pointOf(name, V) : V.copy(name);

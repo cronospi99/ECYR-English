@@ -1,6 +1,7 @@
 /* What the scene needs to draw, and nothing else. The 3D view and the 2D
    sketch receive only this, so the final art can replace them without touching
    the rules. */
+import type { Impact } from './audio';
 import type { Cue } from './feedback';
 import type { ActionId, Counts, Kind, State, Stumble, Vars } from './rules';
 import type { WhatIfId } from './sentences';
@@ -70,6 +71,8 @@ export interface SceneController {
   setHolo(holo: WhatIfId | null): void;
   setReducedMotion(reduced: boolean): void;
   setQuality(quality: Quality): void;
+  /** Brings the camera closer ('near', 'raft', 'far', 'all' or a thing). Only the final scene. */
+  setFocus?(name: string): void;
   /** Where the brass label of a thing goes, or null if the thing is not there. */
   project(name: Target): ScenePoint | null;
   /** Anything else the interface felt (see feedback.ts). */
@@ -82,7 +85,7 @@ export interface SceneController {
   dispose(): void;
 }
 /** May throw (no WebGL); the interface then draws the flat sketch. */
-export type SceneFactory = (canvas: HTMLCanvasElement, onLost: () => void) => SceneController | Promise<SceneController>;
+export type SceneFactory = (canvas: HTMLCanvasElement, onLost: () => void, onImpact?: (hit: Impact) => void) => SceneController | Promise<SceneController>;
 
 export const toScene = (s: State, people: Counts, seats: number, load: Counts): SceneState => ({
   vars: s.vars, people, far: s.far, raftSide: s.raftSide, tides: s.tides, seats, load,

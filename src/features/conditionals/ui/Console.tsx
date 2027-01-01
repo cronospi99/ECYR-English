@@ -5,7 +5,7 @@ import { feedback } from '../feedback';
 import { total, type ActionId } from '../rules';
 import { experiments, GLOSSARY, whatIf, type Line } from '../sentences';
 import * as S from '../session';
-import { Dials, Hub, Nixie } from './Art';
+import { Dials, Fan, Hub, Nixie } from './Art';
 import { Btn } from './bits';
 import Crossing from './Crossing';
 import { En, Gloss, Heading, Plate, Why } from './text';
@@ -86,9 +86,6 @@ export default function Console({ s, set, point, pointed, coach, still, blocked 
     setWords((old) => (old.join() === found.join() ? old : found));
   });
 
-  const helpButton = (
-    <Btn className="cnd-help" aria-pressed={help} onClick={() => setHelp((h) => !h)}>{help ? 'Ocultar ayuda' : 'Ayuda en español'}</Btn>
-  );
   const aim = (o: Aim) => ({ onMouseEnter: () => point(o), onMouseLeave: () => point(null), onFocus: () => point(o), onBlur: () => point(null) });
 
   const tip = !coach || (p.k === 'predict' && p.failed) ? null
@@ -130,7 +127,6 @@ export default function Console({ s, set, point, pointed, coach, still, blocked 
     body = (
       <div className="cnd-body">
         <Heading>{s.offered.length ? t('What will you try?', '¿Qué vas a intentar?') : t('Ready to cross', 'Listos para cruzar')}</Heading>
-        <div className="cnd-actions">{helpButton}</div>
         {p.note && <p className="cnd-note">{tx(p.note)}</p>}
         {help && p.last && <p className="cnd-sub" lang="es">{p.last.es}</p>}
         <div className="cnd-rack">
@@ -155,7 +151,6 @@ export default function Console({ s, set, point, pointed, coach, still, blocked 
         <Heading><span className="cnd-sr">{p.cond.en}, … </span>{t('What will happen?', '¿Qué pasará?')}</Heading>
         <div className="cnd-actions">
           {!p.failed && <Btn data-testid="cancel" onClick={() => set(S.cancelCondition(s))}>{t('Back', 'Volver')}</Btn>}
-          {helpButton}
         </div>
         {help && <p className="cnd-sub">{p.cond.es}, …</p>}
         <div className="cnd-rack">
@@ -174,7 +169,6 @@ export default function Console({ s, set, point, pointed, coach, still, blocked 
         <div className="cnd-actions">
           {S.canExplain(s) && <Btn data-testid="explain" onClick={() => set(S.explain(s))}>{t('Explain why and go back', 'Explicar la causa y volver')}</Btn>}
           <Btn lit className="cnd-go" data-testid="continue" onClick={() => set(S.proceed(s))}>{t('Continue', 'Continuar')}</Btn>
-          {p.sentence && helpButton}
         </div>
         {p.crossed && <p className="cnd-crossed" lang="en"><s>{p.crossed}</s></p>}
         {p.sentence && !sockets && <p className="cnd-sentence"><En text={p.sentence.en} onWord={setWord} /></p>}
@@ -188,7 +182,6 @@ export default function Console({ s, set, point, pointed, coach, still, blocked 
         <Heading>{t('Why did it happen?', '¿Por qué pasó?')}</Heading>
         <div className="cnd-actions">
           <Btn data-testid="skip" onClick={() => set(S.skipCause(s))}>{t('Leave it and go on', 'Dejarlo así y seguir')}</Btn>
-          {helpButton}
         </div>
         <Why why={p.why} title={t('Not quite.', 'No del todo.')} />
         <div className="cnd-rack">
@@ -209,7 +202,6 @@ export default function Console({ s, set, point, pointed, coach, still, blocked 
           <>
             <div className="cnd-actions">
               {p.solved && <Btn lit className="cnd-go" data-testid="continue" onClick={() => set(S.nextExperiment(s))}>{t('Write it down and go on', 'Anotar y seguir')}</Btn>}
-              {helpButton}
             </div>
             {e.note && <p className="cnd-note">{tx(e.note)}</p>}
             <p className="cnd-sentence"><En text={e.frame.en.replace('___', p.solved ? yes : '___')} onWord={setWord} /></p>
@@ -225,7 +217,7 @@ export default function Console({ s, set, point, pointed, coach, still, blocked 
       </div>
     );
   } else if (p.k === 'cross') {
-    body = <Crossing s={s} set={set} help={help} helpButton={helpButton} onWord={setWord} />;
+    body = <Crossing s={s} set={set} help={help} onWord={setWord} />;
   } else if (p.k === 'whatif') {
     const slow = s.state.vars.current === 'slow';
     const picked = p.pick ? whatIf(p.pick, slow) : null;
@@ -234,7 +226,6 @@ export default function Console({ s, set, point, pointed, coach, still, blocked 
         <Heading>{picked && <span className="cnd-sr">{picked.cond.en}, … </span>}What if…?</Heading>
         <div className="cnd-actions">
           <Btn data-testid="close-whatif" onClick={() => set(S.closeWhatIf(s))}>{t('Back to reality', 'Volver a la realidad')}</Btn>
-          {helpButton}
         </div>
         {help && picked && <p className="cnd-sub">{picked.cond.es}, …{p.shown && ` ${picked.yes.es}.`}</p>}
         {!picked && (
@@ -272,14 +263,29 @@ export default function Console({ s, set, point, pointed, coach, still, blocked 
         if (card) from.current = card.getBoundingClientRect();
       }}
     >
-      <div className="cnd-crown" aria-hidden={false}>
-        <Nixie value={s.state.tides} label={t('Tides used', 'Mareas gastadas')} />
-        <Dials a={s.history.length / 14} b={total(s.state.far) / total(rules.def.people)} c={s.sentences ? s.firstTry / s.sentences : 0} />
+      <div className="cnd-top">
+        <div className="cnd-utils">
+          <button type="button" className="cnd-util cnd-help" aria-pressed={help} onClick={() => { feedback.emit('select'); setHelp((h) => !h); }}>{help ? 'Ocultar ayuda' : 'Ayuda en español'}</button>
+          {words.length > 0 && (
+            <button type="button" className="cnd-util cnd-words-toggle" aria-expanded={showWords || !!word} onClick={() => { setShowWords(!(showWords || word)); setWord(null); }}>{t('Words', 'Palabras')} ({words.length})</button>
+          )}
+        </div>
+        <div className="cnd-finial" aria-hidden><Fan /></div>
+        {tip && <p className="cnd-tip">{tip}</p>}
+        <div className="cnd-meters">
+          <Dials a={s.history.length / 14} b={total(s.state.far) / total(rules.def.people)} c={s.sentences ? s.firstTry / s.sentences : 0} />
+          <Nixie value={s.state.tides} label={t('Tides used', 'Mareas gastadas')} />
+        </div>
       </div>
       <span className="cnd-side l" aria-hidden><i /></span>
       <span className="cnd-side r" aria-hidden><i /></span>
       <div className="cnd-scroll" ref={scroller}>
-        {tip && <p className="cnd-tip">{tip}</p>}
+        {words.length > 0 && (showWords || word) && (
+          <div className="cnd-words">
+            {words.map((w) => <button key={w} type="button" lang="en" aria-pressed={word === w} onClick={() => setWord(word === w ? null : w)}>{w}</button>)}
+            {word && <Gloss word={word} help={help} />}
+          </div>
+        )}
         {sockets && (
           <div className="cnd-sockets">
             <div className="cnd-socket"><span className="cnd-label">{t('Condition', 'Condición')}</span><div className="cnd-bed">{sockets.cond}</div></div>
@@ -288,13 +294,6 @@ export default function Console({ s, set, point, pointed, coach, still, blocked 
           </div>
         )}
         {body}
-        {words.length > 0 && (
-          <div className="cnd-words">
-            <button type="button" className="cnd-words-toggle" aria-expanded={showWords || !!word} onClick={() => { setShowWords(!(showWords || word)); setWord(null); }}>{t('Words', 'Palabras')} ({words.length})</button>
-            {(showWords || word) && words.map((w) => <button key={w} type="button" lang="en" aria-pressed={word === w} onClick={() => setWord(word === w ? null : w)}>{w}</button>)}
-            {word && <Gloss word={word} help={help} />}
-          </div>
-        )}
       </div>
     </section>
   );

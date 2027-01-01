@@ -3,7 +3,7 @@
 import { t, tx } from '@/lib/gameLang';
 import { feedback } from '../feedback';
 import * as S from '../session';
-import { BookIcon, Gauge, PauseIcon, TideBar, Tube } from './Art';
+import { BookIcon, Gauge, PauseIcon, Plumbing, TideBar, Tube } from './Art';
 import { Btn } from './bits';
 import { DIFFICULTY, GAME_SUBTITLE } from './Menu';
 
@@ -14,6 +14,7 @@ export default function Hud({ s, set, onNotebook, onPause }: { s: S.Session; set
   return (
     <header className="cnd-hud">
       <div className="cnd-gauge" role="group" aria-label={t('Tides used', 'Mareas gastadas')}>
+        <Plumbing />
         <Gauge tides={tides} best={rules.optimum} />
         <p className="cnd-gauge-disc" aria-live="polite">
           <strong data-testid="tides">{tides}</strong> <span>{tides === 1 ? t('tide', 'marea') : t('tides', 'mareas')}</span>

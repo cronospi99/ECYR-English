@@ -4,9 +4,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { feedback } from '../feedback';
 import View2D from '../View2D';
+import { REAL_SCENE } from './flags';
+import type { Impact } from '../audio';
 import type { Quality, SceneController, SceneFactory, Target, ViewProps } from '../view';
 
-const loadScene = (): Promise<SceneFactory> => import('../view3d').then((m) => m.createScene);
+const loadScene = (): Promise<SceneFactory> => (REAL_SCENE ? import('./sceneAdapter') : import('../view3d')).then((m) => m.createScene);
 
 const LABELS: Target[] = ['gate', 'crank', 'planks', 'rope', 'raft', 'net'];
 
@@ -21,7 +23,7 @@ function hasWebGL() {
   }
 }
 
-export default function Stage(props: ViewProps & { quality: Quality; paused: boolean }) {
+export default function Stage(props: ViewProps & { quality: Quality; paused: boolean; focus: string; onImpact: (hit: Impact) => void }) {
   const [webgl, setWebgl] = useState(hasWebGL);
   const host = useRef<HTMLDivElement>(null);
   const tags = useRef<HTMLDivElement>(null);
@@ -33,6 +35,7 @@ export default function Stage(props: ViewProps & { quality: Quality; paused: boo
     const p = latest.current;
     if (!c) return;
     c.setReducedMotion(p.reducedMotion);
+    c.setFocus?.(p.focus);
     c.applyState(p.scene);
     c.setFlow(p.scene.vars.current === 'strong' ? 1 : 0);
     c.setGate(p.scene.vars.current === 'slow' ? 0 : 1);
@@ -58,7 +61,7 @@ export default function Stage(props: ViewProps & { quality: Quality; paused: boo
       if (hit) latest.current.onPick(hit);
     };
     const stop = feedback.on((cue) => scene.current?.react(cue));
-    void loadScene().then((make) => make(canvas, fail)).then((c) => {
+    void loadScene().then((make) => make(canvas, fail, (hit) => latest.current.onImpact(hit))).then((c) => {
       if (gone) return c.dispose();
       scene.current = c;
       c.setQuality(latest.current.quality);

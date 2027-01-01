@@ -2,7 +2,7 @@
 /**
  * Paso 1 de los personajes de «Conditionals»: cuerpo Microsoft Rocketbox (MIT, ver public/models/conditionals/LICENSE.md)
  * → datos planos para esculpir encima con Python (wardrobe.py).
- *   node scripts/conditionals-people/prep.mjs <carpeta de trabajo> [Professions/Gardener_Male_01]
+ *   node scripts/conditionals-people/prep.mjs <carpeta de trabajo> [cuerpo]   (la carpeta lleva el id: watchman-y, lantern-x o fuel-z)
  * Escribe body.json + body.bin (malla, 3 gestos, esqueleto completo con dedos), texturas PNG y los clips de Rocketbox
  * que sirven de base (m_*.json/bin). Usa las fuentes ya descargadas por scripts/rocketbox (.cache/rocketbox/src).
  */
@@ -22,7 +22,8 @@ const { reduceMorphs } = await import('../rocketbox/lib/mesh.mjs');
 
 const OUT = resolve(process.argv[2] ?? join(ROOT, '.cache/conditionals-people'));
 const SRC = join(process.env.ROCKETBOX_SRC ?? join(ROOT, '.cache/rocketbox/src'), 'Assets');
-const avatar = process.argv[3] ?? 'Professions/Gardener_Male_01';
+const AVATARS = { 'watchman-y': 'Professions/Gardener_Male_01', 'lantern-x': 'Adults/Female_Adult_11', 'fuel-z': 'Adults/Male_Adult_06' };
+const avatar = process.argv[3] ?? AVATARS[basename(OUT)], sex = /Female/.test(avatar) ? 'f' : 'm';
 mkdirSync(OUT, { recursive: true });
 const io = new NodeIO();
 const toGlb = (fbx, out) => { execFileSync(join(RB, 'node_modules/fbx2gltf/bin/Linux/FBX2glTF'), ['-b', '--anim-framerate', 'bake30', '-i', fbx, '-o', out], { stdio: 'ignore' }); return io.read(`${out}.glb`); };
@@ -48,7 +49,7 @@ class Bin { constructor() { this.parts = []; this.n = 0; }
   for (const f of readdirSync(join(dir, 'Textures'))) { const t = readTGA(join(dir, 'Textures', f)); await sharp(t.data, { raw: { width: t.width, height: t.height, channels: 4 } }).png().toFile(join(OUT, f.replace(/^[a-z]+\d+_/, '').replace('.tga', '.png'))); }
   console.log(j.prims.map((p) => `${p.part}: ${p.idx.n / 3} tri`).join(' · '), '·', j.joints.length, 'huesos');
 }
-for (const [short, file] of [['idle', 'static/m_idle_neutral_01'], ['walk', 'xy/m_walk_neutral_01'], ['stroll', 'xy/m_walk_stroll_01'], ['cheer', 'static/m_cheer_01']]) {
+for (const [short, file] of [['idle', `static/${sex}_idle_neutral_01`], ['walk', `xy/${sex}_walk_neutral_01`]]) {
   const doc = await toGlb(join(SRC, 'Animations', `all_animations_max_motextr_${file}.max.fbx`), join(OUT, `a_${short}`)), bin = new Bin();
   const nodes = doc.getRoot().listNodes(), an = doc.getRoot().listAnimations()[0];
   const ch = an.listChannels().map((c) => ({ node: c.getTargetNode().getName(), path: c.getTargetPath(), t: bin.add(c.getSampler().getInput().getArray()), v: bin.add(c.getSampler().getOutput().getArray()) }));

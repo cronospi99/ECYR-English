@@ -1,5 +1,4 @@
 /* Who gets on the raft: seats on the deck, one medallion per group. */
-import type { ReactNode } from 'react';
 import { t, tx } from '@/lib/gameLang';
 import { feedback } from '../feedback';
 import { KINDS, total, type Kind } from '../rules';
@@ -13,11 +12,10 @@ interface Props {
   s: S.Session;
   set: (s: S.Session) => void;
   help: boolean;
-  helpButton: ReactNode;
   onWord: (w: string) => void;
 }
 
-export default function Crossing({ s, set, help, helpButton, onWord }: Props) {
+export default function Crossing({ s, set, help, onWord }: Props) {
   const rules = S.rules(s);
   const p = s.phase as Extract<S.Phase, { k: 'cross' }>;
   const bank = rules.here(s.state);
@@ -31,7 +29,6 @@ export default function Crossing({ s, set, help, helpButton, onWord }: Props) {
     return (
       <div className="cnd-body">
         <Heading>{t('New situation: complete the sentence', 'Situación nueva: completa la oración')}</Heading>
-        <div className="cnd-actions">{helpButton}</div>
         <p className="cnd-sentence"><En text={q.frame.en} onWord={onWord} /></p>
         {help && <p className="cnd-sub">{q.frame.es}</p>}
         <Why why={q.why} />
@@ -69,7 +66,7 @@ export default function Crossing({ s, set, help, helpButton, onWord }: Props) {
         {Array.from({ length: seats }, (_, n) => {
           const r = riders[n];
           return r ? (
-            <button key={n} type="button" className="cnd-seat full" data-seat={r.k} aria-label={t(`Seat ${n + 1}: take off ${name(r.k)}`, `Puesto ${n + 1}: bajar ${name(r.k)}`)}
+            <button key={n} type="button" className="cnd-seat full" data-seat={r.k} aria-label={t(`Remove ${r.k} from seat ${n + 1}`, `Quitar a ${r.k} del puesto ${n + 1}`)}
               onClick={() => set(S.toggleRider(s, r.k, r.i))}>
               <Medallion kind={r.k} />
               <span>{t('Seat', 'Puesto')} {n + 1}</span>
@@ -110,7 +107,6 @@ export default function Crossing({ s, set, help, helpButton, onWord }: Props) {
           <Btn className="cnd-recall" data-testid="recall" onClick={() => set(S.recall(s))}>{t('Call everyone back (you get the crossing tides back)', 'Traer a todos de vuelta (recuperas las mareas del cruce)')}</Btn>
         )}
         {rules.inPreparation(s.state) && <Btn data-testid="prepare" onClick={() => set(S.backToPlan(s))}>{t('Prepare more', 'Seguir preparando')}</Btn>}
-        {(p.message || hint) && helpButton}
       </div>
     </div>
   );

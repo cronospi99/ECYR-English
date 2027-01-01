@@ -8,7 +8,7 @@ import '@fontsource/alegreya-sans/latin-500.css';
 import '@fontsource/alegreya-sans/latin-700.css';
 import { t, tx, useGameLang } from '@/lib/gameLang';
 import { feedback } from './feedback';
-import { KINDS, zero, type Kind } from './rules';
+import { KINDS, total, zero, type Kind } from './rules';
 import { PEOPLE } from './sentences';
 import * as S from './session';
 import { Defs, Medallion } from './ui/Art';
@@ -16,6 +16,7 @@ import { art } from './ui/assets';
 import Console, { type Aim } from './ui/Console';
 import { cuesFor, riders, scoreState } from './ui/cues';
 import { flowReducer, initialFlow, isPaused, top, type Target } from './ui/flow';
+import { REAL_SCENE } from './ui/flags';
 import Hud from './ui/Hud';
 import Menu from './ui/Menu';
 import { ConfirmPanel, Notebook, Pause, SettingsPanel } from './ui/Overlays';
@@ -76,11 +77,11 @@ export default function Game({ onExit }: { onExit?: () => void }) {
 
   useEffect(() => {
     if (!sailing) return;
-    const land = setTimeout(() => { impact({ tipo: 'dock', fuerza: 0.5 }); setSailing(null); }, still ? 0 : 1200);
+    const land = setTimeout(() => { if (!REAL_SCENE) impact({ tipo: 'dock', fuerza: 0.5 }); setSailing(null); }, still ? 0 : 1200);
     return () => clearTimeout(land);
   }, [sailing, still, impact]);
   const splash = session?.event?.type === 'splash' ? session.event.id : null;
-  useEffect(() => { if (splash !== null) impact({ tipo: 'splash', fuerza: 0.8 }); }, [splash, impact]);
+  useEffect(() => { if (splash !== null && !REAL_SCENE) impact({ tipo: 'splash', fuerza: 0.8 }); }, [splash, impact]);
 
   const ended = session?.phase.k === 'end';
   useEffect(() => {
@@ -132,6 +133,8 @@ export default function Game({ onExit }: { onExit?: () => void }) {
     const rules = S.rules(s);
     const lights = pointed ? LIGHTS[pointed] : s.phase.k === 'predict' ? LIGHTS[s.phase.action] : [];
     const load = s.phase.k === 'cross' ? s.phase.load : zero();
+    const won = total(s.state.far) === total(rules.def.people);
+    const focus = won ? 'far' : s.phase.k === 'cross' ? 'raft' : (lights[0] ?? 'near');
     const onPick = (pick: Pick) => {
       if (pick.type === 'person') {
         const { kind, index } = pick;
@@ -149,7 +152,7 @@ export default function Game({ onExit }: { onExit?: () => void }) {
     game = (
       <main className="cnd-screen cnd-play" inert={depth > 0}>
         <div className="cnd-world">
-          <Stage scene={toScene(s.state, rules.def.people, rules.seats(s.state), load)} event={s.event} holo={s.holo} reducedMotion={still} lights={lights} onPick={onPick} quality={quality} paused={paused} />
+          <Stage scene={toScene(s.state, rules.def.people, rules.seats(s.state), load)} event={s.event} holo={s.holo} reducedMotion={still} lights={lights} onPick={onPick} quality={quality} paused={paused} focus={focus} onImpact={impact} />
           <div className="cnd-legend">
             {KINDS.filter((k) => rules.def.people[k] > 0).map((k) => <span key={k}><Medallion kind={k} />{tx(PEOPLE[k].chip)}</span>)}
           </div>
