@@ -23,8 +23,8 @@ export const LIFT_ACTIONS: Record<LiftAction, ActionText> = {
         yes: L('the cabin and the tank will be able to move', 'la cabina y el tanque podrán moverse'),
         no: L('the cabin will go up to the deck straight away', 'la cabina subirá a la cubierta de inmediato'),
         bad: [
-          B('the cabin will still needs a heavier tank', 'la cabina todavía necesitará un tanque más pesado', 'the cabin will still need a heavier tank', WILL('will still need')),
-          B('the cable no will hold the cabin in place', 'el cable no mantendrá la cabina trabada', 'the cable won’t hold the cabin in place', NEG('the cable won’t hold')),
+          B('the cable will runs freely again', 'el cable volverá a correr sin trabas', 'the cable will run freely again', WILL('the cable will run')),
+          B('the cabin no will be stuck any more', 'la cabina ya no estará trabada', 'the cabin won’t be stuck any more', NEG('the cabin won’t be')),
         ],
       },
     },
@@ -37,10 +37,10 @@ export const LIFT_ACTIONS: Record<LiftAction, ActionText> = {
     out: {
       main: {
         yes: L('the pump and the lights will get power', 'la bomba y las luces recibirán corriente'),
-        no: L('the pump, the lights and the brake will get power', 'la bomba, las luces y el freno recibirán corriente'),
+        no: L('the lights will come on and the cabin will go up by itself', 'las luces se encenderán y la cabina subirá sola'),
         bad: [
           B('we will can use the pump', 'podremos usar la bomba', 'we will be able to use the pump', CAN('we will be able to use')),
-          B('the brake no will have any power', 'el freno no tendrá corriente', 'the brake won’t have any power', NEG('the brake won’t have')),
+          B('the lobby no will be dark any more', 'el vestíbulo ya no estará oscuro', 'the lobby won’t be dark any more', NEG('the lobby won’t be')),
         ],
       },
     },
@@ -63,13 +63,12 @@ export const LIFT_ACTIONS: Record<LiftAction, ActionText> = {
   },
   'feed-pump-brake': {
     cond: L('If we send the power to the pump and the brake', 'Si mandamos la corriente a la bomba y al freno'),
-    medium: L('As long as we send power to the pump and brake', 'Siempre que mandemos corriente a la bomba y al freno'),
     hard: L('Should we send the power to the pump and brake', 'En caso de que mandemos la corriente a la bomba y al freno'),
     name: ['Powered pump and brake', 'Corriente a bomba y freno'],
     out: {
       main: {
         yes: L('they will work, but the lights will go out', 'funcionarán, pero las luces se apagarán'),
-        no: L('they will work, and the lights will stay on', 'funcionarán y las luces seguirán encendidas'),
+        no: L('the brake will work, but the pump will stop', 'el freno funcionará, pero la bomba se detendrá'),
         bad: [
           B('going down will takes an extra tide', 'bajar costará una marea más', 'going down will take an extra tide', WILL('will take')),
           B('the brake going to have power', 'el freno va a tener corriente', 'the brake is going to have power', GOING('the brake is going to have')),
@@ -79,7 +78,6 @@ export const LIFT_ACTIONS: Record<LiftAction, ActionText> = {
   },
   'feed-brake-light': {
     cond: L('If we send the power to the brake and the lights', 'Si mandamos la corriente al freno y a las luces'),
-    medium: L('As long as we send power to the brake and lights', 'Siempre que mandemos corriente al freno y a las luces'),
     hard: L('Should we send the power to the brake and lights', 'En caso de que mandemos la corriente al freno y las luces'),
     name: ['Powered brake and lights', 'Corriente a freno y luces'],
     out: {
@@ -88,22 +86,21 @@ export const LIFT_ACTIONS: Record<LiftAction, ActionText> = {
         no: L('they will work, and the pump will keep going', 'funcionarán y la bomba seguirá andando'),
         bad: [
           B('going up will be cost an extra tide', 'subir costará una marea más', 'going up will cost an extra tide', NO_BE('going up will cost')),
-          B('we will can’t drain the lobby', 'no podremos vaciar el vestíbulo', 'we won’t be able to drain the lobby', CAN('we won’t be able to drain')),
+          B('we will can’t use the pump', 'no podremos usar la bomba', 'we won’t be able to use the pump', CAN('we won’t be able to use')),
         ],
       },
     },
   },
   'feed-all': {
     cond: L('If we try to power all three circuits', 'Si intentamos dar corriente a los tres circuitos'),
-    medium: L('Supposing we try to power all three circuits', 'Suponiendo que intentemos alimentar los tres circuitos'),
     hard: L('Should we try to power all three circuits', 'En caso de que intentemos alimentar los tres circuitos'),
     name: ['Tried all three circuits', 'Probaron los tres circuitos'],
     out: {
       main: {
-        yes: L('a fuse will blow and all the power will go off', 'saltará un fusible y se cortará toda la corriente'),
+        yes: L('a fuse will blow and nothing will have power', 'saltará un fusible y nada tendrá corriente'),
         no: L('all three circuits will work at the same time', 'los tres circuitos funcionarán a la vez'),
         bad: [
-          B('we will must start the generator again', 'habrá que volver a encender el generador', 'we will have to start the generator again', MUST('we will have to start')),
+          B('we will must try something else', 'tendremos que probar otra cosa', 'we will have to try something else', MUST('we will have to try')),
           B('the pump no will work at all', 'la bomba no funcionará para nada', 'the pump won’t work at all', NEG('the pump won’t work')),
         ],
       },
@@ -120,7 +117,7 @@ export const LIFT_ACTIONS: Record<LiftAction, ActionText> = {
         no: L('it will take the water out of the tank', 'sacará el agua del tanque'),
         bad: [
           B('the water no will be so high', 'el agua no estará tan alta', 'the water won’t be so high', NEG('the water won’t be')),
-          B('will be safer to open the doors', 'será más seguro abrir las puertas', 'it will be safer to open the doors', SUBJ('it will be safer')),
+          B('will be easier to walk across the lobby', 'será más fácil caminar por el vestíbulo', 'it will be easier to walk across the lobby', SUBJ('it will be easier')),
         ],
       },
     },
@@ -143,7 +140,6 @@ export const LIFT_ACTIONS: Record<LiftAction, ActionText> = {
   },
   'open-bottom': {
     cond: L('If we open the bottom doors', 'Si abrimos las puertas de abajo'),
-    medium: L('As long as we open the bottom doors', 'Siempre que abramos las puertas de abajo'),
     hard: L('Should we open the bottom doors', 'En caso de que abramos las puertas de abajo'),
     name: ['Opened the bottom doors', 'Abrieron las puertas de abajo'],
     out: {
@@ -160,7 +156,7 @@ export const LIFT_ACTIONS: Record<LiftAction, ActionText> = {
         no: L('the water from the lobby will stay out of the cabin', 'el agua del vestíbulo no entrará en la cabina'),
         bad: [
           B('we will must empty the cabin with buckets', 'tendremos que vaciar la cabina con baldes', 'we will have to empty the cabin with buckets', MUST('we will have to empty')),
-          B('the floor of the cabin going to get wet', 'el piso de la cabina se va a mojar', 'the floor of the cabin is going to get wet', GOING('the floor of the cabin is going to get')),
+          B('the water going to cover the cabin floor', 'el agua va a cubrir el piso de la cabina', 'the water is going to cover the cabin floor', GOING('the water is going to cover')),
         ],
       },
       both: {
@@ -177,14 +173,14 @@ export const LIFT_ACTIONS: Record<LiftAction, ActionText> = {
     cond: L('If we fill the tank halfway', 'Si llenamos el tanque hasta la mitad'),
     medium: L('Provided that we fill the tank halfway', 'Siempre que llenemos el tanque hasta la mitad'),
     hard: L('Should we fill the tank halfway', 'En caso de que llenemos el tanque hasta la mitad'),
-    name: ['Half filled the tank', 'Llenaron medio tanque'],
+    name: ['Half-filled the tank', 'Llenaron medio tanque'],
     out: {
       main: {
         yes: L('it will be heavier than a guard', 'pesará más que un vigilante'),
         no: L('it will be heavier than a fuel carrier', 'pesará más que alguien con bidón'),
         bad: [
           B('it will weighs the same as a fuel carrier', 'pesará lo mismo que alguien con bidón', 'it will weigh the same as a fuel carrier', WILL('will weigh')),
-          B('it will can’t lift a fuel carrier', 'no podrá subir a alguien con bidón', 'it won’t be able to lift a fuel carrier', CAN('it won’t be able to lift')),
+          B('it will can pull a guard up', 'podrá subir a un vigilante', 'it will be able to pull a guard up', CAN('it will be able to pull')),
         ],
       },
     },
@@ -197,7 +193,7 @@ export const LIFT_ACTIONS: Record<LiftAction, ActionText> = {
     out: {
       main: {
         yes: L('it will be heavier than a fuel carrier', 'pesará más que alguien con bidón'),
-        no: L('it will be heavier than any three people', 'pesará más que tres personas cualesquiera'),
+        no: L('it will be heavier than any three people', 'pesará más que cualquier grupo de tres personas'),
         bad: [
           B('it will be weigh more than a guard', 'pesará más que un vigilante', 'it will weigh more than a guard', NO_BE('it will weigh')),
           B('we going to have a very heavy tank', 'vamos a tener un tanque muy pesado', 'we are going to have a very heavy tank', GOING('we are going to have')),
@@ -231,7 +227,7 @@ export const LIFT_ACTIONS: Record<LiftAction, ActionText> = {
         yes: L('it will hold a bigger difference in weight', 'aguantará una diferencia de peso mayor'),
         no: L('it will hold any difference in weight at all', 'aguantará cualquier diferencia de peso'),
         bad: [
-          B('the cabin will be run away less easily', 'la cabina se desbocará con menos facilidad', 'the cabin will run away less easily', NO_BE('the cabin will run')),
+          B('the cabin will be stop more easily', 'la cabina frenará con más facilidad', 'the cabin will stop more easily', NO_BE('the cabin will stop')),
           B('will be safer to travel in the cabin', 'será más seguro viajar en la cabina', 'it will be safer to travel in the cabin', SUBJ('it will be safer')),
         ],
       },
@@ -245,9 +241,9 @@ export const LIFT_ACTIONS: Record<LiftAction, ActionText> = {
     out: {
       main: {
         yes: L('it will be dry again, but we will lose two tides', 'volverá a estar seca, pero perderemos dos mareas'),
-        no: L('it will be dry again, and we won’t lose any tides', 'volverá a estar seca y no perderemos mareas'),
+        no: L('it will be dry again, but we will lose five tides', 'volverá a estar seca, pero perderemos cinco mareas'),
         bad: [
-          B('we will can ride in it again', 'podremos volver a viajar en ella', 'we will be able to ride in it again', CAN('we will be able to ride')),
+          B('our feet will stays dry inside it', 'no nos mojaremos los pies dentro', 'our feet will stay dry inside it', WILL('our feet will stay')),
           B('the water no will stay inside it', 'el agua no se quedará dentro', 'the water won’t stay inside it', NEG('the water won’t stay')),
         ],
       },
@@ -255,9 +251,8 @@ export const LIFT_ACTIONS: Record<LiftAction, ActionText> = {
   },
   'winch-down': {
     cond: L('If we bring the cabin down with the winch', 'Si bajamos la cabina con el cabrestante'),
-    medium: L('Supposing we bring the cabin down with the winch', 'Suponiendo que bajemos la cabina con el cabrestante'),
     hard: L('Should we bring the cabin down with the winch', 'En caso de que bajemos la cabina con el cabrestante'),
-    name: ['Wound the cabin down', 'Bajaron la cabina a manivela'],
+    name: ['Winched the cabin down', 'Bajaron la cabina a manivela'],
     out: {
       main: {
         yes: L('it will get to the lobby, but we will lose five tides', 'llegará al vestíbulo, pero perderemos cinco mareas'),
@@ -269,7 +264,7 @@ export const LIFT_ACTIONS: Record<LiftAction, ActionText> = {
       },
       stranded: {
         yes: L('we will get the cabin back, but we will lose five tides', 'recuperaremos la cabina, pero perderemos cinco mareas'),
-        no: L('we will get the cabin back, and we won’t lose any time', 'recuperaremos la cabina y no perderemos tiempo'),
+        no: L('we will get the cabin back, but it will be full of water', 'recuperaremos la cabina, pero estará llena de agua'),
         bad: [
           B('it will be take a very long time to turn the handle', 'llevará muchísimo tiempo girar la manija', 'it will take a very long time to turn the handle', NO_BE('it will take')),
           B('we will to need a lot of patience at the winch', 'necesitaremos mucha paciencia en el cabrestante', 'we will need a lot of patience at the winch', NO_TO('we will need')),
@@ -301,7 +296,7 @@ export function liftLaw(id: LiftLawId, d: DifficultyId): LiftExperiment {
               ['the cabin goes', 'After "Only if…" at the start, the main clause is inverted: "does the cabin go".', 'Con "Only if…" al principio se invierte la principal: "does the cabin go".'],
               ['does the cabin goes', 'After "does" use the base form: "go".', 'Después de "does" va la forma base: "go".'])
           : d === 'medium'
-            ? gap('The cabin doesn’t go up unless the tank ___ more than it.', 'La cabina no sube a menos que el tanque pese más que ella.', 'weighs',
+            ? gap('The cabin doesn’t go up unless the tank ___ more than the cabin.', 'La cabina no sube a menos que el tanque pese más que ella.', 'weighs',
                 ['weigh', 'With "the tank" the present takes -s: "weighs".', 'Con "the tank" el presente lleva -s: "weighs".'],
                 ['doesn’t weigh', '"Unless" already means "if not": the verb is positive, "weighs".', '"Unless" ya significa "si no": el verbo va en afirmativo, "weighs".'])
             : gap('If the tank is heavier than the cabin, the cabin ___ up.', 'Si el tanque pesa más que la cabina, la cabina sube.', 'goes',
@@ -312,14 +307,14 @@ export function liftLaw(id: LiftLawId, d: DifficultyId): LiftExperiment {
       return {
         id, button: ['Give the worn brake a very big difference', 'Darle al freno gastado una diferencia muy grande'],
         ...(d === 'hard'
-          ? gap('Unless the brake ___ the difference in weight, the cabin runs away.', 'A menos que el freno aguante la diferencia de peso, la cabina se desboca.', 'holds',
+          ? gap('Unless the brake ___ the difference in weight, the cabin runs out of control.', 'A menos que el freno aguante la diferencia de peso, la cabina se desboca.', 'holds',
               ['doesn’t hold', '"Unless" already means "if not": the verb is positive, "holds".', '"Unless" ya significa "si no": el verbo va en afirmativo, "holds".'],
               ['will hold', 'After "unless" use the present, not "will": "holds".', 'Después de "unless" va presente, no "will": "holds".'])
           : d === 'medium'
-            ? gap('The cabin runs away if the brake ___ hold the difference.', 'La cabina se desboca si el freno no puede aguantar la diferencia.', 'can’t',
+            ? gap('The cabin runs out of control if the brake ___ hold the difference.', 'La cabina se desboca si el freno no puede aguantar la diferencia.', 'can’t',
                 ['doesn’t can', '"Can" makes its own negative: "can’t".', '"Can" forma solo su negativo: "can’t".'],
                 ['can’t to', 'No "to" after "can’t": "can’t hold".', 'Después de "can’t" no va "to": "can’t hold".'])
-            : gap('If the difference in weight is too big, the cabin ___ away.', 'Si la diferencia de peso es demasiado grande, la cabina se desboca.', 'runs',
+            : gap('If the difference in weight is too big, the cabin ___ out of control.', 'Si la diferencia de peso es demasiado grande, la cabina se desboca.', 'runs',
                 ['run', 'With "the cabin" the present takes -s: "runs".', 'Con "the cabin" el presente lleva -s: "runs".'],
                 ['is run', 'Do not use "is" with the base form: "the cabin runs".', 'No se usa "is" con la forma base: "the cabin runs".'])),
       };
@@ -327,7 +322,7 @@ export function liftLaw(id: LiftLawId, d: DifficultyId): LiftExperiment {
       return {
         id, button: ['Check the warning sign on the shaft', 'Revisar el letrero de aviso del pozo'],
         ...(d === 'hard'
-          ? gap('Only if one door is closed ___ out of the shaft.', 'Solo si una puerta está cerrada se queda el mar fuera del pozo.', 'does the sea stay',
+          ? gap('Only if at least one door is closed ___ out of the shaft.', 'Solo si al menos una puerta está cerrada se queda el mar fuera del pozo.', 'does the sea stay',
               ['the sea stays', 'After "Only if…" at the start, the main clause is inverted: "does the sea stay".', 'Con "Only if…" al principio se invierte la principal: "does the sea stay".'],
               ['does the sea stays', 'After "does" use the base form: "stay".', 'Después de "does" va la forma base: "stay".'])
           : d === 'medium'
@@ -346,9 +341,9 @@ export function liftLaw(id: LiftLawId, d: DifficultyId): LiftExperiment {
               ['will feed', 'After "if" use the present, not "will": "feeds".', 'Después de "if" va presente, no "will": "feeds".'],
               ['feed', 'With "the generator" the present takes -s: "feeds".', 'Con "the generator" el presente lleva -s: "feeds".'])
           : d === 'medium'
-            ? gap('The generator can’t feed a third circuit unless it ___ another.', 'El generador no puede alimentar un tercer circuito a menos que suelte otro.', 'drops',
-                ['drop', 'With "it" the present takes -s: "drops".', 'Con "it" el presente lleva -s: "drops".'],
-                ['doesn’t drop', '"Unless" already means "if not": the verb is positive, "drops".', '"Unless" ya significa "si no": el verbo va en afirmativo, "drops".'])
+            ? gap('The generator can’t feed a third circuit unless it ___ another one off.', 'El generador no puede alimentar un tercer circuito a menos que apague otro.', 'turns',
+                ['turn', 'With "it" the present takes -s: "turns".', 'Con "it" el presente lleva -s: "turns".'],
+                ['doesn’t turn', '"Unless" already means "if not": the verb is positive, "turns".', '"Unless" ya significa "si no": el verbo va en afirmativo, "turns".'])
             : gap('If the generator is on, it ___ two of the three circuits.', 'Si el generador está encendido, alimenta dos de los tres circuitos.', 'feeds',
                 ['feed', 'With "it" the present takes -s: "feeds".', 'Con "it" el presente lleva -s: "feeds".'],
                 ['is feeds', 'Do not use "is" before "feeds": "it feeds".', 'No se usa "is" delante de "feeds": "it feeds".'])),
@@ -360,9 +355,9 @@ export function liftLaw(id: LiftLawId, d: DifficultyId): LiftExperiment {
           ? gap('If the tank gets to the bottom, it ___ into the lobby.', 'Si el tanque llega abajo, se vacía en el vestíbulo.', 'empties',
               ['empty', 'With "it" the present takes -s: "empties".', 'Con "it" el presente lleva -s: "empties".'],
               ['emptying', '"Emptying" cannot be the verb by itself: "it empties".', '"Emptying" solo no puede ser el verbo: "it empties".'])
-          : gap('The tank doesn’t empty until it ___ the bottom.', 'El tanque no se vacía hasta que llega abajo.', 'reaches',
-              ['will reach', 'After "until" use the present, not "will": "reaches".', 'Después de "until" va presente, no "will": "reaches".'],
-              ['reach', 'With "it" the present takes -s: "reaches".', 'Con "it" el presente lleva -s: "reaches".'])),
+          : gap('The tank doesn’t empty unless it ___ the bottom.', 'El tanque no se vacía a menos que llegue abajo.', 'reaches',
+              ['will reach', 'After "unless" use the present, not "will": "reaches".', 'Después de "unless" va presente, no "will": "reaches".'],
+              ['doesn’t reach', '"Unless" already means "if not": the verb is positive, "reaches".', '"Unless" ya significa "si no": el verbo va en afirmativo, "reaches".'])),
       };
     case 'down':
       return {
@@ -500,7 +495,7 @@ export const LIFT_MISSING: Record<LiftMissing, Line> = {
   wet: L('If the cabin is full of water, nobody can ride in it.', 'Si la cabina está llena de agua, nadie puede viajar en ella.'),
 };
 
-export const LIFT_STUCK_HINT: Line = L('You are going round in circles. What if the brake could hold more?', 'Estás dando vueltas en círculo. ¿Y si el freno aguantara más?');
+export const LIFT_STUCK_HINT: Line = L('You are going round in circles. What if you adjusted the tank or the brake?', 'Estás dando vueltas en círculo. ¿Y si ajustaras el tanque o el freno?');
 
 /* ---------- Second conditional: "What if…?" ---------- */
 
@@ -518,8 +513,8 @@ export function liftWhatIf(id: LiftWhatIf): WhatIf {
 export const LIFT_WHATIF_NEEDS: Record<LiftWhatIf, Tx> = {
   'full-tank': ['To make this real, you need a free cable, the pump and 1 tide.', 'Para hacerlo realidad necesitas el cable libre, la bomba y 1 marea.'],
   'tight-brake': ['To make this real, tighten the brake (1 tide). A rusty brake needs oil first (2 tides).', 'Para hacerlo realidad, ajusta el freno (1 marea). Si está oxidado, primero necesita aceite (2 mareas).'],
-  'brake-current': ['To make this real, send power to the brake (1 tide). The pump or the lights will stop.', 'Para hacerlo realidad, manda corriente al freno (1 marea). La bomba o las luces se apagarán.'],
-  'dry-lobby': ['To make this real, run the pump (1 tide). A wet cabin needs buckets too (2 tides).', 'Para hacerlo realidad, usa la bomba (1 marea). Una cabina mojada además necesita baldes (2 mareas).'],
+  'brake-current': ['To make this real, send power to the brake (1 tide). If the generator is off, start it first (1 tide). The pump or the lights will go off.', 'Para hacerlo realidad, manda corriente al freno (1 marea). Si el generador está apagado, enciéndelo antes (1 marea). La bomba o las luces se apagarán.'],
+  'dry-lobby': ['To make this real, run the pump if the water is high (1 tide). If the cabin is wet, use the buckets too (2 tides).', 'Para hacerlo realidad, usa la bomba si el agua está alta (1 marea). Si la cabina está mojada, usa también los baldes (2 mareas).'],
 };
 
 /** What the search says after imagining it (tides = how many it would save; 0 = none). */
@@ -535,11 +530,11 @@ export const liftSaves = (tides: number): Tx =>
 export function liftCause(k: LiftStumble): Cause {
   if (k === 'cabin-flood')
     return {
-      yes: L('If we had drained the lobby first, the cabin wouldn’t have got wet.', 'Si hubiéramos vaciado antes el vestíbulo, la cabina no se habría mojado.'),
-      no: L('If we had opened the doors slowly, the cabin wouldn’t have got wet.', 'Si hubiéramos abierto las puertas despacio, la cabina no se habría mojado.'),
+      yes: L('If we had drained the lobby first, the water wouldn’t have got into the cabin.', 'Si hubiéramos vaciado antes el vestíbulo, el agua no habría entrado en la cabina.'),
+      no: L('If we had opened the doors slowly, the water wouldn’t have got into the cabin.', 'Si hubiéramos abierto las puertas despacio, el agua no habría entrado en la cabina.'),
       bad: [
-        B('If we would have used the pump first, the cabin wouldn’t have got wet.', 'Si antes hubiéramos usado la bomba, la cabina no se habría mojado.', 'If we had used the pump first, the cabin wouldn’t have got wet.', NOT_WOULD('If we had used')),
-        B('If we had waited for the pump, the cabin wouldn’t have get wet.', 'Si hubiéramos esperado a la bomba, la cabina no se habría mojado.', 'If we had waited for the pump, the cabin wouldn’t have got wet.', PART('wouldn’t have got')),
+        B('If we would have used the pump first, the water wouldn’t have got into the cabin.', 'Si antes hubiéramos usado la bomba, el agua no habría entrado en la cabina.', 'If we had used the pump first, the water wouldn’t have got into the cabin.', NOT_WOULD('If we had used')),
+        B('If we had waited for the pump, the water wouldn’t have get into the cabin.', 'Si hubiéramos esperado a la bomba, el agua no habría entrado en la cabina.', 'If we had waited for the pump, the water wouldn’t have got into the cabin.', PART('wouldn’t have got')),
       ],
       whyNot: ['The lobby water was still high: slow or fast, it gets in.', 'El agua del vestíbulo seguía alta: despacio o rápido, entra.'],
     };
@@ -565,27 +560,27 @@ export function liftCause(k: LiftStumble): Cause {
     };
   if (k === 'stranded')
     return {
-      yes: L('If a guard had stayed upstairs, we wouldn’t have needed the winch.', 'Si un vigilante se hubiera quedado arriba, no habríamos necesitado el cabrestante.'),
+      yes: L('If there had been a guard upstairs, we wouldn’t have needed the winch.', 'Si hubiera habido un vigilante arriba, no habríamos necesitado el cabrestante.'),
       no: L('If the cable had been longer, we wouldn’t have needed the winch.', 'Si el cable hubiera sido más largo, no habríamos necesitado el cabrestante.'),
       bad: [
-        B('If we had leave a guard upstairs, we wouldn’t have needed the winch.', 'Si hubiéramos dejado un vigilante arriba, no habríamos necesitado el cabrestante.', 'If we had left a guard upstairs, we wouldn’t have needed the winch.', PART('If we had left')),
-        B('If someone heavier had stayed, we wouldn’t had needed the winch.', 'Si alguien más pesado se hubiera quedado, no habríamos necesitado el cabrestante.', 'If someone heavier had stayed, we wouldn’t have needed the winch.', ['After "wouldn’t" comes "have", never "had": "wouldn’t have needed".', 'Después de "wouldn’t" va "have", nunca "had": "wouldn’t have needed".']),
+        B('If we had send a guard up too, we wouldn’t have needed the winch.', 'Si también hubiéramos mandado arriba a un vigilante, no habríamos necesitado el cabrestante.', 'If we had sent a guard up too, we wouldn’t have needed the winch.', PART('If we had sent')),
+        B('If someone heavier had been upstairs, we wouldn’t had needed the winch.', 'Si arriba hubiera habido alguien más pesado, no habríamos necesitado el cabrestante.', 'If someone heavier had been upstairs, we wouldn’t have needed the winch.',['After "wouldn’t" comes "have", never "had": "wouldn’t have needed".', 'Después de "wouldn’t" va "have", nunca "had": "wouldn’t have needed".']),
       ],
       whyNot: ['The cable was fine: nobody upstairs was heavy enough to ride down.', 'El cable estaba bien: arriba nadie pesaba lo suficiente para bajar.'],
     };
   return {
-    yes: L('Had the difference been smaller, the cabin wouldn’t have run away.', 'De haber sido menor la diferencia, la cabina no se habría desbocado.'),
-    no: L('Had we shut the doors more gently, the cabin wouldn’t have run away.', 'De haber cerrado las puertas con más suavidad, la cabina no se habría desbocado.'),
+    yes: L('Had the difference been smaller, the cabin wouldn’t have run out of control.', 'De haber sido menor la diferencia, la cabina no se habría desbocado.'),
+    no: L('Had we shut the doors more gently, the cabin wouldn’t have run out of control.', 'De haber cerrado las puertas con más suavidad, la cabina no se habría desbocado.'),
     bad: [
-      B('Had we balance the weights better, the cabin wouldn’t have run away.', 'De haber equilibrado mejor los pesos, la cabina no se habría desbocado.', 'Had we balanced the weights better, the cabin wouldn’t have run away.', PART('Had we balanced')),
-      B('Hadn’t the difference been so big, the cabin wouldn’t have run away.', 'De no haber sido tan grande la diferencia, la cabina no se habría desbocado.', 'Had the difference not been so big, the cabin wouldn’t have run away.', ['In this inversion "not" goes after the subject: "Had the difference not been".', 'En esta inversión "not" va después del sujeto: "Had the difference not been".']),
+      B('Had we balance the weights better, the cabin wouldn’t have run out of control.', 'De haber equilibrado mejor los pesos, la cabina no se habría desbocado.', 'Had we balanced the weights better, the cabin wouldn’t have run out of control.', PART('Had we balanced')),
+      B('Hadn’t the difference been so big, the cabin wouldn’t have run out of control.', 'De no haber sido tan grande la diferencia, la cabina no se habría desbocado.', 'Had the difference not been so big, the cabin wouldn’t have run out of control.',['In this inversion "not" goes after the subject: "Had the difference not been".', 'En esta inversión "not" va después del sujeto: "Had the difference not been".']),
     ],
     whyNot: ['The doors had nothing to do with it: the difference in weight was too big.', 'Las puertas no tuvieron que ver: la diferencia de peso era demasiado grande.'],
   };
 }
 
 export const LIFT_MISHAP: Record<LiftStumble, Tx> = {
-  brake: ['Clank! The cabin ran too fast and the emergency brake stopped it. Nobody is hurt.', '¡Clanc! La cabina corrió demasiado y el freno de emergencia la detuvo. Nadie se hizo daño.'],
+  brake: ['Clank! The cabin went too fast and the emergency brake stopped it. Nobody is hurt.', '¡Clanc! La cabina corrió demasiado y el freno de emergencia la detuvo. Nadie se hizo daño.'],
   'cabin-flood': ['Splosh! The lobby water poured into the cabin.', '¡Plaf! El agua del vestíbulo se metió en la cabina.'],
   'both-doors': ['Whoosh! Both doors were open and the sea rushed down the shaft. The doors slammed shut.', '¡Fush! Las dos puertas quedaron abiertas y el mar bajó por el pozo. Las puertas se cerraron de golpe.'],
   fuse: ['Pop! Three circuits were too many and the fuse blew.', '¡Pum! Tres circuitos eran demasiados y saltó el fusible.'],
@@ -599,7 +594,7 @@ export function liftEpilogue(h: { brake: boolean; lights: boolean; stumbled: boo
     mixed('If we hadn’t freed the cable, we ___ in the lobby now.', 'Si no hubiéramos soltado el cable, ahora seguiríamos en el vestíbulo.', 'would still be', 'will still be', 'would still been'),
     h.brake
       ? mixed('If we hadn’t tightened the brake, it ___ loose now.', 'Si no hubiéramos ajustado el freno, ahora seguiría flojo.', 'would still be', 'will still be', 'would still been')
-      : mixed('If we had tightened the brake, it ___ so loose now.', 'Si hubiéramos ajustado el freno, ahora no estaría tan flojo.', 'wouldn’t be', 'won’t be', 'wouldn’t been'),
+      : mixed('If we had tightened the brake, it ___ stronger now.', 'Si hubiéramos ajustado el freno, ahora sería más fuerte.', 'would be', 'will be', 'would been'),
     h.lights
       ? mixed('If we had turned off the lights, the lobby ___ dark now.', 'Si hubiéramos apagado las luces, el vestíbulo estaría oscuro ahora.', 'would be', 'will be', 'would been')
       : mixed('If we had left the lights on, the lobby ___ so dark now.', 'Si hubiéramos dejado las luces encendidas, el vestíbulo no estaría tan oscuro ahora.', 'wouldn’t be', 'won’t be', 'wouldn’t been'),

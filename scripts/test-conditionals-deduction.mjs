@@ -126,6 +126,41 @@ for (const def of CASES) {
   console.log(`   ${[...text][0]}, conclusion`);
 }
 
+/* ---------- 2b. the texts ---------- */
+{
+  const T = await at('deduction/sentences.ts');
+  const full = (l) => !!l?.en?.trim() && !!l?.es?.trim();
+  const same = (obj, ids) => Object.keys(obj).sort().join() === [...ids].sort().join();
+  const SAYS = ['must', 'might', 'cant'];
+  ok(same(T.CASE_TEXT, CASES.map((c) => c.id)), 'texts: one per case');
+  ok(Object.values(T.MESSAGES).every(full), 'texts: messages');
+  for (const def of CASES) {
+    const t = T.caseText(def.id), n = def.id;
+    ok([t.title, t.question, t.closing].every(full), `${n} title, question, closing`);
+    for (const [name, table, ids] of [['known', t.known, def.known.map((k) => k.id)], ['clues', t.clues, def.clues.map((c) => c.id)], ['leads', t.leads, def.clues.filter((c) => c.lead).map((c) => c.id)]])
+      ok(same(table, ids) && Object.values(table).every(full), `${n} texts of ${name}`);
+    ok(same(t.vars, Object.keys(def.vars)), `${n} texts of vars`);
+    for (const [k, values] of Object.entries(def.vars)) ok(full(t.vars[k]?.name) && same(t.vars[k].values, values) && Object.values(t.vars[k].values).every(full), `${n} values of ${k}`);
+    ok(same(t.props, def.props.map((p) => p.id)), `${n} texts of props`);
+    for (const p of def.props) {
+      ok(t.props[p.id].g === p.grammar, `${n} ${p.id} grammar`);
+      const right = SAYS.map((s) => T.claimLine(n, p.id, s));
+      ok(right.every(full) && new Set(right.map((l) => l.en)).size === 3, `${n} ${p.id} cards`);
+      for (const say of SAYS) for (const slip of SLIPS[p.grammar].filter((x) => x !== 'mustnt' || say === 'cant')) {
+        const bad = T.slipLine(n, p.id, say, slip);
+        ok(full(bad) && bad.why.every(Boolean) && bad.fix.en === T.claimLine(n, p.id, say).en, `${n} ${p.id} ${say} ${slip}`);
+        ok(!right.some((l) => l.en === bad.en), `${n} ${p.id} ${say} ${slip} is a right sentence`);
+      }
+    }
+    const ends = [0, 1, 2].map((i) => T.endingLine(n, i));
+    ok(t.endings.every((e) => e.g === def.grammar) && ends.every(full) && new Set(ends.map((l) => l.en)).size === 3, `${n} conclusions`);
+    for (const slip of SLIPS[def.grammar].filter((x) => x !== 'mustnt')) {
+      const bad = T.slipLine(n, null, 'must', slip);
+      ok(full(bad) && bad.fix.en === ends[0].en && !ends.some((l) => l.en === bad.en), `${n} conclusion ${slip}`);
+    }
+  }
+}
+
 /* ---------- 3. the session ---------- */
 /** Plays as told: picks the card with this certainty. */
 const say = (s, clue, prop, want, rnd) => {
