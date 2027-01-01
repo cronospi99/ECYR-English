@@ -41,18 +41,18 @@
  },
  {
   "name": "see-wide",
-  "run": "mkdir -p src/features/conditionals/tutorial/film && git fetch -q --depth 1 origin refs/tutorial/film0 && git archive FETCH_HEAD | tar -x -C src/features/conditionals/tutorial/film && timeout 20m node scripts/shoot-conditionals-tutorial.mjs out 1366x768 --per 2"
+  "run": "bash scripts/conditionals-tutorial-ci/film.sh m; timeout 20m node scripts/shoot-conditionals-tutorial.mjs out 1366x768 --per 2"
  },
  {
   "name": "see-short",
-  "run": "mkdir -p src/features/conditionals/tutorial/film && git fetch -q --depth 1 origin refs/tutorial/film0 && git archive FETCH_HEAD | tar -x -C src/features/conditionals/tutorial/film && timeout 20m node scripts/shoot-conditionals-tutorial.mjs out 844x390 --dpr 2 --per 2"
+  "run": "bash scripts/conditionals-tutorial-ci/film.sh m; timeout 20m node scripts/shoot-conditionals-tutorial.mjs out 844x390 --dpr 2 --per 2"
  },
  {
   "name": "see-tall",
-  "run": "mkdir -p src/features/conditionals/tutorial/film && git fetch -q --depth 1 origin refs/tutorial/film0 && git archive FETCH_HEAD | tar -x -C src/features/conditionals/tutorial/film && timeout 20m node scripts/shoot-conditionals-tutorial.mjs out 390x844 --dpr 2 --per 2"
+  "run": "bash scripts/conditionals-tutorial-ci/film.sh m; timeout 20m node scripts/shoot-conditionals-tutorial.mjs out 390x844 --dpr 2 --per 2"
  },
  {
   "name": "see-es",
-  "run": "mkdir -p src/features/conditionals/tutorial/film && git fetch -q --depth 1 origin refs/tutorial/film0 && git archive FETCH_HEAD | tar -x -C src/features/conditionals/tutorial/film && timeout 20m node scripts/shoot-conditionals-tutorial.mjs out 1920x1080 390x844 --lang es"
+  "run": "bash scripts/conditionals-tutorial-ci/film.sh m; timeout 20m node scripts/shoot-conditionals-tutorial.mjs out 1920x1080 390x844 --lang es"
  }
 ]
