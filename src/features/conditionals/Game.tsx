@@ -1,11 +1,12 @@
 /* The conditionals game. No router and no login: the route page and the
    stand-alone file both mount this component. Screens follow ui/flow.ts; the
    rules live in rules.ts and session.ts. */
-import { lazy, Suspense, useCallback, useEffect, useReducer, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useReducer, useRef, useState, type CSSProperties } from 'react';
 import '@fontsource/poiret-one/latin-400.css';
 import '@fontsource/pathway-gothic-one/latin-400.css';
 import '@fontsource/alegreya-sans/latin-500.css';
 import '@fontsource/alegreya-sans/latin-700.css';
+import { useReducedMotion } from '@/lib/motion';
 import { t, tx, useGameLang } from '@/lib/gameLang';
 import { feedback } from './feedback';
 import { MODES, type ModeId } from './modes';
@@ -35,8 +36,6 @@ import { toScene, type Pick, type SceneEvent, type Target as Thing } from './vie
 import './conditionals.css';
 import './menus.css';
 
-const reduced = '(prefers-reduced-motion: reduce)';
-const watchMotion = (f: () => void) => { const m = matchMedia(reduced); m.addEventListener('change', f); return () => m.removeEventListener('change', f); };
 
 const deal = (target: Target): S.AnySession =>
   S.newSession(target.difficulty, Math.random, { mapId: target.mapId ?? 'river', variant: target.variant, quick: target.quick, known: read<string[]>(knownKey(target.difficulty, target.mapId), []) }) as S.AnySession;
@@ -64,7 +63,7 @@ export default function Game({ onExit }: { onExit?: () => void }) {
 function Conditions({ onExit, onMode, atModes }: { onExit?: () => void; onMode: (id: ModeId) => void; atModes: boolean }) {
   useGameLang();
   const settings = useSettings();
-  const osStill = useSyncExternalStore(watchMotion, () => matchMedia(reduced).matches, () => false);
+  const osStill = useReducedMotion();
   const still = settings.lessMotion || osStill || document.documentElement.classList.contains('reduce-motion');
   const quality = resolveQuality(settings.quality);
   const [flow, dispatch] = useReducer(flowReducer, atModes ? { ...initialFlow, screen: 'levels' as const } : initialFlow);

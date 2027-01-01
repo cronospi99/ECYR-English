@@ -5,6 +5,7 @@ import '@fontsource/poiret-one/latin-400.css';
 import '@fontsource/pathway-gothic-one/latin-400.css';
 import '@fontsource/alegreya-sans/latin-500.css';
 import '@fontsource/alegreya-sans/latin-700.css';
+import { useReducedMotion } from '@/lib/motion';
 import { t, useGameLang } from '@/lib/gameLang';
 import { feedback } from '../../feedback';
 import { BookIcon, Defs, Gauge, PauseIcon, Plumbing, TideBar } from '../../ui/Art';
@@ -33,8 +34,6 @@ import '../deduction/deduction.css';
 import './sequence.css';
 
 type Over = 'file' | 'notebook' | 'pause' | 'settings' | 'restart' | 'cases';
-const reduced = '(prefers-reduced-motion: reduce)';
-const watchMotion = (f: () => void) => { const m = matchMedia(reduced); m.addEventListener('change', f); return () => m.removeEventListener('change', f); };
 const small = '(max-width: 700px), (orientation: landscape) and (max-height: 500px)';
 const watchSmall = (f: () => void) => { const m = matchMedia(small); m.addEventListener('change', f); return () => m.removeEventListener('change', f); };
 /** How long the load is watched on its way before the score. */
@@ -46,7 +45,7 @@ const asked = () => { const id = new URLSearchParams(location.search).get('case'
 export default function SequenceGame({ onExit }: { onExit: () => void }) {
   useGameLang();
   const settings = useSettings();
-  const osStill = useSyncExternalStore(watchMotion, () => matchMedia(reduced).matches, () => false);
+  const osStill = useReducedMotion();
   const phone = useSyncExternalStore(watchSmall, () => matchMedia(small).matches, () => false);
   const still = settings.lessMotion || osStill || document.documentElement.classList.contains('reduce-motion');
   const quality = resolveQuality(settings.quality);

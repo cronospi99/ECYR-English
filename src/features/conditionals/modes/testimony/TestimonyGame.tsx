@@ -1,10 +1,11 @@
 /* The Testimony mode, complete: cases, records room, desk, notebook, guide and ending. It is the component that ../../modes.ts
    loads (`default`, with `onExit`). The rules live in session.ts and the sentences in text.ts and story.ts. */
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import '@fontsource/poiret-one/latin-400.css';
 import '@fontsource/pathway-gothic-one/latin-400.css';
 import '@fontsource/alegreya-sans/latin-500.css';
 import '@fontsource/alegreya-sans/latin-700.css';
+import { useReducedMotion } from '@/lib/motion';
 import { t, useGameLang } from '@/lib/gameLang';
 import { feedback } from '../../feedback';
 import { BookIcon, Defs, Gauge, PauseIcon, Plumbing, TideBar } from '../../ui/Art';
@@ -33,8 +34,6 @@ import '../../menus.css';
 import './testimony.css';
 
 type Over = 'file' | 'notebook' | 'pause' | 'settings' | 'restart' | 'cases' | 'guide';
-const reduced = '(prefers-reduced-motion: reduce)';
-const watchMotion = (f: () => void) => { const m = matchMedia(reduced); m.addEventListener('change', f); return () => m.removeEventListener('change', f); };
 /** The cheers before the score. */
 const CHEER = 2200;
 /** `?case=key` opens that case: for whoever reviews the game. */
@@ -43,7 +42,7 @@ type Act = Beat extends infer B ? (B extends Beat ? Omit<B, 'n'> : never) : neve
 
 export default function TestimonyGame({ onExit }: { onExit: () => void }) {
   useGameLang();
-  const settings = useSettings(), osStill = useSyncExternalStore(watchMotion, () => matchMedia(reduced).matches, () => false);
+  const settings = useSettings(), osStill = useReducedMotion();
   const still = settings.lessMotion || osStill || document.documentElement.classList.contains('reduce-motion'), quality = resolveQuality(settings.quality);
   const [session, setSession] = useState<S.Session | null>(() => { const id = asked(); return id ? S.newSession(id) : null; });
   const [over, setOver] = useState<Over[]>(() => (asked() ? ['file'] : [])), [hint, setHint] = useState(false), [sealing, setSealing] = useState<S.Session | null>(null), [cheered, setCheered] = useState(false), [beat, setBeat] = useState<(Beat & { focus?: Focus }) | null>(null);

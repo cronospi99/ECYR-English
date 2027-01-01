@@ -1,10 +1,11 @@
 /* The Deduction mode, complete: cases, dock, machine, notebook and ending. It is the component that ../../modes.ts
    loads (`default`, with `onExit`). The rules live in session.ts and the sentences in sentences.ts. */
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import '@fontsource/poiret-one/latin-400.css';
 import '@fontsource/pathway-gothic-one/latin-400.css';
 import '@fontsource/alegreya-sans/latin-500.css';
 import '@fontsource/alegreya-sans/latin-700.css';
+import { useReducedMotion } from '@/lib/motion';
 import { t, useGameLang } from '@/lib/gameLang';
 import { feedback } from '../../feedback';
 import { BookIcon, Defs, Gauge, PauseIcon, Plumbing, TideBar } from '../../ui/Art';
@@ -30,8 +31,6 @@ import '../../menus.css';
 import './deduction.css';
 
 type Over = 'file' | 'notebook' | 'pause' | 'settings' | 'restart' | 'cases';
-const reduced = '(prefers-reduced-motion: reduce)';
-const watchMotion = (f: () => void) => { const m = matchMedia(reduced); m.addEventListener('change', f); return () => m.removeEventListener('change', f); };
 /** How long everybody celebrates before the score. */
 const CHEER = 2200;
 /** `?case=rope` opens that case: for whoever reviews the game. */
@@ -40,7 +39,7 @@ const asked = () => { const id = new URLSearchParams(location.search).get('case'
 export default function DeductionGame({ onExit }: { onExit: () => void }) {
   useGameLang();
   const settings = useSettings();
-  const osStill = useSyncExternalStore(watchMotion, () => matchMedia(reduced).matches, () => false);
+  const osStill = useReducedMotion();
   const still = settings.lessMotion || osStill || document.documentElement.classList.contains('reduce-motion');
   const quality = resolveQuality(settings.quality);
   const [session, setSession] = useState<S.Session | null>(() => { const id = asked(); return id ? S.newSession(id) : null; });

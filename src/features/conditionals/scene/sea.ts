@@ -6,13 +6,14 @@
    on the needles, a lighthouse, a tram inside a glass tube, small submarines between
    the streets and bubbles from the vents. Everything that moves does a whole number
    of turns every WAVE_PERIOD, so the clock can start again without a jump. */
+import { lessMotion } from '@/lib/motion';
 import * as THREE from 'three';
 import type { Uniforms } from './materials';
 import { WAVE_PERIOD } from './waves';
 
 /** 1 = less motion: nothing travels, lights only fade. Shared by every window, so it survives a change of quality.
     It starts with what the system asks for; a scene with its own switch writes it. */
-export const seaCalm = { value: typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0 };
+export const seaCalm = { value: lessMotion() ? 1 : 0 };
 
 export function seaMaterial(u: Uniforms, fine: boolean) {
   return new THREE.ShaderMaterial({
