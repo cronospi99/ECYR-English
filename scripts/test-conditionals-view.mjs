@@ -54,8 +54,11 @@ for (const map of ['river', 'lift'].filter((m) => !only || only === m)) for (con
     await go((v) => v.phase === 'plan'); await calm();
 
     /* ---------- moving it ---------- */
+    // the back wall of the hotel goes from -16.1 to 17.9 m: beyond it there is nothing. How far past its ends the picture goes, in pixels
+    const past = () => page.evaluate(() => { const v = window.__cndScene.view, c = document.querySelector('.cnd-canvas canvas'), x = (m) => v.project(v.camera.position.clone().set(m, 5, -3.2)).x; return Math.round(Math.max(0, x(-16.1), c.clientWidth - x(17.9))); });
     const b = await box(), mid = [b.x + b.w / 2, b.y + b.h / 2], home = await eye();
     ok(`${name}: it starts with the camera of the game`, !home.moved);
+    const usual = map === 'lift' ? await past() : 0;
     if (!touch) {
       const p = await spot(); await page.mouse.move(p.x, p.y);
       for (let i = 0; i < 4; i++) { await page.mouse.wheel(0, -120); await page.waitForTimeout(40); }
@@ -82,7 +85,7 @@ for (const map of ['river', 'lift'].filter((m) => !only || only === m)) for (con
     let out = 0;
     for (const [x, y] of [[9, 0], [-9, 0], [0, 9], [0, -9]]) {
       await page.evaluate(([i, j]) => { const v = window.__cndScene.view.hands; v.zoomAt(2); v.drag(i * 900, j * 900); v.fling(i * 300, j * 300); }, [x, y]); await calm();
-      const e = await eye(); out = Math.max(out, far.edges[0] - e.edges[0], far.edges[1] - e.edges[1], e.edges[2] - far.edges[2], e.edges[3] - far.edges[3]);
+      const e = await eye(); out = Math.max(out, ...(map === 'lift' ? [((await past()) / e.zoom - usual) / 1e4] : [far.edges[0] - e.edges[0], far.edges[1] - e.edges[1], e.edges[2] - far.edges[2], e.edges[3] - far.edges[3]]));
       ok(`${name}: from the same place, never through a wall (${x},${y})`, Math.hypot(...e.at.map((v, i) => v - far.at[i])) < 0.02);
       await page.evaluate(() => window.__cndScene.view.hands.zoomAt(0.1)); await calm();
     }
@@ -113,8 +116,8 @@ for (const map of ['river', 'lift'].filter((m) => !only || only === m)) for (con
     await page.evaluate(() => window.__cndScene.view.hands.zoomAt(2)); await calm();
     const size = () => page.evaluate(() => { const c = window.__cndScene.view.camera, r = document.querySelector('.cnd-canvas canvas').clientHeight; return { metre: r * c.projectionMatrix.elements[5], h: r }; }), r0 = await size();
     for (const grow of [90, -40]) {
-      await page.evaluate((g) => { const e = document.querySelector('.cnd-console'); e.style.minHeight = '0'; e.style.maxHeight = 'none'; e.style.height = `${e.offsetHeight + g}px`; }, grow); await page.waitForTimeout(400); await calm();
-      const r = await size();
+      await page.evaluate((g) => { const e = document.querySelector('.cnd-console'), h = e.offsetHeight + g; e.style.minHeight = '0'; e.style.maxHeight = 'none'; e.style.height = `${h}px`; }, grow); await page.waitForTimeout(400); await calm();
+      const r = await size(); if (!r.h) console.log("   ", await page.evaluate(() => [".cnd-play", ".cnd-stage", ".cnd-canvas", ".cnd-console"].map((q) => { const e = document.querySelector(q); return q + " " + e?.offsetHeight + " " + e?.getAttribute("style"); }).join(" | ")));
       ok(`${name}: a view already moved keeps its size when the machine changes its height (${r0.h} -> ${r.h} px)`, r.h !== r0.h && near(r.metre / r0.metre, 1, 0.12), r.metre / r0.metre);
     }
     await page.evaluate(() => { const e = document.querySelector('.cnd-console'); e.style.minHeight = e.style.maxHeight = e.style.height = ''; window.__cndScene.view.hands.release(); }); await calm();
@@ -122,6 +125,11 @@ for (const map of ['river', 'lift'].filter((m) => !only || only === m)) for (con
     /* ---------- choosing people with the view moved ---------- */
     await go((v, s) => v.cross && s.raftSide === 0); await calm();
     await page.evaluate(() => window.__cndScene.view.hands.zoomAt(1.25)); await calm(); await page.waitForTimeout(300);
+    if (map === 'lift') {
+      await page.evaluate(() => window.__cndScene.view.hands.zoomAt(0.01)); await calm();
+      for (const i of [0, 9, -9]) { await page.evaluate((d) => { const v = window.__cndScene.view.hands; v.drag(d * 900, 0); v.fling(); }, i); await calm(); ok(`${name}: with the short scene too, not wider than the hotel (${i})`, (await past()) === 0, await past()); }
+      await page.evaluate(() => { const v = window.__cndScene.view.hands; v.release(); }); await calm(); await page.evaluate(() => window.__cndScene.view.hands.zoomAt(1.25)); await calm();
+    }
     const people = await page.evaluate(() => { const c = document.querySelector('.cnd-canvas canvas').getBoundingClientRect(), v = window.__cndScene.view, all = window.__cndScene.people(); return Object.entries(Array.isArray(all) ? Object.fromEntries(all.map((p) => [p.id, { x: p.at[0], y: p.at[1], z: p.at[2] }])) : all).map(([id, p]) => { const q = v.project(v.camera.position.clone().set(p.x, p.y + 1.1, p.z)); return { id, x: q.x + c.x, y: q.y + c.y, on: q.visible }; }).filter((p) => p.on && document.elementFromPoint(p.x, p.y)?.tagName === 'CANVAS'); });
     const medals = await heads(), full = () => page.evaluate(() => document.querySelectorAll('.cnd-seat.full').length);
     // (the labels make room for each other, up to a width and a half)
