@@ -15,10 +15,10 @@ export interface Look {
 export interface Group { file: string; fill: number; looks: readonly Look[] }
 
 export const GROUPS: Record<Kind, Group> = {
-  // lantern woman. a: hair in a bun · b: felt beret
+  // lantern woman. a: hair in a bun · b: felt beret. The cape is dark (the guide): the lantern is the bright thing
   X: { file: 'lantern-x', fill: 0.10, looks: [
-    { variant: 'a', height: 1 }, { variant: 'b', coat: '#566060', skin: '#f2dfd3', height: 0.97 },
-    { variant: 'b', coat: '#3d5f6b', height: 1.02 }, { variant: 'a', coat: '#4a5a4c', skin: '#e3cbbb', height: 0.96 } ] },
+    { variant: 'a', coat: '#2c3f49', height: 1 }, { variant: 'b', coat: '#3b4544', skin: '#f2dfd3', height: 0.97 },
+    { variant: 'b', coat: '#2a4650', height: 1.02 }, { variant: 'a', coat: '#344236', skin: '#e3cbbb', height: 0.96 } ] },
   // watchman. a: clean cheeks, short goatee · b: full dark beard
   Y: { file: 'watchman-y', fill: 0.15, looks: [
     { variant: 'a', height: 1 }, { variant: 'b', coat: '#d6b356', skin: '#ecd6c8', height: 0.955 },

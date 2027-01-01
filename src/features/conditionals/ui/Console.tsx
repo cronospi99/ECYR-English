@@ -8,7 +8,7 @@ import * as S from '../session';
 import { Dials, Fan, Hub, Nixie } from './Art';
 import { Btn } from './bits';
 import Crossing from './Crossing';
-import LiftBoard, { LiftScale, useWide } from './LiftBoard';
+import LiftBoard, { LiftScale, useDesk } from './LiftBoard';
 import { En, Gloss, Heading, Plate, Why } from './text';
 
 export type Aim<W extends World = RiverWorld> = W['action'] | 'board' | null;
@@ -256,8 +256,8 @@ export default function Console<W extends World>({ s, set, point, pointed, coach
   }
 
   // the gauges of the lift: under the plates on a phone; on a wide screen a summary on the copper plate and a key that opens them all
-  const wide = useWide(), lift = S.onMap(s, 'lift') && p.k !== 'end' ? s : null, plate = !!lift && wide;
-  const gauges = lift && (!wide || showGauges) ? <LiftBoard s={lift} /> : null;
+  const desk = useDesk(), lift = S.onMap(s, 'lift') && p.k !== 'end' ? s : null, plate = !!lift && desk;
+  const gauges = lift && (!desk || showGauges) ? <LiftBoard s={lift} /> : null;
   const flow = sockets?.alarm ? 'cut' : sockets?.lit ? 'amber' : 'green';
   return (
     <section

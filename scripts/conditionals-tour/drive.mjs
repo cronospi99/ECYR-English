@@ -35,7 +35,12 @@ export function player(page, { map = 'river', level = 'easy', variant = 0, seen 
       if (v.end) return { tides: state.tides, best: rules.optimum, trips };
       if (await until(v, state)) return null;
       if (v.phase === 'plan') {
-        const m = best(state);
+        // a sentence already known is done with one touch and comes straight back here
+        if (doing) { state = rules.apply(state, doing).state; doing = null; }
+        // several moves can be equally good and not all are on the table
+        const offered = await page.evaluate(() => [...document.querySelectorAll('.cnd-console [data-action]')].map((e) => e.dataset.action));
+        const m = rules.moves(state).find((x) => x.cost + rules.togo(x.to) === rules.togo(state) && offered.includes(x.action ?? 'board'));
+        if (!m) throw new Error(`no good plate among ${offered}`);
         if (m.action) {
           if (!(await tap(page, `.cnd-console [data-action="${m.action}"]`))) throw new Error(`no plate for ${m.action}`);
           doing = m.action;

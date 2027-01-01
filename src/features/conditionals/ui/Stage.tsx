@@ -193,7 +193,8 @@ export default function Stage(props: Props) {
     <div className="cnd-stage">
       {kind === 'real' && !ready && <div className="cnd-loading" role="status"><span>{tx(LOADING[props.map ?? 'river'])}</span><i aria-hidden /></div>}
       <div ref={host} className="cnd-canvas" role="img" aria-label={`${props.map === 'lift' ? 'Lift' : 'River'} scene`} />
-      <div ref={tags} className="cnd-tags" aria-hidden>
+      {/* choosing who rides is about the people: the names of the pieces step back and the medallions hang on each head */}
+      <div ref={tags} className={`cnd-tags${props.choosing ? ' off' : ''}`} aria-hidden>
         {LABELS[props.map ?? 'river'].map(([n, word]) => <div key={n} className="cnd-tag" data-anchor={n}><span lang="en">{word}</span><i /></div>)}
       </div>
       <Who layer={who} />

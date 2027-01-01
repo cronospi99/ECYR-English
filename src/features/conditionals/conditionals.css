@@ -768,3 +768,18 @@
 }
 /* the flat sketch on a phone uses the height it has */
 @media (orientation: portrait) { .cnd-stage.flat .cnd-svg { inset: 26px 0 auto; height: calc(100% - 84px); } .cnd-play:has(.cnd-crew) .cnd-stage.flat .cnd-svg { height: calc(100% - 34px); } }
+.cnd-tags.off { display: none; }
+.cnd-token { min-width: 0; }
+.cnd-token strong { max-width: 100%; text-wrap: balance; }
+@media (min-width: 1600px) and (min-height: 900px) { .cnd-hud::before { width: 30vh; } }
+/* phone: the name of the level and "What if…?" share the same line without touching */
+@media (orientation: portrait) and (max-width: 700px) { .cnd-where { right: 4px; } .cnd-where span { padding: 0 7px 1px; letter-spacing: .04em; } .cnd-tubes-name { letter-spacing: .02em; } }
+@media (max-width: 380px) {
+  .cnd-where span, .cnd-tubes-name { font-size: 15px; padding-inline: 5px; }
+  .cnd-crew { gap: 3px; }
+  .cnd-lift-scale.strip { padding-inline: 5px; }
+  .cnd-lift-scale.strip p span, .cnd-lift-scale.strip p small { font-size: 14px; letter-spacing: .02em; }
+  .cnd-lift-scale.strip .cnd-lift-dial { width: 84px; }
+}
+/* the flat sketch on a small phone: the legend already names everybody, so the drawing takes the strip */
+@media (orientation: portrait) and (max-height: 700px) { .cnd-stage.flat .cnd-svg { inset: 8px 0 auto; height: calc(100% - 10px); } .cnd-play:has(.cnd-stage.flat) .cnd-legend { display: none; } }

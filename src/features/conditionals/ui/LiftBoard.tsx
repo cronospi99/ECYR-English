@@ -35,9 +35,14 @@ function Scale({ cabin, tank, limit, flat }: { cabin: number; tank: number; limi
 
 const LEVEL = { empty: ['empty', 'vacío'], half: ['half full', 'a medias'], full: ['full', 'lleno'] } as const;
 
-const DESK = '(min-width: 701px) and (min-height: 501px)';
-const watchDesk = (f: () => void) => { const m = matchMedia(DESK); m.addEventListener('change', f); return () => m.removeEventListener('change', f); };
-export const useWide = () => useSyncExternalStore(watchDesk, () => matchMedia(DESK).matches, () => false);
+const watcher = (query: string) => {
+  const sub = (f: () => void) => { const m = matchMedia(query); m.addEventListener('change', f); return () => m.removeEventListener('change', f); };
+  return () => useSyncExternalStore(sub, () => matchMedia(query).matches, () => false);
+};
+/** Room for the long scale. */
+const useWide = watcher('(min-width: 701px) and (min-height: 501px)');
+/** A computer: the copper plate has room for the summary of the gauges. */
+export const useDesk = watcher('(min-width: 1000px) and (min-height: 501px)');
 
 /** Cabin against tank. `strip`: the slim one that stays in sight while choosing who rides; `mini`: the one on the copper plate. */
 export function LiftScale({ s, strip, mini }: { s: LiftSession; strip?: boolean; mini?: boolean }) {
