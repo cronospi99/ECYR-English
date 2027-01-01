@@ -1,7 +1,7 @@
 /* The paper: paints the strokes of an Ink on a canvas, only what is new. */
 import { useEffect, useRef, type ReactNode } from 'react';
 import { cn } from '@/lib/cn';
-import { INK_COLORS, INK_H, INK_SIZES, INK_STAMPS, INK_W, inkSize, inkTool, type Ink, type Stroke } from '../game';
+import { INK_COLORS, INK_SIZES, INK_STAMPS, SHEETS, inkSize, inkTool, type Ink, type Sheet, type Stroke } from '../game';
 
 /** Paint bucket: fills the area around (x, y) that has the same colour, a little past the soft edge of the lines. */
 function flood(cv: HTMLCanvasElement, g: CanvasRenderingContext2D, x: number, y: number, hex: string) {
@@ -32,8 +32,10 @@ function flood(cv: HTMLCanvasElement, g: CanvasRenderingContext2D, x: number, y:
   g.putImageData(img, 0, 0);
 }
 
-/** Draws an Ink (white paper, 4:3) and keeps up with it stroke by stroke. */
-export function InkCanvas({ ink, className, children }: { ink: Ink; className?: string; children?: ReactNode }) {
+/** Draws an Ink (white paper) and keeps up with it stroke by stroke. `sheet` is the part of the drawing space on the
+    paper; with `tv` the box stays 4:3 and a taller or wider sheet is framed whole inside it. */
+export function InkCanvas({ ink, sheet = SHEETS[0]!, tv, className, children }: { ink: Ink; sheet?: Sheet; tv?: boolean; className?: string; children?: ReactNode }) {
+  const [ox, oy, vw, vh] = sheet;
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const cv = ref.current!;
@@ -45,7 +47,14 @@ export function InkCanvas({ ink, className, children }: { ink: Ink; className?: 
       if (!p.length) return;
       const tool = inkTool(s.w);
       const size = INK_SIZES[inkSize(s.w)];
-      if (tool === 'fill') { if (from === 0) flood(cv, g, p[0] * k, p[1] * k, INK_COLORS[s.c] ?? '#000'); return; }
+      if (tool === 'fill') { if (from === 0) flood(cv, g, (p[0] - ox) * k, (p[1] - oy) * k, INK_COLORS[s.c] ?? '#000'); return; }
+      if (tool === 'solid') {
+        g.fillStyle = INK_COLORS[s.c] ?? '#000';
+        g.beginPath(); g.moveTo(p[0] * k, p[1] * k);
+        for (let i = 2; i < p.length; i += 2) g.lineTo(p[i] * k, p[i + 1] * k);
+        g.closePath(); g.fill();
+        return;
+      }
       if (tool === 'stamp') {
         if (from > 0) return;
         g.font = `${Math.round(size * 4.2 * k + 30 * k)}px system-ui, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
@@ -90,7 +99,7 @@ export function InkCanvas({ ink, className, children }: { ink: Ink; className?: 
     };
     const full = () => {
       g.fillStyle = '#fff';
-      g.fillRect(0, 0, cv.width, cv.height);
+      g.fillRect(ox * k, oy * k, cv.width, cv.height);
       drawn = new Map();
       for (const s of ink.strokes) { seg(s, 0); drawn.set(s.id, s.p.length); }
     };
@@ -107,8 +116,9 @@ export function InkCanvas({ ink, className, children }: { ink: Ink; className?: 
       const w = cv.clientWidth || 1;
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       cv.width = Math.round(w * dpr);
-      cv.height = Math.round(w * dpr * (INK_H / INK_W));
-      k = cv.width / INK_W;
+      cv.height = Math.round(w * dpr * (vh / vw));
+      k = cv.width / vw;
+      g.setTransform(1, 0, 0, 1, -ox * k, -oy * k);
       g.lineCap = 'round';
       g.lineJoin = 'round';
       full();
@@ -118,10 +128,11 @@ export function InkCanvas({ ink, className, children }: { ink: Ink; className?: 
     resize();
     const off = ink.on((f) => (f ? full() : inc()));
     return () => { ro.disconnect(); off(); };
-  }, [ink]);
+  }, [ink, ox, oy, vw, vh]);
+  const full = vw / vh, framed = tv && Math.abs(full - 4 / 3) > 0.01;
   return (
-    <div className={cn('relative aspect-[4/3] w-full overflow-hidden bg-white', className)}>
-      <canvas ref={ref} className="absolute inset-0 h-full w-full" />
+    <div className={cn('relative aspect-[4/3] w-full overflow-hidden', framed ? 'yd-mat' : 'bg-white', className)} style={framed || Math.abs(full - 4 / 3) < 0.01 ? undefined : { aspectRatio: String(full) }}>
+      <canvas ref={ref} className={framed ? 'absolute inset-0 m-auto' : 'absolute inset-0 h-full w-full'} style={framed ? { width: `${Math.min(1, (full * 3) / 4) * 100}%`, height: `${Math.min(1, 4 / 3 / full) * 100}%` } : undefined} />
       {children}
     </div>
   );

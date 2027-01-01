@@ -3,8 +3,9 @@
    drawn in ink on a pale phosphor screen. Moves with CSS (bounce with squash and stretch, blink, springy
    antenna) and SMIL (the hose arms bend). Each game moment has its own pose:
    wave (lobby) · think (writing) · wow (the sphere charges) · sly (the vote) · happy (reveal) · party (podium). */
-import { useId, useMemo } from 'react';
+import { useId } from 'react';
 import { cn } from '@/lib/cn';
+import { useReducedMotion } from '@/lib/motion';
 
 export type Mood = 'wave' | 'think' | 'wow' | 'sly' | 'happy' | 'party';
 
@@ -182,7 +183,7 @@ function Fx({ mood }: { mood: Mood }) {
 
 export function Mascot({ mood = 'wave', size = 120, say, className }: { mood?: Mood; size?: number; say?: string; className?: string }) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, '');
-  const still = useMemo(() => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches, []);
+  const still = useReducedMotion();
   const [la, ra] = arms(mood);
   const ht = `url(#ht${id})`;
   return (

@@ -10,6 +10,7 @@ import type { DoodleClient, Shown } from '../game';
 import { useCalm, useWide } from '@/components/doodlelab/hooks';
 import { confetti } from '@/components/doodlelab/fx/overlay';
 import { HalftoneImage } from '../fx/Halftone';
+import { band } from '@/components/doodlelab/music/band';
 import { sfx } from '../fx/sfx';
 import { useSky } from '@/components/doodlelab/sky';
 import { Teletype, TvSet } from '@/components/doodlelab/ui/kit';
@@ -96,14 +97,15 @@ export function Reveal({ client }: { client: DoodleClient }) {
   const closing = !!last && !!first && last.i === last.of - 1 && last.i > 0;
   useEffect(() => {
     if (end || !last) return;
+    if (last.i > 0) sfx.hush(); // the host skipped ahead of a fanfare
     if (last.kind === 'draw') sfx.print();
     if (!closing) return;
-    const tm = setTimeout(() => setCmp(id), 2100);
+    const tm = setTimeout(() => setCmp(id), band.next(1, 1900) - performance.now());
     return () => clearTimeout(tm);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, end]);
   const fin = useRef(false);
-  useEffect(() => { if (end && last && !fin.current) { fin.current = true; confetti(); sfx.finale(); } }, [end, last]);
+  useEffect(() => { if (end && last && !fin.current) { fin.current = true; confetti(); } }, [end, last]);
   if (!last) return <Hold pose={end ? 'party' : 'fly'} text={end ? t('Mission complete!', '¡Misión cumplida!') : t('Getting the album ready…', 'Preparando el álbum…')} sub={end ? t('Look at the big screen for the album.', 'Mira el álbum en la pantalla grande.') : undefined} />;
   if (end) return <Album client={client} />;
   const prev = items.find((x) => x.i === last.i - 1);

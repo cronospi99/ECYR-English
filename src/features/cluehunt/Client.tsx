@@ -6,9 +6,10 @@ import type { HuntCard, HuntOpts, HuntPack, TeamProg } from '@/lib/clueHunt/type
 import { usesFr, allCards, answerOf, cardsOf, cleanProg, cpDone, cpDoneCount, emptyProg, fiftyFifty, hintCount, hitCount, lastSolveAt, missCount, score, solvedCount, trySolve, useHint, type SolveResult } from '@/lib/clueHunt/progress';
 import { B, BiText, N, Backdrop, fmtElapsed, useAppReady, useHuntFonts, useLive, useTick } from './ui';
 import { EMBLEMS, shortLabel } from './art';
-import { THEMES, Emb, Fx, HeroMark, Meter, Shell, useBi, useFr, useTheme } from './themes';
+import { THEMES, Emb, Fx, HeroMark, Meter, Shell, themeOf, useBi, useFr, useTheme } from './themes';
 import { HuntClient, cleanName, probeRoom } from './live';
 import { sfx, unlockAudio } from './sfx';
+import { openBand } from '@/features/events/soundtracks';
 import { AppIcon } from '@/components/icons';
 
 const ls = {
@@ -129,6 +130,8 @@ export function HuntPlay() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [code]);
   useLive(client); useTick(1000);
+  const band = client?.pack ? themeOf(client.pack) : null;
+  useEffect(() => (band ? openBand(band, true) : undefined), [band]);
   if (!client) return <Shell unknownFr={false}><Backdrop /></Shell>;
   if (client.status !== 'ok') {
     return (
@@ -178,6 +181,8 @@ export function HuntLocal() {
 }
 const LOCAL_OPTS: HuntOpts = { codes: false, drafts: false, showText: true };
 function LocalGame({ pack, slug }: { pack: HuntPack; slug: string }) {
+  const band = themeOf(pack);
+  useEffect(() => openBand(band, true), [band]);
   const key = `hunt:local:${slug}`;
   const load = () => { try { const v = JSON.parse(ls.get(key) || 'null') as { prog: TeamProg; start: number } | null; return v ? { prog: cleanProg(v.prog), start: Number(v.start) || Date.now() } : { prog: emptyProg(), start: Date.now() }; } catch { return { prog: emptyProg(), start: Date.now() }; } };
   const st = useRef(load());
@@ -389,7 +394,8 @@ function Final({ pack, prog, opts, name, emb, total, ended, local, onReset }: { 
   const done = solvedCount(prog, pack, opts), n = allCards(pack, opts).length;
   const hits = hitCount(prog, pack, opts), misses = missCount(prog, pack, opts);
   const t = lastSolveAt(prog) || total;
-  useEffect(() => { if (ended) sfx.win(); }, [ended]);
+  // in class the projector has the fanfare, and each phone only a chime of the same key
+  useEffect(() => { if (ended) { if (local) sfx.win(); else sfx.unlock(); } }, [ended, local]);
   const cpn = cpDoneCount(prog, pack, opts), lit = th.lit(cpn);
   return (
     <div className="ch-final" aria-live="polite">

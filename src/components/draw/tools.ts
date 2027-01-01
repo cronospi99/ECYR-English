@@ -22,6 +22,7 @@ import {
   Heart,
   Hexagon,
   MessageCircle,
+  MoveUpRight,
   Smile,
   PenTool,
   type LucideIcon,
@@ -61,6 +62,9 @@ export const TOOLS: Record<Tool, ToolMeta> = {
   bubble: { id: 'bubble', label: 'Speech bubble', key: 'M', icon: MessageCircle, size: 5 },
   stamp: { id: 'stamp', label: 'Stickers', key: 'D', icon: Smile, size: 0 },
 };
+
+/** The arrow of the short set of shapes: as long as the line beside it. */
+export const QuickArrow = MoveUpRight;
 
 export const TOOL_GROUPS: Tool[][] = [
   ['pencil', 'brush', 'highlighter', 'eraser', 'fill'],

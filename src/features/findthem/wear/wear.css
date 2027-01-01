@@ -79,4 +79,4 @@
   .wt-tip{min-height:32px;padding:3px 14px;font-size:14px;box-shadow:0 3px 0 var(--ink)}
   .wt-card{gap:9px;padding:10px 14px calc(8px + var(--lift))}.wt-card .ty-h{font-size:22px}.wt-card li{font-size:16px;padding-block:2px}.wt-card .ty-s-xl .ty-face{min-height:46px;font-size:20px}
 }
-@media (prefers-reduced-motion:reduce){.wt-c,.wt-podium{transition:none}.wt-c.ok,.wt-c.no,.wt-card,.wt-wait,.wt-ico-w>img{animation:none}}
+html.reduce-motion .wt-c,html.reduce-motion .wt-podium{transition:none}html.reduce-motion .wt-c.ok,html.reduce-motion .wt-c.no,html.reduce-motion .wt-card,html.reduce-motion .wt-wait,html.reduce-motion .wt-ico-w>img{animation:none}

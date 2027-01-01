@@ -8,21 +8,436 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
-DICIEMBRE 2026 — PROTOTIPO DEL JUEGO DE CONDICIONALES (EL RÍO)
+ENERO 2027 — JUEGO NUEVO: CONSEQUENCE ENGINE
 ======================================================================
 
-Sin pasos en Supabase. Es un prototipo sin arte: está en /games/conditionals,
-no aparece en el catálogo y el nombre es provisional.
+Sin pasos en Supabase. Está en Juegos → Juegos 3D. No se cambió ningún otro
+juego ni contenido.
 
-- Lógica con condicionales en inglés, del zero al mixed: se elige una condición
-  («If we…») y su resultado, y la acción cambia el río de verdad.
-- Fácil (4 personas), Medio (6 personas y «What if…?») y Difícil (3 casos, una
-  sola cuerda, retroceso explicando la causa y regla de las orillas).
-- Regla de la balsa: X+X, X+Y y Y+Z pueden ir juntos; X+Z no. Reman X y Y.
-- Ayuda en español, glosario al tocar las palabras y cuaderno de errores.
-- Prueba automática: npm run test:conditionals (recorre todos los estados;
-  ninguno deja al jugador sin salida).
-- Plan completo del juego: docs/plan-juego-condicionales.md
+  • Acertijos de lógica en 3D para practicar gramática, en una ciudad
+    sumergida de los años 40 con diseño propio. Cinco modos y cinco mapas:
+      - Conditions (zero a mixed conditionals): The River y The Pressure Lift.
+      - Deduction (must, might, can't): seis casos en el muelle del río.
+      - Sequence (before, after, until): The Tidal Lock.
+      - Balance (comparativos, too / enough): The Ballast Room.
+      - Testimony (estilo indirecto): The Records Room.
+  • Cada oración que se escoge ocurre de verdad en la escena: si es falsa,
+    se ve por qué. Niveles fácil, medio y difícil; de A2 a C1.
+  • Menú con compuerta 3D que se abre, tutorial animado, ayuda en español,
+    cuaderno, música propia en cada mapa y calidad gráfica automática.
+  • En el río, las personas bajan por una escalera y una pasarela hasta la
+    balsa. El juego avisa que alguien debe remar para devolverla.
+  • Más modelado en The Ballast Room y The Records Room.
+  • Pruebas: npm run test:conditionals y las demás test:conditionals-*.
+  • Notas técnicas: docs/RELEVO-CONDICIONALES.md.
+  • Sin comprobar todavía: fluidez y sonido en celulares y computadores
+    reales, Safari y Firefox.
+
+
+======================================================================
+DICIEMBRE 2026 — MÁS ESPACIO PARA DIBUJAR EN EL CELULAR
+======================================================================
+
+Sin pasos en Supabase. Solo cambia la versión móvil de You Draw y Pass the
+Doodle: en PC, tableta y proyector las herramientas siguen igual. No se
+cambió ningún texto, pregunta ni audio que ya existiera.
+
+  • La hoja ocupa casi toda la pantalla: con el celular parado mide entre
+    1,8 y 2 veces lo que medía. Acostado, la hoja es ancha.
+  • Una sola barra con las herramientas: pinceles, borrador, formas,
+    stickers, tamaño y color, y deshacer. Cada grupo se despliega con un
+    toque y se guarda solo al escoger o al volver a dibujar.
+  • La última tecla de la barra abre todas las herramientas juntas y las
+    vuelve a minimizar. La hoja no se mueve ni se borra nada.
+  • Si se gira el celular con algo dibujado, la hoja se conserva; en blanco,
+    toma la forma de la pantalla.
+  • El proyector, quien adivina, quien llega tarde y el álbum ven el dibujo
+    completo y sin estirar.
+  • Pieza común: src/components/doodlelab/ui/DrawDesk.tsx.
+
+
+======================================================================
+DICIEMBRE 2026 — NUEVO JEFE EN LANGUAGE DEFENDERS: DO NOT DISTURB
+======================================================================
+
+Sin pasos en Supabase. El Duro sigue igual, y no se cambió ningún texto,
+pregunta ni audio que ya existiera.
+
+  • Jefe nuevo, "Do Not Disturb": un estudiante que no despega los ojos de
+    un teléfono gigante, con audífonos a todo volumen, las notificaciones
+    dándole vueltas y una mochila que es una batería.
+  • Ocupa dos carriles. Cada tanto se para a ver un video, siente los golpes
+    un segundo tarde y, cuando le queda menos del 40 % de vida, se queda sin
+    batería y corre a buscar cargador.
+  • En las batallas los dos jefes se turnan, con la misma frecuencia de
+    antes. En Boss Exam se elige contra cuál jugar; El Duro queda marcado
+    mientras no se escoja otro.
+  • Tiene su ficha en el álbum, con frases cortas en inglés.
+  • Modelado en código como los demás personajes, sin imágenes ni marcas.
+
+
+======================================================================
+DICIEMBRE 2026 — LANGUAGE DEFENDERS: MÁS OLEADAS, OTRAS UNIDADES Y VARIOS DEDOS
+======================================================================
+
+Sin pasos en Supabase. No se cambió ningún texto, pregunta ni audio que ya
+existiera.
+
+  • Más oleadas con la partida empezada: botones − y + junto al letrero
+    "Wave", hasta 30. Se quitan solo las que no han salido.
+  • Al terminar, el botón "Keep playing: +3 waves" sigue la misma partida
+    con los mismos defensores, puntos y racha.
+  • Cambiar las unidades sin salir: botón de la diana arriba a la derecha.
+    La batalla espera mientras se marcan o desmarcan niveles, unidades y
+    temas de la app, y la siguiente pregunta ya sale de ahí. En la batalla
+    de clase el cambio llega también a los celulares de los estudiantes.
+  • Las oleadas y las unidades se cambian en la batalla clásica, sola o con
+    la clase. La carrera, Book Blitz y Boss Exam siguen como estaban.
+  • Pantalla táctil: varios dedos a la vez, cada uno con su propio toque, y
+    dos dedos ya no abren el menú del clic derecho.
+  • En celular horizontal los botones de arriba caben en una sola fila y el
+    panel de unidades se puede desplazar entero.
+  • Pruebas nuevas: oleadas y unidades en plena partida, y dos dedos a la
+    vez.
+
+
+======================================================================
+DICIEMBRE 2026 — LANGUAGE DEFENDERS NÍTIDO DE PRINCIPIO A FIN
+======================================================================
+
+Sin pasos en Supabase. No se cambió ningún texto, pregunta, audio ni
+personaje.
+
+  • La resolución ya no baja durante la partida: es la misma en el menú y en
+    la última oleada. Antes, cuando el equipo no llegaba a 60 cuadros por
+    segundo, el juego recortaba puntos de la imagen y se veía pixelado.
+  • Tampoco se apagan el brillo ni el color de la escena a mitad de partida.
+  • La imagen se arma en menos pasos: cada cuadro cuesta cerca de un 10 %
+    menos con el mismo aspecto.
+  • Si el equipo va lento, lo que se aligera ahora es lo que casi no se
+    nota: cada cuánto se rehacen las sombras y el resplandor, y cuántas
+    partículas vuelan.
+  • Prueba nueva: se fuerza el juego a ir lento y se revisa que la
+    resolución no cambie en ningún momento, en PC y en celular.
+
+
+======================================================================
+DICIEMBRE 2026 — FORMAS EN YOU DRAW Y PASS THE DOODLE
+======================================================================
+
+Sin pasos en Supabase. No se cambió ningún texto, palabra ni audio.
+
+  • Seis formas nuevas en los dos juegos: línea, flecha, rectángulo,
+    círculo, triángulo y estrella, en una fila junto a las herramientas.
+  • Se arrastra el dedo para ponerla del tamaño que se quiera, viéndola
+    mientras se arrastra. Con un toque sale una de buen tamaño.
+  • "Filled shapes" las pone rellenas en vez de solo con borde.
+  • Usan el color y el grosor elegidos; deshacer quita la forma entera, y
+    el borrador y el balde funcionan sobre ellas.
+  • Lo casi redondo queda redondo y lo casi recto queda recto.
+  • Prueba nueva: node scripts/test-draw-shapes.mjs (va en npm test).
+
+
+======================================================================
+DICIEMBRE 2026 — MEJOR IMAGEN EN TWO TRUTHS, BORDER HOP Y FIND THEM
+======================================================================
+
+Sin pasos en Supabase. No se cambió ningún texto, palabra ni audio.
+
+  • Two Truths & a Lie: la esfera ya no tiene dientes de sierra. Cada pieza
+    tiene bordes redondeados y acabado de cerámica esmaltada, y las piezas
+    se hacen sombra entre ellas al caer y al estallar.
+  • Border Hop: los continentes tienen relieve y dan sombra sobre el mar, y
+    el fondo del océano tiene textura. Las estrellas son redondas.
+  • Find Them: cielo con nubes y sol, hojas de los árboles con el doble de
+    detalle y filo liso, y sombra de contacto bajo los pies de cada persona.
+  • Two Truths y Find Them miden cada cuadro y bajan solos el detalle si el
+    equipo no alcanza 60 por segundo. Los celulares y equipos sencillos usan
+    una versión más liviana.
+
+
+======================================================================
+DICIEMBRE 2026 — STAR GALACTIC TRIVIA SIN DIENTES DE SIERRA
+======================================================================
+
+Sin pasos en Supabase. No se cambió ninguna pregunta, texto ni audio.
+
+  • Bordes lisos: las tarjetas, los números, los aros del piso y las
+    siluetas ya no se ven en escalones, también en equipos sencillos.
+  • Sombras de verdad: los atriles, el robot, la rueda y el trofeo hacen
+    sombra en el piso y entre ellos.
+  • Texturas: metal cepillado y filos dorados en los atriles, laca en el
+    robot, letras y marcadores con el doble de detalle.
+  • Efectos: el reflejo del piso es suave, los focos dejan su luz en el
+    suelo y hay polvo brillante en los rayos.
+  • El juego mide cada cuadro. Si el equipo no alcanza 60 por segundo, baja
+    solo el detalle; si le sobra fuerza, dibuja con más nitidez.
+
+
+======================================================================
+DICIEMBRE 2026 — ENGLISH RACERS Y ENGLISH RUN MÁS LIVIANOS
+======================================================================
+
+Sin pasos en Supabase. No se cambió ningún texto, palabra ni audio.
+
+  • English Racers: las pistas se dibujan por zonas. Lo que queda detrás de
+    la cámara o fuera de las sombras y reflejos ya no se envía a la tarjeta
+    gráfica. De cerca todo se ve igual; de lejos, el público, los karts y
+    sus sombras usan figuras más simples. El tráfico y los peatones que no
+    salen en pantalla tampoco se envían. En promedio, la mitad de triángulos
+    en las 11 pistas.
+  • English Run: lo que vuela lejos ya no desaparece antes de salir de la
+    pantalla.
+  • Al salir de los dos, la memoria de la tarjeta gráfica queda libre de
+    inmediato. Antes, después de entrar y salir varias veces, el navegador
+    podía dejar algún juego en negro.
+  • Language Defenders: la mina de 25 (Pop Quiz) ya no se ve con una malla
+    de puntos mientras se prepara. Ahora sale del piso y enciende su luz
+    roja cuando está lista. Antes de sembrar, la vista previa de cualquier
+    defensor es transparente y limpia. Lo demás del juego sigue igual.
+  • Medidor: abre cualquier página de la app con ?medir=1 al final de la
+    dirección (por ejemplo, /racers?medir=1) y aparece un panel con cuadros
+    por segundo, draw calls, triángulos y memoria en todos los juegos 3D de
+    esa pestaña. «Guardar como antes» deja un punto de comparación. En
+    English Racers, ?medir=1&opt=0 lo muestra como estaba antes. Se quita
+    con ?medir=0 o cerrando la pestaña. Los estudiantes no lo ven.
+  • Para juegos nuevos: src/lib/gfx (zones: cortar por zonas y detalle según
+    la distancia; swarm: cosas que se mueven; free: cierre completo).
+    Prueba: npm run test:gfx.
+
+
+======================================================================
+DICIEMBRE 2026 — TOO GOOD TO BE TRUE: TIEMPO, TURNOS Y PUNTOS
+======================================================================
+
+Sin pasos en Supabase. No se cambió ningún texto, palabra ni audio.
+
+  • Sin respuesta en 15 segundos = −50 puntos. Es una opción: viene apagada
+    y se enciende antes de empezar («No answer in 15 seconds») o durante la
+    partida, debajo del reloj («Time's up: −50»). El juego la recuerda. Son
+    50 justos y el puntaje puede quedar bajo cero, como con una palabra real.
+    El reloj sigue esperando «Start timer» en cada turno.
+  • Dar el turno: un clic en el nombre de un equipo o de un estudiante. El
+    reloj vuelve a 15 y espera; el orden sigue desde ahí. Con un resultado
+    abierto, el mismo clic también lo cierra.
+  • Botón «Fix points»: sumar o restar 50 y 100, o escribir el puntaje. Cada
+    cambio se puede deshacer y el reloj espera mientras tanto. Está en la
+    partida y entre tableros; no sale cuando un estudiante juega solo.
+
+
+======================================================================
+DICIEMBRE 2026 — LOS EFECTOS DE LOS JUEGOS SE VEN EN CUALQUIER COMPUTADOR
+======================================================================
+
+Sin pasos en Supabase. No se cambió ningún texto, palabra ni audio.
+
+  • Las animaciones de los juegos y de la app ya no dependen de los «Efectos
+    de animación» de Windows (ni de «Reducir movimiento» en Mac o iPhone).
+    En un PC con ese ajuste apagado, el loro de Pass the Doodle y otros
+    efectos salían quietos.
+  • El único interruptor es «Reduce motion», en Profile, para quien se marea.
+    Viene apagado.
+  • Si un escenario 3D no arranca o la tarjeta gráfica se reinicia, el juego
+    lo vuelve a intentar solo: Two Truths, Star Galactic Trivia, English Run,
+    English Racers y Border Hop.
+  • En un PC cuyo navegador no usa la tarjeta gráfica, los juegos 3D muestran
+    un aviso corto con el ajuste que hay que encender. No tapa el juego y se
+    cierra con la X.
+
+
+======================================================================
+DICIEMBRE 2026 — LLEGAR TARDE Y MÁS RONDAS EN LOS JUEGOS DE DIBUJO
+======================================================================
+
+Sin pasos en Supabase. No se cambió ningún texto, palabra ni audio.
+
+En Pass the Doodle y You Draw, con la partida ya empezada:
+  • Botón «Agregar jugadores» en la barra de abajo: abre el QR y el código
+    en grande. El código también queda siempre en la barra, y un letrero
+    avisa quién acaba de entrar.
+  • Botones − y + junto a «Ronda 3/8» para quitar o agregar rondas.
+  • Quien se desconecta y vuelve recupera su lugar. Si vuelve desde otro
+    celular o navegador, se le pregunta «¿eres tú?». El juego lo espera
+    unos segundos antes de seguir sin él.
+
+You Draw:
+  • Quien llega tarde adivina de una vez y entra a la ruleta en la próxima
+    ronda. Empieza con el puntaje más bajo del momento.
+  • Si llega con el dibujo empezado, el turno no lo espera y a quien dibuja
+    no se le restan puntos por él.
+  • En el podio: elegir cuántas rondas más y «Seguir jugando», con los
+    mismos jugadores y puntos.
+
+Pass the Doodle:
+  • Quien llega mientras escriben, escribe su propia historia. Después
+    recibe una copia de una historia en curso y la lleva por otro camino;
+    al final se muestra justo después de la original. Con poco tiempo,
+    entra en la ronda siguiente.
+  • + alarga las historias (hasta 10 rondas).
+  • Al final, «Otra ronda»: historias nuevas con todos los de la sala, y el
+    álbum conserva las anteriores.
+
+Pruebas: scripts/test-doodlelab-late.mjs (partidas sin navegador, en npm
+test) y casos nuevos en test-doodle.mjs y test-youdraw.mjs (navegador).
+
+
+======================================================================
+DICIEMBRE 2026 — MÚSICA Y EFECTOS A RITMO EN LOS JUEGOS DE CLASE
+======================================================================
+
+Sin pasos en Supabase. No se borró ningún texto ni audio: la música de antes
+sigue en el proyecto y suena si las piezas nuevas no cargan.
+
+Ahora siguen la misma lógica de Pass the Doodle, You Draw y Star Galactic
+Trivia: una pieza para cada momento, efectos en el mismo tono y a ritmo,
+ruletas que paran en el golpe final, últimos segundos que terminan en cero y
+música que baja mientras leen, escuchan o hablan.
+
+Con su misma melodía, renovada:
+  • Phrasal Verb Roulette: tablero, pensar, ruleta, reloj, resultados y
+    premio. La rueda dura 4 segundos (antes 4,6) y la música va un poco más
+    rápida.
+  • Bingo: sus seis músicas tienen ahora sala, partida y final. El sorteo
+    con carta dura entre 5,3 y 7,7 segundos según la música (antes 7,3).
+  • Border Hop: versión tranquila para pensar en el mapa. La ruleta de
+    estudiantes dura 6,5 segundos (antes unos 5).
+  • Clue Hunt: sus tres músicas. Puertas, luces y pistas suenan a ritmo.
+  • Two Truths & a Lie: sala, escribir, votar, últimos 10 segundos,
+    conversar y podio. Los celulares solo suenan con lo de cada estudiante.
+  • Too Good to Be True: buscar al impostor, últimos segundos y podio, un
+    poco más rápida. El botón de música también apaga los efectos.
+
+No tenían música y ahora tienen la suya:
+  • Would You Rather: la palabra FREEZE cae justo en cero. Elegir un nombre
+    dura 2 segundos (antes 1,7).
+  • Word Rain: entran más instrumentos con cada ola.
+  • Sentence Builder: cada palabra puesta es la siguiente nota.
+  • Spelling Bee: la banda baja mientras se dice la palabra. La primera
+    palabra espera 1 segundo (antes 0,25).
+  • Fast Match: una capa más por cada multiplicador y final en cero.
+
+  • Las cartas de los profes tienen una fanfarria distinta para cada rango.
+
+
+======================================================================
+DICIEMBRE 2026 — MÚSICA Y EFECTOS A RITMO: JUEGOS DE ACCIÓN Y 3D
+======================================================================
+
+Sin pasos en Supabase. No cambió ningún texto, pregunta ni regla, y no se
+borró ningún audio. Cada juego conserva sus melodías de siempre; ahora la
+música sigue el momento del juego y los efectos suenan en su mismo tono.
+
+En todos: lo que hace el jugador suena al instante y el resto de sus notas
+cae con el pulso; lo que hace el juego solo (campanas, avisos, premios)
+espera el siguiente pulso; las cuentas regresivas llegan a cero en el primer
+tiempo de un compás, con un segundo por cada dos pulsos; y mientras se lee o
+se escucha, la música baja y se apaga un poco.
+
+  • Class Wars: música de menú, de examen y de podio, y un carácter propio
+    para cada modo. El tres, dos, uno cae en el ritmo y los puestos del podio
+    suben de a uno por pulso.
+  • Impostor (clásico y videojuego): una versión para roles, pistas,
+    discusión, votación, alarma, victoria y derrota.
+  • English Racers: cada pista arranca su canción en el GO y la meta la
+    cierra. Los resultados y el podio traen su propia parte.
+  • English Run: la melodía crece a 8 compases y se acelera con la carrera.
+    La pregunta para revivir tiene su reloj a ritmo.
+  • Language Defenders y English Defenders: las mismas canciones suenan
+    suaves entre oleadas y completas en la batalla, cambiando en compás.
+    El reproductor anterior de English Defenders queda en music-classic.js.
+  • Taxi Rush: la canción empieza en el GO, los últimos diez segundos del
+    turno suben hasta la nota final y los resultados siguen desde ahí.
+  • Da World, Find Them!, Wear Them! y Where Is It? no tenían música. Ahora
+    tienen una melodía original suave y efectos de acierto y error. Se apaga
+    con el botón de nota de la barra (en Da World, con el de sonido), y la
+    página lo recuerda.
+  • La música nueva se toca con código en vivo: no hay archivos que bajar.
+    El reloj común está en src/lib/soundtrack/pulse.ts. Después de tocarlo:
+    node scripts/build-pulse.mjs. Prueba: npm run test:game-music.
+
+
+======================================================================
+DICIEMBRE 2026 — ENGLISH RACERS: SALTO VISUAL
+======================================================================
+
+Sin pasos en Supabase. No cambió ningún texto, pregunta, audio ni la forma
+de manejar: la misma carrera simulada da el mismo resultado que antes.
+
+  • Las 11 pistas tienen materiales con grano, relieve y desgaste (ruido
+    procedural, normal mapping y roughness map), sombra en los rincones
+    (ambient occlusion) y sombras de sol suaves y con dirección.
+  • La luz atraviesa las hojas y se nota en la piel, la ropa y la nieve
+    (subsurface scattering), y un borde de luz recorta los carros (fresnel).
+  • El agua y las calles mojadas reflejan la escena (planar reflection): mar,
+    laguna, estanque y hielo, y el piso de Tejados, Nueva York, Londres,
+    Tokio y Neón. El Cañón es seco y no lleva reflejo.
+  • Cáusticas bajo el agua, en los muelles y en los charcos.
+  • Niebla baja que se mueve, brillo en luces y neones, y color de cine
+    (ACES filmic) con un tono propio para cada pista.
+  • Tres niveles de calidad. El juego elige uno según el equipo, lo baja solo
+    si pierde fluidez y recuerda por una semana el que le sirvió:
+      - Alta: todo en vivo, reflejo en cada cuadro y rayos de sol.
+      - Media: reflejo más pequeño y un cuadro sí y otro no; la oclusión sale
+        de un mapa calculado al cargar la pista.
+      - Baja (celulares sencillos): reflejo del cielo, halos en vez de
+        brillo, y oclusión y sombras lejanas ya calculadas.
+  • En la pausa hay un ajuste nuevo, «Graphics · Calidad gráfica», para
+    elegirla a mano. Para probar sin guardar: ?racersq=light, mid o high.
+  • En la pantalla de elegir carro, el brillo azul ya no tapa el carro.
+  • Todas las texturas nuevas se calculan por código en
+    src/features/racers/look. No se descargó ninguna imagen de terceros.
+
+
+======================================================================
+DICIEMBRE 2026 — BANDA SONORA DE PASS THE DOODLE Y YOU DRAW
+======================================================================
+
+Sin pasos en Supabase. No se borró ningún texto de las actividades ni audio.
+
+  • Los dos juegos tienen música original de estilo años 60, de la era
+    espacial: «Doodle in Orbit» para Pass the Doodle y «You’re on the Air!»
+    para You Draw. Cada momento tiene su pieza: sala, escribir, dibujar,
+    describir, elegir palabra, últimos 10 segundos, revelación y podio.
+  • Los efectos los tocan los mismos instrumentos, en el mismo tono y a
+    ritmo con la música.
+  • La ruleta de You Draw gira a compás: los últimos pines pasan 4, 3, 2 y
+    1 por pulso y el nombre sale en el golpe final. Dura 4 segundos (antes
+    3,4) y el resultado de cada ronda queda 8 segundos (antes 7).
+  • Los últimos 10 segundos de cada turno terminan justo en cero, y la
+    cuenta 3, 2, 1 y el podio también siguen la música.
+  • En You Draw los celulares solo suenan con lo de cada estudiante («tu
+    turno», acierto, casi); la ruleta y el podio suenan en el proyector.
+  • La canción anterior, «Hoodie Weather», ya no suena ni sale en los
+    créditos. El archivo sigue en public/audio/hoodie-weather.mp3; no hay
+    una licencia anotada, conviene aclararla antes de vender la plataforma.
+  • Origen y licencia de la música nueva: public/audio/doodle-lab/
+    LICENSE.txt. Cómo cambiarla: scripts/soundtrack/README.md.
+
+
+======================================================================
+DICIEMBRE 2026 — STAR GALACTIC TRIVIA: BANDA SONORA PROPIA
+======================================================================
+
+Sin pasos en Supabase. No se borró ni cambió contenido (textos ni audios).
+
+  • Star Galactic Trivia tiene música original, hecha para este juego: disco
+    espacial de concurso. La melodía canta «Star Galactic Trivia» y la banda
+    responde con dos palmas.
+  • Cada momento tiene su pieza: portada, entrada, pregunta, cuenta final,
+    suspenso, respuesta, acierto, error, trampa, rueda y gran final.
+  • Todo va a 120 pulsos por minuto: cada segundo del reloj son dos tiempos.
+    La cuenta final termina justo al acabarse el tiempo, hay un instante de
+    silencio antes de la respuesta y los clics de la rueda salen de su giro.
+  • La música baja durante la pregunta para poder leer y hablar. El botón ♪
+    apaga todo, y al volver la música sigue donde iba.
+  • iPhone: el sonido arranca con el primer toque y está preparado para sonar
+    con el interruptor de silencio puesto (falta probarlo en uno real).
+  • La entrada de la pregunta dura 2 segundos (antes 1,65) y la rueda 4,5
+    (antes 4,2) para caer a compás.
+  • La música anterior sigue en el proyecto (sgt-audio.js) y suena si los
+    archivos nuevos no cargan.
+  • Origen y licencias: public/modules/jeopardy/audio/LICENCIA.txt.
+
 
 ======================================================================
 DICIEMBRE 2026 — TAXI RUSH DE NOCHE CON LLUVIA, FIND THEM! Y WEAR THEM!
@@ -59,6 +474,20 @@ Sin pasos en Supabase. No se borró ni cambió contenido (textos ni audios).
   • Find Them! en celular acostado: el botón de arrastrar es solo un icono
     y ya no tapa a la gente. En vertical la cámara empieza más cerca.
   • Wear Them! abre con la ropa ya dibujada.
+
+======================================================================
+DICIEMBRE 2026 — BINGO: LAS PALABRAS LARGAS CABEN COMPLETAS EN EL CARTÓN
+======================================================================
+
+Sin pasos en Supabase. Los textos y las imágenes no cambian.
+
+  • En celulares pequeños y pantallas bajas el cartón se encogía y cortaba
+    palabras como «photographer» o el segundo renglón de «Queen Elizabeth
+    II». Ahora ocupa todo el ancho y solo se hace más bajito.
+  • Si una palabra aún no cabe, su letra se achica lo justo. En el Diwali el
+    francés también se lee completo, ya no termina en puntos suspensivos.
+  • Medido en los 42 cartones y 9 tamaños de pantalla (de 320×568 a
+    1920×1080): ninguna palabra cortada ni partida.
 
 ======================================================================
 DICIEMBRE 2026 — PRUEBAS AUTOMÁTICAS AL DÍA (BINGO, DOCENTE Y ESTUDIO)

@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { relayConfigured } from '@/lib/relay';
+import { TITLES } from '@/components/doodlelab/music/band';
 import { MusicCredit } from '@/features/games/music';
 import { t } from '@/features/classwars/i18n';
 import { useCalm, useMedia, useWide } from '@/components/doodlelab/hooks';
@@ -129,7 +130,7 @@ export function Home() {
             ))}
           </div>
           <div className="w-full min-[900px]:col-span-2">
-            <MusicCredit className="mx-auto mt-3 w-fit max-w-full rounded-full bg-[#061c2c]/75 px-4 py-1 !opacity-100" />
+            <MusicCredit title={TITLES.doodle} className="mx-auto mt-3 w-fit max-w-full rounded-full bg-[#061c2c]/75 px-4 py-1 !opacity-100" />
             {!relayConfigured() && <p className="mx-auto mt-3 w-fit rounded-2xl bg-[#061c2c]/80 px-4 py-3 text-center text-[14px] font-bold">{t('The live game server is not set up in this deployment (VITE_RELAY_URL).', 'El servidor de juego en vivo no está configurado en este despliegue (VITE_RELAY_URL).')}</p>}
           </div>
         </div>

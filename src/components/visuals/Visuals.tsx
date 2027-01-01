@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/motion';
 import { ChevronLeft, ChevronRight, Download, ImageIcon, Images, Maximize2, Minus, Plus, X } from 'lucide-react';
 import { LevelChip } from '@/components/ui/Misc';
 import { visualUrl, type Visual } from '@/content/visuals';

@@ -7,7 +7,8 @@
  * review of every answer.
  */
 import { useMemo, useState, type ReactNode } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/motion';
 import { ArrowRight, Headphones, ImageIcon, Loader2, Mic, RotateCcw, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Page } from '@/components/ui/Page';

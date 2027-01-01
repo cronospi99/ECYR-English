@@ -1,0 +1,77 @@
+{
+ "bpm": 180,
+ "mark": 0.05,
+ "head": 0.25,
+ "cues": {
+  "theme": {
+   "src": "theme.0a725ec3.mp3",
+   "beats": 160
+  },
+  "board": {
+   "src": "board.99721905.mp3",
+   "beats": 32
+  },
+  "think": {
+   "src": "think.463bb6f7.mp3",
+   "beats": 48
+  },
+  "hurry": {
+   "src": "hurry.21cd7252.mp3",
+   "beats": 15,
+   "shot": true
+  },
+  "results": {
+   "src": "results.917c2564.mp3",
+   "beats": 32
+  },
+  "prize": {
+   "src": "prize.f31a30e5.mp3",
+   "beats": 56,
+   "intro": 24
+  }
+ },
+ "sheet": {
+  "aid": [
+   0.0,
+   1.1333
+  ],
+  "click": [
+   1.2,
+   0.4833
+  ],
+  "coin": [
+   1.75,
+   1.3333
+  ],
+  "jackpot": [
+   3.15,
+   1.8667
+  ],
+  "pass_": [
+   5.1,
+   1.1333
+  ],
+  "spin": [
+   6.3,
+   6.0
+  ],
+  "start": [
+   12.35,
+   1.3333
+  ],
+  "tick": [
+   13.75,
+   0.6333
+  ],
+  "time": [
+   14.4499,
+   1.1333
+  ],
+  "wrong": [
+   15.6499,
+   1.3333
+  ]
+ },
+ "effects": "sheet.d7915c0e.mp3",
+ "end": 12
+}

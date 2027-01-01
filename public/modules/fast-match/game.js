@@ -265,13 +265,26 @@
     paintHud();
     $('#word').textContent = '—';
     $('#opts').innerHTML = '';
-    countdown(function () {
+    countdown(function (go) {
       A.startRound({ meta: { game: 'fast-match', pack: pack.id, mode: mode, seconds: SECONDS } });
       st.running = true;
-      st.last = performance.now();
+      st.last = go || performance.now(); // the clock starts on the hit of GO
+      music();
       nextQuestion();
       raf = requestAnimationFrame(tick);
     });
+  }
+  /** Four layers of the same music, one for each multiplier, and the last ten seconds land on zero. */
+  function music() {
+    var b = A.band;
+    if (!b || !b.ok || !st.running) return;
+    b.count(st.last + st.left, 'play' + mult());
+  }
+  function layer() {
+    var b = A.band;
+    if (!b || !b.ok || b.playing() === 'hurry' || st.left < 11500) return;
+    b.swap('play' + mult());
+    b.con.play('hurry', { at: st.last + st.left - 10000 });
   }
 
   function countdown(done) {
@@ -279,6 +292,25 @@
     ov.className = 'countdown';
     document.body.appendChild(ov);
     var n = 3;
+    var b = A.band;
+    if (b && b.ok) {
+      // three, two, one with the swing of the music (one beat and a half, one and a half, one) and GO on the hit
+      b.stop(0.12);
+      var t0 = performance.now() + 60;
+      [0, 1.5, 3].forEach(function (k, i) {
+        b.hit('count' + (i + 1), { at: t0 + k * b.beat });
+        setTimeout(function () {
+          ov.innerHTML = '<span>' + (3 - i) + '</span>';
+        }, t0 + k * b.beat - performance.now());
+      });
+      var go = t0 + 4 * b.beat;
+      b.hit('go', { at: go });
+      setTimeout(function () {
+        ov.remove();
+        done(go);
+      }, go - performance.now());
+      return;
+    }
     (function step() {
       if (n === 0) {
         ov.remove();
@@ -320,7 +352,7 @@
     var secs = Math.ceil(st.left / 1000);
     if (secs !== lastSec) {
       lastSec = secs;
-      if (secs <= 5 && secs > 0) A.sfx('tick');
+      if (secs <= 5 && secs > 0 && !(A.band && A.band.ok)) A.sfx('tick'); // the music counts them
     }
     if (st.left <= 0) {
       st.left = 0;
@@ -431,13 +463,15 @@
       if (mult() > before) {
         comboBurst('COMBO ×' + mult() + '!');
         A.sfx('combo');
-      } else A.sfx('ok');
+        layer();
+      } else A.sfx('ok', Math.min(5, ((st.streak - 1) % 5) + 1));
     } else {
       btns[k].classList.add('wrong');
       if (st.streak >= 3) A.toast('💥 Racha perdida');
       st.streak = 0;
       st.misses.push(c.item);
       A.sfx('bad');
+      layer();
       A.flash($('#wordCard'), 'shake');
     }
     paintHud();
@@ -460,6 +494,7 @@
   function pause() {
     if (!st || !st.running) return;
     st.running = false;
+    if (A.band && A.band.ok) A.band.stop(0.2);
     cancelAnimationFrame(raf);
     // An answered question waiting for the next one resumes with a fresh question.
     var resumeNext = !!st.wait;
@@ -476,6 +511,7 @@
             if (!st || st.over) return;
             st.running = true;
             st.last = performance.now();
+            music();
             if (resumeNext) nextQuestion();
             raf = requestAnimationFrame(tick);
           },
@@ -518,7 +554,8 @@
     var prev = A.load(bestKey(st.pack.id, st.secs), 0);
     var record = st.score > prev;
     if (record) A.save(bestKey(st.pack.id, st.secs), st.score);
-    A.sfx(stars >= 2 ? 'win' : 'lose');
+    // the music has just landed on zero: the result comes two beats later
+    A.closing(stars >= 2 ? 'win' : 'lose', A.band && A.band.ok ? 2 * A.band.beat : 0);
     var seen = {};
     var misses = st.misses.filter(function (x) {
       return seen[x.en] ? false : (seen[x.en] = 1);

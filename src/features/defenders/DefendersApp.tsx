@@ -7,6 +7,7 @@ import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MARKUP } from './markup';
 import { neonIcons } from './icons';
+import { manyFingers } from './touch';
 import './legacy.css';
 import './skin.css';
 
@@ -33,6 +34,7 @@ export default function DefendersApp() {
     const ua = navigator.userAgent;
     if (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) el.classList.add('ld-ios');
     const stopIcons = neonIcons(el); // every emoji in the UI becomes a neon icon
+    const stopFingers = manyFingers(el); // two people can tap at once, and no right-click menu
     const prevTitle = document.title;
     document.title = 'Language Defenders — Learn · Defend · Win';
     const prevOverflow = document.body.style.overflow;
@@ -62,6 +64,7 @@ export default function DefendersApp() {
     return () => {
       gone = true;
       stopIcons();
+      stopFingers();
       el.removeEventListener('click', onClick);
       dispose?.();
       el.innerHTML = '';

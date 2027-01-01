@@ -5,6 +5,7 @@ import { loadBingoPack } from '@/lib/eventBingo/packs';
 import { cleanName, themeFrom, type BItem, type BPack, type BTheme } from '@/lib/eventBingo/types';
 import { BingoClient } from './live';
 import { BingoCard, Bunting, ThemeIcon, Shield } from './Card';
+import { useBingoPhone } from './music';
 import { Confetti, FONTS_DIWALI, FONTS_ROYAL, useAppReady, useFonts, useLive, useTick, useTyped } from '../ui';
 import { sfx, unlockAudio } from '../audio';
 import './bingo.css';
@@ -89,6 +90,7 @@ export function BingoPlay() {
     return () => { off(); clearTimeout(t); c.close(); };
   }, [code, nav]);
   useEffect(() => { if (slug) void loadBingoPack(slug).then(setPack); }, [slug]);
+  useBingoPhone(pack?.theme);
   useLive(client); useTick(1000);
 
   const theme = pack?.theme ?? themeOfSlug(slug);

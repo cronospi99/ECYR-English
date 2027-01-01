@@ -3,6 +3,7 @@
  * `fallback`; cuando el 3D está listo aparece con un fundido suave.
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { lessMotion } from '@/lib/motion';
 import type { Traits } from '../traits';
 import { castFor, WearStage, type Focus, type Who } from './stage';
 
@@ -52,7 +53,7 @@ export function RealHero({ who, traits, focus, seed, cheer, oops, label, fallbac
     let live = true;
     let lost = 0;
     let unwait: (() => void) | null = null;
-    const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = lessMotion();
     const small = Math.min(window.innerWidth, window.innerHeight) < 600 || (navigator.hardwareConcurrency || 8) <= 4;
     const s0 = seed0.current;
     // WebGPU primero; si el dispositivo falla al crear la escena o se pierde (drivers de móvil inestables), se

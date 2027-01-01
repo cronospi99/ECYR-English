@@ -118,6 +118,12 @@ const SOLO3D: Fav[] = [
     sub: ['3D karts · 11 tracks · solo or with your class', 'Karts en 3D · 11 pistas · solo o con tu clase'],
     bg: 'linear-gradient(120deg,#ff3d6e 0%,#ff8a3d 45%,#ffd23f 100%)',
   },
+  {
+    id: '/games/conditionals', to: '/games/conditionals', name: 'Consequence Engine',
+    poster: { src: '/covers/consequence-engine.webp', src2x: '/covers/consequence-engine-2x.webp', w2x: 1344, h: 540 },
+    sub: ['3D logic puzzles · conditionals, deduction, sequence, comparatives and reported speech · A2–C1', 'Acertijos de lógica en 3D · condicionales, deducción, secuencia, comparativos y estilo indirecto · A2–C1'],
+    bg: 'linear-gradient(135deg,#0c2f33 0%,#7a4a24 100%)',
+  },
 ];
 const FAVS: Fav[] = [
   ...SOLO3D,
@@ -201,7 +207,12 @@ export function LiveGames() {
         <>
           <h2 className="text-title-2 mb-3 px-1">{t('3D games', 'Juegos 3D')}</h2>
           <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {soloOff.map((f) => (
+            {soloOff.map((f) => f.poster ? (
+              <LinkCard key={f.id} f={f} className="block h-full overflow-hidden rounded-card text-white shadow-card transition-transform active:scale-[0.99]" style={{ background: f.bg }}>
+                <PosterImg p={f.poster} name={f.name} sizes="(min-width:1280px) 430px, (min-width:640px) 50vw, 100vw" />
+                <span className="block px-5 py-3.5 text-[14px] leading-snug font-semibold text-white">{t(...f.sub)}</span>
+              </LinkCard>
+            ) : (
               <LinkCard key={f.id} f={f} className="group relative flex min-h-[112px] items-center gap-4 overflow-hidden rounded-card p-5 pr-16 text-white shadow-card transition-transform active:scale-[0.99]" style={{ background: f.bg }}>
                 <span className="relative min-w-0 flex-1">
                   {f.logo}

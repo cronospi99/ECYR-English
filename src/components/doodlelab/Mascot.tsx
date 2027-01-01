@@ -66,7 +66,7 @@ export const MASCOT_CSS = `
 @keyframes pio-point{0%,100%{transform:rotate(-78deg)}50%{transform:rotate(-88deg)}}
 @keyframes pio-lead{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-12deg)}}
 @keyframes pio-flame{from{transform:scaleY(.8)}to{transform:scaleY(1.15)}}
-@media (prefers-reduced-motion:reduce){.pio *{animation:none!important}.pio .p-ink{stroke-dashoffset:0}}
+html.reduce-motion .pio *{animation:none!important}html.reduce-motion .pio .p-ink{stroke-dashoffset:0}
 `;
 
 const INK = '#0b2a3f', CREAM = '#f7eedd', SHADE = '#dccdb0', RED = '#e2532a', DEEP = '#b63a1e', BLUE = '#2f86a6', DARK = '#11506b', BRASS = '#e0ac49', PALE = '#cfe9ec';

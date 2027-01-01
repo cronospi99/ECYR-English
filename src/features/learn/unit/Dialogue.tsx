@@ -1,6 +1,7 @@
 import { useEsVisibility } from './Es';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/motion';
 import { Languages, Volume2 } from 'lucide-react';
 import { canSpeak, castVoices, speakAs, stopSpeaking } from '@/lib/speech';
 import { sequencePlayer } from '@/lib/tts/seekable';

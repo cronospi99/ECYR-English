@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="../_bridge/motion.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diwali Bilingual Bingo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -186,7 +187,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-
 }
 @media(max-width:860px){.ghead{flex-wrap:wrap}.chips{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:4px}}
 @media(max-width:600px){.ghead{padding-right:120px}.status{display:none}.lg span.t{display:none}}
-@media(prefers-reduced-motion:reduce){.rays,.mtrack,.lantern,.bokeh i{animation:none}}
+html.reduce-motion .rays,html.reduce-motion .mtrack,html.reduce-motion .lantern,html.reduce-motion .bokeh i{animation:none}
 </style>
 </head>
 <body>

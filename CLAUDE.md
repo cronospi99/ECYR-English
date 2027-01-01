@@ -62,6 +62,16 @@ lo delegas al subagente de la capa correspondiente. Tú sí haces:
   Se construye con `node scripts/import-da-world.mjs` y genera
   `public/modules/da-world/` (nunca editar a mano).
 - Language Defenders: `src/features/defenders/` (motor en `legacy/`).
+- Animaciones: siempre encendidas; el único interruptor es «Reduce motion» del Perfil. Usar `@/lib/motion`
+  (`useReducedMotion`, `lessMotion`), en CSS `html.reduce-motion .x`, y en `public/modules` `_bridge/motion.js`.
+  Nunca `prefers-reduced-motion`: un PC con las animaciones de Windows apagadas dejaba los juegos quietos
+  (`npm run test:motion` lo vigila).
+- Juegos 3D: `@/lib/gfx` (`zones` corta mallas quietas grandes para que three.js no dibuje lo que no se ve y da
+  formas más simples de lejos; `swarm`, cosas en movimiento; `free`, cerrar un juego sin dejar memoria: `closeScene`,
+  `freeComposer`, `ownTexture`). Medidor en cualquier juego: `?medir=1`; sin recortes: `?opt=0`. Prueba: `npm run test:gfx`.
 - Base de datos: `supabase/`. Funciones serverless: `api/`.
 - Registro de cambios para el usuario: `CAMBIOS.txt` (añadir una entrada por entrega).
+- Publicación en Vercel (cupo de 100 despliegues al día): solo despliegan `main` (producción) y la rama de pruebas
+  `claude/trusting-hawking-w76maz` (`git.deploymentEnabled` en `vercel.json`). Vercel lee el `vercel.json` de cada rama:
+  una rama sin ese archivo (p. ej. una suelta solo con capturas) sí despliega y gasta cupo. No subir ramas así.
 - Playwright y Chromium están preinstalados: `require('playwright')`; no ejecutar `playwright install`.

@@ -1,4 +1,4 @@
-/* /games/conditionals: unlisted prototype of the conditionals logic game. */
+/* /games/conditionals: Consequence Engine, the logic game with five modes. */
 import { useNavigate } from 'react-router-dom';
 import Game from './Game';
 

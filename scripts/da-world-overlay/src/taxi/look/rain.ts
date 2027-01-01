@@ -39,7 +39,7 @@ export class Rain {
     }));
     this.mesh.name = 'rain'; this.mesh.frustumCulled = false; this.mesh.renderOrder = 8;
   }
-  /** `calm`: prefers-reduced-motion, a third of it. */
+  /** `calm` ("Reduce motion" in the Profile): a third of it. */
   update(vx: number, vz: number, calm: boolean): void {
     const k = skyData[28]; this.mesh.visible = k > 0.03;
     this.vel.set(vx * 0.55, 0, vz * 0.55); this.u.uAdd.value = picture.direct ? 0.95 : 0.6;

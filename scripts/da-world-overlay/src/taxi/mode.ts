@@ -34,6 +34,7 @@ import { Pedestrians, CROWD_TIERS } from './pedestrians';
 import { Reactions } from './reactions';
 import { TaxiEvents } from './events';
 import { Watch, newRide } from './watch';
+import { calm } from '../core/motion';
 import { CRASH, NEAR, TOUCH, contact, knock } from './contact';
 import { Hands, KEYS } from './pad';
 import { Notices, RANK, fitText, type Rank } from './notices';
@@ -184,8 +185,8 @@ export class TaxiMode {
   private camSide = 0;
   private camSideV = 0;
   private camYaw = 0;
-  /** The device asks for less movement: no shake, no roll. */
-  private readonly calm = matchMedia('(prefers-reduced-motion: reduce)');
+  /** "Reduce motion" is on in the Profile: no shake, no roll. */
+  private readonly calm = calm;
   private street: TaxiTraffic | null = null;
   /** People on the pavements (ECYR). */
   private walkers: Pedestrians | null = null;
@@ -788,7 +789,7 @@ export class TaxiMode {
     this.retroGrade(true);
     this.audio.setClass(sess.connected || !!this.liveG);
     this.buildHud();
-    this.audio.start();
+    this.audio.start(!this.rail);
     // 3-2-1-GO: the city is drawn and the traffic rolls, the cab waits
     this.countdown = this.rail ? 0 : 3.2; this.lastCount = -1;
     this.callout(this.shift ? `SHIFT ${this.shift.id} · ${this.shift.name.toUpperCase()}` : this.liveG ? 'DRIVE! EARN THE MOST $' : `DELIVER ${this.settings.goal}!`, '#7fd8ff', RANK.money);
@@ -1637,6 +1638,7 @@ export class TaxiMode {
     const rank = S
       ? (stars === 3 ? 'CRAZY!' : stars === 2 ? 'AWESOME' : stars === 1 ? 'GOOD' : 'TRY AGAIN')
       : (this.money >= this.settings.goal * 60 && acc >= 0.8 ? 'CRAZY!' : this.money >= this.settings.goal * 40 ? 'AWESOME' : this.money >= this.settings.goal * 20 ? 'GOOD' : 'ROOKIE');
+    this.audio.over(stars > 0 || (!S && won));
     if (stars > 0 || (!S && won)) this.audio.play('star'); else this.audio.play('wrong');
     const title = why || (won ? (S ? `SHIFT ${S.id} COMPLETE` : 'SHIFT COMPLETE') : 'SHIFT OVER');
     const starRow = S ? `<div class="stars" aria-label="${stars} of 3 stars">${[0, 1, 2].map((i) => `<span${i < stars ? '' : ' class="off"'}>★</span>`).join('')}</div>` : '';
@@ -1769,7 +1771,7 @@ export class TaxiMode {
     this.root.querySelectorAll('.tx-modal').forEach((m) => m.remove());
     if (this.carrying) { this.model?.alight(false); this.carrying = null; }
     this.callout("TIME'S UP!", '#ff5a3d', RANK.alert);
-    this.audio.play('star');
+    this.audio.over(true); this.audio.play('star');
     this.finishReport(false);
     this.liveReport('fin');
     // the page shows the class results over this; here the cab goes back to the waiting room
@@ -2031,11 +2033,14 @@ export class TaxiMode {
       const n = this.countdown > 0.2 ? Math.ceil(this.countdown - 0.2) : 0;
       if (n !== this.lastCount) {
         this.lastCount = n;
-        if (n > 0) { this.showCount(String(n)); this.audio.play('count'); }
-        else { this.showCount('GO!'); this.audio.play('go'); }
+        this.showCount(n > 0 ? String(n) : 'GO!'); // (its sound: audio.clocks)
       }
     }
     const counting = this.countdown > 0.2;
+    this.audio.setReading(this.paused && !this.shiftOver);
+    if (!this.shiftOver) this.audio.clocks(counting ? (this.paused ? -1 : this.countdown - 0.2) : 0,
+      this.paused ? 0 : this.liveG ? (this.liveEndAt - performance.now()) / 1000 : this.shift && !this.goalTimer ? this.clock : 0,
+      !this.paused && this.carrying ? this.fareTime : 0);
     const live = !this.paused && !counting;
     const inp = counting ? this.idleInput : this.input();
     const car = this.car;
@@ -2043,9 +2048,7 @@ export class TaxiMode {
       this.time += dt;
       // the shift clock
       if (this.shift && !this.shiftOver) {
-        const before = this.clock;
-        this.clock -= dt;
-        if (this.clock <= 10 && Math.ceil(this.clock) !== Math.ceil(before) && this.clock > 0) this.audio.play('tick', Math.ceil(this.clock));
+        this.clock -= dt; // (the last ten seconds tick: audio.clocks)
         if (this.clock <= 0) { this.clock = 0; if (!this.goalTimer) { this.callout('TIME UP!', '#ff5a3d', RANK.alert); this.results(false, 'TIME UP'); } }
       }
       this.events.time = this.time;
@@ -2095,7 +2098,6 @@ export class TaxiMode {
         const dest = this.world.places[this.carrying.dest];
         if (Math.hypot(dest.x - car.x, dest.z - car.z) < FARE.dropRadius && Math.abs(car.speed) < FARE.dropSpeed && !car.airborne) this.deliver();
         else if (this.fareTime <= 0) this.failFare();
-        else if (this.fareTime < 5.5 && Math.ceil(this.fareTime) !== Math.ceil(this.fareTime + dt)) this.audio.play('tick', Math.ceil(this.fareTime));
       } else if (!this.carrying && !this.shiftOver && !this.rail) this.tryPickup();
       if (!this.rail) this.checkLights();
       this.sendCar();

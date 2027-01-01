@@ -1,5 +1,17 @@
-/* Synthesized card sounds (WebAudio, no audio files). Silent if audio is blocked. */
+/* Card sounds: a fanfare for each rank by a small orchestra (scripts/soundtrack/class-games/cards.py). The first ones,
+   synthesized and without files, play while the files are not here. Silent if audio is blocked. */
+import { Conductor, type Score } from '@/lib/soundtrack/conductor';
+import score from '@/lib/soundtrack/scores/cards.json';
 import type { CardRank } from './api';
+
+let band: Conductor | null = null, here = false;
+/** Gets the fanfares ready (a card is about to come out). Returns what closes them. */
+export function openCardSounds() {
+  band ??= new Conductor(score as unknown as Score, '/audio/cards/', { music: 0, fx: 0.7 }, { share: true, rest: true });
+  void band.load().then(([f]) => { here = !!f; });
+  return band.open();
+}
+const play = (name: string) => here && !!band?.running && band.hit(name) != null;
 
 let ctx: AudioContext | null = null;
 function ac(): AudioContext | null {
@@ -37,6 +49,7 @@ const NOTES: Record<CardRank, number[]> = {
 };
 
 export function playRankUp(rank: CardRank) {
+  if (play(rank)) return;
   const c = ac();
   if (!c) return;
   const t0 = c.currentTime + 0.05;
@@ -50,6 +63,7 @@ export function playRankUp(rank: CardRank) {
 }
 
 export function playTick() {
+  if (play('tick')) return;
   const c = ac();
   if (c) tone(c, 880, c.currentTime + 0.01, 0.07, 'square', 0.03);
 }

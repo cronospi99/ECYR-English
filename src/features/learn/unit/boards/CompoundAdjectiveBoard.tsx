@@ -1,5 +1,6 @@
 import { Fragment, useRef, useSyncExternalStore } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/motion';
 import { Ban, Hash, Link2, Volume2 } from 'lucide-react';
 import { canSpeak, getSpeechState, speak, stopSpeaking, subscribeSpeech } from '@/lib/speech';
 import { useSettings } from '@/store/settings';

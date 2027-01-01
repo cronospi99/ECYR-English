@@ -1,25 +1,65 @@
-/* You Draw — sounds made with the studio's synthesizer (Web Audio, no files). The projector and the
-   phones both sound (phones only after a tap); each device has its own mute switch. */
-import { makeSynth } from '@/components/doodlelab/fx/synth';
+/* You Draw — sounds of the show, played by the house band (components/doodlelab/music). The projector
+   carries the music and the show (wheel, brass, podium); each phone only plays what is for its student
+   (your turn, you got it, close), so thirty phones never repeat the wheel out of step. Each device has its
+   own mute switch, and the projector also has one for the music. */
+import { useEffect } from 'react';
+import { band, HURRY } from '@/components/doodlelab/music/band';
+import { musicOn, onMusic } from '@/features/games/music';
+import { perfOf } from '@/lib/soundtrack/conductor';
+import { SPIN_LAND, SPIN_MS, type YdHost } from './game';
 
 let muted = (() => { try { return localStorage.getItem('yd:muted') === '1'; } catch { return false; } })();
-const { play, unlock } = makeSynth(() => !muted, 0.5);
-
+let projector = false;
 export const isMuted = () => muted;
-export function setMuted(m: boolean) { muted = m; try { localStorage.setItem('yd:muted', m ? '1' : '0'); } catch { /* ignore */ } }
-/** Call from a tap so phones allow sound later. */
-export const unlockAudio = unlock;
+export function setMuted(m: boolean) { muted = m; band.setFx(!m); try { localStorage.setItem('yd:muted', m ? '1' : '0'); } catch { /* ignore */ } }
 
+const show = <A extends unknown[]>(f: (...a: A) => void) => (...a: A) => { if (projector) f(...a); };
+let joins = 0;
 export const sfx = {
-  ok: play((s) => { [659.25, 880, 1318.51].forEach((f, i) => s.vibe(i * 0.07, f, 0.26, 0.9)); s.air(0, 700, 4200, 0.3, 0.12); }),
-  close: play((s) => { s.vibe(0, 493.88, 0.22, 0.4); s.vibe(0.11, 587.33, 0.24, 0.5); }),
-  tick: play((s) => s.blip(0, 'triangle', 1500, 1100, 0.05, 0.22)),
-  hop: play((s) => s.blip(0, 'square', 1050 + Math.random() * 220, 420, 0.022, 0.06)),
-  land: play((s) => { s.blip(0, 'triangle', 180, 90, 0.14, 0.3); [392, 523.25, 783.99].forEach((f, i) => s.vibe(0.04 + i * 0.08, f, 0.26, 1)); }),
-  turn: play((s) => { s.vibe(0, 587.33, 0.28, 0.6); s.vibe(0.13, 880, 0.3, 1); }),
-  end: play((s) => { [523.25, 392, 261.63].forEach((f, i) => s.vibe(i * 0.15, f, 0.26, 0.9)); }),
-  start: play((s) => { s.air(0, 400, 3200, 0.5, 0.2); [392, 523.25, 659.25, 783.99].forEach((f, i) => s.vibe(i * 0.09, f, 0.22, 0.8)); }),
-  /** Drum roll behind the closed curtain. */
-  roll: (secs: number) => play((s) => { for (let t = 0; t < secs; t += 0.05) s.air(t, 1700, 1100, 0.05, 0.1 + 0.22 * (t / secs), 0.7); })(),
-  fanfare: play((s) => { s.air(0, 300, 5000, 0.7, 0.3); [[392, 0], [523.25, 0.12], [659.25, 0.24], [783.99, 0.36], [1046.5, 0.52], [1318.51, 0.52], [1567.98, 0.9]].forEach(([f, t]) => s.vibe(t!, f!, 0.26, 1.8)); }),
+  /** Each right answer of a turn goes one step up. */
+  ok: (n = 1) => { band.hit(`ok${Math.max(1, Math.min(6, n))}`, { grid: 0.25 }); },
+  close: () => { band.hit('close'); },
+  turn: () => { band.hit('turn'); },
+  join: show(() => { band.hit(`join${(joins++ % 4) + 1}`, { grid: 0.5 }); }),
+  /** Five seconds left, only for a projector without music (the music counts them all). */
+  tick: show(() => { if (!musicOn()) for (let i = 0; i < 5; i++) band.hit(i % 2 ? 'tock' : 'tick', { at: performance.now() + i * 1000 }); }),
+  letter: show(() => { band.hit(`ping${1 + Math.floor(Math.random() * 3)}`, { grid: 0.5 }); }),
 };
+
+/** A student's phone: ready to play its own three sounds after the first tap. */
+export function usePhoneSounds() {
+  useEffect(() => { band.setMusic(false); band.setFx(!muted); void band.load(); return band.open(); }, []);
+}
+
+/** The projector conducts: each phase has its piece, tied to the clock of the game. */
+export function useShowScore(host: YdHost, calm: boolean) {
+  useEffect(() => {
+    projector = true;
+    band.setMusic(musicOn()); band.setFx(!muted);
+    const off = onMusic((v) => band.setMusic(v)), close = band.open(true);
+    void (musicOn() ? band.load('youdraw_theme').then(() => band.load('y_choose', 'y_draw', 'y_hurry')).then(() => band.load('y_result', 'y_podium')) : band.load());
+    return () => { projector = false; off(); close(); };
+  }, []);
+  const { phase, drawer } = host, spin = phase === 'spin' ? host.endsAt : 0;
+  useEffect(() => {
+    if (phase === 'lobby') { band.hush(); band.play('youdraw_theme', { from: -0.5 }); }
+    else if (phase === 'spin') {
+      // the wheel turns for a bar and a half; the piece for choosing starts on the very beat it stops
+      const start = perfOf(spin) - SPIN_MS, land = start + (calm ? 0 : SPIN_LAND);
+      band.stop(); band.hit(calm ? 'land' : 'spin', { at: start, duck: 1 });
+      band.play('y_choose', { at: land });
+    } else if (phase === 'draw') {
+      const end = perfOf(host.endsAt), start = end - host.total * 1000;
+      band.hush(); band.hit('go', { at: start, duck: 0.6 });
+      band.play('y_draw', { at: start, barAt: end - HURRY });
+      band.play('y_hurry', { at: end - HURRY });
+    } else if (phase === 'result') {
+      const nobody = !host.list.some((p) => p.guessed);
+      band.play('y_result');
+      if (nobody) band.hit('womp', { duck: 0 });
+    }
+    // the podium has its own clock (Podium.tsx)
+  }, [host, phase, drawer, spin, calm]);
+}
+/** Drum roll, curtain and winners, from the moment the podium appears. */
+export const podium = show((at: number) => { band.hush(); band.play('y_podium', { at }); });

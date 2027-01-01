@@ -6,7 +6,7 @@ import { PetFace } from '@/features/games/PetAvatar';
 import { t } from '@/features/classwars/i18n';
 import { AtomTimer } from '@/components/doodlelab/ui/AtomTimer';
 import { cn } from '@/lib/cn';
-import type { YdHost } from '../game';
+import { SHEETS, type YdHost } from '../game';
 import { InkCanvas } from '../draw/InkCanvas';
 import { FeedList, Hits, Lamps, Scoreboard } from '../ui/Board';
 import { Live } from '../ui/Live';
@@ -52,11 +52,11 @@ export function HostTurn({ host }: { host: YdHost }) {
       <div className="flex h-full items-start justify-center">
         <div className="yd-set" style={{ width: 'min(100cqw,calc((100cqh - var(--bz) - var(--lp))*4/3 + 2*var(--bz)))' }} data-testid="yd-tv">
           <div className="yd-screen">
-            <InkCanvas ink={host.ink}>
+            <InkCanvas ink={host.ink} sheet={SHEETS[host.sheet]} tv>
               {ph === 'spin' && <Spin cands={online.length ? online : players} drawer={host.drawer} round={host.round} endsAt={host.endsAt} />}
               {ph === 'choose' && drawer && <Choosing who={drawer} title={t(`${drawer.name} is choosing a word…`, `${drawer.name} está eligiendo una palabra…`)} />}
               {ph === 'draw' && <span key={host.round} className="yd-shut" aria-hidden />}
-              {ph === 'result' && <Result ink={host.ink} players={players} drawer={host.drawer} drawerGain={host.drawerGain} word={host.word} endsAt={host.auto ? host.endsAt : 0} />}
+              {ph === 'result' && <Result ink={host.ink} sheet={host.sheet} players={players} drawer={host.drawer} drawerGain={host.drawerGain} word={host.word} endsAt={host.auto ? host.endsAt : 0} />}
             </InkCanvas>
           </div>
           {ph === 'draw' && <Hits feed={host.feed} />}

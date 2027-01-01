@@ -7,7 +7,8 @@
  */
 import { Es, useEsVisibility } from './Es';
 import { useId } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/motion';
 import { ArrowDown, ArrowRight, Check, Lightbulb, X } from 'lucide-react';
 import { SpeakButton } from '@/components/learning/SpeakButton';
 import { cn } from '@/lib/cn';

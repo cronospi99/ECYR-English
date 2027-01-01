@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../_bridge/ecyr-bridge.js" data-slug="would-you-rather"></script>
 <script src="../_bridge/ecyr-fx.js"></script>
+<script src="../_arcade/soundtrack.js"></script>
+<script src="../_arcade/band.js"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -637,10 +639,48 @@ function shuffled(arr, avoidFirst) {
 const WY_BOX = {"A1": "left:1.979%;top:41.852%;width:19.271%;height:35.0%;", "A2": "left:21.667%;top:40.926%;width:19.167%;height:36.759%;", "B1": "left:40.208%;top:40.556%;width:19.375%;height:37.407%;", "B2": "left:59.115%;top:40.648%;width:19.896%;height:37.315%;", "C1": "left:78.594%;top:41.389%;width:19.74%;height:35.741%;"};
 const WY_DELAY = { A1: "0s", A2: "-1s", B1: "-2s", B2: "-3s", C1: "-4s" };
 const fx = (color, fn, o) => (window.ECYRFx ? window.ECYRFx.fade(color, fn, o) : fn());
+/* The band of the arena (../_arcade/band.js): a tune of its own with a version for each moment, and the sounds of the game in
+   its key. 120 bpm: a second is two beats, so the last five seconds are ten beats and FREEZE is the hit on zero. */
+const BAND = window.__wyrBand || (window.__wyrBand = window.ArcadeBand ? window.ArcadeBand("would-you-rather", { music: 0.45, fx: 0.75, cues: ["theme", "think", "hurry", "talk"], loud: true }) : null);
+/** Beats at which the name changes while it picks a student (the same ones the drums play); the chosen one falls on beat 4. */
+const SPIN_BEATS = [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 7 / 3, 8 / 3, 3, 3.5];
 class Component extends DCLogic {
   state = { level: null, levels: [], cats: CATEGORIES.map((c) => c.id), pickingCats: false, order: [], i: 0, pairAt: 0, phase: "idle", count: 5, paused: false, timerOff: false, muted: false, started: false, follow: null, roster: [], pos: {}, nameInput: "", spinning: false, spinName: "", chosen: null };
 
   arenaRef = React.createRef();
+
+  setState(patch, cb) { super.setState(patch, cb); clearTimeout(this._sceneT); this._sceneT = setTimeout(() => this.scene(), 0); }
+  /** Plays an effect of the band; false without a band, and then the first sounds of the game play. */
+  hit(name, o) { if (!BAND || !BAND.ok) return false; BAND.hit(name, o); return true; }
+  /** Keeps the clock and the music on what the game is doing now. */
+  scene() {
+    const s = this.state, b = BAND && BAND.ok ? BAND : null;
+    if (s.phase === "counting" && s.level && !s.pickingCats) {
+      if (!s.paused) { if (!this._end) this.runClock(); return; }
+      if (this._end) { this._left = Math.max(0, this._end - performance.now()); this._end = 0; clearTimeout(this.timer); }
+      if (b) b.scene("think", 1);
+      return;
+    }
+    if (this._end) { this._end = 0; clearTimeout(this.timer); }
+    if (b) b.scene(!s.level || s.pickingCats ? "theme" : s.phase === "freeze" || s.phase === "frozen" ? "talk" : "think");
+  }
+  /** The count from what is left: each number at its exact second, and zero on the hit of the music. */
+  runClock() {
+    const end = this._end = performance.now() + this._left, b = BAND && BAND.ok ? BAND : null;
+    if (b) b.count(end, "think");
+    clearTimeout(this.timer);
+    const wait = (k) => {
+      this.timer = setTimeout(() => {
+        if (this._end !== end) return;
+        if (k > 0) { this.setState({ count: k }); if (!b || k > 5) this.sTick(k); wait(k - 1); return; }
+        this.setState({ count: 0, phase: "freeze" });
+        if (!b) this.sBuzz(); // the last note of the count is already the FREEZE
+        clearTimeout(this._freezeT);
+        this._freezeT = setTimeout(() => { if (this.state.phase === "freeze") this.setState({ phase: "frozen" }); }, b ? 3 * b.beat : 1400);
+      }, Math.max(0, end - k * 1000 - performance.now()));
+    };
+    wait(Math.ceil((this._left - 20) / 1000) - 1);
+  }
 
   loadRoster() {
     try {
@@ -715,6 +755,20 @@ class Component extends DCLogic {
     const prev = this.state.chosen;
     this.setState({ spinning: true, chosen: null });
     this._spinT = 1;
+    const last = () => {
+      this._spinT = null;
+      const pool = r.filter((n) => n !== prev), list = pool.length ? pool : r, final = list[Math.floor(Math.random() * list.length)];
+      this.setState({ spinning: false, chosen: final, spinName: final });
+    };
+    const t0 = performance.now() + 20;
+    if (BAND && BAND.ok) {
+      // the names slow down with the drums and the chosen one falls on the hit
+      this.hit("spin", { at: t0, duck: 0 });
+      let was = "";
+      this._spinTs = SPIN_BEATS.map((k) => setTimeout(() => { const o = r.filter((n) => n !== was); was = o[Math.floor(Math.random() * o.length)]; this.setState({ spinName: was }); }, t0 + k * BAND.beat - performance.now()));
+      this._spinEnd = setTimeout(last, t0 + 4 * BAND.beat - performance.now());
+      return;
+    }
     this._spinTick = setInterval(() => {
       const pick = r[Math.floor(Math.random() * r.length)];
       this.setState({ spinName: pick });
@@ -745,7 +799,8 @@ class Component extends DCLogic {
       else if (e.code === "KeyW") this.ask("B");
       else if (e.code === "KeyS") this.spin();
     };
-    this.loadRoster();
+    window.__wyr = this; // browser tests (e2e/class-music.spec.ts)
+    this.loadRoster(); this.scene();
     if (window.__wyrKeyHandler) window.removeEventListener("keydown", window.__wyrKeyHandler);
     window.__wyrKeyHandler = this.onKey;
     window.addEventListener("keydown", this.onKey);
@@ -758,7 +813,7 @@ class Component extends DCLogic {
   componentWillUnmount() {
     if (window.__wyrPagehide) window.removeEventListener("pagehide", window.__wyrPagehide);
     window.__wyrPagehide = null;
-    window.removeEventListener("keydown", this.onKey); clearInterval(this.timer); clearTimeout(this._freezeT); clearInterval(this._spinTick); clearTimeout(this._spinEnd); }
+    window.removeEventListener("keydown", this.onKey); clearInterval(this.timer); clearTimeout(this._freezeT); clearInterval(this._spinTick); clearTimeout(this._spinEnd); (this._spinTs || []).forEach(clearTimeout); clearTimeout(this._sceneT); if (BAND) BAND.stop(0.2); }
 
   // ---- ECYR bridge ----
   // A speaking debate with no right answers, run by the teacher on a projector:
@@ -824,11 +879,11 @@ class Component extends DCLogic {
     g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + dur);
     src.connect(f); f.connect(g); g.connect(ac.destination); src.start();
   }
-  sTick(n) { this.tone(560 + (5 - Math.min(n, 5)) * 70, 0.09, "square", 0.14); }
-  sBuzz() { this.tone(190, 0.55, "sawtooth", 0.2, 70); this.noise(0.4, 1400, 200, 0.18); }
-  sWhoosh() { this.noise(0.34, 380, 2600, 0.2); this.tone(880, 0.1, "triangle", 0.1, 1600); }
-  sThwip() { this.noise(0.16, 2600, 700, 0.24); }
-  sPop() { this.tone(520, 0.12, "triangle", 0.16, 1040); this.noise(0.12, 1800, 900, 0.12); }
+  sTick(n) { if (this.hit("tick")) return; this.tone(560 + (5 - Math.min(n, 5)) * 70, 0.09, "square", 0.14); }
+  sBuzz() { if (this.hit("freeze", { duck: 0 })) return; this.tone(190, 0.55, "sawtooth", 0.2, 70); this.noise(0.4, 1400, 200, 0.18); }
+  sWhoosh() { if (this.hit("whoosh")) return; this.noise(0.34, 380, 2600, 0.2); this.tone(880, 0.1, "triangle", 0.1, 1600); }
+  sThwip() { if (this.hit("thwip")) return; this.noise(0.16, 2600, 700, 0.24); }
+  sPop() { if (this.hit("pop")) return; this.tone(520, 0.12, "triangle", 0.16, 1040); this.noise(0.12, 1800, 900, 0.12); }
 
   secs() { const v = parseInt(this.props.countdownSeconds, 10); return Number.isFinite(v) && v > 0 ? v : 5; }
   q() { const id = this.state.order[this.state.i]; return QUESTIONS[id] || QUESTIONS[0]; }
@@ -893,20 +948,9 @@ class Component extends DCLogic {
   runCount() {
     clearInterval(this.timer);
     const n = this.secs();
+    this._end = 0; this._left = n * 1000; // scene() starts the clock, and stops and resumes it with the pauses
     this.setState({ phase: "counting", count: n, paused: false, follow: null });
-    this.sTick(n);
-    this.timer = setInterval(() => {
-      if (this.state.paused) return;
-      const next = this.state.count - 1;
-      if (next > 0) { this.setState({ count: next }); this.sTick(next); }
-      else {
-        clearInterval(this.timer);
-        this.setState({ count: 0, phase: "freeze" });
-        this.sBuzz();
-        clearTimeout(this._freezeT);
-        this._freezeT = setTimeout(() => { if (this.state.phase === "freeze") this.setState({ phase: "frozen" }); }, 1400);
-      }
-    }, 1000);
+    if (!BAND || !BAND.ok || n > 5) this.sTick(n);
   }
 
   main() {
@@ -961,7 +1005,7 @@ class Component extends DCLogic {
     this.sWhoosh();
   }
   toggleTimer() { clearInterval(this.timer); this.setState((s) => ({ timerOff: !s.timerOff, phase: "idle" })); this.sThwip(); }
-  toggleSound() { this.setState((s) => ({ muted: !s.muted })); }
+  toggleSound() { this.setState((s) => { if (BAND) BAND.on(s.muted, s.muted); return { muted: !s.muted }; }); }
   fullscreen() {
     const el = document.documentElement;
     if (document.fullscreenElement) document.exitFullscreen();

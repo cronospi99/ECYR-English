@@ -8,6 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import { createPortal } from 'react-dom';
 import { Loader2, Pause, Play, RotateCcw, VolumeX, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
+import { useReducedMotion } from '@/lib/motion';
 import { t as tr, tx, useGameLang } from '@/lib/gameLang';
 import { NARRATOR, TutorialEngine } from './engine';
 import { bump, clamp01, easeBack } from './kit';
@@ -80,7 +81,7 @@ export function Tutorial({ steps, Scene, theme, title, label, className, onClose
   const { i } = locate(l, time);
   const step = steps[i]!;
   const live = snap.status === 'playing' || snap.status === 'loading';
-  const reduced = useMemo(() => matchMedia('(prefers-reduced-motion: reduce)').matches, []);
+  const reduced = useReducedMotion();
   const c = clockAt(steps, l, time, reduced);
   // the phrase that sounds: its words light up as they are said, and the picture leans in on the exciting ones
   const beat = beatAt(l, i, time), said = l.beats[i]![beat]!;

@@ -605,7 +605,7 @@ class Sil {
     const mat = new THREE.MeshBasicMaterial({ vertexColors: true, fog: false, toneMapped: false });
     const m = new THREE.Mesh(this.p.build(), mat);
     m.renderOrder = -7;
-    m.matrixAutoUpdate = false;
+    m.matrixAutoUpdate = false; m.userData.still = true;
     this.ctx.group.add(m);
     this.ctx.trash.push(m.geometry, mat);
   }
@@ -616,8 +616,8 @@ class Props {
   lit = new Parts(); glow = new Parts();
   constructor(private ctx: Ctx) {}
   build() {
-    if (this.lit.parts.length) { const mat = lambert(this.ctx.T); const m = new THREE.Mesh(this.lit.build(), mat); m.matrixAutoUpdate = false; this.ctx.group.add(m); this.ctx.trash.push(m.geometry, mat); }
-    if (this.glow.parts.length) { const mat = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }); const m = new THREE.Mesh(this.glow.build(), mat); m.matrixAutoUpdate = false; this.ctx.group.add(m); this.ctx.trash.push(m.geometry, mat); }
+    if (this.lit.parts.length) { const mat = lambert(this.ctx.T); const m = new THREE.Mesh(this.lit.build(), mat); m.matrixAutoUpdate = false; m.userData.still = true; this.ctx.group.add(m); this.ctx.trash.push(m.geometry, mat); }
+    if (this.glow.parts.length) { const mat = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }); const m = new THREE.Mesh(this.glow.build(), mat); m.matrixAutoUpdate = false; m.userData.still = true; this.ctx.group.add(m); this.ctx.trash.push(m.geometry, mat); }
   }
 }
 /** Strings of pennants or lanterns along the road on posts (outside the walls), from s0 for len m. */

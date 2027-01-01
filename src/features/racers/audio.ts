@@ -1,10 +1,15 @@
 /* English Racers — all sound is synthesized (Web Audio, no files): a kart engine whose pitch
    follows the speed through simulated gears, tyre screech while drifting, turbo whooshes, jump,
-   landing and wall hits, the countdown, lap chimes, and a soundtrack with its own song per track. */
+   landing and wall hits, the countdown, lap chimes, and a soundtrack with its own song per track.
+   Effects and music share a clock and a key (lib/soundtrack/pulse): what the driver does sounds at once, on a note
+   of the chord that is playing, and the notes that follow fall on the beat. The song starts on GO, and the finish
+   line closes it with its own cadence. */
+import { Curtain, Pulse, rung, tune } from '@/lib/soundtrack/pulse';
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 let sfxBus: GainNode | null = null;
 let musicBus: GainNode | null = null;
+let curtain: Curtain | null = null;
 const load = (k: string, d: boolean) => { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch { return d; } };
 export const prefs = { sfx: load('racers:sfx', true), music: load('racers:music', true) };
 export function setPref(k: keyof typeof prefs, v: boolean) {
@@ -23,7 +28,7 @@ function ac() {
       comp.threshold.value = -14; comp.ratio.value = 4;
       master.connect(comp).connect(ctx.destination);
       sfxBus = ctx.createGain(); sfxBus.gain.value = prefs.sfx ? 1 : 0; sfxBus.connect(master);
-      musicBus = ctx.createGain(); musicBus.gain.value = 0.26; musicBus.connect(master);
+      musicBus = ctx.createGain(); musicBus.gain.value = 0.26; curtain = new Curtain(ctx, master); musicBus.connect(curtain.in);
     }
     if (ctx.state === 'suspended') void ctx.resume().catch(() => {});
     return ctx;
@@ -47,6 +52,14 @@ function tone(f: number, dur: number, type: OscillatorType, vol: number, slide =
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(g).connect(out ?? sfxBus);
   o.start(t); o.stop(t + dur + 0.05);
+}
+/** A note of an effect, moved to the closest one of the chord that is playing (and where it slides to). */
+const note: typeof tone = (f, dur, type, vol, slide, delay, out) => { const c = chordNow(); tone(tune(f, c), dur, type, vol, slide && tune(slide, c), delay, out); };
+/** The chord from `from` (MIDI) up: the first note now, the rest on the sixteenths of the song. */
+function run(from: number, count: number, dur: number, type: OscillatorType, vol: number, last = dur) {
+  const c = ac(); if (!c) return;
+  const t = c.currentTime, ch = chordNow();
+  pulse.run(t, count).forEach((x, i) => tone(rung(i, from, ch), i === count - 1 ? last : dur, type, vol, 0, x - t));
 }
 function noise(dur: number, vol: number, freq: number, type: BiquadFilterType = 'bandpass', delay = 0, sweep = 0, q = 1) {
   const c = ac(); if (!c || !sfxBus) return;
@@ -149,33 +162,36 @@ export function ignition() {
 }
 
 export const sfx = {
-  hop() { tone(320, 0.09, 'triangle', 0.08, 520); },
-  tier(n: number) { tone(TIER_NOTES[n] || 880, 0.16, 'triangle', 0.09); tone((TIER_NOTES[n] || 880) * 1.5, 0.12, 'sine', 0.05, 0, 0.05); },
-  boost(big: boolean) { noise(big ? 0.75 : 0.5, big ? 0.32 : 0.24, 700, 'bandpass', 0, 3800, 0.8); tone(110, 0.4, 'sawtooth', 0.07, 220); },
-  pad() { noise(0.45, 0.2, 1200, 'bandpass', 0, 5200, 1.2); tone(660, 0.16, 'square', 0.04, 1320); },
-  trick() { tone(784, 0.1, 'triangle', 0.08); tone(1175, 0.16, 'triangle', 0.08, 0, 0.08); },
+  hop() { note(320, 0.09, 'triangle', 0.08, 520); },
+  tier(n: number) { note(TIER_NOTES[n] || 880, 0.16, 'triangle', 0.09); note((TIER_NOTES[n] || 880) * 1.5, 0.12, 'sine', 0.05, 0, 0.05); },
+  boost(big: boolean) { noise(big ? 0.75 : 0.5, big ? 0.32 : 0.24, 700, 'bandpass', 0, 3800, 0.8); note(110, 0.4, 'sawtooth', 0.07, 220); },
+  pad() { noise(0.45, 0.2, 1200, 'bandpass', 0, 5200, 1.2); note(660, 0.16, 'square', 0.04, 1320); },
+  trick() { run(76, 3, 0.12, 'triangle', 0.08, 0.2); },
   land(v: number) { const k = Math.min(1, v / 12); noise(0.16, 0.1 + k * 0.25, 260, 'lowpass'); tone(90, 0.16, 'sine', 0.1 + k * 0.2, 50); },
   wall(v: number) { const k = Math.min(1, v / 14); noise(0.22, 0.14 + k * 0.3, 900, 'bandpass', 0, 300, 0.7); tone(140, 0.12, 'square', 0.04 + k * 0.06, 70); },
   splash() { noise(0.9, 0.35, 900, 'lowpass', 0, 200); noise(0.5, 0.18, 3000, 'highpass', 0.05); },
-  respawn() { tone(523, 0.12, 'triangle', 0.07); tone(784, 0.18, 'triangle', 0.07, 0, 0.1); },
-  beep(go: boolean) { tone(go ? 880 : 440, go ? 0.55 : 0.28, 'square', 0.09); tone(go ? 1760 : 880, go ? 0.5 : 0.22, 'sine', 0.04); },
-  lap(final: boolean) { const n = final ? [523, 659, 784, 1047, 1319] : [659, 988]; n.forEach((f, i) => tone(f, 0.22, 'triangle', 0.09, 0, i * 0.09)); },
-  finish() { [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, i === 6 ? 0.8 : 0.18, 'square', 0.06, 0, i * 0.12)); noise(1.2, 0.12, 6000, 'highpass', 0.8); },
-  spin() { tone(600, 0.5, 'sawtooth', 0.06, 150); },
-  click() { tone(1200, 0.05, 'triangle', 0.05); },
-  box() { tone(988, 0.08, 'square', 0.05); tone(1319, 0.1, 'square', 0.05, 0, 0.06); noise(0.18, 0.12, 4000, 'highpass'); },
-  coin() { tone(1319, 0.06, 'square', 0.045); tone(1976, 0.14, 'square', 0.045, 0, 0.055); },
-  tick() { tone(1500 + Math.random() * 400, 0.03, 'triangle', 0.035); },
-  got() { tone(784, 0.09, 'triangle', 0.08); tone(1047, 0.09, 'triangle', 0.08, 0, 0.07); tone(1568, 0.16, 'triangle', 0.07, 0, 0.14); },
-  shot() { noise(0.16, 0.2, 2600, 'bandpass', 0, 700, 3); tone(1500, 0.16, 'square', 0.05, 320); tone(760, 0.2, 'sawtooth', 0.04, 180); },
+  respawn() { run(72, 2, 0.12, 'triangle', 0.07, 0.18); },
+  /** The lamps: three on the fifth of the key and GO on the key itself. */
+  beep(go: boolean) { const S = plan.song, f = mtof(into(S.key + (go ? 0 : 7), go ? 81 : 69)); tone(f, go ? 0.55 : 0.28, 'square', 0.09); tone(f * 2, go ? 0.5 : 0.22, 'sine', 0.04); },
+  lap(final: boolean) { run(final ? 72 : 76, final ? 5 : 3, 0.22, 'triangle', 0.09, 0.4); },
+  /** The band closes the song on the line (finishSong); without music, a short fanfare in its key. */
+  finish() { if (timer) { noise(1.2, 0.1, 6000, 'highpass'); return; } [0, 4, 7, 12, 7, 12, 16].forEach((m, i) => tone(mtof(into(plan.song.key, 72) + m), i === 6 ? 0.8 : 0.18, 'square', 0.06, 0, i * 0.12)); noise(1.2, 0.12, 6000, 'highpass', 0.8); },
+  spin() { note(600, 0.5, 'sawtooth', 0.06, 150); },
+  click() { note(1200, 0.05, 'triangle', 0.05); },
+  box() { run(83, 2, 0.09, 'square', 0.05, 0.12); noise(0.18, 0.12, 4000, 'highpass'); },
+  coin() { note(1319, 0.06, 'square', 0.045); note(1976, 0.14, 'square', 0.045, 0, 0.055); },
+  tick() { note(1500 + Math.random() * 400, 0.03, 'triangle', 0.035); },
+  got() { run(79, 3, 0.1, 'triangle', 0.08, 0.18); },
+  shot() { noise(0.16, 0.2, 2600, 'bandpass', 0, 700, 3); note(1500, 0.16, 'square', 0.05, 320); note(760, 0.2, 'sawtooth', 0.04, 180); },
   burst() { noise(0.7, 0.5, 1400, 'lowpass', 0, 90, 0.7); noise(0.3, 0.3, 3200, 'bandpass', 0, 600, 1.5); tone(140, 0.5, 'sine', 0.18, 38); tone(420, 0.22, 'square', 0.05, 90); },
   storm() { for (let i = 0; i < 5; i++) noise(0.09, 0.2, 5200, 'highpass', i * 0.07); noise(1.1, 0.26, 420, 'lowpass', 0.1, 80); tone(1900, 0.5, 'sawtooth', 0.03, 240, 0.02); },
-  plane() { noise(0.6, 0.16, 1600, 'bandpass', 0, 600, 2); tone(520, 0.4, 'sine', 0.05, 900); },
+  plane() { noise(0.6, 0.16, 1600, 'bandpass', 0, 600, 2); note(520, 0.4, 'sine', 0.05, 900); },
   ink() { noise(0.35, 0.2, 500, 'lowpass', 0, 160); tone(180, 0.25, 'sine', 0.08, 70); },
-  shield() { tone(392, 0.12, 'triangle', 0.07); tone(523, 0.12, 'triangle', 0.07, 0, 0.08); tone(784, 0.24, 'sine', 0.06, 0, 0.16); },
-  block() { tone(1100, 0.12, 'square', 0.06, 500); noise(0.25, 0.18, 2500, 'bandpass', 0, 800); },
-  coffee() { noise(0.3, 0.12, 900, 'bandpass', 0, 2600, 2); tone(220, 0.35, 'sawtooth', 0.06, 440, 0.12); },
-  bell() { for (const [f, d] of [[1568, 0], [1976, 0.02], [2637, 0.04], [1568, 0.22], [1976, 0.24], [2637, 0.26]] as const) tone(f, 0.9, 'sine', 0.06, 0, d); },
+  shield() { run(67, 3, 0.13, 'triangle', 0.07, 0.26); },
+  block() { note(1100, 0.12, 'square', 0.06, 500); noise(0.25, 0.18, 2500, 'bandpass', 0, 800); },
+  coffee() { noise(0.3, 0.12, 900, 'bandpass', 0, 2600, 2); note(220, 0.35, 'sawtooth', 0.06, 440, 0.12); },
+  /** The school bell: two strikes, a beat apart. */
+  bell() { const c = ac(); if (!c) return; const w = pulse.snap(c.currentTime, 2) - c.currentTime, b = pulse.d * 4; for (const k of [0, b]) [0, 1, 2].forEach((i) => tone(rung(i, 91, chordNow()), 0.9, 'sine', 0.06, 0, w + k + i * 0.02)); },
   hit() { noise(0.4, 0.28, 700, 'bandpass', 0, 200, 0.8); tone(300, 0.45, 'sawtooth', 0.07, 90); },
   bump() { noise(0.12, 0.14, 500, 'lowpass'); tone(120, 0.1, 'square', 0.05, 80); },
   /** A big cartoon explosion: a cracking boom with a low thump falling away. */
@@ -186,9 +202,9 @@ export const sfx = {
   bam(v: number) { const k = Math.min(1, v / 14); noise(0.25, 0.2 + k * 0.3, 900, 'bandpass', 0, 260, 0.9); tone(110, 0.22, 'square', 0.06 + k * 0.08, 55); },
   /** Something flung high: a rising whistle. */
   whoosh() { noise(0.5, 0.16, 900, 'bandpass', 0, 3400, 3); },
-  right() { [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0.16, 'triangle', 0.08, 0, i * 0.07)); },
-  wrong() { tone(330, 0.18, 'square', 0.05, 220); tone(247, 0.3, 'square', 0.05, 160, 0.15); },
-  place(up: boolean) { tone(up ? 880 : 440, 0.08, 'triangle', 0.035, up ? 1175 : 330); },
+  right() { run(79, 4, 0.16, 'triangle', 0.08, 0.3); },
+  wrong() { const c = ac(); if (!c) return; const [, b] = pulse.run(c.currentTime, 2, 2); note(330, 0.18, 'square', 0.05, 220); note(247, 0.3, 'square', 0.05, 160, b! - c.currentTime); },
+  place(up: boolean) { note(up ? 880 : 440, 0.08, 'triangle', 0.035, up ? 1175 : 330); },
 };
 
 /* ------------------------------------------------------------- music: a soundtrack per track
@@ -452,10 +468,10 @@ function arp(M: MusicOut, S: Song, t: number, d: number, s: number, dur: number)
 }
 
 /** One sixteenth of the song: drums, bass, chords, pad, arpeggio and the tune. */
-function playStep(M: MusicOut, P: Plan, barIdx: number, s: number, t: number, sp: number, lift: number) {
+function playStep(M: MusicOut, P: Plan, barIdx: number, s: number, t: number, sp: number, lift: number, cool = false) {
   const S = P.song, B = P.bars[barIdx], st = S.style;
   const intro = B.sec === 'intro', bridge = B.sec === 'bridge', fill = B.i === B.len - 1 && s >= 12;
-  const D = (k: string, v = 1) => drum(M, t, k, v);
+  const D = (k: string, v = 1) => { if (!cool) drum(M, t, k, v); else if (k !== 'crash' && k !== 'snare' && k !== 'clap' && k !== 'tom' && k !== 'tomL') drum(M, t, k, v * 0.55); };
   if (s === 0 && B.i === 0 && !intro) D('crash');
   // drums
   if (fill && !intro) { if (s % 2 === 0 || st === 'dnb' || st === 'funk') D(s < 14 ? 'tom' : 'tomL', 0.8 + (s - 12) * 0.08); if (s === 12) D('kick'); }
@@ -563,42 +579,94 @@ function makeFx(c: BaseAudioContext, out: AudioNode): MusicOut {
   const bus = (to: AudioNode, v: number) => { const g = c.createGain(); g.gain.value = v; g.connect(to); return g; };
   return { c, out, rev: [bus(rev, 0.15), bus(rev, 0.3), bus(rev, 0.5)], dly: [bus(echo, 0.15), bus(echo, 0.3)], echo };
 }
+const pulse = new Pulse(150);
 let timer: ReturnType<typeof setInterval> | null = null;
 let musicWanted = false;
 let fx: MusicOut | null = null;
 let plan: Plan = compose(SONGS.campus);
-let bar = 0, sixteenth = 0, nextT = 0, jumpChorus = false;
+let bar = 0, jumpChorus = false;
+/** grid: waiting for GO · race · cool: results, the band without the drums · podium: the chorus with everything */
+let part: 'grid' | 'race' | 'cool' | 'podium' = 'race';
+let endAt = -1; // step at which the closing cadence starts
+let chordDeg = 0;
 export let musicFast = false;
-export function setMusicFast(v: boolean) { if (v && !musicFast) jumpChorus = true; musicFast = v; }
+/** Pitch classes of the chord that is playing. */
+function chordNow() { const S = plan.song, l = musicFast ? 1 : 0, d = timer ? chordDeg : 0; return [0, 2, 4].map((k) => (degM(S, d + k) + l) % 12); }
+/** The final lap: from the next bar, the chorus, faster and a semitone higher. */
+export function setMusicFast(v: boolean) { if (v && !musicFast) jumpChorus = true; if (v !== musicFast) { musicFast = v; tempo(); } }
+function tempo() { const S = plan.song; pulse.tempo(musicFast ? S.fast : S.bpm); }
 /** The track's song, from the top. */
 export function setSong(id: string) {
   const S = SONGS[id] ?? SONGS.campus;
   if (plan.song !== S) plan = compose(S);
-  bar = 0; sixteenth = 0; jumpChorus = false;
+  bar = 0; jumpChorus = false; part = 'race'; endAt = -1;
+  if (pulse.on && ctx) { pulse.bpm = S.bpm; pulse.start(ctx.currentTime + 0.06); }
+}
+/** `left` seconds to GO: the band waits on the grid with the lamps, one second to a lamp, and the verse starts on GO. */
+export function countIn(left: number) {
+  const c = ctx; if (!c || !pulse.on || left < 0.15) return;
+  if (part !== 'grid') { part = 'grid'; bar = 0; pulse.bpm = plan.song.bpm; pulse.start(c.currentTime + 0.05); }
+  // a whole number of beats a second (two or three), whichever is closer to the song
+  const round = Math.abs(Math.log(plan.song.bpm / 120)) < Math.abs(Math.log(plan.song.bpm / 180)) ? 120 : 180;
+  pulse.land(c.currentTime + left - Math.min(0.3, c.outputLatency || c.baseLatency || 0), { secs: 4, bpm: round, slack: 0.04 });
+}
+/** The finish line: the band closes the song on the next beat, and then plays softly while the results are read. */
+export function finishSong() { if (part === 'cool') return; part = 'cool'; musicFast = false; tempo(); endAt = Math.ceil((pulse.n + 1) / 4) * 4; }
+/** The podium: the cadence, and the chorus with the whole band. */
+export function podiumSong() { startMusic(); part = 'podium'; endAt = Math.ceil((pulse.n + 1) / 4) * 4; }
+/** A gate with a question is near: the band makes room for reading it. */
+export function setReading(on: boolean) { if (on !== reading) { reading = on; curtain?.close(on, 0.6, 2400); } }
+let reading = false;
+
+/** Four, five, home: the closing cadence (12 steps and a long last chord). */
+function cadence(M: MusicOut, k: number, t: number, sp: number) {
+  const S = plan.song, at: Record<number, number> = { 0: 3, 6: 4, 12: 0 }, d = at[k];
+  if (d !== undefined) {
+    chordDeg = d;
+    const len = k === 12 ? sp * 16 : sp * 5, r = into(degM(S, d), 40);
+    drum(M, t, 'kick'); drum(M, t, k === 12 ? 'crash' : 'snare'); bassNote(M, S, t, r, len);
+    chordNotes(S, d, 60).forEach((m) => { lead(M, S.hook, t, m, len * 0.8, 0.7); }); lead(M, S.hook, t, chordNotes(S, d, 72)[k === 12 ? 0 : 2]!, len * 0.8);
+  }
+  if (k > 6 && k < 12) drum(M, t, 'snare', 0.3 + (k - 6) * 0.12);
+}
+/** On the grid: the bass on one note, the drums building up. The verse comes in on GO. */
+function gridStep(M: MusicOut, togo: number, n: number, t: number, sp: number) {
+  const S = plan.song, s = ((n % 16) + 16) % 16; chordDeg = 4;
+  if (togo % 2 === 0) bassNote(M, S, t, into(degM(S, 4), 40), sp * 1.6, togo % 4 === 0 ? 0.9 : 0.6);
+  if (togo % 4 === 0) drum(M, t, 'kick', 0.8);
+  if (S.style === 'winter' ? s % 2 === 0 : s % 2 === 1) drum(M, t, S.style === 'winter' ? 'sleigh' : S.style === 'samba' ? 'shaker' : 'hat', 0.7);
+  if (togo <= 16) drum(M, t, 'snare', 0.2 + (16 - togo) * 0.05);
+}
+function tick() {
+  const cc = ctx; if (!cc || !fx) return;
+  if (pulse.t < cc.currentTime - 0.3) pulse.skip(cc.currentTime + 0.05); // the tab slept: don't play catch-up
+  while (pulse.t < cc.currentTime + (part === 'grid' ? 0.12 : 0.22)) {
+    const togo = pulse.goal ? pulse.goalN - pulse.n : -1;
+    if (part === 'grid' && togo === 0) { part = 'race'; bar = plan.loopTo; endAt = -1; }
+    const { n, t, d } = pulse.take(), s = ((n % 16) + 16) % 16, S = plan.song;
+    if (s === 0 || part === 'grid') fx.echo.delayTime.setTargetAtTime(d * 3, cc.currentTime, 0.05);
+    if (part === 'grid') { gridStep(fx, togo > 0 ? togo : 99, n, t, d); continue; }
+    if (endAt >= 0 && n >= endAt) {
+      if (n < endAt + 32) { cadence(fx, n - endAt, t, d); continue; }
+      if (s === 0) { endAt = -1; bar = part === 'podium' ? plan.chorusAt : plan.loopTo; } else continue;
+    }
+    const B = plan.bars[bar]!; chordDeg = B.chord;
+    playStep(fx, plan, bar, s, t + (S.swing && s % 2 === 1 ? d * S.swing : 0), d, musicFast ? 1 : 0, part === 'cool');
+    if (s === 15) {
+      bar = jumpChorus ? plan.chorusAt : bar + 1 >= plan.bars.length ? plan.loopTo : bar + 1;
+      jumpChorus = false;
+    }
+  }
 }
 export function startMusic() {
   musicWanted = true;
   const c = ac(); if (!c || !prefs.music || timer || !musicBus) return;
   if (!fx) fx = makeFx(c, musicBus);
-  nextT = c.currentTime + 0.12;
-  timer = setInterval(() => {
-    const cc = ctx; if (!cc || !fx) return;
-    const S = plan.song, sp = 60 / (musicFast ? S.fast : S.bpm) / 4;
-    fx.echo.delayTime.setTargetAtTime(sp * 3, cc.currentTime, 0.05);
-    if (nextT < cc.currentTime - 0.3) nextT = cc.currentTime + 0.05; // the tab slept: don't play catch-up
-    while (nextT < cc.currentTime + 0.22) {
-      const sw = S.swing && sixteenth % 2 === 1 ? sp * S.swing : 0;
-      playStep(fx, plan, bar, sixteenth, nextT + sw, sp, musicFast ? 1 : 0);
-      nextT += sp;
-      if (++sixteenth >= 16) {
-        sixteenth = 0;
-        bar = jumpChorus ? plan.chorusAt : bar + 1 >= plan.bars.length ? plan.loopTo : bar + 1;
-        jumpChorus = false;
-      }
-    }
-  }, 50);
+  pulse.bpm = musicFast ? plan.song.fast : plan.song.bpm;
+  pulse.start(c.currentTime + 0.12);
+  timer = setInterval(tick, 50);
 }
-export function stopMusic(forget = true) { if (forget) musicWanted = false; if (timer) { clearInterval(timer); timer = null; } }
+export function stopMusic(forget = true) { if (forget) musicWanted = false; if (timer) { clearInterval(timer); timer = null; } pulse.stop(); if (part === 'grid') part = 'race'; }
 /** (Tests) Render `secs` of a track's song into an offline context. */
 export function renderSong(c: OfflineAudioContext, id: string, secs: number, fast = false) {
   const P = compose(SONGS[id] ?? SONGS.campus);

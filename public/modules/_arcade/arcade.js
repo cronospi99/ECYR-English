@@ -123,13 +123,22 @@
       });
     },
   };
-  A.sfx = function (name) {
-    if (A.muted || !SFX[name]) return;
+  /** With the band (band.js) the effect is in the key of the music and on its beat; `n` picks the step of the scale. */
+  A.sfx = function (name, n) {
+    if (A.muted) return;
+    if (A.band && A.band.ok) {
+      A.band.hit(n ? name + n : name === 'ok' ? 'ok1' : name === 'place' ? 'place1' : name);
+      return;
+    }
+    if (!SFX[name]) return;
     try {
       SFX[name]();
     } catch (e) {
       /* ignore */
     }
+  };
+  A.closing = function (name) {
+    A.sfx(name);
   };
   var ICON_ON =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
@@ -145,6 +154,7 @@
     btn.addEventListener('click', function () {
       A.muted = !A.muted;
       A.save('arcade:muted', A.muted);
+      if (A.onMute) A.onMute(A.muted);
       paint();
       if (!A.muted) A.sfx('tap');
     });
@@ -255,6 +265,7 @@
       s.hidden = s.id !== id;
     });
     window.scrollTo(0, 0);
+    if (A.onScreen) A.onScreen(id);
   };
 
   var toastT = 0;
@@ -364,8 +375,10 @@
       html += '<button class="btn btn-block ' + (a.primary ? 'btn-primary' : 'btn-secondary') + '" data-i="' + i + '">' + a.label + '</button>';
     });
     bd.innerHTML = html + '</div>';
+    if (A.onSheet) A.onSheet(true);
     function close() {
       bd.remove();
+      if (A.onSheet) A.onSheet(false);
     }
     bd.addEventListener('click', function (e) {
       var b = e.target.closest('[data-i]');

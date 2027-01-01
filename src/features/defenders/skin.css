@@ -515,7 +515,7 @@
   @media (max-width:900px), (max-height:540px) {
     .streak-pop { top:78px; padding:6px 14px 7px; }
   }
-  @media (max-height:540px) { .streak-pop { top:70px; } }
+  @media (max-height:540px) { .streak-pop { top:82px; } }
   /* tall phones: two tidy rows. First what you spend and how it runs, then the wave and the settings */
   @media (max-width:640px) and (orientation:portrait) {
     .hud-top { flex-wrap:wrap; }
@@ -529,10 +529,8 @@
     #topic-banner { padding-top:5px; }
     #wave-label { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     #btn-scenario-hud, #btn-music, #btn-soundtrack-hud, #btn-mute { order:3; width:38px; height:44px; margin-top:4px; }
-    .streak-pop { top:calc(122px + var(--safe-t, 0px)); }
+    .streak-pop { top:calc(138px + var(--safe-t, 0px)); }
   }
-  @media (prefers-reduced-motion:reduce) {
-    .streak-pop { animation-duration:2.1s; animation-name:none; }
-    #sun-amount.bump, .plant-card.ready { animation:none; }
-  }
+  html.reduce-motion & .streak-pop { animation-duration:2.1s; animation-name:none; }
+  html.reduce-motion & #sun-amount.bump, html.reduce-motion & .plant-card.ready { animation:none; }
 }

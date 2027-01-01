@@ -12,6 +12,7 @@ import * as THREE from 'three';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Check, ChevronLeft, ChevronRight, Coins, Lock, Play } from 'lucide-react';
 import { cn } from '@/lib/cn';
+import { lessMotion } from '@/lib/motion';
 import { t, useGameLang } from '@/lib/gameLang';
 import { TOONS, ToonActor } from '@/features/toons3d/runtime';
 import { KartView } from './kartModel';
@@ -38,8 +39,8 @@ const CSS = `
 .ks-stage{position:relative;grid-column:1;grid-row:1;min-height:0;touch-action:none;cursor:grab;overflow:hidden}
 .ks-stage:active{cursor:grabbing}
 .ks-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.ks-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 45%,rgba(8,12,40,.75) 100%),radial-gradient(ellipse at 50% 90%,var(--ks-acc),transparent 55%);mix-blend-mode:normal;opacity:.9}
-.ks-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 95%,var(--ks-acc) 0%,transparent 50%);opacity:.28;mix-blend-mode:screen}
+.ks-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 45%,rgba(8,12,40,.75) 100%),radial-gradient(70% 34% at 50% 106%,var(--ks-acc),transparent 100%);mix-blend-mode:normal;opacity:.9}
+.ks-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 55% at 50% 105%,var(--ks-acc) 0%,transparent 100%);opacity:.22;mix-blend-mode:screen}
 .ks-top{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:8px;pointer-events:none}
 .ks-top>*{pointer-events:auto}
 .ks-icon{display:grid;place-items:center;min-width:48px;height:48px;border-radius:16px;background:rgba(20,26,85,.85);border:1px solid rgba(255,255,255,.14);color:#fff;cursor:pointer;transition:transform .15s,background .15s}
@@ -128,10 +129,8 @@ const CSS = `
   .ks-name{font-size:22px}
   .ks-blurb{font-size:13px}
 }
-@media (prefers-reduced-motion:reduce){
-  .ks-root{animation:ks-fade .12s linear}.ks-card,.ks-icon,.ks-btn{transition:none}.ks-seg.pop i.cu{animation:none}.ks-card:hover{transform:none}
-  @keyframes ks-fade{from{opacity:0}to{opacity:1}}
-}
+html.reduce-motion .ks-root{animation:ks-fade .12s linear}html.reduce-motion .ks-card,html.reduce-motion .ks-icon,html.reduce-motion .ks-btn{transition:none}html.reduce-motion .ks-seg.pop i.cu{animation:none}html.reduce-motion .ks-card:hover{transform:none}
+@keyframes ks-fade{from{opacity:0}to{opacity:1}}
 `;
 
 /** A small top-down silhouette of a kart (the cards have no pictures): proportions from spec B. */
@@ -188,7 +187,7 @@ function usePreview(game: RaceGame | null, box: React.RefObject<HTMLDivElement |
     const kart = new Kart(game.track);
     let view: KartView | null = null, dead = false;
     let yaw = 0.6, dragging = false, resumeAt = 0, w = 1, h = 1;
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const reduce = lessMotion();
     const info = TOONS.find((x) => x.id === toonId) ?? TOONS[0];
 
     const build = (kid: KartId, paint: string) => {
@@ -196,6 +195,7 @@ function usePreview(game: RaceGame | null, box: React.RefObject<HTMLDivElement |
       const drv = old?.takeDriver() ?? null;
       const v = new KartView(paint, info.name, garage.style, kartDef(kid).style);
       if (drv) v.setDriver(drv);
+      game.look.kart(v.root);
       scene.add(v.root);
       if (old) { scene.remove(old.root); old.dispose(); }
       view = v;
@@ -214,7 +214,7 @@ function usePreview(game: RaceGame | null, box: React.RefObject<HTMLDivElement |
     size();
     const ro = new ResizeObserver(size); ro.observe(el);
     build(id, color);
-    void ToonActor.create(toonId, true).then((a) => { if (dead) { a.dispose(); return; } view?.setDriver(a); }).catch(() => { /* a kart without a driver */ });
+    void ToonActor.create(toonId, true).then((a) => { if (dead) { a.dispose(); return; } view?.setDriver(game.look.actor(a)!); }).catch(() => { /* a kart without a driver */ });
 
     live.current = {
       setKart: (kid, paint, acc) => { ringMat.color.set(paint); void acc; build(kid, paint); },
@@ -237,7 +237,7 @@ function usePreview(game: RaceGame | null, box: React.RefObject<HTMLDivElement |
       const sct = r.getScissorTest(), ca = r.getClearAlpha(), exp = r.toneMappingExposure; r.getClearColor(c0);
       const keep = c0.clone();
       r.setViewport(0, 0, W / pr, H / pr); r.setScissor(0, 0, W / pr, H / pr); r.setScissorTest(true);
-      r.setClearColor(0x141a55, 1); r.toneMappingExposure = 1.05;
+      r.setClearColor(0x141a55, 1); r.toneMappingExposure = 1.2;
       r.render(scene, cam);
       const src = r.domElement;
       ctx.drawImage(src, 0, src.height - H, W, H, 0, 0, W, H);
@@ -293,7 +293,7 @@ export function KartSelect({ game, toon, client, onRace, onClose }: KartSelectPr
     window.addEventListener('keydown', k);
     return () => window.removeEventListener('keydown', k);
   }, [onClose]);
-  useEffect(() => { list.current?.querySelector<HTMLElement>('[data-view=true]')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }, [sel]);
+  useEffect(() => { list.current?.querySelector<HTMLElement>('[data-view=true]')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: lessMotion() ? 'auto' : 'smooth' }); }, [sel]);
   useEffect(() => { // first attribute that can still be upgraded
     if (inLive || !owned) return;
     if (garage.previewUpgrade(id, attr).maxed) { const a = ATTRS.find((x) => !garage.previewUpgrade(id, x).maxed); if (a) setAttr(a); }

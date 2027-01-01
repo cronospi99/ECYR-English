@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { INK, GLOVE } from '@/features/events/art/hose';
 import { sfx, sfxTick, sfxEnabled } from '@/features/events/audio';
+import { soundtrackSpin } from '@/features/events/soundtracks';
+import { pinCurve } from '@/lib/soundtrack/spin';
 import { Confetti, usePrefersReduced } from '@/features/events/ui';
 import { t } from '@/lib/gameLang';
 import { Pointer, WHEEL_COLS } from './art';
@@ -82,23 +84,25 @@ export function WheelOverlay({ all, pool, onPick, onClose }: { all: readonly str
     const base = from - (((from % 360) + 360) % 360);
     const turns = reduced ? 1 : 5 + Math.floor(Math.random() * 2);
     const to = base + turns * 360 + (((target % 360) + 360) % 360);
-    const dur = reduced ? 700 : 4600 + Math.random() * 600;
-    const t0 = performance.now();
+    // the wheel follows the music: its last ten slices pass on the beat and it stops on the hit
+    const m = reduced ? null : soundtrackSpin();
+    const dur = reduced ? 700 : m ? m.ms : 4600 + Math.random() * 600;
+    const t0 = m ? m.t0 : performance.now(), path = m && pinCurve(from / seg, to / seg, m.ms, m.beat);
     let lastSlice = Math.floor(from / seg);
     setWinner(null);
     setSpinning(true);
-    if (sfxEnabled()) sfx('whoosh');
+    if (!m && sfxEnabled()) sfx('whoosh');
     const step = (now: number) => {
-      const x = Math.min(1, (now - t0) / dur);
-      const a = from + (to - from) * easeOut(x);
+      const x = Math.min(1, Math.max(0, (now - t0) / dur));
+      const a = path ? path(now - t0) * seg : from + (to - from) * easeOut(x);
       angleRef.current = a;
       setAngle(a);
       const sl = Math.floor(a / seg);
-      if (sl !== lastSlice) { lastSlice = sl; sfxTick(Math.max(0, 14 - x * 14)); }
+      if (sl !== lastSlice) { lastSlice = sl; if (!m) sfxTick(Math.max(0, 14 - x * 14)); }
       if (x < 1) { raf.current = requestAnimationFrame(step); return; }
       setSpinning(false);
       setWinner(pick);
-      if (sfxEnabled()) sfx('bingo');
+      if (!m && sfxEnabled()) sfx('bingo');
     };
     raf.current = requestAnimationFrame(step);
   };

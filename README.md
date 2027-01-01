@@ -166,7 +166,8 @@ npm run build        # dist/
 2. *(Opcional)* Variables de entorno `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`, y `TTS_SIGNING_SECRET` para las voces naturales de `/api/tts` (ver [`supabase/README.md`](supabase/README.md) §5).
    Sin ellas se usa el proyecto público compartido con el IELTS Simulator; con `off`
    la app funciona sin conexión (progreso solo en el navegador).
-3. Deploy. Cada push a `main` despliega producción y cada PR una preview.
+3. Deploy. Cada push a `main` despliega producción. Aparte de `main` solo despliega la rama de
+   pruebas indicada en `vercel.json` (`git.deploymentEnabled`), para cuidar el cupo diario.
 
 ## Juegos en vivo (Class Wars, Impostor): servidor en tiempo real gratis
 
@@ -210,7 +211,8 @@ desplegar las funciones `gemini` y `coach`, y guardar `GEMINI_API_KEY` como secr
   redefinidos para modo oscuro en `src/styles/index.css`.
 - Colores de destreza validados para daltonismo (claro y oscuro); los anillos siempre
   llevan etiqueta y valor, así la identidad nunca depende solo del color.
-- `prefers-reduced-motion` desactiva animaciones (incluida la caminata del escalador).
+- «Reduce motion» (Perfil) desactiva animaciones, incluida la caminata del escalador. Es el único interruptor: el
+  ajuste de animaciones del sistema (Windows, Mac, iPhone) no se lee a propósito (`src/lib/motion.ts`).
 
 ## Hoja de ruta
 

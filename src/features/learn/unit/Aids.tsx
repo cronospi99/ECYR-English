@@ -6,7 +6,8 @@
 import { vocabArt } from '@/content/vocabArt';
 import { Es } from './Es';
 import { Fragment, type ReactNode } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/motion';
 import { ArrowDown, ArrowRight, GitFork, Images, Lightbulb, Ruler, Shuffle, Split, Wand2, type LucideIcon } from 'lucide-react';
 import { SpeakButton } from '@/components/learning/SpeakButton';
 import type { Aid } from '@/content/aids';

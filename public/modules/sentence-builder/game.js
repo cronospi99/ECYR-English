@@ -130,7 +130,7 @@
     if (checked || placed.indexOf(k) >= 0) return;
     placed.push(k);
     bankTiles[k].el.classList.add('used');
-    A.sfx('place');
+    A.sfx('place', Math.min(8, placed.length)); // each word is the next note of the phrase
     paintAnswer();
   }
   function unplace(pos) {
@@ -190,7 +190,8 @@
       st.streak++;
       pts = (hinted ? 60 : 100) + Math.min(st.streak - 1, 5) * 10;
       st.score += pts;
-      A.sfx(st.streak >= 3 ? 'combo' : 'ok');
+      if (st.streak >= 3) A.sfx('combo');
+      else A.sfx('ok', st.streak);
     } else {
       st.streak = 0;
       A.sfx('bad');
@@ -227,7 +228,7 @@
     A.endRound({ won: pct >= 60, stars: stars, meta: { game: 'sentence-builder', points: st.score } });
     $('#menuBtn').hidden = true;
     $('#bar').style.width = '100%';
-    A.sfx(stars >= 2 ? 'win' : 'lose');
+    A.closing(stars >= 2 ? 'win' : 'lose');
     var review =
       '<ul class="review">' +
       st.results

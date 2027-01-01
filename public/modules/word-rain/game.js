@@ -185,7 +185,7 @@
     setTimeout(function () {
       p.remove();
     }, 800);
-    A.sfx('ok');
+    A.sfx('ok', ((st.cleared - 1) % 5) + 1);
     if (st.cleared % 10 === 0 && st.resolved < TOTAL) {
       st.wave++;
       var wv = document.createElement('div');
@@ -195,7 +195,11 @@
       setTimeout(function () {
         wv.remove();
       }, 1600);
-      A.sfx('combo');
+      // one more layer of the same music for each wave
+      if (A.band && A.band.ok) {
+        A.sfx('wave');
+        A.band.swap('rain' + Math.min(3, st.wave));
+      } else A.sfx('combo');
     }
     paintHud();
     if (st.resolved >= TOTAL) finish();
@@ -328,7 +332,7 @@
     A.endRound({ won: won, stars: stars, meta: { game: 'word-rain', points: st.score, livesLeft: st.lives } });
     setTimeout(clearDrops, 500);
     leavePlay();
-    A.sfx(won ? 'win' : 'lose');
+    A.closing(won ? 'win' : 'lose');
     var review = st.missed.length
       ? '<ul class="review">' +
         st.missed

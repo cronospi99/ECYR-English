@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { makeBoardTexture, makeDirtTexture, makeStoneTexture, makeSkyTexture, makeGradientSky } from './textures';
 import { makeBillboard, makeGlowSprite, take, rest, clearResting } from './sprites';
 import { SFX } from './audio';
+import { musicReading, musicScene } from './music';
 import { hasSet } from '../stage/sets';
 import { takeShot, dropShot, takeIdea, dropIdea, makeWingedBook, warmShots } from '../shots';
 import { Bars } from '../bars';
@@ -19,6 +20,18 @@ const GROUND_EDGE_Z = -(5 / 2) - 1.0;
 const BACKDROP_Z = FAR_Z;
 // Length on the board (in tiles) of each thing that is thrown.
 const SHOT_SIZE = { fx_chalk: 0.4, fx_marker: 0.46, fx_hl: 0.36, fx_tack: 0.3, fx_plane: 0.52, fx_ball: 0.36, fx_shh: 0.52, fx_flask: 0.42, fx_beam: 0.8, fx_bolt: 0.6, fx_paper: 0.36, fx_arepa: 0.44, fx_binder: 0.48, fx_wave: 1.4 };
+// What a slow device saves, notch by notch: shadows and glow worked out every so many frames, how finely edges
+// are smoothed, and how many particles fly. The size of the picture is not here on purpose: it never changes.
+export const EASE = [
+  { shadows: 1, glow: 1, edges: 4, particles: 1 },
+  { shadows: 2, glow: 2, edges: 4, particles: 1 },
+  { shadows: 2, glow: 2, edges: 4, particles: 0.75 },
+  { shadows: 3, glow: 2, edges: 2, particles: 0.75 },
+  { shadows: 3, glow: 3, edges: 2, particles: 0.5 },
+  { shadows: 4, glow: 4, edges: 2, particles: 0.3 },
+];
+// The most waves a battle can grow to while it is being played.
+const MAX_WAVES = 30;
 const _v = new THREE.Vector3(), _tint = new THREE.Color(), _white = new THREE.Color(0xffffff);
 // overshoots a little past 1 and settles: things land with weight
 const backOut = (t) => { const u = t - 1; return 1 + 2.7 * u * u * u + 1.7 * u * u; };
@@ -151,6 +164,8 @@ export const ZOMBIE_TYPES = {
   prof:     { sprite: 'e_drifter',  h: 1.5,  hp: 560, speed: 0.14, dmg: 48 },
   // Boss: huge, extremely stubborn and wide enough to block TWO lanes
   boss:     { sprite: 'e_boss',     h: 2.3,  hp: 6000, speed: 0.10, dmg: 90, boss: true, lanes: 2 },
+  // The other boss: a little lighter and faster, but it keeps stopping to watch videos
+  addict:   { sprite: 'e_dnd',      h: 2.15, hp: 5200, speed: 0.13, dmg: 80, boss: true, lanes: 2 },
 };
 
 // Short description of each defender, for the loadout picker and the almanac.
@@ -194,7 +209,15 @@ export const ZOMBIE_INFO = {
   balloon:  { name: 'The Drone Rider', sprite: 'e_drone',   desc: 'Skips the corridor by flying over it. Only Coach Volley, jumping, can bring it down.' },
   prof:     { name: 'The Drifter',    sprite: 'e_drifter',  desc: 'Wandered in off the street with all his things. Slow, and extremely hard to move.' },
   boss:     { name: 'El Duro',        sprite: 'e_boss',     desc: 'The boss of the block and his speaker. So big he blocks two corridors at once.' },
+  addict:   { name: 'Do Not Disturb', sprite: 'e_dnd',      desc: 'Eyes glued to a giant phone, headphones at full volume. Blocks two corridors, stops for every video and feels each hit a second late… until the battery dies.' },
 };
+
+/** What the game says about each boss. */
+export const BOSSES = {
+  boss:   { bar: '🔊 El Duro',        enter: '🔊 EL DURO — he blocks two lanes at once!', out: '🏆 El Duro gives up!',              push: '✘ Wrong — El Duro pushes forward!' },
+  addict: { bar: '📱 Do Not Disturb', enter: '📱 DO NOT DISTURB — two lanes wide and not looking!', out: '🏆 The phone goes away. Welcome to class!', push: '✘ Wrong — Do Not Disturb keeps scrolling forward!' },
+};
+const LOW_BATTERY = 0.4;    // share of its life at which the phone addict runs out of battery
 
 // ===== Evolución: las cifras exactas que aplica el motor al mejorar una planta =====
 // Están aquí (y no sueltas dentro de _applyEvolve) para que el almanaque pueda
@@ -309,6 +332,7 @@ export function zombieStats(id) {
   if (def.flying) t.push('Flying: walls, Pop Quiz and the Tack Mat cannot stop it');
   if (def.lanes === 2) t.push('Walks across two lanes at once, pushing both');
   if (def.boss) t.push('Boss: enormously stubborn — bring your heaviest hitters');
+  if (id === 'addict') t.push('Stops walking to watch a video every few seconds: that is your chance', `Battery low: below ${LOW_BATTERY * 100}% it runs around looking for a charger`);
   if (id === 'book') t.push('Speeds up ×2 when it drops below 45% health');
   if (id === 'flag') t.push('Leads a wave: a bigger attack is right behind it');
   if (def.hp >= 210 && !def.boss && !def.flying) t.push('Tough: it takes many hits to send home');
@@ -411,7 +435,8 @@ export class Game {
     this.safeGfx = mode ? mode === 'safe' : this.iOS;
     // algunos equipos fallan con antialias: reintenta sin él
     try {
-      this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: this.safeGfx || !this.lightGPU });
+      // (the full picture smooths its edges before it reaches the canvas: only "safe" needs the canvas to do it)
+      this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: this.safeGfx });
     } catch {
       this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: false, powerPreference: 'low-power' });
     }
@@ -541,8 +566,11 @@ export class Game {
     };
     this._onCtxRestored = () => {
       this._ctxLost = false;
-      this.maxPR = 1.5;
-      this.renderer.setPixelRatio(Math.min(devicePixelRatio, this.maxPR));
+      // the memory is given back where it does not show; only a device that keeps losing it draws smaller
+      if (this._lostCount > 1) this.maxPR = Math.min(this.maxPR, 1.5);
+      const sh = this.sunLight.shadow;
+      sh.map?.dispose(); sh.map = null; sh.mapSize.set(1024, 1024);
+      this._quality(Math.max(this.quality || 0, 3));
       this.scenery?.restoreEnv();
       this._applySize(true);
     };
@@ -558,8 +586,7 @@ export class Game {
     this.bgWall.material = this.scenery.sky;
     this.fx = new Fx(this.scene);
     if (!this.safeGfx) try { this.post = post(this.renderer, this.scene, this.camera, 0.34, this.lightGPU); } catch { this.post = null; }
-    if (localStorage.getItem('ld:gfx') === 'low' && this.post) this.post.enabled = false;
-    
+    if (localStorage.getItem('ld:gfx') === 'low' && this.post) this.post.plain = true;
 
     // aplica el escenario guardado (fondo/luces/tablero)
     this.setTheme(localStorage.getItem('ld:theme') || 'dusk');
@@ -575,17 +602,21 @@ export class Game {
   _applySize(force = false) {
     if (this.disposed || !this.renderer) return;
     const { w, h } = this._view();
-    if (!force && w === this._vw && h === this._vh) return;
+    // the sharpness follows the screen the game is on (another monitor, the projector, the browser's zoom) and nothing else
+    let pr = Math.min(devicePixelRatio, this.maxPR);
+    if (!force && w === this._vw && h === this._vh && pr === this._pr) return;
     this._vw = w; this._vh = h;
+    if (this.renderer.getPixelRatio() !== pr) this.renderer.setPixelRatio(pr);
     this.renderer.setSize(w, h, false);
     // a browser short on memory may hand back a smaller drawing buffer than asked: then three.js
     // would draw past its edge and part of the screen stays empty. Step the resolution down.
     const gl = this.renderer.getContext();
     if (gl.drawingBufferWidth && gl.drawingBufferWidth < this.canvas.width - 2 && this.renderer.getPixelRatio() > 1) {
-      this.maxPR = Math.max(1, this.renderer.getPixelRatio() - 0.5);
-      this.renderer.setPixelRatio(this.maxPR);
+      pr = this.maxPR = Math.max(1, this.renderer.getPixelRatio() - 0.5);
+      this.renderer.setPixelRatio(pr);
       this.renderer.setSize(w, h, false);
     }
+    this._pr = pr;
     this.post?.setSize(w, h);
     this._fitCamera();
     // setSize clears the canvas; outside the loop (resize events, the ResizeObserver) that
@@ -600,8 +631,10 @@ export class Game {
     if (!on && !this.post) {
       try { this.post = post(this.renderer, this.scene, this.camera, 0.34, this.lightGPU); } catch { this.post = null; }
     }
-    if (on && this.post) { this.post.dispose(); this.post = null; }
-    
+    // a computer's canvas was made without smooth edges of its own: there "safe" keeps them and drops the effects
+    if (this.post) this.post.plain = !!on;
+    if (on && this.post && this.lightGPU) { this.post.dispose(); this.post = null; }
+    this._quality(this.quality || 0);
     this._applySize(true);
   }
 
@@ -616,10 +649,10 @@ export class Game {
 
   _draw() {
     if (this._ctxLost || this.renderer.getContext().isContextLost?.()) return;
-    // phones and slowed-down devices redraw the shadows every other frame: nobody can tell
-    const sm = this.renderer.shadowMap;
-    sm.autoUpdate = !(this.lightGPU || (this.quality || 0) >= 2);
-    if (!sm.autoUpdate && (this._shadowTick = !this._shadowTick)) sm.needsUpdate = true;
+    // phones and slowed-down devices redraw the shadows every few frames: nobody can tell
+    const sm = this.renderer.shadowMap, every = Math.max(this.lightGPU ? 2 : 1, EASE[this.quality || 0].shadows);
+    sm.autoUpdate = every === 1;
+    if (!sm.autoUpdate && (this._shadowTick = ((this._shadowTick || 0) + 1) % every) === 1) sm.needsUpdate = true;
     if (this.post) this.post.render(); else this.renderer.render(this.scene, this.camera);
   }
 
@@ -987,12 +1020,13 @@ export class Game {
         // Boss Exam: a duel of answers against El Duro. No flying books to save you.
         this.bossNeed = 8 + Math.min(cfg.levelIdx, 4);
         for (let r = 0; r < ROWS; r++) this._placePlant('shooter', r, 0);
-        this._spawnZombie('boss', 1);
+        this.bossId = BOSSES[cfg.boss] ? cfg.boss : 'boss';
+        this._spawnZombie(this.bossId, 1);
         const z = this.zombies[this.zombies.length - 1];
         z.hp = z.maxHp = 10000;
         this.bossZ = z;
         this.totalZombies = 1;
-        this.hooks.onWave(1, 1, '🔊 El Duro: 100%');
+        this.hooks.onWave(1, 1, `${BOSSES[this.bossId].bar}: 100%`);
       }
       this.hooks.onAmmo(0);
     }
@@ -1022,9 +1056,12 @@ export class Game {
   _pickZombieType() {
     const total = this.zombiePool.reduce((s, z) => s + z.w, 0);
     let r = Math.random() * total;
-    for (const z of this.zombiePool) { r -= z.w; if (r <= 0) return z.t; }
+    for (const z of this.zombiePool) { r -= z.w; if (r <= 0) return z.t === 'boss' ? this._bossTurn() : z.t; }
     return 'basic';
   }
+
+  /** The two bosses take turns, so a long battle shows both; the first one is a surprise. */
+  _bossTurn() { return (this._lastBoss = this._lastBoss ? (this._lastBoss === 'boss' ? 'addict' : 'boss') : Math.random() < 0.5 ? 'boss' : 'addict'); }
 
   _clearEntities() {
     if (!this.plants) return;
@@ -1095,8 +1132,8 @@ export class Game {
     // A tap acts when it is lifted; a sideways drag turns the yard instead and never plants anything.
     const c = this.canvas, held = this._held = new Map();
     c.addEventListener('pointerdown', (e) => {
-      if (this.state !== 'playing') return;
-      const p = { x: e.clientX, y: e.clientY, from: 0, drag: false, done: this._pickSun(e) };
+      if (this.state !== 'playing' || (e.pointerType === 'mouse' && e.button)) return;   // some touch boards send two fingers as a right click
+      const p = { x: e.clientX, y: e.clientY, from: 0, drag: false, slid: false, done: this._pickSun(e) };
       held.set(e.pointerId, p);
       try { c.setPointerCapture(e.pointerId); } catch { }
       if (!p.done && e.pointerType !== 'mouse') this._onMove(e);       // a finger sees the tile it is on before letting go
@@ -1105,6 +1142,7 @@ export class Game {
       const p = held.get(e.pointerId);
       if (!p || p.done) { this._onMove(e); return; }
       const dx = e.clientX - p.x, dy = e.clientY - p.y;
+      if (Math.hypot(dx, dy) > 40) p.slid = true;
       if (!p.drag && Math.abs(dx) > (e.pointerType === 'mouse' ? 8 : this.selectedCard ? 24 : 14) && Math.abs(dx) > Math.abs(dy) * 1.2 && ![...held.values()].some((o) => o.drag)) {
         p.drag = true; p.x = e.clientX; p.from = this.turn.to;
         this.highlight.visible = false; this._setGhost(null); c.style.cursor = 'grabbing';
@@ -1120,7 +1158,8 @@ export class Game {
       held.delete(e.pointerId);
       if (p.drag) { c.style.cursor = ''; if (Math.abs(this.turn.to) < this.turnMax * 0.1) this.turn.to = 0; this._turned(); return; }   // near the middle it settles straight
       if (e.pointerType !== 'mouse') this.highlight.visible = false;
-      if (act && !p.done) this._onClick(e);
+      // a second finger that slid while the first one was turning the yard is not a tap
+      if (act && !p.done && !(p.slid && [...held.values()].some((o) => o.drag))) this._onClick(e);
     };
     c.addEventListener('pointerup', (e) => lift(e, true));
     c.addEventListener('pointercancel', (e) => lift(e, false));
@@ -1171,7 +1210,7 @@ export class Game {
     if (!id) return;
     if (!this._ghost) {
       const def = PLANTS[id], mesh = take(def.sprite, def.h);
-      mesh.userData.fx.ghost.value = 0.55;
+      mesh.userData.see(0.45);
       this.scene.add(mesh);
       this._ghost = { id, mesh };
     }
@@ -1324,11 +1363,11 @@ export class Game {
         z.mesh.position.x = Math.min(z.mesh.position.x + 0.35, COLS / 2 + 1.2);
         this._damageZombie(z, z.maxHp / this.bossNeed + 1);
         const left = Math.max(0, Math.ceil(z.hp / (z.maxHp / this.bossNeed)));
-        this.hooks.onStreak(z.hp <= 0 ? '🏆 El Duro gives up!' : `💥 Direct hit! ${left} more to go`);
+        this.hooks.onStreak(z.hp <= 0 ? BOSSES[this.bossId].out : `💥 Direct hit! ${left} more to go`);
       } else {
         z.mesh.position.x -= 0.9;
         SFX.groan();
-        this.hooks.onStreak('✘ Wrong — El Duro pushes forward!');
+        this.hooks.onStreak(BOSSES[this.bossId].push);
       }
     }
     return res.correct;
@@ -1444,7 +1483,6 @@ export class Game {
     if (now) { this._restPlant(plant); return; }
     // it does not vanish: it comes apart in light from the feet up
     if (plant.evolveGlow) plant.evolveGlow.visible = false;
-    plant.mesh.userData.fx.ghost.value = 0;
     plant.mesh.userData.fx.disCol.value.set(0xffd860);
     this.fx.ashes(plant.mesh.position, plant.def.h, 0xffd860);
     this.leaving.push(Object.assign(plant, { t: 0 }));
@@ -1610,7 +1648,7 @@ export class Game {
       type, def, mesh, r, r2, hp: hp0, maxHp: hp0, flying: !!def.flying,
       slowUntil: 0, dying: 0, phase: Math.random() * 6, flash: 0, punch: 0, emerge,
     });
-    if (def.boss) this.hooks.onStreak('🔊 EL DURO — he blocks two lanes at once!');
+    if (def.boss) this.hooks.onStreak(BOSSES[type].enter);
     this.spawned++;
   }
 
@@ -1638,6 +1676,7 @@ export class Game {
     this._raf = requestAnimationFrame(this._animate);
     const rawDt = Math.min(this._dt(), 0.08);
     this.worldT = (this.worldT || 0) + rawDt;
+    this._soundScene();
     // safety net for size changes no event reported (iOS PWA rotation / full screen)
     this._inFrame = true;
     if ((this._sizeTick = (this._sizeTick || 0) + rawDt) > 0.5) { this._sizeTick = 0; this._applySize(); }
@@ -1683,11 +1722,11 @@ export class Game {
 
   /**
    * Frame-rate governor: the game aims at a steady 60 fps on any device. It measures real
-   * frame times over one-second windows and, while it is below ~56 fps, steps the graphics
-   * down one notch at a time (resolution, bloom, particles, shadows) until 60 holds. It runs
-   * BEFORE the frame is drawn, so the canvas is never left empty by a resize. A device that is
-   * pinned at ~30 fps with an even rhythm is on a battery-saver cap, which no setting can beat,
-   * so the governor stops stepping down there instead of ruining the picture for nothing.
+   * frame times over one-second windows and, while it is below ~56 fps, lightens the work
+   * behind the picture one notch at a time (EASE) until 60 holds. The resolution is never one of
+   * them: it used to be, and the game went from sharp to pixelated in the middle of a battle.
+   * A device that is pinned at ~30 fps with an even rhythm is on a battery-saver cap, which no
+   * setting can beat, so the governor stops there.
    */
   _govern() {
     const now = performance.now();
@@ -1712,22 +1751,16 @@ export class Game {
     if (capped && g.level >= 3) return;
     if (++g.bad < 2) return;
     g.bad = 0; g.hold = 2000;
-    if (g.level >= 6) return;
+    if (g.level >= EASE.length - 1) return;
     this._quality(++g.level);
   }
 
-  /** Graphics notch 0 (everything) to 6 (the least): resolution, particles, bloom, shadows. */
+  /** Graphics notch, 0 (everything) to the last of EASE: shadows, glow, edges and particles. Never the size of the picture. */
   _quality(level) {
     this.quality = level;
-    this.renderer.setPixelRatio(Math.max(level > 5 ? 0.75 : 1, Math.min(devicePixelRatio, this.maxPR) * [1, 0.85, 0.72, 0.72, 0.6, 0.6, 0.48][level]));
-    this.fx.detail = [1, 1, 0.75, 0.75, 0.5, 0.5, 0.3][level];
-    if (this.post) this.post.enabled = level < 3;
-    const shadows = level < 5;
-    if (this.renderer.shadowMap.enabled !== shadows) {
-      this.renderer.shadowMap.enabled = shadows;
-      this.scene.traverse((o) => { if (o.material) o.material.needsUpdate = true; });
-    }
-    this._applySize(true);
+    const e = EASE[level];
+    this.fx.detail = e.particles;
+    this.post?.ease(e.edges, e.glow);
   }
 
   _updateSpawning(dt) {
@@ -1758,16 +1791,50 @@ export class Game {
     } else {
       const z = this.bossZ;
       if (!this.zombies.length) return this._win();
-      this.hooks.onWave(Math.max(z.hp, 0), z.maxHp, `🔊 El Duro: ${Math.max(0, Math.ceil(z.hp / z.maxHp * 100))}%`);
+      this.hooks.onWave(Math.max(z.hp, 0), z.maxHp, `${BOSSES[this.bossId].bar}: ${Math.max(0, Math.ceil(z.hp / z.maxHp * 100))}%`);
     }
     this.quizTimer -= dt;
     if (this.quizTimer <= 0 && this.zombies.some(z => !z.dying)) this.askNow();
+  }
+
+  /** The music follows the match: quiet bars while planting, the drop with each wave, the last one for the final crowd. */
+  _soundScene() {
+    const s = this.state, busy = this.waveState === 'spawning' || this.waveState === 'clearing';
+    const mini = this.mode === 'blitz' || this.mode === 'boss';
+    musicReading(s === 'quiz' || s === 'improve' || s === 'paused');
+    musicScene(s === 'idle' ? 'menu' : s === 'won' || s === 'lost' ? 'calm' : mini ? 'battle' : !busy ? 'calm' : !this.endless && this.waveNum >= this.totalWaves ? 'final' : 'battle');
   }
 
   _waveLabel() {
     const n = this.waveNum;
     const tot = this.endless ? '∞' : this.totalWaves;
     return `🌊 Wave ${n}/${tot}`;
+  }
+
+  /** Only a battle with a last wave can grow or shrink (not the class race, Book Blitz or the Boss Exam). */
+  get hasWaves() { return this.mode === 'classic' && !this.endless; }
+  /** The fewest waves it can be left with: the one being fought, or the next one if they are resting. */
+  get waveFloor() { return Math.max(1, this.waveNum + (this.waveState === 'intro' || this.waveState === 'rest' ? 1 : 0)); }
+  get waveCeil() { return Math.max(MAX_WAVES, this.waveFloor); }
+  /** More or fewer waves with the battle already on. Nothing on the board changes. Returns how many there are now. */
+  setWaves(n) {
+    if (!this.hasWaves) return 0;
+    this.totalWaves = THREE.MathUtils.clamp(Math.round(n), this.waveFloor, this.waveCeil);
+    if (this.waveState === 'spawning' || this.waveState === 'clearing') this.hooks.onWave(this.waveSpawned / Math.max(this.waveTotal, 1), 1, `${this._waveLabel()} — 📱 incoming`);
+    return this.totalWaves;
+  }
+  /** After winning: the same yard, defenders, ideas and score, with more waves to come. */
+  keepPlaying(more) {
+    if (this.state !== 'won' || !this.hasWaves) return false;
+    this.totalWaves = Math.min(this.waveNum + more, this.waveNum + MAX_WAVES);
+    this.state = 'playing';
+    this.waveState = 'rest'; this.waveTimer = 6;
+    this.sunAmount += 25;
+    this._dt();
+    this.hooks.onSun(this.sunAmount);
+    this.hooks.onWave(1, 1, '😌 Rest… next wave soon');
+    this.hooks.onCards(this.cards);
+    return true;
   }
 
   _updateWaves(dt) {
@@ -1882,7 +1949,7 @@ export class Game {
       if (p.def.mine) {
         p.armed = (p.armed || 0) + dt;
         const ready = p.armed >= p.def.armTime;
-        p.mesh.userData.fx.ghost.value = ready ? 0 : 0.45;   // see-through while it gets ready
+        p.mesh.userData.rig.data.arm = Math.min(1, p.armed / p.def.armTime);   // comes up from the floor while it gets ready, light on when it is
         if (!ready) continue;
         const touch = this.zombies.find(z => !z.dying && !z.flying && this._zInRow(z, p.r)
           && Math.abs(z.mesh.position.x - p.mesh.position.x) < 0.5);
@@ -2092,6 +2159,7 @@ export class Game {
     if (this.mode === 'boss' && dmg < 500) dmg *= 0.25;
     z.hp -= dmg;
     z.flash = 0.1;
+    if (z.type === 'addict' && dmg > 4 && !z.notice && !z.low && this.time > (z.calm || 0)) z.notice = this.time + 1.1;   // it will feel that… in a second
     if (dmg > 4) z.punch = 1;   // a tack mat pricks every frame: that is not a blow
     if (z.hp <= 0 && !z.dying) {
       z.dying = 0.0001;
@@ -2101,6 +2169,20 @@ export class Game {
       this.fx.pop(_v.setY(_v.y - 0.1), 0xb48cff, 1);
       if (Math.random() < 0.45) this._say(z, 'bye', 1.5);
     }
+  }
+
+  /** How a phone addict walks: stops for videos, looks up a second after the blow, panics when the battery dies. */
+  _distracted(z, dt) {
+    const T = this.time;
+    if (!z.low && z.hp < z.maxHp * LOW_BATTERY) {
+      z.low = true; z.notice = z.upUntil = z.videoUntil = 0;
+      this.fx.say(z.mesh, z.def.h, 'NO BATTERY?! Where’s a charger?!', 3);
+      this.hooks.onStreak('🔌 Battery low — watch out, it runs!');
+    }
+    if (z.notice && T >= z.notice) { z.notice = 0; z.upUntil = T + 1.5; z.calm = T + 6; this._say(z, 'hit', 2); }
+    if (!z.low && z.mesh.position.x < COLS / 2 + 0.6 && T >= (z.nextVideo ??= T + 3)) { z.videoUntil = T + 2; z.nextVideo = T + 8 + Math.random() * 4; if (!this.fx.talking(z.mesh)) this.fx.say(z.mesh, z.def.h, pickLine(LINES.addict.walk), 2); }
+    z.up = T < (z.upUntil || 0) ? 1 : 0;
+    return z.up || T < (z.videoUntil || 0) ? 0 : z.low ? 1.6 : 1;
   }
 
   _updateZombies(dt) {
@@ -2174,6 +2256,7 @@ export class Game {
       if (this.mode === 'classic' && this.waveNum <= 2) speed *= 0.72;
       if (z.type === 'book' && z.hp < z.maxHp * 0.45) speed *= 2;
       if (this.rushUntil && this.time < this.rushUntil) speed *= 1.7;
+      if (z.type === 'addict') speed *= this._distracted(z, dt);
 
       const c = Math.round(z.mesh.position.x + (COLS - 1) / 2);
       let eating = null;
@@ -2209,14 +2292,14 @@ export class Game {
         eating.hp -= z.def.dmg * dt;
         if (eating.hp <= 0) this._removePlant(eating);
         plane.rotation.z = Math.sin(this.time * 13) * 0.05;
-        z.mesh.userData.tick?.(dt, 'attack', 0, 0);
+        z.mesh.userData.tick?.(dt, 'attack', z.low ? 1 : 0, z.up || 0);
       } else {
         z.mesh.position.x -= speed * dt;
         const t = this.time * 4.6 + z.phase;
         plane.rotation.z = Math.sin(t) * 0.035 - pk * 0.12;
-        z.mesh.userData.tick?.(dt * (0.55 + speed * 2.2), 'walk', 0, 0);
+        z.mesh.userData.tick?.(dt * (0.55 + speed * 2.2), speed ? 'walk' : 'idle', z.low ? 1 : 0, z.up || 0);
         // los voladores flotan más alto y con vaivén suave
-        z.mesh.position.y = z.flying ? 0.55 + Math.sin(t * 0.5) * 0.12 : Math.abs(Math.sin(t)) * 0.035;
+        z.mesh.position.y = z.flying ? 0.55 + Math.sin(t * 0.5) * 0.12 : speed ? Math.abs(Math.sin(t)) * 0.035 : 0;
       }
 
       if (z.mesh.position.x < -(COLS / 2) - 0.4) {

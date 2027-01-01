@@ -2,7 +2,7 @@
    Each theme has its own new track by default; a button switches back to the theme's original soundtrack (kept as is). */
 import { useCallback, useEffect, useState } from 'react';
 import type { BTheme } from '@/lib/eventBingo/types';
-import { duckSoundtrack, isPlaying, isSoundtrackMuted, setSoundtrackMuted, startSoundtrack, stopSoundtrack, type SoundtrackTheme } from '../soundtracks';
+import { duckSoundtrack, isPlaying, openBand, soundtrackScene, isSoundtrackMuted, setSoundtrackMuted, startSoundtrack, stopSoundtrack, type SoundtrackTheme } from '../soundtracks';
 import { AppIcon } from '@/components/icons';
 
 /** "new": the theme's own new track; "original": the soundtrack the theme had before. */
@@ -13,6 +13,12 @@ const readTrack = (): BingoTrack => { try { return localStorage.getItem(TRACK_KE
 const ORIGINAL: Record<BTheme, SoundtrackTheme> = { 'british-royal': 'british-royal', diwali: 'diwali', medical: 'cellphone-case', food: 'cellphone-case', travel: 'cellphone-case', jobs: 'cellphone-case', animals: 'cellphone-case' };
 const NEW: Record<BTheme, SoundtrackTheme> = { 'british-royal': 'garden-party', diwali: 'festival-bhangra', medical: 'check-up', food: 'check-up', travel: 'check-up', jobs: 'check-up', animals: 'check-up' };
 const trackOf = (t: BTheme, tr: BingoTrack): SoundtrackTheme => (tr === 'new' ? NEW[t] : ORIGINAL[t]);
+/** The students' phones answer with the effects of the same band (without music). */
+export function useBingoPhone(bt: BTheme | undefined) { useEffect(() => (bt ? openBand(NEW[bt], true) : undefined), [bt]); }
+/** Lobby, calling and winners have their own version of the tune. */
+export function useBingoScene(ph: 'lobby' | 'live' | 'ended', winner: boolean) {
+  useEffect(() => { soundtrackScene(ph === 'lobby' ? 'theme' : ph === 'ended' || winner ? 'party' : 'calm'); }, [ph, winner]);
+}
 /** Short names for the track button. */
 const NEW_NAME: Record<BTheme, string> = { 'british-royal': 'Garden Party', diwali: 'Bhangra', medical: 'Check-up', food: 'Check-up', travel: 'Check-up', jobs: 'Check-up', animals: 'Check-up' };
 const ORIGINAL_NAME: Record<BTheme, string> = { 'british-royal': 'Royal March', diwali: 'Diwali Techno', medical: 'Pop', food: 'Pop', travel: 'Pop', jobs: 'Pop', animals: 'Pop' };
@@ -23,6 +29,7 @@ export function useBingoMusic(bt: BTheme) {
   const theme = trackOf(bt, track);
   const [, force] = useState(0);
   const refresh = useCallback(() => force((n) => n + 1), []);
+  useEffect(() => openBand(theme), [theme]);
   useEffect(() => {
     if (!isSoundtrackMuted()) startSoundtrack(theme); // a new theme crossfades from the playing one
   }, [theme]);

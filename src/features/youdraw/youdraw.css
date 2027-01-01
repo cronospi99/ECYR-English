@@ -93,19 +93,28 @@
 /* ------------------------------------------------------------ phone: paper, tools, guess box */
 .yd-page{position:relative;height:100%;display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
 .yd-body{flex:1;min-height:0;margin:0 -8px;padding:5px 8px 6px;display:grid;justify-items:center;align-content:start;gap:8px;overflow-y:auto;overflow-x:hidden}
-.yd-paper{width:min(100%,calc((100dvh - var(--rsv,230px))*4/3));border-radius:14px;box-shadow:0 0 0 3px var(--ink),0 0 0 5px var(--brass)}
+.yd-paper{width:min(100%,calc((100dvh - var(--rsv,230px))*var(--ar,4/3)));border-radius:14px;box-shadow:0 0 0 3px var(--ink),0 0 0 5px var(--brass)}
 .yd-tools{width:100%;max-width:760px;border-radius:20px;padding:6px;color:var(--ink);background:linear-gradient(180deg,#fdf6e6,#ead9b9);box-shadow:inset 0 2px 0 #fff,0 3px 0 #9d8a60;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .yd-tools button{display:grid;place-items:center;height:clamp(46px,6.500dvh,58px);min-width:0;border:0;padding:0;border-radius:13px;background:rgba(11,42,63,.09);color:var(--ink);cursor:pointer;transition:transform .12s}
 .yd-tools button:active{transform:scale(.92)}
 .yd-tools button:disabled{opacity:.38}
 .yd-tools button[aria-pressed=true]{background:var(--petrol);color:var(--cream)}
+/* outline or painted: a switch, not one more shape */
+.yd-tools .f{background:none;box-shadow:inset 0 0 0 2px rgba(11,42,63,.28)}
+.yd-tools .f[aria-pressed=true]{background:var(--petrol);box-shadow:none}
 .yd-tools .c{background:none}
 .yd-tools .c>span{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(11,42,63,.55);transition:transform .15s var(--dd-snap)}
 .yd-tools .c[aria-pressed=true]{background:none}
 .yd-tools .c[aria-pressed=true]>span{transform:scale(1.06);box-shadow:inset 0 0 0 2px rgba(11,42,63,.55),0 0 0 3px #fdf6e6,0 0 0 6px var(--orange)}
 .yd-guess{height:100%;grid-template:"m" auto "p" auto "b" minmax(0,1fr)/minmax(0,1fr);--rsv:310px}
 .yd-side{width:100%;max-width:760px;min-height:0}
-@media (min-width:640px){.yd-tools{grid-template-columns:repeat(14,minmax(0,1fr))}}
+/* tablets standing up: tools and shapes on one line, then sizes beside two short rows of colours */
+@media (min-width:640px){.yd-tools{grid-template-columns:repeat(14,minmax(0,1fr))}.yd-tools .s{grid-row:span 2;height:auto}}
+/* phones draw on the shared desk (components/doodlelab/ui/DrawDesk.tsx) */
+.dk .yd-paper{width:100%;box-shadow:none}
+/* a taller or wider sheet, whole inside a 4:3 screen */
+.yd-mat{background:radial-gradient(circle at 50% 46%,#14526a,#0b3346 60%,#08212f)}
+.yd-mat>canvas{box-shadow:0 0 0 3px var(--ink),0 0 24px rgba(3,16,26,.6)}
 /* keyboard open on Android: the paper stays, the feed waits */
 @media (max-height:560px) and (max-aspect-ratio:7/5){.yd-guess{--rsv:222px}.yd-guess .yd-feed{display:none}}
 /* wide enough for paper and tools side by side: phones lying down, laptops */
@@ -113,16 +122,16 @@
   .yd-draw{grid-template:"p t" auto "p n" 1fr/auto 350px;justify-content:center;column-gap:14px;--rsv:99px}
   .yd-draw>.yd-paper{grid-area:p;width:min(calc(100vw - 392px),calc((100dvh - var(--rsv))*4/3))}
   .yd-tools{grid-template-columns:repeat(7,minmax(0,1fr))}
-  .yd-tools button{height:clamp(46px,6.500dvh,64px)}
+  .yd-tools button,.yd-tools .s{grid-row:auto;height:clamp(46px,6.500dvh,64px)}
   .yd-guess{grid-template:"p m" auto "p b" minmax(0,1fr)/auto minmax(270px,520px);justify-content:center;column-gap:16px;--rsv:99px}
-  .yd-guess>.yd-paper{width:min(calc(100vw - 316px),calc((100dvh - var(--rsv))*4/3))}
+  .yd-guess>.yd-paper{width:min(calc(100vw - 316px),calc((100dvh - var(--rsv))*var(--ar,4/3)))}
 }
 
 /* ------------------------------------------------------------ result card */
 .yd-res{position:absolute;inset:0;display:grid;gap:max(12px,3cqmin);padding:4cqmin;align-content:safe center;justify-items:center;text-align:center;overflow-y:auto;grid-template:"w" auto "p" auto "l" auto/minmax(0,1fr)}
-.yd-photo{grid-area:p;width:min(78cqw,40cqh*4/3);padding:1.200cqmin 1.200cqmin 3.600cqmin;background:var(--paper);box-shadow:0 0 0 2px #d8c59c,0 1.600cqmin 3cqmin rgba(3,16,26,.55);transform:rotate(-2deg);border-radius:4px;animation:yd-photo .6s var(--dd-out) both}
+.yd-photo{grid-area:p;width:min(78cqw,40cqh*var(--ar,4/3));padding:1.200cqmin 1.200cqmin 3.600cqmin;background:var(--paper);box-shadow:0 0 0 2px #d8c59c,0 1.600cqmin 3cqmin rgba(3,16,26,.55);transform:rotate(-2deg);border-radius:4px;animation:yd-photo .6s var(--dd-out) both}
 @keyframes yd-photo{from{opacity:0;transform:translateY(-12%) rotate(7deg) scale(1.15)}}
-@container (min-aspect-ratio:1/1){.yd-res{grid-template:"w w" auto "p l" auto/minmax(0,1.150fr) minmax(0,1fr);align-items:center;column-gap:4cqw}.yd-photo{width:min(100%,var(--ph)*4/3)}}
+@container (min-aspect-ratio:1/1){.yd-res{grid-template:"w w" auto "p l" auto/minmax(0,1.150fr) minmax(0,1fr);align-items:center;column-gap:4cqw}.yd-photo{width:min(100%,var(--ph)*var(--ar,4/3))}}
 @container (max-width:470px) and (min-aspect-ratio:1/1){.yd-res{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:8px}.yd-chip>span:first-child{display:none}}
 
 /* ------------------------------------------------------------ velvet */

@@ -8,7 +8,7 @@ import { useClient } from '@/components/ui/LiveKit';
 import { GameLangToggle } from '@/components/GameLangToggle';
 import { useCountPlay } from '@/features/games/useCountPlay';
 import { LOSE, SENT_MAX, WIN, colorOf, sentenceProblem, cleanSentence, type TruthsClient } from './live';
-import { buzz, play, unlock } from './audio';
+import { buzz, openSound, play, unlock } from './audio';
 import { Avatar, Btn, Confetti, LIE, Shell, TRUTH, clock, opt, useTicker } from './ui';
 import { enterFullscreen, exitFullscreen, fullscreenSupported, useFullscreenState } from '@/components/game/GameStage';
 import { Mascot } from './Mascot';
@@ -31,6 +31,7 @@ export function PhoneScreen({ client }: { client: TruthsClient }) {
     };
     return () => { client.onPhase = null; };
   }, [client]);
+  useEffect(() => openSound(true), []);
   useEffect(() => { const go = () => unlock(); window.addEventListener('pointerdown', go, { once: true }); return () => window.removeEventListener('pointerdown', go); }, []);
   useEffect(() => { requestAnimationFrame(() => window.dispatchEvent(new Event('app:ready'))); }, []);
 

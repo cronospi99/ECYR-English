@@ -262,8 +262,9 @@ const popQuiz: Make = (h) => {
   }
   b.glow('body', 'sph', 0xff4d5e, [0.33, 0.72, -0.2], 0.05);
   const tick: TickFn = (rig, t) => {
-    rig.parts.body.position.y = 0.05 + Math.abs(Math.sin(t * 3)) * 0.02;
-    rig.glows[0].scale.setScalar(0.05 * (0.7 + Math.abs(Math.sin(t * 5)) * 0.6));
+    const arm = rig.data.arm ?? 1, up = arm * arm * (3 - 2 * arm); // (on the board: 0 just placed – 1 ready)
+    rig.parts.body.position.y = 0.05 - 0.34 * (1 - up) + Math.abs(Math.sin(t * 3)) * 0.02 * up;
+    rig.glows[0].scale.setScalar(arm < 1 ? 1e-3 : 0.05 * (0.7 + Math.abs(Math.sin(t * 5)) * 0.6));
   };
   return b.finish(h * 1.5, YAW_D, tick);
 };
@@ -551,6 +552,103 @@ const boss: Make = (h) => {
   return b.finish(h, YAW_E, tick);
 };
 
+/** Do Not Disturb — the other boss: a student who has not looked up from a giant phone since breakfast. Headphones
+ *  at full volume, thumbs that never stop, notifications circling like flies, and the backpack is one big battery.
+ *  `act` (0–1): somebody got through and the head comes up, a second too late. `recoil` 1: the battery is dying. */
+const doNotDisturb: Make = (h) => {
+  const b = new Builder();
+  const HOOD = 0x2f58e0, LINE = 0xe8f0ff, CASE = 0xff8a1e, PAD = 0xf4f4f8, SCREEN = 0x7ff0ff;
+  const L = human(b, { skin: 0x6fc3b4, zombie: SCREEN, shirt: HOOD, pants: 0x23283c, hair: 0x5a2f8a, style: 'messy', face: 'bored', bulk: 1.12, shoes: 0xf4f4f8, armL: [-1.2, 0, 0.15], armR: [-1.2, 0, -0.15], hold: 'both', lean: 0.12, look: 0.12 });
+  // the hoodie: too big, hood down, one stripe across, and a pocket that hides a second phone
+  const T = L.torso;
+  T.m('cloth').soft(0.03).add('sph', HOOD, [0, 0.285, -0.1], [0.165, 0.075, 0.1]).add('sph', HOOD, [0, 0.03, 0.004], [0.152, 0.07, 0.132]).hard();
+  T.paint('box', LINE, [0, 0.165, 0], [0.6, 0.03, 0.6], [0, 0, 0], 0.004).paint('box', LINE, [0, 0.118, 0], [0.6, 0.014, 0.6], [0, 0, 0], 0.004);
+  T.add('box', 0x2549c0, [0, 0.055, 0.128], [0.19, 0.075, 0.03]);
+  T.m('gloss').add('box', 0x15161c, [0.055, 0.1, 0.138], [0.05, 0.05, 0.014], [0, 0, -0.18]).m('cloth');
+  for (const s of [-1, 1]) T.cap(LINE, [s * 0.034, 0.275, 0.108], [s * 0.05, 0.19, 0.128], 0.0075);
+  // the backpack is a power bank: ribs, handle, four charge lights and the cable over the shoulder
+  T.m('plastic').add('box', 0x2b2b33, [0, 0.16, -0.21], [0.25, 0.3, 0.13]).add('box', CASE, [0, 0.16, -0.282], [0.19, 0.24, 0.02]);
+  for (let i = 0; i < 3; i++) T.add('box', 0x15161c, [0, 0.235 - i * 0.022, -0.294], [0.13, 0.008, 0.008]);
+  for (const s of [-1, 1]) T.m('rubber').cap(0x2b2b33, [s * 0.1, 0.31, -0.13], [s * 0.112, 0.12, 0.105], 0.017);
+  T.m('metal').cap(0x8892a6, [-0.05, 0.325, -0.2], [0.05, 0.325, -0.2], 0.011).m('rubber');
+  const cable: V3[] = [[0.1, 0.3, -0.18], [0.17, 0.35, -0.08], [0.2, 0.3, 0.05], [0.14, 0.18, 0.15], [0.05, 0.08, 0.225]];
+  for (let i = 1; i < cable.length; i++) T.cap(CASE, cable[i - 1], cable[i], 0.0095);
+  T.m('auto');
+  // chunky trainers, laces undone (no time for that)
+  for (const leg of [L.shinL, L.shinR]) {
+    leg.m('rubber').add('box', CASE, [0, -0.172, 0.03], [0.135, 0.024, 0.215]).m('cloth');
+    leg.cap(LINE, [0, -0.11, 0.09], [0.05, -0.165, 0.135], 0.006).cap(LINE, [0, -0.11, 0.09], [-0.045, -0.168, 0.13], 0.006).m('auto');
+  }
+  // headphones: a padded band, cups as big as the ears of a mouse, a lit ring on each
+  const H = L.head;
+  H.m('plastic').ring(PAD, 0.232, 0.027, [0, 0.03, -0.01], [0, 0, 0], Math.PI).m('cloth').ring(0x2b2b33, 0.205, 0.02, [0, 0.045, -0.01], [0, 0, 0], Math.PI);
+  for (const s of [-1, 1]) {
+    H.m('rubber').add('cyl', 0x2b2b33, [s * 0.196, -0.008, -0.004], [0.1, 0.05, 0.1], [0, 0, Math.PI / 2]);
+    H.m('plastic').add('cyl', PAD, [s * 0.236, -0.008, -0.004], [0.094, 0.045, 0.094], [0, 0, Math.PI / 2]);
+    H.add('cyl', CASE, [s * 0.262, -0.008, -0.004], [0.05, 0.016, 0.05], [0, 0, Math.PI / 2]);
+  }
+  H.m('auto');
+  // the phone: bigger than the face. The screen looks at its owner; the back, at whoever is trying to teach.
+  const P = b.part('phone', 'torso', [0, 0.31, 0.29]);
+  P.m('plastic').add('box', CASE, [0, 0, 0.012], [0.255, 0.41, 0.026]);
+  P.m('gloss').add('box', 0x15161c, [0, 0, -0.004], [0.238, 0.392, 0.014]);
+  P.m('plastic').add('box', 0x23283c, [-0.066, 0.14, 0.03], [0.085, 0.085, 0.016]).m('gloss');
+  for (const [x, y] of [[-0.084, 0.158], [-0.048, 0.158], [-0.084, 0.122]]) P.add('cyl', 0x15161c, [x, y, 0.041], [0.015, 0.01, 0.015], [Math.PI / 2, 0, 0]);
+  P.m('plastic').ring(PAD, 0.036, 0.007, [0.02, -0.05, 0.033]).m('auto');
+  // what is on: a clip in the middle, its play mark, a heart button and comments nobody reads
+  const clip = b.part('clip', 'phone', [0, 0, 0]);
+  clip.lit('box', 0x3a2a8c, [0, 0.055, -0.0155], [0.19, 0.2, 0.003], [0, 0, 0], 0.9).lit('cone', 0xffffff, [-0.004, 0.055, -0.0175], [0.032, 0.05, 0.003], [0, 0, Math.PI / 2], 1.4);
+  for (let i = 0; i < 3; i++) clip.lit('box', i ? 0x2f58e0 : 0xff4d7a, [0.02 - i * 0.012, -0.085 - i * 0.032, -0.0155], [0.13 - i * 0.024, 0.014, 0.003], [0, 0, 0], 1);
+  // notifications: a heart, a bell and a speech bubble that will not go away
+  const note = (name: string) => b.part(name, 'turn', [0, 1, 0]);
+  const heart = note('n0');
+  for (const s of [-1, 1]) heart.lit('sph', 0xff4d7a, [s * 0.026, 0.014, 0], [0.033, 0.033, 0.018], [0, 0, 0], 1.5);
+  heart.lit('cone', 0xff4d7a, [0, -0.026, 0], [0.05, 0.07, 0.016], [Math.PI, 0, 0], 1.5);
+  note('n1').lit('dome', 0xffd23f, [0, 0, 0], [0.044, 0.058, 0.03], [0, 0, 0], 1.3).lit('box', 0xffd23f, [0, -0.005, 0], [0.108, 0.014, 0.04], [0, 0, 0], 1.3).lit('sph', 0xffffff, [0, -0.022, 0], 0.014, [0, 0, 0], 1.6);
+  note('n2').lit('box', 0x8dff4a, [0, 0.008, 0], [0.12, 0.078, 0.022], [0, 0, 0], 1.1).lit('cone', 0x8dff4a, [-0.034, -0.042, 0], [0.016, 0.04, 0.011], [Math.PI, 0, 0.3], 1.1)
+    .lit('sph', 0xffffff, [-0.03, 0.008, 0.014], 0.0095, [0, 0, 0], 2).lit('sph', 0xffffff, [0, 0.008, 0.014], 0.0095, [0, 0, 0], 2).lit('sph', 0xffffff, [0.03, 0.008, 0.014], 0.0095, [0, 0, 0], 2);
+  const lamps = [
+    b.glow('phone', 'box', SCREEN, [0, 0, -0.0125], [0.216, 0.366, 0.004]),
+    b.glow('head', new THREE.TorusGeometry(0.074, 0.011, 8, 28), SCREEN, [-0.262, -0.008, -0.004], 1, [0, Math.PI / 2, 0]),
+    b.glow('head', new THREE.TorusGeometry(0.074, 0.011, 8, 28), SCREEN, [0.262, -0.008, -0.004], 1, [0, Math.PI / 2, 0]),
+  ];
+  const bars = [0, 1, 2, 3].map((i) => b.glow('torso', 'box', 0x8dff4a, [-0.054 + i * 0.036, 0.1, -0.295], [0.024, 0.03, 0.006]));
+  b.halo('phone', SCREEN, [0, 0.02, -0.08], 0.62, 0.26);
+  const CALM = new THREE.Color(SCREEN), RED = new THREE.Color(0xff3b4e), GREEN = new THREE.Color(0x8dff4a);
+  const handL = new THREE.Vector3(), handR = new THREE.Vector3();
+  const ease = (d: Record<string, number>, k: string, to: number, dt: number, v: number) => (d[k] = (d[k] ?? 0) + (to - (d[k] ?? 0)) * Math.min(1, dt * v));
+  const tick: TickFn = (rig, t, m, recoil, act, dt) => {
+    const low = recoil > 0.5, p = rig.parts, still = m === 'idle' && !low;
+    humanTick(rig, t * (low ? 1.25 : 0.72), m, 0, 0, dt);
+    const up = ease(rig.data, 'up', act, dt, 9), lift = ease(rig.data, 'lift', low ? 1 : 0, dt, 5), rest = 1 - Math.max(up, lift);
+    const beat = Math.pow(Math.abs(Math.sin(t * 4.2)), 5), laugh = still && up < 0.3 ? Math.abs(Math.sin(t * 15)) : 0;
+    // chin on the chest and nodding to the music; a tap on the shoulder brings the face up, puzzled
+    const side = Math.sign(p.turn.rotation.y || 1);
+    p.head.rotation.x = rest * (0.34 + beat * 0.11 - laugh * 0.05) - up * 0.1 - lift * 0.42;
+    p.head.rotation.y = -side * (0.1 + up * 0.75) + lift * Math.sin(t * 5) * 0.35;
+    p.head.rotation.z = rest * Math.sin(t * 2.1) * 0.07 + up * 0.24;
+    p.torso.position.y += laugh * 0.012;
+    // thumbs: scroll, scroll, like, scroll. With the battery dying, it gets shaken: come on, come on
+    const thumb = Math.max(0, Math.sin(t * 7)) * 0.05 * rest;
+    p.armL.rotation.x += -thumb - lift * 0.45; p.armR.rotation.x += -Math.max(0, Math.sin(t * 7 + 2.2)) * 0.05 * rest - lift * 0.45;
+    // both hands keep hold of it, wherever they go: chest high, screen up, so whoever plays sees what he is watching
+    for (const [arm, v] of [[p.armL, handL], [p.armR, handR]] as const) v.set(0, -0.3, 0.02).applyEuler(arm.rotation).add(arm.position);
+    p.phone.rotation.set(0.5 + lift * 0.25 + up * 0.2, side * 0.12 * rest, Math.sin(t * 19) * 0.2 * lift + laugh * 0.03);
+    p.phone.position.addVectors(handL, handR).multiplyScalar(0.5).add(handL.set(0, 0.085, 0.012).applyEuler(p.phone.rotation));
+    p.clip.scale.setScalar(low ? 0.001 : 1);     // nothing but a red screen
+    // notifications circle the head and pop to the beat; with no battery there are none
+    for (let i = 0; i < 3; i++) {
+      const n = p['n' + i], a = t * 0.9 + i * 2.094, k = Math.max(0.001, (1 - lift) * (0.92 + 0.22 * Math.pow(Math.abs(Math.sin(t * 2.4 + i * 1.7)), 8)));
+      n.position.set(Math.cos(a) * 0.36, 1.0 + Math.sin(t * 1.7 + i * 2) * 0.06, Math.sin(a) * 0.36); n.rotation.y = -p.turn.rotation.y; n.scale.setScalar(k * 1.25);
+    }
+    const c = low && Math.sin(t * 14) > -0.2 ? RED : CALM, on = low ? 1.5 : 1.15 + beat * 0.5;
+    lamps.forEach((g, i) => (g.material as THREE.MeshBasicMaterial).color.copy(c).multiplyScalar(i ? on : low ? 1.4 : 1 + Math.sin(t * 9) * 0.12 + Math.sin(t * 3.7) * 0.1));
+    for (const g of lamps.slice(1)) g.scale.setScalar(1 + beat * 0.16);
+    bars.forEach((g, i) => (g.material as THREE.MeshBasicMaterial).color.copy(low ? RED : GREEN).multiplyScalar(!low || (i === 0 && Math.sin(t * 9) > 0) ? 1.1 : 0.08));
+  };
+  return b.finish(h, YAW_E, tick);
+};
+
 /** Sentry Sharp — a pencil-sharpener turret on a tripod: twin barrels that sweep three lanes. */
 const turret: Make = (h) => {
   const b = new Builder();
@@ -658,5 +756,5 @@ export const CAST: Record<string, Make> = {
   d_arepa: lunchLady, d_coach: coach, d_bell: bell, d_quiz: popQuiz, d_chem: chemist, d_tacks: tackMat,
   d_megaphone: megaphone, d_robot: robot, d_projector: projector, d_thesis: profThesis,
   e_scroller: scroller, e_streamer: streamer, e_gamer: gamer, e_dad: angryDad, e_mom: angryMom, e_nero: nero,
-  e_drone: droneRider, e_drifter: drifter, e_boss: boss,
+  e_drone: droneRider, e_drifter: drifter, e_boss: boss, e_dnd: doNotDisturb,
 };

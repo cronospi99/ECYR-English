@@ -1,0 +1,16 @@
+STAR GALACTIC TRIVIA - BANDA SONORA ORIGINAL (diciembre de 2026)
+
+Musica: compuesta para este juego. La partitura esta en scripts/galactic-soundtrack/music.py.
+No usa melodias, grabaciones ni fragmentos de otras canciones, programas o peliculas.
+
+Sonidos:
+ - Sintetizadores, bombo, palmas, platillos cerrados, laseres, barridos y clics: calculados por codigo (cosmic.py, band.py).
+ - Metales, cuerdas, coro, vibrafono, celesta, timbales, bateria acustica y aplausos: SoundFont
+   "MuseScore General" (paquete musescore-general-soundfont de Ubuntu), licencia MIT, con partes de dominio publico y CC0.
+   Permite uso comercial. Copyright (c) 2018-2021 S. Christian Collins; Fluid (R3) Mono, (c) 2014-2017 Michael Cowgill;
+   Fluid (R3) GM, (c) 2000-2002, 2008 Frank Wen; Temple Blocks, (c) 2002 Ethan Winer; Drumline Cymbals, (c) 2016 Michael Schorsch.
+
+Archivos: theme-base y theme-lead (tema, 32 compases en bucle), think (pregunta y cuenta final, 30 s), trap (trampa, en bucle),
+finale (gran final), show (entrada, suspenso, respuesta, acierto, error, rueda y efectos) y tracks.json (donde empieza cada pieza).
+
+La banda sonora anterior no se borro: vive en ../sgt-audio.js y suena si estos archivos no cargan.

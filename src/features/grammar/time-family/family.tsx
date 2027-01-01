@@ -3,7 +3,8 @@
  * the family-tree builder with its quiz, and the printable homework.
  */
 import { useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/motion';
 import { ClipboardCopy, Minus, Plus, Printer, Sparkles, Trash2, UserPlus, Volume2, X } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';

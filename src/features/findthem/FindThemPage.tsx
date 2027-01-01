@@ -6,7 +6,7 @@
  */
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { GameShell, LoadingScreen, TopBar } from '@/components/game/toy';
+import { GameShell, LoadingScreen, TopBar, toyFx, useTune } from '@/components/game/toy';
 import { enterFullscreen } from '@/components/game/GameStage';
 import { retryImport } from '@/lib/chunks';
 import { t, useGameLang } from '@/lib/gameLang';
@@ -34,6 +34,7 @@ export default function FindThemPage({ direct = false }: { direct?: boolean }) {
   // la dirección guarda el juego elegido: se puede compartir o volver a él
   const mode = q.get('mode');
   const game: Game = mode === 'look' ? 'look' : mode === 'wear' || (askedSeason && !mode && !direct) ? 'wear' : 'do';
+  useTune(game === 'wear' ? 'catwalk' : 'fair');
   const [place, setPlace] = useState<MapId | undefined>(askedMap);
   const [season, setSeason] = useState<Season | 'all'>(() => (askedSeason === 'all' || (SEASONS as readonly string[]).includes(askedSeason ?? '') ? (askedSeason as Season | 'all') : 'winter'));
   const here = place ?? (game === 'look' ? 'livingRoom' : MAP_ORDER[0]!);
@@ -48,7 +49,7 @@ export default function FindThemPage({ direct = false }: { direct?: boolean }) {
   // subirse a la cabina: su ventana crece sobre el inicio y, cuando ya llena la pantalla, aparece la partida
   const [ride, setRide] = useState<{ id: string; from?: DOMRect; inside: boolean } | null>(null);
   useEffect(() => { if (!playing) setRide(null); }, [playing]);
-  const start = (from?: DOMRect) => { enterFullscreen(); setRide({ id: game === 'wear' ? season : here, from, inside: false }); open(); };
+  const start = (from?: DOMRect) => { enterFullscreen(); toyFx('go'); setRide({ id: game === 'wear' ? season : here, from, inside: false }); open(); };
 
   const auto = useRef(direct && !!askedMap && game !== 'wear' && ok3D);
   useEffect(() => { if (auto.current) { auto.current = false; open(); } }, [open]);

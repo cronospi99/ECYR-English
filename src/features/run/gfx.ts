@@ -26,6 +26,18 @@ export function curved<T extends THREE.Material>(m: T): T {
   return m;
 }
 
+/** The bend happens in the shader, up to 45 m at the end of the street, and three.js culls by where things would stand
+    without it: what flies high or far to a side needs that much room, or it goes before it leaves the screen. */
+export function bends(o: THREE.Object3D) {
+  o.traverse((x) => {
+    const g = (x as THREE.Mesh).geometry as THREE.BufferGeometry | undefined;
+    if (!g || g.userData.bends) return;
+    g.userData.bends = true;
+    if (!g.boundingSphere) g.computeBoundingSphere();
+    g.boundingSphere!.radius += 45;
+  });
+}
+
 function ramp(steps: number[]) {
   const d = new Uint8Array(steps.length * 4);
   steps.forEach((v, i) => d.set([v, v, v, 255], i * 4));

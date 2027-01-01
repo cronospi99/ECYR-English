@@ -1,6 +1,7 @@
 /** Small building blocks shared by every Time & Family tool. */
 import type { ReactNode } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/motion';
 import { Check, Flame, RotateCcw, Star, Trophy, Volume2, X } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { motion, MotionConfig } from 'motion/react';
+import { motion } from 'motion/react';
 import { relayConfigured } from '@/lib/relay';
 import { loadBingoPack } from '@/lib/eventBingo/packs';
 import { AUTO_CHOICES, CARD_SIZES, MAX_PLAYERS, hueOf, type BItem, type BPack, type PubPlayer } from '@/lib/eventBingo/types';
@@ -11,7 +11,8 @@ import { BingoCard, Portrait, ThemeIcon } from './Card';
 import { Themed, themeOfSlug } from './Client';
 import { Confetti, useLive, useTick, useTyped } from '../ui';
 import { ClassicLive } from './Classic';
-import { MusicButton, TrackButton, useBingoMusic, useDuck } from './music';
+import { MusicButton, TrackButton, useBingoMusic, useBingoScene, useDuck } from './music';
+import { soundtrackBanded, soundtrackBeat, soundtrackNext } from '../soundtracks';
 import { Drum } from '../art/hose';
 import { sfx, sfxEnabled, setSfx, unlockAudio } from '../audio';
 import './bingo.css';
@@ -33,7 +34,7 @@ export default function BingoHostRoute({ layout = 'phones' }: { layout?: 'phones
   if (pack === null) return <Themed theme={theme}><div className="bp-center" style={{ paddingTop: '30vh' }}><h1>Bingo not found</h1><Link to="/events" className="bg-btn">Back to menu</Link></div></Themed>;
   if (pack && !relayConfigured()) return <Themed theme={theme}><div className="bp-center" style={{ paddingTop: '30vh' }}><h1>The live server is not configured.</h1><p>Set VITE_RELAY_URL.</p><Link to="/events" className="bg-btn">Back to menu</Link></div></Themed>;
   if (!pack || !host) return <Themed theme={theme}><div className="bp-center" style={{ paddingTop: '38vh', opacity: .75 }} role="status" aria-live="polite"><p>Loading pictures…</p></div></Themed>;
-  return <Themed theme={pack.theme}><MotionConfig reducedMotion="user"><HostScreen host={host} pack={pack} layout={layout} /></MotionConfig></Themed>;
+  return <Themed theme={pack.theme}><HostScreen host={host} pack={pack} layout={layout} /></Themed>;
 }
 
 export const joinLink = (code: string) => `${publicBase()}/bingo/join/${code}`;
@@ -43,7 +44,8 @@ function HostScreen({ host, pack, layout }: { host: BingoHost; pack: BPack; layo
   const [snd, setSnd] = useState(sfxEnabled());
   const ph = host.phase;
   const music = useBingoMusic(pack.theme);
-  useDuck(layout === 'phones' ? ph === 'ended' || !!host.winner : ph === 'ended');
+  useBingoScene(ph, !!host.winner);
+  useDuck(!soundtrackBanded() && (layout === 'phones' ? ph === 'ended' || !!host.winner : ph === 'ended'));
   useEffect(() => {
     host.onCall = () => sfx('ball'); host.onWinner = () => sfx('win');
     return () => { host.onCall = null; host.onWinner = null; };
@@ -166,7 +168,8 @@ function Live({ host, pack }: { host: BingoHost; pack: BPack }) {
   const cur = host.current ? host.itemOf(host.current) : null;
   const no = host.called.length;
   const [landed, setLanded] = useState(false);
-  useEffect(() => { setLanded(false); const t = setTimeout(() => setLanded(true), 850); return () => clearTimeout(t); }, [no]);
+  // the drum turns for two beats and the ball drops on the second one
+  useEffect(() => { setLanded(false); const t = setTimeout(() => setLanded(true), soundtrackBanded() ? soundtrackNext(0.25) + 2 * soundtrackBeat() - performance.now() : 850); return () => clearTimeout(t); }, [no]);
   const showCard = !!cur && host.revealed && landed;
   const diw = pack.theme !== 'british-royal';
   const word = diw && host.set.mode === 'word';

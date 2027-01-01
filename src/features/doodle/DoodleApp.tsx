@@ -8,15 +8,19 @@
 import { Route, Routes } from 'react-router-dom';
 import { useLang } from '@/features/classwars/i18n';
 import { LabShell, Sky } from '@/components/doodlelab/LabShell';
+import { band } from '@/components/doodlelab/music/band';
 import './doodle.css';
 import { Create, Join } from './scenes/Forms';
 import { Home } from './scenes/Home';
 import { PlayRoute } from './scenes/Play';
 
+/** Only the host's screen has sound: phones that join or play never wake the band. */
+const wake = () => { if (!/\/(join|play)\b/.test(location.pathname)) band.unlock(); };
+
 export default function DoodleApp() {
   useLang();
   return (
-    <LabShell title="Pass the Doodle" sky="dawn">
+    <LabShell title="Pass the Doodle" sky="dawn" onTap={wake}>
       <Routes>
         <Route index element={<Sky m="dawn"><Home /></Sky>} />
         <Route path="create" element={<Sky m="deep"><Create /></Sky>} />

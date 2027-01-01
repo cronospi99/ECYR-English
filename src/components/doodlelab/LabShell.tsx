@@ -13,7 +13,7 @@ import { SkyCtx, useSky } from './sky';
 
 export const Sky = ({ m, children }: { m: SkyMode; children: ReactNode }) => { useSky(m); return children; };
 
-export function LabShell({ title, sky, className, onPointerDown, children }: { title: string; sky: SkyMode; className?: string; onPointerDown?: () => void; children: ReactNode }) {
+export function LabShell({ title, sky, className, onTap, children }: { title: string; sky: SkyMode; className?: string; /** First taps, in the events that let phones and browsers turn the sound on. */ onTap?: () => void; children: ReactNode }) {
   const calm = useCalm();
   const root = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null);
   const cosmos = useRef<Cosmos | null>(null), mode = useRef<SkyMode>(sky);
@@ -37,7 +37,7 @@ export function LabShell({ title, sky, className, onPointerDown, children }: { t
   return (
     <MotionConfig reducedMotion={calm ? 'always' : 'never'}>
       <SkyCtx.Provider value={setSky}>
-        <div ref={root} className={cn('dd-root', calm && 'dd-calm', className)} onPointerDown={onPointerDown}>
+        <div ref={root} className={cn('dd-root', calm && 'dd-calm', className)} onPointerDown={onTap} onTouchEnd={onTap} onClick={onTap}>
           <style>{MASCOT_CSS}</style>
           <canvas key={String(calm)} ref={cv} className="dd-bg" aria-hidden />
           {children}

@@ -17,6 +17,7 @@ import { Glints } from './glints';
 import { buildHorizon } from './horizon';
 import { dressMenus } from './menus';
 import { MOODS, now, sampleMood, setMood, type MoodName } from './moods';
+import { calm } from '../../core/motion';
 import { Rain } from './rain';
 import { interiorUniforms } from '../../city/pbr';
 import { Umbrellas, type Walker } from './umbrellas';
@@ -64,7 +65,7 @@ export class StreetLook {
   private readonly umbrellas = new Umbrellas();
   private readonly dome = skyMaterial();
   private readonly envs = new Map<MoodName, THREE.WebGLRenderTarget>();
-  private readonly calm = matchMedia('(prefers-reduced-motion: reduce)');
+  private readonly calm = calm;
   /** The endless lawn round the city (coast.ts), and its colour by day. */
   private lawn: { m: THREE.MeshStandardMaterial; day: THREE.Color } | null = null;
   private flash = 0; private nextFlash = 9;

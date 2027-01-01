@@ -1,4 +1,4 @@
-import { useImpostorMusic } from "../shared/music";
+import { useImpostorMoment, useImpostorMusic, type Moment } from "../shared/music";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { qrDataUrl } from "./qr";
 import { awardGamePoints, type Award } from "@/features/cards/api";
@@ -195,6 +195,11 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
     });
   }, [demo, s.phase, s.matchId, s.players]);
   const alarmOn = s.phase === "play" && s.sabotage?.kind === "alarm";
+  /* the band follows the match, and reaches zero with each clock */
+  const stage = s.phase === "meeting" ? s.meeting?.stage : undefined;
+  const moment: Moment = s.phase === "reveal" || s.phase === "eject" ? "dark" : stage === "talk" ? "hush" : stage ? "vote" : alarmOn ? "alarm"
+    : s.phase === "end" && s.winner ? (s.winner === "crew" ? "win" : "lose") : "full";
+  useImpostorMoment(moment, moment === "alarm" ? s.sabotage!.endsAt : stage ? (stage === "result" ? 0 : s.meeting!.endsAt) : moment === "dark" ? s.phaseEndsAt : 0);
   useEffect(() => { if (alarmOn && !demo) { startSiren(); return () => stopSiren(); } }, [alarmOn, demo]);
 
   const setSetting = <K extends keyof Settings>(k: K, v: Settings[K]) => apply((d) => { d.settings[k] = v; });

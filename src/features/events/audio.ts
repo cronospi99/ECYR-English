@@ -39,9 +39,14 @@ export function burst(t: number, dur: number, peak: number, hz: number, q = 0.7,
   env(g, t, 0.003, peak, dur); s.connect(f); f.connect(g); g.connect(dest ?? master); s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.05);
 }
 
+/** The band of the theme on stage (soundtracks/index.ts): the same effects, played by its instruments and on its beat. */
+let band: ((kind: string) => boolean) | null = null;
+export const setSfxBand = (f: typeof band) => { band = f; };
+
 type Sfx = 'ball' | 'mark' | 'reject' | 'bingo' | 'win' | 'tick' | 'pop' | 'whoosh';
 export function sfx(kind: Sfx) {
-  if (!sfxOn || !ctx()) return;
+  if (!sfxOn || band?.(kind)) return;
+  if (!ctx()) return;
   const t = C!.currentTime + 0.01;
   switch (kind) {
     case 'ball': { // tumbling rattle, then a pop and a bright "ding"
@@ -102,11 +107,11 @@ function sweep(t: number, dur: number, type: BiquadFilterType, hz: number, q: nu
   if (to) f.frequency.exponentialRampToValueAtTime(to, t + 1.4);
   env(g, t, 0.002, peak, dec); s.connect(f); f.connect(g); g.connect(master); s.start(t, Math.random() * 0.5); s.stop(t + dur);
 }
-export function sfxTick(v: number) { if (!sfxOn || !ctx()) return; tone(C!.currentTime, 'square', 1500 + Math.min(v, 14) * 40, 0, 0.025, 0.07, 0.003); }
-export function sfxWhoosh() { if (!sfxOn || !ctx()) return; sweep(C!.currentTime, 1.6, 'bandpass', 300, 1.5, 0.3, 1.4, 3200); }
-export function sfxLand() { if (!sfxOn || !ctx()) return; const t = C!.currentTime; [62, 66, 69, 74].forEach((m, i) => sitar(t + i * 0.06, m, 0.35)); }
+export function sfxTick(v: number) { if (!sfxOn || band?.('tick') || !ctx()) return; tone(C!.currentTime, 'square', 1500 + Math.min(v, 14) * 40, 0, 0.025, 0.07, 0.003); }
+export function sfxWhoosh() { if (!sfxOn || band?.('whoosh') || !ctx()) return; sweep(C!.currentTime, 1.6, 'bandpass', 300, 1.5, 0.3, 1.4, 3200); }
+export function sfxLand() { if (!sfxOn || band?.('land') || !ctx()) return; const t = C!.currentTime; [62, 66, 69, 74].forEach((m, i) => sitar(t + i * 0.06, m, 0.35)); }
 export function sfxReveal() {
-  if (!sfxOn || !ctx()) return; const t = C!.currentTime;
+  if (!sfxOn || band?.('lit') || !ctx()) return; const t = C!.currentTime;
   [1, 2.01, 2.76, 3.9, 5.4].forEach((r, i) => tone(t, 'sine', 146.8 * r, 0, 2.6 - i * 0.3, 0.22 / (i + 1), 0.003));
   [74, 78, 81, 86].forEach((m, i) => sitar(t + 0.15 + i * 0.09, m, 0.3));
   sweep(t, 2, 'highpass', 7000, 0.5, 0.12, 1.8);

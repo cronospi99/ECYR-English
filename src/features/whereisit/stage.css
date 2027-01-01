@@ -181,4 +181,4 @@
   .wp{--pad:18px}.wp-hud{--dock:330px}.wp-cell{height:96px;padding-bottom:7px}.wp-cell>b,.wp-cell>b.l{font-size:16px}.wp-shelf{gap:12px}.wp-tray{padding-top:26px}
   .wp-tools{gap:16px}.wp-pair button{min-height:58px;font-size:17px}.wp-go .ty-face,.wp-tools .wp-reset .ty-face{min-height:64px}.wp-track .ty-track{height:42px}.wp-note,.wp-longs .wp-note{min-height:112px}
 }
-@media (prefers-reduced-motion:reduce){.wp-cell.grab,.wp-veil{transition:none}}
+html.reduce-motion .wp-cell.grab,html.reduce-motion .wp-veil{transition:none}

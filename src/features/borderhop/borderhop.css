@@ -362,12 +362,10 @@
   .bx-pin[data-at="above"] .bx-pin-b::after { bottom: -10px; }
   .bx-pin[data-at="below"] .bx-pin-b::after { top: -10px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .bx-go .arrow, .bx-hop, .bx-mini .wh, .bx-place, .bx-wbox .hub, .bx-ov .rays, .bx-ov > .in, .bx-wside .win, .bx-card .cn, .bx-ribbon, .bx-opt.right, .bx-opt.wrong, .bx-plus, .bx-end h1, .bx-podium > div, .bx-chain span.c, .bx-sugg button, .bx-list li, .bx-who .nm, .bx-msg, .bx-board li.bump .pt, .bx-sec h2 .ic, .bx-free, .bx-pin-in, .bx-pin-b .halo { animation: none !important; }
-  .bx-compass svg, .bx-compass:hover svg { transition: none; transform: none; }
-  .bx-pin-b .halo { display: none; }
-  .bx-swap:hover { transform: none; }
-}
+html.reduce-motion .bx-go .arrow, html.reduce-motion .bx-hop, html.reduce-motion .bx-mini .wh, html.reduce-motion .bx-place, html.reduce-motion .bx-wbox .hub, html.reduce-motion .bx-ov .rays, html.reduce-motion .bx-ov > .in, html.reduce-motion .bx-wside .win, html.reduce-motion .bx-card .cn, html.reduce-motion .bx-ribbon, html.reduce-motion .bx-opt.right, html.reduce-motion .bx-opt.wrong, html.reduce-motion .bx-plus, html.reduce-motion .bx-end h1, html.reduce-motion .bx-podium > div, html.reduce-motion .bx-chain span.c, html.reduce-motion .bx-sugg button, html.reduce-motion .bx-list li, html.reduce-motion .bx-who .nm, html.reduce-motion .bx-msg, html.reduce-motion .bx-board li.bump .pt, html.reduce-motion .bx-sec h2 .ic, html.reduce-motion .bx-free, html.reduce-motion .bx-pin-in, html.reduce-motion .bx-pin-b .halo { animation: none !important; }
+html.reduce-motion .bx-compass svg, html.reduce-motion .bx-compass:hover svg { transition: none; transform: none; }
+html.reduce-motion .bx-pin-b .halo { display: none; }
+html.reduce-motion .bx-swap:hover { transform: none; }
 
 /* -------------------------------------------------------------- country name on hover / long press (revealed countries only) */
 .bx-stage .bx-hover { position: absolute; z-index: 5; transform: translate(-50%, calc(-100% - 16px)); display: flex; flex-direction: column; align-items: center; padding: 6px 16px 7px; border: 4px solid var(--ink); border-radius: 18px; background: var(--paper); color: var(--ink); pointer-events: none; white-space: nowrap; box-shadow: 0 4px 0 var(--ink), 0 10px 24px rgba(0,0,0,.4); animation: bx-hover-in .14s cubic-bezier(.34,1.56,.64,1) both; }
@@ -482,7 +480,7 @@ button.bx-place:hover { background: var(--yellow); }
   .bx-two { grid-template-columns: minmax(0, 1fr); }
   .bx-cc .bx-next .nav { padding: 0 12px; }
 }
-@media (prefers-reduced-motion: reduce) { .bx-flag, .bx-flag::after, .bx-chain button.c { animation: none !important; } .bx-flag::after { display: none; } }
+html.reduce-motion .bx-flag, html.reduce-motion .bx-flag::after, html.reduce-motion .bx-chain button.c { animation: none !important; } html.reduce-motion .bx-flag::after { display: none; }
 /* phones: one more button up there (the tutorial) */
 @media (max-width: 760px) {
   .bx-play .bx-icons { gap: 4px; }

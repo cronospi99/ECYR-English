@@ -116,6 +116,7 @@ export const MARKUP = `<canvas id="game-canvas"></canvas>
     <div class="panel-wood dialog-box">
       <h2 id="mini-title">📚 Book Blitz</h2>
       <p class="mini-desc" id="mini-desc"></p>
+      <div id="mini-boss-row" class="boss-row hidden"></div>
       <div id="mini-levels" class="level-buttons compact"></div>
       <div class="diff-block">
         <span class="diff-label">⚔️ Difficulty</span>
@@ -139,9 +140,14 @@ export const MARKUP = `<canvas id="game-canvas"></canvas>
         <span id="diff-badge" class="diff-badge diff-medium">📘 Medium</span>
         <div id="topic-banner">A1 — Unit 1</div>
         <div class="wave-bar-outer"><div id="wave-bar" class="wave-bar-inner"></div></div>
-        <div id="wave-label">Get ready…</div>
+        <div class="wave-row">
+          <button id="wave-less" class="wave-step" title="One wave less" aria-label="One wave less">−</button>
+          <div id="wave-label">Get ready…</div>
+          <button id="wave-more" class="wave-step" title="One wave more" aria-label="One wave more">+</button>
+        </div>
       </div>
       <div class="hud-buttons">
+        <button id="btn-units-hud" class="hud-btn" title="Change the units of the questions">🎯</button>
         <button id="btn-scenario-hud" class="hud-btn" title="Change scenario">🌄</button>
         <button id="btn-speed" class="hud-btn" title="Speed">▶ x1</button>
         <button id="btn-music" class="hud-btn" title="Music">🎵</button>
@@ -301,6 +307,7 @@ export const MARKUP = `<canvas id="game-canvas"></canvas>
       <h2 id="end-title">Victory!</h2>
       <div id="end-stars" class="end-stars"></div>
       <div id="end-stats" class="end-stats"></div>
+      <button id="btn-keep" class="wood-btn hidden">🌊 Keep playing: +3 waves</button>
       <button id="btn-next" class="wood-btn">➡ Next stage</button>
       <button id="btn-retry" class="wood-btn">🔄 Play again</button>
       <button id="btn-end-menu" class="wood-btn">🏠 Menu</button>
@@ -358,8 +365,8 @@ export const MARKUP = `<canvas id="game-canvas"></canvas>
   <!-- ===== Mix: varios niveles CEFR, sus unidades y sus temas ===== -->
   <div id="mix-modal" class="modal-backdrop hidden">
     <div class="panel-wood dialog-box mix-box">
-      <h2>🧩 Build your own mix</h2>
-      <p class="mini-desc">Pick the CEFR levels you want. Then open a level to choose its units,
+      <h2 id="mix-title">🧩 Build your own mix</h2>
+      <p id="mix-desc" class="mini-desc">Pick the CEFR levels you want. Then open a level to choose its units,
         and a unit to choose its grammar topics. Everything you leave ticked goes into the battle.</p>
       <div id="mix-levels" class="mix-levels"></div>
       <div id="mix-body" class="mix-body"></div>

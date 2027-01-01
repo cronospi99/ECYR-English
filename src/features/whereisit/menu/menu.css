@@ -159,11 +159,9 @@
 .wl{position:absolute;inset:0;z-index:7;pointer-events:none;animation:ty-fade .2s ease both}
 .wl.bye{animation:wl-out .32s ease both}
 @keyframes wl-out{to{opacity:0}}
-@media (prefers-reduced-motion:reduce){
-  .wm-go,.dh-eyes,.dh-tail,.dh-smoke circle,.rm .rm-dusk,.rm .rm-beam,.rm .rm-art,.rm [class^="lv-"],.rm [class^="lv-"]>*{animation:none!important}
-  .wm-all.frozen{animation:wl-out .12s linear both}
-  .rz{animation:ty-fade .12s linear both}.rz.bye,.wl.bye{animation:wl-out .12s linear both}
-}
+html.reduce-motion .wm-go,html.reduce-motion .dh-eyes,html.reduce-motion .dh-tail,html.reduce-motion .dh-smoke circle,html.reduce-motion .rm .rm-dusk,html.reduce-motion .rm .rm-beam,html.reduce-motion .rm .rm-art,html.reduce-motion .rm [class^="lv-"],html.reduce-motion .rm [class^="lv-"]>*{animation:none!important}
+html.reduce-motion .wm-all.frozen{animation:wl-out .12s linear both}
+html.reduce-motion .rz{animation:ty-fade .12s linear both}html.reduce-motion .rz.bye,html.reduce-motion .wl.bye{animation:wl-out .12s linear both}
 
 /* ---------- final y avisos ---------- */
 .wm-end{flex:1;min-height:0;display:flex;overflow-y:auto;overscroll-behavior:contain;padding:64px 16px 24px}
@@ -178,5 +176,5 @@
   .wm-end-art{display:none}.wm-end .ty-end-a{margin-top:16px;gap:11px}.wm-end .ty-end-l{margin-top:4px}
   .wm-notice{padding-top:12px}.wm-notice>svg{width:120px}
 }
-@media (prefers-reduced-motion:reduce){.wm-zz{animation:none}}
+html.reduce-motion .wm-zz{animation:none}
 @media (max-height:480px){.wm-notice svg{max-height:62px;width:auto}.wm-notice{gap:6px}}

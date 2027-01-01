@@ -3,7 +3,8 @@
  * player, timers and the result card that awards XP.
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/motion';
 import { CheckCircle2, Headphones, Loader2, Pause, RotateCcw, Trophy, Volume2, XCircle } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button, ButtonLink } from '@/components/ui/Button';

@@ -19,33 +19,31 @@ const svgCls = 'h-full w-full';
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 
 export const THEMED_CSS = `
-@media (prefers-reduced-motion: no-preference) {
-  .tb-jitter { animation: tb-jitter .14s linear infinite; }
-  .tb-spark { animation: tb-spark .16s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
-  .tb-sparkle { animation: tb-sparkle .45s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-  .tb-smoke { animation: tb-smoke 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-  .tb-flash { animation: tb-flash 1s ease-out both; }
-  .tb-quake { animation: tb-quake .45s linear 3; }
-  .tb-rise { animation: tb-rise 1.2s cubic-bezier(.2,.8,.25,1) both; transform-box: view-box; transform-origin: 100px 168px; }
-  .tb-billow { animation: tb-billow 2.8s ease-in-out 1.2s infinite alternate; transform-box: view-box; transform-origin: 100px 110px; }
-  .tb-wave { animation: tb-wave 1.3s ease-out both; transform-box: view-box; transform-origin: 100px 166px; }
-  .tb-dust { animation: tb-dust 1s ease-out .1s both; transform-box: view-box; transform-origin: 100px 166px; }
-  .tb-pop { animation: tb-pop .5s cubic-bezier(.3,1.6,.5,1) .45s both; transform-box: fill-box; transform-origin: center; }
-  .tb-blink { animation: tb-blink 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-  .tb-drip { animation: tb-drip 1.2s ease-in infinite; }
-  .tb-flicker { animation: tb-flicker .22s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
-  .tb-shell-l { animation: tb-shell-l .9s ease-out both; transform-box: fill-box; transform-origin: center; }
-  .tb-shell-r { animation: tb-shell-r .9s ease-out both; transform-box: fill-box; transform-origin: center; }
-  .tb-splat { animation: tb-splat .65s ease-out .12s both; transform-box: fill-box; transform-origin: center; }
-  .tb-bubble { animation: tb-bubble 1.1s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-  .tb-steam { animation: tb-steam 2.4s ease-in-out infinite; }
-  .tb-launch { animation: tb-launch 2.4s cubic-bezier(.6,0,.9,.45) both; }
-  .tb-trail { animation: tb-trail 2.4s cubic-bezier(.6,0,.9,.45) both; transform-box: fill-box; transform-origin: 50% 100%; }
-  .tb-wobble { animation: tb-wobble .28s ease-in-out infinite alternate; transform-box: view-box; transform-origin: 100px 150px; }
-  .tb-fly { animation: tb-fly .8s cubic-bezier(.2,.8,.3,1) both; transform-box: fill-box; transform-origin: center; }
-  .tb-popin { animation: tb-popin .38s cubic-bezier(.3,1.7,.5,1) both; transform-box: fill-box; transform-origin: center; }
-  .tb-hop { animation: tb-hop .5s ease-in-out infinite; }
-}
+:where(html:not(.reduce-motion)) .tb-jitter { animation: tb-jitter .14s linear infinite; }
+:where(html:not(.reduce-motion)) .tb-spark { animation: tb-spark .16s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+:where(html:not(.reduce-motion)) .tb-sparkle { animation: tb-sparkle .45s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+:where(html:not(.reduce-motion)) .tb-smoke { animation: tb-smoke 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+:where(html:not(.reduce-motion)) .tb-flash { animation: tb-flash 1s ease-out both; }
+:where(html:not(.reduce-motion)) .tb-quake { animation: tb-quake .45s linear 3; }
+:where(html:not(.reduce-motion)) .tb-rise { animation: tb-rise 1.2s cubic-bezier(.2,.8,.25,1) both; transform-box: view-box; transform-origin: 100px 168px; }
+:where(html:not(.reduce-motion)) .tb-billow { animation: tb-billow 2.8s ease-in-out 1.2s infinite alternate; transform-box: view-box; transform-origin: 100px 110px; }
+:where(html:not(.reduce-motion)) .tb-wave { animation: tb-wave 1.3s ease-out both; transform-box: view-box; transform-origin: 100px 166px; }
+:where(html:not(.reduce-motion)) .tb-dust { animation: tb-dust 1s ease-out .1s both; transform-box: view-box; transform-origin: 100px 166px; }
+:where(html:not(.reduce-motion)) .tb-pop { animation: tb-pop .5s cubic-bezier(.3,1.6,.5,1) .45s both; transform-box: fill-box; transform-origin: center; }
+:where(html:not(.reduce-motion)) .tb-blink { animation: tb-blink 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+:where(html:not(.reduce-motion)) .tb-drip { animation: tb-drip 1.2s ease-in infinite; }
+:where(html:not(.reduce-motion)) .tb-flicker { animation: tb-flicker .22s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+:where(html:not(.reduce-motion)) .tb-shell-l { animation: tb-shell-l .9s ease-out both; transform-box: fill-box; transform-origin: center; }
+:where(html:not(.reduce-motion)) .tb-shell-r { animation: tb-shell-r .9s ease-out both; transform-box: fill-box; transform-origin: center; }
+:where(html:not(.reduce-motion)) .tb-splat { animation: tb-splat .65s ease-out .12s both; transform-box: fill-box; transform-origin: center; }
+:where(html:not(.reduce-motion)) .tb-bubble { animation: tb-bubble 1.1s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+:where(html:not(.reduce-motion)) .tb-steam { animation: tb-steam 2.4s ease-in-out infinite; }
+:where(html:not(.reduce-motion)) .tb-launch { animation: tb-launch 2.4s cubic-bezier(.6,0,.9,.45) both; }
+:where(html:not(.reduce-motion)) .tb-trail { animation: tb-trail 2.4s cubic-bezier(.6,0,.9,.45) both; transform-box: fill-box; transform-origin: 50% 100%; }
+:where(html:not(.reduce-motion)) .tb-wobble { animation: tb-wobble .28s ease-in-out infinite alternate; transform-box: view-box; transform-origin: 100px 150px; }
+:where(html:not(.reduce-motion)) .tb-fly { animation: tb-fly .8s cubic-bezier(.2,.8,.3,1) both; transform-box: fill-box; transform-origin: center; }
+:where(html:not(.reduce-motion)) .tb-popin { animation: tb-popin .38s cubic-bezier(.3,1.7,.5,1) both; transform-box: fill-box; transform-origin: center; }
+:where(html:not(.reduce-motion)) .tb-hop { animation: tb-hop .5s ease-in-out infinite; }
 @keyframes tb-jitter { 0%,100% { transform: translate(0,0) } 25% { transform: translate(-1.2px,.6px) } 50% { transform: translate(1px,-.8px) } 75% { transform: translate(-.6px,-.4px) } }
 @keyframes tb-spark { from { transform: scale(.78) rotate(0deg) } to { transform: scale(1.2) rotate(18deg) } }
 @keyframes tb-sparkle { from { transform: scale(.4); opacity: 1 } to { transform: scale(1.7); opacity: 0 } }

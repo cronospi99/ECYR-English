@@ -28,7 +28,7 @@ ${rain ? `
   background: linear-gradient(180deg, transparent 0 40%, rgba(190,215,255,.55) 98%, transparent) 0 0 / 74px 190px, linear-gradient(180deg, transparent 0 50%, rgba(255,205,150,.45) 98%, transparent) 31px 60px / 118px 260px;
   -webkit-mask: repeating-linear-gradient(90deg, #000 0 1px, transparent 1px 37px); mask: repeating-linear-gradient(90deg, #000 0 1px, transparent 1px 37px); animation: lkRain .62s linear infinite; }
 @keyframes lkRain { to { background-position: 0 190px, 31px 320px; } }
-@media (prefers-reduced-motion: reduce) { .tx-look .tx-title::before { animation: none; opacity: .22; } }` : ''}
+html.reduce-motion .tx-look .tx-title::before { animation: none; opacity: .22; }` : ''}
 @media (orientation: portrait) { .tx-look .tx-title { background: linear-gradient(0deg, rgba(${t},.9) 8%, rgba(${t},.3) 55%, rgba(${t},.45)), ${pic} 50% 50% / cover no-repeat #060a14; } }`;
 }
 

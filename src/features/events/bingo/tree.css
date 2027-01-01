@@ -57,7 +57,7 @@
   .rt-sheet-bg { align-items: flex-end; } .rt-sheet { height: auto; max-height: 88vh; border-left: 0; border-top: 6px solid #C9A54A; border-radius: 16px 16px 0 0; animation-name: rt-up; }
 }
 @keyframes rt-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .rt-sheet, .rt-sheet-bg, .bg .rt-card { animation: none !important; transition: none !important; } }
+html.reduce-motion .rt-sheet, html.reduce-motion .rt-sheet-bg, html.reduce-motion .bg .rt-card { animation: none !important; transition: none !important; }
 
 /* Queen Elizabeth II at the centre, and each person's family word */
 .bg .rt-card.star { z-index: 2; }
@@ -90,6 +90,6 @@
 .bg.rt-embed .rt-scroll { padding-bottom: 16px; }
 .bg.rt-embed .rt-zoom { flex-wrap: wrap; justify-content: flex-end; }
 @media (max-width: 700px) { .bg.rt-embed { height: 80vh; } .rt-zoom { flex-wrap: wrap; } }
-@media (prefers-reduced-motion: reduce) { .bg .rt-card, .bg .rt-word { transition: none !important; } }
+html.reduce-motion .bg .rt-card, html.reduce-motion .bg .rt-word { transition: none !important; }
 .bg.rt-portal { position: static; inset: auto; background: none; overflow: visible; }
 .rt-portal .rt-sheet-bg { z-index: 1000; }

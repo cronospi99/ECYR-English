@@ -5,7 +5,7 @@
  * Cada variante es geometría única instanciada: 2 draw calls por variante, haya 2 o 40 árboles.
  */
 import * as T from 'three/webgpu';
-import { float, hash, instanceIndex, positionLocal, sin, cos, time, vec3 } from 'three/tsl';
+import { abs, cross, dFdx, dFdy, dot, float, hash, instanceIndex, positionLocal, positionView, sin, smoothstep, cos, time, vec3 } from 'three/tsl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { bar, type Kit, type Obstacle } from './kit';
 import { leafCluster, palmFrond, rng } from './tex';
@@ -166,13 +166,18 @@ export class Trees {
   }
 
   private leafMaterial(key: string, owned: T.Material[], tex: T.Texture[]): T.Material {
-    const n = this.q.lite ? 256 : 512;
+    const n = this.q.lite ? 256 : 1024;
     const cv = key === 'frond' ? palmFrond(n, 5) : leafCluster(n, key.length * 31, key === 'leafYellow' ? PAL.yellow : key === 'leafPink' ? PAL.pink : key === 'leafDark' ? PAL.dark : PAL.green);
     const t = new T.CanvasTexture(cv);
     t.colorSpace = T.SRGBColorSpace;
-    t.anisotropy = 4;
+    t.anisotropy = this.q.lite ? 4 : 8;
     tex.push(t);
-    const m = new T.MeshStandardNodeMaterial({ map: t, alphaTest: 0.5, side: T.DoubleSide, roughness: 0.78, metalness: 0 });
+    const soft = !this.q.lite && !this.kit.plainLeaves;
+    const m = new T.MeshStandardNodeMaterial({ map: t, alphaTest: soft ? 0.24 : 0.5, side: T.DoubleSide, roughness: 0.78, metalness: 0 });
+    this.kit.leaves.add(m);
+    m.alphaToCoverage = soft; // con MSAA, el filo de cada hoja queda liso (con recorte solo, se ve en escalones); el umbral bajo deja la copa llena de lejos
+    // un racimo visto de canto se nota como una lámina: se deshace a medida que se pone de lado
+    if (soft) m.opacityNode = smoothstep(0.04, 0.24, abs(dot(cross(dFdx(positionView), dFdy(positionView)).normalize(), positionView.normalize())));
     // viento: vaivén proporcional a la altura, con fase distinta por árbol
     const ph = hash(instanceIndex).mul(6.28);
     const h = positionLocal.y.mul(0.12).max(0);

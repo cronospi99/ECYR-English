@@ -6,7 +6,8 @@
  * `gradeBlock`, and shows its key and Spanish explanations once `checked`.
  */
 import { Fragment, type ReactNode } from 'react';
-import { Reorder, motion, useDragControls, useReducedMotion, type DragControls } from 'motion/react';
+import { Reorder, motion, useDragControls, type DragControls } from 'motion/react';
+import { useReducedMotion } from '@/lib/motion';
 import { ArrowDown, ArrowUp, CheckCircle2, GripVertical, XCircle } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { ListenPlayer, Mcq } from '@/features/toefl/parts';

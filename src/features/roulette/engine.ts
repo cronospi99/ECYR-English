@@ -1,5 +1,6 @@
 // @ts-nocheck
 import { Chiptune } from './music';
+import { RouletteBand, SPIN_MS, spinEasing } from './band';
 /* Phrasal Verb Roulette — game engine. This is the original game logic, moved into the app as it
    was: turns, wheel, timer, coins, wagers, multipliers, aids, passing, teams, podium and every
    sound. `renderVals()` turns the state into the values the screens draw (View.tsx). */
@@ -152,6 +153,15 @@ export class Engine extends Logic {
     time: 30, running: false, bump: null, pop: null, scale: 1, joinInput: ''
   };
 
+  // ---------- the band: a piece for each moment (band.ts) ----------
+  band = new RouletteBand();
+  setState(patch, cb) { super.setState(patch, cb); this._scene(); }
+  _scene() {
+    const s = this.state, b = this.band;
+    if (!b || !b.ok || !this._bandOn || s.screen === 'podium' || s.spinning || s.running) return;
+    b.scene(s.screen !== 'game' ? 'theme' : s.card ? 'think' : 'board');
+  }
+
   _fit = () => {
     const w = document.documentElement.clientWidth || window.innerWidth;
     const h = document.documentElement.clientHeight || window.innerHeight;
@@ -179,6 +189,10 @@ export class Engine extends Logic {
       this._ctxGroups = m.CONTEXT_GROUPS || {}; this._ctxGeneral = m.GENERAL_CONTEXTS || [];
       this.setState({ pool: m.VERBS }, () => this.buildSegments());
     });
+    this._bandOn = true;
+    this.applyVolumes();
+    this.band.open(() => { if (this._bandOn) { this.applyVolumes(); this.startMusic(); } });
+    this._scene();
     this._fit();
     document.addEventListener('visibilitychange', this._onVis);
     window.addEventListener('resize', this._fit);
@@ -201,6 +215,7 @@ export class Engine extends Logic {
   toggleMusic = () => this.setState(s => ({ music: !s.music }), () => { this.saveAudio(); this.startMusic(); this.sfx('click'); });
   // The soundtrack can only start after a tap or a key (browser rule), so the first one starts it.
   startMusic = () => {
+    if (this.band.ok) { this.band.con.unlock(); return; } // the first soundtrack, only without the files
     if (!this.state.music) { if (this._music) this._music.stop(); return; }
     const ac = this.ctx(); if (!ac) return;
     if (!this._music) { this._music = new Chiptune(ac, ac.destination); this.applyVolumes(); }
@@ -211,6 +226,7 @@ export class Engine extends Logic {
     if (document.hidden) this._ac.suspend(); else this._ac.resume();
   };
   componentWillUnmount() {
+    this._bandOn = false; this.band.shut();
     if (this._music) { this._music.stop(); this._music = null; }
     document.removeEventListener('visibilitychange', this._onVis);
     if (this._ac) this._ac.close();
@@ -232,6 +248,7 @@ export class Engine extends Logic {
   }
   ac() { return this.state.sound ? this.ctx() : null; }
   applyVolumes() {
+    { const s = this.state; this.band.volumes(s.sound, s.sfxVol, s.music, s.musicVol); }
     if (!this._ac) return;
     const s = this.state, now = this._ac.currentTime;
     this._sfxBus.gain.setTargetAtTime(Math.pow(s.sfxVol / 100, 1.6) * 1.4, now, 0.03);
@@ -246,7 +263,8 @@ export class Engine extends Logic {
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g); g.connect(this._sfxBus); o.start(t); o.stop(t + dur + 0.02);
   }
-  sfx(kind) {
+  sfx(kind, grid) {
+    if (this.band.ok) { this.band.hit(kind, grid); return; }
     // the music steps back while an effect plays, then comes back up
     if (this._music && this.state.sound && this.state.sfxVol > 0) {
       const hold = { coin: 0.55, wrong: 0.55, pass: 0.35, click: 0.1, aid: 0.35, time: 0.3, jackpot: 0.5, stop: 0.55, over: 1.05, spin: 4.6 }[kind];
@@ -423,7 +441,7 @@ export class Engine extends Logic {
       order = woven;
     }
     this._seen = {};
-    this.sfx('stop');
+    if (this.band.ok) this.sfx('start'); else this.sfx('stop');
     this.setState({
       screen: 'game', order, turn: 0, round: 1, currentIdx: order[0], card: null, tense: null, subject: null, context: null,
       passedTo: null, wager: 0, mult: 1, pop: null, bump: null,
@@ -436,19 +454,21 @@ export class Engine extends Logic {
 
   spin = () => {
     if (this.state.spinning || this.state.card || !this.state.segments.length) return;
-    this.sfx('spin');
+    const land = this.band.ok ? this.band.spin() : 0; // the moment of the hit
+    if (!land) this.sfx('spin');
     const n = this.state.segments.length, k = Math.floor(Math.random() * n), step = 360 / n;
     const target = -(k * step) - step / 2;
     const cur = this.state.rot;
     const delta = ((target - cur) % 360 + 360) % 360;
-    this.setState({ spinning: true, rot: cur + 360 * 6 + delta });
+    const rot = cur + 360 * 6 + delta;
+    this.setState({ spinning: true, rot, spinEase: land ? { ms: SPIN_MS, ease: spinEasing(cur / step, rot / step) } : null });
     clearTimeout(this._sp);
     this._sp = setTimeout(() => {
       const card = this.state.picks[k];
       if (this._seen) this._seen[card.pv] = 1;
       const mult = this.rollMult(this.activeIdx());
       this.sfx('stop');
-      if (mult > 1) setTimeout(() => this.sfx('jackpot'), 420);
+      if (mult > 1) setTimeout(() => this.sfx('jackpot', 1), 420);
       const idx = this.activeIdx();
       const lucky = k === this.state.bonusSeg && this.state.aidsPer > 0;
       this.setState(st => ({
@@ -456,20 +476,25 @@ export class Engine extends Logic {
         aidGain: lucky,
         spinning: false, card, tense: this.pickTense(card.level), subject: this.pickSubject(), context: this.pickContext(card), mult, wager: 0,
         defShown: false, esShown: false, exShown: false, startShown: false, conjShown: false, teacherHelp: false, time: this.baseTime(card.level), running: false
-      }), () => { if (lucky) setTimeout(() => this.sfx('aid'), 220); });
-    }, 4700);
+      }), () => { if (lucky) setTimeout(() => this.sfx('aid', 1), 220); });
+    }, land ? land - performance.now() + 60 : 4700);
   };
   startTimer() {
     clearInterval(this._t);
-    this._t = setInterval(() => {
+    if (this.band.ok) this.band.timer(this.state.time); // its last five seconds climb and end on zero
+    const t0 = performance.now(); let k = 0;
+    // each second is counted from the start, so the clock and the music reach zero together
+    const second = () => { this._t = setTimeout(() => { k++; if (this.state.running) second(); this._second(); }, Math.max(0, t0 + (k + 1) * 1000 - performance.now())); };
+    second();
+  }
+  _second() {
       this.setState(s => {
         if (!s.running) return null;
         const t = s.time - 1;
-        if (t <= 0) { clearInterval(this._t); this.sfx('wrong'); return { time: 0, running: false }; }
-        if (t <= 5) this.beep(440, 0.07, 'square', 0.12, 0);
+        if (t <= 0) { clearInterval(this._t); if (!this.band.ok || !this.state.music) this.sfx('wrong'); return { time: 0, running: false }; }
+        if (t <= 5) { if (!this.band.ok) this.beep(440, 0.07, 'square', 0.12, 0); else if (!this.state.music) this.sfx('tick'); }
         return { time: t };
       });
-    }, 1000);
   }
   addTime = () => {
     if (!this.state.card) return;
@@ -596,15 +621,17 @@ export class Engine extends Logic {
   };
   goPodium() {
     clearInterval(this._t); clearTimeout(this._end1); clearTimeout(this._end2);
-    this.sfx('over');
+    if (this.band.ok) this.band.scene('results', performance.now()); else this.sfx('over');
     this.setState({ screen: 'podium', endPhase: 'board', card: null, running: false, bump: null, pop: null });
-    this._end1 = setTimeout(() => this.revealPrize(), 7000);
+    this._end1 = setTimeout(() => this.revealPrize(), this.band.ok ? 6667 : 7000); // five bars
   }
   revealPrize = () => {
     if (this.state.screen !== 'podium' || this.state.endPhase !== 'board') return;
     clearTimeout(this._end1);
     this.setState({ endPhase: 'fade' });
-    this._end2 = setTimeout(() => { this.setState({ endPhase: 'prize' }); this.sfx('coin'); }, 1600);
+    // four beats of drum roll while it goes dark, and the prize appears on the hit
+    if (this.band.ok) this.band.scene('prize', performance.now() + 20);
+    this._end2 = setTimeout(() => { this.setState({ endPhase: 'prize' }); if (!this.band.ok || !this.state.music) this.sfx('coin'); }, this.band.ok ? 1353 : 1600);
   };
   endMatch = () => this.goPodium();
   quitGame = () => { clearInterval(this._t); clearTimeout(this._end1); clearTimeout(this._end2); this.setState({ screen: 'menu', endPhase: 'board', card: null, running: false, pop: null }); };
@@ -764,7 +791,7 @@ export class Engine extends Logic {
       toggleTimerBg: !s.card ? '#555' : (s.running ? t.alt : t.good),
       quitGame: this.quitGame,
 
-      segments: s.segments, rot: s.rot,
+      segments: s.segments, rot: s.rot, spinTransition: s.spinEase ? `transform ${s.spinEase.ms}ms ${s.spinEase.ease}` : 'transform 4.6s cubic-bezier(.16,.86,.24,1)',
       wheelAnim: s.spinning ? 'pv-glowPulse 1.1s ease-in-out infinite' : 'none',
       hubAnim: s.spinning ? 'pv-spinSlow 1.4s linear infinite' : 'none',
       spin: this.spin, spinDisabled: s.spinning || !!s.card,

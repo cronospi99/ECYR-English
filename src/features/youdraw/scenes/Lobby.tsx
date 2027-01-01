@@ -1,6 +1,7 @@
 /* Before the show: the teacher's control desk with the audience coming in, and each student's ticket. */
 import { useRef, useEffect, type ReactNode } from 'react';
 import { JoinQr } from '@/components/ui/JoinQr';
+import { TITLES } from '@/components/doodlelab/music/band';
 import { MusicCredit } from '@/features/games/music';
 import { PetMaker } from '@/features/games/PetAvatar';
 import { storePet } from '@/features/games/pet';
@@ -30,7 +31,7 @@ export function HostLobby({ host }: { host: YdHost }) {
   const wide = useWide(), { w, h } = useViewport(), s = host.set;
   const players = host.list, online = players.filter((p) => p.online).length;
   const was = useRef(players.length);
-  useEffect(() => { if (players.length > was.current) sfx.close(); was.current = players.length; }, [players.length]);
+  useEffect(() => { if (players.length > was.current) sfx.join(); was.current = players.length; }, [players.length]);
   const qr = wide ? Math.min(h * 0.3, w * 0.17) : Math.min(w * 0.46, 220);
   const ex = YD_WORDS[s.level].slice(5, 8).join(', ');
   return (
@@ -41,7 +42,7 @@ export function HostLobby({ host }: { host: YdHost }) {
         <FlapCode code={host.code} size={wide ? 'min(5.800vw,10.500vh)' : 58} />
         <div className="max-w-[24em] text-center text-[clamp(18px,1.450vw,30px)] leading-snug font-semibold">{t('Scan the QR or go to', 'Escanea el QR o entra a')} <span className="font-extrabold text-[#ffc18f]">{location.host}/youdraw</span></div>
         <div className="max-w-[30em] text-center text-[clamp(15px,1.050vw,20px)] leading-snug font-medium text-[#cfe0e4]">{t('Students can also join after the game starts.', 'Los estudiantes también pueden entrar con el juego empezado.')}</div>
-        <MusicCredit className="!opacity-90" />
+        <MusicCredit title={TITLES.youdraw} className="!opacity-90" />
       </div>
       <div className="flex shrink-0 flex-col gap-[clamp(10px,1.600vh,20px)] min-[900px]:landscape:min-h-0">
         <section className="dd-panel shrink-0 overflow-hidden">

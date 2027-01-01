@@ -8,10 +8,11 @@ import { cardsOf } from '@/lib/clueHunt/progress';
 import { JoinQr } from '@/components/ui/JoinQr';
 import { B, BiText, N, Backdrop, Stage, useAppReady, useHuntFonts, useLive, useTick } from './ui';
 import { HuntHost, MAX_TEAMS, type PubTeam } from './live';
-import { THEMES, Emb, Meter, Shell, useFr, useTheme } from './themes';
+import { THEMES, Emb, Meter, Shell, themeOf, useFr, useTheme } from './themes';
 import { joinUrl, shortUrl } from './url';
 import { AnswerKeyButton } from './AnswerKey';
 import { Fireworks } from './Fireworks';
+import { openBand, soundtrackBanded, soundtrackScene } from '@/features/events/soundtracks';
 import { duckMusic, isMuted, musicOn, setMuted, sfx, startMusic, stopMusic, unlockAudio } from './sfx';
 
 export default function HostRoute() {
@@ -45,7 +46,9 @@ function HostScreen({ host, slug }: { host: HuntHost; slug: string }) {
   });
   const was = useRef(ph);
   useEffect(() => { if (was.current !== 'ended' && ph === 'ended') sfx.win(); was.current = ph; }, [ph]);
-  useEffect(() => { duckMusic(ph === 'ended'); return () => duckMusic(false); }, [ph]); // podium: music sits under the fanfare
+  useEffect(() => openBand(themeOf(p)), [p]);
+  useEffect(() => { soundtrackScene(ph === 'lobby' ? 'theme' : ph === 'ended' ? 'party' : 'calm'); }, [ph]);
+  useEffect(() => { duckMusic(ph === 'ended' && !soundtrackBanded()); return () => duckMusic(false); }, [ph]); // podium: music sits under the fanfare
   return (
     <div className="ch-hostroot" onPointerDown={unlockAudio}>
       <Backdrop lanterns={false} />

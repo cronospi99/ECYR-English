@@ -6,6 +6,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowLeft, Check, ChevronLeft, ChevronRight, Coins, Flag, GraduationCap, Home, QrCode, Music, Pause, Play, Shuffle, SkipForward, Square, Trophy, Users, Volume2, VolumeX, Wifi, WifiOff, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
+import { useRetry3d } from '@/lib/graphics';
 import { TOONS } from '@/features/toons3d/runtime';
 import { GameLangToggle } from '@/components/GameLangToggle';
 import { JoinQr } from '@/components/ui/JoinQr';
@@ -497,6 +498,7 @@ function HostScreen({ host }: { host: RacersHost }) {
   const [hud, setHud] = useState<Hud | null>(null);
   const [, force] = useState(0);
   const [err, setErr] = useState(false);
+  const { boot, again } = useRetry3d();
   useEffect(() => {
     const prev = document.title;
     document.title = 'English Racers · Live';
@@ -511,9 +513,9 @@ function HostScreen({ host }: { host: RacersHost }) {
       host.onPodium = (tot) => gg.livePodium(tot);
       setGame(g);
       if (import.meta.env.DEV) (window as unknown as { __racers: unknown }).__racers = g;
-    } catch { setErr(true); }
+    } catch { div.current?.replaceChildren(); if (!again()) setErr(true); }
     return () => { document.title = prev; host.onStart = host.onSnap = host.onLobby = host.onPodium = null; g?.dispose(); };
-  }, [host]);
+  }, [host, boot, again]);
 
   const ph = host.phase, set = host.set, online = host.online;
   const live = ph === 'race' ? host.live() : [];

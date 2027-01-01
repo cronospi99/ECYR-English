@@ -14,12 +14,12 @@ import { Home } from './scenes/Home';
 import { HostRoute } from './scenes/Host';
 import { Join } from './scenes/Join';
 import { PlayRoute } from './scenes/Play';
-import { unlockAudio } from './sfx';
+import { band } from '@/components/doodlelab/music/band';
 
 export default function YouDrawApp() {
   useLang();
   return (
-    <LabShell title="You Draw" sky="stage" onPointerDown={unlockAudio}>
+    <LabShell title="You Draw" sky="stage" onTap={() => band.unlock()}>
       <Routes>
         <Route index element={<Sky m="stage"><Home /></Sky>} />
         <Route path="host" element={<HostRoute />} />

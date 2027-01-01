@@ -180,10 +180,8 @@
   .bw-card { margin: 0 auto; width: min(320px, 90vw); }
   .bw-podium { justify-content: center; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .bh-ball, .bh-card, .bw, .bw h1, .bw-podium > div, .bw-curtain, .bh-hist li, .bc-cell.is-marked, .bc-stamp, .bc-cell.is-rej, .bp-bingo, .bh-pl.close .bh-bar, .bp-wait-dot { animation: none !important; }
-  .bc-x { animation-duration: .01s; opacity: 1; }
-}
+html.reduce-motion .bh-ball, html.reduce-motion .bh-card, html.reduce-motion .bw, html.reduce-motion .bw h1, html.reduce-motion .bw-podium > div, html.reduce-motion .bw-curtain, html.reduce-motion .bh-hist li, html.reduce-motion .bc-cell.is-marked, html.reduce-motion .bc-stamp, html.reduce-motion .bc-cell.is-rej, html.reduce-motion .bp-bingo, html.reduce-motion .bh-pl.close .bh-bar, html.reduce-motion .bp-wait-dot { animation: none !important; }
+html.reduce-motion .bc-x { animation-duration: .01s; opacity: 1; }
 
 /* palettes of the light picture-card themes (medical is the reference; the rest only change these variables) */
 .bg[data-theme='medical'], .bw[data-theme='medical'] { --tn-dark: #08333A; --tn-bg2: #0F6B73; --tn-top: #138a92; --tn-line: #0F8B8D; --tn-ink: #12343B; --tn-muted: #4F7A80; --tn-soft: #D7F3EF; --tn-alt: #8FD3CE; --tn-accent: #FF8A94; --tn-bad: #FFB3BC; --tn-onmuted: #BFE3E0; --tn-glow: rgba(143,211,206,.45); --tn-markglow: rgba(15,139,141,.35); --tn-win: #031C20F2; }
@@ -259,7 +257,23 @@
 .bh-center.shown::before { opacity: 1; animation: bh-rays 40s linear infinite; }
 @keyframes bh-rays { to { transform: rotate(360deg); } }
 
-@media (prefers-reduced-motion: reduce) {
-  .bp-ticket.hot, .bp-letters span, .bp-ring.hot, .bp-clue > span, .bp-bingo::after, .bh-center.shown::before { animation: none !important; }
-  .bp-ring .val, .bh-meter i { transition: none; }
+html.reduce-motion .bp-ticket.hot, html.reduce-motion .bp-letters span, html.reduce-motion .bp-ring.hot, html.reduce-motion .bp-clue > span, html.reduce-motion .bp-bingo::after, html.reduce-motion .bh-center.shown::before { animation: none !important; }
+html.reduce-motion .bp-ring .val, html.reduce-motion .bh-meter i { transition: none; }
+
+/* ------------------------------------------------------------------ long words fit whole (Dec 2026)
+   --w = letters of the label's longest line in two lines (Card.tsx); .6 / .76 / .5 = width of a letter in em (Barlow,
+   Cinzel capitals, French line). Below the minimum size the label takes a third line instead of losing letters. */
+.bc-cell { container-type: inline-size; }
+.bg[data-theme] .bc-word > span { font-size: clamp(8px, calc(100cqw / (var(--w, 8) * .6)), 12.5px); -webkit-line-clamp: 3; overflow-wrap: break-word; padding-bottom: .16em; }
+.bg[data-theme] .bc-word em[style] { font-size: clamp(8.5px, calc(100cqw / (var(--w, 8) * .5)), 10.5px); line-height: 1.06; margin-top: 0; padding-bottom: .16em; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; white-space: normal; overflow-wrap: break-word; }
+.bg[data-theme='british-royal'] .bc-name { font-size: clamp(8.5px, calc((100cqw - 2px) / (var(--w, 8) * .76)), 10.5px); height: auto; min-height: 2.16em; -webkit-line-clamp: 3; overflow-wrap: break-word; }
+/* Short screens (small phones, laptops): the 3-column card keeps its full width and only gets lower, instead of shrinking both ways. */
+@media (max-height: 800px) {
+  .bp-ticket .bc-grid[data-cols='3'] { --low: 80px; max-width: min(100%, 420px); grid-auto-rows: clamp(var(--low), calc((100vh - 354px) / var(--rows, 4)), 132px); grid-auto-rows: clamp(var(--low), calc((100dvh - 354px) / var(--rows, 4)), 132px); }
+  .bg[data-theme='diwali'] .bp-ticket .bc-grid[data-cols='3'] { --low: 88px; } /* two languages on each square */
+  .bp-ticket .bc-grid[data-cols='3'] .bc-cell { aspect-ratio: auto; height: 100%; }
+  .bp-ticket .bc-grid[data-cols='3'] .bc-disc { flex: 0 1 48px; min-height: 26px; width: auto; aspect-ratio: 1; }
+  .bp-ticket .bc-grid[data-cols='3'] .bc-disc img { width: 83%; height: 83%; }
+  .bp-ticket .bc-grid[data-cols='3'] .bc-word { flex: none; }
+  .bg[data-theme='british-royal'] .bp-ticket .bc-grid[data-cols='3'] .bc-frame { width: auto; aspect-ratio: 240 / 259; max-width: 100%; }
 }

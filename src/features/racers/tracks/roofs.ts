@@ -7,6 +7,8 @@ import * as THREE from 'three';
 import { Geo, U, shade } from '@/features/run/gfx';
 import { KERB, type Track, type TrackDef } from '../track';
 import { side, type TrackStyle } from '../trackMesh';
+import { Swarm } from '@/lib/gfx/swarm';
+import { faceOut } from '@/lib/gfx/zones';
 import { MATS, billboards, cloudRing, disposeGroup, mergeInto, startGantry, textTex, type Hazard, type Scenery } from '../scenery';
 
 export const ROOFS: TrackDef = {
@@ -176,10 +178,10 @@ export function buildRoofs(track: Track): Scenery {
     g.setAttribute('position', new THREE.Float32BufferAttribute(facade.pos, 3));
     g.setAttribute('uv', new THREE.Float32BufferAttribute(facade.uv, 2));
     g.setAttribute('color', new THREE.Float32BufferAttribute(facade.col, 3));
-    g.computeVertexNormals();
-    const mat = new THREE.MeshStandardMaterial({ map: facadeTex(false, 0), vertexColors: true, roughness: 0.7, emissive: 0xffffff, emissiveMap: facadeTex(true, 0), emissiveIntensity: 0.55, side: THREE.DoubleSide });
+    faceOut(g).computeVertexNormals();
+    const mat = new THREE.MeshStandardMaterial({ map: facadeTex(false, 0), vertexColors: true, roughness: 0.7, emissive: 0xffffff, emissiveMap: facadeTex(true, 0), emissiveIntensity: 0.55, shadowSide: THREE.DoubleSide });
     const m = new THREE.Mesh(g, mat);
-    m.castShadow = true; m.receiveShadow = true;
+    m.castShadow = true; m.receiveShadow = true; m.userData.still = true;
     group.add(m);
   }
   for (const b of blinks) glow.add(U.ball, 0xff2a2a, b.x, b.y, b.z, 0.22, 0.22, 0.22);
@@ -291,6 +293,7 @@ export function buildRoofs(track: Track): Scenery {
   }
   cars.frustumCulled = false;
   live.add(cars);
+  const swarm = new Swarm([cars], 4);
   // helicopter
   const heli = new THREE.Group();
   const hb = new Geo();
@@ -331,9 +334,9 @@ export function buildRoofs(track: Track): Scenery {
         if (L.axis === 0) { dm.position.set(p, 0, L.at); dm.rotation.set(0, L.dir > 0 ? Math.PI / 2 : -Math.PI / 2, 0); }
         else { dm.position.set(L.at, 0, p); dm.rotation.set(0, L.dir > 0 ? 0 : Math.PI, 0); }
         dm.updateMatrix();
-        cars.setMatrixAt(k, dm.matrix);
+        swarm.put(k, dm.matrix);
       }
-      cars.instanceMatrix.needsUpdate = true;
+      swarm.done();
       const ha = t * 0.12;
       heli.position.set(70 + Math.cos(ha) * 190, 62 + Math.sin(t * 0.4) * 4, 40 + Math.sin(ha) * 160);
       heli.rotation.set(0.08, -ha + Math.PI, 0.12);

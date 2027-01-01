@@ -4,11 +4,6 @@
    hazards, chase camera, effects, sound, the HUD feed and the race / Grand Prix / time trial flow
    with results, points and a podium. */
 import * as THREE from 'three';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { TOONS, ToonActor } from '@/features/toons3d/runtime';
 import { skyDome } from '@/features/run/gfx';
 import type { RunLevel } from '@/features/run/questions';
@@ -16,6 +11,7 @@ import { Track } from './track';
 import { buildTrackMeshes, type TrackMeshes } from './trackMesh';
 import type { Scenery } from './scenery';
 import { TRACKS, trackInfo, type TrackId, type TrackInfo } from './tracks';
+import { Look } from './look';
 import { Kart, KART, NO_INPUT, autopilot, type KartInput } from './kart';
 import { KartView } from './kartModel';
 import { Trackside } from './trackside';
@@ -25,9 +21,13 @@ import { ItemWorld, rollItem, ITEM_LIST } from './items';
 import { Gates, type GateSite } from './gates';
 import { SLOTS, makeRacer, rank, scoreOf, type HitKind, type ItemKind, type Racer, type RemoteSample } from './racer';
 import { t } from '@/lib/gameLang';
+import { closeScene, freeTree, ownTexture } from '@/lib/gfx/free';
+import { makeShapes } from '@/lib/gfx/simple';
+import { lookFrom } from '@/lib/gfx/swarm';
+import { zoneTree } from '@/lib/gfx/zones';
 import { flameColor, garage, raceEarnings, type KartStyle } from './garage';
 import { botKart, kartDef, kartParams, type KartBody, type KartId } from './karts';
-import { engineSet, engineStop, sfx, startMusic, stopMusic, setMusicFast, setSong, unlock } from './audio';
+import { countIn, engineSet, engineStop, finishSong, podiumSong, setReading, sfx, startMusic, stopMusic, setMusicFast, setSong, unlock } from './audio';
 
 export type RaceState = 'loading' | 'menu' | 'countdown' | 'race' | 'paused' | 'finish' | 'podium';
 export type Mode = 'race' | 'gp' | 'time' | 'live';
@@ -124,12 +124,10 @@ export class RaceGame {
   private sun = new THREE.DirectionalLight(0xfff1dc, 2.7);
   private hemi = new THREE.HemisphereLight(0xcfe8ff, 0x5d8a46, 0.85);
   private envTex: THREE.Texture | null = null;
-  private composer: EffectComposer | null = null;
-  private bloom: UnrealBloomPass | null = null;
+  /** Materials, baked light, shadows, reflections, finish and quality levels (see look/). */
+  readonly look: Look;
   /** Speed blur: the edges of the screen smear towards the centre at high speed and on a turbo. */
-  private blur: ShaderPass | null = null;
   private blurAmt = 0;
-  private bloomOk = true;
   private worldMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0, side: THREE.DoubleSide });
   readonly racers: Racer[] = [];
   readonly me: Racer;
@@ -141,14 +139,12 @@ export class RaceGame {
   private smoke = new Particles(1100, false);
   private skids = new Skids(2200, 16);
   private lines = new SpeedLines();
-  private dpr: number;
+  private dpr = 1;
   private raf = 0;
   private last = 0;
   private acc = 0;
   private ro: ResizeObserver;
   private offs: (() => void)[] = [];
-  private frames: number[] = [];
-  private qualityAt = 0;
 
   state: RaceState = 'loading';
   settings: Settings = loadSettings();
@@ -217,12 +213,6 @@ export class RaceGame {
     this.toonId = opts.toon;
     this.live = opts.live ? { role: opts.live, out: null } : null;
     const r = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    this.dpr = Math.min(window.devicePixelRatio || 1, 2);
-    r.setPixelRatio(this.dpr);
-    r.shadowMap.enabled = true;
-    r.shadowMap.type = THREE.PCFShadowMap;
-    r.toneMapping = THREE.NeutralToneMapping;
-    r.toneMappingExposure = 1.02;
     r.domElement.style.touchAction = 'none';
     r.domElement.style.display = 'block';
     host.appendChild(r.domElement);
@@ -230,12 +220,10 @@ export class RaceGame {
 
     const s = this.scene;
     s.add(this.hemi);
-    const sc = this.sun.shadow;
-    sc.mapSize.set(2048, 2048);
-    Object.assign(sc.camera, { left: -34, right: 34, top: 34, bottom: -34, near: 1, far: 240 });
-    sc.bias = -0.0005; sc.normalBias = 0.04;
-    this.sun.castShadow = true;
     s.add(this.sun, this.sun.target);
+    this.look = new Look(r, s, this.camera, this.sun, this.hemi);
+    this.look.onChange = () => this.resize();
+    this.look.shade = (on) => { for (const r of this.racers) if (r.view?.root.visible) r.view.shade(on); };
     s.add(this.sparks.points, this.smoke.points, this.skids.mesh, this.lines.mesh, this.blasts.group, this.wind.mesh);
 
     const pInfo = TOONS.find((x) => x.id === opts.toon) ?? TOONS[0];
@@ -248,7 +236,6 @@ export class RaceGame {
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(host);
     this.resize();
-    this.setupBloom();
     this.bindInput();
     if (this.live?.role === 'spectator') this.state = 'menu';
     else void this.setToon(this.toonId).then(() => { if (this.state === 'loading') { this.state = 'menu'; this.emit(); } });
@@ -279,7 +266,7 @@ export class RaceGame {
     this.info = info;
     if (this.meshes) {
       this.scene.remove(this.meshes.group);
-      this.meshes.group.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh) return; m.geometry.dispose(); const mm = m.material as THREE.MeshStandardMaterial; if (mm !== this.worldMat) { mm.map?.dispose(); mm.emissiveMap?.dispose(); mm.dispose(); } });
+      this.meshes.group.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh) return; m.geometry.dispose(); const mm = m.material as THREE.MeshStandardMaterial; if (mm !== this.worldMat) { mm.map?.dispose(); mm.emissiveMap?.dispose(); mm.normalMap?.dispose(); mm.roughnessMap?.dispose(); mm.dispose(); } });
     }
     if (this.scenery) { this.scene.remove(this.scenery.group); this.scenery.dispose(); }
     this.trackside?.dispose();
@@ -292,16 +279,26 @@ export class RaceGame {
       r.kart = new Kart(this.track, r.kart.p);
       if (r.bot) r.bot = new Bot(SKILL[this.settings.difficulty], this.bias(r), this.track, this.line);
     }
+    lookFrom(null);
     this.meshes = buildTrackMeshes(this.track, this.worldMat, info.style);
     this.scene.add(this.meshes.group);
     this.scenery = info.build(this.track);
     this.scene.add(this.scenery.group);
+    // only the part of the place that can be seen is drawn: its big still meshes, in zones
+    const cut = this.look.tier === 'light' ? { size: 220, tris: 9000, pad: 0.5 } : { size: 150, tris: 4500, pad: 0.5 }; // (a phone minds calls more than triangles)
+    for (const g of [this.meshes.group, this.scenery.group]) zoneTree(g, cut, (m) => !m.userData.still);
     this.trackside = new Trackside(this.track, info.color, { beacons: id !== 'snow' && id !== 'canyon' });
     this.scene.add(this.trackside.group);
     this.buildItems();
     this.gates = new Gates(this.track, this.settings.level);
     this.scene.add(this.gates.group);
     this.applyLook();
+    this.look.track(info, this.track, [this.meshes.group, this.scenery.group], [this.trackside.group], (t) => this.scenery?.update?.(0.001, t));
+    {
+      // what shiny things reflect: the place itself, seen from over the start (levels with a post chain)
+      const f = this.track.frames[0], near = this.look.surroundings(new THREE.Vector3(f.p.x, f.p.y + 9, f.p.z), this.movable());
+      if (near) { this.envTex?.dispose(); this.envTex = near; this.scene.environment = near; }
+    }
     this.record = store.get(recKey(this.track.def));
     // minimap outline (square box so the shape keeps its proportions)
     let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
@@ -330,10 +327,10 @@ export class RaceGame {
     if (this.sky) { this.scene.remove(this.sky); this.sky.geometry.dispose(); (this.sky.material as THREE.Material).dispose(); }
     this.sky = skyDome(L.sky);
     this.sky.scale.setScalar(2.7);
+    this.look.sky(this.sky, !!L.sky.stars);
     s.add(this.sky);
     this.sun.color.setHex(L.sun); this.sun.intensity = L.sunI;
     this.hemi.color.setHex(L.hemiSky); this.hemi.groundColor.setHex(L.hemiGround); this.hemi.intensity = L.hemiI;
-    this.renderer.toneMappingExposure = L.exposure;
     const pm = new THREE.PMREMGenerator(this.renderer);
     const envScene = new THREE.Scene();
     envScene.add(skyDome(L.sky));
@@ -341,12 +338,12 @@ export class RaceGame {
     ground.rotation.x = -Math.PI / 2; ground.position.y = -20;
     envScene.add(ground);
     this.envTex?.dispose();
-    this.envTex = pm.fromScene(envScene, 0.02, 0.1, 1000).texture;
+    this.envTex = ownTexture(pm.fromScene(envScene, 0.02, 0.1, 1000));
+    freeTree(envScene);
     s.environment = this.envTex;
     s.environmentIntensity = L.envI;
     pm.dispose();
     envScene.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); } });
-    if (this.bloom) { this.bloom.strength = L.bloom[0]; this.bloom.radius = L.bloom[1]; this.bloom.threshold = L.bloom[2]; }
   }
 
   /** Grid slots: two columns, staggered. The player starts at the back of the first race; in a
@@ -379,42 +376,18 @@ export class RaceGame {
   }
 
   /* ------------------------------------------------------------ setup */
-  private setupBloom() {
-    this.composer?.dispose();
-    this.composer = null; this.bloom = null; this.blur = null;
-    if (!this.bloomOk) return;
-    const w = this.host.clientWidth || 1, h = this.host.clientHeight || 1;
-    const rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 });
-    const c = new EffectComposer(this.renderer, rt);
-    c.addPass(new RenderPass(this.scene, this.camera));
-    const b = this.info.look.bloom;
-    this.bloom = new UnrealBloomPass(new THREE.Vector2(w / 2, h / 2), b[0], b[1], b[2]);
-    c.addPass(this.bloom);
-    this.blur = new ShaderPass({
-      uniforms: { tDiffuse: { value: null }, uAmt: { value: 0 } },
-      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-      fragmentShader: `uniform sampler2D tDiffuse; uniform float uAmt; varying vec2 vUv;
-        void main(){
-          vec2 d = vUv - vec2(0.5, 0.56); float m = smoothstep(0.12, 0.62, length(d));
-          vec4 c = texture2D(tDiffuse, vUv); vec4 acc = c; float w = 1.0;
-          for (int i = 1; i <= 7; i++) { float k = float(i) / 7.0; float wi = 1.0 - k * 0.6; acc += texture2D(tDiffuse, vUv - d * uAmt * m * k * 9.0) * wi; w += wi; }
-          gl_FragColor = mix(c, acc / w, m);
-        }`,
-    });
-    this.blur.enabled = false;
-    c.addPass(this.blur);
-    c.addPass(new OutputPass());
-    c.setPixelRatio(this.dpr);
-    c.setSize(w, h);
-    this.composer = c;
+  /** What belongs to the race and not to the place: left out of baked light and surroundings. */
+  private movable(): THREE.Object3D[] {
+    return this.scene.children.filter((o) => o !== this.meshes?.group && o !== this.scenery?.group && o !== this.sky && !(o as THREE.Light).isLight);
   }
+  /** Nothing the mirror needs to draw twice: smoke, skid marks, speed lines. */
+  private get unmirrored(): THREE.Object3D[] { return [this.smoke.points, this.skids.mesh, this.lines.mesh, this.wind.mesh]; }
 
   private resize() {
     const w = this.host.clientWidth || 1, h = this.host.clientHeight || 1;
-    this.renderer.setSize(w, h);
+    this.dpr = this.look.resize(w, h, window.devicePixelRatio || 1);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
-    this.composer?.setSize(w, h);
     const scale = (h * this.dpr) / 2;
     this.sparks.mat.uniforms.uScale.value = scale;
     this.smoke.mat.uniforms.uScale.value = scale;
@@ -430,7 +403,8 @@ export class RaceGame {
     if (this.toonId !== id) { actor.dispose(); return; }
     this.me.view?.dispose();
     const v = kartView(info.color, info.name, kartDef(this.me.kartId).style, garage.style);
-    v.setDriver(actor);
+    v.setDriver(this.look.actor(actor)!);
+    this.look.kart(v.root);
     this.me.view = v;
     this.scene.add(v.root);
     v.update(0.016, this.me.kart, 0, false);
@@ -467,6 +441,7 @@ export class RaceGame {
     if (tag) v.root.add(tag);
     v.root.visible = old.root.visible;
     old.dispose();
+    this.look.kart(v.root);
     r.view = v;
     this.scene.add(v.root);
     v.update(0.016, r.kart, 0, false);
@@ -498,8 +473,10 @@ export class RaceGame {
         const kid = botKart(this.raceNo, i);
         const r = makeRacer(i + 1, this.track, p, false, this.newFlames(), { id: kid, params: kartParams(kid) });
         const v = kartView(p.color, p.name, kartDef(kid).style);
+      this.look.kart(v.root);
         const a = actors[i];
-        if (a) v.setDriver(a);
+        if (a) v.setDriver(this.look.actor(a)!);
+        this.look.kart(v.root);
         r.view = v;
         this.scene.add(v.root);
         r.bot = new Bot(SKILL[this.settings.difficulty], this.bias(r), this.track, this.line!);
@@ -658,6 +635,7 @@ export class RaceGame {
     setMusicFast(false);
     setSong(this.info.id); // the track's song from the top
     startMusic();
+    countIn(this.countT); // the verse comes in on GO
     this.lastPlace = this.me.place;
     this.emit();
   }
@@ -721,6 +699,7 @@ export class RaceGame {
     if (this.state === 'countdown') {
       const before = this.countT;
       this.countT -= dt;
+      countIn(this.countT); // (a slow frame makes the lamps wait: the band waits with them)
       for (const mark of [3, 2, 1]) if (before > mark && this.countT <= mark) { sfx.beep(false); const lm = this.scenery?.lamps[3 - mark]; lm?.color.setHex(0xff2222); lm?.emissive.setRGB(2.5, 0.1, 0.1); this.emit(); }
       if (inp.throttle > 0) { if (this.firstPress < 0) this.firstPress = this.countT; } else this.firstPress = -1;
       engineSet(inp.throttle * 0.45, inp.throttle, false, true, false, true);
@@ -736,6 +715,7 @@ export class RaceGame {
       this.live.out.state({ x: mk.pos.x, y: mk.pos.y, z: mk.pos.z, yaw: mk.yaw, spd: mk.fwd, drift: mk.drift, flags: (mk.boostT > 0 ? 1 : 0) | (mk.spinT > 0 ? 2 : 0) | (!mk.grounded ? 4 : 0) | (me.shield ? 8 : 0), dist: me.dist, fin: me.finished, ft: me.finishT, bank: me.bank, right: me.right, wrong: me.wrong, li: mk.loop ? this.track.loops.indexOf(mk.loop) : -1, lu: mk.loop ? mk.loopU : 0 });
     }
     if (this.state === 'podium') this.podiumFrame(dt);
+    lookFrom(this.camera);
     this.scenery?.update?.(dt, this.time);
     this.trackside?.update(this.time);
     this.items?.update(dt, this.time, this.live ? this.local : field, this.itemEvents, this.state === 'race' || this.state === 'finish', this.live ? field.filter((r) => r.remote) : []);
@@ -754,18 +734,20 @@ export class RaceGame {
     }
     this.effects(dt, tm / 1000);
     this.updateCamera(dt);
+    this.scenery?.view?.(this.camera.position);
+    makeShapes();
+    for (const r of this.racers) r.view?.look(this.camera.position, this.look.tier === 'light');
     if (this.meshes) this.meshes.pads.uniforms.uTime.value = tm / 1000;
     this.sky?.position.copy(this.camera.position);
     const focus = this.state === 'podium' ? this.track.pointAt(this.podiumS, 0) : k.pos;
-    this.sun.position.copy(focus).add(new THREE.Vector3(...this.info.look.sunOffset));
-    this.sun.target.position.copy(focus);
+    this.look.follow(focus, this.state === 'race' || this.state === 'countdown' ? this.v3.set(this.camLook.x - this.camPos.x, 0, this.camLook.z - this.camPos.z).normalize() : null);
     for (const w of this.scenery?.waters ?? []) { const m = w.material as THREE.MeshPhysicalMaterial; m.normalMap?.offset.set(tm / 26000, tm / 31000); }
     for (const o of this.scenery?.oceans ?? []) o.uTime.value = this.time;
     for (const o of this.meshes?.oceans ?? []) o.uTime.value = this.time;
     if (this.spectator) engineSet(0, 0, false, true, false, false);
     else if (this.state === 'race' || this.state === 'finish') engineSet(k.speed / KART.maxSpeed, this.state === 'race' ? inp.throttle : 0.4, !!k.drift, k.grounded, k.boostT > 0, true);
-    if (this.composer) this.composer.render(dt); else this.renderer.render(this.scene, this.camera);
-    this.adapt(dt, tm);
+    this.look.render(dt, this.time, this.blurAmt, k.q ? k.q.ground ?? k.pos.y : k.pos.y, this.unmirrored);
+    this.look.govern(dt, tm, this.state === 'paused' || this.state === 'loading');
     if (tm - this.hudAt > 80) { this.hudAt = tm; this.emit(); }
   }
 
@@ -984,7 +966,7 @@ export class RaceGame {
     this.results = { earned, total, laps: [...me.lapTimes], best, newBestLap, newBestTotal, place: me.place, rows: [], review: [...this.review], right: me.right, wrong: me.wrong, final: false, gpRace: this.gpRace, gpOver: false };
     this.fillRows(false);
     sfx.finish();
-    setMusicFast(false);
+    finishSong(); // the band closes the song, and plays softly while the results are read
     if (this.live) this.live.out?.finish({ time: total, right: me.right, wrong: me.wrong, bank: me.bank, done });
     const good = me.place <= 3 || timed;
     if (me.view) { me.view.cheer = good; me.view.face = good ? 'happy' : 'smile'; }
@@ -1417,7 +1399,7 @@ export class RaceGame {
     for (const r of st.slice(3)) if (r.view) r.view.root.visible = false;
     this.podium = g;
     this.scene.add(g);
-    sfx.finish();
+    podiumSong();
     this.emit();
   }
   private podiumFrame(dt: number) {
@@ -1494,7 +1476,6 @@ export class RaceGame {
       // speed blur at the edges (stronger on a turbo)
       const bt = this.state === 'race' ? Math.max(0, Math.min(1, (k.speed - 20) / 10)) * 0.006 + boost * 0.007 : 0;
       this.blurAmt += (bt - this.blurAmt) * Math.min(1, dt * 4);
-      if (this.blur) { this.blur.uniforms.uAmt.value = this.blurAmt; this.blur.enabled = this.blurAmt > 0.0004; }
       this.fov += (tf - this.fov) * Math.min(1, dt * 4);
     }
     if (!k.orient && cam.up.y < 0.9999) cam.up.lerp(this.v4.set(0, 1, 0), 1 - Math.exp(-dt * 6)).normalize();
@@ -1508,21 +1489,6 @@ export class RaceGame {
     if (Math.abs(cam.fov - this.fov) > 0.05) { cam.fov = this.fov; cam.updateProjectionMatrix(); }
   }
 
-  /** Lower the quality (bloom → resolution → shadows) if the device cannot keep up. */
-  private adapt(dt: number, tm: number) {
-    this.frames.push(dt);
-    if (this.frames.length > 90) this.frames.shift();
-    if (tm - this.qualityAt < 2500 || this.frames.length < 60 || this.state === 'paused' || this.state === 'loading') return;
-    this.qualityAt = tm;
-    const avg = this.frames.reduce((a, b) => a + b, 0) / this.frames.length;
-    if (avg > 0.024) {
-      if (this.composer) { this.bloomOk = false; this.setupBloom(); }
-      else if (this.dpr > 0.8) { this.dpr = Math.max(0.75, this.dpr - 0.25); this.renderer.setPixelRatio(this.dpr); this.resize(); }
-      else if (this.sun.castShadow) this.sun.castShadow = false;
-      this.frames = [];
-    }
-  }
-
   private emit() {
     if (!this.onHud) return;
     const me = this.me, k = me.kart, tr = this.track, mb = this.mapBox;
@@ -1530,6 +1496,7 @@ export class RaceGame {
     let q: Hud['q'] = null;
     const g = this.gates?.ahead(k.s, 190);
     if (g && (this.state === 'race' || this.state === 'countdown') && !me.finished) q = { text: g.g.q.q, answers: g.g.answers, dist: Math.round(g.dist), lane: this.gates!.laneOf(g.g, k.d) };
+    setReading(!!q && this.state === 'race' && q.dist > 15 && q.dist < 130);
     if (me.roll > 0) this.rollShow = ITEM_LIST[Math.floor(this.time * 14) % ITEM_LIST.length];
     const ranked = this.settings.mode === 'gp' && (this.state === 'podium' || this.state === 'menu') ? this.standings() : [...field].sort((a, b) => a.place - b.place);
     this.onHud({
@@ -1579,10 +1546,11 @@ export class RaceGame {
     const r = makeRacer(i + 1, this.track, { id: info.id, name: e.name, color: info.color }, false, this.newFlames(), { id: kid, params: kartParams(kid) });
     r.peer = e.peer; r.remote = [];
     const v = kartView(info.color, e.name, kartDef(kid).style);
+    this.look.kart(v.root);
     v.root.add(nameTag(e.name, info.color));
     r.view = v;
     this.scene.add(v.root);
-    void ToonActor.create(info.id, true).then((a) => { if (r.view === v && this.racers.includes(r)) v.setDriver(a); else a.dispose(); }).catch(() => { /* kart without a driver */ });
+    void ToonActor.create(info.id, true).then((a) => { if (r.view === v && this.racers.includes(r)) v.setDriver(this.look.actor(a)!); else a.dispose(); }).catch(() => { /* kart without a driver */ });
     return r;
   }
   /** Rival teachers in a class race: each phone drives its own (they fill the track, hit and get
@@ -1595,9 +1563,10 @@ export class RaceGame {
       const kid = botKart(cfg.race, order.length);
       const r = makeRacer(order.length + 1, this.track, p, false, this.newFlames(), { id: kid, params: kartParams(kid) });
       const v = kartView(p.color, p.name, kartDef(kid).style);
+      this.look.kart(v.root);
       r.view = v;
       this.scene.add(v.root);
-      void ToonActor.create(p.id, true).then((a) => { if (r.view === v && this.racers.includes(r)) v.setDriver(a); else a.dispose(); }).catch(() => { /* kart without a driver */ });
+      void ToonActor.create(p.id, true).then((a) => { if (r.view === v && this.racers.includes(r)) v.setDriver(this.look.actor(a)!); else a.dispose(); }).catch(() => { /* kart without a driver */ });
       r.bot = new Bot(SKILL.normal, this.bias(r), this.track, this.line!);
       this.racers.push(r); order.push(r);
     });
@@ -1773,13 +1742,11 @@ export class RaceGame {
     this.items?.dispose();
     this.gates?.dispose();
     this.clearPodium();
-    this.meshes?.group.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) m.geometry.dispose(); });
     this.sparks.dispose(); this.smoke.dispose(); this.blasts.dispose(); this.wind.dispose(); this.skids.dispose(); this.lines.dispose();
-    this.composer?.dispose();
+    this.look.dispose();
     this.envTex?.dispose();
     this.worldMat.dispose();
-    this.renderer.dispose();
-    this.renderer.domElement.remove();
+    closeScene(this.renderer, [this.scene]);
   }
 }
 

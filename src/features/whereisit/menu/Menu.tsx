@@ -1,7 +1,7 @@
 /** Inicio de Where Is It?: portada, modo (llaveros), nivel (cubos), casa de muñecas (rondas), calidad gráfica y Jugar. */
 import { useRef, type CSSProperties } from 'react';
 import { Play as PlayIcon } from 'lucide-react';
-import { ChoiceGroup, ToyButton, TopBar, radioKeys } from '@/components/game/toy';
+import { ChoiceGroup, ToyButton, TopBar, TuneButton, radioKeys, toyFx } from '@/components/game/toy';
 import { AppIcon } from '@/components/icons';
 import { t } from '@/lib/gameLang';
 import { LEVELS, type Mode } from '../engine';
@@ -32,7 +32,7 @@ export function Menu({ level, onLevel, mode, onMode, rooms, room, onRoom, best, 
     : t('Fixed quality. Choose Auto if the game feels slow.', 'Calidad fija. Elige Auto si el juego va lento.');
   return (
     <div className={frozen ? 'wm-all frozen' : 'wm-all'} inert={frozen}>
-      <TopBar onQuit={onQuit} quitTestId="wii-menu-quit" quitLabel={t('Back to Games', 'Volver a Juegos')} center={<p className="ty-sign wm-sign">{line}</p>} />
+      <TopBar onQuit={onQuit} quitTestId="wii-menu-quit" quitLabel={t('Back to Games', 'Volver a Juegos')} center={<p className="ty-sign wm-sign">{line}</p>} right={<TuneButton />} />
       <h1 className="ty-sr">Where Is It?</h1>
       <main ref={root} className="wm" data-testid="wii-menu">
         <button type="button" data-testid="wii-start-cover" aria-label={t('Play', 'Jugar')} onClick={start} className="wm-cover ty-in" style={n(0)}>
@@ -40,14 +40,14 @@ export function Menu({ level, onLevel, mode, onMode, rooms, room, onRoom, best, 
         </button>
         <section className="wm-level ty-in" style={n(1)}>
           <h2 className="ty-h">{t('Level', 'Nivel')}</h2>
-          <ChoiceGroup variant="block" label={t('Level', 'Nivel')} value={level} onChange={onLevel} options={LEVELS.map((l) => ({ id: l as string, label: l, testId: `lvl-${l}` }))} />
+          <ChoiceGroup variant="block" label={t('Level', 'Nivel')} value={level} onChange={(l) => { toyFx('tap'); onLevel(l); }} options={LEVELS.map((l) => ({ id: l as string, label: l, testId: `lvl-${l}` }))} />
         </section>
         <section className="wm-modes ty-in" style={n(2)}>
-          <ChoiceGroup variant="tag" label={t('Game mode', 'Modo de juego')} value={mode} onChange={onMode} options={modes} />
+          <ChoiceGroup variant="tag" label={t('Game mode', 'Modo de juego')} value={mode} onChange={(m) => { toyFx('tap'); onMode(m); }} options={modes} />
         </section>
         <p className="wm-mode-d ty-in" style={n(2)} aria-hidden>{modes.find((m) => m.id === mode)?.desc}</p>
         <section className="wm-house ty-in" style={n(3)}>
-          <Dollhouse key={rooms.length} rooms={rooms} value={room} onChange={onRoom} best={best} nameOf={nameOf} label={t('Room', 'Habitación')} />
+          <Dollhouse key={rooms.length} rooms={rooms} value={room} onChange={(r) => { toyFx('step'); onRoom(r); }} best={best} nameOf={nameOf} label={t('Room', 'Habitación')} />
         </section>
         <section className="wm-rug ty-in" style={n(4)}>
           <p className="wm-sub">{line}</p>

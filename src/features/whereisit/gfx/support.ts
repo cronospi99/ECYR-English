@@ -8,7 +8,7 @@ export const isIOS = () => typeof navigator !== 'undefined' && (/iPhone|iPad|iPo
 export const fxParam = (): string | null => {
   try { return typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('wiifx'); } catch { return null; }
 };
-export const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+export { lessMotion as reducedMotion } from '@/lib/motion';
 
 let can: boolean | null = null;
 /** WebGPU, or at least WebGL2 for the WebGPURenderer fallback backend. `?wii3d=0` pretends there is none (tests). */

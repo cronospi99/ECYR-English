@@ -9,6 +9,7 @@ import { Volume2, VolumeX, X, Music } from 'lucide-react';
 import { FullscreenButton, useGameFullscreen } from '@/components/game/GameStage';
 import { AppIcon } from '@/components/icons';
 import { sfx, sfxEnabled } from '@/features/events/audio';
+import { soundtrackHit } from '@/features/events/soundtracks';
 import { Confetti } from '@/features/events/ui';
 import { cn } from '@/lib/cn';
 import { t } from '@/lib/gameLang';
@@ -66,7 +67,7 @@ function TravelCard({ country, seenBefore, onClose, onAnswer }: TravelCardProps)
     const ok = m === q.modal;
     if (ok) setWins((n) => n + 1);
     onAnswer(ok);
-    if (sfxEnabled()) sfx(ok ? 'win' : 'reject');
+    if (sfxEnabled() && !(ok && soundtrackHit('ok3'))) sfx(ok ? 'win' : 'reject');
   };
   const again = () => { setQ(makeModalQuestion(country, Math.random, q.sentence)); setPicked(null); };
   const rules = country.rules[tab];

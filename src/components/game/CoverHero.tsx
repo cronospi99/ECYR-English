@@ -71,7 +71,7 @@ export const COVER_CSS = `
 .cv-card[aria-pressed="true"] .cv-ico,.cv-card[aria-checked="true"] .cv-ico{background:var(--ink);color:var(--sun)}
 .cv-note{font-size:12px;font-weight:700;color:rgb(16 32 74/.65)}
 @media (max-width:520px){.cv{padding:8px;border-radius:24px}.cv-hero{aspect-ratio:4/3}.cv-hero-line{font-size:14px}.cv-btn{font-size:21px;min-height:52px}}
-@media (prefers-reduced-motion:reduce){.cv-hero-img,.cv-hero-shine{animation:none}.cv-btn,.cv-btn2,.cv-pill,.cv-card{transition:none}}
+html.reduce-motion .cv-hero-img,html.reduce-motion .cv-hero-shine{animation:none}html.reduce-motion .cv-btn,html.reduce-motion .cv-btn2,html.reduce-motion .cv-pill,html.reduce-motion .cv-card{transition:none}
 `;
 
 /** Héroe con la portada del catálogo: la ilustración (con su título), una línea y la acción principal. */

@@ -1,4 +1,4 @@
-/* Border Hop's own background music: the procedural glitch-hop soundtrack (WebAudio, no audio files).
+/* Border Hop's own background music: its glitch-hop, with a version for the menu, one to think and one for the winner.
    Same on/off preference as before ('events:music'); the events menu keeps its ragtime. */
 import { isSoundtrackMuted, setSoundtrackMuted, startSoundtrack, stopSoundtrack } from '@/features/events/soundtracks';
 

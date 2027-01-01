@@ -5,7 +5,8 @@
  */
 import { useEsVisibility } from './Es';
 import { Fragment, useMemo, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/motion';
 import { ArrowRight, Check, ChevronRight, Eye, ListOrdered, MessagesSquare, Mic, Play, RotateCcw, Scale, Table2, Trophy, Volume2, X } from 'lucide-react';
 import { SpeakButton } from '@/components/learning/SpeakButton';
 import type { GrammarChart, GrammarPoint } from '@/content/types';

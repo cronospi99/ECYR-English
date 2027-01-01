@@ -8,6 +8,7 @@
 import * as THREE from 'three';
 import { ToonActor, isLens, type ToonClip } from '@/features/toons3d/runtime';
 import { t } from '@/lib/gameLang';
+import { closeScene, freeComposer, freeTree, ownTexture } from '@/lib/gfx/free';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -16,7 +17,7 @@ import { makeOcean, oceanGeometry, type Ocean } from './ocean';
 import { Life } from './life';
 import { BUS, CHUNK, CURVE, LANE, MAT, POWER_COLORS, RAMP_L, cloud, coinGeo, curveShader, curved, gateMesh, paintBoard, powerToken, skyDome, softDot, type GateMesh, type PowerKind } from './gfx';
 import { THEMES, TILE, type Parts, type Theme, type ThemeId } from './themes';
-import { say, setMusicIntensity, sfx, startMusic, stopMusic } from './audio';
+import { holdMusic, say, setMusicIntensity, setReading, sfx, startMusic, stopMusic } from './audio';
 import { makeQuestion, type RunLevel, type RunQ } from './questions';
 
 export type RunState = 'loading' | 'menu' | 'intro' | 'run' | 'paused' | 'dead' | 'revive' | 'over';
@@ -226,7 +227,8 @@ export class RunGame {
     g.rotation.x = -Math.PI / 2; g.position.y = -5;
     envScene.add(g);
     this.envTex?.dispose();
-    this.envTex = pm.fromScene(envScene, 0.02, 0.1, 1000).texture;
+    this.envTex = ownTexture(pm.fromScene(envScene, 0.02, 0.1, 1000));
+    freeTree(envScene);
     pm.dispose();
     s.environment = this.envTex;
     s.environmentIntensity = t.env;
@@ -300,17 +302,16 @@ export class RunGame {
     this.ocean?.material.dispose(); this.ocean = null;
     for (const o of this.obs) this.release(o);
     this.obs = [];
-    const geos = new Set<THREE.BufferGeometry>();
-    this.world.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && m.geometry) geos.add(m.geometry); });
-    geos.forEach((g) => g.dispose());
+    const own = new Set<object>(Object.values(MAT));
+    freeTree(this.world, (x) => own.has(x)); // (the materials every world shares stay ready)
     this.world.clear();
     for (const k of ['veh0', 'veh1', 'low', 'high', 'ramp']) delete this.pools[k];
-    this.composer?.dispose();
+    freeComposer(this.composer);
     this.composer = null;
   }
 
   private setupBloom() {
-    this.composer?.dispose();
+    freeComposer(this.composer);
     this.composer = null;
     if (!this.theme.bloom || !this.bloomOk) return;
     const w = this.host.clientWidth || 1, h = this.host.clientHeight || 1;
@@ -421,8 +422,8 @@ export class RunGame {
     else { this.vy = Math.min(this.vy, -28); this.pendingSlide = true; }
   }
   togglePause() {
-    if (this.state === 'run') { this.prevState = 'run'; this.state = 'paused'; stopMusic(); this.emit(true); }
-    else if (this.state === 'paused') { this.state = this.prevState; this.last = performance.now(); startMusic(); this.emit(true); }
+    if (this.state === 'run') { this.prevState = 'run'; this.state = 'paused'; holdMusic(true); this.emit(true); }
+    else if (this.state === 'paused') { this.state = this.prevState; this.last = performance.now(); holdMusic(false); this.emit(true); }
   }
 
   /* ------------------------------------------------------------ flow */
@@ -498,6 +499,7 @@ export class RunGame {
     this.totalCoins += this.coinCount;
     store.set('run:coins', this.totalCoins);
     this.player?.play(this.newBest ? 'cheer' : 'idle', 0.3);
+    startMusic('over');
     this.emit(true);
   }
 
@@ -795,6 +797,7 @@ export class RunGame {
           this.reviveQ = makeQuestion(this.level, this.recentQ);
           this.revive = { q: this.reviveQ.q, opts: shuffle([this.reviveQ.a, ...this.reviveQ.w]), endsAt: Date.now() + 10_000 };
           this.state = 'revive';
+          startMusic('ask', 10); // it ends with the ten seconds
           this.emit(true);
         } else this.finish();
       }
@@ -1087,6 +1090,7 @@ export class RunGame {
     void force;
     const now = this.clock;
     const g = this.gates.find((x) => !x.passed && x.z - this.pz < 150);
+    setReading(this.state === 'run' && !!g && g.z - this.pz > 20);
     this.onHud({
       state: this.state, score: Math.floor(this.score), coins: this.coinCount, speed: this.speed, mult: this.mult * (this.active.double ? 2 : 1), dist: Math.floor(this.pz - this.startZ),
       powers: (Object.keys(this.active) as PowerKind[]).map((k) => ({ kind: k, left: Math.max(0, (this.active[k] ?? 0) - now), total: POWER_S[k] })),
@@ -1105,7 +1109,6 @@ export class RunGame {
     this.disposeTheme();
     this.coinMesh.geometry.dispose();
     this.envTex?.dispose();
-    this.renderer.dispose();
-    this.renderer.domElement.remove();
+    closeScene(this.renderer, [this.scene]);
   }
 }

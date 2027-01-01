@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/motion';
 import { ArrowLeft, ChevronLeft, ChevronRight, Volume2, X } from 'lucide-react';
 import { LevelChip } from '@/components/ui/Misc';
 import { useAsync } from '@/hooks/useAsync';

@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import { animate, useMotionValue, useMotionValueEvent, useReducedMotion } from 'motion/react';
+import { animate, useMotionValue, useMotionValueEvent } from 'motion/react';
+import { useReducedMotion } from '@/lib/motion';
 import { cn } from '@/lib/cn';
 import { CEFR_LEVELS } from '@/content/types';
 

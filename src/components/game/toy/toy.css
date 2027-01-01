@@ -40,6 +40,12 @@
 /* ---------- barra superior ---------- */
 .ty-top{position:relative;z-index:5;flex:none;display:flex;align-items:center;gap:10px;
   padding:calc(8px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}
+.ty-tune[aria-pressed="false"]{color:#7b84a3}
+/* en la partida la barra ya va llena: el botón de la música cuelga bajo la esquina, y en pantallas pequeñas se queda en el menú */
+.ty-tune.hang{position:absolute;right:max(16px,env(safe-area-inset-right));top:calc(100% + 4px)}
+@media (max-width:899px),(max-height:599px){.ty-tune.play{display:none}}
+@media (max-width:599px){.ty-top:has(.ty-tune:not(.play)){gap:4px}}
+@media (max-width:349px){.ty-tune{display:none}}
 .ty-top-mid{flex:1;min-width:0;display:flex;align-items:center;justify-content:center}
 .ty-round{position:relative;flex:none;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;color:var(--ink)}
 .ty-round::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ink);transform:translateY(4px)}
@@ -175,9 +181,7 @@
 @keyframes ty-shake{0%,100%{transform:none}17%,50%,83%{transform:translateX(-8px)}33%,67%{transform:translateX(8px)}}
 @keyframes ty-star{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 @keyframes ty-bob{50%{transform:translateY(-4px)}}
-@media (prefers-reduced-motion:reduce){
-  .ty-in,.ty .ty-say,.ty-end,.ty-res.ok{animation:ty-fade .12s linear both}
-  .ty-cube .ty-face,.ty-tag,.ty-tick,.ty-score b,.ty-res.bad,.ty-seal.hit>svg,.ty-star .on,.ty-track .now,.ty-wheel,.ty-cab,.ty-cloud,.ty-win,.ty-bar.wait>i{animation:none!important}
-  .ty-spark{animation:none;opacity:1}
-  .ty-face,.ty-cube,.ty-studs>i,.ty-round>*{transition:none}
-}
+html.reduce-motion .ty-in,html.reduce-motion .ty .ty-say,html.reduce-motion .ty-end,html.reduce-motion .ty-res.ok{animation:ty-fade .12s linear both}
+html.reduce-motion .ty-cube .ty-face,html.reduce-motion .ty-tag,html.reduce-motion .ty-tick,html.reduce-motion .ty-score b,html.reduce-motion .ty-res.bad,html.reduce-motion .ty-seal.hit>svg,html.reduce-motion .ty-star .on,html.reduce-motion .ty-track .now,html.reduce-motion .ty-wheel,html.reduce-motion .ty-cab,html.reduce-motion .ty-cloud,html.reduce-motion .ty-win,html.reduce-motion .ty-bar.wait>i{animation:none!important}
+html.reduce-motion .ty-spark{animation:none;opacity:1}
+html.reduce-motion .ty-face,html.reduce-motion .ty-cube,html.reduce-motion .ty-studs>i,html.reduce-motion .ty-round>*{transition:none}

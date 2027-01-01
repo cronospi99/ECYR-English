@@ -1,6 +1,7 @@
 import { useCallback, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Check, Shapes, X } from 'lucide-react';
-import { motion, useReducedMotion, type MotionProps } from 'motion/react';
+import { motion, type MotionProps } from 'motion/react';
+import { useReducedMotion } from '@/lib/motion';
 import { deep, ink, tint } from '@/lib/color';
 import { Es } from './Es';
 
@@ -272,7 +273,7 @@ const DEFAULT_TONE: Record<DiagramKind, Tone> = {
   timeline: 'blue',
 };
 
-/** Entrance animation, off with prefers-reduced-motion. */
+/** Entrance animation, off with "Reduce motion". */
 function appear(reduce: boolean | null, i = 0): MotionProps {
   if (reduce) return {};
   return {

@@ -4,7 +4,8 @@
  * labelled in the exam's own score), averages by skill and the attempt list.
  */
 import { useMemo, useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/motion';
 import { Card } from '@/components/ui/Card';
 import { useExamHistory, type HistoryExam } from '@/store/examHistory';
 import { ink, tint } from '@/lib/color';

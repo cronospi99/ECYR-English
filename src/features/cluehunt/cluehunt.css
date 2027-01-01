@@ -23,7 +23,7 @@
 .ch-lantern img{width:100%;display:block;filter:drop-shadow(0 0 18px rgba(255,150,80,.5))}
 .ch-lantern.l{left:2vw}.ch-lantern.r{right:2vw;animation-delay:-2.5s}
 @keyframes ch-sway{50%{transform:rotate(4deg)}0%,100%{transform:rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch-bokeh i,.ch-lantern,.ch-pulse,.ch-flame{animation:none!important}}
+html.reduce-motion .ch-bokeh i,html.reduce-motion .ch-lantern,html.reduce-motion .ch-pulse,html.reduce-motion .ch-flame{animation:none!important}
 
 /* common */
 .ch-panel{background:linear-gradient(rgba(40,12,70,.82),rgba(28,8,50,.88));border:1.5px solid rgba(246,180,44,.5);border-radius:20px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
@@ -245,7 +245,7 @@
 .ch-fx{position:fixed;inset:0;pointer-events:none;z-index:25;display:grid;place-items:center;color:var(--ink)}
 .ch-modebtn{position:fixed;bottom:12px;left:12px;opacity:.85;z-index:60;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line,currentColor);background:var(--panel);color:var(--ink);font-size:20px}
 @media print{.ch-modebtn{display:none}}
-@media (prefers-reduced-motion:reduce){.ch-fx,.ch-card.shake,.ch-toast{animation:none!important}}
+html.reduce-motion .ch-fx,html.reduce-motion .ch-card.shake,html.reduce-motion .ch-toast{animation:none!important}
 
 /* ================================================================ short-circuit (PCB, copper, LEDs) */
 .ch[data-theme=short-circuit]{--bg:#0F1922;--panel:#17242F;--ink:#EAEDE8;--muted:#8A99A3;--accent:#A6572B;--ok:#5FC4B2;--bad:#E0735A;--line:#2A3742;--amber:#E0C36A;--radius:6px;
@@ -387,7 +387,7 @@
 @keyframes ch-heart{0%{opacity:1;transform:translateY(0) scale(.8)}100%{opacity:0;transform:translateY(-80px) scale(1.15)}}
 .ch-fx.cp-broken svg{color:var(--accent);animation:ch-crack .8s ease-in forwards}
 @keyframes ch-crack{0%{opacity:1;transform:translateY(-30px)}50%{opacity:1;transform:translateY(40px)}100%{opacity:0;transform:translateY(120px) rotate(14deg)}}
-@media (prefers-reduced-motion:reduce){.ch-pcb .pulse,.ch-chatbg i{animation:none!important}}
+html.reduce-motion .ch-pcb .pulse,html.reduce-motion .ch-chatbg i{animation:none!important}
 
 /* posters per theme */
 .ch-sheet .ptitle{font:700 6mm var(--font-body);color:#8f3d0e}.ch-sheet .pfr{color:#8f3d0e}

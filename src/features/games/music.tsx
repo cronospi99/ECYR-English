@@ -1,51 +1,25 @@
-/* Background music for the party games, played only on the host screen (projector), never on phones.
-   Only a fragment of the song ships (public/audio/hoodie-weather.mp3, 58 s, looped). */
+/* The music switch of the party games that play on the host's screen (Pass the Doodle and You Draw), kept
+   on this device, and the credit line. The music itself: components/doodlelab/music. */
 import { useEffect, useState } from 'react';
 import { Music } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { t } from '@/features/classwars/i18n';
 
-export const TRACK = {
-  title: 'Hoodie Weather',
-  /** Fill in the artist's name and a link to their page to credit them. */
-  author: '',
-  url: '',
-};
-const SRC = '/audio/hoodie-weather.mp3';
 const KEY = 'game:music';
-
-let el: HTMLAudioElement | null = null;
 let on = (() => { try { return localStorage.getItem(KEY) !== '0'; } catch { return true; } })();
-let users = 0;
-const subs = new Set<() => void>();
-
-function apply() {
-  if (users > 0 && on) {
-    if (!el) { el = new Audio(SRC); el.loop = true; el.volume = 0.3; }
-    if (el.paused) void el.play().catch(() => {});
-  } else el?.pause();
-}
+const subs = new Set<(on: boolean) => void>();
 
 export const musicOn = () => on;
 export function setMusicOn(v: boolean) {
   on = v;
   try { localStorage.setItem(KEY, v ? '1' : '0'); } catch { /* ignore */ }
-  apply(); subs.forEach((f) => f());
+  subs.forEach((f) => f(v));
 }
-
-/** Play the music while the calling screen is mounted. A tap retries if the browser blocked autoplay. */
-export function useGameMusic() {
-  useEffect(() => {
-    users++; apply();
-    const retry = () => apply();
-    window.addEventListener('pointerdown', retry);
-    return () => { window.removeEventListener('pointerdown', retry); users--; apply(); };
-  }, []);
-}
+export function onMusic(f: (on: boolean) => void) { subs.add(f); return () => { subs.delete(f); }; }
 
 export function MusicBtn({ className }: { className?: string }) {
   const [m, setM] = useState(on);
-  useEffect(() => { const f = () => setM(on); subs.add(f); return () => { subs.delete(f); }; }, []);
+  useEffect(() => onMusic(setM), []);
   return (
     <button type="button" onClick={() => setMusicOn(!m)} aria-pressed={m} aria-label={m ? t('Music off', 'Quitar música') : t('Music on', 'Poner música')}
       className={cn('relative grid h-10 w-10 place-items-center rounded-full bg-white/12 hover:bg-white/20', !m && 'opacity-60', className)}>
@@ -55,14 +29,7 @@ export function MusicBtn({ className }: { className?: string }) {
   );
 }
 
-/** Credit line for the song. */
-export function MusicCredit({ className }: { className?: string }) {
-  const who = TRACK.author
-    ? TRACK.url ? <a href={TRACK.url} target="_blank" rel="noreferrer" className="underline">{TRACK.author}</a> : TRACK.author
-    : null;
-  return (
-    <p className={cn('text-center text-[12.5px] font-bold opacity-70', className)}>
-      ♪ {t('Music', 'Música')}: “{TRACK.title}”{who && <> {t('by', 'de')} {who}</>}. {t('Only a fragment is used. Support the artist!', 'Solo se usa un fragmento. ¡Apoya a quien la creó!')}
-    </p>
-  );
+/** Credit line for the tune of each game. */
+export function MusicCredit({ title, className }: { title: string; className?: string }) {
+  return <p className={cn('text-center text-[12.5px] font-bold opacity-70', className)}>♪ {t('Music', 'Música')}: “{title}”. {t('Original music for ECYR English.', 'Música original para ECYR English.')}</p>;
 }

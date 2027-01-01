@@ -43,7 +43,7 @@ export interface CharFx {
   hitCol: { value: THREE.Color };
   /** Dissolve, 0 (whole) – 1 (gone), from the feet up with a burning edge. */ dis: { value: number };
   disCol: { value: THREE.Color };
-  /** See-through, 0 (solid) – 1 (invisible): placement preview, a mine arming. */ ghost: { value: number };
+  /** See-through, 0 (solid) – 1 (invisible): placement preview. Set it with userData.see(). */ ghost: { value: number };
   bones: { value: THREE.Matrix4[] };
 }
 /** Mesh density: 1 for close-ups (portraits, menu), higher numbers for the busy board. */
@@ -65,7 +65,7 @@ vec3 ldBump(vec3 pos, vec3 n, float h){
 
 const BONE_PARS = `attribute float bone;\nuniform mat4 ldBones[${MAX_BONES}];`;
 const FADE_PARS = /* glsl */ `
-uniform float ldDis; uniform float ldGhost;
+uniform float ldDis;
 varying vec3 vObj; varying float vTall;
 float fdH(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float fdN(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
@@ -75,14 +75,13 @@ float fdN(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
 float ldFront(){ return vTall * 0.62 + fdN(vObj * 17.0) * 0.38 - ldDis * 1.04; }
 void ldCut(){
   if (ldDis > 0.0 && ldFront() < 0.0) discard;
-  if (ldGhost > 0.0 && fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) < ldGhost) discard;
 }`;
 
 /** The shadow of a character follows its limbs (and its dissolve) too. */
 function depthMaterial(fx: CharFx): THREE.MeshDepthMaterial {
   const m = new THREE.MeshDepthMaterial();
   m.onBeforeCompile = (sh) => {
-    sh.uniforms.ldBones = fx.bones; sh.uniforms.ldDis = fx.dis; sh.uniforms.ldGhost = fx.ghost;
+    sh.uniforms.ldBones = fx.bones; sh.uniforms.ldDis = fx.dis;
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', `#include <common>\n${BONE_PARS}\nvarying vec3 vObj; varying float vTall;`)
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position; transformed = (ldBones[int(bone + 0.5)] * vec4(transformed, 1.0)).xyz; vTall = clamp(transformed.y / 1.7, 0.0, 1.0);');
@@ -104,7 +103,7 @@ function pbrMaterial(fx: CharFx): THREE.MeshStandardMaterial {
       .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nmat4 ldB = ldBones[int(bone + 0.5)];\nobjectNormal = mat3(ldB) * objectNormal;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvPbr = pbr; vObj = position; transformed = (ldB * vec4(transformed, 1.0)).xyz; vTall = clamp(transformed.y / 1.7, 0.0, 1.0);');
     sh.fragmentShader = skipDarkLights(sh.fragmentShader)
-      .replace('#include <common>', `#include <common>\n${FADE_PARS}\nvarying vec4 vPbr;\nuniform vec3 ldRim;\nuniform float ldRimK;\nuniform vec3 ldAo;\nuniform vec3 ldDisCol; uniform float ldHit; uniform vec3 ldHitCol;\nfloat ldHeight = 0.0; float ldRough = 0.5;\n${NOISE}`)
+      .replace('#include <common>', `#include <common>\n${FADE_PARS}\nuniform float ldGhost;\nvarying vec4 vPbr;\nuniform vec3 ldRim;\nuniform float ldRimK;\nuniform vec3 ldAo;\nuniform vec3 ldDisCol; uniform float ldHit; uniform vec3 ldHitCol;\nfloat ldHeight = 0.0; float ldRough = 0.5;\n${NOISE}`)
       .replace('#include <color_fragment>', /* glsl */ `#include <color_fragment>
         ldCut();
         {
@@ -156,6 +155,7 @@ function pbrMaterial(fx: CharFx): THREE.MeshStandardMaterial {
           }
           diffuseColor.rgb = kind == 11 ? vec3(0.0) : alb * mix(ldAo, vec3(1.0), vPbr.w);
         }`)
+      .replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a *= 1.0 - ldGhost;')
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = clamp(ldRough, 0.045, 1.0);')
       .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = vPbr.y;')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nif (ldHeight != 0.0) normal = ldBump(-vViewPosition, normal, ldHeight);')
@@ -599,6 +599,16 @@ export class Builder {
       for (let i = 0; i < chain.length; i++) { const c = chain[i]; c.g.updateMatrix(); B[i].multiplyMatrices(c.p < 0 ? turn : B[c.p], c.g.matrix); }
     };
     const u = this.root.userData;
+    // see-through without a grid of holes: its depth goes first, so only the side that faces the camera blends in
+    let front: THREE.Mesh | null = null;
+    u.see = (v: number) => {
+      fx.ghost.value = v; mat.transparent = v > 0; body.castShadow = v === 0;
+      if (v > 0 && !front) {
+        const m = depthMaterial(fx); m.colorWrite = false; m.transparent = true; m.polygonOffset = true; m.polygonOffsetFactor = m.polygonOffsetUnits = 1;
+        front = new THREE.Mesh(geo, m); front.frustumCulled = false; front.renderOrder = -1; this.root.add(front);
+      }
+      if (front) front.visible = v > 0;
+    };
     u.plane = this.plane;       // engine contract (same as the old billboards)
     u.mat = mat;
     u.h = height;
@@ -626,7 +636,7 @@ export class Builder {
       this.root.position.set(0, 0, 0); this.root.rotation.set(0, 0, 0); this.root.scale.setScalar(1); this.root.visible = true;
       this.plane.rotation.set(0, 0, 0); this.plane.scale.setScalar(height); this.turn.rotation.y = yaw; this.turn.position.set(0, 0, 0);
       mat.color.set(0xffffff); mat.emissive.set(0x000000);
-      fx.hit.value = fx.dis.value = fx.ghost.value = 0;
+      fx.hit.value = fx.dis.value = 0; u.see(0);
       rig.t = Math.random() * 6; rig.data = {}; u.tall = false;
       u.tick(0);
     };

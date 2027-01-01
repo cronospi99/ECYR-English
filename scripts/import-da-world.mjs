@@ -775,6 +775,15 @@ patch('src/ui/dialog.ts', 'report the first attempt at every question',
     if (quest.attempts === 1) ecyrAnswer(option === quest.correct && !quest.hintUsed, quest.tag, quest.kind);
 `);
 
+// ------------------------------------------ the music (src/tune, in the overlay)
+patch('src/ui/dialog.ts', 'import the tune', 'import { closeButton, el } from "./dom";\n', 'import { closeButton, el } from "./dom";\nimport { tune } from "../tune/box";\n');
+patch('src/ui/dialog.ts', 'every answer sounds, in the key of the tune', '    quest.attempts = (quest.attempts ?? 0) + 1;\n',
+  '    quest.attempts = (quest.attempts ?? 0) + 1;\n    tune.fx(option === quest.correct ? "right" : "wrong", 1);\n');
+patch('src/learn/speech.ts', 'the tune steps back while a voice speaks', '    window.speechSynthesis.speak(utterance);\n',
+  '    utterance.onstart = () => tuneSpeaking(true);\n    utterance.onend = utterance.onerror = () => tuneSpeaking(false);\n    window.speechSynthesis.speak(utterance);\n');
+patch('src/learn/speech.ts', '🔇 silences the tune too', '    if (this.muted) this.stop();\n', '    if (this.muted) this.stop();\n    tuneMute(this.muted);\n');
+patch('src/learn/speech.ts', 'import the tune', 'const PREFERRED = ', 'import { tuneMute, tuneSpeaking } from "../tune/box";\n\nconst PREFERRED = ');
+
 // ------------------------------------------------------- confirm: labels
 patch('src/ui/confirm.ts', 'cancel label can be named',
   '  ask(title: string, body: string, confirmLabel: string, onYes: () => void): void {\n',
@@ -888,7 +897,7 @@ let html = readFileSync(htmlPath, 'utf8');
 const moduleTag = html.match(/<script type="module" crossorigin src="([^"]+)"><\/script>/);
 if (!moduleTag) throw new Error(`${TAG} built index.html has no module script`);
 if (!moduleTag[1].startsWith(`${BASE}assets/`)) throw new Error(`${TAG} bundle is not under ${BASE}: ${moduleTag[1]}`);
-html = html.replace(moduleTag[0], `<script src="/modules/_bridge/ecyr-bridge.js" data-slug="${SLUG}"></script>\n    ${moduleTag[0]}`);
+html = html.replace(moduleTag[0], `<script src="/modules/_bridge/motion.js"></script>\n    <script src="/modules/_bridge/ecyr-bridge.js" data-slug="${SLUG}"></script>\n    ${moduleTag[0]}`);
 writeFileSync(htmlPath, html);
 console.log('  ✓ dist/index.html: ECYR bridge loads before the bundle');
 
@@ -898,7 +907,7 @@ if (existsSync(taxiPath)) {
   let taxiHtml = readFileSync(taxiPath, 'utf8');
   const taxiTag = taxiHtml.match(/<script type="module" crossorigin src="([^"]+)"><\/script>/);
   if (!taxiTag) throw new Error(`${TAG} built taxi.html has no module script`);
-  taxiHtml = taxiHtml.replace(taxiTag[0], `<script src="/modules/_bridge/ecyr-bridge.js" data-slug="taxi-rush"></script>\n    ${taxiTag[0]}`);
+  taxiHtml = taxiHtml.replace(taxiTag[0], `<script src="/modules/_bridge/motion.js"></script>\n    <script src="/modules/_bridge/ecyr-bridge.js" data-slug="taxi-rush"></script>\n    ${taxiTag[0]}`);
   writeFileSync(taxiPath, taxiHtml);
   console.log('  ✓ dist/taxi.html: Taxi Rush page with its own bridge slug');
 }

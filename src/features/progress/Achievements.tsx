@@ -1,5 +1,6 @@
 import { useId, useMemo } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/motion';
 import { Check, Flame, Lock, Zap } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { ProgressBar, ProgressRing } from '@/components/ui/Progress';

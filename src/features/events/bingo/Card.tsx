@@ -106,6 +106,16 @@ export function Corner({ className }: { className?: string }) {
 /** Short label for small cards: before the comma; the Queen Mother keeps her title. */
 export const shortName = (it: BItem) => (it.name.en.includes('Queen Mother') ? 'The Queen Mother' : it.name.en.split(',')[0]!);
 const clean = (s: string) => s.replace(/\s*\/\s*.*$/, '');
+/** Letters of the longest line when the label is set in at most two lines: the card shrinks the label just enough
+ *  for that line to fit whole (bingo.css, --w), so no word is ever cut. A hyphen also lets the line break; m and w are wider. */
+const width = (t: string) => t.length + (t.match(/[mw]/gi)?.length ?? 0) * 0.4;
+function longestLine(s: string): number {
+  const w = s.replace(/-(?=\S)/g, '- ').split(/\s+/).filter(Boolean);
+  let best = width(w.join(' '));
+  for (let i = 1; i < w.length; i++) best = Math.min(best, Math.max(width(w.slice(0, i).join(' ')), width(w.slice(i).join(' '))));
+  return Math.max(1, best);
+}
+const fit = (s: string) => ({ '--w': longestLine(s) }) as CSSProperties;
 
 interface CellProps { item: BItem; theme: BPack['theme']; marked: boolean; rej: boolean; onTap?: (id: string) => void; disabled?: boolean }
 export function Cell({ item, theme, marked, rej, onTap, disabled }: CellProps) {
@@ -116,12 +126,12 @@ export function Cell({ item, theme, marked, rej, onTap, disabled }: CellProps) {
       {royal ? (
         <>
           <span className="bc-frame"><Portrait item={item} /></span>
-          <span className="bc-name">{shortName(item)}</span>
+          <span className="bc-name" style={fit(shortName(item))}>{shortName(item)}</span>
         </>
       ) : (
         <>
           <span className="bc-disc">{item.img && <img src={item.img} alt="" draggable={false} />}</span>
-          <span className="bc-word"><span>{clean(item.name.en)}</span>{item.name.fr && <em>{clean(item.name.fr)}</em>}</span>
+          <span className="bc-word"><span style={fit(clean(item.name.en))}>{clean(item.name.en)}</span>{item.name.fr && <em style={fit(clean(item.name.fr))}>{clean(item.name.fr)}</em>}</span>
         </>
       )}
       {marked && (royal ? <span className="bc-stamp"><Seal /></span> : <span className="bc-stamp">{theme === 'medical' ? <MedCross size={26} /> : MARKS[theme] ? <ThemeMark theme={theme} size={26} /> : <img src="/modules/diwali/img/diya.webp" alt="" draggable={false} />}</span>)}

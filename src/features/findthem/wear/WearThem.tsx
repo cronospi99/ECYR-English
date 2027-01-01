@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Type, Volume2, X } from 'lucide-react';
-import { EndCard, LoadingScreen, RoundTrack, SayCard, ScoreTag, ToyButton, TopBar, starsFor } from '@/components/game/toy';
+import { EndCard, LoadingScreen, RoundTrack, SayCard, ScoreTag, ToyButton, TopBar, TuneButton, starsFor, toyFx, useTuneScene } from '@/components/game/toy';
 import { AppIcon } from '@/components/icons';
 import { cn } from '@/lib/cn';
 import { useCountPlay } from '@/features/games/useCountPlay';
@@ -98,6 +98,8 @@ export default function WearThem({ season, onExit }: Props) {
   const wearing: Traits = solved || phase !== 'play' ? (step ? step.after : outfit.steps[outfit.steps.length - 1]?.after ?? outfit.start) : step?.before ?? outfit.start;
   const prompt = step ? sentence(outfit.who, step.item, step.color) : '';
   const choices = useMemo(() => (step ? choicesFor(step, outfit.season, outfit.who, seed + oi * 101 + si * 7) : []), [step, outfit, seed, oi, si]);
+  useTuneScene(phase === 'play' ? 'think' : 'end');
+  useEffect(() => { if (phase === 'dressed') toyFx('go'); else if (phase === 'end') toyFx('win', starsFor(stats.first, total)); }, [phase]); // eslint-disable-line react-hooks/exhaustive-deps
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // personaje 3D realista (Rocketbox + prendas 3D); sus mismos cuerpos hacen los iconos de las tarjetas
   const [real, setReal] = useState<boolean | null>(null);
@@ -150,6 +152,7 @@ export default function WearThem({ season, onExit }: Props) {
 
   const pick = (c: Choice) => {
     if (solved || phase !== 'play' || wrong.includes(c.id)) return;
+    toyFx(c.correct ? 'right' : 'wrong', stats.streak + 1);
     if (c.correct) {
       const pts = POINTS[tries] ?? 10;
       setStats((s) => { const streak = s.streak + 1; return { score: s.score + pts + (streak > 1 ? 10 * Math.min(streak, 5) : 0), streak, best: Math.max(s.best, streak), first: s.first + (tries === 0 ? 1 : 0) }; });
@@ -188,7 +191,7 @@ export default function WearThem({ season, onExit }: Props) {
       <Backdrop season={outfit.season} />
       <TopBar onQuit={onExit} quitTestId="wt-quit" quitLabel={t('Quit', 'Salir')}
         center={phase !== 'end' && <RoundTrack skin="bunting" index={si} total={outfit.steps.length} results={results} testId="wt-track" label={t(`Piece ${si + 1} of ${outfit.steps.length}`, `Prenda ${si + 1} de ${outfit.steps.length}`)} />}
-        right={<ScoreTag score={stats.score} streak={stats.streak} scoreTestId="wt-score" streakTestId="wt-streak" />} />
+        right={<><ScoreTag score={stats.score} streak={stats.streak} scoreTestId="wt-score" streakTestId="wt-streak" /><TuneButton className="play" /></>} />
       {phase === 'end' ? (
         <div className="fh-over">
           <EndCard testId="wt-end" stars={starsFor(stats.first, total)} title={t('Everyone is dressed!', '¡Todos están vestidos!')}
