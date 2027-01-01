@@ -99,7 +99,7 @@ export function brokenLine(caseId: string, id: string, slip: Slip): BrokenLine {
     case 'that': return out(swap('than', 'that'), ['Use "than" to compare, not "that".', 'Para comparar se usa "than", no "that".']);
     case 'as-than': return out(swap('heavy as', 'heavy than'), ['"As" goes with "as": "as heavy as".', '"As" va con otro "as": "as heavy as".']);
     case 'as-missing': return out(swap('heavy as', 'heavy'), ['The second "as" is missing: "as heavy as".', 'Falta el segundo "as": "as heavy as".']);
-    case 'twice-bare': return out(swap('twice as heavy', 'twice heavy'), ['After "twice" you need both: "twice as heavy as".', 'Después de "twice" van los dos "as": "twice as heavy as".']);
+    case 'twice-bare': return out(swap('twice as heavy', 'twice heavy'), ['The first "as" is missing: "twice as heavy as".', 'Falta el primer "as": "twice as heavy as".']);
     case 'same-that': return out(swap('same as', 'same that'), ['"The same" goes with "as": "the same as".', '"The same" va con "as": "the same as".']);
     case 'very': return out(swap('far heavier', 'very heavier'), ['"Very" can’t go before "heavier". Use "far" or "much".', '"Very" no va delante de "heavier". Se usa "far" o "much".']);
     case 'slight': return out(swap('slightly', 'slight'), ['Before an adjective use "slightly", with -ly.', 'Delante de un adjetivo va "slightly", con -ly.']);
