@@ -102,7 +102,7 @@ function Conditions({ onExit, onMode, atModes }: { onExit?: () => void; onMode: 
   const [celebrated, setCelebrated] = useState(-1);
   const party = flow.screen === 'victory' && celebrated !== flow.run;
   const onCelebrated = useCallback(() => setCelebrated(flow.run), [flow.run]);
-  const { lamps, impact, doorPlan } = useScore(
+  const { lamps, impact, ride, doorPlan } = useScore(
     flow.screen === 'title' ? 'menu' : flow.screen === 'levels' ? 'levels' : flow.screen === 'victory' ? 'victory' : 'game',
     session && flow.screen !== 'title' && flow.screen !== 'levels' ? scoreState(session, sailing?.who ?? null) : null,
     paused,
@@ -229,7 +229,7 @@ function Conditions({ onExit, onMode, atModes }: { onExit?: () => void; onMode: 
     game = (
       <main className={`cnd-screen cnd-play${ended ? ' won' : ''}`} inert={depth > 0 || ended}>
         <div className="cnd-world">
-          <Stage key={s.mapId} map={s.mapId} scene={toScene(s.state, rules.def.people, rules.seats(s.state), load, S.rosterOf(s))} event={s.event as SceneEvent | null} holo={s.holo as WhatIfId | null} reducedMotion={still} lights={lights} onPick={onPick} quality={quality} paused={paused} focus={focus} onImpact={impact} choosing={!ended && s.phase.k === 'cross'} celebrate={party} onCelebrated={onCelebrated} onKind={onKind} onReady={onReady} />
+          <Stage key={s.mapId} map={s.mapId} scene={toScene(s.state, rules.def.people, rules.seats(s.state), load, S.rosterOf(s))} event={s.event as SceneEvent | null} holo={s.holo as WhatIfId | null} reducedMotion={still} lights={lights} onPick={onPick} quality={quality} paused={paused} focus={focus} onImpact={impact} onRide={ride} choosing={!ended && s.phase.k === 'cross'} celebrate={party} onCelebrated={onCelebrated} onKind={onKind} onReady={onReady} />
           {!ended && (
           <div className="cnd-legend">
             {KINDS.filter((k) => rules.def.people[k] > 0).map((k) => <span key={k}><Medallion kind={k} />{crewChip(k, rules.def.people[k], s.mapId)}</span>)}

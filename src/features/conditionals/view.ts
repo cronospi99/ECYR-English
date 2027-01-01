@@ -107,7 +107,9 @@ export interface SceneController {
 }
 export interface Head { id: string; kind: Kind; index: number; x: number; y: number }
 /** May throw (no WebGL); the interface then draws the flat sketch. */
-export type SceneFactory = (canvas: HTMLCanvasElement, onLost: () => void, onImpact?: (hit: Impact) => void) => SceneController | Promise<SceneController>;
+/** Only the lift has a motor: its speed (0 at rest, about 1 on a ride) every frame it moves. */
+export type Ride = (speed: number, options: { runaway: boolean }) => void;
+export type SceneFactory = (canvas: HTMLCanvasElement, onLost: () => void, onImpact?: (hit: Impact) => void, onRide?: Ride) => SceneController | Promise<SceneController>;
 
 /** Any map: each scene reads the variables of its own (the types here are those of the river). */
 export const toScene = (s: State<World>, people: Counts, seats: number, load: Counts, crew?: Roster): SceneState => ({

@@ -67,7 +67,7 @@ export default function DeductionGame({ onExit }: { onExit: () => void }) {
     setSession(next);
   }, [session]);
 
-  const { lamps } = useScore(!session ? 'levels' : end ? 'victory' : 'game', session && scoreState(session), paused);
+  const { lamps } = useScore(!session ? 'levels' : end ? 'victory' : 'game', session && scoreState(session), paused, 'dock');
 
   useEffect(() => {
     if (!end || cheered) return;

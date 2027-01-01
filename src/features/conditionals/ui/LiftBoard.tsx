@@ -32,22 +32,32 @@ function Scale({ cabin, tank, limit }: { cabin: number; tank: number; limit: num
   );
 }
 
+const LEVEL = { empty: ['empty', 'vacío'], half: ['half full', 'a medias'], full: ['full', 'lleno'] } as const;
+
+/** Cabin against tank. `strip`: the slim one that stays in sight while choosing who rides. */
+export function LiftScale({ s, strip }: { s: LiftSession; strip?: boolean }) {
+  const b = balanceOf(s), tank = tankOf(s);
+  return (
+    <div className={`cnd-lift-scale${strip ? ' strip' : ''}`}>
+      <p><span>{t('Cabin', 'Cabina')}</span><b data-testid="cabin-weight">{b.cabin}</b><small>{b.aboard}/{b.seats} {t('aboard', 'dentro')}</small></p>
+      <Scale cabin={b.cabin} tank={b.tank} limit={b.limit} />
+      <p><span>{t('Tank', 'Tanque')}</span><b data-testid="tank-weight">{b.tank}</b><small>{tx(LEVEL[tank.level])}</small></p>
+      {strip && <p className="hold"><span>{t('Brake', 'Freno')}</span><b>{b.limit}</b><small>{t('holds', 'aguanta')}</small></p>}
+    </div>
+  );
+}
+
 export default function LiftBoard({ s }: { s: LiftSession }) {
-  const b = balanceOf(s), brake = brakeOf(s), power = circuitsOf(s), doors = doorsOf(s), tank = tankOf(s), lever = leverOf(s);
+  const brake = brakeOf(s), power = circuitsOf(s), doors = doorsOf(s), lever = leverOf(s);
   const people = weightsOf(s);
   const keepers = lever ? people.filter((p) => p.kind === lever.group) : [];
   const names = keepers.map((p) => crewName(p.kind, p.index)).join(t(' & ', ' y '));
   const missing = s.phase.k === 'plan' && !s.state.raftSide ? missingOf(s) : [];
   const shut = (d: 'open' | 'closed') => (d === 'open' ? t('open', 'abiertas') : t('closed', 'cerradas'));
-  const LEVEL = { empty: t('empty', 'vacío'), half: t('half full', 'a medias'), full: t('full', 'lleno') };
   const BRAKE = { rusted: t('rusted', 'oxidado'), worn: t('worn', 'gastado'), tight: t('tight', 'ajustado') };
   return (
     <section className="cnd-lift" aria-label={t('Lift gauges', 'Medidores del ascensor')} data-testid="lift-board">
-      <div className="cnd-lift-scale">
-        <p><span>{t('Cabin', 'Cabina')}</span><b data-testid="cabin-weight">{b.cabin}</b><small>{b.aboard}/{b.seats} {t('aboard', 'dentro')}</small></p>
-        <Scale cabin={b.cabin} tank={b.tank} limit={b.limit} />
-        <p><span>{t('Tank', 'Tanque')}</span><b data-testid="tank-weight">{b.tank}</b><small>{LEVEL[tank.level]}</small></p>
-      </div>
+      {s.phase.k !== 'cross' && <LiftScale s={s} />}
       <ul className="cnd-lift-state">
         <li className="wide">
           {t(`The brake holds a difference of ${brake.limit}`, `El freno aguanta una diferencia de ${brake.limit}`)}

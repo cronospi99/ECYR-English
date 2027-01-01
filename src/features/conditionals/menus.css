@@ -334,3 +334,9 @@
   .cnd .cnd-maps button { min-height: 36px; padding: 2px 8px; }
   .cnd-maps b { font-size: 14px; }
 }
+/* with the map selector above them, the banners give up its height */
+@media (min-width: 701px) and (min-height: 501px) { .cnd-menu.levels:has(.cnd-maps) .cnd-banners { min-height: 54dvh; } }
+@media (min-width: 701px) and (min-height: 501px) and (max-height: 850px) {
+  .cnd-menu.levels:has(.cnd-maps) .cnd-emblem { width: 14dvh; }
+  .cnd-menu.levels:has(.cnd-maps) .cnd-cloth { gap: 1dvh; padding-top: 2dvh; padding-bottom: 72px; }
+}

@@ -66,5 +66,7 @@ export function useScore(scene: ScoreScene, state: ScoreState | null, paused: bo
   useEffect(() => { latest.current = score; }, [score]);
   const doorPlan = useCallback((fast: boolean): DoorPlan => latest.current?.doorPlan({ fast }) ?? doorTimes(fast), []);
 
-  return { lamps, impact, doorPlan };
+  const ride = useCallback((speed: number, options: { runaway: boolean }) => latest.current?.ride(speed, options), []);
+
+  return { lamps, impact, ride, doorPlan };
 }

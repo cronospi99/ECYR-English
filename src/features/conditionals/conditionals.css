@@ -686,3 +686,17 @@
 .cnd-lift-people li[data-aboard='true'] { border-color: #ffd08a; background: rgba(255, 138, 42, .18); }
 .cnd-lift ul.cnd-lift-missing { display: flex; flex-direction: column; gap: 1px; color: #ffb59a; }
 .still .cnd-lift-dial .needle { transition: none; }
+.cnd-lift-scale.strip { position: sticky; top: 0; z-index: 2; justify-content: center; align-items: center; gap: 14px; flex: none; margin: 0 0 4px; padding: 2px 8px; border: 2px solid var(--brass); border-radius: 10px; background: var(--steel-1); box-shadow: 0 5px 8px #000a; font-size: var(--t-small); }
+.cnd-lift-scale.strip p { margin: 0; min-width: 0; }
+.cnd-lift-scale.strip p b { font-size: 24px; }
+.cnd-lift-scale.strip p span { font-size: 12px; }
+.cnd-lift-scale.strip p small { font-size: 12px; }
+.cnd-lift-scale.strip .cnd-lift-dial { width: 96px; flex: none; }
+.cnd-lift-scale.strip .hold b { color: #ff7a5c; }
+/* on a desk the crossing is wide and low: the strip takes one line and the console a little more room */
+@media (min-width: 701px) and (min-height: 501px) {
+  .cnd-console.k-cross:has(.cnd-lift-scale) { max-height: max(45dvh, 350px); }
+  .cnd-lift-scale.strip { padding: 0 8px; }
+  .cnd-lift-scale.strip p { flex-direction: row; align-items: baseline; gap: 6px; }
+  .cnd-lift-scale.strip .cnd-lift-dial { width: 70px; }
+}

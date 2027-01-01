@@ -1,8 +1,7 @@
 /* The Pressure Lift behind the SceneController contract, like sceneAdapter.ts for the river.
    The rules decide; ../physics/lift acts it out (it is all clockwork: no engine to download); ../scene-lift draws it. */
-import type { Impact } from '../audio';
 import { LIFT, weigh, type LiftState, type LiftVars, type LiftWhatIf } from '../maps/lift';
-import { createLiftPhysics, rideOf, type LiftEvent, type LiftImpactKind, type LiftPhysics, type Shown } from '../physics/lift';
+import { createLiftPhysics, LEVEL, rideOf, type LiftEvent, type LiftPhysics, type Shown } from '../physics/lift';
 import { boardingOf, kindOf, type PersonId } from '../roster';
 import { KINDS, total, zero, type Counts } from '../rules';
 import { createLiftScene } from '../scene-lift';
@@ -10,8 +9,6 @@ import type { SceneController, SceneEvent, SceneFactory, SceneState, Target } fr
 import { createPeople, type LiftCrowd, type LiftPeople } from './liftPeople';
 
 const HOLOGRAM: Record<LiftWhatIf, string> = { 'full-tank': 'tank', 'tight-brake': 'brake', 'brake-current': 'panel', 'dry-lobby': 'drain' };
-/** The sound knows the materials of the river. */
-const HEARD: Record<LiftImpactKind, Impact['tipo']> = { splash: 'splash', metal: 'dock', cable: 'rope', spark: 'dock', door: 'wood' };
 const PLAYED: readonly string[] = ['runaway', 'level', 'too-heavy', 'too-light', 'no-lever'] satisfies LiftEvent[];
 /** What an experiment about a law shows: the piece it talks about and how the lift moves. */
 const SHOWS: Record<string, readonly [string, LiftEvent?]> = {
@@ -28,7 +25,7 @@ const small = () => window.innerWidth < 700 || window.innerHeight < 500;
 const DEF = LIFT.difficulties.hard, START: Shown = { vars: LIFT.start, raftSide: 0, tides: 0 };
 const countsOf = (ids: readonly PersonId[]): Counts => { const c = { X: 0, Y: 0, Z: 0 }; for (const id of ids) c[kindOf(id)]++; return c; };
 
-export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promise<SceneController> => {
+export const createScene: SceneFactory = async (canvas, onLost, onImpact, onRide): Promise<SceneController> => {
   const view = createLiftScene(canvas, { quality: 'auto' });
   let lift: LiftPhysics | undefined, folk: LiftPeople;
   try {
@@ -44,7 +41,7 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
   const gone = (e: Event) => { e.preventDefault(); onLost(); };
   canvas.addEventListener('webglcontextlost', gone);
   const stop = lift.onImpact((hit) => {
-    onImpact?.({ tipo: HEARD[hit.tipo], fuerza: hit.fuerza });
+    onImpact?.({ tipo: hit.tipo, fuerza: hit.fuerza });
     if (hit.tipo === 'splash') view.react('splash', { x: hit.x, y: hit.y, z: hit.z });
   });
   // for the browser tests
@@ -58,6 +55,14 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
   let reduced = false, event = 0, lights = '', holo: string | null = null, focused = '', asked = '', closeUp = 0, trip = 0;
   /** The last ones who were in the cabin: what goes wrong with them is told after they were taken off the list. */
   let riders: readonly PersonId[] = [];
+  // the motor of the cabin: the trip on which it bolted, and whether it is sounding
+  let bolting = -1, humming = false;
+  const hum = (dt: number) => {
+    const runaway = bolting === trip && clockwork.busy;
+    const speed = dt === 0 ? 0 : (Math.abs(clockwork.levels()[LEVEL.speed]) / 6) * (runaway ? 1.3 : 1);
+    if (speed > 0.01 || humming) onRide?.(speed, { runaway });
+    humming = speed > 0.01;
+  };
 
   const frameFor = () => {
     const { width, height } = size;
@@ -132,6 +137,7 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
           const ids = (e.type === 'mishap' && e.who) || (same ? riders : boardingOf(prev.crowd, load, { order: prev.crowd.order }));
           if (ids.length) folk.place(prev.crowd, ids, true);
           clockwork.setRiders(weightOf(ids));
+          if (acted === 'runaway') bolting = id;
           void clockwork.play(acted, { weight: weightOf(ids), duracionMax: reduced ? 0 : undefined }).then(() => arrive(id));
         }
         if (e.type === 'mishap') view.react('error', BLAME[kind]);
@@ -192,6 +198,7 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
         if (asked === 'raft') focus(ridingNow ? (small() ? 'cabin' : 'all') : look());
       }
       view.render(dt, clockwork.time);
+      hum(dt);
     },
     resize(width, height) { size = { width, height }; frameFor(); },
     busy: () => clockwork.busy || folk.busy,
@@ -221,6 +228,7 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
     },
     dispose() {
       disposed = true;
+      hum(0);
       stop();
       canvas.removeEventListener('webglcontextlost', gone);
       clockwork.dispose();

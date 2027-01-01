@@ -8,7 +8,7 @@ import { feedback } from '../feedback';
 import { mapOf, type MapId } from '../maps';
 import type { LiftPiece } from '../maps/lift';
 import View2D from '../View2D';
-import type { Quality, SceneController, SceneFactory, Target, ViewProps } from '../view';
+import type { Quality, Ride, SceneController, SceneFactory, Target, ViewProps } from '../view';
 import { FORCE_GREY } from './flags';
 import Fps from './Fps';
 import { useSettings } from './settings';
@@ -56,6 +56,7 @@ interface Props extends ViewProps {
   celebrate: boolean;
   onCelebrated: () => void;
   onImpact: (hit: Impact) => void;
+  onRide?: Ride;
   onKind: (kind: SceneKind) => void;
   /** Which map is drawn. */
   map?: MapId;
@@ -137,7 +138,7 @@ export default function Stage(props: Props) {
     };
     const move = (e: PointerEvent) => { if (e.pointerType === 'mouse') pointed.current = { id: scene.current?.who?.(...at(e)) ?? null, until: Infinity }; };
     const stop = feedback.on((cue) => scene.current?.react(cue));
-    void load(kind, latest.current.map ?? 'river').then((make) => make(canvas, () => fail('the context was lost'), (hit) => latest.current.onImpact(hit))).then((c) => {
+    void load(kind, latest.current.map ?? 'river').then((make) => make(canvas, () => fail('the context was lost'), (hit) => latest.current.onImpact(hit), (speed, o) => latest.current.onRide?.(speed, o))).then((c) => {
       if (gone) return c.dispose();
       clearTimeout(late);
       scene.current = c;

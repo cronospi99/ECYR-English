@@ -1,6 +1,8 @@
 /* What just happened, read from two consecutive states of a play-through, as
    feedback events. Pure, so it can be tested without a browser. */
-import type { ActionCue, Cue, ScoreState } from '../feedback';
+import type { RiverState } from '../audio';
+import { balanceOf, type LiftSession } from '../maps/lift-console';
+import type { ActionCue, Cue } from '../feedback';
 import { KINDS, total, type Kind, type World } from '../rules';
 import * as S from '../session';
 
@@ -68,10 +70,13 @@ export function cuesFor<W extends World>(a: S.Session<W>, b: S.Session<W>): Cue[
   return out;
 }
 
-export function scoreState<W extends World>(s: S.Session<W>, sailing: Kind[] | null = null): ScoreState {
+export function scoreState<W extends World>(s: S.Session<W>, sailing: Kind[] | null = null): RiverState {
   const r = S.rules(s);
   const mood = S.packFor(s).mood(s.state);
+  // the music of the lift leans with the scale: weights only, never what the ride would do
+  const scales = s.mapId === 'lift' ? balanceOf(s as unknown as LiftSession) : null;
   return {
+    lift: scales ? { balance: (scales.cabin - scales.tank) / Math.max(scales.cabin, scales.tank, 1), floor: s.state.raftSide } : undefined,
     level: s.difficulty,
     phase: s.crossing || s.phase.k === 'end' ? 'cross' : 'prepare',
     actionsDone: s.history.length,
