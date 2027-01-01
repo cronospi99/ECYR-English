@@ -32,20 +32,31 @@ jobs:
   tests:
     if: contains(github.event.head_commit.message, '[pruebas]')
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        tree: [now, base]
+        test: [scene, vault, lift-scene]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npx tsc -b --noEmit
-        if: always()
-      - run: node scripts/test-conditionals-scene.mjs
-        if: always()
-      - run: node scripts/test-conditionals-vault.mjs
-        if: always()
-      - run: node scripts/test-conditionals-lift-scene.mjs
-        if: always()
+      - if: matrix.tree == 'base'
+        run: git fetch --depth 60 origin claude/trusting-hawking-w76maz && git worktree add ../base 10c95f9 && ln -s "$PWD/node_modules" ../base/node_modules
+      - run: |
+          cd ${{ matrix.tree == 'base' && '../base' || '.' }}
+          set +e; node scripts/test-conditionals-${{ matrix.test }}.mjs > /tmp/out.txt 2>&1; r=$?; cat /tmp/out.txt
+          echo "::notice title=${{ matrix.tree }} ${{ matrix.test }} exit $r::$(tail -n 40 /tmp/out.txt | cut -c1-700 | sed 's/%/%25/g' | awk '{printf "%s%%0A",$0}')"
+          exit $r
+  build:
+    if: contains(github.event.head_commit.message, '[pruebas]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
       - run: npm run build
-        if: always()

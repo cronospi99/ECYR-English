@@ -25,6 +25,8 @@ float h1(float n){ return fract(sin(n*127.1)*43758.5453); }
 float h2(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float turn(float n){ return fract(uTime*n/PERIOD); } // n whole turns per period
 float wave(float n, float at){ return sin(6.2831853*(turn(n)+at)); }
+// a small light r wide, always with a pixel of fall-off: hard little squares come out of the edge smoothing as crosses
+float soft(float d, float r, float px){ return smoothstep(r+px*.9,r-min(px*.9,r),d); }
 // a street of stepped towers with needles: returns how solid it is, how lit its windows are, and its moving lights
 vec3 city(vec2 p, float w, float seed, float tall, float px){
   float id=floor(p.x/w), a=h1(id+seed), b=h1(id*1.7+seed+9.), x=(fract(p.x/w)-.5-.12*(b-.5))*w, top=tall*(.42+.58*a*a), k=p.y/top;
@@ -38,11 +40,12 @@ vec3 city(vec2 p, float w, float seed, float tall, float px){
   // one window in three is somebody's: it goes on and off in its own time, with a soft fade
   float who=h2(c*1.3+id*5.+seed*3.), n=18.+floor(who*97.)*.5, n2=floor(n), at=turn(n2)*n2+who*61., e0=mod(floor(at),n2), e1=mod(e0+1.,n2), want=.60+.34*floorOn;
   float lit=step(want,r); lit=mix(lit,mix(step(.52,h2(c+e0*1.7+id)),step(.52,h2(c+e1*1.7+id)),smoothstep(.94,1.,fract(at))),step(.68,who)*step(.45,r));
-  float pane=smoothstep(.34,.18,f.x)*smoothstep(.36,.20,f.y)*step(abs(x),wide-.10)*step(k,q3+.06), on=lit*(.45+.9*h2(c*1.7+seed))*pane;
+  float kc=(c.y+.5)*.40/top, hc=.17/top; // only whole windows: none cut by a corner or a ledge
+  float pane=soft(f.x*.27,.081,px)*soft(f.y*.40,.122,px)*(1.-1.4*dot(f,f))*step(abs(c.x+.5)*.27+.12,w*(.25+.13*b)*(kc+hc<q1?1.:kc+hc<q2?.76:.52))*step(kc+hc,q3)*(1.-step(abs(kc-q1),hc)-step(abs(kc-q2),hc)), on=lit*(.45+.9*h2(c*1.7+seed))*pane;
   float ledge=(1.-smoothstep(0.,.05+px,min(abs(k-q1),min(abs(k-q2),abs(k-q3)))*top))*.22*step(.55,b); // lit cornices on some of them
   // a lift on the outside of some towers, and a slow beacon on the needles
   float s=min(.86*w*(.25+.13*b)*.52,.9)*(b>.5?1.:-1.), v=fract(turn(18.+floor(a*12.))+b), ride=mix(smoothstep(.04,.46,v)-smoothstep(.54,.96,v),.35,uCalm), rail=smoothstep(.05+px,.02,abs(x-s))*step(k,q3);
-  float cab=smoothstep(.10+px,.10-px,abs(x-s))*smoothstep(.17+px,.17-px,abs(p.y-top*(.10+(q3-.16)*ride)));
+  float cab=soft(abs(x-s),.10,px)*soft(abs(p.y-top*(.10+(q3-.16)*ride)),.15,px);
   float has=step(.30,fract(a*7.3)), lamp=exp(-dot(vec2(x,p.y-top*(1.16+.22*b)),vec2(x,p.y-top*(1.16+.22*b)))/(.018+px*px*2.))*step(.25,a)*(.35+.65*mix(pow(.5+.5*wave(100.+floor(b*40.),a),3.),.6,uCalm));
   return vec3(body,max(on,ledge)*solid*clamp(.13/px,.12,1.),(cab*1.15+rail*.10)*has*solid*clamp(.16/px,.15,1.)+lamp*1.5);
 }
@@ -54,9 +57,9 @@ void boat(inout vec3 c, vec2 p, float gap, float laps, float dir, float y, float
   float round=e.x>0.?e.x/.52:e.x/.62, hull=smoothstep(px,-px,abs(e.y)-.185*sqrt(max(0.,1.-round*round)))*step(abs(round),1.), dome=smoothstep(px,-px,length((e-vec2(.06,.17))*vec2(1.,1.25))-.12);
   float fin=smoothstep(px,-px,abs(e.y)-.20*smoothstep(-.34,-.62,e.x))*step(-.64,e.x)*step(e.x,-.34), body=max(hull,max(dome,fin));
   vec3 skin=dark+vec3(.10,.17,.15)*smoothstep(.0,.24,e.y)*shine+vec3(.13,.062,.022)*smoothstep(.10,-.16,e.y)*shine; c=mix(c,skin,body*.94);
-  vec2 w=vec2(mod(e.x+.27,.155)-.0775,e.y-.015); float port=smoothstep(.052+px,.03,length(w))*step(-.27,e.x)*step(e.x,.195), nose=exp(-dot(e-vec2(.50,-.01),e-vec2(.50,-.01))/(.004+px*px));
-  c+=vec3(1.35,.86,.32)*port*shine*clamp(.07/px,.3,1.)+vec3(1.10,1.10,.72)*nose*shine;
-  float wash=step(e.x,-.6)*exp(-pow(e.y/(.05-.07*(e.x+.6)),2.))*exp((e.x+.6)*1.7); c+=vec3(.10,.20,.18)*wash*shine*smoothstep(.35,.75,h2(floor(vec2(e.x*dir*9.+uTime*3.,e.y*16.))));
+  vec2 w=vec2(mod(e.x+.27,.21)-.105,e.y-.015); float port=exp(-dot(w,w)/(.0017+px*px*.35))*step(-.27,e.x)*step(e.x,.36), nose=exp(-dot(e-vec2(.50,-.01),e-vec2(.50,-.01))/(.004+px*px));
+  c+=vec3(1.35,.86,.32)*port*shine*clamp(.10/px,.3,1.)+vec3(1.10,1.10,.72)*nose*shine;
+  float wash=step(e.x,-.6)*exp(-pow(e.y/(.05-.07*(e.x+.6)),2.))*exp((e.x+.6)*1.7); c+=vec3(.10,.20,.18)*wash*shine*(.6+.4*sin(e.x*17.+e.y*31.+6.2831853*turn(420.)));
 }
 // bubbles that leave a vent and open out as they climb
 float vent(vec2 p, float foot, float px){
@@ -84,8 +87,8 @@ void main(){
   { // the tram: a glass tube on brackets and, inside, three lit carriages
     vec2 e=q+d*20.; float y=e.y-6.02+lift*1.9-.12*cos(e.x*.42), in1=smoothstep(px,-px,abs(y)-.17), wall=smoothstep(.030+px,.0,abs(abs(y)-.17)), rib=smoothstep(.05+px,.01,abs(fract(e.x/1.25)-.5)*1.25)*in1;
     c=mix(c,mist*.55+vec3(.010,.045,.040),in1*.62); c+=vec3(.10,.24,.20)*(wall*.75+rib*.35)*clamp(.05/px,.3,1.);
-    float s=e.x+shift-turn(1.)*20.*23., m=(fract(s/23.)-.5)*23., car=step(abs(m),1.35)*go, cut=smoothstep(.02,.06+px,abs(fract(m/.9)-.5)*.9), seat=smoothstep(.10,.16,abs(fract(m/.225)-.5)*.45);
-    c=mix(c,vec3(.050,.030,.014),car*cut*smoothstep(px,-px,abs(y)-.125)*.9); c+=vec3(1.25,.82,.32)*car*cut*mix(.55,seat,clamp(.05/px,0.,1.))*smoothstep(.075+px,.04,abs(y-.015))*.85;
+    float s=e.x+shift-turn(1.)*20.*23., m=(fract(s/23.)-.5)*23., car=step(abs(m),1.35)*go, cut=smoothstep(.02,.06+px,abs(fract(m/.9)-.5)*.9), seat=.62+.38*soft(abs(fract(m/.30)-.5)*.30,.090,px);
+    c=mix(c,vec3(.050,.030,.014),car*cut*smoothstep(px,-px,abs(y)-.125)*.9); c+=vec3(1.25,.82,.32)*car*soft(abs(fract(m/.9)-.5)*-.9+.45,.36,px)*seat*soft(abs(y-.015),.070,px)*.85;
     c+=vec3(.50,.30,.10)*go*exp(-pow(y/.34,2.))*exp(-pow(max(abs(m)-1.2,0.)/.7,2.))*.30; }
   boat(c,q+d*16.+vec2(shift,0.),25.,20.,1.,6.85-lift*2.1,1.25,mist*.24,go,px);
   #ifdef FINE
