@@ -137,7 +137,7 @@ export const SETS: Record<CaseId, CaseSet> = {
     phys: {}, crank: 'none', lit: true, darkGate: true, film: { kind: 'dust' },
     actors: [{ kind: 'Z', at: [-9.2, Q, 0.9, 0.35], both: true }],
     spots: {
-      'full-hands': { at: [-9.2, 2.3, 1.05], r: 0.95, pitch: 9, yaw: 8 },
+      'full-hands': { at: [-9.2, 2.28, 1.05], r: 1.1, pitch: 9, yaw: 8 },
       'dusty-bridge': { at: [-1.6, 0.75, -8], r: 2.1, pitch: 31, yaw: -14 },
       'dark-gate': { at: [-7.0, 3.3, -13.6], r: 3.2, pitch: 12, yaw: -6, dark: true },
       'empty-raft': { at: [-3.9, 0.35, 0], r: 1.9, pitch: 34, yaw: -12 },
