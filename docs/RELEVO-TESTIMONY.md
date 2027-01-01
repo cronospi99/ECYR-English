@@ -49,8 +49,17 @@ Quien dice la verdad siempre la dice; quien miente nunca dice nada cierto. Las g
 
 ## Pruebas
 - `npm run test:conditionals-testimony`: reglas, mínimos, 1.500 partidas al azar, todos los textos y la música.
-- `node scripts/test-conditionals-testimony-ui.mjs`: @@UI@@
-@@MED@@
+- `node scripts/test-conditionals-testimony-ui.mjs`: los 6 casos en 1366×768, 390×844 y 844×390 por la mejor ruta hasta 3
+  estrellas; tableta y teclado; todos los fallos a propósito (atasco, cordón suelto, protesta, sello sin prueba, sello a medio camino);
+  partidas sobre la sala 3D en computador y celular; pérdida de la tarjeta gráfica; entrada y salida desde el menú del juego. Mide botones
+  de 44 px, recortes y errores de consola. Necesita el Chromium de Playwright o `CHROME=<ruta>`. Conviene por partes: `desktop:bell,cake`.
+
+Medido en Chromium sin tarjeta gráfica:
+- `medium`: hasta 45 dibujos y 218 mil triángulos (límites 120 y 300 mil). `low`: hasta 40 y 79 mil (75 y 120 mil).
+- Brillo de la sala (p10/p50/p90/p99): 19 / 52 / 110 / 183. De cerca, con un testigo hablando, el p90 llega a 159 por los marcos de latón.
+
+También pasaron `build`, tipos, `test:conditionals-names`, la música de todos los mapas y la lógica de Sequence. La unión con
+`claude/trusting-hawking-w76maz` (`7794b98`) se probó y no da choques.
 
 **Sin comprobar:** celulares, tabletas y computadores reales; cuadros por segundo; Safari y Firefox; las voces con una sesión abierta (en las
 pruebas solo se vio el texto en pantalla); cómo suena la música, que se revisó por programa y nadie la ha oído; una clase real.
