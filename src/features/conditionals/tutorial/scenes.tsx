@@ -223,7 +223,7 @@ function Crew({ c, l }: { c: Clock; l: Lay }) {
   const inn = (i: number) => c.p('crew', 0.02 + i * 0.05, 0.14 + i * 0.05) * (1 - c.p('cross', 0, 0.05));
   const fire = c.b('crew', 1, -0.05, 0.12), over = c.b('crew', 2, -0.1, 0.08), away = fire * (1 - over);
   const row = l.kind === 'wide' ? { y: 690, h: 168, w: 440, g: 36 } : l.kind === 'short' ? { y: 636, h: 236, w: 496, g: 24 } : { y: 506, h: 330, w: 216, g: 14 };
-  const x0 = (l.W - row.w * 3 - row.g * 2) / 2, f = l.kind === 'wide' ? 36 : l.kind === 'short' ? 44 : 30;
+  const x0 = (l.W - row.w * 3 - row.g * 2) / 2, f = l.kind === 'wide' ? 36 : l.kind === 'short' ? 44 : 28;
   const place = (i: number): Box => ({ x: x0 + i * (row.w + row.g), y: row.y + away * (l.kind === 'tall' ? 520 : 420), w: row.w, h: row.h });
   const say = (k: Kind) => (k === 'X' ? bump(c.b('crew', 0, 0.05, 0.6)) : k === 'Z' ? bump(c.b('crew', 0, 0.5, 1.15)) : 0) + (k !== 'Z' ? c.b('crew', 2, 0.1, 0.4) * 0.8 : 0);
   const clash = c.b('crew', 1, 0.02, 0.3) * (1 - over), cy = l.kind === 'tall' ? 84 : l.kind === 'short' ? 250 : 236, s = l.kind === 'tall' ? 150 : l.kind === 'short' ? 210 : 180, hit = easeOut(c.b('crew', 1, 0.05, 0.35));
@@ -270,7 +270,7 @@ function Cross({ c, l }: { c: Clock; l: Lay }) {
           <div className="absolute inset-0" style={{ opacity: 1 - ask }}>
             <Heading l={l} y={headY} k={c.p('cross', 0.04, 0.12)}>{t('Who crosses?', '¿Quién cruza?')}</Heading>
             {[0, 1].map((i) => <div key={i} className="cet-seat" style={box(seat(i), { fontSize: ps * 0.5 })}>+</div>)}
-            {KINDS.map((k, i) => <CrewCard key={k} kind={k} r={token(i)} f={tall ? 24 : low ? 42 : 27} k={1} ring={riders.includes(k) ? bump(on[riders.indexOf(k)]!) : 0} />)}
+            {KINDS.map((k, i) => <CrewCard key={k} kind={k} r={token(i)} f={tall ? 21 : low ? 42 : 27} k={1} ring={riders.includes(k) ? bump(on[riders.indexOf(k)]!) : 0} />)}
             {riders.map((k, i) => { const r = between(token(KINDS.indexOf(k)), seat(i), easeInOut(on[i]!)); return on[i]! > 0 && <At key={k} x={middle(r).x - ps / 2} y={middle(r).y - ps / 2 - 40 * bump(on[i]!)} w={ps} h={ps} z={24}><Medallion kind={k} /></At>; })}
             <div className="cet-btn" style={box(button, { fontSize: l.f + 2, opacity: aboard ? 1 : 0.45, transform: `scale(${1 - 0.06 * bump(press)})`, filter: press > 0 ? 'drop-shadow(0 0 16px rgba(255, 213, 140, .9))' : undefined })}>{t('Cross', 'Cruzar')} ({aboard}/{riders.length})</div>
           </div>
