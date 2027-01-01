@@ -491,9 +491,10 @@ for (const fast of [false, true]) {
   for (const id of ['surge', 'strain', 'drop', 'vacuum', 'hose', 'overflow']) { const n = g.log.length; g.e.cue('conflict', { id }); if (g.log.length === n) check(false, `lock: the accident "${id}" is heard`); g.wait(1); }
   for (const id of ['bell', 'needle', 'light', 'tide', 'valve', 'home']) { const n = g.log.length; g.e.cue('arrive', { id }); if (g.log.length === n) check(false, `lock: the signal "${id}" is heard`); g.wait(1); }
   g.wait(6);
-  const ticks = g.log.filter((l) => l.kind === 'drum' && l.bus === 'music' && l.name === 'block').map((l) => l.t);
-  const last = ticks.slice(-8), gaps = last.slice(1).map((t, i) => t - last[i]);
-  if (ticks.length) check(gaps.every((x) => Math.abs(x - beat / 2) < 0.02), 'lock: after an accident the clock catches its tempo again', gaps.map((x) => x.toFixed(3)).join(' '));
+  const halves = (from) => { const t = g.log.slice(from).filter((l) => l.kind === 'note' && l.inst === 'upright' && l.bus === 'music').map((l) => l.t); return t.slice(3).map((v, i) => v - t[i]); };
+  const mark = g.log.length; g.e.cue('conflict', { id: 'surge' }); g.wait(14);
+  const gaps = halves(mark), last = gaps.slice(-6);
+  check(Math.max(...gaps) > beat * 1.08 && last.length === 6 && last.every((x) => Math.abs(x - beat) < 0.03), 'lock: an accident drags the clock and lets it go again', `longest half bar ${Math.max(...gaps).toFixed(2)} s, usual ${beat.toFixed(2)}`);
 
   g.e.state(st({ lines: 7, voices: order, running: [] }, { phase: 'cross', across: 3, total: 3 })); g.e.cue('win'); g.e.scene('victory'); g.wait(12);
   const notes = [...g.log, ...good.log].filter((x) => x.kind === 'note' && !x.off && x.name !== 'approach');
