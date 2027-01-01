@@ -3,9 +3,11 @@
 import * as THREE from 'three';
 import { shapeOf, type Frame } from '../scene/camera';
 import { CABIN, FLOOR, PEOPLE } from '../physics/lift/layout';
-import { CEILING } from './layout';
+import { CEILING, WALL } from './layout';
 
 type V = readonly [number, number, number];
+/** The back wall from end to end: beyond it there is no hotel, and the player's view stops there. */
+export const HOUSE: V[] = [[-15.4, -4, WALL], [-15.4, CEILING, WALL], [17.2, -4, WALL], [17.2, CEILING, WALL]];
 export interface Look { points: V[]; pitch: number; yaw: number; fov: number }
 const people = (floor: 'lobby' | 'deck'): V[] => Object.values(PEOPLE[floor]).flat().flatMap(([x, y, z]) => [[x - 0.45, y - 0.1, z], [x + 0.45, y + 1.95, z]] as V[]);
 /** Pixels kept free beside the outermost person on a phone. */

@@ -14,7 +14,7 @@ import { WAVE_PERIOD } from '../scene/waves';
 import { BODIES, BODY, BRAKE, DECK_THICKNESS, DOOR, FLOOR, LEVEL, LEVELS, PLANT, SHAFT, STRIDE, TANK, WHEEL, canonicalPose, type Shown } from '../physics/lift/layout';
 import type { LiftVars } from '../maps/lift';
 import { buildHotel } from './building';
-import { ALIAS, freeArea, look } from './camera';
+import { ALIAS, freeArea, HOUSE, look } from './camera';
 import { createLiftFx, type LiftFx } from './fx';
 import { CABIN_LAMP, DRAIN, EXIT, INLET, LAMPS, LIT, SLAB, WALL } from './layout';
 import { beamMaterial, beams, createLiftMats, createLiftUniforms, outsideMaterial } from './materials';
@@ -183,7 +183,7 @@ export function createLiftScene(canvas: HTMLCanvasElement, { quality = 'auto', r
     const old = frame, soft = !!f.ease && ready && !calm && f.width === old.width;
     frame = f;
     const bare = { width: f.width, height: f.height };
-    hands.wide(f, solveShot({ ...bare, safe: freeArea(bare) }, look('all', bare, () => null), widest));
+    hands.wide(f, solveShot({ ...bare, safe: freeArea(bare) }, look('all', bare, () => null), widest), HOUSE);
     const area = f.width * f.height, dpr = Math.min(window.devicePixelRatio || 1, T.dpr, Math.sqrt(T.pixels / area)) * (auto ? governor.scale : 1);
     renderer.setPixelRatio(1);
     renderer.setSize(Math.max(2, Math.round(f.width * dpr)), Math.max(2, Math.round(f.height * dpr)), false);
