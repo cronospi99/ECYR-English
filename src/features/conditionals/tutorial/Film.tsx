@@ -44,7 +44,7 @@ export default function Film({ name, at, o = 1, style }: { name: ClipName; at: n
 
   const webm = clipUrl(name, 'webm'), mp4 = clipUrl(name, 'mp4'), first = clipUrl(name, 'webp');
   return (
-    <div className="cet-film" data-clip={name} style={{ ...style, opacity: o, visibility: o > 0 ? undefined : 'hidden' }}>
+    <div className="cet-film" data-clip={name} data-at={at.toFixed(2)} style={{ ...style, opacity: o, visibility: o > 0 ? undefined : 'hidden' }}>
       {first && <img src={first} alt="" draggable={false} />}
       {(webm || mp4) && (
         <video ref={video} muted playsInline preload="auto" loop={loop} disablePictureInPicture tabIndex={-1}

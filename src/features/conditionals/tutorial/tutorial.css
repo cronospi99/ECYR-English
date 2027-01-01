@@ -20,6 +20,8 @@
 .cet-film img, .cet-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cet-shade { position: absolute; inset: 0; pointer-events: none; }
 .cet-edge { position: absolute; inset: 0; pointer-events: none; z-index: 60; border: 20px solid transparent; border-image: url(../ui/art/copper-frame.webp) 64 / 20px round; box-shadow: inset 0 0 0 3px #160f08; }
+/* upright: a bar of copper above and below the film */
+.cet-rim { position: absolute; pointer-events: none; border: 14px solid transparent; border-width: 14px 0; border-image: url(../ui/art/copper-frame.webp) 64 0 / 14px 0 round; box-shadow: 0 0 0 3px #160f08, 0 16px 40px rgba(0, 0, 0, .5); }
 
 /* ---------- plates ---------- */
 .cet-plate { position: absolute; display: flex; align-items: center; gap: 14px; border: 15px solid transparent; border-image: url(../ui/art/frame.svg) 32 fill / 15px stretch; font-weight: 700; line-height: 1.14; text-align: left; padding: 0 6px; }
@@ -71,6 +73,7 @@
 .cet-gauge > svg { flex: none; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .6)); }
 .cet-gauge p { display: flex; align-items: center; gap: 10px; margin-left: -18px !important; padding: 4px 22px 4px 26px !important; border: 3px solid var(--brass-hi); border-left: 0; border-radius: 0 40px 40px 0; background: var(--steel-1); box-shadow: 0 0 0 3px var(--shadow-2); font-family: var(--f-label); letter-spacing: .12em; text-transform: uppercase; color: var(--label); white-space: nowrap; }
 .cet-gauge strong { font: 700 1.25em/1 var(--f-text); color: #ffd58c; letter-spacing: 0; }
+.cet .cnd-liquid.empty { opacity: 0; }
 .cet .cnd-needle { transform-origin: 70px 70px; transition: none; }
 .cet .cnd-tidebar { display: inline-flex; gap: 4px; padding: 7px 14px; border-radius: 20px; border: 3px solid var(--brass-hi); background: var(--shadow-1); box-shadow: 0 0 0 3px var(--shadow-2), inset 0 2px 5px #000; }
 .cet .cnd-tidebar i { width: 14px; height: 26px; border-radius: 2px; background: #223431; }

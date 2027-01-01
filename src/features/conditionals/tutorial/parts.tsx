@@ -126,7 +126,7 @@ export function Heading({ l, children, k = 1, y }: { l: Lay; children: ReactNode
 }
 
 /** A sentence over the film, on its own brass plate. */
-export function Ribbon({ l, k, children, tone, r = l.ribbon, f = l.f + 4 }: { l: Lay; k: number; children: ReactNode; tone?: 'lit' | 'red'; r?: Box; f?: number }) {
+export function Ribbon({ l, k, children, tone, r = l.ribbon, f = l.f + (l.kind === 'short' ? 12 : l.kind === 'wide' ? 6 : 5) }: { l: Lay; k: number; children: ReactNode; tone?: 'lit' | 'red'; r?: Box; f?: number }) {
   if (k <= 0.004) return null;
   return <div className={`cet-ribbon${tone ? ` ${tone}` : ''}`} lang="en" style={box(r, { fontSize: f, opacity: clamp01(k * 1.8), transform: `translateY(${(1 - easeOut(k)) * 70}px)`, zIndex: 24 })}><span>{children}</span></div>;
 }

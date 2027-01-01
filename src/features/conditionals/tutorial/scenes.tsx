@@ -113,7 +113,7 @@ function TheMachine({ c, l }: { c: Clock; l: Lay }) {
             <Slotted from={l.cond} to={l.cond} k={1} f={line}>{told.sentence!.en.split(', ')[0]},</Slotted>
             <Slotted from={l.result} to={l.result} k={1} f={line}>{told.sentence!.en.split(', ').slice(1).join(', ')}</Slotted>
             <Heading l={l} k={c.b('works', 1, 0, 0.2)}>{t('That’s not what happened', 'Eso no fue lo que pasó')}</Heading>
-            <div className="cet-why" style={box(both, { fontSize: l.f + 2, alignItems: 'center', textAlign: 'center', ...appear(c.b('works', 1, 0.08, 0.3), { y: 30 }) })} lang="en">
+            <div className="cet-why" style={box(both, { fontSize: l.f + (l.kind === 'tall' ? 5 : 11), alignItems: 'center', textAlign: 'center', ...appear(c.b('works', 1, 0.08, 0.3), { y: 30 }) })} lang="en">
               <span><span className="cet-strike" style={{ backgroundSize: `${100 * easeInOut(c.b('works', 1, 0.2, 0.5))}% .13em` }}>{told.crossed}</span></span>
             </div>
           </>
@@ -153,7 +153,7 @@ function TheMachine({ c, l }: { c: Clock; l: Lay }) {
 
 /* ------------------------------------------------------------------ goal: what there is in the river */
 /** Places of the film (1280×720) where the labels hang. */
-const SPOTS = { bridge: [0.5, 0.32], river: [0.47, 0.6], people: [0.18, 0.36], door: [0.845, 0.25] } as const;
+const SPOTS = { bridge: [0.5, 0.3], river: [0.47, 0.6], people: [0.18, 0.36], door: [0.845, 0.25] } as const;
 function Goal({ c, l }: { c: Clock; l: Lay }) {
   const out = c.b('goal', 2, 0, 0.25);
   if (out >= 1 || !c.on('goal') || c.on('move')) return null;
@@ -191,12 +191,12 @@ function Cost({ c, l }: { c: Clock; l: Lay }) {
   const count = c.b('tides', 2, 0, 0.85), few = Math.round(lerp(POOR, WON.best, easeInOut(count))), stars = WON.starsFor(few), panel = c.b('tides', 2, -0.12, 0.1);
   const size = l.kind === 'tall' ? 112 : l.kind === 'short' ? 190 : 168, f = l.kind === 'tall' ? 30 : l.kind === 'short' ? 46 : 36, big = c.b('tides', 0, 0, 0.35) * (1 - c.b('tides', 1, -0.05, 0.2));
   const gx = l.kind === 'tall' ? 20 : 44, gy = l.kind === 'tall' ? 18 : 40;
-  const extra = l.kind === 'tall' ? { x: gx + 62, y: gy + size + 34 } : { x: gx + size + f * 5.2, y: gy + size / 2 };
-  const card: Box = l.kind === 'tall' ? { x: 24, y: 480, w: 672, h: 470 } : l.kind === 'short' ? { x: 500, y: 140, w: 960, h: 640 } : { x: 430, y: 190, w: 800, h: 520 };
-  const s = l.kind === 'tall' ? 148 : l.kind === 'short' ? 200 : 176;
+  const extra = l.kind === 'tall' ? { x: gx + 62, y: gy + size + 34 } : l.kind === 'wide' ? { x: gx + 62, y: gy + size + 44 } : { x: gx + size + f * 6.4, y: gy + size / 2 };
+  const card: Box = l.kind === 'tall' ? { x: 24, y: 480, w: 672, h: 470 } : l.kind === 'short' ? { x: 320, y: 130, w: 960, h: 640 } : { x: 400, y: 180, w: 800, h: 520 };
+  const s = l.kind === 'tall' ? 170 : l.kind === 'short' ? 244 : 204;
   return (
     <div className="absolute inset-0" style={{ opacity: 1 - out }}>
-      <Tides value={swept} best={WON.best} x={gx} y={gy} size={size * (1 + 0.45 * easeInOut(big))} f={f * (1 + 0.3 * big)} k={inn} beat={c.on('tides') ? c.b('tides', 0, 0.35, 0.6) : c.b('works', 0, 0.6, 1)} />
+      <Tides value={swept} best={WON.best} x={gx} y={gy} size={size * (1 + 0.45 * easeInOut(big))} f={f * (1 + 0.3 * big)} k={inn * (1 - panel)} beat={c.on('tides') ? c.b('tides', 0, 0.35, 0.6) : c.b('works', 0, 0.6, 1)} />
       <Chip x={extra.x + 60} y={extra.y} f={f} k={c.b('jam', 1, 0.5, 0.75) * (1 - c.p('works', 0, 0.05))} colour="#9ae5cd" border="#62cfbb">{t('0 tides', '0 mareas')}</Chip>
       <Chip x={extra.x + 60} y={extra.y} f={f} k={Math.max(c.b('works', 0, 0.6, 0.8) * (1 - c.b('works', 1, -0.1, 0)), c.b('works', 1, 0.55, 0.75) * (1 - c.p('works', 0.95, 1)))} colour="#ffd58c">{t('+1 tide', '+1 marea')}</Chip>
       <Chip x={extra.x + 90} y={extra.y} f={f} k={c.b('tides', 1, 0.5, 0.75) * (1 - panel)} colour="#ffa394" border="#ff7562">{t(`${SWEPT.extra} extra tides`, `${SWEPT.extra} mareas más`)}</Chip>
@@ -227,7 +227,7 @@ function Crew({ c, l }: { c: Clock; l: Lay }) {
   const place = (i: number): Box => ({ x: x0 + i * (row.w + row.g), y: row.y + away * (l.kind === 'tall' ? 520 : 420), w: row.w, h: row.h });
   const say = (k: Kind) => (k === 'X' ? bump(c.b('crew', 0, 0.05, 0.6)) : k === 'Z' ? bump(c.b('crew', 0, 0.5, 1.15)) : 0) + (k !== 'Z' ? c.b('crew', 2, 0.1, 0.4) * 0.8 : 0);
   const clash = c.b('crew', 1, 0.02, 0.3) * (1 - over), cy = l.kind === 'tall' ? 84 : l.kind === 'short' ? 250 : 236, s = l.kind === 'tall' ? 150 : l.kind === 'short' ? 210 : 180, hit = easeOut(c.b('crew', 1, 0.05, 0.35));
-  const cx = l.kind === 'tall' ? l.W / 2 : l.W * 0.78;
+  const cx = l.kind === 'tall' ? 196 : l.W * 0.78;
   return (
     <div className="absolute inset-0">
       {KINDS.map((k, i) => <CrewCard key={k} kind={k} r={place(i)} f={f} k={inn(i)} ring={say(k)} dim={k === 'Z' ? c.b('crew', 2, 0.3, 0.6) : 0} mark={{ ok: k !== 'Z', k: c.b('crew', 2, (k === 'Z' ? 0.5 : i * 0.14) + 0.1, (k === 'Z' ? 0.5 : i * 0.14) + 0.35) }} />)}
@@ -279,7 +279,7 @@ function Cross({ c, l }: { c: Clock; l: Lay }) {
           <div className="absolute inset-0" style={{ opacity: ask }}>
             <Heading l={l} y={headY} k={1}>{t('New situation: complete the sentence', 'Situación nueva: completa la oración')}</Heading>
             <div lang="en" style={{ position: 'absolute', left: inner.x, top: rowY, width: inner.w, padding: '8px 18px', borderLeft: '7px solid #d2a971', background: '#0f130e', fontSize: l.f + (tall ? 1 : 3), fontWeight: 700, lineHeight: 1.2 }}>
-              {a}<span style={{ color: filled ? '#ffd58c' : '#f4eedb', borderBottom: filled ? 'none' : '4px solid #d2a971', padding: '0 .2em' }}>{filled ? verbs[verb]!.line.en : '        '}</span>{b}
+              {a}<span style={{ color: filled ? '#ffd58c' : '#f4eedb', borderBottom: filled ? 'none' : '4px solid #d2a971', padding: '0 .2em' }}>{filled ? verbs[verb]!.line.en : '\u00a0'.repeat(9)}</span>{b}
             </div>
             {verbs.map((v, i) => <Plate key={v.line.en} r={three[i]!} n={i + 1} f={l.f + 2} k={c.b('cross', 1, 0.02 + i * 0.07, 0.2 + i * 0.07)} glow={i === verb ? c.b('cross', 1, 0.5, 0.7) : 0} press={i === verb ? answer : 0} tone={i === verb && answer > 0 ? 'lit' : undefined} dim={filled && i !== verb ? 0.7 : 0}>{v.line.en}</Plate>)}
           </div>
@@ -299,8 +299,8 @@ const cause = plates(HARD.cause).find((x) => x.kind === 'yes')!;
 function Powers({ c, l }: { c: Clock; l: Lay }) {
   if (!c.on('powers') || c.p('win', 0, 0.05) >= 1) return null;
   const book = c.p('powers', 0, 0.09) * (1 - c.b('powers', 1, -0.1, 0.04)), what = c.b('powers', 1, 0.02, 0.2) * (1 - c.b('powers', 2, -0.08, 0.02)), back = c.b('powers', 2, 0, 0.14) * (1 - c.p('win', 0, 0.05));
-  const tall = l.kind === 'tall', f = l.kind === 'wide' ? 38 : l.kind === 'short' ? 44 : 30;
-  const pages: Box[] = tall ? [{ x: 34, y: 90, w: 652, h: 400 }, { x: 34, y: 512, w: 652, h: 420 }] : l.kind === 'short' ? [{ x: 90, y: 110, w: 700, h: 700 }, { x: 810, y: 110, w: 700, h: 700 }] : [{ x: 190, y: 150, w: 600, h: 600 }, { x: 810, y: 150, w: 600, h: 600 }];
+  const tall = l.kind === 'tall', f = l.kind === 'wide' ? 42 : l.kind === 'short' ? 52 : 33;
+  const pages: Box[] = tall ? [{ x: 34, y: 90, w: 652, h: 400 }, { x: 34, y: 512, w: 652, h: 420 }] : l.kind === 'short' ? [{ x: 90, y: 110, w: 700, h: 700 }, { x: 810, y: 110, w: 700, h: 700 }] : [{ x: 180, y: 170, w: 610, h: 560 }, { x: 810, y: 170, w: 610, h: 560 }];
   const item = STORY.jam.review[0]!, laws = [lawLine('fire', 'easy'), lawLine('rower', 'easy')];
   const used = c.b('powers', 1, 0.5, 0.75), tubes = Array.from({ length: IMAGINED.asked.whatIfs }), tw = tall ? 74 : l.kind === 'short' ? 120 : 100, tx0 = tall ? l.W - 3 * (tw + 10) - 20 : l.W - 3 * (tw + 16) - 60;
   const level = (text: string, k: number) => <Chip x={tall ? 150 : 230} y={tall ? 74 : l.kind === 'short' ? 135 : 124} f={tall ? 32 : l.kind === 'short' ? 46 : 38} k={k} colour="#f4e5b9">{text}</Chip>;
@@ -345,7 +345,7 @@ function Powers({ c, l }: { c: Clock; l: Lay }) {
         <>
           {level(t('Hard', 'Difícil'), back)}
           <Tides value={lerp(fell, HARD.undone.state.tides, easeInOut(c.b('powers', 2, 0.5, 0.8)))} best={13} x={tall ? l.W - 330 : l.W - size - gf * 6.4} y={tall ? 18 : 40} size={size} f={gf} k={back} beat={c.b('powers', 2, 0.5, 0.9)} />
-          <Ribbon l={l} k={c.b('powers', 2, 0.08, 0.26) * (1 - c.p('win', 0, 0.05))} tone="lit" r={tall ? { ...l.ribbon, h: 190 } : undefined} f={tall ? l.f + 2 : l.f + 2}>{cause.line.en}</Ribbon>
+          <Ribbon l={l} k={c.b('powers', 2, 0.08, 0.26) * (1 - c.p('win', 0, 0.05))} tone="lit" r={tall ? { ...l.ribbon, h: 190 } : undefined}{...(l.kind === 'wide' ? { f: l.f + 4 } : undefined)}>{cause.line.en}</Ribbon>
         </>
       )}
     </div>
@@ -355,15 +355,15 @@ function Powers({ c, l }: { c: Clock; l: Lay }) {
 /* ------------------------------------------------------------------ win */
 function Win({ c, l }: { c: Clock; l: Lay }) {
   if (!c.on('win')) return null;
-  const tall = l.kind === 'tall', score = c.b('win', 0, 0.45, 0.8) * (1 - c.b('win', 2, -0.05, 0.2)), name = c.b('win', 2, 0.02, 0.4);
-  const s = tall ? 150 : l.kind === 'short' ? 200 : 168, ways = c.b('win', 1, 0.15, 0.5), card: Box = tall ? { x: 24, y: 486, w: 672, h: 470 } : l.kind === 'short' ? { x: 750, y: 60, w: 800, h: 780 } : { x: 860, y: 110, w: 660, h: 640 };
+  const tall = l.kind === 'tall', score = c.b('win', 0, 0.22, 0.5) * (1 - c.b('win', 2, -0.05, 0.2)), name = c.b('win', 2, 0.02, 0.4);
+  const s = tall ? 160 : l.kind === 'short' ? 214 : 176, ways = c.b('win', 1, 0.15, 0.5), card: Box = tall ? { x: 24, y: 486, w: 672, h: 470 } : l.kind === 'short' ? { x: 750, y: 60, w: 800, h: 780 } : { x: 860, y: 110, w: 660, h: 640 };
   const f = tall ? 31 : l.kind === 'short' ? 46 : 36, big = l.kind === 'tall' ? 84 : 150;
   return (
     <div className="absolute inset-0">
       {score > 0 && (
         <div className="cet-panel" style={box(card, { zIndex: 24, opacity: clamp01(score * 1.6), transform: `translateX(${tall ? 0 : (1 - easeOut(score)) * 120}px) translateY(${tall ? (1 - easeOut(score)) * 120 : 0}px)` })}>
           <div className="flex h-full flex-col items-center justify-evenly text-center">
-            <div className="flex" style={{ gap: 14 }}>{[1, 2, 3].map((n) => <span key={n} style={{ width: s, height: s, ...pop(n <= WON.stars ? c.b('win', 0, 0.55 + n * 0.14, 0.75 + n * 0.14) : 1, 2.2) }}><Star on={n <= WON.stars} /></span>)}</div>
+            <div className="flex" style={{ gap: 14 }}>{[1, 2, 3].map((n) => <span key={n} style={{ width: s, height: s, ...pop(n <= WON.stars ? c.b('win', 0, 0.3 + n * 0.14, 0.48 + n * 0.14) : 1, 2.2) }}><Star on={n <= WON.stars} /></span>)}</div>
             <div style={{ fontSize: f * 1.3, fontWeight: 700, lineHeight: 1.1 }}><span style={{ color: '#ffd58c' }}>{WON.state.tides}</span> {t('tides', 'mareas')} · {t('best', 'mejor')} <span style={{ color: '#ffd58c' }}>{WON.best}</span></div>
             <div style={{ fontSize: f, lineHeight: 1.3, opacity: ways }}>
               <div style={{ fontFamily: 'var(--f-label)', letterSpacing: '.09em', textTransform: 'uppercase', color: '#cac8a2', fontSize: '1.05em' }}>{t('Ways to win', 'Formas de ganar')} (1/{WON.ways.length})</div>
@@ -400,6 +400,7 @@ export function makeScene(titles: Readonly<Record<string, readonly [string, stri
       <div className="cet absolute inset-0 overflow-hidden" data-layout={l.kind}>
         <Defs />
         <Background c={c} l={l} />
+        {l.kind === 'tall' && <div className="cet-rim" style={box(l.film)} />}
         <Goal c={c} l={l} />
         <Crew c={c} l={l} />
         <Cost c={c} l={l} />
