@@ -3,6 +3,7 @@
    (scripts/film-conditionals-tutorial.mjs). Nothing here is written by hand that
    the game could contradict: scripts/test-conditionals-tutorial.mjs checks the rest. */
 import { KINDS, total, zero, type Counts, type Kind, type State } from '../rules';
+import { whatIf } from '../sentences';
 import * as S from '../session';
 import { toScene, type SceneState } from '../view';
 
@@ -49,7 +50,9 @@ export const board = (s: S.Session, load: Counts = zero(), state: State = s.stat
 /** Starting the boat in a fast river: what it breaks and what it costs in all. */
 export const SWEPT = (() => {
   const r = S.rules(STORY.start), from = STORY.start.state, to = r.apply(from, 'launch').state;
-  return { state: to, extra: to.tides + r.togo(to) - (from.tides + r.togo(from)) };
+  const asked = S.chooseCondition(STORY.start, 'launch', deal), told = S.predict(asked, plates(asked).findIndex((c) => c.kind === 'yes')).phase;
+  const sentence = told.k === 'feedback' ? told.sentence!.en : '';
+  return { state: to, sentence, extra: to.tides + r.togo(to) - (from.tides + r.togo(from)) };
 })();
 /** Everybody across, with the tides of the best finish of this play. */
 export const WON = (() => {
@@ -65,7 +68,7 @@ export const IMAGINED = (() => {
   let s = S.pickWhatIf(S.openWhatIf(MEDIUM), 'stronger', deal);
   const asked = s;
   s = S.answerWhatIf(s, s.phase.k === 'whatif' ? s.phase.cards!.findIndex((c) => c.kind === 'yes') : -1);
-  return { asked, shown: s };
+  return { asked, shown: s, cond: whatIf('stronger', MEDIUM.state.vars.current === 'slow').cond.en };
 })();
 export const HARD = (() => {
   const s = S.newSession('hard', deal), bad = S.chooseCondition(s, 'launch', deal);
@@ -79,7 +82,7 @@ export const ridersOf = (c: Counts): Kind[] => KINDS.flatMap((k) => Array<Kind>(
 export const count = total;
 
 /** The plates on the table in a question, and the sentence they complete. */
-export const plates = (s: S.Session): readonly S.Card[] => {
+export function plates(s: S.Session): readonly S.Card[] {
   const p = s.phase;
   return p.k === 'predict' || p.k === 'cause' || p.k === 'experiment' ? p.cards : p.k === 'whatif' ? p.cards ?? [] : p.k === 'cross' ? p.prompt?.cards ?? [] : [];
-};
+}

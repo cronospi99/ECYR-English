@@ -46,9 +46,12 @@ function Background({ c, l }: { c: Clock; l: Lay }) {
   for (const clip of [next, on === 'fire' ? 'crew' as const : undefined, on === 'cross' ? 'river' as const : undefined]) if (clip && !list.some((s) => s.clip === clip)) list.push({ clip, at: 0, o: 0 });
   const dark = Math.max(c.p('powers', 0, 0.06) * (1 - c.b('powers', 1, -0.08, 0.05)), c.b('win', 2, -0.05, 0.35) * 0.8);
   const near = on === 'river' && !c.on('powers') ? 1.03 + 0.03 * Math.sin(c.t / 5) : 1;
+  // the machine hides the lower half: the raft that fills up is brought above it
+  const lift = on === 'board' && l.kind !== 'tall' ? easeInOut(clamp01(crossUp(c))) : 0, zoom = l.kind === 'short' ? 0.35 : 0.2;
+  const move = lift > 0 ? `translateY(${-lift * (l.kind === 'short' ? 314 : 180)}px) scale(${1 + zoom * lift})` : near === 1 ? undefined : `scale(${near})`;
   return (
     <div className="absolute overflow-hidden" style={box(l.film)}>
-      <div className="absolute inset-0" style={{ transform: near === 1 ? undefined : `scale(${near})`, filter: dark > 0.02 ? `blur(${7 * dark}px) brightness(${1 - 0.5 * dark})` : undefined }}>
+      <div className="absolute inset-0" style={{ transformOrigin: lift > 0 ? '50% 0' : undefined, transform: move, filter: dark > 0.02 ? `blur(${7 * dark}px) brightness(${1 - 0.5 * dark})` : undefined }}>
         {/* one element per clip, always in the same order: none is made again while it is on screen */}
         {CLIPS.map((clip) => { const s = list.findLast((x) => x.clip === clip); return s && <Film key={clip} name={clip} at={s.at} o={s.o} style={{ zIndex: s === now[1] ? 2 : 1 }} />; })}
       </div>
@@ -74,10 +77,22 @@ const cards = plates(STORY.ask), bad = cards.findIndex((x) => x.kind === 'bad'),
 const told = STORY.told.phase.k === 'feedback' ? STORY.told.phase : null;
 const done = STORY.done.phase.k === 'feedback' ? STORY.done.phase : null;
 
+/** How much of the machine is on the table. The second time it is for a false prediction. */
+const again = (c: Clock) => c.on('works') && c.b('works', 1, -0.08, 0) > 0;
+const machineUp = (c: Clock) => (c.p('works') >= 1 ? 0 : again(c) ? c.b('works', 1, -0.08, 0.12) * (1 - c.p('works', 0.95, 1)) : c.b('goal', 2, 0.02, 0.5) * (1 - easeInOut(c.b('works', 0, 0.3, 0.52))));
+const crossUp = (c: Clock) => (c.on('cross') ? c.p('cross', 0, 0.09) * (1 - easeInOut(c.b('cross', 2, -0.14, 0.02))) : 0);
+const crewUp = (c: Clock) => (c.on('crew') ? c.p('crew', 0.02, 0.14) * (1 - c.p('cross', 0, 0.05)) * (1 - c.b('crew', 1, -0.05, 0.12) * (1 - c.b('crew', 2, -0.1, 0.08))) : 0);
+/** Upright, the film goes down to the middle when nothing else is on the table. */
+const LOWER = 168;
+function settle(c: Clock, l: Lay): Lay {
+  if (l.kind !== 'tall') return l;
+  const y = LOWER * (1 - easeInOut(clamp01(Math.max(machineUp(c), crossUp(c), crewUp(c)))));
+  return { ...l, film: { ...l.film, y: l.film.y + y }, ribbon: { ...l.ribbon, y: l.ribbon.y + y } };
+}
+
 function TheMachine({ c, l }: { c: Clock; l: Lay }) {
   if (c.p('works') >= 1) return null;
-  const why = c.on('works') && c.b('works', 1, -0.08, 0) > 0; // the second time it comes up: a false prediction
-  const up = why ? c.b('works', 1, -0.08, 0.12) * (1 - c.p('works', 0.95, 1)) : c.b('goal', 2, 0.02, 0.5) * (1 - c.b('works', 0, 0.16, 0.42));
+  const why = again(c), up = machineUp(c);
   const four = l.rack(offered.length), three = l.rack(cards.length);
 
   const pickGo = c.b('move', 0, 0.45, 1), pick = c.b('move', 1, 0.05, 0.55), fly = c.b('move', 1, 0.5, 1.05);
@@ -99,10 +114,7 @@ function TheMachine({ c, l }: { c: Clock; l: Lay }) {
             <Slotted from={l.result} to={l.result} k={1} f={line}>{told.sentence!.en.split(', ').slice(1).join(', ')}</Slotted>
             <Heading l={l} k={c.b('works', 1, 0, 0.2)}>{t('That’s not what happened', 'Eso no fue lo que pasó')}</Heading>
             <div className="cet-why" style={box(both, { fontSize: l.f + 2, alignItems: 'center', textAlign: 'center', ...appear(c.b('works', 1, 0.08, 0.3), { y: 30 }) })} lang="en">
-              <span style={{ position: 'relative' }}>
-                {told.crossed}
-                <i style={{ position: 'absolute', left: 0, top: '52%', height: 5, borderRadius: 3, width: `${100 * easeInOut(c.b('works', 1, 0.2, 0.5))}%`, background: '#ff7562' }} />
-              </span>
+              <span><span className="cet-strike" style={{ backgroundSize: `${100 * easeInOut(c.b('works', 1, 0.2, 0.5))}% .13em` }}>{told.crossed}</span></span>
             </div>
           </>
         ) : (
@@ -141,11 +153,12 @@ function TheMachine({ c, l }: { c: Clock; l: Lay }) {
 
 /* ------------------------------------------------------------------ goal: what there is in the river */
 /** Places of the film (1280×720) where the labels hang. */
-const SPOTS = { bridge: [0.497, 0.36], river: [0.5, 0.55], people: [0.2, 0.42], door: [0.86, 0.36] } as const;
+const SPOTS = { bridge: [0.5, 0.32], river: [0.47, 0.6], people: [0.18, 0.36], door: [0.845, 0.25] } as const;
 function Goal({ c, l }: { c: Clock; l: Lay }) {
   const out = c.b('goal', 2, 0, 0.25);
   if (out >= 1 || !c.on('goal') || c.on('move')) return null;
-  const at = ([x, y]: readonly [number, number]) => ({ x: l.film.x + x * l.film.w, y: l.film.y + y * l.film.h });
+  const z = Math.max(l.film.w / 1280, l.film.h / 720); // the film fills its place, and what is left over is cut
+  const at = ([x, y]: readonly [number, number]) => ({ x: l.film.x + l.film.w / 2 + (x - 0.5) * 1280 * z, y: l.film.y + l.film.h / 2 + (y - 0.5) * 720 * z });
   const big = l.kind === 'short' ? 46 : l.kind === 'wide' ? 36 : 29, a = at(SPOTS.bridge), b = at(SPOTS.river), from = at(SPOTS.people), to = at(SPOTS.door);
   const go = easeInOut(c.b('goal', 1, 0.1, 1));
   return (
@@ -168,7 +181,6 @@ function Goal({ c, l }: { c: Clock; l: Lay }) {
 }
 
 /* ------------------------------------------------------------------ works and tides: what it costs */
-const launched = { en: `${condOf('easy', 'launch').en}, the current will carry it down to the net.` };
 /** From a poor finish to the best one, in tides. */
 const POOR = WON.best + 8;
 function Cost({ c, l }: { c: Clock; l: Lay }) {
@@ -179,8 +191,8 @@ function Cost({ c, l }: { c: Clock; l: Lay }) {
   const count = c.b('tides', 2, 0, 0.85), few = Math.round(lerp(POOR, WON.best, easeInOut(count))), stars = WON.starsFor(few), panel = c.b('tides', 2, -0.12, 0.1);
   const size = l.kind === 'tall' ? 112 : l.kind === 'short' ? 190 : 168, f = l.kind === 'tall' ? 30 : l.kind === 'short' ? 46 : 36, big = c.b('tides', 0, 0, 0.35) * (1 - c.b('tides', 1, -0.05, 0.2));
   const gx = l.kind === 'tall' ? 20 : 44, gy = l.kind === 'tall' ? 18 : 40;
-  const extra = { x: gx + size + f * 5.2, y: gy + size / 2 };
-  const card: Box = l.kind === 'tall' ? { x: 24, y: 480, w: 672, h: 470 } : l.kind === 'short' ? { x: 300, y: 150, w: 1000, h: 640 } : { x: 400, y: 190, w: 800, h: 520 };
+  const extra = l.kind === 'tall' ? { x: gx + 62, y: gy + size + 34 } : { x: gx + size + f * 5.2, y: gy + size / 2 };
+  const card: Box = l.kind === 'tall' ? { x: 24, y: 480, w: 672, h: 470 } : l.kind === 'short' ? { x: 500, y: 140, w: 960, h: 640 } : { x: 430, y: 190, w: 800, h: 520 };
   const s = l.kind === 'tall' ? 148 : l.kind === 'short' ? 200 : 176;
   return (
     <div className="absolute inset-0" style={{ opacity: 1 - out }}>
@@ -188,8 +200,8 @@ function Cost({ c, l }: { c: Clock; l: Lay }) {
       <Chip x={extra.x + 60} y={extra.y} f={f} k={c.b('jam', 1, 0.5, 0.75) * (1 - c.p('works', 0, 0.05))} colour="#9ae5cd" border="#62cfbb">{t('0 tides', '0 mareas')}</Chip>
       <Chip x={extra.x + 60} y={extra.y} f={f} k={Math.max(c.b('works', 0, 0.6, 0.8) * (1 - c.b('works', 1, -0.1, 0)), c.b('works', 1, 0.55, 0.75) * (1 - c.p('works', 0.95, 1)))} colour="#ffd58c">{t('+1 tide', '+1 marea')}</Chip>
       <Chip x={extra.x + 90} y={extra.y} f={f} k={c.b('tides', 1, 0.5, 0.75) * (1 - panel)} colour="#ffa394" border="#ff7562">{t(`${SWEPT.extra} extra tides`, `${SWEPT.extra} mareas más`)}</Chip>
-      <Ribbon l={l} k={c.b('works', 0, 0.4, 0.6) * (1 - c.b('works', 1, -0.12, -0.02))} tone="lit">{done!.sentence!.en}</Ribbon>
-      <Ribbon l={l} k={c.b('tides', 1, 0.02, 0.2) * (1 - panel)} tone="red">{launched.en}</Ribbon>
+      <Ribbon l={l} k={c.b('works', 0, 0.42, 0.58) * (1 - c.b('works', 1, -0.12, -0.02))} tone="lit">{done!.sentence!.en}</Ribbon>
+      <Ribbon l={l} k={c.b('tides', 1, 0.02, 0.2) * (1 - panel)} tone="red">{SWEPT.sentence}</Ribbon>
       {panel > 0 && (
         <div className="cet-panel" style={box(card, { zIndex: 28, ...pop(panel, 0.8) })}>
           <div className="absolute flex justify-center" style={{ left: 0, right: 0, top: l.kind === 'tall' ? 30 : 34, gap: 22 }}>
@@ -212,9 +224,9 @@ function Crew({ c, l }: { c: Clock; l: Lay }) {
   const fire = c.b('crew', 1, -0.05, 0.12), over = c.b('crew', 2, -0.1, 0.08), away = fire * (1 - over);
   const row = l.kind === 'wide' ? { y: 690, h: 168, w: 440, g: 36 } : l.kind === 'short' ? { y: 636, h: 236, w: 496, g: 24 } : { y: 506, h: 330, w: 216, g: 14 };
   const x0 = (l.W - row.w * 3 - row.g * 2) / 2, f = l.kind === 'wide' ? 36 : l.kind === 'short' ? 44 : 30;
-  const place = (i: number): Box => ({ x: x0 + i * (row.w + row.g), y: row.y + away * 420, w: row.w, h: row.h });
+  const place = (i: number): Box => ({ x: x0 + i * (row.w + row.g), y: row.y + away * (l.kind === 'tall' ? 520 : 420), w: row.w, h: row.h });
   const say = (k: Kind) => (k === 'X' ? bump(c.b('crew', 0, 0.05, 0.6)) : k === 'Z' ? bump(c.b('crew', 0, 0.5, 1.15)) : 0) + (k !== 'Z' ? c.b('crew', 2, 0.1, 0.4) * 0.8 : 0);
-  const clash = c.b('crew', 1, 0.02, 0.3) * (1 - over), cy = l.kind === 'tall' ? 612 : l.kind === 'short' ? 250 : 236, s = l.kind === 'tall' ? 150 : l.kind === 'short' ? 210 : 180, hit = easeOut(c.b('crew', 1, 0.05, 0.35));
+  const clash = c.b('crew', 1, 0.02, 0.3) * (1 - over), cy = l.kind === 'tall' ? 84 : l.kind === 'short' ? 250 : 236, s = l.kind === 'tall' ? 150 : l.kind === 'short' ? 210 : 180, hit = easeOut(c.b('crew', 1, 0.05, 0.35));
   const cx = l.kind === 'tall' ? l.W / 2 : l.W * 0.78;
   return (
     <div className="absolute inset-0">
@@ -227,7 +239,7 @@ function Crew({ c, l }: { c: Clock; l: Lay }) {
           </div>
         </div>
       )}
-      <Ribbon l={l} k={c.b('crew', 1, 0.35, 0.6) * (1 - over)} tone="red" r={l.kind === 'tall' ? { ...l.ribbon, y: 730 } : undefined}>{lawLine('fire', 'easy').en}</Ribbon>
+      <Ribbon l={l} k={c.b('crew', 1, 0.35, 0.6) * (1 - over)} tone="red">{lawLine('fire', 'easy').en}</Ribbon>
     </div>
   );
 }
@@ -239,14 +251,14 @@ const verbs = plates(STORY.asked), verb = verbs.findIndex((x) => x.kind === 'yes
 const returned = STORY.back.phase.k === 'cross' ? STORY.back.phase.message! : null;
 function Cross({ c, l }: { c: Clock; l: Lay }) {
   if (!c.on('cross') || c.on('powers')) return null;
-  const up = c.p('cross', 0, 0.09) * (1 - c.b('cross', 2, -0.14, 0.02)), ask = c.b('cross', 1, -0.08, 0.1);
+  const up = crossUp(c), ask = c.b('cross', 1, -0.08, 0.1);
   const m = l.machine, tall = l.kind === 'tall', inner: Box = { x: l.head.x, y: m.y + (l.kind === 'short' ? 50 : 44), w: l.head.w, h: m.h - (l.kind === 'short' ? 84 : 78) };
   const headY = inner.y + 4, rowY = headY + l.fh + (tall ? 18 : 22), rowH = inner.y + inner.h - rowY;
   // seats on the left, people in the middle, the button on the right (upright: one under the other)
-  const ps = tall ? 112 : rowH * 0.56, seat = (i: number): Box => (tall ? { x: inner.x + inner.w / 2 - ps - 14 + i * (ps + 28), y: rowY, w: ps, h: ps } : { x: inner.x + 24 + i * (ps + 24), y: rowY + 14, w: ps, h: ps });
-  const ty = tall ? rowY + ps + 26 : rowY, tx0 = tall ? inner.x : inner.x + ps * 2 + 92, tw = tall ? (inner.w - 20) / 3 : (inner.w - (tx0 - inner.x) - 20 - (l.kind === 'short' ? 330 : 290)) / 3, th = tall ? 168 : rowH;
+  const low = l.kind === 'short', ps = tall ? 112 : low ? 200 : rowH * 0.56, seat = (i: number): Box => (tall ? { x: inner.x + inner.w / 2 - ps - 14 + i * (ps + 28), y: rowY, w: ps, h: ps } : { x: inner.x + 24 + i * (ps + 24), y: rowY + 14, w: ps, h: ps });
+  const ty = tall ? rowY + ps + 26 : rowY, tx0 = tall ? inner.x : inner.x + ps * 2 + 92, tw = tall ? (inner.w - 20) / 3 : (inner.w - (tx0 - inner.x) - 20 - (low ? 0 : 290)) / 3, th = tall ? 168 : rowH;
   const token = (i: number): Box => ({ x: tx0 + i * (tw + 10), y: ty, w: tw, h: th });
-  const button: Box = tall ? { x: inner.x + 120, y: inner.y + inner.h - 78, w: inner.w - 240, h: 78 } : { x: inner.x + inner.w - (l.kind === 'short' ? 330 : 290), y: rowY + rowH / 2 - (l.kind === 'short' ? 62 : 48), w: l.kind === 'short' ? 330 : 290, h: l.kind === 'short' ? 124 : 96 };
+  const button: Box = tall ? { x: inner.x + 120, y: inner.y + inner.h - 78, w: inner.w - 240, h: 78 } : low ? { x: inner.x + 12, y: rowY + rowH - 132, w: ps * 2 + 48, h: 124 } : { x: inner.x + inner.w - 290, y: rowY + rowH / 2 - 48, w: 290, h: 96 };
   const on = riders.map((_, i) => c.b('cross', 0, 0.14 + i * 0.22, 0.34 + i * 0.22)), aboard = on.filter((x) => x > 0.5).length;
   const press = c.b('cross', 0, 0.82, 1.06), answer = c.b('cross', 1, 0.72, 0.98), filled = answer > 0.5;
   const three: Box[] = Array.from({ length: verbs.length }, (_, i) => (tall ? { x: inner.x, y: rowY + 176 + i * 78, w: inner.w, h: 72 } : { x: inner.x + i * ((inner.w - 24) / 3 + 12), y: rowY + rowH * 0.52, w: (inner.w - 24) / 3, h: rowH * 0.48 }));
@@ -258,7 +270,7 @@ function Cross({ c, l }: { c: Clock; l: Lay }) {
           <div className="absolute inset-0" style={{ opacity: 1 - ask }}>
             <Heading l={l} y={headY} k={c.p('cross', 0.04, 0.12)}>{t('Who crosses?', '¿Quién cruza?')}</Heading>
             {[0, 1].map((i) => <div key={i} className="cet-seat" style={box(seat(i), { fontSize: ps * 0.5 })}>+</div>)}
-            {KINDS.map((k, i) => <CrewCard key={k} kind={k} r={token(i)} f={tall ? 24 : l.kind === 'short' ? 34 : 27} k={1} ring={riders.includes(k) ? bump(on[riders.indexOf(k)]!) : 0} />)}
+            {KINDS.map((k, i) => <CrewCard key={k} kind={k} r={token(i)} f={tall ? 24 : low ? 42 : 27} k={1} ring={riders.includes(k) ? bump(on[riders.indexOf(k)]!) : 0} />)}
             {riders.map((k, i) => { const r = between(token(KINDS.indexOf(k)), seat(i), easeInOut(on[i]!)); return on[i]! > 0 && <At key={k} x={middle(r).x - ps / 2} y={middle(r).y - ps / 2 - 40 * bump(on[i]!)} w={ps} h={ps} z={24}><Medallion kind={k} /></At>; })}
             <div className="cet-btn" style={box(button, { fontSize: l.f + 2, opacity: aboard ? 1 : 0.45, transform: `scale(${1 - 0.06 * bump(press)})`, filter: press > 0 ? 'drop-shadow(0 0 16px rgba(255, 213, 140, .9))' : undefined })}>{t('Cross', 'Cruzar')} ({aboard}/{riders.length})</div>
           </div>
@@ -287,11 +299,11 @@ const cause = plates(HARD.cause).find((x) => x.kind === 'yes')!;
 function Powers({ c, l }: { c: Clock; l: Lay }) {
   if (!c.on('powers') || c.p('win', 0, 0.05) >= 1) return null;
   const book = c.p('powers', 0, 0.09) * (1 - c.b('powers', 1, -0.1, 0.04)), what = c.b('powers', 1, 0.02, 0.2) * (1 - c.b('powers', 2, -0.08, 0.02)), back = c.b('powers', 2, 0, 0.14) * (1 - c.p('win', 0, 0.05));
-  const tall = l.kind === 'tall', f = l.kind === 'wide' ? 33 : l.kind === 'short' ? 40 : 29;
+  const tall = l.kind === 'tall', f = l.kind === 'wide' ? 38 : l.kind === 'short' ? 44 : 30;
   const pages: Box[] = tall ? [{ x: 34, y: 90, w: 652, h: 400 }, { x: 34, y: 512, w: 652, h: 420 }] : l.kind === 'short' ? [{ x: 90, y: 110, w: 700, h: 700 }, { x: 810, y: 110, w: 700, h: 700 }] : [{ x: 190, y: 150, w: 600, h: 600 }, { x: 810, y: 150, w: 600, h: 600 }];
   const item = STORY.jam.review[0]!, laws = [lawLine('fire', 'easy'), lawLine('rower', 'easy')];
   const used = c.b('powers', 1, 0.5, 0.75), tubes = Array.from({ length: IMAGINED.asked.whatIfs }), tw = tall ? 74 : l.kind === 'short' ? 120 : 100, tx0 = tall ? l.W - 3 * (tw + 10) - 20 : l.W - 3 * (tw + 16) - 60;
-  const level = (text: string, k: number) => <Chip x={tall ? 150 : 230} y={tall ? 60 : l.kind === 'short' ? 90 : 84} f={tall ? 32 : l.kind === 'short' ? 46 : 38} k={k} colour="#f4e5b9">{text}</Chip>;
+  const level = (text: string, k: number) => <Chip x={tall ? 150 : 230} y={tall ? 74 : l.kind === 'short' ? 135 : 124} f={tall ? 32 : l.kind === 'short' ? 46 : 38} k={k} colour="#f4e5b9">{text}</Chip>;
   const size = tall ? 112 : l.kind === 'short' ? 190 : 168, gf = tall ? 30 : l.kind === 'short' ? 46 : 36, fell = HARD.fell.state.tides;
   return (
     <div className="absolute inset-0">
@@ -324,9 +336,9 @@ function Powers({ c, l }: { c: Clock; l: Lay }) {
             })}
           </div>
           <Ribbon l={l} k={c.b('powers', 1, 0.1, 0.3) * (1 - c.b('powers', 2, -0.08, 0.02))}>
-            {`${'If the raft were stronger'}, `}<span style={{ color: '#9ff0e2', opacity: c.b('powers', 1, 0.45, 0.6) }}>{plates(IMAGINED.asked).find((x) => x.kind === 'yes')!.line.en}.</span>
+            {`${IMAGINED.cond}, `}<span style={{ color: '#9ff0e2', opacity: c.b('powers', 1, 0.45, 0.6) }}>{plates(IMAGINED.asked).find((x) => x.kind === 'yes')!.line.en}.</span>
           </Ribbon>
-          <Chip x={tall ? l.W / 2 : l.W / 2} y={tall ? 712 : l.ribbon.y - (l.kind === 'short' ? 52 : 44)} f={tall ? 30 : l.kind === 'short' ? 42 : 34} k={c.b('powers', 1, 0.72, 0.9) * (1 - c.b('powers', 2, -0.08, 0.02))} colour="#9ae5cd" border="#62cfbb">{t('0 tides', '0 mareas')}</Chip>
+          <Chip x={tall ? l.W / 2 : l.W / 2} y={tall ? l.ribbon.y + l.ribbon.h + 46 : l.ribbon.y - (l.kind === 'short' ? 52 : 44)} f={tall ? 30 : l.kind === 'short' ? 42 : 34} k={c.b('powers', 1, 0.72, 0.9) * (1 - c.b('powers', 2, -0.08, 0.02))} colour="#9ae5cd" border="#62cfbb">{t('0 tides', '0 mareas')}</Chip>
         </>
       )}
       {back > 0 && (
@@ -344,12 +356,12 @@ function Powers({ c, l }: { c: Clock; l: Lay }) {
 function Win({ c, l }: { c: Clock; l: Lay }) {
   if (!c.on('win')) return null;
   const tall = l.kind === 'tall', score = c.b('win', 0, 0.45, 0.8) * (1 - c.b('win', 2, -0.05, 0.2)), name = c.b('win', 2, 0.02, 0.4);
-  const s = tall ? 150 : l.kind === 'short' ? 200 : 168, ways = c.b('win', 1, 0.15, 0.5), card: Box = tall ? { x: 24, y: 486, w: 672, h: 470 } : l.kind === 'short' ? { x: 50, y: 60, w: 800, h: 780 } : { x: 70, y: 110, w: 660, h: 640 };
+  const s = tall ? 150 : l.kind === 'short' ? 200 : 168, ways = c.b('win', 1, 0.15, 0.5), card: Box = tall ? { x: 24, y: 486, w: 672, h: 470 } : l.kind === 'short' ? { x: 750, y: 60, w: 800, h: 780 } : { x: 860, y: 110, w: 660, h: 640 };
   const f = tall ? 31 : l.kind === 'short' ? 46 : 36, big = l.kind === 'tall' ? 84 : 150;
   return (
     <div className="absolute inset-0">
       {score > 0 && (
-        <div className="cet-panel" style={box(card, { zIndex: 24, opacity: clamp01(score * 1.6), transform: `translateX(${tall ? 0 : (1 - easeOut(score)) * -120}px) translateY(${tall ? (1 - easeOut(score)) * 120 : 0}px)` })}>
+        <div className="cet-panel" style={box(card, { zIndex: 24, opacity: clamp01(score * 1.6), transform: `translateX(${tall ? 0 : (1 - easeOut(score)) * 120}px) translateY(${tall ? (1 - easeOut(score)) * 120 : 0}px)` })}>
           <div className="flex h-full flex-col items-center justify-evenly text-center">
             <div className="flex" style={{ gap: 14 }}>{[1, 2, 3].map((n) => <span key={n} style={{ width: s, height: s, ...pop(n <= WON.stars ? c.b('win', 0, 0.55 + n * 0.14, 0.75 + n * 0.14) : 1, 2.2) }}><Star on={n <= WON.stars} /></span>)}</div>
             <div style={{ fontSize: f * 1.3, fontWeight: 700, lineHeight: 1.1 }}><span style={{ color: '#ffd58c' }}>{WON.state.tides}</span> {t('tides', 'mareas')} · {t('best', 'mejor')} <span style={{ color: '#ffd58c' }}>{WON.best}</span></div>
@@ -374,13 +386,13 @@ function Win({ c, l }: { c: Clock; l: Lay }) {
 function Chapter({ name, l, k }: { name: string; l: Lay; k: number }) {
   if (k <= 0.004) return null;
   const tall = l.kind === 'tall';
-  return <div className="absolute flex justify-center" style={{ left: 0, right: tall ? 20 : 0, top: tall ? 26 : 34, zIndex: 27, justifyContent: tall ? 'flex-end' : 'center' }}><div className="cet-chip" style={{ position: 'static', borderRadius: 5, fontFamily: 'var(--f-label)', fontWeight: 400, letterSpacing: '.13em', textTransform: 'uppercase', color: '#f0e6c4', fontSize: tall ? 28 : l.kind === 'short' ? 42 : 32, ...pop(k, 0.7) }}>{name}</div></div>;
+  return <div className="absolute flex justify-center" style={{ left: 0, right: tall ? 20 : 0, top: tall ? 26 : 34, zIndex: 27, justifyContent: tall ? 'flex-end' : 'center', paddingLeft: l.kind === 'short' ? 420 : undefined }}><div className="cet-chip" style={{ position: 'static', borderRadius: 5, fontFamily: 'var(--f-label)', fontWeight: 400, letterSpacing: '.13em', textTransform: 'uppercase', color: '#f0e6c4', fontSize: tall ? 28 : l.kind === 'short' ? 42 : 32, ...pop(k, 0.7) }}>{name}</div></div>;
 }
 
 export function makeScene(titles: Readonly<Record<string, readonly [string, string]>>) {
   return function ConsequenceScene({ c, wide, W, H }: SceneProps) {
     const short = useSyncExternalStore(watch, () => matchMedia(shortScreen).matches, () => false);
-    const l = layoutFor(wide, short, W, H);
+    const l = settle(c, layoutFor(wide, short, W, H));
     // the chapters that leave the top of the drawing free carry their name there
     const named = (['move', 'result', 'jam', 'works', 'tides', 'crew', 'cross'] as const).filter((id) => titles[id] && c.on(id)).at(-1);
     const gone = Math.max(c.p('powers', 0, 0.02), c.on('tides') ? c.b('tides', 2, -0.12, 0.05) * (1 - c.p('crew', 0, 0.05)) : 0);

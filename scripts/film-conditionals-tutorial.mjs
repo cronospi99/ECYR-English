@@ -15,6 +15,8 @@ const OUT = path.join(ROOT, 'src/features/conditionals/tutorial/film');
 const args = process.argv.slice(2), opt = {};
 for (let i = args.length - 1; i >= 0; i--) if (args[i].startsWith('--')) { opt[args[i].slice(2)] = args[i + 1]; args.splice(i, 2); }
 const FPS = 24, W = 1280, H = 720, MELT = 0.6;
+/** The pictures come as JPEG (BT.601); browsers read a film of this size as BT.709. */
+const SIZE = `scale=${W}:${H}:flags=lanczos:in_color_matrix=bt601:out_color_matrix=bt709:out_range=tv,format=yuv420p`;
 const names = args;
 
 function encode(master, name, loop) {
@@ -22,11 +24,12 @@ function encode(master, name, loop) {
   const ff = (...a) => execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...a]);
   const secs = +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', master]).toString();
   // a loop: its last moments melt into the first ones
-  const cut = loop ? ['-filter_complex', `[0]trim=0:${MELT},setpts=PTS-STARTPTS[a];[0]trim=${MELT},setpts=PTS-STARTPTS[b];[b][a]xfade=transition=fade:duration=${MELT}:offset=${(secs - 2 * MELT).toFixed(3)},format=yuv420p[v]`, '-map', '[v]'] : ['-pix_fmt', 'yuv420p'];
+  const cut = loop ? ['-filter_complex', `[0]trim=0:${MELT},setpts=PTS-STARTPTS[a];[0]trim=${MELT},setpts=PTS-STARTPTS[b];[b][a]xfade=transition=fade:duration=${MELT}:offset=${(secs - 2 * MELT).toFixed(3)},${SIZE}[v]`, '-map', '[v]'] : ['-vf', SIZE];
+  cut.push('-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv');
   const f = (ext) => path.join(OUT, `${name}.${ext}`);
   // short distances between key frames: the bar of the tutorial jumps anywhere
-  ff('-i', master, ...cut, '-c:v', 'libvpx-vp9', '-crf', '38', '-b:v', '0', '-g', '12', '-row-mt', '1', '-cpu-used', '1', '-an', f('webm'));
-  ff('-i', master, ...cut, '-c:v', 'libx264', '-crf', '27', '-preset', 'veryslow', '-g', '12', '-profile:v', 'high', '-movflags', '+faststart', '-an', f('mp4'));
+  ff('-i', master, ...cut, '-c:v', 'libvpx-vp9', '-crf', '44', '-b:v', '0', '-g', '24', '-row-mt', '1', '-cpu-used', '1', '-an', f('webm'));
+  ff('-i', master, ...cut, '-c:v', 'libx264', '-crf', '29', '-preset', 'veryslow', '-g', '24', '-profile:v', 'high', '-movflags', '+faststart', '-an', f('mp4'));
   ff('-i', f('mp4'), '-frames:v', '1', '-vf', 'scale=960:-2', '-c:v', 'libwebp', '-quality', '62', f('webp'));
   console.log(name, ['webm', 'mp4', 'webp'].map((e) => `${e} ${(fs.statSync(f(e)).size / 1024).toFixed(0)} KB`).join(' · '));
 }

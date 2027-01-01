@@ -1,14 +1,58 @@
 [
-  {"name":"m-river","run":"timeout 40m node scripts/film-conditionals-tutorial.mjs river --master out --dpr 1.25"},
-  {"name":"m-gate","run":"timeout 40m node scripts/film-conditionals-tutorial.mjs gate --master out --dpr 1.25"},
-  {"name":"m-lost","run":"timeout 40m node scripts/film-conditionals-tutorial.mjs lost --master out --dpr 1.25"},
-  {"name":"m-crew","run":"timeout 40m node scripts/film-conditionals-tutorial.mjs crew --master out --dpr 1.25"},
-  {"name":"m-fire","run":"timeout 40m node scripts/film-conditionals-tutorial.mjs fire --master out --dpr 1.25"},
-  {"name":"m-board","run":"timeout 40m node scripts/film-conditionals-tutorial.mjs board --master out --dpr 1.25"},
-  {"name":"m-cross","run":"timeout 40m node scripts/film-conditionals-tutorial.mjs cross --master out --dpr 1.25"},
-  {"name":"m-imagine","run":"timeout 40m node scripts/film-conditionals-tutorial.mjs imagine --master out --dpr 1.25"},
-  {"name":"m-rewind","run":"timeout 40m node scripts/film-conditionals-tutorial.mjs rewind --master out --dpr 1.25"},
-  {"name":"m-win","run":"timeout 40m node scripts/film-conditionals-tutorial.mjs win --master out --dpr 1.25"},
-  {"name":"see-wide","run":"timeout 20m node scripts/shoot-conditionals-tutorial.mjs out 1366x768"},
-  {"name":"see-phones","run":"timeout 20m node scripts/shoot-conditionals-tutorial.mjs out 844x390 390x844 --dpr 2"}
+ {
+  "name": "n-river",
+  "run": "git fetch -q --depth 1 origin claude/consequence-ciudad && git checkout FETCH_HEAD -- src/features/conditionals/scene/sea.ts src/features/conditionals/scene/index.ts && timeout 40m node scripts/film-conditionals-tutorial.mjs river --master out --dpr 1.25"
+ },
+ {
+  "name": "n-gate",
+  "run": "git fetch -q --depth 1 origin claude/consequence-ciudad && git checkout FETCH_HEAD -- src/features/conditionals/scene/sea.ts src/features/conditionals/scene/index.ts && timeout 40m node scripts/film-conditionals-tutorial.mjs gate --master out --dpr 1.25"
+ },
+ {
+  "name": "n-lost",
+  "run": "git fetch -q --depth 1 origin claude/consequence-ciudad && git checkout FETCH_HEAD -- src/features/conditionals/scene/sea.ts src/features/conditionals/scene/index.ts && timeout 40m node scripts/film-conditionals-tutorial.mjs lost --master out --dpr 1.25"
+ },
+ {
+  "name": "n-crew",
+  "run": "git fetch -q --depth 1 origin claude/consequence-ciudad && git checkout FETCH_HEAD -- src/features/conditionals/scene/sea.ts src/features/conditionals/scene/index.ts && timeout 40m node scripts/film-conditionals-tutorial.mjs crew --master out --dpr 1.25"
+ },
+ {
+  "name": "n-fire",
+  "run": "git fetch -q --depth 1 origin claude/consequence-ciudad && git checkout FETCH_HEAD -- src/features/conditionals/scene/sea.ts src/features/conditionals/scene/index.ts && timeout 40m node scripts/film-conditionals-tutorial.mjs fire --master out --dpr 1.25"
+ },
+ {
+  "name": "n-board",
+  "run": "git fetch -q --depth 1 origin claude/consequence-ciudad && git checkout FETCH_HEAD -- src/features/conditionals/scene/sea.ts src/features/conditionals/scene/index.ts && timeout 40m node scripts/film-conditionals-tutorial.mjs board --master out --dpr 1.25"
+ },
+ {
+  "name": "n-cross",
+  "run": "git fetch -q --depth 1 origin claude/consequence-ciudad && git checkout FETCH_HEAD -- src/features/conditionals/scene/sea.ts src/features/conditionals/scene/index.ts && timeout 40m node scripts/film-conditionals-tutorial.mjs cross --master out --dpr 1.25"
+ },
+ {
+  "name": "n-imagine",
+  "run": "git fetch -q --depth 1 origin claude/consequence-ciudad && git checkout FETCH_HEAD -- src/features/conditionals/scene/sea.ts src/features/conditionals/scene/index.ts && timeout 40m node scripts/film-conditionals-tutorial.mjs imagine --master out --dpr 1.25"
+ },
+ {
+  "name": "n-rewind",
+  "run": "git fetch -q --depth 1 origin claude/consequence-ciudad && git checkout FETCH_HEAD -- src/features/conditionals/scene/sea.ts src/features/conditionals/scene/index.ts && timeout 40m node scripts/film-conditionals-tutorial.mjs rewind --master out --dpr 1.25"
+ },
+ {
+  "name": "n-win",
+  "run": "git fetch -q --depth 1 origin claude/consequence-ciudad && git checkout FETCH_HEAD -- src/features/conditionals/scene/sea.ts src/features/conditionals/scene/index.ts && timeout 40m node scripts/film-conditionals-tutorial.mjs win --master out --dpr 1.25"
+ },
+ {
+  "name": "see-wide",
+  "run": "mkdir -p src/features/conditionals/tutorial/film && git fetch -q --depth 1 origin refs/tutorial/film0 && git archive FETCH_HEAD | tar -x -C src/features/conditionals/tutorial/film && timeout 20m node scripts/shoot-conditionals-tutorial.mjs out 1366x768 --per 2"
+ },
+ {
+  "name": "see-short",
+  "run": "mkdir -p src/features/conditionals/tutorial/film && git fetch -q --depth 1 origin refs/tutorial/film0 && git archive FETCH_HEAD | tar -x -C src/features/conditionals/tutorial/film && timeout 20m node scripts/shoot-conditionals-tutorial.mjs out 844x390 --dpr 2 --per 2"
+ },
+ {
+  "name": "see-tall",
+  "run": "mkdir -p src/features/conditionals/tutorial/film && git fetch -q --depth 1 origin refs/tutorial/film0 && git archive FETCH_HEAD | tar -x -C src/features/conditionals/tutorial/film && timeout 20m node scripts/shoot-conditionals-tutorial.mjs out 390x844 --dpr 2 --per 2"
+ },
+ {
+  "name": "see-es",
+  "run": "mkdir -p src/features/conditionals/tutorial/film && git fetch -q --depth 1 origin refs/tutorial/film0 && git archive FETCH_HEAD | tar -x -C src/features/conditionals/tutorial/film && timeout 20m node scripts/shoot-conditionals-tutorial.mjs out 1920x1080 390x844 --lang es"
+ }
 ]

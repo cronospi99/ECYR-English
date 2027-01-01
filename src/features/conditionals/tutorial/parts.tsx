@@ -49,8 +49,8 @@ export function layoutFor(wide: boolean, short: boolean, W: number, H: number): 
 }
 
 /* ------------------------------------------------------------------ plates */
-export const cond = (en: string) => `${en}, …`;
-export const res = (en: string) => `… ${en}.`;
+export const cond = (en: string) => `${en},\u00a0…`;
+export const res = (en: string) => `…\u00a0${en}.`;
 
 export function Plate({ r, n, children, f, tone, k = 1, press = 0, glow = 0, dim = 0, z }: { r: Box; n?: number; children: ReactNode; f: number; tone?: 'lit' | 'red'; k?: number; press?: number; glow?: number; dim?: number; z?: number }) {
   if (k <= 0.004) return null;
@@ -157,7 +157,7 @@ export function Tides({ value, best, x, y, size, f, k, beat = 0 }: { value: numb
 /** One group: medallion, name, what it carries and if it rows. */
 export function CrewCard({ kind, r, f, k, dim = 0, mark, ring = 0 }: { kind: Kind; r: Box; f: number; k: number; dim?: number; mark?: { ok: boolean; k: number }; ring?: number }) {
   if (k <= 0.004) return null;
-  const tall = r.h > r.w * 0.9, m = tall ? Math.min(r.w * 0.62, r.h * 0.5) : Math.min(r.h * 0.8, r.w * 0.36);
+  const tall = r.h > r.w * 0.8, m = tall ? Math.min(r.w * 0.62, r.h * 0.5) : Math.min(r.h * 0.8, r.w * 0.36);
   return (
     <div className="cet-card" style={box(r, {
       fontSize: f, flexDirection: tall ? 'column' : 'row', justifyContent: tall ? 'center' : 'flex-start', textAlign: tall ? 'center' : 'left', gap: tall ? 8 : 18, padding: tall ? 8 : '0 20px', zIndex: 22,

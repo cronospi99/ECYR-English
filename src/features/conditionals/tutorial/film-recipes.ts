@@ -29,15 +29,15 @@ const at = (s: Session, state: Session['state']): Session => ({ ...s, state });
 
 export const RECIPES: Record<ClipName, Recipe> = {
   /** The fast river, the broken bridge and the people who wait. */
-  river: { loop: true, steps: [[BEFORE, ({ show, story }) => show(story.STORY.start)]] },
+  river: { loop: true, warm: 8, steps: [[BEFORE, ({ show, story }) => show(story.STORY.start)]] },
   /** The gate comes down and the water calms. */
   gate: { steps: [
     [BEFORE, ({ show, story, look }) => { show(story.STORY.start); look('gate'); }],
-    [0.4, ({ show, story }) => show(story.STORY.done)],
-    [3.2, ({ look }) => look('all')],
+    [0.7, ({ show, story }) => show(story.STORY.done)],
+    [3.4, ({ look }) => look('all')],
   ] },
   /** The raft pushed into the fast river. */
-  lost: { steps: [
+  lost: { warm: 8, steps: [
     [BEFORE, ({ show, story }) => show(story.STORY.start)],
     [3, ({ show, story }) => show(at(story.STORY.start, story.SWEPT.state))],
   ] },
@@ -50,9 +50,9 @@ export const RECIPES: Record<ClipName, Recipe> = {
   ] },
   /** Who crosses gets on. */
   board: { speed: 1.25, steps: [
-    [BEFORE, ({ show, story, look }) => { show(story.STORY.ready); look('near'); }],
-    [0.6, ({ show, story }) => show(story.STORY.ready, of(0, 1, 0))],
-    [1.7, ({ show, story }) => show(story.STORY.ready, story.STORY.trips[0])],
+    [BEFORE, ({ show, story, look }) => { show(story.STORY.ready); look('raft'); }],
+    [0.4, ({ show, story }) => show(story.STORY.ready, of(0, 1, 0))],
+    [1.3, ({ show, story }) => show(story.STORY.ready, story.STORY.trips[0])],
   ] },
   /** One clean crossing, and somebody brings the raft back. */
   cross: { speed: 1.2, steps: [
