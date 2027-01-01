@@ -32,9 +32,11 @@ interface Props {
   lamps: number[] | null;
   onAgain: (t: Target) => void;
   onLevels: () => void;
+  /** The map is done. */
+  onFinish: () => void;
 }
 
-export default function Victory({ s, set, still, lamps, onAgain, onLevels }: Props) {
+export default function Victory({ s, set, still, lamps, onAgain, onLevels, onFinish }: Props) {
   const rules = S.rules(s);
   const stars = rules.stars(s.state.tides);
   const way = wayKey(s.state);
@@ -101,7 +103,8 @@ export default function Victory({ s, set, still, lamps, onAgain, onLevels }: Pro
         )}
         <div className="cnd-actions cnd-stack">
           {next && <Btn lit data-testid="next" onClick={() => onAgain(next)}>{s.difficulty === 'hard' ? t('Next case', 'Siguiente caso') : t('Next level', 'Siguiente nivel')}</Btn>}
-          <Btn lit={!next} data-testid="again" onClick={() => onAgain({ difficulty: s.difficulty, variant: s.variant, quick: true })}>{t('Try another way', 'Probar otra forma')}</Btn>
+          {!next && <Btn lit data-testid="finish" onClick={onFinish}>{t('Continue', 'Continuar')}</Btn>}
+          <Btn data-testid="again" onClick={() => onAgain({ difficulty: s.difficulty, variant: s.variant, quick: true })}>{t('Try another way', 'Probar otra forma')}</Btn>
           <Btn data-testid="levels" onClick={onLevels}>{t('Levels', 'Niveles')}</Btn>
         </div>
         <h3>{t('Ways to win', 'Formas de ganar')} ({all.filter((w) => found.has(w)).length}/{all.length})</h3>

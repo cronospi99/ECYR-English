@@ -281,7 +281,33 @@
   .cnd-book { min-height: 130px; }
 }
 
+/* ---------- the hatch and the curtain ---------- */
+.cnd-vault { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; }
+.cnd-vault canvas { display: block; width: 100%; height: 100%; }
+.cnd-door.live .cnd-vault { opacity: 1; }
+.cnd-door.live::after { display: none; }
+.cnd-menu-screen.opening .cnd-menu { display: none; }
+/* the painted door keeps the beat of the film */
+.cnd-door.opening .cnd-wheel { animation-duration: var(--wheel); }
+.cnd-door.opening .cnd-bolt.l, .cnd-door.opening .cnd-bolt.r { animation-delay: var(--bolt); }
+.cnd-door.opening .cnd-leaf { animation-delay: var(--swing); }
+.cnd-door.opening .cnd-door-pic { animation: cnd-enter .5s var(--flood) ease-in forwards; }
+.cnd-flood { position: absolute; inset: -10% 0 0; z-index: 1; pointer-events: none; transform: translateY(105%); background: linear-gradient(rgba(196, 240, 228, .9), rgba(47, 143, 127, .85) 4%, #0d3b34 35%, #000 85%); }
+.cnd-door.opening .cnd-flood { animation: cnd-flood var(--rise) var(--flood) cubic-bezier(.5, 0, .7, 1) forwards; }
+@keyframes cnd-flood { to { transform: translateY(0); filter: brightness(0); } }
+.cnd-curtain { position: absolute; inset: 0; z-index: 40; display: grid; place-items: end center; padding-bottom: 8dvh; background: #000; opacity: 0; pointer-events: none; transition: opacity .8s; }
+.cnd-curtain.closed { opacity: 1; pointer-events: auto; transition-duration: .6s; }
+.cnd-curtain.instant { transition: none; }
+.cnd-wait { display: flex; align-items: center; gap: 12px; font: 400 var(--t-label) var(--f-label); letter-spacing: .16em; text-transform: uppercase; color: var(--label); animation: cnd-fade .3s .7s both; }
+.cnd-wait i { width: 28px; height: 28px; border-radius: 50%; border: 5px dotted var(--cu-hi); animation: cnd-spin 2.4s linear infinite; }
+@keyframes cnd-spin { to { transform: rotate(360deg); } }
+.cnd-farewell { position: absolute; left: 50%; bottom: 3dvh; z-index: 6; width: min(640px, calc(100% - 24px)); margin: 0; transform: translateX(-50%); padding: 12px 18px; border: 3px solid var(--cu-hi); border-radius: 6px; background: #101914; box-shadow: 0 0 0 2px #1c0d07, 0 10px 20px #000a; text-align: center; font-weight: 700; }
+
 /* ---------- less motion ---------- */
 .cnd.still .cnd-steam, .cnd.still .cnd-filament i { animation: none; }
 .cnd.still .cnd-steam { display: none; }
 .cnd.still .cnd-crown .cnd-glow { opacity: 1; }
+/* four keys under Play: two by two */
+.cnd-menu:not(.levels) .cnd-menu-foot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cnd-menu:not(.levels) .cnd-menu-foot .cnd-lang { justify-content: center; }
+@media (orientation: landscape) and (max-height: 500px) { .cnd-menu:not(.levels) .cnd-menu-foot { grid-template-columns: repeat(4, auto); } .cnd-lead { display: none; } }

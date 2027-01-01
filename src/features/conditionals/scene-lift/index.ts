@@ -80,7 +80,7 @@ export function createLiftScene(canvas: HTMLCanvasElement, { quality = 'auto', r
   const lamp = (x: number, y: number, z: number, c: [number, number, number], power: number, far: number) => { const l = new THREE.PointLight(new THREE.Color(...c), power, far, 2); l.position.set(x, y, z); return l; };
   const WARM: [number, number, number] = [1, 0.56, 0.22];
   // in order of importance: 'low' keeps the first three
-  const lamps = [lamp(-5.4, 3.7, 0.6, WARM, 46, 13), lamp(-3.6, 9.5, 1.6, WARM, 58, 15), lamp(0, 2.3, 0.2, [1, 0.62, 0.28], 9, 7), lamp(7.4, 3.9, 0.8, WARM, 34, 13), lamp(EXIT.x, 8.4, 0.2, [1, 0.66, 0.32], 44, 13)];
+  const lamps = [lamp(-5.4, 3.7, 0.6, WARM, 46, 13), lamp(-3.6, 9.5, 1.6, WARM, 58, 15), lamp(0, 2.1, 2.3, [1, 0.74, 0.46], 9, 7), lamp(7.4, 3.9, 0.8, WARM, 34, 13), lamp(EXIT.x, 8.4, 0.2, [1, 0.66, 0.32], 44, 13)];
   const flash = lamp(0, 9, 1, [1, 0.45, 0.12], 0, 9); // sparks and the ending
   scene.add(key, key.target, fill, ...lamps, flash);
   scene.traverse((o) => { if ((o as THREE.Light).isLight) o.layers.enableAll(); });
@@ -267,7 +267,7 @@ export function createLiftScene(canvas: HTMLCanvasElement, { quality = 'auto', r
     (green.material as THREE.ShaderMaterial).uniforms.uStirred.value = Math.min(1, levels[LEVEL.fill] + levels[LEVEL.spill]);
     puddle.visible = wet > 0.015; puddle.scale.y = Math.max(0.01, wet); (puddle.material as THREE.ShaderMaterial).uniforms.uDeep.value = Math.max(0.01, wet);
     // what falls
-    const leak = 0.16 + 0.84 * THREE.MathUtils.smoothstep(level, 0.15, 0.85), ty = tank.position.y, cy = cabin.position.y, pit = SHAFT.bottom + 0.05, spill = levels[LEVEL.spill], drip = wet > 0.02 ? Math.min(0.55, 0.2 + wet) : 0;
+    const leak = 0.16 + 0.84 * THREE.MathUtils.smoothstep(level, 0.1, 0.42), ty = tank.position.y, cy = cabin.position.y, pit = SHAFT.bottom + 0.05, spill = levels[LEVEL.spill], drip = wet > 0.02 ? Math.min(0.55, 0.2 + wet) : 0;
     fx.stream(0, INLET.x, INLET.y, INLET.z, 0.42, INLET.x, level, INLET.z + INLET.reach, leak);
     fx.stream(1, sx + 1.05, sy + 0.75, sz + 0.05, 0.16, sx + 1.3, level, sz + 0.8, leak * 0.7);
     fx.stream(2, TANK.x, ty - 0.32, 0, 0.17, TANK.x, pit, 0, spill);
@@ -295,7 +295,7 @@ export function createLiftScene(canvas: HTMLCanvasElement, { quality = 'auto', r
     g[LIT.pump] = 0.025 + levels[LEVEL.pump] * flow; g[LIT.brake] = 0.025 + levels[LEVEL.brake] * flow; g[LIT.light] = 0.025 + levels[LEVEL.light];
     LAMPS.forEach((l, i) => { if (l.group !== 'sea') u.uLampC.value[i].set(...l.c as [number, number, number]).multiplyScalar(l.group === 'lobby' || l.group === 'cabin' ? lit : l.group === 'exit' ? g[LIT.exit] : g[LIT.deck]); });
     const y = cabin.position.y; u.uLampA.value[CABIN_LAMP].y = y + 2.2; u.uLampB.value[CABIN_LAMP] = y + 2.5;
-    lamps[0].intensity = 62 * (0.35 + 0.65 * lit); lamps[3].intensity = 44 * (0.35 + 0.65 * lit); lamps[2].position.set(0, y + 2.3, 0.95); lamps[2].intensity = 7 * (0.5 + 0.5 * lit); lamps[4].intensity = 46 + 50 * won(0);
+    lamps[0].intensity = 62 * (0.35 + 0.65 * lit); lamps[3].intensity = 44 * (0.35 + 0.65 * lit); lamps[2].position.y = y + 2.1; lamps[2].intensity = 9 * (0.5 + 0.5 * lit); lamps[4].intensity = 46 + 50 * won(0);
     const grind = levels[LEVEL.sparks];
     if (flame <= 0) flash.position.set(BRAKE.x, BRAKE.y - 0.2, 1.1);
     flash.intensity = (flame > 0 ? 45 * Math.min(1, flame * 1.6) : 15 * grind) * (calm ? 1 : 0.8 + 0.2 * Math.sin(time * 37));

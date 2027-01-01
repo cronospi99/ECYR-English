@@ -16,10 +16,12 @@ import { crewChip } from './ui/crewText';
 import Console, { type Aim } from './ui/Console';
 import { cuesFor, riders, scoreState } from './ui/cues';
 import { flowReducer, initialFlow, isPaused, top, type Target } from './ui/flow';
+import Fade from './ui/Fade';
 import Hud from './ui/Hud';
 import Menu from './ui/Menu';
 import { ConfirmPanel, Notebook, Pause, SettingsPanel } from './ui/Overlays';
 import Particles from './ui/Particles';
+import { nextMap, remember, startTarget } from './ui/progress';
 import { resolveQuality, useSettings } from './ui/settings';
 import Stage, { type SceneKind } from './ui/Stage';
 import { knownKey, read, write } from './ui/storage';
@@ -76,11 +78,52 @@ export default function Game({ onExit }: { onExit?: () => void }) {
   const [celebrated, setCelebrated] = useState(-1);
   const party = flow.screen === 'victory' && celebrated !== flow.run;
   const onCelebrated = useCallback(() => setCelebrated(flow.run), [flow.run]);
-  const { lamps, impact } = useScore(
+  const { lamps, impact, doorPlan } = useScore(
     flow.screen === 'title' ? 'menu' : flow.screen === 'levels' ? 'levels' : flow.screen === 'victory' ? 'victory' : 'game',
     session && flow.screen !== 'title' && flow.screen !== 'levels' ? scoreState(session, sailing?.who ?? null) : null,
     paused,
   );
+
+  // black between places: closed, then the change, then open once there is something to see
+  const [curtain, setCurtain] = useState<{ wait: 'stage' | 'frame' | 'closing'; message: string; instant?: boolean } | null>(null);
+  const [stageUp, setStageUp] = useState(false);
+  const onReady = useCallback(() => setStageUp(true), []);
+  const [farewell, setFarewell] = useState(false);
+  const shown = flow.screen === 'game' || flow.screen === 'victory';
+  if (!shown && stageUp) setStageUp(false);
+  const closing = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(closing.current), []);
+  const through = (message: string, change: () => void, wait: 'stage' | 'frame') => {
+    if (curtain) return;
+    setCurtain({ wait: 'closing', message });
+    closing.current = setTimeout(() => { change(); setCurtain({ wait, message }); }, still ? 0 : 650);
+  };
+  useEffect(() => {
+    if (!curtain || curtain.wait === 'closing' || (curtain.wait === 'stage' && !stageUp)) return;
+    // two frames, so the new picture is there before the black lifts
+    let raf = requestAnimationFrame(() => { raf = requestAnimationFrame(() => { feedback.emit('reveal'); setCurtain(null); }); });
+    return () => cancelAnimationFrame(raf);
+  }, [curtain, stageUp]);
+  useEffect(() => {
+    if (!farewell) return;
+    const off = setTimeout(() => setFarewell(false), 7000);
+    return () => clearTimeout(off);
+  }, [farewell]);
+  // the hatch left the screen black: put the map up behind the curtain
+  const opened = () => {
+    setCurtain({ wait: 'stage', message: t('The river', 'El río'), instant: true });
+    dispatch({ type: 'doorDone' });
+  };
+  const onAgain = (target: Target) => through(t('Next level', 'Siguiente nivel'), () => dispatch({ type: 'again', target }), 'frame');
+  const onFinish = () => {
+    feedback.emit('map-complete');
+    // another open map would go here; today the lift is still closed
+    const next = nextMap('river');
+    through(next ?? t('Back to the menu', 'De vuelta al menú'), () => { dispatch({ type: 'exitVictory' }); dispatch({ type: 'escape' }); setFarewell(true); feedback.emit('black'); }, 'frame');
+  };
+  useEffect(() => { if (flow.target) remember(flow.target); }, [flow.target]);
+  // chosen on the level screen: the short film
+  const [fromLevels, setFromLevels] = useState(false);
 
   useEffect(() => {
     if (!sailing) return;
@@ -111,8 +154,11 @@ export default function Game({ onExit }: { onExit?: () => void }) {
     return () => feedback.emit('resume');
   }, [paused]);
 
+  // while the hatch opens, Esc belongs to it (it skips)
+  const screen = useRef(flow.screen);
+  useEffect(() => { screen.current = flow.screen; }, [flow.screen]);
   useEffect(() => {
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); dispatch({ type: 'escape' }); } };
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); if (screen.current !== 'opening') dispatch({ type: 'escape' }); } };
     const blur = () => dispatch({ type: 'blur' });
     const hidden = () => { if (document.hidden) blur(); };
     addEventListener('keydown', key);
@@ -161,7 +207,7 @@ export default function Game({ onExit }: { onExit?: () => void }) {
     game = (
       <main className={`cnd-screen cnd-play${ended ? ' won' : ''}`} inert={depth > 0 || ended}>
         <div className="cnd-world">
-          <Stage scene={toScene(s.state, rules.def.people, rules.seats(s.state), load)} event={s.event} holo={s.holo} reducedMotion={still} lights={lights} onPick={onPick} quality={quality} paused={paused} focus={focus} onImpact={impact} choosing={!ended && s.phase.k === 'cross'} celebrate={party} onCelebrated={onCelebrated} onKind={onKind} />
+          <Stage scene={toScene(s.state, rules.def.people, rules.seats(s.state), load)} event={s.event} holo={s.holo} reducedMotion={still} lights={lights} onPick={onPick} quality={quality} paused={paused} focus={focus} onImpact={impact} choosing={!ended && s.phase.k === 'cross'} celebrate={party} onCelebrated={onCelebrated} onKind={onKind} map="river" onReady={onReady} />
           {!ended && (
           <div className="cnd-legend">
             {KINDS.filter((k) => rules.def.people[k] > 0).map((k) => <span key={k}><Medallion kind={k} />{crewChip(k)}</span>)}
@@ -185,22 +231,24 @@ export default function Game({ onExit }: { onExit?: () => void }) {
       {(flow.screen === 'title' || flow.screen === 'levels' || flow.screen === 'opening') && (
         <div className="cnd-layer" inert={depth > 0}>
           <Menu
-            screen={flow.screen} cases={flow.cases} still={still} onExit={onExit}
+            screen={flow.screen} cases={flow.cases} still={still} onExit={onExit} paused={depth > 0} quality={quality} quick={fromLevels} doorPlan={doorPlan}
+            onStart={() => { setFromLevels(false); setFarewell(false); dispatch({ type: 'start', target: startTarget() }); }}
             onPlay={() => dispatch({ type: 'play' })}
             onHard={() => dispatch({ type: 'hard' })}
-            onChoose={(difficulty, variant) => dispatch({ type: 'choose', target: { difficulty, variant, quick: false } })}
+            onChoose={(difficulty, variant) => { setFromLevels(true); dispatch({ type: 'choose', target: { difficulty, variant, quick: false } }); }}
             onBack={() => dispatch({ type: 'escape' })}
             onSettings={() => dispatch({ type: 'open', overlay: 'settings' })}
-            onDoorDone={() => dispatch({ type: 'doorDone' })}
+            onDoorDone={opened}
           />
         </div>
       )}
       {game}
       {flow.screen === 'victory' && session && !party && (
         <div className="cnd-layer" inert={depth > 0}>
-          <Victory s={session} set={act} still={still} lamps={lamps} onAgain={(target) => dispatch({ type: 'again', target })} onLevels={() => dispatch({ type: 'exitVictory' })} />
+          <Victory s={session} set={act} still={still} lamps={lamps} onAgain={onAgain} onFinish={onFinish} onLevels={() => dispatch({ type: 'exitVictory' })} />
         </div>
       )}
+      {farewell && flow.screen === 'title' && <p className="cnd-farewell" role="status">{t('Every open map is done. The lift is being repaired: it opens soon.', 'Completaste todos los mapas abiertos. El ascensor está en reparación: abre pronto.')}</p>}
       <Particles count={count} />
       {over === 'pause' && session && (
         <Pause
@@ -215,6 +263,7 @@ export default function Game({ onExit }: { onExit?: () => void }) {
       {over === 'settings' && <SettingsPanel onClose={() => dispatch({ type: 'close' })} />}
       {over === 'notebook' && session && <Notebook s={session} onClose={() => dispatch({ type: 'close' })} />}
       {over === 'confirm' && flow.confirm && <ConfirmPanel what={flow.confirm} onYes={() => dispatch({ type: 'confirm' })} onNo={() => dispatch({ type: 'close' })} />}
+      <Fade closed={!!curtain} instant={curtain?.instant} message={curtain?.message ?? ''} />
       <p className="cnd-sr" role="status">{paused ? t('Paused', 'En pausa') : ''}</p>
     </div>
   );

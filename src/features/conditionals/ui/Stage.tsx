@@ -13,9 +13,11 @@ import { useSettings } from './settings';
 import Who, { placeWho } from './Who';
 
 export type SceneKind = 'real' | 'grey' | 'flat';
-const load: Record<'real' | 'grey', () => Promise<SceneFactory>> = {
-  real: () => import('./sceneAdapter').then((m) => m.createScene),
-  grey: () => import('../view3d').then((m) => m.createScene),
+// one final scene per map: sceneAdapter is the river, <map>Adapter the others
+const adapters = import.meta.glob<{ createScene: SceneFactory }>('./*Adapter.ts');
+const load = (kind: 'real' | 'grey', map: string): Promise<SceneFactory> => {
+  const real = adapters[`./${map === 'river' ? 'scene' : map}Adapter.ts`];
+  return (kind === 'real' && real ? real() : import('../view3d')).then((m) => m.createScene);
 };
 /** A download that never answers must not leave an empty screen. */
 const PATIENCE = 60_000;
@@ -47,6 +49,10 @@ interface Props extends ViewProps {
   onCelebrated: () => void;
   onImpact: (hit: Impact) => void;
   onKind: (kind: SceneKind) => void;
+  /** Which map is drawn. */
+  map?: string;
+  /** Something is on screen. */
+  onReady?: () => void;
 }
 
 export default function Stage(props: Props) {
@@ -77,6 +83,7 @@ export default function Stage(props: Props) {
   useEffect(() => { latest.current = props; apply(); });
   useEffect(() => { scene.current?.setQuality(props.quality); }, [props.quality]);
   useEffect(() => { latest.current.onKind(kind); }, [kind]);
+  useEffect(() => { if (ready || kind === 'flat') latest.current.onReady?.(); }, [ready, kind]);
 
   // the ending: wait for the last crossing, cheer, hand over to the score; a tap or a key skips
   useEffect(() => {
@@ -122,7 +129,7 @@ export default function Stage(props: Props) {
     };
     const move = (e: PointerEvent) => { if (e.pointerType === 'mouse') pointed.current = { id: scene.current?.who?.(...at(e)) ?? null, until: Infinity }; };
     const stop = feedback.on((cue) => scene.current?.react(cue));
-    void load[kind]().then((make) => make(canvas, () => fail('the context was lost'), (hit) => latest.current.onImpact(hit))).then((c) => {
+    void load(kind, latest.current.map ?? 'river').then((make) => make(canvas, () => fail('the context was lost'), (hit) => latest.current.onImpact(hit))).then((c) => {
       if (gone) return c.dispose();
       clearTimeout(late);
       scene.current = c;

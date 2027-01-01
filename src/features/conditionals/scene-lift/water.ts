@@ -8,7 +8,7 @@ import { sheet, type Raw } from '../scene/builder';
 import { INLET, SLAB, WALL } from './layout';
 
 /** The waves of the calm river, smaller the less water there is. */
-export const swell = (level: number) => 0.06 + 0.5 * THREE.MathUtils.smoothstep(level, 0.1, 0.8);
+export const swell = (level: number) => 0.06 + 0.5 * THREE.MathUtils.smoothstep(level, 0.08, 0.45);
 export const lobbyHeight = (x: number, z: number, t: number, level: number) => level + waveHeight(x, z, t, 0) * swell(level);
 
 export const createLiftWater = () => ({
@@ -47,7 +47,7 @@ vec3 mirror(vec3 p, vec3 r){ // back wall with its windows, and the deck above
   return vec3(.008,.016,.013)+vec3(.060,.235,.225)*win*step(r.z,0.);
 }
 void main(){
-  vec3 V=normalize(cameraPosition-vP); vec2 q=vP.xz; float deep=smoothstep(.02,.5,uLevel), run=uTime*.16;
+  vec3 V=normalize(cameraPosition-vP); vec2 q=vP.xz; float deep=smoothstep(.03,.38,uLevel), run=uTime*.16;
   vec2 a=texture2D(uWaterTex,(q+vec2(run,uTime*.05))*vec2(.13,.20)).rg-.5, b=texture2D(uWaterTex,(q.yx-vec2(uTime*.09,-run))*vec2(.40,.22)+.37).gr-.5, c=texture2D(uWaterTex,(q-vec2(uTime*.06,run))*.05+.11).rg-.5;
   vec2 sl=(a+b*.62+c*.7)*mix(.05,.30,deep);
   float rd=length(q-uRing.xy)-uRing.z*2.1, ring=exp(-rd*rd*5.)*uRing.w*exp(-uRing.z*1.6); sl+=normalize(q-uRing.xy+1e-3)*ring*cos(rd*9.)*.8;
@@ -92,11 +92,13 @@ export const liquidBox = (w: number, d: number) => new THREE.BoxGeometry(w, 1, d
 export const TANK_BOX = [TANK.width - 0.08, TANK.depth - 0.08] as const;
 export const CABIN_BOX = [CABIN.width - 0.16, CABIN.depth - 0.16] as const;
 
-/** Panes of the shaft, open where the doors are. */
+/** Panes of the shaft, open where the doors are, and the glass floor in front of the upper door. */
 export function shaftPanes() {
   const { x0, x1, z0, z1, top } = SHAFT, hw = DOOR.width / 2 + 0.3, list: Raw[] = [sheet(3, x0, x1, 0, top, z0, 30), sheet(1, 0, top, z0, z1, x0, 30), sheet(1, 0, top, z0, z1, x1, 30)];
   const levels = [FLOOR.lobby, FLOOR.deck];
   list.push(sheet(3, hw, x1, 0, top, z1, 30), sheet(3, x0, -hw, 0, top, z1, 30));
+  const a = x0 - 0.22, c = x1 + 0.22, deck = FLOOR.deck; // who rides is seen through it
+  list.push(sheet(2, z1 + 0.06, SLAB.front, a, c, deck, 30), sheet(3, a, c, deck - 0.46, deck, SLAB.front, 30));
   levels.forEach((y, i) => list.push(sheet(3, -hw, hw, y + DOOR.height + 0.2, levels[i + 1] ?? top, z1, 30)));
   return merge(list);
 }

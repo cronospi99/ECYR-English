@@ -137,21 +137,25 @@ export function buildHotel(fine: boolean) {
   b.add('stone', sheet(2, WALL, 24, -S, x0, 0, step), tiles); b.add('stone', sheet(2, WALL, 24, x1, S, 0, step), tiles);
   b.add('stone', sheet(2, hole, 24, x0, x1, 0, step), tiles); b.add('stone', sheet(2, WALL, SHAFT.z0 - 0.1, x0, x1, 0, step), tiles);
   b.add('stone', sheet(2, WALL, SLAB.front, -S, x0, deck, step), tiles); b.add('stone', sheet(2, WALL, SLAB.front, x1, S, deck, step), tiles);
-  b.add('stone', sheet(2, hole, SLAB.front, x0, x1, deck, step), tiles);
   const slab = (a: number, c: number, z0: number, z1: number) => { // body of the upper floor: coffered underside
     b.add('stone', sheet(-2, z0, z1, a, c, under, step), { color: STONE, kind: 0.5 });
     b.walls.push([a, under, z0, c, deck, z1]);
   };
-  slab(-S, x0, WALL, SLAB.front); slab(x1, S, WALL, SLAB.front); slab(x0, x1, hole, SLAB.front);
+  slab(-S, x0, WALL, SLAB.front); slab(x1, S, WALL, SLAB.front);
   for (const x of [x0, x1]) b.box('metal', x, deck - 0.17, -0.85, 0.08, 0.42, 4.6, { color: BRASS, solid: false });
   for (let x = -S + 0.6; x < S; x += 2.3) if (x < x0 - 0.3 || x > x1 + 0.3) b.box('stone', x, under - 0.12, 0.45, 0.24, 0.24, 7.2, { color: PAINT, kind: KIND.paint, solid: false });
   // front of the slab: stepped brass with a shell over each column
-  b.box('stone', 0, deck - 0.2, SLAB.front + 0.02, S * 2, 0.5, 0.2, { color: DARK, kind: KIND.marble, solid: false });
-  b.box('metal', 0, deck + 0.05, SLAB.front + 0.06, S * 2, 0.09, 0.34, { color: BRASS, solid: false });
-  b.box('metal', 0, deck - 0.5, SLAB.front + 0.04, S * 2, 0.13, 0.3, { color: BRONZE, solid: false });
-  b.box('metal', 0, deck - 0.12, SLAB.front + 0.13, S * 2, 0.04, 0.05, { color: BRASS, b: 0, solid: false });
-  for (let x = -S + 0.4; x < S; x += 0.92) b.add('metal', chevron(0.5, 0.34, 0.09), { at: [x, deck - 0.42, SLAB.front + 0.09], color: BRONZE });
-  if (fine) rivets(b, [-15, deck - 0.5, SLAB.front + 0.2], [15, deck - 0.5, SLAB.front + 0.2], 66, FRONT, BRASS);
+  // in front of the door the floor is glass in a thin brass frame: whoever rides behind it is never out of sight
+  for (const [a, c] of [[-S, x0], [x1, S]] as const) {
+    b.box('stone', (a + c) / 2, deck - 0.2, SLAB.front + 0.02, c - a, 0.5, 0.2, { color: DARK, kind: KIND.marble, solid: false });
+    b.box('metal', (a + c) / 2, deck - 0.5, SLAB.front + 0.04, c - a, 0.13, 0.3, { color: BRONZE, solid: false });
+  }
+  for (const x of [x0, x1]) b.box('metal', x, deck - 0.22, SLAB.front + 0.06, 0.16, 0.62, 0.34, { color: BRASS, solid: false });
+  b.box('metal', (x0 + x1) / 2, deck - 0.5, SLAB.front + 0.04, x1 - x0, 0.05, 0.08, { color: BRASS, b: 0, solid: false });
+  for (let k = 1; k < 4; k++) b.box('metal', x0 + ((x1 - x0) * k) / 4, deck - 0.02, (hole + SLAB.front) / 2, 0.035, 0.05, SLAB.front - hole, { color: BRASS, b: 0, solid: false });
+  for (const [a, c, t] of [[-S, x0, 0.09], [x0, x1, 0.045], [x1, S, 0.09]] as const) b.box('metal', (a + c) / 2, deck + 0.05, SLAB.front + 0.06, c - a, t, t < 0.05 ? 0.1 : 0.34, { color: BRASS, solid: false });
+  for (let x = -S + 0.4; x < S; x += 0.92) if (x < x0 - 0.3 || x > x1 + 0.3) b.add('metal', chevron(0.5, 0.34, 0.09), { at: [x, deck - 0.42, SLAB.front + 0.09], color: BRONZE });
+  if (fine) { rivets(b, [-15, deck - 0.5, SLAB.front + 0.2], [x0 - 0.2, deck - 0.5, SLAB.front + 0.2], 29, FRONT, BRASS); rivets(b, [x1 + 0.2, deck - 0.5, SLAB.front + 0.2], [15, deck - 0.5, SLAB.front + 0.2], 25, FRONT, BRASS); }
   // railing: open enough to see the people behind it
   const post = lathe([[0.09, 0], [0.09, 0.07], [0.04, 0.12], [0.035, 0.86], [0.07, 0.9], [0.075, 0.98], [0.03, 1.02], [0.06, 1.08], [0.055, 1.15], [0, 1.18]], fine ? 9 : 5);
   for (let x = -16.9; x <= 17; x += 2.6) b.add('metal', post, { at: [x, deck + 0.09, SLAB.front], color: BRASS });
@@ -194,18 +198,27 @@ export function buildHotel(fine: boolean) {
 
   // ---- way out: a lit doorway with steps, a sunrise over it
   {
-    const { x, y, z, w, h } = EXIT, hw = w / 2, seg = fine ? 16 : 8, warm: RGB = [0.50, 0.19, 0.035];
-    b.box('stone', x, deck + 2.77, WALL - 0.05, 3.4, 5.55, 0.3, { color: DARK, kind: KIND.marble });
+    const { x, y, z, w, h } = EXIT, hw = w / 2, seg = fine ? 16 : 8, back = WALL - 1.0, SAND: RGB = [0.42, 0.29, 0.15], face = new THREE.Shape();
+    face.moveTo(-1.7, 0); face.lineTo(1.7, 0); face.lineTo(1.7, 5.55); face.lineTo(-1.7, 5.55); face.closePath(); face.holes.push(arch(new THREE.Path(), hw, 0.001, h, 1.0));
+    b.add('stone', extrude(face, 0.3, seg), { at: [x, deck, WALL - 0.2], color: DARK, kind: KIND.marble });
     for (const s of [-1, 1]) b.box('stone', x + s * 1.85, deck + 2.77, WALL - 0.25, 0.95, 5.55, 0.5, { color: PAINT, kind: KIND.paint, solid: false });
-    const lit = new THREE.Shape(); arch(lit, hw, 0, h, 1.0);
-    b.add('glow', extrude(lit, 0.02, seg), { at: [x, y + 0.02, z + 0.03], color: warm, kind: LIT.exit });
-    for (let k = 0; k < 5; k++) b.box('stone', x, y + 0.1 + k * 0.2, z + 0.34 - k * 0.06, w - 0.1 - k * 0.3, 0.2, 0.34, { color: [0.24, 0.19, 0.11], b: 0.02, solid: false });
-    for (const [o, i, d, c] of [[0.42, 0.22, 0.28, BRONZE], [0.2, 0, 0.42, BRASS]] as const) { const f = new THREE.Shape(); arch(f, hw + o, 0, h + o, 1 + o); f.holes.push(arch(new THREE.Path(), hw + i, 0.001, h + i, 1 + i)); b.add('metal', extrude(f, d, seg), { at: [x, y, z], color: c }); }
-    for (const s of [-1, 1]) { // two leaves thrown open, and the light of the stair between them
-      for (let k = 0; k < 3; k++) b.box('metal', x + s * (hw - 0.08 - k * 0.17), y + 1.35 + 0.08 * k, z + 0.26, 0.05, 2.5 + 0.2 * k, 0.05, { color: k ? BRONZE : BRASS, b: 0, solid: false });
-      for (let k = 0; k < 6; k++) b.box('metal', x + s * (hw - 0.25), y + 0.3 + k * 0.45, z + 0.26, 0.4, 0.045, 0.05, { rot: [0, 0, s * 0.5], color: BRASS, b: 0, solid: false });
+    // behind it: a lit stairwell, steps with brass edges up to a door with a round window
+    b.box('stone', x, y + 1.9, back - 0.05, w + 0.9, 3.9, 0.1, { color: SAND, kind: 0.5, solid: false });
+    for (const s of [-1, 1]) b.box('stone', x + s * (hw + 0.1), y + 1.9, WALL - 0.6, 0.2, 3.9, 0.9, { color: SAND, kind: 0.5, solid: false });
+    for (let k = 0; k < 5; k++) { const d = 1.0 - k * 0.17; b.box('stone', x, y + 0.09 + k * 0.18, back + d / 2, w, 0.18, d, { color: PALE, kind: 0.5, b: 0.015, solid: false }); b.box('metal', x, y + 0.165 + k * 0.18, back + d, w, 0.03, 0.03, { color: BRASS, b: 0, solid: false }); }
+    const dy = y + 0.9;
+    for (const s of [-1, 1]) {
+      b.box('wood', x + s * 0.42, dy + 0.9, back + 0.06, 0.8, 1.8, 0.08, { color: [0.34, 0.17, 0.075], b: 0.02, solid: false });
+      b.add('metal', lathe([[0.17, 0], [0.24, 0], [0.24, 0.05], [0.17, 0.05]], 14), { at: [x + s * 0.42, dy + 1.25, back + 0.1], rot: FRONT, color: BRASS });
+      b.add('glow', lathe([[0.18, 0.02], [0, 0.03]], 14), { at: [x + s * 0.42, dy + 1.25, back + 0.1], rot: FRONT, color: [1.5, 0.95, 0.42], kind: LIT.exit });
+      b.box('metal', x + s * 0.1, dy + 0.85, back + 0.13, 0.035, 0.6, 0.04, { color: BRASS, b: 0, solid: false });
+      b.box('metal', x + s * 0.42, dy + 0.22, back + 0.11, 0.7, 0.24, 0.02, { color: BRASS, b: 0, solid: false });
+      b.add('metal', tube([[x + s * (hw - 0.12), y + 0.95, WALL - 0.1], [x + s * (hw - 0.12), y + 1.85, back + 0.12]], 0.03, 4, 6), { color: BRASS });
+      b.box('metal', x + s * 0.88, dy + 0.92, back + 0.09, 0.09, 1.95, 0.1, { color: BRASS, b: 0.01, solid: false });
     }
-    b.add('glow', prism([[-0.5, 1.0], [0.5, 1.0], [0.34, 2.5], [0, 2.85], [-0.34, 2.5]], 0.02), { at: [x, y, z + 0.06], color: [1.5, 0.72, 0.19], kind: LIT.exit });
+    b.box('metal', x, dy + 1.9, back + 0.09, 1.85, 0.1, 0.12, { color: BRASS, solid: false });
+    for (const s of [-1, 1]) b.add('glow', lathe([[0.05, 0], [0.08, 0.06], [0.08, 0.3], [0.05, 0.36]], 8), { at: [x + s * 1.06, dy + 1.05, back + 0.14], color: [3.2, 1.5, 0.45], kind: LIT.exit });
+    for (const [o, i, d, c] of [[0.42, 0.22, 0.28, BRONZE], [0.2, 0, 0.42, BRASS]] as const) { const f = new THREE.Shape(); arch(f, hw + o, 0, h + o, 1 + o); f.holes.push(arch(new THREE.Path(), hw + i, 0.001, h + i, 1 + i)); b.add('metal', extrude(f, d, seg), { at: [x, y, z], color: c }); }
     for (let k = -6; k <= 6; k++) { const a = k * 0.2; b.box('metal', x + Math.sin(a) * 1.72, y + h - 0.95 + Math.cos(a) * 1.72, z + 0.16, 0.09, 0.62 - Math.abs(k) * 0.02, 0.1, { rot: [0, 0, -a], color: k % 2 ? BRONZE : BRASS, b: 0.01, solid: false }); }
     for (const s of [-1, 1]) { b.add('glow', lathe([[0.1, 0], [0.14, 0.12], [0.14, 0.6], [0.09, 0.74]], 8), { at: [x + s * 2.15, y + 1.9, z + 0.5], color: [4.6, 2.2, 0.62], kind: LIT.exit }); b.add('metal', lathe([[0.03, -0.9], [0.05, -0.2], [0.18, -0.08], [0.2, 0]], 8), { at: [x + s * 2.15, y + 1.9, z + 0.5], color: BRASS }); b.add('metal', lathe([[0.2, 0], [0.08, 0.1], [0, 0.34]], 8), { at: [x + s * 2.15, y + 2.64, z + 0.5], color: BRASS }); }
     b.box('stone', x, deck + 0.02, z + 1.7, 2.2, 0.03, 2.6, { color: [0.12, 0.1, 0.05], kind: 0.5, b: 0, solid: false });

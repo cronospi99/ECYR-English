@@ -88,7 +88,7 @@ export const feedback = {
 
 const BUZZ: Partial<Record<FeedbackEvent, number | number[]>> = {
   select: 8, slot: 18, jam: 35, predictFalse: [20, 50, 20], board: 10, unboard: 8, cross: 25, conflict: [30, 40, 30],
-  flare: [50, 40, 50], raftSwept: [60, 40, 30], bridgeFalls: 70, rewind: [10, 30, 10, 30, 10], star: 20, win: [30, 60, 30, 60, 60], doorOpen: 40,
+  flare: [50, 40, 50], raftSwept: [60, 40, 30], bridgeFalls: 70, rewind: [10, 30, 10, 30, 10], star: 20, win: [30, 60, 30, 60, 60], doorOpen: 40, unseal: 40,
 };
 export function buzz(name: FeedbackEvent) {
   const p = BUZZ[name];

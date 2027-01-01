@@ -70,7 +70,7 @@ if (SINGLE) {
   const art = Object.fromEntries(fs.readdirSync(pictures).filter((f) => f.endsWith('.webp'))
     .map((f) => [f.slice(0, -5), `data:image/webp;base64,${fs.readFileSync(path.join(pictures, f)).toString('base64')}`]));
   // the final scene needs its files: here it "fails to load" and the game falls back to the plain board
-  const noScene = { name: 'no-final-scene', enforce: 'pre', resolveId: (id) => (id.endsWith('/sceneAdapter') ? '\0no-scene' : null), load: (id) => (id === '\0no-scene' ? 'export const createScene = () => Promise.reject(new Error("not in the single file"));' : null) };
+  const noScene = { name: 'no-final-scene', enforce: 'pre', resolveId: (id) => (/(Adapter(\.ts)?|\/vault)$/.test(id) ? '\0no-scene' : null), load: (id) => (id === '\0no-scene' ? 'export const createScene = () => Promise.reject(new Error("not in the single file")); export const createVaultView = () => { throw new Error("not in the single file"); };' : null) };
   const result = await build({
     ...base,
     plugins: [noScene, react()],

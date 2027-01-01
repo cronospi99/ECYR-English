@@ -26,7 +26,7 @@ export const LAMPS: LampSpot[] = [
   { x: 8.7, z: -2.55, y0: 3.0, y1: 3.9, r: 0.2, c: [6.5, 2.9, 0.75], haze: 0.8, group: 'lobby' },
   { x: -11.5, z: -2.55, y0: 3.0, y1: 3.9, r: 0.2, c: [6.5, 2.9, 0.75], haze: 0.8, group: 'lobby' },
   { x: 0, z: 0, y0: 2.2, y1: 2.5, r: 0.45, c: [5.2, 2.6, 0.9], haze: 0.5, group: 'cabin' },
-  { x: EXIT.x, z: WALL, y0: 6.3, y1: 8.7, r: 0.7, c: [3.6, 2.2, 0.95], haze: 0.6, group: 'exit' },
+  { x: EXIT.x, z: WALL - 0.6, y0: 6.5, y1: 8.7, r: 0.6, c: [1.9, 1.05, 0.38], haze: 0.6, group: 'exit' },
   { x: -6.9, z: -2.55, y0: 8.7, y1: 9.6, r: 0.2, c: [6.5, 2.9, 0.75], haze: 0.9, group: 'deck' },
   { x: 8.9, z: -2.55, y0: 8.7, y1: 9.6, r: 0.2, c: [6.5, 2.9, 0.75], haze: 0.9, group: 'deck' },
   { x: 0.9, z: WALL - 0.4, y0: 2.0, y1: 9.5, r: 2.0, c: [0.1, 0.3, 0.31], haze: 0.05, group: 'sea' },

@@ -1,11 +1,13 @@
 /* Title and level screens over the bronze door. Choosing a level opens it. */
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { t, tx, type Tx } from '@/lib/gameLang';
 import { feedback } from '../feedback';
 import type { DifficultyId } from '../rules';
 import * as S from '../session';
 import { MODES } from '../modes';
-import { art } from './assets';
+import type { DoorPlan } from '../audio';
+import type { Quality } from '../view';
+import Door from './Door';
 import { Emblem, Star } from './Art';
 import { Btn, LangSwitch } from './bits';
 import { Lock, ModeMark, Rig } from './Deco';
@@ -22,51 +24,6 @@ export const DIFFICULTY: Record<DifficultyId, { name: Tx; cefr: string; text: Tx
   hard: { name: ['Hard', 'Difícil'], cefr: 'B1–C1', text: ['+ third, mixed, inversions', '+ third, mixed, inversiones'] },
 };
 
-const portrait = '(orientation: portrait)';
-const watch = (f: () => void) => { const m = matchMedia(portrait); m.addEventListener('change', f); return () => m.removeEventListener('change', f); };
-const usePortrait = () => useSyncExternalStore(watch, () => matchMedia(portrait).matches, () => false);
-
-/** A box on the door picture, from pixels of the 1920x1080 original. */
-function at(tall: boolean, x: number, y: number, w: number, h: number): CSSProperties {
-  const [ox, W] = tall ? [720, 1170] : [0, 1920];
-  return { left: `${((x - ox) / W) * 100}%`, top: `${(y / 1080) * 100}%`, width: `${(w / W) * 100}%`, height: `${(h / 1080) * 100}%` };
-}
-
-const OPEN_MS = 1550;
-
-function Door({ opening, still, onOpened }: { opening: boolean; still: boolean; onOpened: () => void }) {
-  const tall = usePortrait();
-  const done = useRef(onOpened);
-  useEffect(() => { done.current = onOpened; });
-  useEffect(() => {
-    if (!opening) return;
-    feedback.emit('doorWheel');
-    const swing = setTimeout(() => feedback.emit('doorOpen'), still ? 0 : 620);
-    const end = setTimeout(() => done.current(), still ? 250 : OPEN_MS);
-    const skip = () => done.current();
-    // armed a moment later, so the tap that chose the level does not skip
-    const arm = setTimeout(() => { addEventListener('pointerdown', skip); addEventListener('keydown', skip); }, 120);
-    return () => {
-      clearTimeout(swing); clearTimeout(end); clearTimeout(arm);
-      removeEventListener('pointerdown', skip); removeEventListener('keydown', skip);
-    };
-  }, [opening, still]);
-  return (
-    <div className={`cnd-door${opening ? ' opening' : ''}`} aria-hidden>
-      <div className="cnd-door-pic">
-        <img className="cnd-door-bg" src={art(tall ? 'menu-tall' : 'menu-wide')} alt="" />
-        <img className="cnd-beyond" src={art('beyond')} alt="" style={at(tall, 978, 113, 656, 656)} />
-        <div className="cnd-leaf" style={at(tall, 968, 103, 676, 676)}>
-          <img src={art('door')} alt="" />
-          <img className="cnd-wheel" src={art('wheel')} alt="" />
-        </div>
-        <img className="cnd-bolt l" src={art('bolt-l')} alt="" style={at(tall, 964, 440, 230, 54)} />
-        <img className="cnd-bolt r" src={art('bolt-r')} alt="" style={at(tall, 1416, 440, 246, 54)} />
-      </div>
-    </div>
-  );
-}
-
 const Stars = ({ n }: { n: number }) => (
   <span className="cnd-ministars" role="img" aria-label={`${n}/3 ${t('stars', 'estrellas')}`}>
     {[0, 1, 2].map((i) => <Star key={i} on={i < n} />)}
@@ -77,6 +34,13 @@ interface Props {
   screen: Screen;
   cases: boolean;
   still: boolean;
+  paused: boolean;
+  quality: Quality;
+  /** Opening from the level screen: the short film. */
+  quick: boolean;
+  doorPlan: (fast: boolean) => DoorPlan;
+  /** Straight to the next level to finish. */
+  onStart: () => void;
   onPlay: () => void;
   onHard: () => void;
   onChoose: (d: DifficultyId, variant: number) => void;
@@ -86,8 +50,9 @@ interface Props {
   onExit?: () => void;
 }
 
-export default function Menu({ screen, cases, still, onPlay, onHard, onChoose, onBack, onSettings, onDoorDone, onExit }: Props) {
+export default function Menu({ screen, cases, still, paused, quality, quick, doorPlan, onStart, onPlay, onHard, onChoose, onBack, onSettings, onDoorDone, onExit }: Props) {
   const [picked, setPicked] = useState<DifficultyId>('easy');
+  const [hover, setHover] = useState(false);
   const head = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     if (screen === 'levels') head.current?.focus({ preventScroll: true });
@@ -100,7 +65,7 @@ export default function Menu({ screen, cases, still, onPlay, onHard, onChoose, o
   const levelStars = (d: DifficultyId) => Math.floor(Array.from({ length: S.caseCount(d) }, (_, v) => stars(d, v)).reduce((a, b) => a + b, 0) / S.caseCount(d));
   return (
     <main className={`cnd-screen cnd-menu-screen ${screen}`}>
-      <Door opening={screen === 'opening'} still={still} onOpened={onDoorDone} />
+      <Door opening={screen === 'opening'} quick={quick} still={still} paused={paused} hover={hover} quality={quality} doorPlan={doorPlan} onOpened={onDoorDone} />
       {screen === 'title' && (
         <Rig className="cnd-menu">
         <div className="cnd-panel">
@@ -113,8 +78,9 @@ export default function Menu({ screen, cases, still, onPlay, onHard, onChoose, o
           </header>
           <p className="cnd-lead">{t('A broken bridge, a fast river and people who must get across. The world obeys your sentences: spend as few tides as you can.',
             'Un puente roto, un río con fuerza y gente que tiene que cruzar. El mundo obedece tus oraciones: gasta las menos mareas posibles.')}</p>
-          <Btn lit className="cnd-wide cnd-play-btn" data-testid="play" onClick={onPlay}>{t('Play', 'Jugar')}</Btn>
+          <Btn lit className="cnd-wide cnd-play-btn" data-testid="play" onClick={onStart} onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} onFocus={() => setHover(true)} onBlur={() => setHover(false)}>{t('Play', 'Jugar')}</Btn>
           <div className="cnd-menu-foot">
+            <Btn data-testid="levels-open" onClick={onPlay}>{t('Levels', 'Niveles')}</Btn>
             <Btn data-testid="settings" onClick={onSettings}>{t('Settings', 'Ajustes')}</Btn>
             {onExit && <Btn onClick={onExit}>{t('Exit', 'Salir')}</Btn>}
             <LangSwitch />

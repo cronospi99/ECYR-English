@@ -1,6 +1,7 @@
 /* Hangs the score (audio/) and the buzz on the feedback bus. */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { createScore, type Impact, type RiverScore } from '../audio';
+import { createScore, type DoorPlan, type Impact, type RiverScore } from '../audio';
+import { doorTimes } from '../audio/door';
 import { buzz, feedback, type ScoreScene, type ScoreState } from '../feedback';
 import { getSettings, useSettings } from './settings';
 
@@ -20,7 +21,7 @@ export function useScore(scene: ScoreScene, state: ScoreState | null, paused: bo
   }, []);
 
   useEffect(() => feedback.on(({ name, data }) => {
-    if (name === 'doorWheel') setLamps(null);
+    if (name === 'wheel') setLamps(null);
     score?.cue(name, data);
     if (getSettings().vibration) buzz(name);
   }), [score]);
@@ -58,5 +59,9 @@ export function useScore(scene: ScoreScene, state: ScoreState | null, paused: bo
   }, [score, paused]);
 
   const impact = useCallback((hit: Impact) => score?.impact(hit), [score]);
-  return { lamps, impact };
+  const latest = useRef<RiverScore | null>(null);
+  useEffect(() => { latest.current = score; }, [score]);
+  const doorPlan = useCallback((fast: boolean): DoorPlan => latest.current?.doorPlan({ fast }) ?? doorTimes(fast), []);
+
+  return { lamps, impact, doorPlan };
 }

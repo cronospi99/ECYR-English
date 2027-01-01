@@ -22,6 +22,8 @@ export interface Flow {
 
 export type FlowEvent =
   | { type: 'play' }
+  /** The Play button: straight through the hatch. */
+  | { type: 'start'; target: Target }
   | { type: 'hard' }
   | { type: 'choose'; target: Target }
   | { type: 'doorDone' }
@@ -54,6 +56,8 @@ export function flowReducer(f: Flow, e: FlowEvent): Flow {
   switch (e.type) {
     case 'play':
       return f.screen === 'title' && !f.overlays.length ? { ...f, screen: 'levels', cases: false } : f;
+    case 'start':
+      return f.screen === 'title' && !f.overlays.length ? { ...f, screen: 'opening', cases: false, target: e.target, run: f.run + 1 } : f;
     case 'hard':
       return f.screen === 'levels' ? { ...f, cases: true } : f;
     case 'choose':

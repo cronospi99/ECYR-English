@@ -17,9 +17,13 @@ export function freeArea(f: Frame) {
 }
 export function look(name: string, f: Frame, at: (name: string) => THREE.Vector3 | null): Look | null {
   const tall = shapeOf(f.width, f.height) === 'tall';
-  if (name === 'all') return { points: [[-8.4, 0, 4.1], [8.4, 0, 4.1], [-3, CEILING - 0.15, 0], [5, CEILING - 0.15, 0]], pitch: 5.4, yaw: -2, fov: tall ? 30 : 23 };
-  if (name === 'bottom') return { points: [...people('lobby'), [-1.4, 3.3, 1.5], [2.9, 0, 3.6]], pitch: 9, yaw: 0, fov: 24 };
-  if (name === 'top') return { points: [...people('deck'), [0, 9.2, 1.5], [0, 5.5, 4.1]], pitch: 7, yaw: 0, fov: 24 };
+  if (name === 'all') return { points: [[-8.4, 0, 4.1], [8.4, 0, 4.1], [-3, CEILING - 0.45, 0], [5, CEILING - 0.45, 0]], pitch: 5.4, yaw: -2, fov: tall ? 30 : 23 };
+  if (name === 'bottom' || name === 'top') {
+    // as wide as the people; a screen with height to spare sees the lift above them, not more floor below
+    const all = people(name === 'top' ? 'deck' : 'lobby'), free = freeArea(f), xs = all.map((p) => p[0]), wide = Math.max(...xs) - Math.min(...xs);
+    const room = Math.min(13, Math.max(3.9, (wide * 1.03 * free.height) / free.width)), low = (name === 'top' ? FLOOR.deck : 0) - 0.55 - Math.max(0, room - 7) * 0.12;
+    return { points: [...all, [0, low, 3], [0, low + room * 0.97, 1.5]], pitch: name === 'top' ? 7 : 8, yaw: 0, fov: 24 };
+  }
   const c = at(name);
   if (!c) return null;
   if (name === 'cabin') { const y = THREE.MathUtils.clamp(c.y, FLOOR.lobby, FLOOR.deck); return { points: [[-1.9, y - 0.5, 1.6], [3.3, y - 0.5, 1.6], [-1.9, y + CABIN.height + 0.9, 1.2], [3.3, y + CABIN.height + 0.9, 1.2]], pitch: 7, yaw: -4, fov: 24 }; }

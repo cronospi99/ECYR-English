@@ -31,9 +31,9 @@ type Spot = readonly [x: number, y: number, z: number, facing: number];
 /** Two places per group on each floor; facing 0 = towards +Z. The first guard of the lobby stands at the lever. */
 export const PEOPLE: Record<'lobby' | 'deck', Record<Kind, readonly [Spot, Spot]>> = {
   lobby: {
-    X: [[-6.0, 0, 2.7, 0.7], [-4.9, 0, 3.5, 0.5]],
-    Y: [[-2.75, 0, 2.3, 0.6], [-3.8, 0, 2.4, 0.6]],
-    Z: [[4.0, 0, 3.2, -0.5], [5.2, 0, 2.6, -0.7]],
+    X: [[-4.75, 0, 2.5, 0.6], [-4.05, 0, 3.5, 0.45]],
+    Y: [[-2.75, 0, 2.3, 0.5], [-3.35, 0, 3.0, 0.5]],
+    Z: [[3.55, 0, 3.2, -0.45], [4.4, 0, 2.5, -0.6]],
   },
   deck: {
     X: [[-5.6, 6, 2.7, 0.6], [-4.5, 6, 3.3, 0.4]],
@@ -76,7 +76,7 @@ export const LEVELS = 11;
 /** What changes from one state to another; everything drawn comes from these numbers. */
 export const CHANNEL = { lift: 0, jam: 1, lower: 2, upper: 3, lobby: 4, cabin: 5, tank: 6, pump: 7, brake: 8, light: 9, grip: 10 } as const;
 export const CHANNELS = 11;
-export const WATER = { high: 0.95, low: 0.05, perTide: 0.012, cabin: 0.5 } as const;
+export const WATER = { high: 0.47, low: 0.05, perTide: 0.006, cabin: 0.42 } as const;
 const MARK = { empty: 0.04, half: 0.5, full: 1 } as const;
 const GRIP = { rusted: 0, worn: 0.25, tight: 0.7 } as const;
 export type Shown = Pick<LiftState, 'vars' | 'raftSide' | 'tides'>;
@@ -87,7 +87,7 @@ export function channelsOf(s: Shown, out = new Float64Array(CHANNELS)) {
   out[C.jam] = v.cable === 'jammed' ? 1 : 0;
   out[C.lower] = !up && v.doors === 'bottom' ? 1 : 0;
   out[C.upper] = up || v.doors === 'top' ? 1 : 0;
-  // Every tide leaves a little more water down there.
+  // Every tide leaves a little more water down there; it never goes over the thighs (0.62 m).
   out[C.lobby] = (v.lobby === 'high' ? WATER.high : WATER.low) + Math.min(25, s.tides) * WATER.perTide;
   out[C.cabin] = v.cabin === 'wet' ? WATER.cabin : 0;
   out[C.tank] = up ? MARK.empty : MARK[v.tank];
