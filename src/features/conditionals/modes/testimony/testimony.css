@@ -89,7 +89,8 @@ button.tes-record:hover { border-color: var(--ember); }
 .tes-quote.on .tes-listen .tes-icon { animation: tes-pulse .7s ease-in-out infinite alternate; }
 @keyframes tes-pulse { to { transform: scale(1.18); } }
 .cnd.still .tes-listen .tes-icon { animation: none !important; }
-.tes-asked { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+.cnd .tes-later { min-height: 44px; margin-left: auto; }
+.tes-asked { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; }
 .tes-asked em { font-style: normal; color: #ffb3a4; } .tes-asked span { color: #ffe0a8; }
 .tes-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cnd .tes-jammed { border-image-source: url(../../ui/art/frame-red.svg); text-decoration: line-through; opacity: .75; }
