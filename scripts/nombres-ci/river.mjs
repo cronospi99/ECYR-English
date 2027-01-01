@@ -21,6 +21,8 @@ for (let i = 0; i < 40 && !(await has(`[data-level="${level}"]`)); i++) await pa
 await tap(`[data-level="${level}"]`); await page.waitForTimeout(800);
 if (await has('[data-case="0"]')) await tap('[data-case="0"]');
 await page.waitForSelector('[data-action]', { timeout: 60000 });
+if (view !== 'real') await page.waitForTimeout(800); else { await page.waitForFunction(() => !document.querySelector('.cnd-loading'), null, { timeout: 150000 }).catch(() => fail('the scene did not load')); await page.waitForTimeout(2500); }
+await shot('0-plan');
 const PLAN = ['place-crank', 'close-gate', 'untie-rope', 'recover-rope', 'tie-guide', 'collect-planks', 'reinforce', 'board'];
 for (let i = 0; i < 160 && !(await has('.cnd-cross .cnd-crew')); i++) {
   if (await has('[data-kind="yes"]')) await tap('[data-kind="yes"]');
