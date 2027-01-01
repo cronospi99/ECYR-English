@@ -71,7 +71,9 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
 
 ### 2b. Menú en 3D y paso entre mapas (pedido del usuario)
 - Título elegido: **Consequence Engine**.
-- [ ] `vault/`: la compuerta y todo el fondo del menú modelados en 3D. Referencia: `docs/arte-condicionales/menu-base.jpg`.
+- [x] `vault/`: compuerta y fondo del menú en 3D (`createVaultView`), probados con `scripts/test-conditionals-vault.mjs`.
+      Página de prueba: `scripts/conditionals-vault-lab.html`. Falta conectarla en `ui/`.
+- **Ojo:** `vault/wet.ts` adapta textos de `scene/materials.ts` y `scene/sea.ts`; si cambian, revisar óxido, vetas y reflejos.
 - [ ] Al pulsar **Play**: gira el volante, salen los cerrojos, se abre la puerta, el agua inunda la pantalla, fundido a negro y
       aparece el mapa. Se puede saltar. Liberar la escena del menú antes de crear la del mapa.
 - [x] Sonido de la apertura en `audio/door.ts` (`score.doorPlan()` da los tiempos). Falta conectarlo en `ui/Menu.tsx`.

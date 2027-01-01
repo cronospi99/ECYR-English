@@ -60,7 +60,8 @@ pisos en computador y sigue a la cabina en celular. Mismos límites que el río.
 ## Orden y estado
 - [x] Motor de reglas ampliado sin cambiar el río; `maps/lift.ts`; movimiento en `physics/lift/`; `npm run test:conditionals-lift`.
 - [ ] Conectar en `session.ts` (hoy usa `RIVER` fijo en la caché y en `caseCount`). Pasar `rideOf(state, load, def)` a `playTo`.
-- [ ] Oraciones en inglés con ayuda en español, y auditoría.
+- [x] Oraciones en inglés con ayuda en español: `sentences-lift.ts`.
+- [ ] Auditoría de esas oraciones. `ui/text.tsx` debe usar `LIFT_GLOSSARY` en este mapa.
 - [ ] Escena 3D del atrio.
 - [ ] Interfaz: pesos, balanza de la cabina y vista de respaldo.
 - [ ] Música: variación del tema con el ritmo de la polea.

@@ -10,21 +10,21 @@ export interface Line { en: string; es: string }
 export interface BadLine extends Line { why: Tx; fix: Line }
 export interface Trio { yes: Line; no: Line; bad: readonly BadLine[] }
 
-const L = (en: string, es: string): Line => ({ en, es });
+export const L = (en: string, es: string): Line => ({ en, es });
 /** Wrong form, its Spanish meaning (also the meaning of the fix), the corrected English and why. */
-const B = (en: string, es: string, fix: string, why: Tx): BadLine => ({ en, es, fix: { en: fix, es }, why });
+export const B = (en: string, es: string, fix: string, why: Tx): BadLine => ({ en, es, fix: { en: fix, es }, why });
 
 type W = [string, string];
-const WILL = (ok: string): W => [`After "will" use the base form of the verb: "${ok}".`, `Después de "will" va el verbo en forma base: "${ok}".`];
-const NO_TO = (ok: string): W => [`After "will" there is no "to": "${ok}".`, `Después de "will" no va "to": "${ok}".`];
-const NO_BE = (ok: string): W => [`Do not put "be" before another base verb: "${ok}".`, `No pongas "be" antes de otro verbo en forma base: "${ok}".`];
-const SUBJ = (ok: string): W => [`An English verb needs a subject: "${ok}".`, `En inglés el verbo necesita sujeto: "${ok}".`];
-const NEG = (ok: string): W => [`Make the negative with "won’t" + base form: "${ok}".`, `El negativo se forma con "won’t" + forma base: "${ok}".`];
-const CAN = (ok: string): W => [`"Will" and "can" cannot go together: "${ok}".`, `"Will" y "can" no van juntos: "${ok}".`];
-const MUST = (ok: string): W => [`"Will" and "must" cannot go together: "${ok}".`, `"Will" y "must" no van juntos: "${ok}".`];
-const GOING = (ok: string): W => [`"Going to" needs "am/is/are" before it: "${ok}".`, `"Going to" necesita "am/is/are" delante: "${ok}".`];
-const NOT_WOULD = (ok: string): W => [`In the "if" part use "had" + past participle, not "would have": "${ok}".`, `En la parte con "if" va "had" + participio, no "would have": "${ok}".`];
-const PART = (ok: string): W => [`Use the past participle here: "${ok}".`, `Aquí va el participio: "${ok}".`];
+export const WILL =(ok: string): W => [`After "will" use the base form of the verb: "${ok}".`, `Después de "will" va el verbo en forma base: "${ok}".`];
+export const NO_TO = (ok: string): W => [`After "will" there is no "to": "${ok}".`, `Después de "will" no va "to": "${ok}".`];
+export const NO_BE = (ok: string): W => [`Do not put "be" before another base verb: "${ok}".`, `No pongas "be" antes de otro verbo en forma base: "${ok}".`];
+export const SUBJ = (ok: string): W => [`An English verb needs a subject: "${ok}".`, `En inglés el verbo necesita sujeto: "${ok}".`];
+export const NEG = (ok: string): W => [`Make the negative with "won’t" + base form: "${ok}".`, `El negativo se forma con "won’t" + forma base: "${ok}".`];
+export const CAN = (ok: string): W => [`"Will" and "can" cannot go together: "${ok}".`, `"Will" y "can" no van juntos: "${ok}".`];
+export const MUST = (ok: string): W => [`"Will" and "must" cannot go together: "${ok}".`, `"Will" y "must" no van juntos: "${ok}".`];
+export const GOING = (ok: string): W => [`"Going to" needs "am/is/are" before it: "${ok}".`, `"Going to" necesita "am/is/are" delante: "${ok}".`];
+export const NOT_WOULD = (ok: string): W => [`In the "if" part use "had" + past participle, not "would have": "${ok}".`, `En la parte con "if" va "had" + participio, no "would have": "${ok}".`];
+export const PART =(ok: string): W => [`Use the past participle here: "${ok}".`, `Aquí va el participio: "${ok}".`];
 
 /* ---------- First conditional: the real actions ---------- */
 
@@ -296,7 +296,7 @@ export interface Gap {
   yes: string;
   others: readonly { text: string; why: Tx }[];
 }
-const gap = (en: string, es: string, yes: string, ...others: [string, string, string][]): Gap => ({
+export const gap = (en: string, es: string, yes: string, ...others: [string, string, string][]): Gap => ({
   frame: L(en, es), yes, others: others.map(([text, whyEn, whyEs]) => ({ text, why: [whyEn, whyEs] })),
 });
 
@@ -400,7 +400,7 @@ const bare = (ok: string): Tx => [`After "would" use the base form of the verb: 
 
 /** In a second conditional the cards share the idea: only the verb form changes.
     verbs = [right, with "will", then other wrong forms]. */
-const second = (cond: Line, verbs: string[], rest: string, es: string, base: string): WhatIf => ({
+export const second = (cond: Line, verbs: string[], rest: string, es: string, base: string): WhatIf => ({
   cond,
   yes: L(`${verbs[0]} ${rest}`, es),
   bad: verbs.slice(1).map((v, i) => ({ ...L(`${v} ${rest}`, es), why: i === 0 ? WOULD : bare(base) })),
@@ -477,7 +477,7 @@ export const MISHAP: Record<Stumble, Tx> = {
 
 const past: [string, string] = ['The result is about now: "would" + base form, not "will".', 'El resultado habla del presente: "would" + forma base, no "will".'];
 const form = (ok: string): [string, string] => [`Check the verb after "would": "${ok}".`, `Revisa el verbo después de "would": "${ok}".`];
-const mixed = (en: string, es: string, yes: string, wrong1: string, wrong2: string): Gap =>
+export const mixed = (en: string, es: string, yes: string, wrong1: string, wrong2: string): Gap =>
   gap(en, es, yes, [wrong1, ...past], [wrong2, ...form(yes)]);
 
 export function epilogue(h: { reinforced: boolean; guide: boolean; burnt: boolean; neededRaft: boolean }): Gap[] {

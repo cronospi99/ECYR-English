@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Test page of the menu vault. ?q=low|medium|high & t=second (still picture) & reduced & free=x,y,w,h. Keys: Enter opens, Esc skips, R closes. -->
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vault lab</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{position:fixed;inset:0;width:100%;height:100%;display:block}pre{position:fixed;left:8px;bottom:8px;margin:0;color:#9db;font:11px monospace}</style>
+<canvas id="c"></canvas><pre id="log"></pre>
+<script type="module">
+import { createVaultView } from '/src/features/conditionals/vault/index.ts';
+const q = new URLSearchParams(location.search), log = document.getElementById('log'), c = document.getElementById('c');
+const make = () => createVaultView(c, { tier: q.get('q') || 'medium', reduced: q.has('reduced') });
+const vault = make(), free = q.get('free')?.split(',').map(Number);
+const size = () => vault.resize({ width: innerWidth, height: innerHeight, ...(free ? { free: { x: free[0], y: free[1], w: free[2], h: free[3] } } : {}) });
+size(); addEventListener('resize', size);
+const open = (o = {}) => vault.open({ onCue: (n, t) => { window.cues.push([n, +t.toFixed(3), Math.round(performance.now() - window.t0)]); if (!q.has('bare')) log.textContent += `${n} ${t.toFixed(2)}\n`; }, ...o });
+window.cues = []; window.t0 = performance.now(); window.vault = vault; window.lab = { open: (o) => { window.cues = []; window.t0 = performance.now(); return open(o); } };
+addEventListener('keydown', (e) => { if (e.key === 'Enter') lab.open({ quick: e.shiftKey }); if (e.key === 'Escape') vault.skip(); if (e.key === 'r') { vault.reset(); log.textContent = ''; } });
+await vault.ready;
+if (q.has('t')) { vault.setPaused(true); vault.still(+q.get('t')); }
+window.ready = true;
+</script></html>
