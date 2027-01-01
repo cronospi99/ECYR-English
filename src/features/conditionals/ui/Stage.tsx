@@ -32,6 +32,8 @@ const LABELS: Record<MapId, readonly (readonly [string, string])[]> = {
   river: ['gate', 'crank', 'planks', 'rope', 'raft', 'net'].map((n) => [n, n] as const),
   lift: LIFT_LABELS.map((n) => [n, mapOf('lift').parts[n].en.replace(/^the | \(.*\)$/g, '')] as const),
 };
+/** Labels that stay at the edge, with an arrow, when their thing is out of the picture at one side. */
+const POINTED: readonly string[] = ['generator'] satisfies readonly LiftPiece[];
 const LOADING: Record<MapId, Tx> = { river: ['Opening the sluice…', 'Abriendo la esclusa…'], lift: ['Calling the lift…', 'Llamando al ascensor…'] };
 const showFps = new URLSearchParams(location.search).has('fps');
 
@@ -208,7 +210,9 @@ function place(c: SceneController, layer: HTMLDivElement) {
   const fixed = placed.length;
   for (const el of layer.children as HTMLCollectionOf<HTMLElement>) {
     const at = c.project(el.dataset.anchor as Target);
-    if (!at?.visible) { el.style.visibility = 'hidden'; continue; }
+    const off = at && !at.visible && POINTED.includes(el.dataset.anchor!) && at.y > 0 && at.y < H ? (at.x < 0 ? 'left' : at.x > W ? 'right' : '') : '';
+    if (el.dataset.off !== off) el.dataset.off = off;
+    if (!at || (!at.visible && !off)) { el.style.visibility = 'hidden'; continue; }
     const w = el.offsetWidth, h = el.offsetHeight;
     const l = Math.max(2, Math.min(W - w - 2, at.x - w / 2));
     let t = Math.max(2, Math.min(H - h - 2, at.y - h));

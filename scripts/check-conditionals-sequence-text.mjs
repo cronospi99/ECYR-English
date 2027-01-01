@@ -32,7 +32,10 @@ for (const c of S.CASES) {
     table.push(`| ${s.id} | ${right[0].en} | ${right[1].en} | ${right[0].es} |`);
     for (const l of right) {
       ok(full(l) && l.en.length <= 80, `${c.id} ${s.id}: ${l.en} (${l.en.length})`);
-      ok(!seen.has(l.en), `${c.id} ${s.id} reads the same as ${seen.get(l.en)}`);
+      ok(!seen.has(l.en) || seen.get(l.en) === s.id, `${c.id} ${s.id} reads the same as ${seen.get(l.en)}`);
+      if (s.say === 'until') ok(!/^until/i.test(l.en), `${c.id} ${s.id}: "until" first also says when it starts`);
+      ok((l.en.match(/the cabin/gi) ?? []).length < 2 && (l.es.match(/la cabina/gi) ?? []).length < 2, `${c.id} ${s.id}: two cabins`);
+      ok(!/(Antes|antes|Después|después) de que (soltemos|abramos|cerremos|llenemos|enganchemos|calentemos|saquemos|dejemos|extendamos)/.test(l.es), `${c.id} ${s.id}: ${l.es}`);
       seen.set(l.en, s.id);
       if (l.en.length > longest.length) longest = l.en;
     }

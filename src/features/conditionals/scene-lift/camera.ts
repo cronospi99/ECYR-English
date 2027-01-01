@@ -8,6 +8,8 @@ import { CEILING } from './layout';
 type V = readonly [number, number, number];
 export interface Look { points: V[]; pitch: number; yaw: number; fov: number }
 const people = (floor: 'lobby' | 'deck'): V[] => Object.values(PEOPLE[floor]).flat().flatMap(([x, y, z]) => [[x - 0.45, y - 0.1, z], [x + 0.45, y + 1.95, z]] as V[]);
+/** Pixels kept free beside the outermost person on a phone. */
+const EDGE = 26;
 export const ALIAS: Record<string, string> = { near: 'bottom', far: 'top', departure: 'bottom', lobby: 'bottom', arrival: 'top', deck: 'top', door: 'exit', raft: 'cabin' };
 
 /** Part of the canvas the interface leaves free, unless the caller says otherwise. */
@@ -20,7 +22,10 @@ export function look(name: string, f: Frame, at: (name: string) => THREE.Vector3
   if (name === 'all') return { points: [[-8.4, 0, 4.1], [8.4, 0, 4.1], [-3, CEILING - 0.45, 0], [5, CEILING - 0.45, 0]], pitch: 5.4, yaw: -2, fov: tall ? 30 : 23 };
   if (name === 'bottom' || name === 'top') {
     // as wide as the people; a screen with height to spare sees the lift above them, not more floor below
-    const all = people(name === 'top' ? 'deck' : 'lobby'), free = freeArea(f), xs = all.map((p) => p[0]), wide = Math.max(...xs) - Math.min(...xs);
+    const all = people(name === 'top' ? 'deck' : 'lobby'), free = freeArea(f), xs = all.map((p) => p[0]), left = Math.min(...xs), right = Math.max(...xs);
+    // a narrow screen keeps air at the sides: nobody stands against the edge of a phone
+    const air = tall ? ((right - left) * EDGE) / (free.width - 2 * EDGE) : 0, wide = right - left + 2 * air;
+    if (air) all.push(...all.filter((p) => p[0] === left || p[0] === right).map(([x, y, z]) => [x === left ? x - air : x + air, y, z] as V));
     const room = Math.min(13, Math.max(3.9, (wide * 1.03 * free.height) / free.width)), floor = (name === 'top' ? FLOOR.deck : 0) - 0.55 - Math.max(0, room - 7) * 0.12;
     // upstairs the height to spare ends at the ceiling: from there on, the lobby below is worth more
     const low = name === 'top' ? Math.min(floor, CEILING + 0.9 - room) : floor;

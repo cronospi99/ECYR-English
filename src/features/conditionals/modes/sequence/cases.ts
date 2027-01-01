@@ -70,6 +70,7 @@ export function sentencesOf(c: Case): Sentence[] {
       if (can('as-soon-as') && ends) out.push(sentence('as-soon-as', step, of));
     }
     for (const of of c.signals) {
+      if (of === 'valve' && step === 'open-vent') continue; // it closes because we opened it: nothing to say
       if (can('when')) out.push(sentence('when', step, of));
       else if (can('after') && of !== 'tide') out.push(sentence('after', step, of));
       if (can('as-soon-as')) out.push(sentence('as-soon-as', step, of));

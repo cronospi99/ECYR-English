@@ -25,18 +25,19 @@ export const LEVEL: Record<SequenceLevel, { three: number; two: number; undos: n
     - bare: «As soon as the bell RING»                 (only with an instrument, always singular)
     - missing-as: «As soon the bell rings»
     - by-for-until: «We'll keep the pump running BY the bell rings»
-    - until-for-by: «UNTIL the tide turns, we'll have opened the gate»
-    - participle: «we'll have OPEN the gate»           (only where the participle is another word) */
-export type Slip = 'clause-will' | 'with-to' | 'bare' | 'missing-as' | 'by-for-until' | 'until-for-by' | 'participle';
-/** "We'll have set the net": base form and participle are the same word, so it cannot be told wrong. */
-const SAME_PARTICIPLE: readonly StepId[] = ['set-net'];
+    - missing-time: «BY the tide turns, we'll have closed the gate»
+    - participle: «we'll have CLOSE the gate»          (only where it cannot be right)
+    Not used, because it can be good English: «We'll have closed the gate UNTIL the tide turns» (how long it stays closed). */
+export type Slip = 'clause-will' | 'with-to' | 'bare' | 'missing-as' | 'by-for-until' | 'missing-time' | 'participle';
+/** Base form and participle are the same word ("spread the net"), or the base form is also an adjective ("have the gate open"). */
+const SAME_PARTICIPLE: readonly StepId[] = ['set-net', 'open-outer', 'open-inner', 'open-vent'];
 export function slipsOf({ say, step, of }: Sentence): Slip[] {
   const out: Slip[] = ['clause-will'];
   if (say === 'before' || (say === 'after' && !isSignal(of))) out.push('with-to');
   if (isSignal(of)) out.push('bare');
   if (say === 'as-soon-as') out.push('missing-as');
   if (say === 'until') out.push('by-for-until');
-  if (say === 'by-the-time') { out.push('until-for-by'); if (!SAME_PARTICIPLE.includes(step)) out.push('participle'); }
+  if (say === 'by-the-time') { out.push('missing-time'); if (!SAME_PARTICIPLE.includes(step)) out.push('participle'); }
   return out;
 }
 

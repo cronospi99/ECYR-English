@@ -75,7 +75,7 @@ export const INSTRUMENTS: Record<SignalId, Instrument> = {
   needle: { subject: 'the needle', verb: 'reaches', bare: 'reach', rest: 'the green line', esSub: 'la aguja llegue a la línea verde', esName: 'la aguja' },
   light: { subject: 'the lamp', verb: 'turns', bare: 'turn', rest: 'green', esSub: 'la lámpara se ponga verde', esName: 'la lámpara' },
   tide: { subject: 'the tide', verb: 'turns', bare: 'turn', rest: '', esSub: 'cambie la marea', esName: 'la marea' },
-  valve: { subject: 'the valve spring', verb: 'gives', bare: 'give', rest: 'out', esSub: 'ceda el resorte de la válvula', esName: 'el resorte de la válvula' },
+  valve: { subject: 'the air valve', verb: 'closes', bare: 'close', rest: '', esSub: 'se cierre la válvula de aire', esName: 'la válvula de aire' },
 };
 
 const join = (...words: string[]) => words.filter(Boolean).join(' ');
@@ -98,22 +98,35 @@ function pieces(caseId: string, line: string): Pieces {
   const { say, step, of } = readSentence(line), v = manoeuvre(caseId, step), word = CONNECTOR_WORDS[say];
   const other = isSignal(of) ? null : manoeuvre(caseId, of);
   const done = say === 'by-the-time';
+  const same = other !== null && (say === 'before' || say === 'after'); // Spanish: one subject, so infinitive
   return {
     word: word.en,
     clause: other ? `we ${basePhrase(other)}` : signalClause(of as SignalId),
     main: done ? `we’ll have ${participlePhrase(v)}` : `we’ll ${basePhrase(v)}`,
-    esWord: word.es,
-    esClause: other ? `${other.es.sub} ${other.es.rest}` : INSTRUMENTS[of as SignalId].esSub,
+    esWord: same ? (say === 'before' ? 'antes de' : 'después de') : word.es,
+    esClause: other ? `${same ? other.es.inf : other.es.sub} ${other.es.rest}` : INSTRUMENTS[of as SignalId].esSub,
     esMain: done ? `habremos ${v.es.pp} ${v.es.rest}` : `${v.es.fut} ${v.es.rest}`,
   };
 }
 const write = (order: Order, word: string, clause: string, main: string) =>
   order === 'front' ? `${capital(word)} ${clause}, ${main}.` : `${capital(main)} ${word} ${clause}.`;
 
-/** A right sentence, in either order. */
+/** The second time the same thing is named it is "it": "After we hook the cabin, we’ll warm it up". */
+const again = (s: string, noun: string, swap: readonly (readonly [string, string])[]) => {
+  const at = s.toLowerCase().indexOf(noun);
+  if (at < 0) return s;
+  const cut = at + noun.length;
+  return s.slice(0, cut) + swap.reduce((r, [a, b]) => r.replace(a, b), s.slice(cut));
+};
+export const tidyEn = (s: string) => again(s, 'the cabin', [['warm up the cabin', 'warm it up'], ['hook the cabin', 'hook it']]);
+export const tidyEs = (s: string) => again(s, 'la cabina', [['calentaremos la cabina', 'la calentaremos'], ['engancharemos la cabina', 'la engancharemos'], ['calentar la cabina', 'calentarla'], ['enganchar la cabina', 'engancharla']]);
+/** "Until" always goes last: "Until the bell rings, we’ll let the water in" would also say when it starts. */
+const shownIn = (line: string, order: Order): Order => (readSentence(line).say === 'until' ? 'back' : order);
+
+/** A right sentence, in either order ("until" has only one). */
 export function sequenceLine(caseId: string, line: string, order: Order = 'front'): Line {
-  const p = pieces(caseId, line);
-  return { en: write(order, p.word, p.clause, p.main), es: write(order, p.esWord, p.esClause, p.esMain) };
+  const p = pieces(caseId, line), shown = shownIn(line, order);
+  return { en: tidyEn(write(shown, p.word, p.clause, p.main)), es: tidyEs(write(shown, p.esWord, p.esClause, p.esMain)) };
 }
 
 /* ---------- broken forms ---------- */
@@ -127,16 +140,18 @@ function breakIt(caseId: string, line: string, slip: Slip): { word: string; clau
       const clause = signal ? join(signal.subject, 'will', signal.bare, signal.rest) : p.clause.replace(/^we /, 'we will ');
       return { ...out, clause, why: [`No "will" after "${p.word}": "${p.word} ${p.clause}".`, `Después de "${p.word}" no va "will": "${p.word} ${p.clause}".`] };
     }
-    case 'with-to':
-      return { ...out, clause: p.clause.replace(/^we /, 'to '), why: [`Say who does it, with no "to": "${p.word} ${p.clause}".`, `Di quién lo hace, sin "to": "${p.word} ${p.clause}".`] };
+    case 'with-to': {
+      const g = gerundPhrase(manoeuvre(caseId, of as StepId));
+      return { ...out, clause: p.clause.replace(/^we /, 'to '), why: [`No "to" after "${p.word}": "${p.word} ${p.clause}" or "${p.word} ${g}".`, `Después de "${p.word}" no va "to": "${p.word} ${p.clause}" o "${p.word} ${g}".`] };
+    }
     case 'bare':
       return { ...out, clause: join(signal!.subject, signal!.bare, signal!.rest), why: [`One thing takes -s in the present: "${p.clause}".`, `Con una sola cosa el presente lleva -s: "${p.clause}".`] };
     case 'missing-as':
       return { ...out, word: 'as soon', why: ['The words are "as soon as", with two "as".', 'La expresión es "as soon as", con dos "as".'] };
     case 'by-for-until':
       return { ...out, word: 'by', why: ['"By" cannot start this clause. To say when it stops, use "until".', '"By" no puede ir delante de esta oración. Para decir cuándo para, usa "until".'] };
-    case 'until-for-by':
-      return { ...out, word: 'until', why: ['For "finished before that moment", use "by the time", not "until".', 'Para "terminado antes de ese momento" se usa "by the time", no "until".'] };
+    case 'missing-time':
+      return { ...out, word: 'by', why: [`"By" needs "the time" here: "by the time ${p.clause}".`, `Aquí "by" necesita "the time": "by the time ${p.clause}".`] };
     case 'participle': {
       const v = manoeuvre(caseId, step);
       return { ...out, main: `we’ll have ${basePhrase(v)}`, why: [`After "will have" use the past participle: "${participlePhrase(v)}".`, `Después de "will have" va el participio: "${participlePhrase(v)}".`] };
@@ -149,5 +164,5 @@ function breakIt(caseId: string, line: string, slip: Slip): { word: string; clau
 /** A broken card, with why and the same sentence corrected. Only for the slips of slipsOf(). */
 export function brokenLine(caseId: string, line: string, slip: Slip, order: Order = 'front'): BrokenLine {
   const b = breakIt(caseId, line, slip), fix = sequenceLine(caseId, line, order);
-  return { en: write(order, b.word, b.clause, b.main), es: fix.es, why: b.why, fix };
+  return { en: tidyEn(write(shownIn(line, order), b.word, b.clause, b.main)), es: fix.es, why: b.why, fix };
 }

@@ -110,9 +110,10 @@ if (part === 'words') {
     for (const s of lines) for (const slip of S.slipsOf(s)) {
       if (slip === 'with-to') ok((s.say === 'before' || s.say === 'after') && !S.isSignal(s.of), 'to + verb needs a verb');
       if (slip === 'bare') ok(S.isSignal(s.of), 'bare needs he/she/it');
-      if (slip === 'participle') ok(s.say === 'by-the-time' && s.step !== 'set-net', 'participle the same as the base form');
+      if (slip === 'participle') ok(s.say === 'by-the-time' && !['set-net', 'open-outer', 'open-inner', 'open-vent'].includes(s.step), 'the base form can be right here');
       if (slip === 'by-for-until') ok(s.say === 'until', slip);
-      if (slip === 'until-for-by') ok(s.say === 'by-the-time', slip);
+      if (slip === 'missing-time') ok(s.say === 'by-the-time', slip);
+      ok(slip !== 'until-for-by', 'good English with another meaning');
       if (slip === 'missing-as') ok(s.say === 'as-soon-as', slip);
     }
     // nothing whose end is not clear

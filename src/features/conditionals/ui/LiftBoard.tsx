@@ -1,46 +1,52 @@
 /* What the Pressure Lift shows and the river does not: the scale between cabin and
    tank with the hold of the brake on it, doors, brake, lever and what everybody
    weighs. It only reports the board: it never says how a ride would end. */
+import { useSyncExternalStore } from 'react';
 import { t, tx } from '@/lib/gameLang';
 import { crewName } from '../crew';
 import { balanceOf, brakeOf, circuitsOf, doorsOf, leverOf, missingOf, tankOf, weightsOf, type LiftSession } from '../maps/lift-console';
 import { Medallion } from './Art';
 
-const R = 62;
-const point = (angle: number, r: number) => [80 + r * Math.sin(angle), 78 - r * Math.cos(angle)] as const;
 
-/** The needle leans to the heavier side; the red marks are as far as the brake can hold. */
-function Scale({ cabin, tank, limit }: { cabin: number; tank: number; limit: number }) {
+/** The needle leans to the heavier side; the red marks are as far as the brake can hold.
+    `flat`: a long shallow arc for the slim strip, with the pivot below the frame. */
+function Scale({ cabin, tank, limit, flat }: { cabin: number; tank: number; limit: number; flat?: boolean }) {
   const diff = tank - cabin, full = Math.max(8, Math.abs(diff), limit + 1);
-  const angle = (v: number) => (v / full) * 1.25;
-  const [ax, ay] = point(-1.25, R), [bx, by] = point(1.25, R);
+  const g = flat ? { w: 190, h: 56, cx: 95, cy: 160, r: 148, half: 0.62, tip: 140 } : { w: 160, h: 92, cx: 80, cy: 78, r: 62, half: 1.25, tip: 56 };
+  const angle = (v: number) => (v / full) * g.half;
+  const point = (a: number, r: number) => [g.cx + r * Math.sin(a), g.cy - r * Math.cos(a)] as const;
+  const [ax, ay] = point(-g.half, g.r), [bx, by] = point(g.half, g.r);
   return (
-    <svg className="cnd-lift-dial" viewBox="0 0 160 92" role="img"
+    <svg className="cnd-lift-dial" viewBox={`0 0 ${g.w} ${g.h}`} role="img"
       aria-label={t(`Cabin ${cabin}, tank ${tank}. The brake holds a difference of ${limit}.`, `Cabina ${cabin}, tanque ${tank}. El freno aguanta una diferencia de ${limit}.`)}>
-      <path d={`M${ax} ${ay}A${R} ${R} 0 0 1 ${bx} ${by}`} className="arc" />
+      <path d={`M${ax} ${ay}A${g.r} ${g.r} 0 0 1 ${bx} ${by}`} className="arc" />
       {Array.from({ length: full * 2 + 1 }, (_, i) => {
-        const [x1, y1] = point(angle(i - full), R - (i === full ? 11 : 6)), [x2, y2] = point(angle(i - full), R);
+        const [x1, y1] = point(angle(i - full), g.r - (i === full ? 11 : 6)), [x2, y2] = point(angle(i - full), g.r);
         return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} className="tick" />;
       })}
       {[-limit, limit].map((v) => {
-        const [x1, y1] = point(angle(v), R - 14), [x2, y2] = point(angle(v), R + 7);
+        const [x1, y1] = point(angle(v), g.r - 14), [x2, y2] = point(angle(v), g.r + 7);
         return <line key={v} x1={x1} y1={y1} x2={x2} y2={y2} className="hold" />;
       })}
-      <g className="needle" style={{ transform: `rotate(${angle(diff)}rad)` }}><path d="M77 78L80 22L83 78Z" /></g>
-      <circle cx="80" cy="78" r="7" className="pin" />
+      <g className="needle" style={{ transform: `rotate(${angle(diff)}rad)`, transformOrigin: `${g.cx}px ${g.cy}px` }}><path d={flat ? `M${g.cx - 4} ${g.cy - 100}L${g.cx} ${g.cy - g.tip}L${g.cx + 4} ${g.cy - 100}Z` : `M${g.cx - 3} ${g.cy}L${g.cx} ${g.cy - g.tip}L${g.cx + 3} ${g.cy}Z`} /></g>
+      {!flat && <circle cx={g.cx} cy={g.cy} r="7" className="pin" />}
     </svg>
   );
 }
 
 const LEVEL = { empty: ['empty', 'vacío'], half: ['half full', 'a medias'], full: ['full', 'lleno'] } as const;
 
+const DESK = '(min-width: 701px) and (min-height: 501px)';
+const watchDesk = (f: () => void) => { const m = matchMedia(DESK); m.addEventListener('change', f); return () => m.removeEventListener('change', f); };
+const useWide = () => useSyncExternalStore(watchDesk, () => matchMedia(DESK).matches, () => false);
+
 /** Cabin against tank. `strip`: the slim one that stays in sight while choosing who rides. */
 export function LiftScale({ s, strip }: { s: LiftSession; strip?: boolean }) {
-  const b = balanceOf(s), tank = tankOf(s);
+  const b = balanceOf(s), tank = tankOf(s), wide = useWide();
   return (
     <div className={`cnd-lift-scale${strip ? ' strip' : ''}`}>
       <p><span>{t('Cabin', 'Cabina')}</span><b data-testid="cabin-weight">{b.cabin}</b><small>{b.aboard}/{b.seats} {t('aboard', 'dentro')}</small></p>
-      <Scale cabin={b.cabin} tank={b.tank} limit={b.limit} />
+      <Scale cabin={b.cabin} tank={b.tank} limit={b.limit} flat={strip && wide} />
       <p><span>{t('Tank', 'Tanque')}</span><b data-testid="tank-weight">{b.tank}</b><small>{tx(LEVEL[tank.level])}</small></p>
       {strip && <p className="hold"><span>{t('Brake', 'Freno')}</span><b>{b.limit}</b><small>{t('holds', 'aguanta')}</small></p>}
     </div>

@@ -84,8 +84,8 @@ export default function Menu({ screen, cases, still, paused, quality, quick, doo
             <p className="cnd-subtitle">{GAME_SUBTITLE}</p>
             <div className="cnd-filament" aria-hidden><i /></div>
           </header>
-          <p className="cnd-lead">{t('A broken bridge, a fast river and people who must get across. The world obeys your sentences: spend as few tides as you can.',
-            'Un puente roto, un río con fuerza y gente que tiene que cruzar. El mundo obedece tus oraciones: gasta las menos mareas posibles.')}</p>
+          <p className="cnd-lead">{t('A drowned city, old machines and people who must get out. The world obeys your sentences: spend as few tides as you can.',
+            'Una ciudad hundida, máquinas viejas y gente que tiene que salir. El mundo obedece tus oraciones: gasta las menos mareas que puedas.')}</p>
           <Btn lit className="cnd-wide cnd-play-btn" data-testid="play" onClick={onStart} onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} onFocus={() => setHover(true)} onBlur={() => setHover(false)}>{t('Play', 'Jugar')}</Btn>
           <div className="cnd-menu-foot">
             <TutorialButton />

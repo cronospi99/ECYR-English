@@ -670,7 +670,7 @@
 .cnd-lift-dial .arc { fill: none; stroke: var(--brass); stroke-width: 3; }
 .cnd-lift-dial .tick { stroke: var(--brass-hi); stroke-width: 1.5; }
 .cnd-lift-dial .hold { stroke: #ff5a3c; stroke-width: 3.5; stroke-linecap: round; }
-.cnd-lift-dial .needle { fill: #f4e6c4; transform-origin: 80px 78px; transition: transform .45s cubic-bezier(.3, 1.5, .5, 1); }
+.cnd-lift-dial .needle { fill: #f4e6c4; transition: transform .45s cubic-bezier(.3, 1.5, .5, 1); }
 .cnd-lift-dial .pin { fill: var(--brass); stroke: #1c0d07; stroke-width: 2; }
 .cnd-lift ul.cnd-lift-state { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
 .cnd-lift-state li { padding: 1px 8px; border: 1px solid #6b5230; border-radius: 10px; opacity: .8; }
@@ -693,10 +693,39 @@
 .cnd-lift-scale.strip p small { font-size: 12px; }
 .cnd-lift-scale.strip .cnd-lift-dial { width: 96px; flex: none; }
 .cnd-lift-scale.strip .hold b { color: #ff7a5c; }
-/* on a desk the crossing is wide and low: the strip takes one line and the console a little more room */
+/* on a desk the crossing is wide and low: the strip takes one line, with the scale as its centre piece */
 @media (min-width: 701px) and (min-height: 501px) {
-  .cnd-console.k-cross:has(.cnd-lift-scale) { max-height: max(45dvh, 350px); }
-  .cnd-lift-scale.strip { padding: 0 8px; }
-  .cnd-lift-scale.strip p { flex-direction: row; align-items: baseline; gap: 6px; }
-  .cnd-lift-scale.strip .cnd-lift-dial { width: 70px; }
+  .cnd-console.k-cross:has(.cnd-lift-scale) { max-height: max(48dvh, 370px); }
+  .cnd-lift-scale.strip { padding: 0 12px; gap: 28px; }
+  .cnd-lift-scale.strip p { flex-direction: row; align-items: baseline; gap: 8px; }
+  .cnd-lift-scale.strip p span { font-size: 15px; }
+  .cnd-lift-scale.strip p b { font-size: 46px; }
+  .cnd-lift-scale.strip p small { font-size: 14px; }
+  .cnd-lift-scale.strip .cnd-lift-dial { width: 200px; height: 59px; align-self: flex-end; }
 }
+
+/* ---------- the score panel: what to do next never leaves the screen ---------- */
+.cnd .cnd-end { display: flex; flex-direction: column; overflow: hidden; gap: 8px; }
+.cnd-end-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding-inline: 4px; overscroll-behavior: contain; }
+.cnd-end-scroll > * { flex-shrink: 0; }
+.cnd .cnd-end .cnd-end-foot { flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding-top: 8px; border-top: 2px solid var(--brass-hi); }
+.cnd-end-foot > :first-child { grid-column: 1 / -1; }
+.cnd .cnd-end h2 { font-size: clamp(26px, min(4vw, 5.2dvh), 44px); margin: 0; }
+@media (max-height: 850px) {
+  .cnd-end .cnd-stars svg { width: 58px; height: 58px; }
+  .cnd-end .cnd-stars > span:nth-child(2) svg { width: 74px; height: 74px; margin-bottom: 4px; }
+  .cnd .cnd-end .cnd-stars { margin: 0; }
+  .cnd .cnd-end .cnd-end-foot .cnd-btn { min-height: 46px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .cnd .cnd-end .cnd-end-foot { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 6px; padding-top: 5px; }
+  .cnd-end-foot > :first-child { grid-column: auto; }
+  .cnd .cnd-end .cnd-end-foot .cnd-btn { min-height: 44px; padding-inline: 6px; font-size: 16px; letter-spacing: .04em; }
+  .cnd-end .cnd-lamps { display: none; }
+  .cnd-end .cnd-stars svg { width: 34px; height: 34px; }
+  .cnd-end .cnd-stars > span:nth-child(2) svg { width: 44px; height: 44px; }
+}
+/* a thing out of the picture: its label waits at that edge and points to it */
+.cnd-tag[data-off='left'] span::before { content: '\25C2\00A0'; color: #ffd08a; }
+.cnd-tag[data-off='right'] span::after { content: '\00A0\25B8'; color: #ffd08a; }
+.cnd-tag:is([data-off='left'], [data-off='right']) i { visibility: hidden; }

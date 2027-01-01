@@ -96,7 +96,8 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
       aparece el mapa. Se puede saltar. Liberar la escena del menú antes de crear la del mapa.
 - [x] Sonido de la apertura en `audio/door.ts` (`score.doorPlan()` da los tiempos). Falta conectarlo en `ui/Menu.tsx`.
 - [ ] Play entra en la primera dificultad sin completar; «Levels» aparte para elegir.
-- [ ] Registro de mapas: al completar uno, fundido a negro y paso al siguiente. Hoy solo existe el río; el ascensor está en construcción.
+- [x] Registro de mapas (`maps/index.ts`): río → fundido a negro → ascensor → despedida. Los dos se juegan desde el menú; enlace privado del usuario actualizado el 1 de enero a las 08:25 UTC con esta versión.
+- [ ] Retoques pedidos: botones de la victoria siempre a la vista, ascensor en móvil (gente pegada a los bordes), balanza más grande.
 - [ ] Barra de modos en «Levels» (`modes.ts`): Conditions abierto; Deduction, Testimony, Balance y Sequence con «Coming soon»
       hasta que se puedan jugar completos.
 

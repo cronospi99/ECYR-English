@@ -29,11 +29,12 @@ export interface Place {
 }
 export interface Room {
   pieces: readonly PieceId[];
-  /** One variable per piece (its weight), `size:piece` if the size is not in sight, and others of the case. */
+  /** What is not known, and what is known about it. */
   vars: Domains;
   base: readonly Prop[];
-  /** Sizes in sight. */
-  sizes?: Readonly<Record<PieceId, number>>;
+  /** What a piece weighs and how big it is in a world. By default the variable of the piece is its weight. */
+  weight?: (w: World, p: PieceId) => number;
+  size?: (w: World, p: PieceId) => number;
   places: readonly Place[];
   dial: 'plain' | 'colours';
   /** Most pieces in a pan, and on a shelf to try it. */
@@ -43,8 +44,8 @@ export interface Room {
   /** Pieces that hang further out on the right side of the hull count this many times. */
   boom?: number;
 }
-export const weightOf = (w: World, group: readonly PieceId[]) => group.reduce((n, p) => n + (w[p] as number), 0);
-export const sizeOf = (r: Room, w: World, p: PieceId) => r.sizes?.[p] ?? (w[`size:${p}`] as number | undefined) ?? 0;
+export const weightOf = (r: Room, w: World, group: readonly PieceId[]) => group.reduce((n, p) => n + (r.weight ? r.weight(w, p) : (w[p] as number)), 0);
+export const sizeOf = (r: Room, w: World, p: PieceId) => (r.size ? r.size(w, p) : 0);
 
 /* ---------- measuring ---------- */
 export type Measure =
@@ -64,10 +65,10 @@ export const measureId = (m: Measure) =>
 export function read(r: Room, m: Measure, w: World): Reading {
   if (m.k === 'fit') return m.pieces.every((p) => sizeOf(r, w, p) <= placeOf(r, m.place).opening!) ? 'yes' : 'no';
   if (m.k === 'load') {
-    const x = weightOf(w, m.pieces), at = placeOf(r, m.place);
+    const x = weightOf(r, w, m.pieces), at = placeOf(r, m.place);
     return (m.limit === 'most' ? x <= at.most! : x >= at.least!) ? 'yes' : 'no';
   }
-  const d = weightOf(w, m.left) - weightOf(w, m.right) * (m.long ? LONG_ARM : 1);
+  const d = weightOf(r, w, m.left) - weightOf(r, w, m.right) * (m.long ? LONG_ARM : 1);
   if (d === 0) return 'level';
   const side = d > 0 ? 'left' : 'right';
   return r.dial === 'plain' || m.long ? side : `${side}-${Math.abs(d) <= SLIGHT ? 'slightly' : 'far'}`;
@@ -125,14 +126,14 @@ export const inPlace = (r: Room, l: Loading, id: PlaceId) => r.pieces.filter((p)
 export const complete = (r: Room, l: Loading) =>
   r.pieces.every((p) => l[p] !== undefined) && r.places.every((p) => { const n = inPlace(r, l, p.id).length; return n >= p.slots[0] && n <= p.slots[1]; });
 export function heel(r: Room, l: Loading, w: World): number {
-  const side = (part: 'left' | 'right') => weightOf(w, r.pieces.filter((p) => r.places.some((x) => x.part === part && x.id === l[p])));
+  const side = (part: 'left' | 'right') => weightOf(r, w, r.pieces.filter((p) => r.places.some((x) => x.part === part && x.id === l[p])));
   return side('right') * (r.boom ?? 1) - side('left');
 }
 /** What happens when the props are taken away, if the pieces weigh this. */
 export function trouble(r: Room, l: Loading, w: World): Trouble | null {
   for (const p of r.places) if (p.opening !== undefined && inPlace(r, l, p.id).some((x) => sizeOf(r, w, x) > p.opening!)) return { fault: 'jammed', place: p.id };
-  for (const p of r.places) if (p.most !== undefined && weightOf(w, inPlace(r, l, p.id)) > p.most) return { fault: 'gives-way', place: p.id };
-  for (const p of r.places) if (p.least !== undefined && weightOf(w, inPlace(r, l, p.id)) < p.least) return { fault: 'bobs', place: p.id };
+  for (const p of r.places) if (p.most !== undefined && weightOf(r, w, inPlace(r, l, p.id)) > p.most) return { fault: 'gives-way', place: p.id };
+  for (const p of r.places) if (p.least !== undefined && weightOf(r, w, inPlace(r, l, p.id)) < p.least) return { fault: 'bobs', place: p.id };
   const h = heel(r, l, w);
   return h === 0 ? null : { fault: 'crooked', place: r.places.find((p) => p.part === (h > 0 ? 'right' : 'left'))!.id, side: h > 0 ? 'right' : 'left' };
 }

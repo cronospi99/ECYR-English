@@ -1,66 +1,98 @@
-/* How many more measures it takes until the board PROVES where everything goes: some loading that is right in every
-   world that is left. A measure throws out the worlds where it would have read something else; so, for each loading,
-   the worlds where it goes wrong have to be thrown out, and the question is the fewest measures that do it. */
+/* The stubborn scale. No weight is written anywhere: there are only the worlds that fit what is known and what has been
+   read. Asked something, the scale gives the possible reading that leaves most work to do, so luck does not exist, and
+   the fewest measures of a case is an exact number: the best player needs that many and nobody can do it with less.
+   What was never shown is not true "by chance" either: if something can go wrong, it does (see session.ts). */
 import { worldsOf, type World } from '../worlds';
-import { loadingsOf, measuresOf, read, trouble, type Loading, type Measure, type Reading, type Room } from './room';
+import { loadingsOf, measureId, measuresOf, read, trouble, type Loading, type Measure, type Reading, type Room } from './room';
 
 /** A set of worlds, by their place in the list. */
 export type Worlds = Uint32Array;
-const popcount = (x: number) => { let n = x - ((x >>> 1) & 0x55555555); n = (n & 0x33333333) + ((n >>> 2) & 0x33333333); return Math.imul((n + (n >>> 4)) & 0x0f0f0f0f, 0x01010101) >>> 24; };
-export const sizeOfSet = (a: Worlds) => { let n = 0; for (const x of a) n += popcount(x); return n; };
-export const both = (a: Worlds, b: Worlds): Worlds => a.map((x, i) => x & b[i]);
-export const without = (a: Worlds, b: Worlds): Worlds => a.map((x, i) => x & ~b[i]);
-export const inside = (a: Worlds, b: Worlds) => a.every((x, i) => (x & ~b[i]) === 0);
-const first = (a: Worlds) => { for (let i = 0; i < a.length; i++) if (a[i]) return i * 32 + 31 - Math.clz32(a[i] & -a[i]); return -1; };
-const has = (a: Worlds, n: number) => (a[n >> 5] & (1 << (n & 31))) !== 0;
+const ones = (x: number) => { let n = x - ((x >>> 1) & 0x55555555); n = (n & 0x33333333) + ((n >>> 2) & 0x33333333); return Math.imul((n + (n >>> 4)) & 0x0f0f0f0f, 0x01010101) >>> 24; };
+export const sizeOfSet = (a: Worlds) => { let n = 0; for (let i = 0; i < a.length; i++) n += ones(a[i]); return n; };
+export const both = (a: Worlds, b: Worlds): Worlds => { const o = new Uint32Array(a.length); for (let i = 0; i < a.length; i++) o[i] = a[i] & b[i]; return o; };
+export const inside = (a: Worlds, b: Worlds) => { for (let i = 0; i < a.length; i++) if (a[i] & ~b[i]) return false; return true; };
+export const isEmpty = (a: Worlds) => { for (let i = 0; i < a.length; i++) if (a[i]) return false; return true; };
+const common = (a: Worlds, b: Worlds) => { let n = 0; for (let i = 0; i < a.length; i++) n += ones(a[i] & b[i]); return n; };
+const keyOf = (a: Worlds) => { let s = ''; for (let i = 0; i < a.length; i++) s += String.fromCharCode(a[i] >>> 16, a[i] & 0xffff); return s; };
 
-export function createSolver(room: Room, truth: World) {
+/** Of two readings that leave the same work, the first of these: level comes before any other. */
+const ORDER: readonly Reading[] = ['level', 'left-slightly', 'right-slightly', 'left', 'right', 'left-far', 'right-far', 'yes', 'no'];
+/** No case needs more than this. */
+const DEEPEST = 7;
+
+export function createSolver(room: Room, measures: readonly Measure[] = measuresOf(room)) {
   const worlds = worldsOf({ vars: room.vars, base: room.base });
   const setOf = (holds: (w: World) => boolean): Worlds => { const s = new Uint32Array((worlds.length + 31) >> 5); worlds.forEach((w, i) => { if (holds(w)) s[i >> 5] |= 1 << (i & 31); }); return s; };
-  const everything = setOf(() => true), keys = Object.keys(truth);
-  const real = worlds.findIndex((w) => keys.every((k) => w[k] === truth[k]));
-  if (real < 0) throw new Error('The truth does not fit what is known');
+  const everything = setOf(() => true);
+  const list = (s: Worlds) => worlds.filter((_, i) => s[i >> 5] & (1 << (i & 31)));
 
-  /** What is left after a reading. */
-  const after = (m: Measure, x: Reading) => setOf((w) => read(room, m, w) === x);
-  const measures = measuresOf(room).map((m) => ({ m, left: after(m, read(room, m, truth)) })), kinds = new Map<string, { m: Measure; left: Worlds }>();
-  for (const x of measures) if (!kinds.has(x.left.join())) kinds.set(x.left.join(), x);
-  const useful = [...kinds.values()].filter((x) => sizeOfSet(x.left) < worlds.length);
-
-  const loadings = loadingsOf(room).map((l) => ({ l, good: setOf((w) => !trouble(room, l, w)) })).filter((x) => sizeOfSet(x.good) > 0);
-  const right = loadings.filter((x) => has(x.good, real)), goods = [...new Map(right.map((x) => [x.good.join(), x.good])).values()];
+  /** What is left after each reading that a measure can give. */
+  function split(m: Measure): { reading: Reading; left: Worlds }[] {
+    const all = worlds.map((w) => read(room, m, w));
+    return ORDER.filter((x) => all.includes(x)).map((reading) => ({ reading, left: setOf((w) => read(room, m, w) === reading) }));
+  }
+  const cuts = new Map<string, { m: Measure; cells: Worlds[] }>();
+  for (const m of measures) {
+    const cells = split(m).map((c) => c.left), k = cells.map(keyOf).sort().join('/');
+    if (cells.length > 1 && !cuts.has(k)) cuts.set(k, { m, cells });
+  }
+  const moves = [...cuts.values()];
+  const loadings = loadingsOf(room).map((l) => ({ l, good: setOf((w) => !trouble(room, l, w)) })), goods = [...new Map(loadings.filter((x) => !isEmpty(x.good)).map((x) => [keyOf(x.good), x.good])).values()];
   /** A loading that is right in all these worlds. */
   const proven = (s: Worlds): Loading | null => loadings.find((x) => inside(s, x.good))?.l ?? null;
+  const widest = Math.max(...moves.map((x) => x.cells.length), 1);
 
-  const failed = new Map<string, number>();
-  function clear(bad: Worlds, n: number): Measure[] | null {
-    const w = first(bad);
-    if (w < 0) return [];
-    if (n === 0) return null;
-    const k = bad.join();
-    if ((failed.get(k) ?? 0) >= n) return null;
-    const cuts = useful.map((x) => ({ x, rest: both(bad, x.left) })), total = sizeOfSet(bad), most = Math.max(...cuts.map((c) => total - sizeOfSet(c.rest)));
-    if (most * n >= total) for (const { x, rest } of cuts) {
-      if (has(x.left, w)) continue; // it has to throw out this world sooner or later
-      const more = clear(rest, n - 1);
-      if (more) return [x.m, ...more];
+  const cannot = new Map<string, number>(), can = new Map<string, number>();
+  /** Is it enough with `n` measures, whatever they read? Returns the first of them. */
+  function within(s: Worlds, n: number): Measure | true | null {
+    const k = keyOf(s);
+    if ((cannot.get(k) ?? -1) >= n) return null;
+    let most = 0;
+    const total = sizeOfSet(s);
+    for (const g of goods) { const c = common(s, g); if (c > most) most = c; }
+    if (most === total) return true;
+    if (n > 0 && most * widest ** n >= total) {
+      const tries: { m: Measure; parts: Worlds[]; top: number }[] = [], seen = new Set<string>();
+      for (const { m, cells } of moves) {
+        const parts: Worlds[] = [];
+        let top = 0;
+        for (const c of cells) { const x = both(s, c), size = sizeOfSet(x); if (size) { parts.push(x); if (size > top) top = size; } }
+        if (parts.length < 2) continue;
+        const id = parts.map(keyOf).sort().join('/');
+        if (!seen.has(id)) { seen.add(id); tries.push({ m, parts: parts.sort((a, b) => sizeOfSet(b) - sizeOfSet(a)), top }); }
+      }
+      tries.sort((a, b) => a.top - b.top);
+      for (const t of tries) if (t.parts.every((x) => (can.get(keyOf(x)) ?? Infinity) <= n - 1 || within(x, n - 1))) { can.set(k, Math.min(n, can.get(k) ?? n)); return t.m; }
     }
-    failed.set(k, n);
+    cannot.set(k, n);
     return null;
   }
-  const memo = new Map<string, { togo: number; plan: Measure[] }>();
-  /** The fewest measures still needed from these worlds (Infinity if the truth is not among them). */
-  function best(s: Worlds): { togo: number; plan: Measure[] } {
-    const k = s.join(), old = memo.get(k);
+  const memo = new Map<string, { togo: number; next: Measure | null }>();
+  /** The measures still needed from these worlds, and the one to begin with. */
+  function best(s: Worlds): { togo: number; next: Measure | null } {
+    const k = keyOf(s), old = memo.get(k);
     if (old) return old;
-    let out = { togo: Infinity, plan: [] as Measure[] };
-    if (has(s, real)) {
-      if (proven(s)) out = { togo: 0, plan: [] };
-      else for (let n = 1; n <= 9 && out.togo === Infinity; n++) for (const g of goods) { const plan = clear(without(s, g), n); if (plan) { out = { togo: n, plan }; break; } }
-    }
+    let out: { togo: number; next: Measure | null } = { togo: Infinity, next: null };
+    for (let n = 0; n <= DEEPEST && out.togo === Infinity; n++) { const m = within(s, n); if (m) out = { togo: n, next: m === true ? null : m }; }
     memo.set(k, out);
     return out;
   }
-  return { worlds, everything, real, setOf, after, measures, loadings, right, proven, best, holdsTruth: (s: Worlds) => has(s, real), pick: (s: Worlds) => worlds[first(s)] as World | undefined };
+  const replies = new Map<string, Reading>();
+  /** What the scale says: of the readings that are possible, the one that leaves most to do. */
+  function reply(s: Worlds, m: Measure): Reading {
+    const k = `${measureId(m)}/${keyOf(s)}`, old = replies.get(k);
+    if (old) return old;
+    let out: Reading | null = null, top = -1;
+    for (const { reading, left } of split(m)) {
+      const x = both(s, left);
+      if (isEmpty(x)) continue;
+      const n = best(x).togo;
+      if (n > top) { top = n; out = reading; }
+    }
+    replies.set(k, out!);
+    return out!;
+  }
+  const after = (s: Worlds, m: Measure, x: Reading): Worlds => both(s, setOf((w) => read(room, m, w) === x));
+  return { worlds, everything, setOf, list, moves, loadings, proven, best, reply, after };
 }
 export type Solver = ReturnType<typeof createSolver>;

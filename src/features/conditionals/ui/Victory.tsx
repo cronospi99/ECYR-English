@@ -61,6 +61,7 @@ export default function Victory({ s, set, still, lamps, onAgain, onLevels, onFin
     <main className="cnd-screen cnd-victory">
       <Rig className="cnd-rig-end">
       <div className="cnd-panel cnd-end">
+        <div className="cnd-end-scroll">
         <div className="cnd-lamps" aria-hidden>{Array.from({ length: 6 }, (_, i) => <i key={i} style={{ animationDelay: `${lamps?.[i] ?? i * 220}ms` }} />)}</div>
         <p className="cnd-stars" role="img" aria-label={`${stars} / 3 ${t('stars', 'estrellas')}`}>
           {[0, 1, 2].map((i) => <span key={i} style={{ animationDelay: `${0.45 + i * 0.38}s` }}><Star on={i < stars} /></span>)}
@@ -96,12 +97,6 @@ export default function Victory({ s, set, still, lamps, onAgain, onLevels, onFin
             {word && <Gloss word={word} help={help} />}
           </div>
         )}
-        <div className="cnd-actions cnd-stack">
-          {next && <Btn lit data-testid="next" onClick={() => onAgain(next)}>{s.difficulty === 'hard' ? t('Next case', 'Siguiente caso') : t('Next level', 'Siguiente nivel')}</Btn>}
-          {!next && <Btn lit data-testid="finish" onClick={onFinish}>{t('Continue', 'Continuar')}</Btn>}
-          <Btn data-testid="again" onClick={() => onAgain({ mapId: s.mapId, difficulty: s.difficulty, variant: s.variant, quick: true })}>{t('Try another way', 'Probar otra forma')}</Btn>
-          <Btn data-testid="levels" onClick={onLevels}>{t('Levels', 'Niveles')}</Btn>
-        </div>
         <h3>{t('Ways to win', 'Formas de ganar')} ({all.filter((w) => found.has(w)).length}/{all.length})</h3>
         <ul className="cnd-ways">
           {all.map((w) => <li key={w} data-found={found.has(w)}>{found.has(w) ? `✓ ${tx(map.wayName(w, s.difficulty))}` : `? ${t('not found yet', 'sin descubrir')}`}{w === way && ` (${t('this time', 'esta vez')})`}</li>)}
@@ -109,6 +104,14 @@ export default function Victory({ s, set, still, lamps, onAgain, onLevels, onFin
         <details><summary>{t('To review', 'Para repasar')}</summary><ReviewList s={s} /></details>
         <details><summary>{t('Your path', 'Tu camino')}</summary><ol>{s.path.map((x, i) => <li key={i}>{tx(x.text)} <small>({x.tides > 0 ? '+' : ''}{x.tides})</small></li>)}</ol></details>
         <details><summary>{t('Laws you found', 'Leyes que descubriste')}</summary><ul>{S.notebook(s).map((l) => <li key={l.en} lang="en">{l.en}</li>)}</ul></details>
+        </div>
+        {/* always in sight: the epilogue scrolls above them */}
+        <div className="cnd-actions cnd-end-foot">
+          {next && <Btn lit data-testid="next" onClick={() => onAgain(next)}>{s.difficulty === 'hard' ? t('Next case', 'Siguiente caso') : t('Next level', 'Siguiente nivel')}</Btn>}
+          {!next && <Btn lit data-testid="finish" onClick={onFinish}>{t('Continue', 'Continuar')}</Btn>}
+          <Btn data-testid="again" onClick={() => onAgain({ mapId: s.mapId, difficulty: s.difficulty, variant: s.variant, quick: true })}>{t('Try another way', 'Probar otra forma')}</Btn>
+          <Btn data-testid="levels" onClick={onLevels}>{t('Levels', 'Niveles')}</Btn>
+        </div>
       </div>
       </Rig>
     </main>
