@@ -57,6 +57,22 @@ export const SEATS: readonly (readonly (readonly [x: number, z: number])[])[] = 
 ];
 /** Height of the feet over the centre of the raft, bare or with the planks on it. */
 export const FEET = { bare: 0.15, reinforced: 0.315 } as const;
+/** Landing stage, the same on both banks (distances from the middle of the river): a flight cut into the quay, a low
+ *  landing almost at the water and a small gangway that rests on the raft. Nothing of it reaches past `edge` while the
+ *  gangway is up, so it never meets a raft that drifts. */
+export const LANDING = {
+  quay: 1.19, top: 7.9, tread: 0.3, treads: 4, edge: WALL_X, z0: -0.45, z1: 1.15,
+  /** Height of the landing: one more step under the last tread. */
+  y: 0.34,
+  /** Which side each one keeps to: going down to the raft and coming up from it. */
+  lanes: [0.05, 0.65],
+  /** Hinge at `edge`; `rest` = how high its end stays over the deck, on its rollers. Angles and seconds to lift it. */
+  ramp: { z: 0.35, length: 0.95, width: 1.12, rest: 0.06, up: 1.42, seconds: 0.35 },
+} as const;
+/** Height of each step of the flight: 0 = the first one under the quay, `treads` = the landing. */
+export const treadY = (k: number) => LANDING.quay - ((LANDING.quay - LANDING.y) * (k + 1)) / (LANDING.treads + 1);
+/** Height of the deck over the centre of the raft at its own x: with planks, one layer near the edges and two in the middle. */
+export const deckAt = (x: number, planked: boolean) => (planked ? (Math.abs(x) < 0.82 ? FEET.reinforced : 0.23) : FEET.bare);
 const SIDE = 0.95, SLUMP = 0.35;
 /** Height of the hanging bridge along x. */
 export const bridgeSag = (x: number) => 1.24 - 0.92 * Math.max(0, 1 - (x / 6) ** 2) ** 1.15;

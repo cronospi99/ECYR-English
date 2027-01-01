@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { LEAKS, buildDock, glassGeometry } from './dock';
 import { assemble, buildCrank, buildGate, buildNet, buildRaft, buildRing, createMats, Frays, Planks, Rope } from './props';
 import { LAMPS, MOON, createEnvironment, createUniforms, glowMaterial, lightPerson, loadTextures } from './materials';
+import { Gangways } from './landing';
 import { MAX_FLOATERS, chuteGrid, createWaterUniforms, riverGrid, waterMaterial } from './water';
 import { seaCalm, seaMaterial } from './sea';
 import { Post } from './post';
@@ -83,7 +84,8 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
   const gate = buildGate(mats, T.fine), crank = buildCrank(mats, T.fine), raft = buildRaft(mats, T.fine), net = buildNet(mats, u, T.fine, uHit), ring = buildRing(mats, T.fine);
   const planks = new Planks(mats.wood, PLANKS * 2);
   const rope = new Rope(mats.rope, 0.05, 80, 7), spare = new Rope(mats.rope, 0.05, 80, 6), line = new Rope(mats.rope, 0.036, 14, 5), frays = new Frays(mats.rope);
-  scene.add(still, glass, gate, crank, planks.mesh, raft, net, ring, rope.mesh, spare.mesh, line.mesh, frays.mesh);
+  const gangways = new Gangways(mats, T.fine, raft, planks.mesh);
+  scene.add(still, glass, gangways.group, gate, crank, planks.mesh, raft, net, ring, rope.mesh, spare.mesh, line.mesh, frays.mesh);
 
   const river = new THREE.Mesh(riverGrid(...T.grid)), lake = new THREE.Mesh(new THREE.PlaneGeometry(26, 6.4, 8, 4).rotateX(-Math.PI / 2).translate(0, 2.2, -19.8)), chute = new THREE.Mesh(chuteGrid());
   for (const m of [river, lake, chute]) { m.layers.set(1); m.frustumCulled = false; scene.add(m); }
@@ -151,7 +153,7 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
     if (built !== T.fine) { // same objects, other detail
       marks.clearAll();
       swapGeometry(still, assemble(buildDock(T.fine), mats)); swapGeometry(gate, buildGate(mats, T.fine)); swapGeometry(crank, buildCrank(mats, T.fine));
-      swapGeometry(raft, buildRaft(mats, T.fine)); swapGeometry(net, buildNet(mats, u, T.fine)); swapGeometry(ring, buildRing(mats, T.fine));
+      swapGeometry(raft, buildRaft(mats, T.fine)); swapGeometry(net, buildNet(mats, u, T.fine)); swapGeometry(ring, buildRing(mats, T.fine)); gangways.rebuild(T.fine);
       (glass.material as THREE.Material).dispose(); glass.material = seaMaterial(u, T.fine);
       river.geometry.dispose(); river.geometry = riverGrid(...T.grid);
       built = T.fine;
@@ -281,6 +283,7 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
     }
     place(raft, BODY.raft); place(ring, BODY.ring);
     ring.visible = rows[BODY.ring * STRIDE + 7] > 0;
+    gangways.step(rows, paused ? 0 : moved, calm);
     planks.setRows(rows, BODY.plank);
     frays.setRows(rows);
     let x = 0, y = 0, z = 0, n = 0;
@@ -388,6 +391,10 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
 
   return {
     scene, camera, renderer, objects,
+    /** The two gangways: where people step between the quay and the raft. */
+    gangways,
+    /** Poses being drawn (rows of the physics). */
+    rows,
     /** Lights the characters may borrow: `flash` follows flames. */
     loading,
     get tier() { return tier; },

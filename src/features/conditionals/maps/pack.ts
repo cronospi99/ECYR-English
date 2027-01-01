@@ -15,6 +15,10 @@ export interface Law<W extends World> extends Gap { id: W['law']; button: Tx; no
 /** What the scene is told when something happens (view.ts adds who and when). */
 export type Sign = { type: 'splash' } | { type: 'spark' } | { type: 'nobody' } | { type: 'law'; law: string } | { type: 'refused'; kind: string };
 
+/** What the crossing tells the player before the button is pressed: nobody on, somebody missing, or good to go. */
+export interface Boarding { state: 'empty' | 'warn' | 'ready'; say: Tx }
+export type Rider = { k: Kind; name: string };
+
 export interface MapPack<W extends World> {
   id: MapId;
   /** Closed maps are announced and cannot be played. */
@@ -34,6 +38,14 @@ export interface MapPack<W extends World> {
   crew: Readonly<Record<Kind, { one: Tx; two: Tx }>>;
   /** Words of the console that depend on the vehicle. */
   ui: Readonly<Record<'board' | 'ready' | 'whoGoes' | 'whoReturns' | 'done' | 'trip' | 'go' | 'return' | 'here' | 'experiment', Tx>>;
+
+  /* ---------- boarding ---------- */
+  /** The short instruction under "Who crosses?". It never says whom it is best to take. */
+  boarding(v: Scene<W>, riders: readonly Rider[]): Boarding;
+  /** Can this group take the vehicle over by itself? (the ones that light up when nobody is on). */
+  drives(v: Scene<W>, k: Kind): boolean;
+  /** Where somebody is who is not on the side of the vehicle. */
+  elsewhere(raftSide: 0 | 1): Tx;
 
   /* ---------- actions ---------- */
   actions: Readonly<Record<W['action'], ActionText>>;

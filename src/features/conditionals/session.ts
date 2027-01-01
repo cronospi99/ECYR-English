@@ -390,6 +390,11 @@ export function cross<W extends World>(s: Session<W>, rnd: Random = Math.random)
   return { ...s, phase: { ...p, message: undefined, note: undefined, prompt: { situation, frame: fill(q.frame), cards: verbCards(q, rnd), failed: false } } };
 }
 
+/** The button of the crossing: with nobody on board it is "not yet", and nothing moves or costs. */
+export function depart<W extends World>(s: Session<W>, rnd: Random = Math.random): Session<W> {
+  return s.phase.k === 'cross' && total(s.phase.load) > 0 ? cross(s, rnd) : s;
+}
+
 export function answerTrip<W extends World>(s: Session<W>, i: number): Session<W> {
   const p = s.phase;
   if (p.k !== 'cross' || !p.prompt) return s;

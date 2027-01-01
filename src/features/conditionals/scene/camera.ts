@@ -32,6 +32,11 @@ export function focusPoints(name: string, at: (name: string) => THREE.Vector3 | 
   if (name === 'near' || name === 'departure') return { points: [...crowd('near'), [-2.6, 0.2, -1.8], [-2.6, 1.9, 1.8]], // the raft at the quay too
     pitch: 19, yaw: 13, fov: 17 };
   if (name === 'far' || name === 'arrival' || name === 'door') return { points: [...crowd('far'), [12.6, 3.4, -5.5]], pitch: 19, yaw: -13, fov: 17 };
+  // getting on and off: from over the river, so that the flight of steps, the gangway and the raft are seen whole
+  if (name === 'board-near' || name === 'board-far') {
+    const s = name === 'board-near' ? -1 : 1;
+    return { points: [...crowd(s < 0 ? 'near' : 'far'), ...[-1.75, 1.75].flatMap((z): V[] => [[s * 5.4, 0, z], [s * 2.35, 0, z], [s * 2.9, 2.1, z * 0.6]])], pitch: 25, yaw: -s * 27, fov: 17 };
+  }
   if (name === 'net') return { points: [[-6.7, 2.2, RIVER.netZ], [6.7, 2.2, RIVER.netZ], [0, 0, RIVER.netZ + 0.6], [0, 0.4, 4.6]], pitch: 24, yaw: 0 };
   if (name === 'bridge') return { points: [[-6.9, 1.9, RIVER.bridgeZ], [6.9, 1.9, RIVER.bridgeZ], [0, 0, RIVER.bridgeZ + 1.6], [0, 3, RIVER.bridgeZ - 2]], pitch: 20, yaw: -6 };
   if (name === 'gate') return { points: [[-8.6, 0, RIVER.gateZ], [6.4, 0, RIVER.gateZ], [0, 6.4, RIVER.gateZ], [0, 0, RIVER.gateZ + 3]], pitch: 12, yaw: -5 };

@@ -40,7 +40,22 @@ tablero alcanza, se cuelgan las piezas del batiscafo y se baja la palanca. Tres 
 - Música: `audio/arrange-ballast.ts`, un vals. Cada plato suena por su lado: el que pesa más baja y, nivelados, tocan la misma nota.
 - Portadas: `public/images/conditionals/balance/`, sacadas de la propia escena con `scripts/shot-conditionals-balance.mjs`.
 - Líneas en archivos compartidos: la fila `balance` de `modes.ts`, dos en `audio/maps.ts` y una en `package.json`.
-- De `scene-lock/` solo se importa (`buildCraft`, `Chains`, `buildHandwheel`). Del resto, `scene/`, `people/` y `vault/`, igual.
+- De `scene-lock/` solo se importa (`buildCraft`, `buildHandwheel`). Del resto, `scene/`, `people/` y `vault/`, igual. Las cadenas ya no
+  vienen de ahí: son las de `scene/links.ts`.
+
+### La sala 3D (`scene/`), remodelada el 1 de enero de 2027
+- `scale.ts` balanza: columna estriada, cabeza abierta con la cuchilla de acero, brazo calado, platos con cuatro cadenas y el tren de
+  engranajes que une el brazo con la aguja (los dientes encajan: sector de 31, rueda doble 10/12 y piñón de 7). También el bastidor de prueba
+  y el mostrador, que ahora es un vagón sobre rieles.
+- `rig.ts` batiscafo *Patience*: ojo de buey abierto con aro atornillado, cabina iluminada al fondo, yugo, polipasto, bandejas de tablas.
+- `tank.ts` tanque: sol de vidrio emplomado, arena, rocas, algas, escalera, compuerta, regla de profundidad, lámparas y la grúa de celosía.
+- `hall.ts` ventanas, pilares con capitel, cornisa, techo de costillas, tuberías, panel de presión y el rótulo de la sala.
+- `stock.ts` rieles, canaleta, estante de pesas patrón, pizarra, dos carteles, barriles, cajas, lingotes, cuerdas y herramientas. Es
+  decorado: nada de ahí cambia con el caso ni dice nada de la respuesta.
+- `fx.ts` burbujas, goteras, polvo y vapor; se quedan quietos con movimiento reducido. `materials.ts` añade los charcos del piso.
+- `links.ts` todas las cadenas en un solo dibujo. `letters.ts` letras de trazo. `solids.ts` formas propias (ruedas dentadas, rocas, pernos).
+- `puppet.ts` cose todo lo que se mueve en unas pocas mallas con huesos. Los grupos originales siguen ahí, sin dibujarse: se mueven, se
+  señalan y se resaltan igual que antes. Si se añade una pieza móvil, hay que pasarla a uno de los dos `Puppet` de `index.ts`.
 
 ## Pruebas
 - `npm run test:conditionals-balance`: motor, mínimos, 2.400 partidas al azar, textos y música.
@@ -49,8 +64,12 @@ tablero alcanza, se cuelgan las piezas del batiscafo y se baja la palanca. Tres 
   Conviene por partes: `desktop:lead,straight`, `scene:shelves`. `sink` carga con un dato falso y ve fallar el batiscafo.
 
 Medido en Chromium sin tarjeta gráfica:
-- `medium`: hasta 107 dibujos y 182 mil triángulos (límites 120 y 300 mil). `low`: hasta 74 y 77 mil (75 y 120 mil).
-- Brillo en la balanza (p10/p50/p90/p99): 26 / 54 / 112 / 181. En el tanque el p90 llega a 149, por el cobre y los faros de cerca.
+Medido en Chromium sin tarjeta gráfica, en los 13 encuadres y los 6 casos, con el área real del juego y a pantalla completa:
+- `medium`: hasta 51 dibujos y 277 mil triángulos (límites 120 y 300 mil; antes 110 y 181 mil). `high`: 53 dibujos, con la misma geometría.
+- `low`: hasta 46 y 119 mil (límites 75 y 120 mil; antes 84 y 84 mil). Queda poco margen de triángulos: si se añade algo, hay que quitar algo.
+- Resaltar una pieza suma unos pocos dibujos. Cambiar de caso y de calidad no acumula memoria; al cerrar quedan 0 geometrías y 0 texturas.
+- Brillo en computador (p10/p50/p90/p99): balanza 24 / 56 / 133 / 184 (antes 26 / 55 / 140 / 184); carga 28 / 59 / 144 / 186. El p90 sigue por
+  encima de la guía (95–115), como antes, por las ventanas y el cobre de cerca; no hay zonas quemadas.
 
 Con las ramas unidas se repitieron tipos, `build`, la música de todos los mapas, la lógica de Balance y de Sequence, la entrada desde el menú
 y un caso de Balance por tamaño de pantalla. El resto de las pruebas de pantalla se pasó antes de unir.

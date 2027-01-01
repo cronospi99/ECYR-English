@@ -117,7 +117,8 @@ try {
     });
     console.log(JSON.stringify(r));
     ok(r.lost === false && r.restored === true && r.light > 80, 'lost context');
-    const other = bad.filter((m) => !/does not belong to this context/.test(m)); ok(!other.length, other.join('\n'));
+    const other = bad.filter((m) => !/does not belong to this context|too many errors/.test(m)); // the browser stops counting them at 256
+    ok(!other.length, other.join('\n'));
     await page.close();
   }
   // ---- the whole action inside the free strip of each screen

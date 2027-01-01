@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- Development only: people getting on and off the raft as the game does it (ui/sceneAdapter.ts), without menus.
+     npx vite, then /scripts/conditionals-landing-lab.html?auto   — window.land has what the test uses. -->
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Landing lab</title>
+<style>html,body{margin:0;height:100%;background:#071012;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { createScene } from '/src/features/conditionals/ui/sceneAdapter.ts';
+import { crossed, firstOrder, kindOf } from '/src/features/conditionals/roster.ts';
+const q = new URLSearchParams(location.search), people = { X: 2, Y: 2, Z: 2 }, zero = () => ({ X: 0, Y: 0, Z: 0 });
+const scene = await createScene(document.getElementById('c'), () => {}), probe = window.__cndScene, view = probe.view, camera = view.camera;
+const state = { vars: { bridge: 'fallen', crank: 'fitted', current: 'slow', rope: q.get('rope') || 'guide', planks: q.get('planks') || 'none', raft: 'shore' }, people, far: zero(), raftSide: 0, tides: 0, seats: 3 };
+let order = firstOrder(people), aboard = [], lens = null, busy = false;
+const count = (ids) => ids.reduce((c, id) => ({ ...c, [kindOf(id)]: c[kindOf(id)] + 1 }), zero());
+const show = () => scene.applyState({ ...structuredClone(state), load: count(aboard), crew: { order, aboard: [...aboard] } });
+// a lens of our own: [x, y, z, looking at x, y, z, field of view]
+const update = camera.updateMatrixWorld.bind(camera);
+camera.updateMatrixWorld = (force) => {
+  if (busy || !lens) return update(force);
+  busy = true;
+  const [x, y, z, a, b, c, fov] = lens, h = Math.tan((fov * Math.PI) / 360) * 0.3, w = (h * innerWidth) / innerHeight;
+  camera.near = 0.3; camera.far = 160; camera.position.set(x, y, z); camera.up.set(0, 1, 0); camera.lookAt(a, b, c);
+  camera.projectionMatrix.makePerspective(-w, w, h, -h, 0.3, 160, camera.coordinateSystem); camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+  update(true); busy = false;
+};
+const draw = view.renderer.render.bind(view.renderer); let drawing = true;
+view.renderer.render = (s, c) => { if (drawing) draw(s, c); };
+const ray = new THREE.Raycaster(new THREE.Vector3(), new THREE.Vector3(0, -1, 0), 0, 3);
+ray.camera = camera;
+/** What is drawn under a point: height of the first thing below it, or null over the water. Of the quays only what one can step on counts. */
+let quays = null, moving = [];
+function look() {
+  if (!quays) {
+    const at = [], [a, b, c, n, m] = Array.from({ length: 5 }, () => new THREE.Vector3());
+    view.scene.getObjectByName('dock').traverse((o) => {
+      if (!o.isMesh || !['stone', 'wood'].includes(o.name)) return;
+      o.updateMatrixWorld(true); const p = o.geometry.attributes.position, i = o.geometry.index;
+      for (let t = 0; t < (i ? i.count : p.count); t += 3) { [a, b, c].forEach((v, k) => v.fromBufferAttribute(p, i ? i.getX(t + k) : t + k).applyMatrix4(o.matrixWorld)); m.subVectors(c, a); n.subVectors(b, a).cross(m).normalize(); if (n.y > 0.3 && a.y < 2.2 && Math.max(a.z, b.z, c.z) > -9 && Math.min(a.z, b.z, c.z) < 5) at.push(...a, ...b, ...c); }
+    });
+    quays = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(at, 3)));
+  }
+  moving = [];
+  for (const o of view.scene.children) if (['gangways', 'raft'].includes(o.name) || o.children.some((c) => /^planks-/.test(c.name))) o.traverse((m) => { if (m.isInstancedMesh) m.boundingSphere = m.boundingBox = null; if (m.isMesh && ['wood', 'gangway-0', 'gangway-1', 'planks-0', 'planks-1', 'planks-2'].includes(m.name)) moving.push(m); });
+}
+function below(x, y, z) {
+  ray.ray.origin.set(x, y, z); ray.layers.enableAll();
+  return ray.intersectObjects(Math.abs(x) < 5.9 ? moving : [quays, ...moving], false)[0]?.point.y ?? null;
+}
+window.land = {
+  THREE, below, look,
+  scene, probe, view, state, people,
+  lens(l) { lens = l; }, draw(on) { drawing = on; },
+  /** People aboard, in the order they were chosen. */
+  board(...ids) { aboard = ids; show(); },
+  cross() { const far = state.raftSide, c = count(aboard), was = { people, far: { ...state.far }, raftSide: far }; for (const k of Object.keys(c)) state.far[k] += far ? -c[k] : c[k]; order = crossed(was, aboard, order); state.raftSide = far ? 0 : 1; state.tides++; aboard = []; show(); },
+  set(vars) { Object.assign(state.vars, vars); show(); }, show,
+  async frames(n, dt = 1 / 30, each) { for (let i = 0; i < n; i++) { scene.frame(dt); each?.(i); await null; } },
+  /** Until nothing moves. Returns the seconds it took. */
+  async settle(dt = 1 / 30, each) { let t = 0; do { scene.frame(dt); t += dt; each?.(t); await new Promise((f) => setTimeout(f)); } while (scene.busy() && t < 40); return t; },
+};
+const size = () => scene.resize(innerWidth, innerHeight);
+size(); addEventListener('resize', size); scene.setQuality(q.get('q') || 'medium'); scene.setFlow(0); scene.setGate(0); scene.setFocus('raft'); show();
+if (q.has('auto')) { let last = 0; const loop = (t) => { scene.frame(Math.min(0.1, (t - last) / 1000)); last = t; requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+window.ready = true;
+</script></html>

@@ -54,6 +54,18 @@ export const LIFT_PACK: MapPack<LiftWorld> = {
     experiment: ['Before the ride: find the law', 'Antes del viaje: descubre la ley'],
   },
 
+  boarding({ state, rules }, riders) {
+    const down = state.raftSide === 1;
+    if (riders.length) return { state: 'ready', say: down ? ['Ready? Press Go down.', '¿Listos? Pulsa Bajar.'] : ['Ready? Press Go up.', '¿Listos? Pulsa Subir.'] };
+    const say: Tx = down
+      ? ['The cabin is upstairs now, but the others still need it. Touch the people who will go down, then press Go down.', 'La cabina está ahora arriba, pero los demás todavía la necesitan. Toca a las personas que van a bajar y pulsa Bajar.']
+      : ['Touch the people who will go up. Then press Go up.', 'Toca a las personas que van a subir. Después pulsa Subir.'];
+    // the rule of the lever, only where the level has one
+    return { state: 'empty', say: rules.def.lever ? [`${say[0]} A guard must stay at the lever.`, `${say[1]} Un vigilante debe quedarse en la palanca.`] : say };
+  },
+  drives: () => true,
+  elsewhere: (raftSide) => (raftSide === 0 ? ['upstairs', 'arriba'] : ['in the lobby', 'en el vestíbulo']),
+
   actions: LIFT_ACTIONS,
   lights: LIGHTS,
   touches: (option, piece) => LIGHTS[option][0] === piece,

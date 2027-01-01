@@ -47,7 +47,7 @@ export const CHAPTERS = [
   { id: 'cross', title: ['The crossing', 'El cruce'], beats: [
     { say: 'Choose who gets on, and press Cross.', es: 'Elige quién sube y pulsa Cruzar.' },
     { mood: 'ask', say: 'New situation? Complete the sentence.', es: '¿Situación nueva? Completa la oración.' },
-    { say: 'Then somebody must bring the raft back.', es: 'Después, alguien debe devolver la balsa.' },
+    { say: 'The raft won’t come back by itself. Someone must row it.', es: 'La balsa no vuelve sola. Alguien tiene que remar de regreso.' },
   ] },
   { id: 'powers', title: ['Extra help', 'Ayudas'], beats: [
     { say: 'Your notebook keeps the laws and your corrections.', es: 'Tu cuaderno guarda las leyes y tus correcciones.' },

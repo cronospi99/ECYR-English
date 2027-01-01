@@ -47,6 +47,20 @@ Quien dice la verdad siempre la dice; quien miente nunca dice nada cierto. Las g
 - **Líneas en archivos compartidos:** la fila `testimony` de `modes.ts`, dos en `audio/maps.ts` y una en `package.json`.
 - De `scene/`, `people/`, `vault/`, `scene-lock/` y del motor de voz solo se importa. No se cambió nada ahí.
 
+## La sala 3D (`scene/`)
+Segunda versión del modelado, del 1 de enero de 2027. Las reglas, los textos, la interfaz, la API y los lugares del juego son los mismos.
+- `booths.ts` **cabinas:** paredes de madera, respaldo de cuero con botones, cortinas recogidas, lámpara propia, boquilla, auricular y garrafa.
+  Vidrio claro, grabado solo en los bordes; se empaña si el testigo aún no habla. La cabina vacía lleva una
+  persiana con «CLOSED».
+- `archive.ts` **archivo:** cajones con moldura, portaetiqueta y tirador; ocho entreabiertos; nicho con luz y legajos; celosías con planos;
+  estantes, pasarela con baranda, escalera, cajas y un carro. `layout.ts` dice qué celdas son cajones (`isDrawer`); las que reciben fichas, siempre.
+- `tubes.ts` **correo neumático:** vidrio por tramos, codos de cobre con bridas, dos estaciones con puerta y palanca, y las cápsulas.
+- `desk.ts` **escritorio:** máquina de escribir con tipos, carretes, carro y palanca; prensa con tornillo, guías y volante (más baja, para no tapar
+  la cuarta cabina); lámpara de banquero, tinteros, sellos, bandejas y legajos.
+- `hall.ts` **edificio:** columnas estriadas, pilastras junto a la ventana y el reloj grande. Marca las 4:40, que no sale en ningún caso.
+- `life.ts` polvo, vapor, segundero y rótulos. Con «menos movimiento» no hay polvo, ni titileo, ni la cápsula que pasa sola cada 14 s.
+- **Luz de cabina** (`materials.ts`): va dentro de los materiales, no suma luces. Es igual para todos; solo cambia si alguien habla, calla o está cerrado.
+
 ## Pruebas
 - `npm run test:conditionals-testimony`: reglas, mínimos, 1.500 partidas al azar, todos los textos y la música.
 - `node scripts/test-conditionals-testimony-ui.mjs`: los 6 casos en 1366×768, 390×844 y 844×390 por la mejor ruta hasta 3
@@ -55,8 +69,11 @@ Quien dice la verdad siempre la dice; quien miente nunca dice nada cierto. Las g
   de 44 px, recortes y errores de consola. Necesita el Chromium de Playwright o `CHROME=<ruta>`. Conviene por partes: `desktop:bell,cake`.
 
 Medido en Chromium sin tarjeta gráfica:
-- `medium`: hasta 45 dibujos y 218 mil triángulos (límites 120 y 300 mil). `low`: hasta 40 y 79 mil (75 y 120 mil).
-- Brillo de la sala (p10/p50/p90/p99): 19 / 52 / 110 / 183. De cerca, con un testigo hablando, el p90 llega a 159 por los marcos de latón.
+- `medium`: hasta 59 dibujos y 245 mil triángulos (límites 120 y 300 mil). `low`: hasta 56 y 115 mil (75 y 120 mil). Es el peor caso: cuatro
+  testigos, uno hablando, seis fichas, cuatro cordones y una cápsula en camino, en todos los encuadres y cuatro tamaños. En `low` quedan 5 mil
+  triángulos libres: lo nuevo que se agregue ahí tiene que reemplazar algo.
+- Brillo de la sala (p10/p50/p90/p99): 24 / 55 / 120 / 183. De cerca, con un testigo hablando, el p90 llega a 142 (antes 162). Las zonas claras
+  siguen por encima de la meta de la guía (95–115) por el latón y las lámparas.
 
 También pasaron `build`, tipos, `test:conditionals-names`, la música de todos los mapas y la lógica de Sequence. La unión con
 `claude/trusting-hawking-w76maz` (`7794b98`) se probó y no da choques.

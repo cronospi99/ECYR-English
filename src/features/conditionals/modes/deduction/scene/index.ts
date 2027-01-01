@@ -11,6 +11,7 @@ import type { Quality } from '../../../view';
 import type { CaseId } from '../sentences';
 import { assemble, createMats, fuelCan } from './kit';
 import { createHold, type Hold } from './hold';
+import { STAGE_LAMP } from '../../../scene/landing';
 import { dockLamp, LAMP_AT, lampPanes, SETS, type Actor, type CaseSet, type Look } from './sets';
 
 export interface SpotPoint { x: number; y: number; visible: boolean }
@@ -79,7 +80,8 @@ export async function createDeductionScene(canvas: HTMLCanvasElement, onLost: ()
     const c = dockGlow.attributes.color as THREE.BufferAttribute, p = dockGlow.attributes.position;
     if (glowOf !== c) { glowOf = c; glowWas = Float32Array.from(c.array); } // another quality rebuilds it
     for (let i = 0; i < c.count; i++) {
-      const k = on && p.getZ(i) < -13 ? 0.04 : 1;
+      // the lamp of the landing stage is out in every case: the one to look at is the lamp of the dock
+      const stage = Math.abs(Math.abs(p.getX(i)) - STAGE_LAMP.x) < 0.3 && Math.abs(p.getZ(i) - STAGE_LAMP.z) < 0.3, k = stage ? 0.03 : on && p.getZ(i) < -13 ? 0.04 : 1;
       c.setXYZ(i, glowWas![i * 3] * k, glowWas![i * 3 + 1] * k, glowWas![i * 3 + 2] * k);
     }
     c.needsUpdate = true;

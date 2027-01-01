@@ -125,6 +125,17 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
       acabado para el menú (cobre rojizo, óxido verde, tubos esmeralda, letras de latón).
 - [ ] Ponerla en la sección de juegos, solo cuando el usuario autorice publicar el juego.
 
+### 2f. Embarcadero y andar pisando (río, ascensor y Deduction)
+- **Medidas:** `LANDING` en `physics/layout.ts` (escalera, rellano, pasarela). `groundAt()` en `scene/layout.ts` da la altura del suelo
+  en cualquier punto del muelle; los sitios de espera están en `PEOPLE_SPOTS`, lejos de la escalera.
+- **Piezas:** `scene/landing.ts` (escalera fija, `Gangways` = las dos pasarelas móviles, `deck` = mapa de alturas de las tablas).
+- **Andar:** `people/walk.ts` planta cada pie (cinemática inversa de dos huesos sobre el clip `walk`). `ui/scenePeople.ts` arma la ruta,
+  los turnos y los carriles (se baja por uno y se sube por el otro). La balsa espera a quien sigue en la escalera (`sail` en
+  `ui/sceneAdapter.ts`). Si mueves la balsa, la escalera o los sitios de espera, pasa `scripts/test-conditionals-landing.mjs`.
+- **Cámara:** focos `board-near` y `board-far` solo al elegir quién cruza; el festejo sigue con `far`.
+- **Ascensor:** pasarela de listones sobre el suelo de cristal de arriba (`scene-lift/building.ts`).
+- Página de prueba: `/scripts/conditionals-landing-lab.html?auto`.
+
 ### 3. Personajes
 - [x] Módulo `people/` (`loadPeople`, `create`, `play`, `lampPosition`, `dispose`) y los tres grupos con variantes.
 - [x] El amarillo de Y se revisó dentro del juego: se lee amarillo, sin cambios.
@@ -163,6 +174,7 @@ npm run test:conditionals                                   # reglas, oraciones 
 npm run test:conditionals-physics                           # ~20 s
 node scripts/test-conditionals-audio.mjs                    # música
 NODE_PATH=$(npm root -g) node scripts/test-conditionals-scene.mjs   # escena, ~45 s
+LAB=http://localhost:PUERTO node scripts/test-conditionals-landing.mjs   # pies sobre el suelo al embarcar, ~1 min (con npx vite)
 node scripts/build-conditionals-standalone.mjs <carpeta>     # juego empaquetado
 # recorrido: juega solo por la mejor ruta y falla con errores, botones tapados o pequeños y letra diminuta
 BASE=http://localhost:PUERTO NODE_PATH=$(npm root -g) node scripts/conditionals-tour/tour.mjs 390x844 es large lift   # river | lift | chain
