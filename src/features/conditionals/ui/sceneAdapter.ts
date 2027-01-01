@@ -99,7 +99,9 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
         folk.place(crowd, on, reduced);
       } else if (KINDS.some((k) => s.far[k] !== prev!.crowd.far[k])) folk.place(crowd, on);
       const turned = !!prev && prev.crowd.raftSide !== crowd.raftSide;
+      const again = party && !!prev && s.tides < prev.tides; // another level or another try: the celebration is over
       prev = { key, tides: s.tides, riders, crowd, on };
+      if (again) { party = false; focus(look()); frameFor(); }
       // «Who goes back?»: look at the bank the raft is on now (with less motion there is no voyage to follow)
       if (turned && !party && asked === 'raft' && !sailing()) focus(look());
     },
@@ -129,8 +131,9 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
     setQuality: (q) => view.setQuality(q),
     setFocus(name) {
       // 'hold': the result of an action is being shown, the camera stays
-      if (party || name === 'hold' || name === asked) return;
+      if (name === 'hold' || name === asked) return;
       asked = name;
+      if (party) return; // kept for when the celebration ends
       // a phone follows the action; a big screen sees the whole river and only leans in at the bridge
       closeUp = !small() && name === 'bridge' ? 2.6 : 0;
       focus(look());
