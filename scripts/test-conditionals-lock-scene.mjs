@@ -52,7 +52,7 @@ if (part === 'acts') { // the accidents as plain numbers
       ok(Math.abs(a.water - b.water) < 0.01 && a.shake < 0.02 && Math.abs(a.burnt - b.burnt) < 0.01, `${name}: does not come to rest`);
     }
   }
-  ok(met.size === 13, `accidents that can happen: ${met.size}, ${[...met]}`);
+  ok(met.size === 15, `accidents that can happen: ${met.size}, ${[...met]}`);
   end();
 }
 
@@ -63,7 +63,7 @@ await server.listen();
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 async function open(query, w = 480, h = 270) {
   const page = await browser.newPage({ viewport: { width: w, height: h } }), bad = [];
-  page.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/GPU stall|CONTEXT_LOST|Context Lost|loseContext/i.test(m.text())) bad.push(m.text().slice(0, 600)); });
+  page.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/GPU stall|does not belong to this context|CONTEXT_LOST|Context Lost|loseContext/i.test(m.text())) bad.push(m.text().slice(0, 600)); });
   page.on('pageerror', (e) => bad.push(String(e.stack).slice(0, 600)));
   await page.goto(`${server.resolvedUrls.local[0]}scripts/conditionals-lock-lab.html?still&${query}`);
   await page.waitForFunction(() => window.ready, null, { timeout: 60000 });

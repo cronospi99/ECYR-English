@@ -45,6 +45,7 @@ const WHEEL: Partial<Record<StepId, 'vent' | 'outer'>> = { 'close-inner': 'vent'
 export interface CrewCue { step: StepId | null; /** What they look at and point to. */ target: THREE.Vector3; /** 0..1: it shakes, hold on. */ hold: number; /** Seconds, for what repeats. */ clock: number }
 
 interface Worker { person: Person; i: 0 | 1; arms: [Arm, Arm]; work: number; point: number; hold: number; at: number; yaw: number }
+const shade = (list: readonly { person: Person }[], on: boolean) => { for (const { person } of list) person.root.traverse((o) => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) o.castShadow = on; }); };
 export class Operators {
   private list: Worker[] = []; private v = new THREE.Vector3();
   constructor(kit: PeopleKit, scene: THREE.Scene) {
@@ -78,6 +79,7 @@ export class Operators {
   }
   play(name: 'idle' | 'cheer') { for (const { person } of this.list) person.play(name, name === 'cheer' ? { onEnd: () => person.play('idle') } : {}); }
   lod(n: 0 | 1) { for (const { person } of this.list) person.setLod(n); }
+  shadows(on: boolean) { shade(this.list, on); }
 }
 
 /** Inside the cabin, in its own frame: x, z, facing. */
@@ -123,5 +125,5 @@ export class Divers {
   /** Out of the cabin and glad: the end of the case. */
   cheer() { for (const { person } of this.list) person.play('cheer', { onEnd: () => person.play('idle') }); }
   lod(n: 0 | 1) { for (const { person } of this.list) person.setLod(n); }
-  shadows(on: boolean) { for (const { person } of this.list) person.root.traverse((o) => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) o.castShadow = on; }); }
+  shadows(on: boolean) { shade(this.list, on); }
 }

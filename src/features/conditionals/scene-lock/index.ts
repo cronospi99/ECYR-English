@@ -162,7 +162,8 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
     cast.fx.dispose(); cast.fx = createLockFx(u, fine ? 1 : 0.5); cast.fx.calm(calm); scene.add(cast.fx.group);
     for (const o of [...tiny, ...weights.flat()]) o.traverse((m) => { if ((m as THREE.Mesh).isMesh && !m.userData.skin && m.name !== 'glow') m.castShadow = false; });
     for (const o of [...leaves, ...boats]) o.traverse((m) => { if ((m as THREE.Mesh).isMesh && !m.userData.skin) m.castShadow = fine; });
-    operators?.lod(fine ? 0 : 1); divers?.lod(1); divers?.shadows(fine);
+    rings.traverse((m) => { m.castShadow = false; }); crates.group.traverse((m) => { if (m.name === 'metal') m.castShadow = fine; });
+    operators?.lod(fine ? 0 : 1); operators?.shadows(fine); divers?.lod(1); divers?.shadows(fine);
     key.shadow.mapSize.setScalar(T.shadow); key.shadow.normalBias = 110 / T.shadow;
     key.shadow.map?.dispose(); key.shadow.map = null;
     resize(frame);
@@ -173,7 +174,7 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
   const people = loadPeople(renderer, { lite: !T.fine }).then((k) => {
     if (disposed) { k.dispose(); return; }
     kit = k;
-    operators = new Operators(k, scene); operators.lod(T.fine ? 0 : 1); if (load === 'divers') board();
+    operators = new Operators(k, scene); operators.lod(T.fine ? 0 : 1); operators.shadows(T.fine); if (load === 'divers') board();
     dirty = true;
   });
 
@@ -328,7 +329,8 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
       for (const n of NAMES) {
         const o = objects[n];
         if (!o || !o.visible || (n === 'craft' && objects.load !== craft) || (n === 'hook' && !hook.visible)) continue;
-        if (n === 'net') box.setFromCenterAndSize(V.set(12, SEA_Y - 1.2, -2.3), P.set(5, 3.2, 3)); else if (n === 'inner' || n === 'outer') box.setFromCenterAndSize(V.set(...atGate(n, 0, GATE.sill + GATE.height / 2, 0)), P.set(2.3, GATE.height, 2.3)); else { box.setFromObject(o); box.expandByScalar(n === 'load' || n === 'craft' ? 0 : 0.18); }
+        if (n === 'net') box.setFromCenterAndSize(V.set(12, SEA_Y - 1.2, -2.3), P.set(5, 3.2, 3)); else if (n === 'inner' || n === 'outer') box.setFromObject(o).expandByPoint(V.set(...atGate(n, 0, GATE.sill, 0))); // the opening and its leaf, wherever it is
+        else { box.setFromObject(o); box.expandByScalar(n === 'load' || n === 'craft' ? 0 : 0.18); }
         const at = ray.ray.intersectBox(box, V); if (at) hits.push({ n, d: at.distanceTo(ray.ray.origin) + (n === 'inner' || n === 'outer' ? 0 : -2.5) });
       }
       return hits.sort((p, q) => p.d - q.d).map((h) => h.n);

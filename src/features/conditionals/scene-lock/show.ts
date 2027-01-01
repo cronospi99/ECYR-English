@@ -279,7 +279,7 @@ export function createShow(c: Cast, onImpact: (i: LockImpact) => void) {
     const puff = Math.max(vent === 1 && p.fill ? 0.75 : 0, vent === 1 && p.heat ? 0.35 : 0, act.geyser); steamK += (puff - steamK) * 0.12;
     fx.smoke('vent', VENT_MOUTH.x, VENT_MOUTH.y + 0.1, VENT_MOUTH.z, 0.75 + act.geyser * 0.75, white, steamK);
     fx.smoke('pump', PUMP.x, 1.9, PUMP.z + 0.1, 0.8 + act.burnt * 1.45, act.burnt > 0.05 ? grey : white, Math.max(act.burnt * 2.5, flow * (p.drain ? 0.28 : 0)));
-    if (load === 'divers' && homeT < 0) { const y = c.cabin.position.y + 1.4; fx.smoke('stove', c.cabin.position.x + 0.05, y, c.cabin.position.z - 0.2, 0.55 + act.smoke * 1.05, act.smoke > 0.05 ? grey : white, y < top ? 0 : Math.max(act.smoke * 2.3, p.heat ? 0.4 : 0)); } else fx.smoke('stove', 0, -5, 0, 0.1, grey, 0);
+    if (load === 'divers' && homeT < 0) { const y = c.cabin.position.y + 1.4 + 0.5 * act.smoke; fx.smoke('stove', c.cabin.position.x + 0.05, y, c.cabin.position.z - 0.2 + 0.5 * act.smoke, 0.55 + act.smoke * 1.05, act.smoke > 0.05 ? grey : white, y < top ? 0 : Math.max(act.smoke * 2.3, p.heat ? 0.4 : 0)); } else fx.smoke('stove', 0, -5, 0, 0.1, grey, 0);
     if (fault === 'bubbles' && !calm && Math.floor(faultT * 1.6) < 7 && hit(`geyser${Math.floor(faultT * 1.6)}`, 'steam', VENT_MOUTH.x, VENT_MOUTH.y, VENT_MOUTH.z, 0.4)) fx.fire('splash', VENT_MOUTH.x, VENT_MOUTH.y + 0.1, VENT_MOUTH.z, 0.75);
     if (fault === 'surge' && faultT < 2.4 && !calm && hit(`surge${Math.floor(faultT * 1.5)}`, 'splash', 1.2, top, -1.2, 0.9)) { fx.fire('splash', 1.3, top, -1.1, 1.5); W.uRing.value.set(1.2, -1.2, 0, 1.3); }
   }
