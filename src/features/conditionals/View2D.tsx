@@ -67,7 +67,7 @@ export default function View2D({ scene: s, holo, lights, onPick }: ViewProps) {
       {KINDS.flatMap((k, row) =>
         Array.from({ length: s.people[k] }, (_, i) => {
           const far = i < s.far[k];
-          const rank = far ? i : i - s.far[k];
+          const rank = far ? s.far[k] - 1 - i : i - s.far[k]; // the last ones across come back first, as in the scene
           const aboard = v.raft === 'shore' && (far ? 1 : 0) === s.raftSide && rank < s.load[k];
           const at = aboard ? seat++ : 0;
           const x = aboard ? raft.x - 12 + at * 12 : far ? 186 + i * 24 : 54 - i * 24;
@@ -75,7 +75,8 @@ export default function View2D({ scene: s, holo, lights, onPick }: ViewProps) {
           return (
             <g key={`${k}${i}`} transform={`translate(${x} ${y})`} className="cnd-thing" onClick={() => onPick({ type: 'person', kind: k, index: i })}>
               <circle r={aboard ? 7 : 10} fill={FILL[k]} />
-              <text y="4" textAnchor="middle" fontSize="11" fontWeight="700" fill="#0d1418">{crewName(k, i)}</text>
+              <text y="4" textAnchor="middle" fontSize="11" fontWeight="700" fill="#0d1418">{crewName(k, i)[0]}</text>
+              <title>{crewName(k, i)}</title>
             </g>
           );
         }),
