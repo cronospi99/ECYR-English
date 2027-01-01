@@ -110,7 +110,7 @@ export function plateOf(caseId: string, place: PlaceId): Line {
   const c = caseOf(caseId), p = c.room.places.find((x) => x.id === place)!, n = p.slots[1];
   const many = n === 1 ? L('1 piece', '1 pieza') : L(`${n} pieces`, `${n} piezas`);
   const limit = caseId !== 'lead' && p.most ? L(`up to ${p.most * KG} kg`, `hasta ${p.most * KG} kg`) : caseId !== 'lead' && p.least ? L(`${p.least * KG} kg or more`, `${p.least * KG} kg o más`) : c.room.boom && p.part === 'right' ? L('counts twice', 'cuenta el doble') : null;
-  return limit ? L(`${many} · ${limit.en}`, `${many} · ${limit.es}`) : many;
+  return limit ? L(`${many.en} · ${limit.en}`, `${many.es} · ${limit.es}`) : many;
 }
 export const LOAD_TITLE: Record<PlaceId, Line> = {
   keel: L('In the keel', 'En la quilla'), left: L('Left side', 'Lado izquierdo'), right: L('Right side', 'Lado derecho'), top: L('Top shelf', 'Estante de arriba'), middle: L('Middle shelf', 'Estante del medio'), quay: L('Stays on the quay', 'Se queda en el muelle'),

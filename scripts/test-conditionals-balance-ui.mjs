@@ -5,7 +5,8 @@
  *
  *  desktop 1366×768, phone 390×844 and side 844×390 use the flat drawing (no WebGL) and real clicks; keyboard never touches
  *  the mouse; slips goes wrong on purpose (jam, refusal, sunk load, undo, crossing out, hint, panels); scene plays a case over
- *  the 3D room; lost takes the graphics context away in the middle. Without names, all of them. Names can run side by side, and
+ *  the 3D room; lost takes the graphics context away in the middle; menu comes in from
+ *  the title of the game and goes back to it; sink writes something false, loads by it and sees it fail. Without names, all of them. Names can run side by side, and
  *  `phone:lead,straight` plays only those cases.
  *  SHOTS=<dir> keeps pictures of the two scene runs, at the size and quality of SIZE=1366x768 and QUALITY=medium. */
 import assert from 'node:assert/strict';
@@ -18,7 +19,7 @@ import { createServer } from 'vite';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RUNS = {
   desktop: { w: 1366, h: 768, view: '2d' }, phone: { w: 390, h: 844, view: '2d', touch: true }, side: { w: 844, h: 390, view: '2d', touch: true }, keyboard: { w: 1366, h: 768, view: '2d', keys: true },
-  slips: { w: 1366, h: 768, view: '2d' }, scene: { w: 960, h: 540, view: '3d', only: ['straight', 'shelves'] }, scenephone: { w: 390, h: 844, view: '3d', only: ['lead'] }, lost: { w: 960, h: 540, view: '3d' },
+  slips: { w: 1366, h: 768, view: '2d' }, scene: { w: 960, h: 540, view: '3d', only: ['straight', 'shelves'] }, scenephone: { w: 390, h: 844, view: '3d', only: ['lead'] }, lost: { w: 960, h: 540, view: '3d' }, menu: { w: 1366, h: 768, view: '2d' }, sink: { w: 960, h: 540, view: '3d' },
 };
 const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(RUNS);
 const server = await createServer({ root: ROOT, logLevel: 'error', cacheDir: `node_modules/.vite-balance-${names[0].replace(/\W/g, '-')}`, server: { port: 0, hmr: false, watch: null } });
@@ -46,7 +47,7 @@ for (const asked of names) {
   /** Nothing outside the screen, nothing too small to touch, no text cut. */
   const fits = async (where) => {
     const bad = await page.evaluate(() => {
-      const out = [];
+      const out = [], odd = document.body.innerText.match(/.{0,20}(\[object|undefined|NaN).{0,20}/); if (odd) out.push(`a text that is not a text: ${odd[0]}`);
       if (document.documentElement.scrollWidth > innerWidth + 1) out.push('the page scrolls sideways');
       for (const e of document.querySelectorAll('.bal button')) {
         const r = e.getBoundingClientRect(), says = e.textContent || e.getAttribute('aria-label');
@@ -97,6 +98,12 @@ for (const asked of names) {
     await touch('[data-testid="cases"]'); await page.waitForSelector('[data-case]');
   };
   try {
+    if (name === 'menu') {
+      await page.addInitScript(() => localStorage.setItem('conditionals:tutorial', 'true')); await page.goto(`${base}scripts/conditionals-balance-game.html?menu&view=2d`);
+      await page.locator('[data-testid="levels-open"]').click({ timeout: 60_000 }); const mode = page.locator('[data-mode="balance"]'); await mode.click({ timeout: 30_000 }); await page.waitForSelector('[data-case="lead"]', { timeout: 30_000 }); await fits('cases, from the menu');
+      await page.locator('[data-testid="exit"]').click(); await mode.waitFor({ timeout: 30_000 }); assert.deepEqual([...new Set(errors)], [], 'no errors in the console');
+      console.log(`✓ ${name}: ${((Date.now() - time) / 1000).toFixed(0)} s`); await ctx.close(); continue;
+    }
     await page.goto(`${base}scripts/conditionals-balance-game.html${run.view === '2d' ? '?view=2d' : ''}`);
     await page.waitForSelector('.bal-stage[data-ready="true"]', { timeout: 60_000 }); await page.waitForSelector('[data-case]');
     const ids = await page.evaluate(async () => { window.S = await import('/src/features/conditionals/modes/balance/session.ts'); window.inside = (await import('/src/features/conditionals/modes/balance/solver.ts')).inside; return (await import('/src/features/conditionals/modes/balance/cases.ts')).CASES.map((c) => c.id); });
@@ -105,6 +112,12 @@ for (const asked of names) {
       await touch('[data-case="law"]'); await touch('[data-testid="start"]'); await phase('bench'); await begin('law'); await weigh((await next()).m);
       await page.evaluate(() => { const c = document.querySelector('.cnd-canvas canvas'); (c.getContext('webgl2') ?? c.getContext('webgl')).getExtension('WEBGL_lose_context').loseContext(); });
       await page.waitForSelector('.bal-stage[data-kind="flat"]', { timeout: 20_000 }); assert.equal(await page.locator('[data-phase="say"]').count(), 1, 'the game goes on where it was'); assert.ok(await page.locator('.bal-flat').count(), 'the room is drawn flat'); await write();
+    } else if (name === 'sink') {
+      await touch('[data-case="lead"]'); await touch('[data-testid="start"]'); await phase('bench'); await begin('lead'); await weigh({ k: 'scale', left: ['n1'], right: ['n2'] }); await write('false');
+      const wrong = await page.evaluate(() => { const { S, M } = window, w = S.written(M); return S.caseRules(M.caseId).solver.loadings.find((x) => window.inside(w, x.good))?.l; }); assert.ok(wrong, 'the false line is enough to load');
+      const before = Number(await page.locator('[data-testid="tides"]').textContent()); await load(wrong); await phase('sink'); await fits('sink'); await shot('sink');
+      assert.equal(Number(await page.locator('[data-testid="tides"]').textContent()), before + 2, 'two tides'); assert.equal(await page.locator('.bal-wrong li').count(), 1, 'the false line is pointed at');
+      await touch('[data-testid="to-bench"]'); await phase('bench'); await shot('after');
     } else if (name === 'slips') {
       const tides = async () => Number(await page.locator('[data-testid="tides"]').textContent());
       await touch('[data-case="straight"]'); await touch('[data-testid="start"]'); await phase('bench'); await begin('straight');

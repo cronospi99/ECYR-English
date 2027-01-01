@@ -24,6 +24,8 @@ function wall(b: Builder, fine: boolean) {
     for (let k = -3; k <= 3; k++) bar(Math.sin(k * 0.36) * 0.7, mid + Math.cos(k * 0.36) * 0.7, 0.05, 1.3, -k * 0.36); b.add('metal', prism(Array.from({ length: 13 }, (_, i) => [Math.cos((i / 12) * Math.PI) * 0.42, Math.sin((i / 12) * Math.PI) * 0.42] as const), 0.14), { at: [x, mid, WALL - 0.2], color: BRASS });
     b.box('stone', x, y0 - 0.22, WALL + 0.16, hw * 2 + 1.0, 0.18, 0.5, { color: PALE, solid: false });
   }
+  // the two ends of the hall, for wide screens
+  for (const k of [-1, 1]) { b.box('stone', k * (SIDE - 0.2), CEILING / 2, 1.5, 0.6, CEILING, 13.4, { color: [0.06, 0.088, 0.065], solid: false }); b.box('stone', k * (SIDE - 0.56), 0.55, 1.5, 0.16, 1.1, 13.4, { color: DARK, kind: KIND.marble, solid: false }); b.box('metal', k * (SIDE - 0.62), 1.13, 1.5, 0.2, 0.07, 13.4, { color: BRASS, solid: false }); }
   // dado of dark marble with a brass line
   for (const [x0, x1] of [[-SIDE, 2.4], [11.6, SIDE]]) { b.box('stone', (x0 + x1) / 2, 0.55, WALL + 0.08, x1 - x0, 1.1, 0.16, { color: DARK, kind: KIND.marble, solid: false }); b.box('metal', (x0 + x1) / 2, 1.13, WALL + 0.12, x1 - x0, 0.07, 0.26, { color: BRASS, solid: false }); }
   PILLARS.forEach((x) => {

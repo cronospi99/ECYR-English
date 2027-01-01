@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- The Balance mode on its own, for whoever works on it: `npm run dev` and open /scripts/conditionals-balance-game.html
-     ?case=lead|straight|odd|shelves|law|arm opens a case · ?view=2d without WebGL · ?fps=1 frame counter. It is not part of the app. -->
+     ?case=lead|straight|odd|shelves|law|arm opens a case · ?view=2d without WebGL · ?fps=1 frame counter · ?menu the whole game, from its title. It is not part of the app. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -14,7 +14,7 @@
     <script type="module">
       import { createElement } from 'react';
       import { createRoot } from 'react-dom/client';
-      import Game from '/src/features/conditionals/modes/balance/BalanceGame.tsx';
+      const { default: Game } = await (new URLSearchParams(location.search).has('menu') ? import('/src/features/conditionals/Game.tsx') : import('/src/features/conditionals/modes/balance/BalanceGame.tsx'));
       const root = createRoot(document.getElementById('root'));
       root.render(createElement(Game, { onExit: () => root.unmount() }));
     </script>

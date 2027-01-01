@@ -72,7 +72,7 @@ export default function Stage(props: Props) {
         const loop = (now: number) => {
           raf = requestAnimationFrame(loop); const dt = Math.min(0.1, (now - last) / 1000), p = latest.current; last = now; if (p.paused && frozen) return; if (p.paused !== frozen) c.setPaused(p.paused); frozen = p.paused;
           c.render(p.paused ? 0 : dt);
-          if (tags.current) for (const g of [...tags.current.children] as HTMLElement[]) { const q = c.project(`at-${g.dataset.place}`); g.style.visibility = q?.visible ? 'visible' : 'hidden'; if (q) { const w = g.offsetWidth / 2; g.style.transform = `translate(${Math.max(w + 4, Math.min(el.clientWidth - w - 4, q.x)) - w}px, ${Math.min(el.clientHeight - g.offsetHeight - 4, q.y + 30)}px)`; } }
+          if (tags.current) { const column = !!tags.current.querySelector('[data-place="top"]'); /* shelves one over another: their plates go beside the hull, not on it */ for (const g of [...tags.current.children] as HTMLElement[]) { const q = c.project(`at-${g.dataset.place}`); g.style.visibility = q?.visible ? 'visible' : 'hidden'; if (q) { const w = g.offsetWidth / 2; if (column) { q.x += w + 84; q.y -= 52; } g.style.transform = `translate(${Math.max(w + 4, Math.min(el.clientWidth - w - 4, q.x)) - w}px, ${Math.min(el.clientHeight - g.offsetHeight - 4, q.y + 30)}px)`; } } }
           if (!withFps) return; frames++; if (now - since > 1000) { const s = c.stats(); if (fps.current) fps.current.textContent = `${((frames * 1000) / (now - since)).toFixed(0)} fps · ${s.tier} · ${s.size.join('×')} · ${s.calls} calls · ${Math.round(s.triangles / 1000)}k tri`; frames = 0; since = now; }
         };
         raf = requestAnimationFrame(loop); setReady(true);
