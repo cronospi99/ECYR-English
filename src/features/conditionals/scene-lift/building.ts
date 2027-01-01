@@ -135,6 +135,7 @@ export function buildHotel(fine: boolean) {
   // ---- floors, with a gap for the shaft
   const tiles = { color: WHITE, kind: KIND.floor } as const, step = fine ? 0.8 : 1.6;
   b.add('stone', sheet(2, WALL, 24, -S, x0, 0, step), tiles); b.add('stone', sheet(2, WALL, 24, x1, S, 0, step), tiles);
+  b.add('stone', sheet(2, 24, 44, -S, S, 0, step * 3), tiles); // on a tall screen the picture goes on towards whoever looks
   b.add('stone', sheet(2, hole, 24, x0, x1, 0, step), tiles); b.add('stone', sheet(2, WALL, SHAFT.z0 - 0.1, x0, x1, 0, step), tiles);
   b.add('stone', sheet(2, WALL, SLAB.front, -S, x0, deck, step), tiles); b.add('stone', sheet(2, WALL, SLAB.front, x1, S, deck, step), tiles);
   const slab = (a: number, c: number, z0: number, z1: number) => { // body of the upper floor: coffered underside

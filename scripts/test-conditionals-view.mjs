@@ -113,7 +113,7 @@ for (const map of ['river', 'lift'].filter((m) => !only || only === m)) for (con
     ok(`${name}: the page does not move`, await page.evaluate(() => scrollY === 0 && (visualViewport?.scale ?? 1) === 1 && getComputedStyle(document.querySelector('.cnd-canvas canvas')).touchAction === 'none' && getComputedStyle(document.querySelector('.cnd-scroll')).touchAction !== 'none'));
 
     /* ---------- the machine opens and closes under it ---------- */
-    await page.evaluate(() => window.__cndScene.view.hands.zoomAt(2)); await calm();
+    await page.evaluate(() => window.__cndScene.view.hands.zoomAt(1.2)); await calm(); // far from the closest, which depends on the height
     const size = () => page.evaluate(() => { const c = window.__cndScene.view.camera, r = document.querySelector('.cnd-canvas canvas').clientHeight; return { metre: r * c.projectionMatrix.elements[5], h: r }; }), r0 = await size();
     for (const grow of [90, -40]) {
       await page.evaluate((g) => { const e = document.querySelector('.cnd-console'), h = e.offsetHeight + g; e.style.minHeight = '0'; e.style.maxHeight = 'none'; e.style.height = `${h}px`; }, grow); await page.waitForTimeout(400); await calm();
