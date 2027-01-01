@@ -1,0 +1,47 @@
+# Temporary: looks at the city behind the glass in a real browser. Only on this branch; removed before merging.
+name: Ciudad
+on:
+  push:
+    branches: ['claude/consequence-ciudad']
+    paths: ['scripts/ciudad-ci/**', 'src/features/conditionals/scene/**']
+permissions:
+  contents: read
+concurrency:
+  group: ciudad
+  cancel-in-progress: true
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: git fetch --depth 1 origin 10c95f93 2>/dev/null || git fetch --depth 60 origin claude/trusting-hawking-w76maz
+      - run: git worktree add ../base 10c95f9 && ln -s "$PWD/node_modules" ../base/node_modules
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/ciudad-ci/shots.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: shots, path: shots/, retention-days: 7 }
+  tests:
+    if: contains(github.event.head_commit.message, '[pruebas]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx tsc -b --noEmit
+        if: always()
+      - run: node scripts/test-conditionals-scene.mjs
+        if: always()
+      - run: node scripts/test-conditionals-vault.mjs
+        if: always()
+      - run: node scripts/test-conditionals-lift-scene.mjs
+        if: always()
+      - run: npm run build
+        if: always()

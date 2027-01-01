@@ -1,0 +1,12 @@
+// Temporary. Pictures of the city before and now: jobs.json = [tree, lab, query, WxH, dpr, name, [times], js?]
+import { createServer } from 'vite'; import { chromium } from 'playwright'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os';
+const ROOT = path.resolve(import.meta.dirname, '../..'), TREES = { now: ROOT, base: path.resolve(ROOT, '../base') }, out = path.join(ROOT, 'shots'); fs.mkdirSync(out, { recursive: true });
+const jobs = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'jobs.json'))), base = {}, log = [];
+for (const k of new Set(jobs.map((j) => j[0]))) { const s = await createServer({ configFile: false, root: TREES[k], logLevel: 'error', cacheDir: path.join(os.tmpdir(), 'v-' + k), resolve: { alias: { '@': TREES[k] + '/src' } }, server: { port: 0, host: '127.0.0.1', hmr: false, watch: null, fs: { strict: false } }, optimizeDeps: { entries: ['scripts/conditionals-scene-lab.html'], include: ['three'] } }); await s.listen(); base[k] = s.resolvedUrls.local[0]; }
+const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), queue = [...jobs];
+const work = async () => { for (let j; (j = queue.shift()); ) { const [tree, lab, query, size, dpr, name, times, js] = j, [width, height] = size.split('x').map(Number), p = await b.newPage({ viewport: { width, height }, deviceScaleFactor: dpr });
+  p.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/GPU stall/i.test(m.text())) log.push(`${name} CONSOLE ${m.text().slice(0, 1500)}`); }); p.on('pageerror', (e) => log.push(`${name} ERR ${String(e.stack).slice(0, 800)}`));
+  try { await p.goto(`${base[tree]}scripts/conditionals-${lab}-lab.html?still&bare&${query}`); await p.waitForFunction(() => window.ready, null, { timeout: 120000 }); if (js) await p.evaluate(js);
+    for (const t of times) { const s = await p.evaluate(async (t) => { if (window.vault) { vault.still(t); return vault.stats(); } await lab.world.loading; if (lab.apply) lab.apply(); lab.world.render(1 / 30, t); lab.world.render(1 / 30, t); return lab.world.stats(); }, t); await p.screenshot({ path: path.join(out, `${name}-${t}.png`) }); log.push(`${name} ${t} ${JSON.stringify(s)}`); }
+  } catch (e) { log.push(`${name} FAILED ${String(e).slice(0, 500)}`); } await p.close(); } };
+await Promise.all([work(), work(), work()]); console.log(log.join('\n')); fs.writeFileSync(path.join(out, 'log.txt'), log.join('\n')); process.exit(0);
