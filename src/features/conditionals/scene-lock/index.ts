@@ -248,7 +248,7 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
     // the lamp of the chamber goes with the load: the copper keeps its colour out at sea and in the hall
     const gone = Math.min(1, Math.max(go.leaving, go.homing) * 5); lamps[1].position.copy(CHAMBER_LAMP).lerp(P.copy(go.craft).add(V.set(0.9, 1.7, 2.7)), gone);
     // and it steps back when the load comes up to it on the water, so that nothing burns
-    const near = Math.min(1, Math.max(0, (level.tower.value - 2.2) / 2.2)) * (1 - gone); lamps[1].position.y += near * 1.9; lamps[1].position.z += near * 1.6; lamps[1].intensity = 30 - 9 * near + 34 * gone;
+    const near = Math.min(1, Math.max(0, (level.tower.value - 2.2) / 2.2)) * (1 - gone); lamps[1].position.y += near * 1.9; lamps[1].position.z += near * 1.6; lamps[1].intensity = 30 - 9 * near + (go.homing > 0 ? -21 : 34) * gone; // out in the sea it needs more; the hall has lamps of its own
     const back = (1 - 0.6 * near) * (1 - 0.6 * show.act.smoke); u.uLampC.value[CHAMBER_HAZE].fromArray(LAMPS[CHAMBER_HAZE].c).multiplyScalar(back);
     gain.value[LIT.chamber] = 1 - 0.55 * near; post['final'].uniforms.uHaze.value[CHAMBER_HAZE] = LAMPS[CHAMBER_HAZE].haze * (1 - 0.85 * near);
     ride(go.leaving > 0 || go.homing > 0);
@@ -258,7 +258,6 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
     warm = Math.max(0, warm - dt * 1.15); alarm = Math.max(0, alarm - dt * 1.7);
     if (chosen > 0) { chosen -= dt; if (chosen <= 0) marks.clearAll(); }
     marks.uGlow.value = calm ? 1 : 0.82 + 0.18 * Math.sin(time * 5);
-   
     operators?.update(dt, show.cue(), calm);
     if (load === 'divers') { const f = show.fault; divers?.update(dt, f === 'cold' ? show.faultTime : -1, f === 'smoke' ? Math.min(1, Math.max(0, (show.faultTime - 3) * 2)) : 0, show.warmth, calm); }
     if (show.arrived()) react('win');

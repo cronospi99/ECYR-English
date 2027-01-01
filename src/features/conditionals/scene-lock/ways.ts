@@ -11,4 +11,4 @@ export const swept = (from: THREE.Vector3, k: number) => new THREE.CatmullRomCur
 /** With too little air: out of the gate and down to the sand, bow first. */
 export const SUNK = curve([[0, 2.5, 0], [1.1, 2.45, -1.1], [2.78, 2.35, -2.98], [4.7, 2.35, -4.0], [6.9, 2.1, -3.7], [8.9, 1.45, -3.0], [10.1, 1.25, -2.6]]);
 /** On the rails, through the inner gate to the hall. */
-export const HOME = curve([[0, 0, 0], [-1.1, 0, -1.15], [-2.78, 0, -2.98], [-4.3, 0, -4.0], [-6.2, 0, -4.15], [-8.8, 0, -3.5], [-10.6, 0, -3.0]]);
+export const HOME = curve([[0, 0, 0], [-1.1, 0, -1.15], [-2.78, 0, -2.98], [-4.3, 0, -4.0], [-6.2, 0, -4.15], [-8.8, 0, -3.6], [-11.3, 0, -2.9]]);

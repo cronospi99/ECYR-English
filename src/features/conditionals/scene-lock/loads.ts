@@ -79,10 +79,11 @@ export function buildCradle(mats: Mats, fine: boolean) {
 }
 /** A blanket over the shoulders of somebody. Feet at y = 0. */
 export function buildBlanket(mats: Mats) {
-  const b = new Builder(true), g = lathe([[0.47, 0.72], [0.43, 1.0], [0.37, 1.28], [0.25, 1.47], [0.13, 1.53]], 22);
-  for (let k = 0; k < g.p.length; k += 3) { const a = Math.atan2(g.p[k + 2], g.p[k]), f = 1 + 0.07 * Math.sin(a * 9) * (1.6 - g.p[k + 1]); g.p[k] *= f; g.p[k + 2] *= f * 0.82; }
-  b.add('stone', g, { color: [0.52, 0.19, 0.10], kind: 4 });
-  for (const y of [0.84, 0.93]) b.add('stone', lathe([[0.462 - (y - 0.72) * 0.12, y], [0.468 - (y - 0.72) * 0.12, y + 0.02], [0.455 - (y - 0.72) * 0.12, y + 0.04]], 22), { color: [0.72, 0.6, 0.38], kind: 4 });
+  const b = new Builder(true);
+  // cloth in folds, deeper towards the hem; its stripes follow them
+  const fold = (g: ReturnType<typeof lathe>) => { for (let k = 0; k < g.p.length; k += 3) { const a = Math.atan2(g.p[k + 2], g.p[k]), f = 1 + 0.10 * Math.sin(a * 9 + Math.sin(a * 2) * 0.7) * (1.55 - g.p[k + 1]); g.p[k] *= f; g.p[k + 2] *= f * 0.82; } return g; };
+  b.add('stone', fold(lathe([[0.395, 0.74], [0.42, 1.0], [0.385, 1.28], [0.255, 1.47], [0.13, 1.53]], 40)), { color: [0.52, 0.19, 0.10], kind: 4 });
+  for (const y of [0.80, 0.89]) { const r = 0.404 + (y - 0.74) * 0.096; b.add('stone', fold(lathe([[r - 0.01, y], [r + 0.004, y + 0.005], [r + 0.006, y + 0.035], [r - 0.006, y + 0.04]], 40)), { color: [0.72, 0.6, 0.38], kind: 4 }); }
   const o = assemble(b, mats); o.name = 'blanket'; return o;
 }
 /** A tube that hangs between two points, or whips about. Points are set every frame. */
