@@ -1,23 +1,29 @@
 /* English sentences with tappable words, choice plates and the jam message. */
-import type { ReactNode } from 'react';
+import { createContext, useContext, type ReactNode } from 'react';
 import { t, tx } from '@/lib/gameLang';
 import { feedback } from '../feedback';
-import { GLOSSARY, type Line } from '../sentences';
+import { mapOf, type MapId } from '../maps';
+import type { Line } from '../sentences';
 
-export const rootOf = (w: string) => {
-  const x = w.toLowerCase();
-  if (x in GLOSSARY) return x;
-  return x === 'drifted' ? 'drift' : x.replace(/s$/, '');
-};
+/** The map whose words can be tapped. Around the whole game: <Words value={session.mapId}>. */
+const Here = createContext<MapId>('river');
+export const Words = Here.Provider;
+/** The entry of the glossary for a word as written: "drifted" -> "drift". */
+export const rootOf = (w: string, map: MapId = 'river') => mapOf(map).forms[w.toLowerCase()] ?? w.toLowerCase();
+
+const finders: Partial<Record<MapId, RegExp>> = {};
+// the longest first, so that "cables" is not found as "cable"
+const finder = (map: MapId) => (finders[map] ??= new RegExp(`\\b(${[...Object.keys(mapOf(map).glossary), ...Object.keys(mapOf(map).forms)].sort((a, b) => b.length - a.length).join('|')})\\b`, 'i'));
 
 /** A sentence whose hard words can be tapped for a short meaning. */
 export function En({ text, onWord }: { text: string; onWord: (w: string) => void }) {
+  const map = useContext(Here);
   return (
     <span lang="en">
-      {text.split(/\b(gates?|cranks?|rafts?|planks|banks?|current|drifts?|drifted|nets?|tides?)\b/i).map((part, i) =>
+      {text.split(finder(map)).map((part, i) =>
         i % 2 ? (
-          <span key={i} className="cnd-word" role="button" tabIndex={0} onClick={() => onWord(rootOf(part))}
-            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onWord(rootOf(part)); } }}>{part}</span>
+          <span key={i} className="cnd-word" role="button" tabIndex={0} onClick={() => onWord(rootOf(part, map))}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onWord(rootOf(part, map)); } }}>{part}</span>
         ) : part,
       )}
     </span>
@@ -25,7 +31,7 @@ export function En({ text, onWord }: { text: string; onWord: (w: string) => void
 }
 
 export function Gloss({ word, help }: { word: string; help: boolean }) {
-  const g = GLOSSARY[word];
+  const g = mapOf(useContext(Here)).glossary[word];
   if (!g) return null;
   return <p className="cnd-gloss" role="status"><strong lang="en">{word}</strong>: <span lang="en">{g.en}</span>{help && ` · ${g.es}`}</p>;
 }

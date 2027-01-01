@@ -1,13 +1,14 @@
 /* The conditionals game. No router and no login: the route page and the
    stand-alone file both mount this component. Screens follow ui/flow.ts; the
    rules live in rules.ts and session.ts. */
-import { useCallback, useEffect, useReducer, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useReducer, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import '@fontsource/poiret-one/latin-400.css';
 import '@fontsource/pathway-gothic-one/latin-400.css';
 import '@fontsource/alegreya-sans/latin-500.css';
 import '@fontsource/alegreya-sans/latin-700.css';
 import { t, useGameLang } from '@/lib/gameLang';
 import { feedback } from './feedback';
+import { MODES, type ModeId } from './modes';
 import { KINDS, total, zero, type Kind } from './rules';
 import * as S from './session';
 import { Defs, Medallion } from './ui/Art';
@@ -37,13 +38,31 @@ const watchMotion = (f: () => void) => { const m = matchMedia(reduced); m.addEve
 const deal = (target: Target) =>
   S.newSession(target.difficulty, Math.random, { variant: target.variant, quick: target.quick, known: read<string[]>(knownKey(target.difficulty), []) });
 
+// each other mode brings its own screen, fetched when chosen
+const SCREENS = Object.fromEntries(MODES.flatMap((m) => (m.load ? [[m.id, lazy(m.load)]] : [])));
+
+/** One mode at a time: leaving Conditions takes its scenes and its music with it. */
 export default function Game({ onExit }: { onExit?: () => void }) {
+  const [mode, setMode] = useState<ModeId | null>(null);
+  const [back, setBack] = useState(false);
+  const Screen = mode && SCREENS[mode];
+  if (Screen) {
+    return (
+      <Suspense fallback={<div className="cnd cnd-between" role="status">Loading</div>}>
+        <Screen onExit={() => { setBack(true); setMode(null); }} />
+      </Suspense>
+    );
+  }
+  return <Conditions onExit={onExit} onMode={setMode} atModes={back} />;
+}
+
+function Conditions({ onExit, onMode, atModes }: { onExit?: () => void; onMode: (id: ModeId) => void; atModes: boolean }) {
   useGameLang();
   const settings = useSettings();
   const osStill = useSyncExternalStore(watchMotion, () => matchMedia(reduced).matches, () => false);
   const still = settings.lessMotion || osStill || document.documentElement.classList.contains('reduce-motion');
   const quality = resolveQuality(settings.quality);
-  const [flow, dispatch] = useReducer(flowReducer, initialFlow);
+  const [flow, dispatch] = useReducer(flowReducer, atModes ? { ...initialFlow, screen: 'levels' as const } : initialFlow);
   const [session, setSession] = useState<S.Session | null>(null);
   const [run, setRun] = useState(0);
   const [pointed, point] = useState<Aim>(null);
@@ -104,11 +123,6 @@ export default function Game({ onExit }: { onExit?: () => void }) {
     let raf = requestAnimationFrame(() => { raf = requestAnimationFrame(() => { feedback.emit('reveal'); setCurtain(null); }); });
     return () => cancelAnimationFrame(raf);
   }, [curtain, stageUp]);
-  useEffect(() => {
-    if (!farewell) return;
-    const off = setTimeout(() => setFarewell(false), 7000);
-    return () => clearTimeout(off);
-  }, [farewell]);
   // the hatch left the screen black: put the map up behind the curtain
   const opened = () => {
     setCurtain({ wait: 'stage', message: t('The river', 'El río'), instant: true });
@@ -158,7 +172,7 @@ export default function Game({ onExit }: { onExit?: () => void }) {
   const screen = useRef(flow.screen);
   useEffect(() => { screen.current = flow.screen; }, [flow.screen]);
   useEffect(() => {
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); if (screen.current !== 'opening') dispatch({ type: 'escape' }); } };
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && !(e.target instanceof Element && e.target.closest('dialog'))) { e.preventDefault(); if (screen.current !== 'opening') dispatch({ type: 'escape' }); } };
     const blur = () => dispatch({ type: 'blur' });
     const hidden = () => { if (document.hidden) blur(); };
     addEventListener('keydown', key);
@@ -194,7 +208,7 @@ export default function Game({ onExit }: { onExit?: () => void }) {
       if (pick.type === 'person') {
         const { kind, index } = pick;
         const side = index < s.state.far[kind] ? 1 : 0;
-        if (s.phase.k === 'cross' && side === s.state.raftSide) act(S.toggleRider(s, kind, side ? index : index - s.state.far[kind]));
+        if (s.phase.k === 'cross' && side === s.state.raftSide) act(S.toggleRider(s, kind, side ? s.state.far[kind] - 1 - index : index - s.state.far[kind]));
         return;
       }
       if (s.phase.k !== 'plan') return;
@@ -231,7 +245,7 @@ export default function Game({ onExit }: { onExit?: () => void }) {
       {(flow.screen === 'title' || flow.screen === 'levels' || flow.screen === 'opening') && (
         <div className="cnd-layer" inert={depth > 0}>
           <Menu
-            screen={flow.screen} cases={flow.cases} still={still} onExit={onExit} paused={depth > 0} quality={quality} quick={fromLevels} doorPlan={doorPlan}
+            screen={flow.screen} cases={flow.cases} still={still} onMode={onMode} onExit={onExit} paused={depth > 0} quality={quality} quick={fromLevels} doorPlan={doorPlan}
             onStart={() => { setFromLevels(false); setFarewell(false); dispatch({ type: 'start', target: startTarget() }); }}
             onPlay={() => dispatch({ type: 'play' })}
             onHard={() => dispatch({ type: 'hard' })}
@@ -248,7 +262,12 @@ export default function Game({ onExit }: { onExit?: () => void }) {
           <Victory s={session} set={act} still={still} lamps={lamps} onAgain={onAgain} onFinish={onFinish} onLevels={() => dispatch({ type: 'exitVictory' })} />
         </div>
       )}
-      {farewell && flow.screen === 'title' && <p className="cnd-farewell" role="status">{t('Every open map is done. The lift is being repaired: it opens soon.', 'Completaste todos los mapas abiertos. El ascensor está en reparación: abre pronto.')}</p>}
+      {farewell && flow.screen === 'title' && (
+        <p className="cnd-farewell" role="status">
+          {t('Every open map is done. The lift is being repaired: it opens soon.', 'Completaste todos los mapas abiertos. El ascensor está en reparación: abre pronto.')}
+          <button type="button" data-testid="farewell-close" onClick={() => setFarewell(false)}>{t('Close', 'Cerrar')}</button>
+        </p>
+      )}
       <Particles count={count} />
       {over === 'pause' && session && (
         <Pause

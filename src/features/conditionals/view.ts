@@ -3,7 +3,8 @@
    the rules. */
 import type { Impact } from './audio';
 import type { Cue } from './feedback';
-import type { ActionId, Counts, Kind, State, Stumble, Vars } from './rules';
+import type { PersonId, Roster } from './roster';
+import type { ActionId, Counts, Kind, State, Stumble, Vars, World } from './rules';
 import type { WhatIfId } from './sentences';
 
 export interface SceneState {
@@ -15,12 +16,19 @@ export interface SceneState {
   seats: number;
   /** People picked for the next crossing: they wait on the raft. */
   load: Counts;
+  /** Which people they are and who is on each side (roster.ts). Without it, the first of each group. */
+  crew?: Roster;
 }
 
-export type SceneEvent = { id: number } & (
-  | { type: 'trip'; load: Counts; from: 0 | 1 }
+/** `who`: the people of the load, seat by seat. */
+export type SceneEvent<K extends string = Stumble> = { id: number } & (
+  | { type: 'trip'; load: Counts; from: 0 | 1; who?: readonly PersonId[] }
   | { type: 'rush'; trips: number; from: 0 | 1 }
-  | { type: 'mishap'; kind: Stumble; load?: Counts; from: 0 | 1 }
+  | { type: 'mishap'; kind: K; load?: Counts; from: 0 | 1; who?: readonly PersonId[] }
+  /** Nothing moved, and why (map 2: equal weights, nobody at the lever…). */
+  | { type: 'refused'; kind: string; load: Counts; from: 0 | 1 }
+  /** An experiment that shows a law (map 2). */
+  | { type: 'law'; law: string }
   | { type: 'splash' }
   | { type: 'jam' }
   | { type: 'spark' }
@@ -101,6 +109,7 @@ export interface Head { id: string; kind: Kind; index: number; x: number; y: num
 /** May throw (no WebGL); the interface then draws the flat sketch. */
 export type SceneFactory = (canvas: HTMLCanvasElement, onLost: () => void, onImpact?: (hit: Impact) => void) => SceneController | Promise<SceneController>;
 
-export const toScene = (s: State, people: Counts, seats: number, load: Counts): SceneState => ({
-  vars: s.vars, people, far: s.far, raftSide: s.raftSide, tides: s.tides, seats, load,
+/** Any map: each scene reads the variables of its own (the types here are those of the river). */
+export const toScene = (s: State<World>, people: Counts, seats: number, load: Counts, crew?: Roster): SceneState => ({
+  vars: s.vars as Vars, people, far: s.far, raftSide: s.raftSide, tides: s.tides, seats, load, crew,
 });

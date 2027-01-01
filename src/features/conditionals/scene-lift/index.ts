@@ -8,6 +8,7 @@ import { createMarks } from '../scene/marks';
 import { createEnvironment, glowMaterial, lightPerson, loadTextures } from '../scene/materials';
 import { Post } from '../scene/post';
 import { assemble } from '../scene/props';
+import { seaCalm } from '../scene/sea';
 import { WAVE_PERIOD } from '../scene/waves';
 import { BODIES, BODY, BRAKE, DECK_THICKNESS, DOOR, FLOOR, LEVEL, LEVELS, PLANT, SHAFT, STRIDE, TANK, WHEEL, canonicalPose, type Shown } from '../physics/lift/layout';
 import type { LiftVars } from '../maps/lift';
@@ -94,6 +95,7 @@ export function createLiftScene(canvas: HTMLCanvasElement, { quality = 'auto', r
   let frame: Frame = { width: canvas.clientWidth || 960, height: canvas.clientHeight || 540 };
   let time = 40, last = 0, paused = false, dirty = true, ready = false, lost = false, disposed = false, calm = reducedMotion;
   let warm = 0, alarm = 0, flame = 0, wonAt = -1, chosen = 0, foreign = 0, wasLobby = 0.95, sink = 0;
+  seaCalm.value = +calm;
   const shown: Shown = { vars: { ...START }, raftSide: 0, tides: 0 };
   const rows = new Float32Array(BODIES * STRIDE), levels = new Float32Array(LEVELS);
   canonicalPose(shown, rows, levels);
@@ -348,7 +350,7 @@ export function createLiftScene(canvas: HTMLCanvasElement, { quality = 'auto', r
     get time() { return time; },
     get level() { return levels[LEVEL.lobby]; },
     setQuality(q: Quality) { auto = q === 'auto'; governor.reset(); const next = auto ? tier : (q as Tier); if (next !== tier) applyTier(next); else resize(frame); },
-    setReducedMotion(on: boolean) { calm = on; fx.calm(on); dirty = true; },
+    setReducedMotion(on: boolean) { calm = on; seaCalm.value = +on; fx.calm(on); dirty = true; },
     setPaused(on: boolean) { paused = on; dirty = true; },
     /** State of the rules. The look of the brake and the jam always come from here; the rest, only while no physics is running. */
     setState(next: { vars?: Partial<LiftVars>; raftSide?: 0 | 1; tides?: number }) { if (next.vars) shown.vars = { ...shown.vars, ...next.vars }; shown.raftSide = next.raftSide ?? shown.raftSide; shown.tides = next.tides ?? shown.tides; dirty = true; },

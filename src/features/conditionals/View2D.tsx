@@ -1,5 +1,6 @@
 /* Plain drawing of the same SceneState, for devices without WebGL. */
 import { KINDS, type Kind } from './rules';
+import { boardingOf, idOf, sideOf } from './roster';
 import type { Target, ViewProps } from './view';
 
 import { crewName } from './crew';
@@ -15,7 +16,7 @@ export default function View2D({ scene: s, holo, lights, onPick }: ViewProps) {
   /** Makes a drawing touchable and outlines it when a condition is about it. */
   const thing = (target: Target) => ({ onClick: () => onPick({ type: 'thing', target }), className: lights.includes(target) ? 'cnd-lit' : 'cnd-thing' });
   const tag = (x: number, y: number, text: string) => <text x={x} y={y} textAnchor="middle" className="cnd-svg-t">{text}</text>;
-  let seat = 0;
+  const on = v.raft === 'shore' ? boardingOf(s, s.load, s.crew) : [];
   return (
     <svg className="cnd-svg" viewBox="0 0 240 150" role="img" aria-label="Diagram of the river">
       <rect x="0" y="0" width="70" height="150" fill="#24383c" />
@@ -66,10 +67,8 @@ export default function View2D({ scene: s, holo, lights, onPick }: ViewProps) {
       {holo === 'bridge' && <rect x={v.current === 'slow' ? 80 : 130} y={v.current === 'slow' ? 62 : 120} width="20" height="14" fill="#9ae8ff" opacity=".5" />}
       {KINDS.flatMap((k, row) =>
         Array.from({ length: s.people[k] }, (_, i) => {
-          const far = i < s.far[k];
-          const rank = far ? s.far[k] - 1 - i : i - s.far[k]; // the last ones across come back first, as in the scene
-          const aboard = v.raft === 'shore' && (far ? 1 : 0) === s.raftSide && rank < s.load[k];
-          const at = aboard ? seat++ : 0;
+          const far = sideOf(s, idOf(k, i), s.crew?.order) === 1;
+          const at = on.indexOf(idOf(k, i)), aboard = at >= 0;
           const x = aboard ? raft.x - 12 + at * 12 : far ? 186 + i * 24 : 54 - i * 24;
           const y = aboard ? raft.y : 64 + row * 26;
           return (

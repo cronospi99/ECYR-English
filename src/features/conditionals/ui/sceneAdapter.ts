@@ -64,8 +64,8 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
     applyState(s) {
       const next = { vars: s.vars, raftSide: s.raftSide };
       const key = JSON.stringify(next), riders = aboard(s.load);
-      const crowd: Crowd = { people: s.people, far: s.far, raftSide: s.raftSide };
-      const on = boarding(crowd, s.load);
+      const crowd: Crowd = { people: s.people, far: s.far, raftSide: s.raftSide, order: s.crew?.order };
+      const on = boarding(crowd, s.load, s.crew?.aboard);
       view.setCrank(s.vars.crank === 'fitted' ? 'fitted' : 'loose');
       if (!prev) {
         river.applyState(next, riders.length);
@@ -92,7 +92,10 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
         river.setRiders(riders.length);
         folk.place(crowd, on, reduced);
       } else if (KINDS.some((k) => s.far[k] !== prev!.crowd.far[k])) folk.place(crowd, on);
+      const turned = !!prev && prev.crowd.raftSide !== crowd.raftSide;
       prev = { key, tides: s.tides, riders, crowd, on };
+      // «Who goes back?»: look at the bank the raft is on now (with less motion there is no voyage to follow)
+      if (turned && !party && asked === 'raft' && !river.busy) focus(look());
     },
     play(e: SceneEvent | null) {
       if (!e || e.id === event) return;

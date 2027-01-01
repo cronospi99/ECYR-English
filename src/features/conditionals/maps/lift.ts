@@ -2,6 +2,7 @@
    A cabin and a tank of water hang from the same cable: the heavier one goes down. Names kept
    from the engine: "far" = the dry deck upstairs, raftSide 0 = cabin in the lobby, 1 = upstairs. */
 import { KINDS, total, type ActionDef, type Counts, type DifficultyDef, type MapDef, type State, type Rules, type Transport, type World } from '../rules';
+import type { LiftLawId } from '../sentences-lift';
 
 export type LiftVars = {
   cable: 'jammed' | 'free';
@@ -18,6 +19,8 @@ export type LiftAction =
   | 'free-cable' | 'start-generator' | 'feed-pump-light' | 'feed-pump-brake' | 'feed-brake-light' | 'feed-all'
   | 'drain-lobby' | 'close-top' | 'open-bottom' | 'fill-half' | 'fill-full' | 'oil-brake' | 'tighten-brake' | 'bail-cabin' | 'winch-down';
 export type LiftStumble = 'brake' | 'cabin-flood' | 'both-doors' | 'fuse' | 'stranded';
+/** What can be touched or lit, by the names of scene-lift (`objects`). */
+export type LiftPiece = 'cabin' | 'tank' | 'cable' | 'brake' | 'lever' | 'generator' | 'panel' | 'pump' | 'winch' | 'light' | 'lobby' | 'door-top' | 'door-bottom';
 export interface LiftLevel {
   weights: Counts;
   /** Weight of the tank at each mark; empty, on its way up again. */
@@ -37,6 +40,9 @@ export interface LiftWorld extends World {
   trip: 'level' | 'too-heavy' | 'too-light' | 'runaway' | 'no-lever';
   level: LiftLevel;
   way: { brake: boolean; power: LiftVars['power'] };
+  whatIf: LiftWhatIf;
+  law: LiftLawId;
+  piece: LiftPiece;
 }
 export type LiftState = State<LiftWorld>;
 type Def = DifficultyDef<LiftWorld>;
@@ -101,10 +107,11 @@ const actions: readonly ActionDef<LiftWorld>[] = [
   { id: 'drain-lobby', when: { lobby: 'high', power: PUMP }, cost: 1, set: { lobby: 'low' } },
   { id: 'close-top', when: { doors: 'top' }, cost: 1, set: { doors: 'closed' } },
   {
-    id: 'open-bottom', when: { doors: ['top', 'closed'] }, cost: 1, set: { doors: 'bottom' }, splash: true,
+    id: 'open-bottom', when: { doors: ['top', 'closed'] }, cost: 1, set: { doors: 'bottom' },
     also: [{ when: { doors: 'top' }, set: { doors: 'closed', lobby: 'high', cabin: 'wet' } }, { when: { doors: 'closed', lobby: 'high' }, set: { cabin: 'wet' } }],
-    outcomes: [{ when: { doors: 'top' }, key: 'both' }, { when: { lobby: 'high' }, key: 'flood' }],
-    stumble: { when: { doors: 'closed', lobby: 'high' }, kind: 'cabin-flood' },
+    outcomes: [{ when: { doors: 'top' }, key: 'both' }, { when: { lobby: 'high', cabin: 'dry' }, key: 'flood' }],
+    // A cabin that is already wet cannot be spoilt again: neither the sentence nor the stumble would be true.
+    stumble: { when: { doors: 'closed', lobby: 'high', cabin: 'dry' }, kind: 'cabin-flood' },
   },
   { id: 'fill-half', when: { cable: 'free', tank: ['empty', 'full'], power: PUMP }, cost: 1, set: { tank: 'half' } },
   { id: 'fill-full', when: { cable: 'free', tank: ['empty', 'half'], power: PUMP }, cost: 1, set: { tank: 'full' } },

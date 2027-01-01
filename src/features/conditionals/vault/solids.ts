@@ -20,8 +20,8 @@ export function turned(profile: readonly P2[], seg: number, b = 0.02, from = 0, 
   }
   return out;
 }
-/** Plate cut along an outline, from z = 0 to z = h, with a bevelled front edge and no back. */
-export function plate(points: readonly P2[], h: number, b = 0.02): Raw {
+/** Plate cut along an outline, from z = 0 to z = h, with a bevelled front edge and no back. It may have windows. */
+export function plate(points: readonly P2[], h: number, b = 0.02, windows: readonly (readonly P2[])[] = []): Raw {
   const pts = points.map(([x, y]) => new THREE.Vector2(x, y));
   if (THREE.ShapeUtils.isClockWise(pts)) pts.reverse();
   const n = pts.length, out: Raw = { p: [], n: [], i: [] }, nor = pts.map((p, i) => { const q = pts[(i + 1) % n], l = p.distanceTo(q) || 1; return [(q.y - p.y) / l, -(q.x - p.x) / l]; });
@@ -34,8 +34,14 @@ export function plate(points: readonly P2[], h: number, b = 0.02): Raw {
     out.i.push(o, o + 1, o + 2, o, o + 2, o + 3, o + 3, o + 2, o + 4, o + 3, o + 4, o + 5);
   }
   const o = out.p.length / 3;
-  for (const v of inner) { out.p.push(v.x, v.y, h); out.n.push(0, 0, 1); }
-  for (const [a, c, d] of THREE.ShapeUtils.triangulateShape(inner, [])) out.i.push(o + a, o + c, o + d);
+  const holes = windows.map((w) => { const q = w.map(([x, y]) => new THREE.Vector2(x, y)); if (!THREE.ShapeUtils.isClockWise(q)) q.reverse(); return q; });
+  for (const v of [...inner, ...holes.flat()]) { out.p.push(v.x, v.y, h); out.n.push(0, 0, 1); }
+  for (const q of holes) q.forEach((a, i) => { // their walls look inwards
+    const c = q[(i + 1) % q.length], l = a.distanceTo(c) || 1, k = out.p.length / 3, x = (c.y - a.y) / l, y = -(c.x - a.x) / l;
+    out.p.push(a.x, a.y, 0, c.x, c.y, 0, c.x, c.y, h, a.x, a.y, h); for (let j = 0; j < 4; j++) out.n.push(x, y, 0);
+    out.i.push(k, k + 1, k + 2, k, k + 2, k + 3);
+  });
+  for (const [a, c, d] of THREE.ShapeUtils.triangulateShape(inner, holes)) out.i.push(o + a, o + c, o + d);
   return out;
 }
 /** Outline of a slice of ring. Angles from straight up, clockwise. */

@@ -49,10 +49,10 @@ try {
     ok(r.same.every((x) => x[1] >= 0.4), `states that look the same: ${JSON.stringify(r.same.filter((x) => x[1] < 0.4))}`);
     ok(!r.names.length, `no label for ${r.names}`); ok(!r.pick.length, `cannot be picked: ${r.pick}`); ok(r.idle, 'draws while paused');
     if (q === 'medium') {
-      const tall = async (w, h, focus) => { await page.setViewportSize({ width: w, height: h }); return page.evaluate((f) => { const { world, THREE } = lab; lab.set({}, 0); world.resize({ width: innerWidth, height: innerHeight }); world.setFocus(f, true); world.render(0); const P = { bottom: [-6, 0, 2.7], cabin: [0, 0, 0], top: [-5.6, 6, 2.7] }; const px = (v) => { const a = world.project(new THREE.Vector3(...v)), b = world.project(new THREE.Vector3(v[0], v[1] + 1.75, v[2])); return [a.y - b.y, a.y, a.x]; }; return f === 'all' ? [px(P.bottom), px(P.top)] : [px(P[f])]; }, focus); };
+      const tall = async (w, h, focus) => { await page.setViewportSize({ width: w, height: h }); return page.evaluate((f) => { const { world, THREE } = lab; lab.set({}, 0); world.resize({ width: innerWidth, height: innerHeight, ...(f === 'all' ? {} : { safe: { x: 0, y: 40, width: innerWidth, height: innerHeight - 96 } }) }); world.setFocus(f, true); world.render(0); const P = { bottom: [-4.75, world.level, 2.5], cabin: [0, 0, 0], top: [-5.6, 6, 2.7] }; const px = (v) => { const a = world.project(new THREE.Vector3(...v)), b = world.project(new THREE.Vector3(v[0], (v[1] < 5 && f !== 'cabin' ? 0 : v[1]) + 1.75, v[2])); return [a.y - b.y, a.y, a.x]; }; return f === 'all' ? [px(P.bottom), px(P.top)] : [px(P[f])]; }, focus); };
       const pc = await tall(1920, 1080, 'all'); console.log('1080p people', pc.map((p) => p[0].toFixed(0)).join(' / '), 'px; feet at', pc.map((p) => p[1].toFixed(0)).join(' / '));
-      ok(pc.every((p) => p[0] >= 90), 'people under 90 px'); ok(pc.every((p) => p[1] < 1080 * 0.76), 'people under the interface');
-      for (const f of ['bottom', 'cabin', 'top']) { const [p] = await tall(390, 560, f); console.log('phone', f, p[0].toFixed(0), 'px'); ok(p[0] >= 48 && p[2] > 0 && p[2] < 390, `phone ${f}: ${p}`); }
+      ok(pc.every((p) => p[0] >= 90), 'less than 90 px of each person above the water'); ok(pc.every((p) => p[1] < 1080 * 0.76), 'people under the interface');
+      for (const f of ['bottom', 'cabin', 'top']) { const [p] = await tall(390, 440, f); console.log('phone', f, p[0].toFixed(0), 'px'); ok(p[0] >= 48 && p[2] > 0 && p[2] < 390, `phone ${f}: ${p}`); }
       await page.setViewportSize({ width: 480, height: 270 });
     }
     const end = await page.evaluate(async (q) => {

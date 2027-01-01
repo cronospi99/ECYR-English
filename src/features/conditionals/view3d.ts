@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { KINDS, type Kind } from './rules';
 import type { Pick, SceneController, SceneEvent, SceneFactory, SceneState, Target } from './view';
 import type { WhatIfId } from './sentences';
+import { boardingOf, idOf, sideOf, type PersonId } from './roster';
 
 import { crewName } from './crew';
 const COLOR: Record<Kind, number> = { X: 0xd98a1f, Y: 0xd9c23a, Z: 0xc9402f };
@@ -239,7 +240,7 @@ function createStage(canvas: HTMLCanvasElement) {
   let time = 0;
 
   let skipped = false;
-  const lasts: Record<SceneEvent['type'], number> = { trip: 1.2, rush: 1.2, mishap: 1.2, splash: 1.2, jam: 0.6, spark: 0.9, nobody: 0.8 };
+  const lasts: Record<SceneEvent['type'], number> = { trip: 1.2, rush: 1.2, mishap: 1.2, splash: 1.2, jam: 0.6, spark: 0.9, nobody: 0.8, refused: 0.8, law: 0.9 };
 
   function frame(props: Props, dt: number) {
     const { scene: s } = props;
@@ -288,19 +289,16 @@ function createStage(canvas: HTMLCanvasElement) {
     // raft, with the little animation of the latest event
     let rx = s.vars.raft === 'net' ? 0 : raftX(s.raftSide);
     const rz = s.vars.raft === 'net' ? 4.15 : RAFT_Z;
-    let riding: Record<Kind, number> | null = null;
-    let ridingSide: number = s.raftSide;
+    let riding: readonly PersonId[] | null = null;
     let direct = false;
     if (event?.type === 'trip' && age < lasts.trip) {
-      riding = event.load;
-      ridingSide = event.from;
+      riding = event.who ?? boardingOf({ ...s, raftSide: event.from }, event.load, s.crew);
       const t = THREE.MathUtils.smoothstep(age, 0.2, 1.1);
       rx = THREE.MathUtils.lerp(raftX(event.from), raftX(1 - event.from), t);
       direct = age >= 0.2;
     }
     if (event?.type === 'mishap' && event.load && age < lasts.mishap) {
-      riding = event.load;
-      ridingSide = event.from;
+      riding = event.who ?? boardingOf(s, event.load, s.crew);
       const t = age < 0.2 ? 0 : Math.sin(Math.min(1, (age - 0.2) / 1) * Math.PI);
       rx = raftX(event.from) + (raftX(1 - event.from) - raftX(event.from)) * t * 0.45;
       direct = age >= 0.2;
@@ -312,7 +310,7 @@ function createStage(canvas: HTMLCanvasElement) {
       rx = THREE.MathUtils.lerp(raftX(side), raftX(1 - side), step % 1);
       direct = true;
     }
-    if (!riding && s.vars.raft === 'shore') riding = s.load;
+    if (!riding && s.vars.raft === 'shore') riding = boardingOf(s, s.load, s.crew);
     if (event?.type === 'nobody' && age < 0.8) rx += Math.sin(age * 22) * 0.12;
     const bob = props.reducedMotion ? 0 : Math.sin(time * 2) * (s.vars.current === 'strong' ? 0.05 : 0.02);
     if (direct) raft.position.set(rx, level + 0.14 + bob, rz);
@@ -325,14 +323,12 @@ function createStage(canvas: HTMLCanvasElement) {
     const where = p === 'bridge' ? [-1.7, 0.55, -1.4] : p === 'floating' ? [-2.2, level + 0.08 + bob, 0] : p === 'net' ? [0.9, level + 0.1, 4.45] : [-4.5, 0.24, -1.4];
     planks.position.lerp(new THREE.Vector3(where[0], where[1], where[2]), k);
 
-    const travelling = event?.type === 'trip' && age < lasts.trip;
     let seatNo = 0;
     for (const kind of KINDS) {
-      const onBoard = riding ? riding[kind] : 0;
       for (let i = 0; i < s.people[kind]; i++) {
         const id = `${kind}${i}`;
         let m = people.get(id);
-        const far = i < s.far[kind];
+        const far = sideOf(s, idOf(kind, i), s.crew?.order) === 1;
         const target = bankSpot(far ? 1 : 0, kind, i);
         if (!m) {
           m = person(kind, i);
@@ -341,11 +337,7 @@ function createStage(canvas: HTMLCanvasElement) {
           scene.add(m);
           people.set(id, m);
         }
-        // on a finished trip the riders already count on the other bank
-        const rank = travelling
-          ? (ridingSide === 0 ? i - (s.far[kind] - onBoard) : i - s.far[kind])
-          : (ridingSide === 0 ? i - s.far[kind] : far ? s.far[kind] - 1 - i : -1);
-        if (riding && rank >= 0 && rank < onBoard) {
+        if (riding?.includes(idOf(kind, i))) {
           const seat = SEATS[seatNo++ % SEATS.length];
           const on = new THREE.Vector3(raft.position.x + seat[0], raft.position.y + 0.1, raft.position.z + seat[1]);
           if (direct) m.position.copy(on);

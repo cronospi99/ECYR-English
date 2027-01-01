@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- Development only: the lift as the game drives it (ui/liftAdapter.ts), without menus. npx vite, then
+     /scripts/conditionals-lift-play.html?level=easy&auto  — window.play has the controls the test uses. -->
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lift play lab</title>
+<style>html,body{margin:0;height:100%;background:#071012;overflow:hidden}canvas{display:block;width:100vw;height:100vh}i{position:fixed;width:8px;height:8px;margin:-4px;border-radius:4px;background:#cac8a2}</style>
+<canvas id="c"></canvas>
+<script type="module">
+import { createScene } from '/src/features/conditionals/ui/liftAdapter.ts';
+import { createRules, total, zero, KINDS } from '/src/features/conditionals/rules.ts';
+import { LIFT } from '/src/features/conditionals/maps/lift.ts';
+import { PEOPLE, SEATS } from '/src/features/conditionals/physics/lift/layout.ts';
+import { boardingOf, crossed, firstOrder, idOf, kindOf, sideOf, waiting } from '/src/features/conditionals/roster.ts';
+const q = new URLSearchParams(location.search), rules = createRules(LIFT, q.get('level') || 'easy', +(q.get('variant') || 0)), people = { ...LIFT.difficulties[q.get('level') || 'easy'].people, ...LIFT.difficulties[q.get('level') || 'easy'].cases?.[+(q.get('variant') || 0)]?.people };
+const canvas = document.getElementById('c'), impacts = {}, told = [];
+let state = rules.initial(), load = zero(), order = firstOrder(people), aboard = [], id = 0, event = null, clock = 0, reduced = false;
+const history = [];
+const scene = await createScene(canvas, () => told.push('lost'), (h) => { impacts[h.tipo] = (impacts[h.tipo] || 0) + 1; });
+const probe = window.__cndScene;
+// ?thin=6 draws one frame of six: the software renderer of the tests is slow, and the logic is the same
+const thin = +(q.get('thin') || 1), draw = probe.view.renderer.render.bind(probe.view.renderer); let turn = 0; const still = () => { turn = -1; scene.frame(1e-4); return probe.stats(); };
+if (thin > 1) { const frame = scene.frame; scene.frame = (dt) => { turn++; frame(dt); }; probe.view.renderer.render = (s, c) => { if (turn % thin === 0) draw(s, c); }; }
+const show = (focus) => { if (focus) scene.setFocus(focus); scene.applyState({ vars: state.vars, people, far: state.far, raftSide: state.raftSide, tides: state.tides, seats: 3, load, crew: { order, aboard } }); scene.play(event); };
+const save = () => history.push(structuredClone({ state, order }));
+/** Runs until nothing moves; `each(t)` in every frame. Returns the seconds it took. */
+async function settle(dt = 0.1, each) { let t = 0, n = 0; do { scene.frame(dt); clock += dt; t += dt; each?.(t); if (++n % 12 === 0) await new Promise((f) => setTimeout(f)); else await null; await null; } while (scene.busy() && t < 30); return +t.toFixed(2); }
+/** Everybody where the state says, and nobody on top of anybody. */
+function check(where) {
+  const w = { people, far: state.far, raftSide: state.raftSide }, now = probe.people(), bad = [], list = Object.entries(now);
+  if (list.length !== total(people)) bad.push(`${list.length} people`);
+  for (const [who, p] of list) {
+    const want = aboard.includes(who) ? 'cabin' : sideOf(w, who, order) ? 'deck' : 'lobby';
+    if (p.at !== want) bad.push(`${who} at ${p.at}, not ${want}`);
+    if (want === 'cabin' ? !p.inside : p.inside) bad.push(`${who} inside=${p.inside}`);
+    if (want === 'cabin') { if (Math.abs(p.y - (state.raftSide ? 6 : 0) - 0.03) > 0.08) bad.push(`${who} y ${p.y}`); }
+    else if (!PEOPLE[want][kindOf(who)].some(([x, y, z]) => Math.hypot(p.x - x, p.y - y, p.z - z) < 0.02)) bad.push(`${who} off its place`);
+  }
+  for (let i = 0; i < list.length; i++) for (let j = 0; j < i; j++) if (Math.hypot(list[i][1].x - list[j][1].x, list[i][1].y - list[j][1].y, list[i][1].z - list[j][1].z) < 0.6) bad.push(`${list[i][0]} on ${list[j][0]}`);
+  if (bad.length) told.push(`${where}: ${bad.join('; ')}`);
+}
+/** The people of a load, one by one; the last of each group first, so that it is clear WHO goes. */
+async function board(want, focus = 'raft') {
+  const w = { people, far: state.far, raftSide: state.raftSide };
+  for (const k of KINDS) for (let i = 0; i < want[k]; i++) {
+    aboard = [...aboard, idOf(k, waiting(w, k, state.raftSide, order).filter((n) => !aboard.includes(idOf(k, n))).at(-1))];
+    load = { ...load, [k]: load[k] + 1 };
+    show(focus); await settle(); check(`on ${aboard}`);
+  }
+  if (boardingOf(w, load, { order, aboard }).sort().join() !== [...aboard].sort().join()) told.push('roster');
+}
+/** Rides with who is aboard, or tells what goes wrong. `each` sees the trip frame by frame. */
+async function ride(each) {
+  save();
+  const r = rules.trip(state, load), riders = aboard, from = state.raftSide, was = { people, far: state.far, raftSide: from };
+  state = r.to ?? r.state ?? state;
+  const went = state.raftSide !== from;
+  event = { id: ++id, type: went ? 'trip' : r.cost ? 'mishap' : 'refused', kind: r.kind === 'runaway' ? 'brake' : r.kind, load, from, who: riders }; // as the session tells it
+  if (went) order = crossed(was, riders, order);
+  const stay = event.type === 'refused';
+  if (!stay) { aboard = []; load = zero(); }
+  show('raft');
+  let top = -9, low = 99, out = 0;
+  const t = await settle(0.05, () => { const p = probe.people(), y = probe.view.objects.cabin.position.y; top = Math.max(top, y); low = Math.min(low, y); if (y > 0.2 && y < 5.8) for (const r of riders) if (!p[r].inside) out++; each?.(y); });
+  check(`ride ${riders}`);
+  const end = { riders: riders.join(' '), kind: r.kind, went, seconds: t, top: +top.toFixed(2), low: +low.toFixed(2), out };
+  if (stay) { aboard = []; load = zero(); show('raft'); await settle(); check('out again'); }
+  return end;
+}
+async function act(a) { save(); const to = rules.apply(state, a); state = to.to ?? to.state ?? to; show('bottom'); const t = await settle(); check(a); return t; }
+/** The whole best way, move by move. */
+async function solve(max = 99) {
+  const log = [];
+  for (let n = 0; n < max && total(state.far) < total(people); n++) {
+    const m = rules.route(state)[0];
+    if (m.action) log.push(`${m.action} ${await act(m.action)}s`);
+    else if (!total(m.load)) { const r = await ride(); log.push(`empty ${r.seconds}s`); }
+    else { await board(m.load); const r = await ride(); log.push(`${r.riders} ${r.went ? '' : r.kind} ${r.seconds}s${r.out ? ` OUT ${r.out}` : ''}`); if (r.out) told.push(`outside the cabin ${r.out}`); }
+  }
+  return log;
+}
+async function rewind(n) { const h = history[history.length - n]; history.length -= n; ({ state, order } = structuredClone(h)); aboard = []; load = zero(); event = null; show('bottom'); const t = await settle(); check('rewind'); return t; }
+// ?h=440: height of the canvas, when the console takes the rest of an upright phone
+const size = () => { const h = +(q.get('h') || innerHeight); canvas.style.height = `${h}px`; scene.resize(innerWidth, h); };
+size(); addEventListener('resize', size); scene.setQuality(q.get('q') || 'low'); show('all');
+/** Acts until the best next step is a ride, and says who rides. */
+async function ready() { for (;;) { const m = rules.route(state)[0]; if (!m.action) return m.load; await act(m.action); } }
+window.play = { still, ready, scene, probe, rules, people, impacts, told, settle, check, board, ride, act, solve, rewind, show, get state() { return state; }, get order() { return order; }, get aboard() { return aboard; },
+  reduce(on) { reduced = on; scene.setReducedMotion(on); }, frames(n, dt = 1 / 30) { for (let i = 0; i < n; i++) scene.frame(dt); } };
+if (q.has('auto')) { const real = settle; let last = 0; window.play.live = true; const loop = (t) => { scene.frame(Math.min(0.1, (t - last) / 1000)); last = t; requestAnimationFrame(loop); }; requestAnimationFrame(loop); void real; }
+window.ready = true;
+</script></html>

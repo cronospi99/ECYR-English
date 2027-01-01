@@ -2,12 +2,13 @@
    all plumbed to the edges of the screen. */
 import { t, tx } from '@/lib/gameLang';
 import { feedback } from '../feedback';
+import type { World } from '../rules';
 import * as S from '../session';
 import { BookIcon, Gauge, PauseIcon, Plumbing, TideBar, Tube } from './Art';
 import { Btn } from './bits';
 import { DIFFICULTY, GAME_SUBTITLE } from './Menu';
 
-export default function Hud({ s, set, onNotebook, onPause }: { s: S.Session; set: (s: S.Session) => void; onNotebook: () => void; onPause: () => void }) {
+export default function Hud<W extends World>({ s, set, onNotebook, onPause }: { s: S.Session<W>; set: (s: S.Session<W>) => void; onNotebook: () => void; onPause: () => void }) {
   const rules = S.rules(s);
   const notes = s.laws.length + s.review.length;
   const tides = s.state.tides;

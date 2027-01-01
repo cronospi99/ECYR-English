@@ -4,7 +4,8 @@ import { t, tx, type Tx } from '@/lib/gameLang';
 import { feedback } from '../feedback';
 import type { DifficultyId } from '../rules';
 import * as S from '../session';
-import { MODES } from '../modes';
+import { MODES, type ModeId } from '../modes';
+import TutorialButton from '../tutorial/Button';
 import type { DoorPlan } from '../audio';
 import type { Quality } from '../view';
 import Door from './Door';
@@ -41,6 +42,7 @@ interface Props {
   doorPlan: (fast: boolean) => DoorPlan;
   /** Straight to the next level to finish. */
   onStart: () => void;
+  onMode: (id: ModeId) => void;
   onPlay: () => void;
   onHard: () => void;
   onChoose: (d: DifficultyId, variant: number) => void;
@@ -50,7 +52,7 @@ interface Props {
   onExit?: () => void;
 }
 
-export default function Menu({ screen, cases, still, paused, quality, quick, doorPlan, onStart, onPlay, onHard, onChoose, onBack, onSettings, onDoorDone, onExit }: Props) {
+export default function Menu({ screen, cases, still, paused, quality, quick, doorPlan, onStart, onMode, onPlay, onHard, onChoose, onBack, onSettings, onDoorDone, onExit }: Props) {
   const [picked, setPicked] = useState<DifficultyId>('easy');
   const [hover, setHover] = useState(false);
   const head = useRef<HTMLHeadingElement>(null);
@@ -66,9 +68,9 @@ export default function Menu({ screen, cases, still, paused, quality, quick, doo
   return (
     <main className={`cnd-screen cnd-menu-screen ${screen}`}>
       <Door opening={screen === 'opening'} quick={quick} still={still} paused={paused} hover={hover} quality={quality} doorPlan={doorPlan} onOpened={onDoorDone} />
-      {screen === 'title' && (
+      {(screen === 'title' || (screen === 'opening' && !quick)) && (
         <Rig className="cnd-menu">
-        <div className="cnd-panel">
+        <div className="cnd-panel" inert={screen === 'opening'}>
           <header className="cnd-title">
             <div className="cnd-nameplate">
               <h1 aria-label={GAME_TITLE}>{GAME_TITLE.split(/ (.*)/).filter(Boolean).map((line) => <span key={line} className="cnd-deco cnd-big" aria-hidden>{line}</span>)}</h1>
@@ -80,6 +82,7 @@ export default function Menu({ screen, cases, still, paused, quality, quick, doo
             'Un puente roto, un río con fuerza y gente que tiene que cruzar. El mundo obedece tus oraciones: gasta las menos mareas posibles.')}</p>
           <Btn lit className="cnd-wide cnd-play-btn" data-testid="play" onClick={onStart} onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} onFocus={() => setHover(true)} onBlur={() => setHover(false)}>{t('Play', 'Jugar')}</Btn>
           <div className="cnd-menu-foot">
+            <TutorialButton />
             <Btn data-testid="levels-open" onClick={onPlay}>{t('Levels', 'Niveles')}</Btn>
             <Btn data-testid="settings" onClick={onSettings}>{t('Settings', 'Ajustes')}</Btn>
             {onExit && <Btn onClick={onExit}>{t('Exit', 'Salir')}</Btn>}
@@ -88,14 +91,15 @@ export default function Menu({ screen, cases, still, paused, quality, quick, doo
         </div>
         </Rig>
       )}
-      {screen === 'levels' && (
-        <div className="cnd-panel cnd-menu levels">
+      {(screen === 'levels' || (screen === 'opening' && quick)) && (
+        <div className="cnd-panel cnd-menu levels" inert={screen === 'opening'}>
           <ul className="cnd-modes" aria-label={t('Game modes', 'Modos de juego')}>
             {MODES.map((mode) => {
               const soon = mode.state === 'soon';
               return (
                 <li key={mode.id}>
-                  <button type="button" data-mode={mode.id} aria-pressed={!soon} aria-disabled={soon || undefined}
+                  <button type="button" data-mode={mode.id} aria-pressed={mode.id === 'conditions'} aria-disabled={soon || undefined}
+                    onClick={() => { if (mode.load) { feedback.emit('select'); onMode(mode.id); } }}
                     title={`${mode.topic} · ${mode.level}`}
                     aria-label={`${tx(mode.title)}: ${mode.topic}, ${mode.level}${soon ? `. ${t('Coming soon', 'Muy pronto')}` : ''}`}>
                     <ModeMark id={mode.id} />

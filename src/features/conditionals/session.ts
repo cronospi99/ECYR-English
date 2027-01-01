@@ -1,13 +1,18 @@
 /* One play-through: which question is on the table and what has happened so far.
-   Pure functions (old session in, new session out) on top of the rules engine. */
+   Pure functions (old session in, new session out) on top of the rules engine.
+   The map (maps/index.ts) brings the rules, the sentences and the names; a Session
+   without a World is one of the river, AnySession is one of any map. */
 import type { Tx } from '@/lib/gameLang';
-import { RIVER } from './maps/river';
-import { createRules, total, zero, KINDS, type ActionId, type Counts, type DifficultyId, type Rules, type State, type Stumble, type TripResult } from './rules';
-import {
-  ACTIONS, AFTER, cause, epilogue, experiments, HANDS_FULL, lawLine, MISHAP, NOBODY_ROWS, PEOPLE, STUCK_HINT, tripPrompt, whatIf,
-  type Gap, type LawId, type Line, type TripSituation, type WhatIfId,
-} from './sentences';
+import { mapOf, packOf, type MapId, type Sign, type Worlds } from './maps';
+import { loadText } from './maps/words';
+import { boardingOf, crossed, firstOrder, idOf, waiting, type Order, type PersonId, type Roster } from './roster';
+import { createRules, total, zero, type Counts, type DifficultyId, type Kind, type RiverWorld, type Rules, type State, type TripResult, type World } from './rules';
+import type { Gap, Line, TripSituation } from './sentences';
 import type { SceneEvent } from './view';
+
+export { loadText } from './maps/words';
+export { idOf, type PersonId } from './roster';
+export type { MapId } from './maps';
 
 export type Random = () => number;
 export type CardKind = 'yes' | 'no' | 'bad';
@@ -16,39 +21,47 @@ export interface Card { kind: CardKind; line: Line; why?: Tx; fix?: Line }
 export interface Review { type: 'form' | 'prediction'; said: string; right: string }
 export interface PathStep { text: Tx; tides: number }
 
-export interface Feedback {
+export interface Stumbled<W extends World = RiverWorld> { kind: W['stumble']; how: W['action'] | 'trip' }
+export interface Feedback<W extends World = RiverWorld> {
   /** The sentence as the world proved it. */
   sentence?: Line;
   /** The false prediction it replaces. */
   crossed?: string;
   note?: Tx;
-  stumble?: { kind: Stumble; how: ActionId | 'trip' };
+  stumble?: Stumbled<W>;
   back: 'plan' | 'cross';
 }
 
 export interface Epilogue { gaps: Gap[]; ask: number; cards: Card[]; why?: Tx; failed: boolean; solved: boolean }
 
-export type Phase =
+export type Phase<W extends World = RiverWorld> =
   | { k: 'plan'; last?: Line; note?: Tx }
-  | { k: 'predict'; action: ActionId; cond: Line; cards: Card[]; why?: Tx; failed: boolean }
-  | ({ k: 'feedback' } & Feedback)
-  | { k: 'cause'; stumble: { kind: Stumble; how: ActionId | 'trip' }; cards: Card[]; why?: Tx; failed: boolean; back: 'plan' | 'cross' }
+  | { k: 'predict'; action: W['action']; cond: Line; cards: Card[]; why?: Tx; failed: boolean }
+  | ({ k: 'feedback' } & Feedback<W>)
+  | { k: 'cause'; stumble: Stumbled<W>; cards: Card[]; why?: Tx; failed: boolean; back: 'plan' | 'cross' }
   | { k: 'experiment'; i: number; ran: boolean; cards: Card[]; why?: Tx; failed: boolean; solved: boolean }
-  | { k: 'cross'; load: Counts; message?: Line; note?: Tx; prompt?: { situation: TripSituation; frame: Line; cards: Card[]; why?: Tx; failed: boolean } }
-  | { k: 'whatif'; pick?: WhatIfId; cards?: Card[]; why?: Tx; shown: boolean }
+  /** `aboard`: who the people of the load are (see aboardOf). */
+  | { k: 'cross'; load: Counts; aboard?: readonly PersonId[]; message?: Line; note?: Tx; prompt?: { situation: TripSituation; frame: Line; cards: Card[]; why?: Tx; failed: boolean } }
+  | { k: 'whatif'; pick?: W['whatIf']; cards?: Card[]; why?: Tx; shown: boolean }
   | { k: 'end'; epilogue?: Epilogue };
 
-export interface Session {
+export interface Session<W extends World = RiverWorld> {
+  mapId: MapId;
   difficulty: DifficultyId;
   variant: number;
-  state: State;
+  state: State<W>;
   /** Board before each executed move, newest last: rewinding restores it exactly. */
-  history: State[];
+  history: State<W>[];
+  /** Which people of each group are on each side (roster.ts), now and at every board of the history. The rules only count them. */
+  order: Order;
+  orders: Order[];
+  /** Places in the history of what went wrong and was not undone. */
+  stumbles: number[];
   /** Board before the move that caused the pending stumble. */
-  beforeStumble: State | null;
-  offered: ActionId[];
-  phase: Phase;
-  laws: LawId[];
+  beforeStumble: State<W> | null;
+  offered: W['action'][];
+  phase: Phase<W>;
+  laws: W['law'][];
   review: Review[];
   sentences: number;
   firstTry: number;
@@ -62,21 +75,30 @@ export interface Session {
   quick: boolean;
   known: string[];
   /** The crossing under way: where it started, mishap tides, tries and clean trips in a row. */
-  crossing: { from: State; mishaps: number; tries: number; clean: number } | null;
-  event: SceneEvent | null;
+  crossing: { from: State<W>; order?: Order; mishaps: number; tries: number; clean: number } | null;
+  event: SceneEvent<W['stumble']> | null;
   events: number;
-  holo: WhatIfId | null;
+  holo: W['whatIf'] | null;
 }
+/** A play-through of whichever map. */
+export type AnySession = Session<World>;
+/** Tells the maps apart, for what only one of them has. */
+export const onMap = <M extends MapId>(s: { mapId: MapId }, id: M): s is Session<Worlds[M]> => s.mapId === id;
 
-const cache = new Map<string, Rules>();
-export function rulesFor(d: DifficultyId, variant = 0): Rules {
-  const key = `${d}:${variant}`;
-  let r = cache.get(key);
-  if (!r) cache.set(key, (r = createRules(RIVER, d, variant)));
-  return r;
+const cache = new Map<string, unknown>();
+export function rulesFor<M extends MapId = 'river'>(d: DifficultyId, variant = 0, mapId: M = 'river' as M): Rules<Worlds[M]> {
+  const key = `${mapId}:${d}:${variant}`;
+  if (!cache.has(key)) cache.set(key, createRules<Worlds[M]>(mapOf(mapId).def, d, variant));
+  return cache.get(key) as Rules<Worlds[M]>;
 }
-export const rules = (s: Session) => rulesFor(s.difficulty, s.variant);
-export const caseCount = (d: DifficultyId) => RIVER.difficulties[d].cases?.length ?? 1;
+type Played = Pick<AnySession, 'mapId' | 'difficulty' | 'variant'>;
+export const rules = <W extends World>(s: Played & { state: State<W> }) => rulesFor(s.difficulty, s.variant, s.mapId) as unknown as Rules<W>;
+/** The texts and names of the map being played. */
+export const packFor = <W extends World>(s: Played & { state: State<W> }) => packOf<W>(s);
+const sceneOf = <W extends World>(s: Session<W>, state = s.state) => ({ state, rules: rules(s), difficulty: s.difficulty });
+export const caseCount = (d: DifficultyId, mapId: MapId = 'river') => mapOf(mapId).def.difficulties[d].cases?.length ?? 1;
+/** What is remembered of a sentence; the two maps share ids such as "trip:out". */
+const keyOf = (s: Played, rest: string) => `${s.mapId === 'river' ? '' : `${s.mapId}:`}${s.difficulty}:${rest}`;
 
 export function shuffle<T>(list: readonly T[], rnd: Random): T[] {
   const a = [...list];
@@ -88,31 +110,55 @@ export function shuffle<T>(list: readonly T[], rnd: Random): T[] {
 }
 const one = <T,>(list: readonly T[], rnd: Random): T => list[Math.floor(rnd() * list.length)];
 
-const offerNow = (s: Session, state: State, rnd: Random) => shuffle(rules(s).offer(state), rnd);
+const offerNow = <W extends World>(s: Session<W>, state: State<W>, rnd: Random) => shuffle(rules(s).offer(state), rnd);
 
-export interface Options { variant?: number; quick?: boolean; known?: string[] }
+export interface Options<M extends MapId = 'river'> { mapId?: M; variant?: number; quick?: boolean; known?: string[] }
 
-export function newSession(difficulty: DifficultyId, rnd: Random = Math.random, o: Options = {}): Session {
-  const variant = o.variant ?? 0;
-  const r = rulesFor(difficulty, variant);
+export function newSession<M extends MapId = 'river'>(difficulty: DifficultyId, rnd: Random = Math.random, o: Options<M> = {}): Session<Worlds[M]> {
+  const variant = o.variant ?? 0, mapId = o.mapId ?? ('river' as M);
+  const r = rulesFor(difficulty, variant, mapId);
   const state = r.initial();
   return {
-    difficulty, variant, state, history: [], beforeStumble: null, offered: shuffle(r.offer(state), rnd), phase: { k: 'plan' },
+    mapId, difficulty, variant, state, history: [], order: firstOrder(r.def.people), orders: [], stumbles: [], beforeStumble: null,
+    offered: shuffle(r.offer(state), rnd), phase: { k: 'plan' },
     laws: [], review: [], sentences: 0, firstTry: 0, path: [], whatIfs: r.def.whatIfs,
     experimented: false, asked: [], burnt: false, burntBefore: false, quick: !!o.quick, known: o.known ?? [],
     crossing: null, event: null, events: 0, holo: null,
   };
 }
 
-type EventBody = SceneEvent extends infer E ? (E extends SceneEvent ? Omit<E, 'id'> : never) : never;
-const emit = (s: Session, e: EventBody): Session => ({ ...s, events: s.events + 1, event: { ...e, id: s.events + 1 } as SceneEvent });
-const learn = (s: Session, id: LawId): Session => (s.laws.includes(id) ? s : { ...s, laws: [...s.laws, id] });
+/* ---------- who is who ---------- */
+
+const whereabouts = <W extends World>(s: Session<W>) => ({ people: rules(s).def.people, far: s.state.far, raftSide: s.state.raftSide });
+/** The people on the raft (or in the cabin) now, seat by seat. */
+export const aboardOf = <W extends World>(s: Session<W>): PersonId[] =>
+  (s.phase.k === 'cross' ? boardingOf(whereabouts(s), s.phase.load, { order: s.order, aboard: s.phase.aboard }) : []);
+/** Who of a group is on a side (0 near or lobby, 1 far or upstairs), riders included. */
+export const bankOf = <W extends World>(s: Session<W>, kind: Kind, side: 0 | 1): PersonId[] => waiting(whereabouts(s), kind, side, s.order).map((i) => idOf(kind, i));
+/** For the scene: toScene(state, people, seats, load, rosterOf(s)). */
+export const rosterOf = <W extends World>(s: Session<W>): Roster => ({ order: s.order, aboard: aboardOf(s) });
+
+type Body<E> = E extends { id: number } ? Omit<E, 'id'> : never;
+const emit = <W extends World>(s: Session<W>, e: Body<SceneEvent<W['stumble']>>): Session<W> =>
+  ({ ...s, events: s.events + 1, event: { ...e, id: s.events + 1 } as unknown as SceneEvent<W['stumble']> });
+const learn = <W extends World>(s: Session<W>, id: W['law']): Session<W> => (s.laws.includes(id) ? s : { ...s, laws: [...s.laws, id] });
+/** Shows a sign of the map in the scene. */
+function show<W extends World>(s: Session<W>, sign: Sign | undefined, load: Counts = zero()): Session<W> {
+  if (!sign) return s;
+  return emit(s, (sign.type === 'refused' ? { ...sign, load, from: s.state.raftSide } : sign) as Body<SceneEvent<W['stumble']>>);
+}
+/** Leaves the board as it is now in the history, before changing it. */
+const note = <W extends World>(s: Session<W>, stumbled = false) =>
+  ({ history: [...s.history, s.state], orders: [...s.orders, s.order], stumbles: stumbled ? [...s.stumbles, s.history.length] : s.stumbles });
+/** Takes the history back to one of its boards. */
+const backTo = <W extends World>(s: Session<W>, i: number) =>
+  ({ state: s.history[i], history: s.history.slice(0, i), order: s.orders[i] ?? s.order, orders: s.orders.slice(0, i), stumbles: s.stumbles.filter((x) => x < i) });
 /** Scores a sentence; `key` remembers it for the next replay (or forgets it). */
-function count(s: Session, firstTry: boolean, key?: string): Session {
+function count<W extends World>(s: Session<W>, firstTry: boolean, key?: string): Session<W> {
   const known = !key ? s.known : firstTry ? [...new Set([...s.known, key])] : s.known.filter((k) => k !== key);
   return { ...s, known, sentences: s.sentences + 1, firstTry: s.firstTry + (firstTry ? 1 : 0) };
 }
-function miss(s: Session, item: Review, key?: string): Session {
+function miss<W extends World>(s: Session<W>, item: Review, key?: string): Session<W> {
   const known = key ? s.known.filter((k) => k !== key) : s.known;
   return s.review.some((x) => x.said === item.said) ? { ...s, known } : { ...s, known, review: [...s.review, item] };
 }
@@ -120,59 +166,63 @@ const full = (cond: Line, rest: Line): Line => ({ en: `${cond.en}, ${rest.en}.`,
 
 /* ---------- preparation: condition, then result ---------- */
 
-export function condOf(d: DifficultyId, id: ActionId): Line {
-  const a = ACTIONS[id];
+export function condOf<M extends MapId = 'river'>(d: DifficultyId, id: Worlds[M]['action'], mapId: M = 'river' as M): Line {
+  const a = packOf<World>({ mapId }).actions[id];
   return (d === 'medium' ? a.medium : d === 'hard' ? a.hard : undefined) ?? a.cond;
 }
+/** The condition of an action in the map being played. */
+export const condFor = <W extends World>(s: Session<W>, id: W['action']): Line => condOf(s.difficulty, id as never, s.mapId);
 
 /** Which set of sentences applies to this action now. */
-function textsOf(s: Session, id: ActionId) {
-  const r = rules(s);
-  const res = r.apply(s.state, id);
-  const out = id === 'reinforce' && total(r.def.people) === 5 ? 'five' : res.outcome;
-  return { res, trio: ACTIONS[id].out[out], key: `${s.difficulty}:${id}:${out}` };
+function textsOf<W extends World>(s: Session<W>, id: W['action']) {
+  const m = packFor(s);
+  const res = rules(s).apply(s.state, id);
+  const out = m.outcome(sceneOf(s), id, res.outcome);
+  return { res, trio: m.actions[id].out[out], key: keyOf(s, `${id}:${out}`) };
 }
-export const isKnown = (s: Session, id: ActionId) => s.quick && s.known.includes(textsOf(s, id).key);
+export const isKnown = <W extends World>(s: Session<W>, id: W['action']) => s.quick && s.known.includes(textsOf(s, id).key);
 
-export const actionName = (id: ActionId): Tx => ACTIONS[id].name;
+export const actionName = <M extends MapId = 'river'>(id: Worlds[M]['action'], mapId: M = 'river' as M): Tx => packOf<World>({ mapId }).actions[id].name;
 
 /** Carries an action out on the board (the sentence has been dealt with). */
-function act(s: Session, id: ActionId): Session {
+function act<W extends World>(s: Session<W>, id: W['action']): Session<W> {
   const { res } = textsOf(s, id);
-  let n = s;
-  if (res.splash) n = learn(emit(n, { type: 'splash' }), 'bridge');
-  if (res.stumble) n = learn(n, 'current');
+  const { sign, laws } = packFor(s).effect(id, res);
+  const n = laws.reduce((x, law) => learn(x, law), show(s, sign));
   return {
     ...n,
     state: res.state,
-    history: [...n.history, s.state],
+    ...note(s, !!res.stumble),
     beforeStumble: res.stumble ? s.state : null,
     burntBefore: s.burnt,
-    path: [...n.path, { text: ACTIONS[id].name, tides: res.state.tides - s.state.tides }],
+    path: [...n.path, { text: packFor(s).actions[id].name, tides: res.state.tides - s.state.tides }],
   };
 }
 
-export function chooseCondition(s: Session, id: ActionId, rnd: Random = Math.random): Session {
+export function chooseCondition<W extends World>(s: Session<W>, id: W['action'], rnd?: Random): Session<W>;
+// the last signature is the one Parameters<> reads (tutorial/story.ts)
+export function chooseCondition(s: Session, id: RiverWorld['action'], rnd?: Random): Session;
+export function chooseCondition<W extends World>(s: Session<W>, id: W['action'], rnd: Random = Math.random): Session<W> {
   if (s.phase.k !== 'plan' || !s.offered.includes(id)) return s;
   const { res, trio } = textsOf(s, id);
-  const cond = condOf(s.difficulty, id);
+  const cond = condFor(s, id);
   // Replay: an action already understood runs with one tap.
   if (isKnown(s, id)) {
     const n = { ...act(s, id), holo: null };
-    const sentence = full(cond, trio.yes);
-    if (res.stumble) return { ...n, phase: { k: 'feedback', sentence, note: AFTER[id], stumble: { kind: res.stumble, how: id }, back: 'plan' } };
-    return { ...n, offered: offerNow(n, n.state, rnd), phase: { k: 'plan', last: sentence, note: AFTER[id] } };
+    const sentence = full(cond, trio.yes), after = packFor(s).after(id, res.stumble);
+    if (res.stumble) return { ...n, phase: { k: 'feedback', sentence, note: after, stumble: { kind: res.stumble, how: id }, back: 'plan' } };
+    return { ...n, offered: offerNow(n, n.state, rnd), phase: { k: 'plan', last: sentence, note: after } };
   }
   const bad = one(trio.bad, rnd);
   const cards = shuffle<Card>([{ kind: 'yes', line: trio.yes }, { kind: 'no', line: trio.no }, { kind: 'bad', line: bad, why: bad.why, fix: bad.fix }], rnd);
   return { ...s, holo: null, phase: { k: 'predict', action: id, cond, cards, failed: false } };
 }
 
-export function cancelCondition(s: Session): Session {
+export function cancelCondition<W extends World>(s: Session<W>): Session<W> {
   return s.phase.k === 'predict' && !s.phase.failed ? { ...s, phase: { k: 'plan' } } : s;
 }
 
-export function predict(s: Session, i: number): Session {
+export function predict<W extends World>(s: Session<W>, i: number): Session<W> {
   const p = s.phase;
   if (p.k !== 'predict') return s;
   const card = p.cards[i];
@@ -184,7 +234,7 @@ export function predict(s: Session, i: number): Session {
     const item: Review = { type: 'form', said: full(p.cond, card.line).en, right: full(p.cond, card.fix!).en };
     return emit(miss({ ...s, phase: { ...p, why: card.why, failed: true } }, item, key), { type: 'jam' });
   }
-  let n: Session = count(s, card.kind === 'yes' && !p.failed, key);
+  let n = count(s, card.kind === 'yes' && !p.failed, key);
   const crossed = card.kind === 'no' ? full(p.cond, card.line).en : undefined;
   if (crossed) n = miss(n, { type: 'prediction', said: crossed, right: full(p.cond, truth).en });
   n = act(n, p.action);
@@ -192,14 +242,14 @@ export function predict(s: Session, i: number): Session {
     ...n,
     phase: {
       k: 'feedback', sentence: full(p.cond, truth), crossed, back: 'plan',
-      note: AFTER[p.action],
+      note: packFor(s).after(p.action, res.stumble),
       stumble: res.stumble ? { kind: res.stumble, how: p.action } : undefined,
     },
   };
 }
 
 /** Leaves the feedback screen. */
-export function proceed(s: Session, rnd: Random = Math.random): Session {
+export function proceed<W extends World>(s: Session<W>, rnd: Random = Math.random): Session<W> {
   const p = s.phase;
   if (p.k !== 'feedback') return s;
   const r = rules(s);
@@ -209,16 +259,15 @@ export function proceed(s: Session, rnd: Random = Math.random): Session {
   return toPlan(n, rnd);
 }
 
-function finish(s: Session, rnd: Random): Session {
+function finish<W extends World>(s: Session<W>, rnd: Random): Session<W> {
   if (s.difficulty !== 'hard') return { ...s, phase: { k: 'end' } };
-  const r = rules(s);
-  const gaps = epilogue({ ...r.way(s.state), burnt: s.burnt, neededRaft: r.crossings('base') === null });
+  const gaps = packFor(s).epilogue(sceneOf(s), { burnt: s.burnt, stumbled: s.stumbles.length > 0 });
   const ask = Math.floor(rnd() * gaps.length);
   return { ...s, phase: { k: 'end', epilogue: { gaps, ask, cards: verbCards(gaps[ask], rnd), failed: false, solved: false } } };
 }
 
 /** Mixed conditionals: complete one of the sentences of the epilogue. */
-export function answerEpilogue(s: Session, i: number): Session {
+export function answerEpilogue<W extends World>(s: Session<W>, i: number): Session<W> {
   const p = s.phase;
   if (p.k !== 'end' || !p.epilogue || p.epilogue.solved) return s;
   const e = p.epilogue;
@@ -232,9 +281,9 @@ export function answerEpilogue(s: Session, i: number): Session {
   return count({ ...s, phase: { ...p, epilogue: { ...e, solved: true, why: undefined } } }, !e.failed);
 }
 
-const toPlan = (s: Session, rnd: Random): Session => ({ ...s, holo: null, crossing: null, offered: offerNow(s, s.state, rnd), phase: { k: 'plan' } });
+const toPlan = <W extends World>(s: Session<W>, rnd: Random): Session<W> => ({ ...s, holo: null, crossing: null, offered: offerNow(s, s.state, rnd), phase: { k: 'plan' } });
 
-export function backToPlan(s: Session, rnd: Random = Math.random): Session {
+export function backToPlan<W extends World>(s: Session<W>, rnd: Random = Math.random): Session<W> {
   if (s.phase.k === 'cross' && !rules(s).inPreparation(s.state)) return s;
   return toPlan(s, rnd);
 }
@@ -247,35 +296,35 @@ const verbCards = (g: Gap, rnd: Random) =>
     ...g.others.map((o): Card => ({ kind: 'bad', line: { en: o.text, es: '' }, why: o.why })),
   ], rnd);
 
-const toRaft = (s: Session): Session => ({
-  ...s, holo: null, experimented: true, crossing: { from: s.state, mishaps: 0, tries: 0, clean: 0 }, phase: { k: 'cross', load: zero() },
+const toRaft = <W extends World>(s: Session<W>): Session<W> => ({
+  ...s, holo: null, experimented: true, crossing: { from: s.state, order: s.order, mishaps: 0, tries: 0, clean: 0 }, phase: { k: 'cross', load: zero() },
 });
 
-export function goToRaft(s: Session, rnd: Random = Math.random): Session {
+export function goToRaft<W extends World>(s: Session<W>, rnd: Random = Math.random): Session<W> {
   if (s.phase.k !== 'plan' || !rules(s).canBoard(s.state)) return s;
   if (s.experimented) return toRaft(s);
-  const all = experiments(s.difficulty);
-  if (s.quick && all.every((e) => s.known.includes(`${s.difficulty}:law:${e.id}`))) return toRaft(all.reduce((n, e) => learn(n, e.id), s));
-  return { ...s, holo: null, phase: experimentStep(s.difficulty, 0, rnd) };
+  const all = packFor(s).experiments(s.difficulty);
+  if (s.quick && all.every((e) => s.known.includes(keyOf(s, `law:${e.id}`)))) return toRaft(all.reduce<Session<W>>((n, e) => learn(n, e.id), s));
+  return { ...s, holo: null, phase: experimentStep(s, 0, rnd) };
 }
 
-function experimentStep(d: DifficultyId, i: number, rnd: Random): Phase {
-  return { k: 'experiment', i, ran: false, cards: verbCards(experiments(d)[i], rnd), failed: false, solved: false };
+function experimentStep<W extends World>(s: Session<W>, i: number, rnd: Random): Phase<W> {
+  return { k: 'experiment', i, ran: false, cards: verbCards(packFor(s).experiments(s.difficulty)[i], rnd), failed: false, solved: false };
 }
 
-export function runExperiment(s: Session): Session {
+export function runExperiment<W extends World>(s: Session<W>): Session<W> {
   if (s.phase.k !== 'experiment' || s.phase.ran) return s;
-  const id = experiments(s.difficulty)[s.phase.i].id;
-  return emit({ ...s, phase: { ...s.phase, ran: true } }, id === 'rower' ? { type: 'nobody' } : { type: 'spark' });
+  const m = packFor(s), id = m.experiments(s.difficulty)[s.phase.i].id;
+  return show({ ...s, phase: { ...s.phase, ran: true } }, m.sign(id));
 }
 
-export function answerExperiment(s: Session, i: number): Session {
+export function answerExperiment<W extends World>(s: Session<W>, i: number): Session<W> {
   const p = s.phase;
   if (p.k !== 'experiment' || !p.ran || p.solved) return s;
-  const e = experiments(s.difficulty)[p.i];
+  const e = packFor(s).experiments(s.difficulty)[p.i];
   const card = p.cards[i];
   if (!card) return s;
-  const key = `${s.difficulty}:law:${e.id}`;
+  const key = keyOf(s, `law:${e.id}`);
   if (card.kind === 'bad') {
     const item: Review = { type: 'form', said: e.frame.en.replace('___', card.line.en), right: e.frame.en.replace('___', e.yes) };
     return emit(miss({ ...s, phase: { ...p, why: card.why, failed: true } }, item, key), { type: 'jam' });
@@ -283,79 +332,72 @@ export function answerExperiment(s: Session, i: number): Session {
   return learn(count({ ...s, phase: { ...p, solved: true, why: undefined } }, !p.failed, key), e.id);
 }
 
-export function nextExperiment(s: Session, rnd: Random = Math.random): Session {
+export function nextExperiment<W extends World>(s: Session<W>, rnd: Random = Math.random): Session<W> {
   const p = s.phase;
   if (p.k !== 'experiment' || !p.solved) return s;
-  if (p.i + 1 < experiments(s.difficulty).length) return { ...s, phase: experimentStep(s.difficulty, p.i + 1, rnd) };
+  if (p.i + 1 < packFor(s).experiments(s.difficulty).length) return { ...s, phase: experimentStep(s, p.i + 1, rnd) };
   return toRaft(s);
 }
 
 /* ---------- the crossing ---------- */
 
-export function setLoad(s: Session, load: Counts): Session {
+export function setLoad<W extends World>(s: Session<W>, load: Counts): Session<W> {
+  return loaded(s, load, aboardOf(s));
+}
+/** So many people of each group; `prefer` says which of them, and the next in order fill the rest. */
+function loaded<W extends World>(s: Session<W>, load: Counts, prefer: readonly PersonId[]): Session<W> {
   if (s.phase.k !== 'cross' || s.phase.prompt) return s;
-  return { ...s, phase: { ...s.phase, load } };
+  return { ...s, phase: { ...s.phase, load, aboard: boardingOf(whereabouts(s), load, { order: s.order, aboard: prefer }) } };
 }
 
-/** Puts one person of the raft's bank on the raft, or takes them off (chips and scene share this). */
-export function toggleRider(s: Session, k: (typeof KINDS)[number], rank: number): Session {
+/** Puts one person of the raft's bank on the raft, or takes them off (chips and scene share this).
+    `who`: that person ("X1"), or a place in the queue of the group: one already taken removes the last to get on. */
+export function toggleRider<W extends World>(s: Session<W>, k: Kind, who: number | PersonId): Session<W> {
   const p = s.phase;
   if (p.k !== 'cross' || p.prompt) return s;
-  const r = rules(s);
-  if (rank < 0 || rank >= r.here(s.state)[k]) return s;
-  const on = rank < p.load[k];
-  if (!on && total(p.load) >= r.seats(s.state)) return s;
-  return setLoad(s, { ...p.load, [k]: p.load[k] + (on ? -1 : 1) });
+  const bank = bankOf(s, k, s.state.raftSide), aboard = aboardOf(s);
+  const mine = bank.filter((id) => aboard.includes(id)), free = bank.filter((id) => !aboard.includes(id));
+  const id = typeof who === 'string' ? who : who < 0 || who >= bank.length ? undefined : who < p.load[k] ? mine[mine.length - 1] : free[0];
+  if (!id || !bank.includes(id)) return s;
+  const on = aboard.includes(id);
+  if (!on && total(p.load) >= rules(s).seats(s.state)) return s;
+  return loaded(s, { ...p.load, [k]: p.load[k] + (on ? -1 : 1) }, on ? aboard.filter((x) => x !== id) : [...aboard, id]);
 }
 
-export function loadText(load: Counts, es = false): string {
-  const parts = KINDS.filter((k) => load[k] > 0).map((k) => {
-    const p = PEOPLE[k];
-    return es ? (load[k] === 1 ? p.es : p.esMany) : load[k] === 1 ? p.one : p.many;
-  });
-  const and = es ? ' y ' : ' and ';
-  return parts.length < 2 ? (parts[0] ?? '') : `${parts.slice(0, -1).join(', ')}${and}${parts[parts.length - 1]}`;
-}
+/** The sentence the game writes for a completed crossing of the river. */
+export const tripLine = (load: Counts, from: 0 | 1): Line => mapOf('river').tripLine(load, from);
 
-/** The sentence the game writes for a completed crossing. */
-export function tripLine(load: Counts, from: 0 | 1): Line {
-  const single = total(load) === 1;
-  const who = KINDS.find((k) => load[k] > 0)!;
-  return {
-    en: `If ${loadText(load)} ${single ? 'takes' : 'take'} the raft ${from === 0 ? 'across' : 'back'}, ${single ? PEOPLE[who].the : 'they'} will reach the ${from === 0 ? 'far' : 'near'} bank.`,
-    es: `Si ${loadText(load, true)} ${single ? 'lleva' : 'llevan'} la balsa ${from === 0 ? 'al otro lado' : 'de vuelta'}, ${single ? 'llegará' : 'llegarán'} a la orilla ${from === 0 ? 'de enfrente' : 'de partida'}.`,
-  };
-}
-
-function situationOf(s: Session, load: Counts): TripSituation | null {
+function situationOf<W extends World>(s: Session<W>, load: Counts): TripSituation | null {
   const x: TripSituation = s.state.raftSide === 0 ? 'out' : total(load) === 1 ? 'back-alone' : 'back-with';
-  if (s.asked.includes(x) || (s.quick && s.known.includes(`${s.difficulty}:trip:${x}`))) return null;
+  if (s.asked.includes(x) || (s.quick && s.known.includes(keyOf(s, `trip:${x}`)))) return null;
   return x;
 }
 
-export function cross(s: Session, rnd: Random = Math.random): Session {
+export function cross<W extends World>(s: Session<W>, rnd: Random = Math.random): Session<W> {
   const p = s.phase;
   if (p.k !== 'cross' || p.prompt) return s;
-  const res = rules(s).trip(s.state, p.load);
-  if (res.kind === 'nobody-rows') {
-    return learn(emit({ ...s, phase: { ...p, message: NOBODY_ROWS, note: p.load.Z ? HANDS_FULL : undefined } }, { type: 'nobody' }), 'rower');
+  const m = packFor(s), res = rules(s).trip(s.state, p.load);
+  const no = m.refused(sceneOf(s), res.kind, p.load);
+  if (no) {
+    const n = show({ ...s, phase: { ...p, message: no.message, note: no.note } }, no.sign, p.load);
+    return no.law ? learn(n, no.law) : n;
   }
-  if (res.kind !== 'ok' && res.kind !== 'flare' && res.kind !== 'bankfire') return s;
+  if (res.kind !== 'ok' && !m.mishap(res.kind)) return s;
   const situation = res.kind === 'ok' ? situationOf(s, p.load) : null;
   if (!situation) return sail(s, p.load, res);
-  const q = tripPrompt(situation, s.difficulty);
+  const q = m.tripPrompt(situation, s.difficulty);
   const fill = (l: Line): Line => ({ en: l.en.replace('{load}', loadText(p.load)), es: l.es.replace('{load}', loadText(p.load, true)) });
   return { ...s, phase: { ...p, message: undefined, note: undefined, prompt: { situation, frame: fill(q.frame), cards: verbCards(q, rnd), failed: false } } };
 }
 
-export function answerTrip(s: Session, i: number): Session {
+export function answerTrip<W extends World>(s: Session<W>, i: number): Session<W> {
   const p = s.phase;
   if (p.k !== 'cross' || !p.prompt) return s;
   const card = p.prompt.cards[i];
   if (!card) return s;
   const q = p.prompt;
   const yes = q.cards.find((c) => c.kind === 'yes')!.line.en;
-  const key = `${s.difficulty}:trip:${q.situation}`;
+  const key = keyOf(s, `trip:${q.situation}`);
   if (card.kind === 'bad') {
     return emit(miss({ ...s, phase: { ...p, prompt: { ...q, why: card.why, failed: true } } },
       { type: 'form', said: q.frame.en.replace('___', card.line.en), right: q.frame.en.replace('___', yes) }, key), { type: 'jam' });
@@ -368,111 +410,111 @@ export function answerTrip(s: Session, i: number): Session {
     : done;
 }
 
-const arrived: Tx = ['Everybody got across!', '¡Todos cruzaron!'];
-
-function sail(s: Session, load: Counts, res: TripResult): Session {
-  const r = rules(s);
-  const from = s.state.raftSide;
+function sail<W extends World>(s: Session<W>, load: Counts, res: TripResult<W>): Session<W> {
+  const r = rules(s), m = packFor(s);
+  const from = s.state.raftSide, who = aboardOf(s);
   const step = (text: Tx): PathStep => ({ text, tides: res.cost });
-  const c = s.crossing ?? { from: s.state, mishaps: 0, tries: 0, clean: 0 };
-  if (res.kind === 'flare' || res.kind === 'bankfire') {
-    const n = emit(s, { type: 'mishap', kind: res.kind, load, from });
+  const c = s.crossing ?? { from: s.state, order: s.order, mishaps: 0, tries: 0, clean: 0 };
+  const bad = m.mishap(res.kind);
+  if (bad) {
+    const n = emit(s, { type: 'mishap', kind: bad.stumble, load, from, who } as Body<SceneEvent<W['stumble']>>);
     return {
-      ...learn(n, 'fire'),
+      ...learn(n, bad.law),
       burnt: true,
       burntBefore: s.burnt,
       crossing: { ...c, mishaps: c.mishaps + res.cost, tries: c.tries + 1, clean: 0 },
       state: res.state,
-      history: [...n.history, s.state],
+      ...note(s, true),
       beforeStumble: s.state,
-      path: [...n.path, step(res.kind === 'flare' ? ['A fire on the raft', 'Fuego en la balsa'] : ['A fire on the bank', 'Fuego en la orilla'])],
-      phase: { k: 'feedback', note: MISHAP[res.kind], stumble: { kind: res.kind, how: 'trip' }, back: 'cross' },
+      path: [...n.path, step(bad.path)],
+      phase: { k: 'feedback', sentence: bad.sentence, note: m.mishapText[bad.stumble], stumble: { kind: bad.stumble, how: 'trip' }, back: 'cross' },
     };
   }
-  const n = emit(s, { type: 'trip', load, from });
-  const next: Session = {
+  const n = m.tripLaws(sceneOf(s)).reduce((x, law) => learn(x, law), emit(s, { type: 'trip', load, from, who } as Body<SceneEvent<W['stumble']>>));
+  const leg = m.path.leg(from), sentence = m.tripLine(load, from);
+  const next: Session<W> = {
     ...n,
     crossing: { ...c, tries: c.tries + 1, clean: c.clean + 1 },
     state: res.state,
-    history: [...n.history, s.state],
+    ...note(s),
+    order: crossed(whereabouts(s), who, s.order),
     beforeStumble: null,
-    path: [...n.path, step([`${from === 0 ? 'Across' : 'Back'}: ${loadText(load)}`, `${from === 0 ? 'Ida' : 'Vuelta'}: ${loadText(load, true)}`])],
-    phase: { k: 'cross', load: zero(), message: tripLine(load, from) },
+    path: [...n.path, step([`${leg[0]}: ${loadText(load)}`, `${leg[1]}: ${loadText(load, true)}`])],
+    phase: { k: 'cross', load: zero(), message: sentence },
   };
-  return r.isWon(res.state) ? { ...next, phase: { k: 'feedback', sentence: tripLine(load, from), note: arrived, back: 'plan' } } : next;
+  return r.isWon(res.state) ? { ...next, phase: { k: 'feedback', sentence, note: m.arrived, back: 'plan' } } : next;
 }
 
 /** After three clean crossings the others can be sent over on the best route. */
-export function canRush(s: Session): boolean {
+export function canRush<W extends World>(s: Session<W>): boolean {
   return s.phase.k === 'cross' && !s.phase.prompt && !!s.crossing && s.crossing.clean >= 3 && !!rules(s).ferry(s.state);
 }
-export function rush(s: Session): Session {
+export function rush<W extends World>(s: Session<W>): Session<W> {
   if (!canRush(s)) return s;
-  const route = rules(s).ferry(s.state)!;
-  let state = s.state;
-  for (const load of route.loads) state = rules(s).trip(state, load).state;
-  const n = emit(s, { type: 'rush', trips: route.loads.length, from: s.state.raftSide });
+  const r = rules(s), m = packFor(s), route = r.ferry(s.state)!;
+  let state = s.state, order = s.order;
+  for (const load of route.loads) {
+    const at = { people: r.def.people, far: state.far, raftSide: state.raftSide };
+    order = crossed(at, boardingOf(at, load, { order }), order);
+    state = r.trip(state, load).state;
+  }
+  const n = emit(s, { type: 'rush', trips: route.loads.length, from: s.state.raftSide } as Body<SceneEvent<W['stumble']>>);
   return {
     ...n,
     state,
-    history: [...n.history, s.state],
+    ...note(s),
+    order,
     beforeStumble: null,
-    path: [...n.path, { text: [`They finished: ${route.loads.length} ${route.loads.length === 1 ? 'crossing' : 'crossings'}`, `Terminaron: ${route.loads.length} ${route.loads.length === 1 ? 'viaje' : 'viajes'}`], tides: route.cost }],
-    phase: { k: 'feedback', note: arrived, back: 'plan' },
+    path: [...n.path, { text: m.path.finished(route.loads.length), tides: route.cost }],
+    phase: { k: 'feedback', note: m.arrived, back: 'plan' },
   };
 }
 
 /** Hint once the player has tried several times and this raft cannot finish the job. */
-export function hint(s: Session): Line | null {
-  return s.phase.k === 'cross' && !!s.crossing && s.crossing.tries >= 3 && !rules(s).ferry(s.state) ? STUCK_HINT : null;
+export function hint<W extends World>(s: Session<W>): Line | null {
+  return s.phase.k === 'cross' && !!s.crossing && s.crossing.tries >= 3 && !rules(s).ferry(s.state) ? packFor(s).stuck : null;
 }
 
 /** Hard: everyone comes back to where the crossing began; only the mishaps stay paid. */
-export const canRecall = (s: Session) =>
+export const canRecall = <W extends World>(s: Session<W>) =>
   s.difficulty === 'hard' && s.phase.k === 'cross' && !s.phase.prompt && !!s.crossing && !rules(s).inPreparation(s.state);
-export function recall(s: Session): Session {
+export function recall<W extends World>(s: Session<W>): Session<W> {
   if (!canRecall(s)) return s;
   const c = s.crossing!;
   const state = { ...c.from, tides: c.from.tides + c.mishaps };
   return {
-    ...s, state, event: null, crossing: { ...c, clean: 0 }, history: [...s.history, s.state],
-    path: [...s.path, { text: ['Called everyone back', 'Llamaron a todos de vuelta'], tides: state.tides - s.state.tides }],
+    ...s, state, event: null, crossing: { ...c, clean: 0 }, ...note(s), order: c.order ?? s.order,
+    path: [...s.path, { text: packFor(s).path.recalled, tides: state.tides - s.state.tides }],
     phase: { k: 'cross', load: zero() },
   };
 }
 
 /** Easy only: takes the last crossing back, tides included. */
-export function canUndoTrip(s: Session): boolean {
+export function canUndoTrip<W extends World>(s: Session<W>): boolean {
   const last = s.history[s.history.length - 1];
-  return rules(s).def.undoTrips && s.phase.k === 'cross' && !s.phase.prompt && !!last && last.raftSide !== s.state.raftSide;
+  return rules(s).def.undoTrips && s.phase.k === 'cross' && !s.phase.prompt && !!last && total(last.far) !== total(s.state.far); // the cabin can also move without people
 }
-export function undoTrip(s: Session): Session {
+export function undoTrip<W extends World>(s: Session<W>): Session<W> {
   if (!canUndoTrip(s)) return s;
   const crossing = s.crossing && { ...s.crossing, clean: Math.max(0, s.crossing.clean - 1) };
-  return { ...s, crossing, state: s.history[s.history.length - 1], history: s.history.slice(0, -1), path: s.path.slice(0, -1), event: null, phase: { k: 'cross', load: zero() } };
+  return { ...s, crossing, ...backTo(s, s.history.length - 1), path: s.path.slice(0, -1), event: null, phase: { k: 'cross', load: zero() } };
 }
 
 /* ---------- second conditional: "What if…?" ---------- */
 
-export function whatIfChoices(s: Session): WhatIfId[] {
-  const v = s.state.vars;
-  const out: WhatIfId[] = [];
-  if (v.planks !== 'raft' && v.planks !== 'none') out.push('stronger');
-  if (v.rope !== 'guide') out.push('rope');
-  if (v.current === 'strong') out.push('gate');
-  if (v.bridge === 'hanging' && v.planks === 'bridge') out.push('bridge');
-  return out;
-}
+export const whatIfChoices = <W extends World>(s: Session<W>): W['whatIf'][] => packFor(s).whatIfs(sceneOf(s));
+/** The sentences of an imagined change. */
+export const whatIfOf = <W extends World>(s: Session<W>, id: W['whatIf']) => packFor(s).whatIf(id, s.state);
 
-export const canAsk = (s: Session) => s.phase.k === 'plan' && s.whatIfs > 0 && whatIfChoices(s).length > 0;
+export const canAsk = <W extends World>(s: Session<W>) => s.phase.k === 'plan' && s.whatIfs > 0 && whatIfChoices(s).length > 0;
 
-export function openWhatIf(s: Session): Session {
+export function openWhatIf<W extends World>(s: Session<W>): Session<W> {
   return canAsk(s) ? { ...s, phase: { k: 'whatif', shown: false } } : s;
 }
 
-export function pickWhatIf(s: Session, id: WhatIfId, rnd: Random = Math.random): Session {
+export function pickWhatIf<W extends World>(s: Session<W>, id: W['whatIf'], rnd: Random = Math.random): Session<W> {
   if (s.phase.k !== 'whatif' || s.phase.shown) return s;
-  const w = whatIf(id, s.state.vars.current === 'slow');
+  const w = whatIfOf(s, id);
   const [will, ...others] = w.bad;
   const wrong = one(others, rnd);
   const cards = shuffle<Card>([
@@ -483,12 +525,12 @@ export function pickWhatIf(s: Session, id: WhatIfId, rnd: Random = Math.random):
   return { ...s, phase: { k: 'whatif', pick: id, cards, shown: false } };
 }
 
-export function answerWhatIf(s: Session, i: number): Session {
+export function answerWhatIf<W extends World>(s: Session<W>, i: number): Session<W> {
   const p = s.phase;
   if (p.k !== 'whatif' || !p.pick || !p.cards || p.shown) return s;
   const card = p.cards[i];
   if (!card) return s;
-  const cond = whatIf(p.pick, s.state.vars.current === 'slow').cond;
+  const cond = whatIfOf(s, p.pick).cond;
   const right = full(cond, p.cards.find((c) => c.kind === 'yes')!.line).en;
   if (card.kind === 'bad') {
     return emit(miss({ ...s, phase: { ...p, why: card.why } }, { type: 'form', said: full(cond, card.line).en, right }), { type: 'jam' });
@@ -497,49 +539,20 @@ export function answerWhatIf(s: Session, i: number): Session {
 }
 
 /** What the imagined change would really mean, without spending anything. */
-export function whatIfFacts(s: Session, id: WhatIfId): Tx {
-  const r = rules(s);
-  const hard = s.difficulty === 'hard';
-  const two = r.crossings('base');
-  const three = r.crossings('reinforced');
-  if (id === 'stronger') {
-    const need: Tx = hard
-      ? ['To make this real, you need the planks, the rope and 1 tide.', 'Para hacerlo realidad necesitas las tablas, la cuerda y 1 marea.']
-      : ['To make this real, you need the planks and 1 tide.', 'Para hacerlo realidad necesitas las tablas y 1 marea.'];
-    const then: Tx = two === null
-      ? [`Then ${three} crossings are enough. With two seats you could never get everybody across.`, `Entonces bastan ${three} viajes. Con dos puestos nunca podrías pasar a todos.`]
-      : [`Then ${three} crossings are enough instead of ${two}.`, `Entonces bastan ${three} viajes en vez de ${two}.`];
-    return [`${need[0]} ${then[0]}`, `${need[1]} ${then[1]}`];
-  }
-  if (id === 'rope') {
-    const n = s.state.vars.planks === 'raft' && !hard ? three : two;
-    const also: Tx = hard
-      ? ['The same rope can’t hold the planks too.', 'La misma cuerda no puede sujetar también las tablas.']
-      : ['', ''];
-    const then: Tx = n === null
-      ? ['It would make each crossing cheaper, but it would not add a seat.', 'Haría más barato cada viaje, pero no añadiría ningún puesto.']
-      : [`Then ${n} crossings cost ${n} tides instead of ${n * 2}.`, `Entonces ${n} viajes cuestan ${n} mareas en vez de ${n * 2}.`];
-    return [`To make this real, you need the rope and 1 tide. ${then[0]} ${also[0]}`.trim(), `Para hacerlo realidad necesitas la cuerda y 1 marea. ${then[1]} ${also[1]}`.trim()];
-  }
-  if (id === 'gate')
-    return ['To make this real, put the crank on and close the gate (1 tide each). Then the raft can cross and the planks won’t drift away.', 'Para hacerlo realidad, pon la manivela y cierra la compuerta (1 marea cada una). La balsa podrá cruzar y las tablas no se irán.'];
-  return s.state.vars.current === 'slow'
-    ? ['To make this real: 1 tide to bring the bridge down, and 1 more to pick up the planks.', 'Para hacerlo realidad: 1 marea para tumbar el puente y 1 más para recoger las tablas.']
-    : ['To make this real: 1 tide to bring the bridge down, and 3 more to bring the planks back from the net.', 'Para hacerlo realidad: 1 marea para tumbar el puente y 3 más para traer las tablas de la red.'];
-}
+export const whatIfFacts = <W extends World>(s: Session<W>, id: W['whatIf']): Tx => packFor(s).whatIfFacts(sceneOf(s), id);
 
-export function closeWhatIf(s: Session): Session {
+export function closeWhatIf<W extends World>(s: Session<W>): Session<W> {
   return s.phase.k === 'whatif' ? { ...s, holo: null, phase: { k: 'plan' } } : s;
 }
 
 /* ---------- third conditional: explain and rewind ---------- */
 
-export const canExplain = (s: Session) => rules(s).def.rewind && s.phase.k === 'feedback' && !!s.phase.stumble && !!s.beforeStumble;
+export const canExplain = <W extends World>(s: Session<W>) => rules(s).def.rewind && s.phase.k === 'feedback' && !!s.phase.stumble && !!s.beforeStumble;
 
-export function explain(s: Session, rnd: Random = Math.random): Session {
+export function explain<W extends World>(s: Session<W>, rnd: Random = Math.random): Session<W> {
   const p = s.phase;
   if (!canExplain(s) || p.k !== 'feedback' || !p.stumble) return s;
-  const c = cause(p.stumble.kind, p.stumble.how);
+  const c = packFor(s).cause(p.stumble.kind, p.stumble.how);
   const bad = one(c.bad, rnd);
   const cards = shuffle<Card>([
     { kind: 'yes', line: c.yes },
@@ -549,7 +562,7 @@ export function explain(s: Session, rnd: Random = Math.random): Session {
   return { ...s, phase: { k: 'cause', stumble: p.stumble, cards, failed: false, back: p.back } };
 }
 
-export function answerCause(s: Session, i: number, rnd: Random = Math.random): Session {
+export function answerCause<W extends World>(s: Session<W>, i: number, rnd: Random = Math.random): Session<W> {
   const p = s.phase;
   if (p.k !== 'cause' || !s.beforeStumble) return s;
   const card = p.cards[i];
@@ -563,13 +576,15 @@ export function answerCause(s: Session, i: number, rnd: Random = Math.random): S
     return card.kind === 'bad' ? emit(n, { type: 'jam' }) : n;
   }
   const n = count(s, !p.failed);
-  const restored = s.beforeStumble;
-  const back: Session = {
+  // usually the board before the last move; the map may know that the mistake came earlier
+  const at = s.history.length ? packFor(s).rewindTo?.(s.history, p.stumble.kind) ?? s.history.length - 1 : 0;
+  const then = backTo(s, at), restored = then.state ?? s.beforeStumble;
+  const back: Session<W> = {
     ...n,
+    ...then,
     crossing: n.crossing && p.stumble.how === 'trip' ? { ...n.crossing, mishaps: Math.max(0, n.crossing.mishaps - (n.state.tides - restored.tides)) } : null,
     state: restored,
     burnt: s.burntBefore,
-    history: n.history.slice(0, -1),
     beforeStumble: null,
     event: null,
     path: [...n.path, { text: ['Went back in time', 'Volvieron atrás en el tiempo'], tides: restored.tides - n.state.tides }],
@@ -581,10 +596,10 @@ export function answerCause(s: Session, i: number, rnd: Random = Math.random): S
   };
 }
 
-export function skipCause(s: Session, rnd: Random = Math.random): Session {
+export function skipCause<W extends World>(s: Session<W>, rnd: Random = Math.random): Session<W> {
   const p = s.phase;
   if (p.k !== 'cause') return s;
   return proceed({ ...s, phase: { k: 'feedback', back: p.back } }, rnd);
 }
 
-export const notebook = (s: Session) => s.laws.map((id) => lawLine(id, s.difficulty));
+export const notebook = <W extends World>(s: Session<W>) => s.laws.map((id) => packFor(s).law(id, s.difficulty));

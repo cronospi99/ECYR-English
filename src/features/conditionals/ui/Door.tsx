@@ -1,22 +1,16 @@
-/* The hatch behind the menus. The 3D vault is loaded on the side; until it is
-   ready (or without WebGL) the painted door stands in. Pressing Play runs the
-   film on whichever is up, with the same cues, and ends in black. */
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
+/* The hatch behind the menus: a 3D room loaded on the side. Until it is ready a
+   still of that same room stands in. Pressing Play runs the film and ends in
+   black; without WebGL (or if it fails) the still simply fades to black. */
+import { useEffect, useRef, useState } from 'react';
+import { t } from '@/lib/gameLang';
 import type { DoorPlan } from '../audio';
 import { feedback } from '../feedback';
 import type { Quality } from '../view';
 import type { VaultView } from '../vault';
 import { art } from './assets';
 
-const portrait = '(orientation: portrait)';
-const watch = (f: () => void) => { const m = matchMedia(portrait); m.addEventListener('change', f); return () => m.removeEventListener('change', f); };
-const usePortrait = () => useSyncExternalStore(watch, () => matchMedia(portrait).matches, () => false);
-
-/** A box on the door picture, from pixels of the 1920x1080 original. */
-function at(tall: boolean, x: number, y: number, w: number, h: number): CSSProperties {
-  const [ox, W] = tall ? [720, 1170] : [0, 1920];
-  return { left: `${((x - ox) / W) * 100}%`, top: `${(y / 1080) * 100}%`, width: `${(w / W) * 100}%`, height: `${(h / 1080) * 100}%` };
-}
+/** The longest an early Play waits for the room before going on without it. */
+const PATIENCE = 4000;
 
 const webgl = () => {
   try {
@@ -33,7 +27,7 @@ const webgl = () => {
 function free(W: number, H: number) {
   const panel = document.querySelector('.cnd-menu:not(.levels)')?.getBoundingClientRect();
   if (!panel) return undefined;
-  return H > W ? { x: 0, y: 0, w: W, h: Math.max(H * 0.35, panel.top) } : { x: panel.right, y: 0, w: Math.max(W * 0.35, W - panel.right), h: H };
+  return H > W ? { x: 0, y: 0, w: W, h: Math.max(H * 0.3, panel.top) } : { x: panel.right, y: 0, w: Math.max(W * 0.3, W - panel.right), h: H };
 }
 
 interface Props {
@@ -51,11 +45,11 @@ interface Props {
 
 export default function Door(props: Props) {
   const { opening, quick, still, paused, hover } = props;
-  const tall = usePortrait();
   const host = useRef<HTMLDivElement>(null);
   const vault = useRef<VaultView | null>(null);
-  const [ready, setReady] = useState(false);
-  const [film, setFilm] = useState<DoorPlan | null>(null);
+  const [state, setState] = useState<'loading' | 'ready' | 'none'>(() => (webgl() ? 'loading' : 'none'));
+  const [waited, setWaited] = useState(false);
+  const skip = useRef<() => void>(() => {});
   const latest = useRef(props);
   useEffect(() => { latest.current = props; });
 
@@ -84,79 +78,79 @@ export default function Door(props: Props) {
       vault.current = view;
       observer.observe(el);
       size();
-      setReady(true);
+      setState('ready');
       (window as unknown as { __cndVault?: () => unknown }).__cndVault = view.stats;
     }).catch((why) => {
       console.info('Conditionals: the 3D hatch is not available.', why);
-      setReady(false);
+      if (!gone) setState('none');
       drop();
     });
     return () => { gone = true; observer.disconnect(); drop(); };
   }, []);
 
-  useEffect(() => { vault.current?.setPaused(paused); }, [paused, ready]);
-  useEffect(() => { vault.current?.setReduced(still); }, [still, ready]);
-  useEffect(() => { vault.current?.hover(hover); }, [hover, ready]);
+  // under a panel or the tutorial the hatch stands still
+  const [covered, setCovered] = useState(false);
+  useEffect(() => feedback.on(({ name }) => { if (name === 'pause' || name === 'resume') setCovered(name === 'pause'); }), []);
+  useEffect(() => { vault.current?.setPaused(paused || covered); }, [paused, covered, state]);
+  useEffect(() => { vault.current?.setReduced(still); }, [still, state]);
+  useEffect(() => { vault.current?.hover(hover); }, [hover, state]);
+
+  // Play before the room is there: wait for it, but not for long
+  useEffect(() => {
+    if (!opening || state !== 'loading') return;
+    const late = setTimeout(() => setWaited(true), PATIENCE);
+    return () => clearTimeout(late);
+  }, [opening, state]);
+  const go = opening && (state !== 'loading' || waited);
 
   useEffect(() => {
     if (!opening) return;
-    const plan = latest.current.doorPlan(quick);
-    const v = vault.current;
-    let bolts = 0, done = false;
-    const timers: ReturnType<typeof setTimeout>[] = [];
+    let done = false, timer: ReturnType<typeof setTimeout> | undefined;
+    let bolts = 0;
     const cue = (name: 'wheel' | 'bolt' | 'leak' | 'unseal' | 'flood' | 'submerged' | 'black') => {
       if (name === 'wheel' || name === 'flood') feedback.emit(name, { fast: quick });
       else if (name === 'bolt') feedback.emit(name, { index: Math.min(3, bolts++) as 0 | 1 | 2 | 3 });
       else feedback.emit(name);
     };
     const end = () => { if (!done) { done = true; latest.current.onOpened(); } };
-    let skip: () => void;
+    const black = () => { cue('black'); end(); };
+    const v = go ? vault.current : null;
     if (v) {
-      void v.open({ quick, plan, onCue: cue }).then(end);
-      skip = () => v.skip();
-    } else {
-      // the painted door: the same cues on the same beat
-      const calm = latest.current.still;
-      setFilm(plan);
-      const later = (ms: number, f: () => void) => timers.push(setTimeout(f, ms));
-      const black = () => { cue('black'); end(); };
-      if (calm) { cue('wheel'); later(600, black); }
-      else {
-        later(plan.wheel, () => cue('wheel'));
-        plan.bolts.forEach((ms) => later(ms, () => cue('bolt')));
-        (['leak', 'unseal', 'flood', 'submerged'] as const).forEach((n) => later(plan[n], () => cue(n)));
-        later(plan.black, black);
-      }
-      skip = () => { timers.forEach(clearTimeout); black(); };
-    }
+      void v.open({ quick, plan: latest.current.doorPlan(quick), onCue: cue }).then(end);
+      skip.current = () => v.skip();
+    } else if (go) {
+      cue('wheel');
+      timer = setTimeout(black, 900);
+      skip.current = () => { clearTimeout(timer); black(); };
+    } else skip.current = black; // still loading: skipping goes straight to the map
     const press = (e: Event) => {
       if (e instanceof KeyboardEvent && e.key !== 'Escape' && e.key !== 'Enter' && e.key !== ' ') return;
       e.preventDefault();
-      if (!done) skip();
+      if (!done) skip.current();
     };
     // armed a moment later, so the press (or double press) that started it does not skip
     const arm = setTimeout(() => { addEventListener('pointerdown', press); addEventListener('keydown', press); }, 450);
     return () => {
-      clearTimeout(arm); timers.forEach(clearTimeout);
+      clearTimeout(arm); clearTimeout(timer);
       removeEventListener('pointerdown', press); removeEventListener('keydown', press);
     };
-  }, [opening, quick]);
+  }, [opening, quick, go]);
 
-  const vars = film ? ({ '--wheel': `${film.spin}ms`, '--bolt': `${film.bolts[0]}ms`, '--swing': `${film.unseal}ms`, '--flood': `${film.flood}ms`, '--rise': `${film.black - film.flood}ms` } as CSSProperties) : undefined;
   return (
-    <div className={`cnd-door${opening && film ? ' opening' : ''}${ready ? ' live' : ''}`} style={vars} aria-hidden>
-      <div className="cnd-door-pic">
-        <img className="cnd-door-bg" src={art(tall ? 'menu-tall' : 'menu-wide')} alt="" />
-        <img className="cnd-beyond" src={art('beyond')} alt="" style={at(tall, 978, 113, 656, 656)} />
-        <div className="cnd-leaf" style={at(tall, 968, 103, 676, 676)}>
-          <img src={art('door')} alt="" />
-          <img className="cnd-wheel" src={art('wheel')} alt="" />
-        </div>
-        <img className="cnd-bolt l" src={art('bolt-l')} alt="" style={at(tall, 964, 440, 230, 54)} />
-        <img className="cnd-bolt r" src={art('bolt-r')} alt="" style={at(tall, 1416, 440, 246, 54)} />
+    <>
+      <div className={`cnd-door${state === 'ready' ? ' live' : ''}${go && state !== 'ready' ? ' closing' : ''}`} aria-hidden>
+        <picture>
+          <source media="(orientation: portrait)" srcSet={art('vault-tall')} />
+          <img className="cnd-still" src={art('vault-wide')} alt="" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
+        </picture>
+        <div ref={host} className="cnd-vault" />
       </div>
-      <div className="cnd-flood" />
-      <div ref={host} className="cnd-vault" />
-    </div>
+      {opening && (
+        <div className="cnd-opening">
+          {!go && <span className="cnd-wait" role="status"><i aria-hidden />{t('Opening', 'Abriendo')}</span>}
+          <button type="button" className="cnd-skip" data-testid="skip" onPointerDown={(e) => { e.stopPropagation(); skip.current(); }} onClick={() => skip.current()}>{t('Skip', 'Saltar')}</button>
+        </div>
+      )}
+    </>
   );
 }

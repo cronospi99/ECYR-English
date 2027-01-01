@@ -21,7 +21,9 @@ export function look(name: string, f: Frame, at: (name: string) => THREE.Vector3
   if (name === 'bottom' || name === 'top') {
     // as wide as the people; a screen with height to spare sees the lift above them, not more floor below
     const all = people(name === 'top' ? 'deck' : 'lobby'), free = freeArea(f), xs = all.map((p) => p[0]), wide = Math.max(...xs) - Math.min(...xs);
-    const room = Math.min(13, Math.max(3.9, (wide * 1.03 * free.height) / free.width)), low = (name === 'top' ? FLOOR.deck : 0) - 0.55 - Math.max(0, room - 7) * 0.12;
+    const room = Math.min(13, Math.max(3.9, (wide * 1.03 * free.height) / free.width)), floor = (name === 'top' ? FLOOR.deck : 0) - 0.55 - Math.max(0, room - 7) * 0.12;
+    // upstairs the height to spare ends at the ceiling: from there on, the lobby below is worth more
+    const low = name === 'top' ? Math.min(floor, CEILING + 0.9 - room) : floor;
     return { points: [...all, [0, low, 3], [0, low + room * 0.97, 1.5]], pitch: name === 'top' ? 7 : 8, yaw: 0, fov: 24 };
   }
   const c = at(name);

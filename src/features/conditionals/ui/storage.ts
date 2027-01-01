@@ -1,4 +1,5 @@
 /* Progress kept on the device. Every access survives private mode. */
+import type { MapId } from '../maps';
 import type { DifficultyId } from '../rules';
 
 export const read = <T,>(key: string, fallback: T): T => {
@@ -7,7 +8,9 @@ export const read = <T,>(key: string, fallback: T): T => {
 export const write = (key: string, value: unknown) => {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode */ }
 };
-const suffix = (d: DifficultyId, variant: number) => `${d}${d === 'hard' ? `:${variant}` : ''}`;
-export const waysKey = (d: DifficultyId, variant: number) => `conditionals:ways:${suffix(d, variant)}`;
-export const starsKey = (d: DifficultyId, variant: number) => `conditionals:stars:${suffix(d, variant)}`;
-export const knownKey = (d: DifficultyId) => `conditionals:known:${d}`;
+// the river came first: its keys carry no name, so that nobody loses progress
+const of = (map: MapId) => (map === 'river' ? '' : `${map}:`);
+const suffix = (d: DifficultyId, variant: number, map: MapId) => `${of(map)}${d}${d === 'hard' ? `:${variant}` : ''}`;
+export const waysKey = (d: DifficultyId, variant: number, map: MapId = 'river') => `conditionals:ways:${suffix(d, variant, map)}`;
+export const starsKey = (d: DifficultyId, variant: number, map: MapId = 'river') => `conditionals:stars:${suffix(d, variant, map)}`;
+export const knownKey = (d: DifficultyId, map: MapId = 'river') => `conditionals:known:${of(map)}${d}`;

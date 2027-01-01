@@ -6,8 +6,10 @@ import { assemble, createMats } from '../scene/props';
 import { Post } from '../scene/post';
 import { Governor } from '../scene/index';
 import { BOLTS, CALM_MS, LONG, SHORT, calmAt, cues, poseAt, rest, type Cue, type Plan } from './timeline';
-import { BULBS, C, DIALS, EYES, HINGE, PINION, SCONCES, TUBES, TUBE_H, WHEEL, buildBolt, buildLeaf, buildNeedle, buildPinion, buildTunnel, buildWall, buildWheel } from './model';
-import { LOW_LIGHT, TUBE_LIGHT, createWet, agedMetal, city, eyes, flood, floor, jets, lens, mist, roomLight, specks, veined } from './wet';
+import { BOLT_ANGLE, LAY, REACH, layOf, mainOf, pulled } from './gears';
+import { AXIS, PENDANTS, buildBolt, buildLay, buildLeaf, buildMain, buildPendant, buildTunnel, buildWheel } from './machine';
+import { BULBS, C, DIALS, EYES, HINGE, SCONCES, TUBES, TUBE_H, buildNeedle, buildWall } from './model';
+import { LOW_LIGHT, TUBE_LIGHT, createWet, agedMetal, bulbs, burst, city, eyes, flood, floor, jets, lens, liquid, mist, roomLight, specks, veined } from './wet';
 
 export type { Cue, Plan } from './timeline';
 export type VaultTier = 'low' | 'medium' | 'high';
@@ -17,13 +19,14 @@ export interface VaultFrame { width: number; height: number; free?: { x: number;
 export interface OpenOptions { quick?: boolean; plan?: Plan; onCue?: (name: Cue, seconds: number) => void }
 
 const TIERS = {
-  low: { fine: false, dpr: 1.25, pixels: 0.8e6, shadow: 1024, mips: 3, mirror: 0, points: 0.4, jets: 12, grid: [36, 44] },
-  medium: { fine: true, dpr: 1.5, pixels: 1.6e6, shadow: 1536, mips: 4, mirror: 0.42, points: 1, jets: 24, grid: [72, 84] },
-  high: { fine: true, dpr: 2, pixels: 3e6, shadow: 2048, mips: 5, mirror: 0.5, points: 1, jets: 24, grid: [84, 100] },
+  low: { fine: false, dpr: 1.25, pixels: 0.8e6, shadow: 1024, mips: 3, mirror: 0, points: 0.4, jets: 16, grid: [36, 36], round: [36, 26] },
+  medium: { fine: true, dpr: 1.5, pixels: 1.6e6, shadow: 1536, mips: 4, mirror: 0.42, points: 1, jets: 34, grid: [60, 54], round: [52, 38] },
+  high: { fine: true, dpr: 2, pixels: 3e6, shadow: 2048, mips: 5, mirror: 0.5, points: 1, jets: 34, grid: [84, 76], round: [80, 60] },
 } as const;
 /** Distance and height of the eye; the picture is moved with the lens so walls stay upright. */
 const EYE = { x: -0.9, y: 2.25, z: 12 };
-const BOLT_AT = [[-3.3, WHEEL.y, 0.5], [3.3, WHEEL.y, 0.5], [0, C.y + 3.2, 0.5], [0, C.y - 3.2, 0.5]] as const;
+/** Where each bolt strikes, in the order they are pulled. */
+const BOLT_AT = BOLT_ANGLE.map((a): [number, number, number] => [C.x + Math.cos(a) * 3.0 - Math.sin(a) * AXIS, C.y + Math.sin(a) * 3.0 + Math.cos(a) * AXIS, 0.6]);
 
 export function createVaultView(canvas: HTMLCanvasElement, { tier: wanted = 'medium', reduced = false }: VaultOptions = {}) {
   const tier: VaultTier = wanted === 'auto' ? 'medium' : wanted, T = TIERS[tier], governor = new Governor();
@@ -44,17 +47,18 @@ export function createVaultView(canvas: HTMLCanvasElement, { tier: wanted = 'med
   // ---------------------------------------------------------------- pieces
   const wall = assemble(buildWall(T.fine), mats), tunnel = assemble(buildTunnel(T.fine), mats), ground = floor(u, w, T.mirror > 0);
   tunnel.visible = false; tunnel.traverse((o) => { o.castShadow = false; });
-  const leaf = new THREE.Group(), body = new THREE.Group(), wheel = assemble(buildWheel(T.fine), mats), pinion = assemble(buildPinion(T.fine), mats);
-  leaf.position.set(HINGE.x, 0, HINGE.z); body.position.set(-HINGE.x, 0, -HINGE.z); leaf.add(body);
-  const boltGeo = buildBolt(T.fine).geometry('metal'), bolts = new THREE.InstancedMesh(boltGeo, mats.metal, BOLTS);
+  const leaf = new THREE.Group(), body = new THREE.Group(), works = new THREE.Group(), wheel = assemble(buildWheel(T.fine), mats), lay = [0, 1].map((k) => assemble(buildLay(T.fine, k), mats)), mainGear = assemble(buildMain(T.fine), mats);
+  leaf.position.set(HINGE.x, 0, HINGE.z); body.position.set(-HINGE.x, 0, -HINGE.z); works.position.set(C.x, C.y, 0); leaf.add(body);
+  lay.forEach((o, k) => o.position.set(Math.cos(LAY[k]) * REACH, Math.sin(LAY[k]) * REACH, 0));
+  const bolts = new THREE.InstancedMesh(buildBolt(T.fine).geometry('metal'), mats.metal, BOLTS);
   bolts.castShadow = bolts.receiveShadow = true; bolts.frustumCulled = false; bolts.name = 'bolts';
-  wheel.position.set(WHEEL.x, WHEEL.y, 0); pinion.position.set(PINION.x, WHEEL.y + PINION.y, 0);
-  const glass = eyes(u);
-  body.add(assemble(buildLeaf(T.fine), mats), wheel, pinion, bolts, glass);
+  works.add(wheel, ...lay, mainGear, bolts);
+  body.add(assemble(buildLeaf(T.fine), mats), works, eyes(u));
+  const row = bulbs(T.fine ? 10 : 7), tubes = liquid(u, w, T.fine ? 24 : 12), lanterns = assemble(buildPendant(T.fine), mats), pendants = PENDANTS.map(([x, y, z], k) => { const o = k ? lanterns.clone() : lanterns; o.position.set(x, y, z); return o; });
   const needles = new THREE.InstancedMesh(buildNeedle().geometry('metal'), mats.metal, DIALS.length);
   needles.frustumCulled = false; needles.name = 'needles';
-  const fog = mist(u, w), water = flood(u, w, T.grid[0], T.grid[1], T.mirror > 0), spouts = jets(u, w, T.jets), dust = specks(u, w, T.points, BOLT_AT), under = lens(u, w);
-  scene.add(wall, tunnel, ground, leaf, needles, city(u, T.fine), fog, water, spouts, dust, under);
+  const fog = mist(u, w), water = flood(u, w, T.grid[0], T.grid[1], T.mirror > 0), mass = burst(u, w, T.round[0], T.round[1], T.mirror > 0), spouts = jets(u, w, T.jets), dust = specks(u, w, T.points, BOLT_AT), under = lens(u, w);
+  scene.add(wall, tunnel, ground, leaf, needles, city(u, T.fine), row.mesh, tubes, ...pendants, fog, water, mass, spouts, dust, under);
 
   // ---------------------------------------------------------------- light: one that draws shadows, the rest are lamps
   const key = new THREE.SpotLight(0xf3ebdc, 300, 30, 0.5, 0.75, 1.9);
@@ -64,6 +68,7 @@ export function createVaultView(canvas: HTMLCanvasElement, { tier: wanted = 'med
   const lamp = (p: THREE.Vector3, c: number, power: number, reach: number) => { const l = new THREE.PointLight(c, power, reach, 1.8); l.position.copy(p); l.layers.enableAll(); scene.add(l); lampLights.push([l, power]); };
   SCONCES.forEach(([x, y, z]) => lamp(new THREE.Vector3(x * 0.95, y + 0.1, z + 1.5), 0xffa458, 11, 8));
   if (T.fine) { LOW_LIGHT.forEach((p) => lamp(p, 0xffab6b, 4.2, 5.5)); TUBE_LIGHT.forEach((p) => lamp(p, 0x3cc896, 3.4, 4.5)); } else lamp(new THREE.Vector3(0, 0.5, BULBS.z + 0.5), 0xffab6b, 7, 7);
+  const deep = new THREE.PointLight(0xffab62, 0, 14, 1.5); deep.position.set(0, C.y + 0.9, -3.4); deep.layers.enableAll(); scene.add(deep); // the lamps of the passage
   const cold = new THREE.DirectionalLight(0x58c4c0, 1.15); cold.position.set(-9, 8, 5); cold.target.position.set(-3, 2, 0); cold.layers.enableAll(); // the sea, somewhere up to the left
   key.layers.enableAll(); scene.add(key, key.target, cold, cold.target);
   // the same lamps as the shaders see them
@@ -72,7 +77,7 @@ export function createVaultView(canvas: HTMLCanvasElement, { tier: wanted = 'med
   TUBES.forEach(([x, y, z], i) => set(i + 4, x, y, z, 0.16, y + TUBE_H, [0.05, 0.95, 0.42]));
   for (const [i, s] of [[2, -1], [3, 1]]) set(i, s * 1.6, 0.14, BULBS.z, 0.5, 0.26, [1.5, 0.6, 0.14]);
   EYES.forEach(([x, y], i) => set(i + 7, x, y - 0.4, 0.25, 0.5, y + 0.4, [0.02, 0.13, 0.12]));
-  for (const i of [6, 9]) set(i, 0, 3, -5, 0.5, 4, [0, 0, 0]);
+  set(6, 0, C.y, -4, 0.6, C.y + 0.9, [1.6, 0.75, 0.22]); set(9, 0, 3, -5, 0.5, 4, [0, 0, 0]);
   const lampBase = u.uLampC.value.map((v) => v.clone()), hazeOf = [1, 1, 0.5, 0.5, 0.7, 0.7];
 
   const post = new Post(renderer, u, T.mips, true, T.fine), mirror = T.mirror ? new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, generateMipmaps: false }) : null;
@@ -80,7 +85,7 @@ export function createVaultView(canvas: HTMLCanvasElement, { tier: wanted = 'med
   Object.assign(post.look, { exposure: 1.04, bloom: 0.42, haze: 1, vignette: 0.62, grain: 0.026 });
 
   // ---------------------------------------------------------------- state
-  const pose = rest(), M = new THREE.Matrix4(), N = new THREE.Matrix4(), TURN = [Math.PI, 0, Math.PI / 2, -Math.PI / 2];
+  const pose = rest(), M = new THREE.Matrix4(), N = new THREE.Matrix4();
   let frame: VaultFrame = { width: canvas.clientWidth || 2, height: canvas.clientHeight || 2 }, size = { S: 100, sx: 0, sy: 0 };
   let paused = false, disposed = false, lost = false, ready = false, raf = 0, last = 0, clock = 0, over = false, hint = 0, hintSpeed = 0, mx = 0, my = 0, px = 0, py = 0;
   let run: { start: number; total: number; plan: Plan; next: number; list: [number, Cue][]; onCue?: OpenOptions['onCue']; done: () => void; promise: Promise<void>; skip: number; film: number } | null = null, black = false, watchdog = 0;
@@ -97,7 +102,7 @@ export function createVaultView(canvas: HTMLCanvasElement, { tier: wanted = 'med
     size = { S, sx: cx, sy: cy };
   }
   function place() {
-    const W = frame.width, H = frame.height, sway = reduced ? 0 : 1, t = clock, k = pose.shake * sway, z = EYE.z + pose.back * sway;
+    const W = frame.width, H = frame.height, sway = reduced ? 0 : 1, t = clock, k = pose.shake * sway, z = EYE.z + pose.back * sway * (pose.back < 0 && W < H ? 0.45 : 1); // a narrow screen would lose the side bolts
     camera.position.set(EYE.x + px * 0.28 * sway + Math.sin(t * 0.23) * 0.05 * sway + k * 0.05 * Math.sin(t * 31), EYE.y + py * 0.14 * sway + Math.sin(t * 0.31) * 0.03 * sway + k * 0.06 * Math.sin(t * 37 + 1), z);
     camera.rotation.set(k * 0.004 * Math.sin(t * 29), k * 0.004 * Math.sin(t * 23 + 2), k * 0.007 * Math.sin(t * 19));
     // the door's centre stays where the layout wants it while the eye moves a little
@@ -107,24 +112,28 @@ export function createVaultView(canvas: HTMLCanvasElement, { tier: wanted = 'med
     w.px.value = (f / H) * canvas.height;
   }
   function apply() {
-    const t = clock, wheelAt = pose.wheel + hint;
-    wheel.rotation.z = -wheelAt; pinion.rotation.z = -wheelAt * PINION.ratio + 0.13; leaf.rotation.y = -pose.leaf;
-    for (let i = 0; i < BOLTS; i++) { const out = -0.6 * pose.bolts[i] - (i > 1 ? 0.14 : 0); M.makeRotationZ(TURN[i]).setPosition(0, i > 1 ? C.y : WHEEL.y, 0.5).multiply(N.makeTranslation(out, 0, 0)); bolts.setMatrixAt(i, M); }
+    const t = clock, turn = pose.wheel + hint;
+    wheel.rotation.z = turn; mainGear.rotation.z = mainOf(turn); lay.forEach((o, k) => { o.rotation.z = layOf(turn, k); }); leaf.rotation.y = -pose.leaf;
+    for (let i = 0; i < BOLTS; i++) { // the sector pulls it; at the end it knocks on its bracket and comes back a little
+      const since = pose.struck[i], knock = since < 1 ? 0.03 * Math.exp(-since * 13) * Math.abs(Math.sin(since * 34)) : 0;
+      M.makeRotationZ(BOLT_ANGLE[i]).multiply(N.makeTranslation(knock - pulled(turn, i), 0, 0)); bolts.setMatrixAt(i, M);
+    }
+    pendants.forEach((o, k) => { o.rotation.set(pose.sway[1] * (k ? 0.8 : 1) + 0.006 * Math.sin(t * 1.3 + k), 0, pose.sway[0] * (k ? 1 : 0.85) + 0.008 * Math.sin(t * 1.1 + k * 2)); });
     bolts.instanceMatrix.needsUpdate = true;
-    DIALS.forEach(([x, y, z, r], i) => { const v = Math.min(1, pose.dials * (1.05 - 0.04 * (i % 3))), a = -2.05 + 4.1 * v + 0.035 * Math.sin(t * (7 + i) + i) * (0.35 + v) + hint * 0.9; M.makeRotationZ(-a).setPosition(x, y, z).multiply(N.makeScale(r, r, 0.14)); needles.setMatrixAt(i, M); });
+    DIALS.forEach(([x, y, z, r], i) => { const v = Math.max(0, Math.min(1.04, pose.dials * (1.05 - 0.04 * (i % 3)))), a = -2.05 + 4.1 * v + 0.035 * Math.sin(t * (7 + i) + i) * (0.35 + v) + hint * 0.9; M.makeRotationZ(-a).setPosition(x, y, z).multiply(N.makeScale(r, r, 0.14)); needles.setMatrixAt(i, M); });
     needles.instanceMatrix.needsUpdate = true;
     // living light: slow breathing and a rare tremble, far below anything that flashes
     const live = (q: number) => 1 - 0.05 * (0.5 + 0.5 * Math.sin(t * 2.1 + q * 4)) - 0.05 * Math.max(0, Math.sin(t * 0.7 + q * 9)) * (0.5 + 0.5 * Math.sin(t * 6.3 + q));
-    const dim = pose.lights;
-    lampLights.forEach(([l, p], i) => { const green = i > 3; l.intensity = p * (green ? 0.55 + 0.45 * dim : dim) * live(i); });
+    const dim = pose.lights, half = Math.ceil(BULBS.n / 2), lit = (k: number) => { const a = k < 0 ? pose.bulbs : k ? pose.bulbs.slice(-half) : pose.bulbs.slice(0, half); return a.reduce((x, y) => x + y, 0) / a.length; };
+    lampLights.forEach(([l, p], i) => { const green = i > 3; l.intensity = p * (green ? (0.55 + 0.45 * dim) * (1 + 0.25 * pose.steam) : dim) * live(i) * (i === 2 || i === 3 ? lit(T.fine ? i - 2 : -1) : 1); });
+    deep.intensity = pose.leaf > 0.001 ? 46 * pose.tunnel : 0; row.on.array.set(pose.bulbs); row.on.needsUpdate = true; (tubes.material as THREE.ShaderMaterial).uniforms.uGain.value = 0.7 + 0.3 * dim + 0.35 * pose.steam;
     key.intensity = 300 * (0.45 + 0.55 * dim);
-    glow.value = [dim * live(0), dim * live(2), 1, 1, 0.55 + 0.45 * dim, 0.62 + 0.3 * dim, 1, 1];
-    u.uLampC.value.forEach((v, i) => v.copy(lampBase[i]).multiplyScalar((i < 4 ? dim : 0.6 + 0.4 * dim) * live(i) * (i < 6 ? hazeOf[i] : 1)));
-    const on = pose.head > 0.05 || pose.front > 0;
-    w.front.value = pose.front; w.level.value = pose.level; w.head.value = pose.head; w.reach.value = pose.reach; w.power.value = pose.power; w.leaf.value = pose.leaf; w.leak.value = pose.leak; w.line.value = pose.line; w.struck.value = pose.struck;
+    glow.value = [dim * live(0), dim * live(2), 1, pose.tunnel, 0.55 + 0.45 * dim, 0.62 + 0.3 * dim, 1, 1];
+    u.uLampC.value.forEach((v, i) => v.copy(lampBase[i]).multiplyScalar((i < 4 ? dim : 0.6 + 0.4 * dim) * live(i) * (i < 6 ? hazeOf[i] : i === 6 ? (pose.leaf > 0.05 ? pose.tunnel * Math.min(1, pose.leaf) : 0) : 1) * (i === 2 || i === 3 ? lit(i - 2) : 1)));
+    w.front.value = pose.front; w.level.value = pose.level; w.nose.value.set(...pose.nose); w.fill.value.set(...pose.fill); w.speed.value.set(...pose.speed); w.body.value.set(...pose.body); w.shock.value = pose.shock; w.steam.value = pose.steam; w.boil.value = pose.boil; w.power.value = pose.power; w.leaf.value = pose.leaf; w.leak.value = pose.leak; w.line.value = pose.line; w.struck.value = pose.struck;
     u.uTime.value = t; w.film.value = t; u.uLevel.value = -0.3 + Math.min(2.6, pose.level * 1.2);
-    tunnel.visible = pose.leaf > 0.002 || warming; water.visible = on || warming; spouts.visible = pose.leak > 0.01 || pose.power > 0.05 || warming; under.visible = pose.line > 0.02 || warming;
-    post.look.exposure = 1.04 * (1 - pose.black); post.look.grain = 0.026 * (1 - pose.black); post.look.haze = 1 + 1.6 * pose.power; post.look.bloom = 0.42;
+    tunnel.visible = pose.leaf > 0.002 || warming; water.visible = pose.front > 0 || warming; mass.visible = pose.body[0] + pose.body[1] > 0.01 || warming; spouts.visible = pose.leak > 0.01 || pose.power > 0.05 || warming; under.visible = pose.line > 0.02 || warming;
+    post.look.exposure = 1.04 * (1 - pose.black); post.look.grain = 0.026 * (1 - pose.black); post.look.haze = 1 + 1.3 * pose.power; post.look.bloom = 0.42;
   }
   let warming = false;
   function draw() {
@@ -138,11 +147,12 @@ export function createVaultView(canvas: HTMLCanvasElement, { tier: wanted = 'med
       back.position.set(camera.position.x, -camera.position.y, camera.position.z); back.rotation.set(-camera.rotation.x, camera.rotation.y, Math.PI - camera.rotation.z, 'YXZ');
       back.projectionMatrix.copy(camera.projectionMatrix); back.projectionMatrix.elements[8] = -e[8]; back.projectionMatrixInverse.copy(back.projectionMatrix).invert(); back.updateMatrixWorld();
       ground.visible = false; const held = tunnel.visible; tunnel.visible = false;
-      R.setRenderTarget(mirror); R.clear(); R.render(scene, back);
+      const small = [...lay, mainGear]; small.forEach((o) => { o.visible = false; }); // too fine to be told apart on wet stone
+      R.setRenderTarget(mirror); R.clear(); R.render(scene, back); small.forEach((o) => { o.visible = true; });
       ground.visible = true; tunnel.visible = held;
     }
     R.setRenderTarget(post.main); R.clear(); R.render(scene, camera);
-    if (water.visible || spouts.visible) post.takeGrab(camera);
+    if (water.visible || spouts.visible || mass.visible) post.takeGrab(camera);
     R.setRenderTarget(post.main); camera.layers.set(1); R.render(scene, camera);
     if (under.visible) { post.takeGrab(camera); R.setRenderTarget(post.main); camera.layers.set(2); R.render(scene, camera); }
     post.finish(camera);
@@ -150,7 +160,7 @@ export function createVaultView(canvas: HTMLCanvasElement, { tier: wanted = 'med
   function finish() {
     if (!run) return;
     const r = run; run = null; black = true; clearTimeout(watchdog);
-    Object.assign(pose, { black: 1, lights: 0.5 });
+    pose.black = 1;
     if (!disposed && !lost && ready) draw();
     for (const [t, name] of r.list.slice(r.next)) if (name === 'black') r.onCue?.(name, t);
     r.done();
@@ -225,7 +235,7 @@ export function createVaultView(canvas: HTMLCanvasElement, { tier: wanted = 'med
     setPaused(on: boolean) { paused = on; last = 0; },
     setReduced(on: boolean) { reduced = on; },
     /** One still picture at second s of the film (tests and captures). */
-    still(s: number, plan: Plan = LONG) { Object.assign(pose, rest()); if (s > 0) poseAt(s, plan, pose); draw(); },
+    still(s: number, plan: Plan = LONG, time = clock) { clock = time; Object.assign(pose, rest()); if (s > 0) poseAt(s, plan, pose); draw(); },
     stats: () => ({ tier, size: [canvas.width, canvas.height], calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, ...renderer.info.memory, programs: renderer.info.programs?.length ?? 0 }),
     dispose() {
       if (disposed) return;

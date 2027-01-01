@@ -7,6 +7,9 @@
    its World (types) and its Transport (behaviour). The types without a World
    (State, ActionDef, Rules...) are those of map 1, the river. */
 
+import type { LawId, WhatIfId } from './sentences';
+import type { Target } from './view';
+
 export type Kind = 'X' | 'Y' | 'Z';
 export const KINDS: readonly Kind[] = ['X', 'Y', 'Z'];
 export type Counts = Record<Kind, number>;
@@ -43,6 +46,11 @@ export interface World {
   level: object;
   /** What a finished board tells about how it was won. */
   way: object;
+  /** What can be imagined, and the laws of the notebook. */
+  whatIf: string;
+  law: string;
+  /** Names of the pieces in the scene, as the texts light them up. */
+  piece: string;
 }
 export interface RiverLevel {
   rowers: readonly Kind[];
@@ -59,6 +67,9 @@ export interface RiverWorld {
   trip: 'nobody-rows' | 'flare' | 'bankfire';
   level: RiverLevel;
   way: { reinforced: boolean; guide: boolean };
+  whatIf: WhatIfId;
+  law: LawId;
+  piece: Target;
 }
 
 export interface ActionDef<W extends World = RiverWorld> {

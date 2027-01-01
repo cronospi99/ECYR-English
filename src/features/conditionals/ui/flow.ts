@@ -1,10 +1,12 @@
 /* Which screen is up and which panels are on top of it. A pure state machine,
    apart from the rules of the game (session.ts): screens never guess. */
+import type { MapId } from '../maps';
 import type { DifficultyId } from '../rules';
 
 export type Screen = 'title' | 'levels' | 'opening' | 'game' | 'victory';
 export type Overlay = 'pause' | 'settings' | 'notebook' | 'confirm';
-export interface Target { difficulty: DifficultyId; variant: number; quick: boolean }
+/** Without `mapId`, the river. */
+export interface Target { mapId?: MapId; difficulty: DifficultyId; variant: number; quick: boolean }
 export type Confirm = 'restart' | 'levels';
 
 export interface Flow {

@@ -1,18 +1,18 @@
 /* The people of the final scene: who stands on which bank, who is on the raft and
-   how they get from one place to the other. Identity follows the rules: people of
-   a group are interchangeable, the first `far` ones of each are across.
+   how they get from one place to the other. The rules only count people; which ones
+   they are comes from the play-through (roster.ts).
    Every move can be cut short and always ends in the pose of the state. */
 import * as THREE from 'three';
 import { loadPeople, type ClipName, type Person } from '../people';
 import { SEATS } from '../physics';
 import { KINDS, type Counts, type Kind } from '../rules';
 import type { RiverScene } from '../scene';
+import { boardingOf, idOf, sideOf, type Order, type PersonId } from '../roster';
 import { PEOPLE_SPOTS } from '../scene/layout';
 
-export interface Crowd { people: Counts; far: Counts; raftSide: 0 | 1 }
-/** "X0", "Z1"… of whoever gets on with that load, taken from the bank the raft is at. */
-export const boarding = (c: Crowd, load: Counts): string[] =>
-  KINDS.flatMap((k) => Array.from({ length: load[k] }, (_, i) => `${k}${(c.raftSide ? c.far[k] - load[k] : c.far[k]) + i}`));
+export interface Crowd { people: Counts; far: Counts; raftSide: 0 | 1; order?: Order }
+/** "X0", "Z1"… of whoever gets on with that load: those chosen, and the next in order where nobody was. */
+export const boarding = (c: Crowd, load: Counts, chosen?: readonly PersonId[]): PersonId[] => boardingOf(c, load, { order: c.order, aboard: chosen });
 
 type Where = 'near' | 'far' | 'raft';
 type Leg = { walk: () => THREE.Vector3 } | { step: number; toY: number };
@@ -133,7 +133,7 @@ export async function createPeople(view: RiverScene, lite: boolean) {
             lanterns.push(light);
           }
         }
-        const from = o.where, to: Where = aboard.includes(id) ? 'raft' : i < c.far[kind] ? 'far' : 'near';
+        const from = o.where, to: Where = aboard.includes(id) ? 'raft' : sideOf(c, idOf(kind, i), c.order) ? 'far' : 'near';
         o.seat = Math.max(0, aboard.indexOf(id));
         o.where = to;
         if (!from || now) settle(o);

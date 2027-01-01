@@ -2,20 +2,20 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { t, tx } from '@/lib/gameLang';
 import { feedback } from '../feedback';
-import { total, type ActionId } from '../rules';
-import { experiments, GLOSSARY, whatIf, type Line } from '../sentences';
+import { total, type RiverWorld, type World } from '../rules';
+import type { Line } from '../sentences';
 import * as S from '../session';
 import { Dials, Fan, Hub, Nixie } from './Art';
 import { Btn } from './bits';
 import Crossing from './Crossing';
 import { En, Gloss, Heading, Plate, Why } from './text';
 
-export type Aim = ActionId | 'board' | null;
-interface Props {
-  s: S.Session;
-  set: (s: S.Session) => void;
-  point: (o: Aim) => void;
-  pointed: Aim;
+export type Aim<W extends World = RiverWorld> = W['action'] | 'board' | null;
+interface Props<W extends World> {
+  s: S.Session<W>;
+  set: (s: S.Session<W>) => void;
+  point: (o: Aim<W>) => void;
+  pointed: Aim<W>;
   /** First game: a three-step coach. */
   coach: boolean;
   still: boolean;
@@ -23,7 +23,7 @@ interface Props {
   blocked: boolean;
 }
 
-export default function Console({ s, set, point, pointed, coach, still, blocked }: Props) {
+export default function Console<W extends World>({ s, set, point, pointed, coach, still, blocked }: Props<W>) {
   const [help, setHelp] = useState(false);
   const [word, setWord] = useState<string | null>(null);
   const [words, setWords] = useState<string[]>([]);
@@ -33,7 +33,7 @@ export default function Console({ s, set, point, pointed, coach, still, blocked 
   const scroller = useRef<HTMLDivElement>(null);
   const from = useRef<DOMRect | null>(null);
   const cond = useRef('');
-  const rules = S.rules(s);
+  const rules = S.rules(s), map = S.packFor(s);
   const p = s.phase;
   const phaseKey = `${p.k}:${'i' in p ? p.i : ''}:${s.history.length}:${p.k === 'cross' && p.prompt ? 'q' : ''}:${p.k === 'whatif' ? p.pick ?? '' : ''}`;
   if (p.k === 'predict') cond.current = p.cond.en;
@@ -82,11 +82,11 @@ export default function Console({ s, set, point, pointed, coach, still, blocked 
   // The words of this screen that have a short meaning.
   useLayoutEffect(() => {
     const text = [...(box.current?.querySelectorAll('[lang="en"]') ?? [])].map((e) => e.textContent).join(' ').toLowerCase();
-    const found = Object.keys(GLOSSARY).filter((w) => new RegExp(`\\b${w}(s|ed)?\\b`).test(text));
+    const found = Object.keys(map.glossary).filter((w) => new RegExp(`\\b${w}(s|ed)?\\b`).test(text));
     setWords((old) => (old.join() === found.join() ? old : found));
   });
 
-  const aim = (o: Aim) => ({ onMouseEnter: () => point(o), onMouseLeave: () => point(null), onFocus: () => point(o), onBlur: () => point(null) });
+  const aim = (o: Aim<W>) => ({ onMouseEnter: () => point(o), onMouseLeave: () => point(null), onFocus: () => point(o), onBlur: () => point(null) });
 
   const tip = !coach || (p.k === 'predict' && p.failed) ? null
     : p.k === 'plan' ? t('1/3 · Pick a condition: what will you try?', '1/3 · Elige una condición: ¿qué vas a intentar?')
@@ -116,7 +116,7 @@ export default function Console({ s, set, point, pointed, coach, still, blocked 
     const [a, b] = split(p.sentence);
     sockets = b ? { cond: filled(a), res: filled(b, { fresh: true }), alarm: !!p.stumble, lit: !p.stumble } : null;
   } else if (p.k === 'whatif' && p.pick) {
-    const w = whatIf(p.pick, s.state.vars.current === 'slow');
+    const w = S.whatIfOf(s, p.pick);
     sockets = { cond: filled(`${w.cond.en},\u00a0…`, { fresh: !p.cards }), res: p.shown ? filled(`${w.yes.en}.`, { fresh: true }) : empty(choose, true), alarm: !!p.why, lit: p.shown };
   }
 
@@ -126,12 +126,12 @@ export default function Console({ s, set, point, pointed, coach, still, blocked 
     const board = rules.canBoard(s.state);
     body = (
       <div className="cnd-body">
-        <Heading>{s.offered.length ? t('What will you try?', '¿Qué vas a intentar?') : t('Ready to cross', 'Listos para cruzar')}</Heading>
+        <Heading>{s.offered.length ? t('What will you try?', '¿Qué vas a intentar?') : tx(map.ui.ready)}</Heading>
         {p.note && <p className="cnd-note">{tx(p.note)}</p>}
         {help && p.last && <p className="cnd-sub" lang="es">{p.last.es}</p>}
         <div className="cnd-rack">
           {s.offered.map((id, i) => {
-            const c = S.condOf(s.difficulty, id);
+            const c = S.condFor(s, id);
             return <Plate key={id} n={i + 1} help={help} data-action={id} {...aim(id)} line={{ en: `${c.en},\u00a0…`, es: `${c.es},\u00a0…` }}
               tag={S.isKnown(s, id) ? t('✓ you know this one: one tap does it', '✓ ya la sabes: se hace con un toque') : undefined} onClick={() => set(S.chooseCondition(s, id))} />;
           })}
@@ -139,7 +139,7 @@ export default function Console({ s, set, point, pointed, coach, still, blocked 
             <button type="button" className={`cnd-btn cnd-plate cnd-to-raft${pointed === 'board' ? ' lit' : ''}`} data-card data-action="board" {...aim('board')}
               onClick={() => { feedback.emit('select'); set(S.goToRaft(s)); }}>
               <b aria-hidden>{s.offered.length + 1}</b>
-              <span>{t('Go to the raft and start crossing', 'Ir a la balsa y empezar a cruzar')}</span>
+              <span>{tx(map.ui.board)}</span>
             </button>
           )}
         </div>
@@ -190,12 +190,12 @@ export default function Console({ s, set, point, pointed, coach, still, blocked 
       </div>
     );
   } else if (p.k === 'experiment') {
-    const all = experiments(s.difficulty);
+    const all = map.experiments(s.difficulty);
     const e = all[p.i];
     const yes = p.cards.find((c) => c.kind === 'yes')!.line.en;
     body = (
       <div className="cnd-body">
-        <Heading>{t('Before the trip: find the law', 'Antes del viaje: descubre la ley')} ({p.i + 1}/{all.length})</Heading>
+        <Heading>{tx(map.ui.experiment)} ({p.i + 1}/{all.length})</Heading>
         {!p.ran ? (
           <div className="cnd-actions"><Btn lit className="cnd-go" data-testid="experiment" onClick={() => set(S.runExperiment(s))}>{tx(e.button)}</Btn></div>
         ) : (
@@ -219,8 +219,7 @@ export default function Console({ s, set, point, pointed, coach, still, blocked 
   } else if (p.k === 'cross') {
     body = <Crossing s={s} set={set} help={help} onWord={setWord} />;
   } else if (p.k === 'whatif') {
-    const slow = s.state.vars.current === 'slow';
-    const picked = p.pick ? whatIf(p.pick, slow) : null;
+    const picked = p.pick ? S.whatIfOf(s, p.pick) : null;
     body = (
       <div className="cnd-body">
         <Heading>{picked && <span className="cnd-sr">{picked.cond.en}, … </span>}What if…?</Heading>
@@ -231,7 +230,7 @@ export default function Console({ s, set, point, pointed, coach, still, blocked 
         {!picked && (
           <div className="cnd-rack">
             {S.whatIfChoices(s).slice(0, 4).map((id, i) => {
-              const c = whatIf(id, slow).cond;
+              const c = S.whatIfOf(s, id).cond;
               return <Plate key={id} n={i + 1} help={help} line={{ en: `${c.en},\u00a0…`, es: `${c.es},\u00a0…` }} onClick={() => set(S.pickWhatIf(s, id))} />;
             })}
           </div>

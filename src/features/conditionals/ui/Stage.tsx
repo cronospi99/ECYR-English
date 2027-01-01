@@ -150,7 +150,8 @@ export default function Stage(props: Props) {
         if (latest.current.paused && drawnPaused) return;
         drawnPaused = latest.current.paused;
         c.frame(latest.current.paused ? 0 : dt);
-        place(c, tags.current!);
+        if (!tags.current) return; // leaving: the screen is gone before the loop is stopped
+        place(c, tags.current);
         const one = pointed.current.until > now ? pointed.current.id : null;
         if (who.current) placeWho(who.current, c, latest.current.choosing && !c.busy?.(), one);
       };
