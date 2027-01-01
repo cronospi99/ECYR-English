@@ -115,7 +115,7 @@ export const DIFFICULTIES = {
              sun: 125, sunRate: 1.18, mowers: true,
              desc: 'Bigger crowds, tougher distractions and fewer ideas to work with. It grows with you when you play well.' },
   extreme: { name: 'Extreme', emoji: '⚡', star: 4,
-             hp: 1.90, speed: 1.28, count: 1.60, interval: 0.68, poolBias: 2.4, grow: 0.5,
+             hp: 1.90, speed: 1.28, count: 1.60, interval: 0.68, poolBias: 2.4, grow: 0.3,
              sun: 100, sunRate: 1.35, mowers: false,
              desc: 'Brutal waves, the toughest distractions early — and NO flying books to save you. It grows with you when you play well.' },
 };

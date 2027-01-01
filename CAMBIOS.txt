@@ -22,7 +22,8 @@ ni la resolución del juego.
     a la dificultad elegida.
   • Si va muy bien, solo en Hard y Extreme: cada oleada puede subir un poco
     más que la anterior. Sube sobre todo el aguante; la velocidad, casi nada.
-    La primera oleada nunca sube, y hay un tope.
+    La primera oleada nunca sube, y hay un tope. En Extreme sube mucho menos,
+    porque ahí un solo descuido ya termina la partida.
   • Los jefes y los drones no crecen: ya eran los que lograban pasar.
   • Easy y Medium nunca pasan de la dificultad que se eligió.
   • Al crecer, el aviso de la oleada lo dice ("You’re on fire"). Cuando
