@@ -167,7 +167,7 @@ for (const [name, r] of all) for (const s of r.states()) for (const m of r.moves
   ok(resting(cut, m.to), `${name} ${id} skip`);
   if (played % 40 === 0) await q;
 }
-ok(longest < 6.7, `longest event ${longest.toFixed(2)} s`);
+ok(longest < 6.9, `longest event ${longest.toFixed(2)} s`);
 console.log(`movement: ${played} different moves, longest ${longest.toFixed(2)} s, fastest body ${fastest.toFixed(1)} m/s`);
 
 const [, hard] = all[2];
@@ -191,7 +191,7 @@ for (const [from, to, o, what] of [[ready, above, { weight: 5, force: 1 }, 'up, 
   while (ph.busy) { at.push(y(ph, BODY.cabin)); ph.update(dt); }
   const v = at.slice(1).map((q, i) => (q - at[i]) / dt), a = v.slice(1).map((q, i) => (q - v[i]) / dt), most = (l) => Math.max(...l.map(Math.abs));
   const seconds = v.filter((q) => Math.abs(q) > 0.05).length * dt, jerk = most(a.slice(1).map((q, i) => q - a[i]));
-  ok(seconds > 3.5 && seconds < 5.2 && most(v) < 3 && most(a) < 3.3 && jerk < 0.6, `${what}: ${seconds.toFixed(2)} s, ${most(v).toFixed(2)} m/s, ${most(a).toFixed(2)} m/s2, jerk ${jerk.toFixed(2)}`);
+  ok(seconds > 3.5 && seconds < 5.2 && most(v) < 2.6 && most(a) < 3 && jerk < 0.6, `${what}: ${seconds.toFixed(2)} s, ${most(v).toFixed(2)} m/s, ${most(a).toFixed(2)} m/s2, jerk ${jerk.toFixed(2)}`);
   console.log(`ride ${what}: ${(at.length * dt).toFixed(1)} s, ${seconds.toFixed(1)} s moving, at most ${most(v).toFixed(2)} m/s and ${most(a).toFixed(2)} m/s2`);
 }
 {

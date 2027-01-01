@@ -8,11 +8,14 @@ Base: commit `a7c6670`. Carpeta: `src/features/conditionals/`. Orden: 1) río, 2
   scene/index.ts, water.ts (estela), Stage.tsx, Console.tsx, Hud.tsx, Game.tsx, conditionals.css, scripts/conditionals-tour/drive.mjs.
   `test-conditionals-physics` 13.283 ok; `test-conditionals-landing` 40 ok (pies <= 3 cm, tambien en viaje; sin exclusion).
   Medido: 6.4 s (5.4 s en movimiento), vel. max 2.16 m/s, acel. max 2.45 m/s2, camara max 0.28 m por cuadro a 30 fps.
-  Falta: jugar Easy en 1366x768 y 390x844, hoja.jpg y cruce.mp4, resto de la bateria.
-- [x] 2. Ascensor escrito: lift.ts (ride 5.9-6.6 s, ~4.7 s de cabina en marcha, winch 6 s), liftPeople.ts (paso 1.2, espera), liftAdapter.ts (`sail`, `voyage`),
-  scene-lift/index.ts (foco cabina con filtro). `test-conditionals-lift` 48.808 ok. Falta verlo en el juego.
+  Visto en el juego real a 1366x768 y 390x844 (hojas en el scratchpad `cruce/`). Falta: cruce.mp4 y repetir la batería completa al final.
+- [x] 2. Ascensor escrito: lift.ts (ride 6.45-6.8 s, 4.8-5.2 s de cabina en marcha, winch 6.8 s (4.3 s); max 2.56 m/s y 2.79 m/s2), liftPeople.ts (paso 1.2, espera), liftAdapter.ts (`sail`, `voyage`),
+  scene-lift/index.ts (foco cabina con filtro). `test-conditionals-lift` 48.811 ok. Falta verlo en el juego.
 - [~] 3. Cámara interactiva escrita: scene/orbit.ts (MapView: ventana sobre la toma más amplia; no puede atravesar nada), ui/mapView.ts (gestos y teclas),
-  ui/MapButtons.tsx, `hands` en view.ts y en los dos adaptadores, Stage.tsx, CSS. Compila. Falta: probarla, prueba automática, captura vista.jpg (4 medidas).
+  ui/MapButtons.tsx, `hands` en view.ts y en los dos adaptadores, Stage.tsx, CSS. Compila. Prueba nueva `scripts/test-conditionals-view.mjs [river|lift] [desk|phone]`:
+  río PC 30/31, río teléfono 32/32, ascensor PC 31/31, ascensor teléfono 31/32 (botones sobre la leyenda y un fallo de la propia prueba; ambos corregidos, falta repetir).
+  Pendiente de entender: una vez «river phone» se quedó 170 s sin llegar al tablero (no se repitió en 11 arranques; si vuelve, la prueba imprime qué hay en pantalla).
+  Falta: captura vista.jpg (4 medidas) y dibujos por vista.
 
 ## Diseño decidido (río)
 - `physics/tuning.ts`: `cross` 1.2 -> ~5.8 s (balsa vacía: 1.2 como antes). `physics/river.ts` `raftRail`: posición = integral de una velocidad

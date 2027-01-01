@@ -6,8 +6,8 @@ import { BODIES, BRAKE, CABIN, CHANNEL as C, CHANNELS, channelsOf, DOOR, FLOOR, 
 /* ---------- how it feels (seconds and metres) ---------- */
 export const TUNING = {
   /** A ride, doors included, slow enough to watch it: gentle with little difference of weight, lively near the limit of the brake. */
-  ride: { slow: 6.6, fast: 5.9 },
-  winch: 6, runaway: 2.3, flood: 1.5, fuse: 0.9, water: 1.1, door: 0.6, refuse: 0.6, jolt: 0.7, small: 0.45, rewind: 1.2,
+  ride: { slow: 6.8, fast: 6.45 },
+  winch: 6.8, runaway: 2.3, flood: 1.5, fuse: 0.9, water: 1.1, door: 0.6, refuse: 0.6, jolt: 0.7, small: 0.45, rewind: 1.2,
   /** Rebound on arrival (m), swing of the cabin (rad) and how much the cable gives per unit of weight (m). */
   rebound: 0.05, swing: 0.008, stretch: 0.008,
   /** How far it runs before the emergency brake bites (0..1 of the way). */
