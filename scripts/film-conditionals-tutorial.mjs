@@ -57,7 +57,7 @@ while (first || todo.length) {
   first = false;
   const name = todo.shift(), t0 = Date.now();
   const { seconds, loop } = await page.evaluate((n) => film.start(n), name);
-  console.log(name, `ready in ${((Date.now() - t0) / 1000).toFixed(0)} s`, JSON.stringify(await page.evaluate(() => film.stats())));
+  console.log(name, `ready in ${((Date.now() - t0) / 1000).toFixed(0)} s`, JSON.stringify(await page.evaluate(() => film.stats())), 'places', JSON.stringify(await page.evaluate(() => ({ ...film.places(), heads: film.heads() }))));
   if (opt.still) {
     fs.mkdirSync(opt.still, { recursive: true });
     const gap = +(opt.every ?? 1), n = Math.round(seconds / gap);
@@ -71,9 +71,12 @@ while (first || todo.length) {
     const dir = opt.master ?? path.join(ROOT, 'node_modules/.cache/tutorial-film');
     fs.mkdirSync(dir, { recursive: true });
     const master = path.join(dir, `${name}${loop ? '.loop' : ''}.mkv`);
-    const ff = spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-crf', '12', '-preset', 'medium', '-pix_fmt', 'yuv420p', master], { stdio: ['pipe', 'inherit', 'inherit'] });
+    const ff = spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-crf', '10', '-preset', 'medium', '-pix_fmt', 'yuv420p', master], { stdio: ['pipe', 'inherit', 'inherit'] });
     const frames = Math.round((seconds + (loop ? MELT : 0)) * FPS);
-    for (let i = 0; i < frames; i++) ff.stdin.write(Buffer.from(await page.evaluate((dt) => film.next(dt), 1 / FPS), 'base64'));
+    for (let i = 0; i < frames; i++) {
+      ff.stdin.write(Buffer.from(await page.evaluate((dt) => film.next(dt), 1 / FPS), 'base64'));
+      if (i % 24 === 0) console.log(name, i, `${((Date.now() - t0) / 1000).toFixed(0)} s`);
+    }
     ff.stdin.end();
     await new Promise((r) => ff.on('close', r));
     const took = (Date.now() - t0) / 1000;

@@ -1,0 +1,105 @@
+/* The Consequence Engine tutorial, in the game's own materials: copper, brass, green
+   marble, amber light (docs/arte-condicionales/GUIA.md). Sizes are those of the drawing
+   (1600×900 or 720×1000), which the player scales. Nothing moves by itself here except
+   what does not depend on the second: the liquid in the tubes. */
+.cet {
+  --shadow-1: #0f130e; --shadow-2: #161913; --steel-1: #1a2521; --steel-2: #223431; --steel-3: #284746; --brass-lo: #4d4b3b; --brass: #8c7e61; --brass-hi: #c5aa7d;
+  --amber: #d2a971; --liquid: #62cfbb; --label: #cac8a2; --cream: #f4eedb; --dim: #c6cdbd; --red: #ff7562;
+  --f-title: 'Poiret One', 'Pathway Gothic One', system-ui, sans-serif; --f-label: 'Pathway Gothic One', 'Alegreya Sans', system-ui, sans-serif;
+  --f-text: 'Alegreya Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--cream); font-family: var(--f-text);
+}
+.cet * { box-sizing: border-box; font-variant-numeric: lining-nums tabular-nums; }
+.cet p, .cet h2, .cet h3, .cet ul { margin: 0; padding: 0; }
+.cet-title { display: inline-block; font: 400 clamp(20px, 2.3vw, 38px)/1.1 var(--f-title); letter-spacing: .08em; text-transform: uppercase; -webkit-text-stroke: .025em #e9d19b; background: linear-gradient(#fff3cc 15%, #d9bd85 45%, #a8925f 62%, #f2e0ae 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ---------- film ---------- */
+.cet-film { position: absolute; inset: 0; overflow: hidden; background: #0b1513; }
+.cet-film img, .cet-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cet-shade { position: absolute; inset: 0; pointer-events: none; }
+.cet-edge { position: absolute; inset: 0; pointer-events: none; z-index: 60; border: 20px solid transparent; border-image: url(../ui/art/copper-frame.webp) 64 / 20px round; box-shadow: inset 0 0 0 3px #160f08; }
+
+/* ---------- plates ---------- */
+.cet-plate { position: absolute; display: flex; align-items: center; gap: 14px; border: 15px solid transparent; border-image: url(../ui/art/frame.svg) 32 fill / 15px stretch; font-weight: 700; line-height: 1.14; text-align: left; padding: 0 6px; }
+.cet-plate.lit { border-image-source: url(../ui/art/frame-lit.svg); }
+.cet-plate.red { border-image-source: url(../ui/art/frame-red.svg); }
+.cet-plate > b { flex: none; width: 1.35em; height: 1.35em; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--brass-hi); background: var(--shadow-1); color: var(--label); font-size: .86em; }
+.cet-plate > span { margin: -6px 0; min-width: 0; }
+.cet-btn { position: absolute; display: grid; place-items: center; border: 15px solid transparent; border-image: url(../ui/art/frame-lit.svg) 32 fill / 15px stretch; font-weight: 700; white-space: nowrap; text-align: center; }
+.cet-head { position: absolute; display: flex; align-items: center; font-family: var(--f-label); font-weight: 400; letter-spacing: .09em; text-transform: uppercase; color: var(--label); line-height: 1.1; white-space: nowrap; }
+.cet-head::before { content: ''; flex: none; width: .5em; height: .5em; margin-right: .5em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3c4, var(--brass-hi) 45%, var(--brass-lo)); }
+
+/* ---------- the machine ---------- */
+.cet-machine { position: absolute; border: 22px solid transparent; border-image: url(../ui/art/copper-frame.webp) 64 / 22px round; background: var(--copper) 0 0 / 384px, #3a2c1f; background-origin: border-box; background-clip: padding-box; box-shadow: 0 -12px 44px rgba(0, 0, 0, .65); }
+.cet-bed { position: absolute; border-radius: 6px; background: var(--steel-1); box-shadow: inset 0 0 0 2px var(--brass), inset 0 8px 18px #000b, 0 0 0 3px #160f08; }
+.cet-fan { position: absolute; left: 50%; width: 250px; margin-left: -125px; top: -84px; filter: drop-shadow(0 4px 3px #0009); }
+.cet-fan svg { display: block; width: 100%; height: auto; }
+.cet-tube { position: absolute; width: 22px; border-radius: 11px; background: #0f130e; overflow: hidden; }
+.cet-tube i { position: absolute; inset: 0; background: linear-gradient(90deg, #0c4a42, #35b39c 18%, #e4fff8 36%, #62cfbb 58%, #125e52); }
+.cet-tube i + i { background: linear-gradient(90deg, #5a3408, #d29030 18%, #fff0c0 36%, #e0a24a 58%, #6e430f); }
+.cet-tube::before { content: ''; position: absolute; z-index: 2; inset: 0; --cap: linear-gradient(90deg, #2a1d0c, #fff0c0 30%, #c5aa7d 48%, #6d5126 80%, #4f8577 92%, #241a0c); background: var(--cap) 50% 0 / 100% 18px no-repeat, var(--cap) 50% 100% / 100% 18px no-repeat, var(--cap) 50% 50% / 100% 9px no-repeat; }
+.cet-tube::after { content: ''; position: absolute; z-index: 1; inset: 0; background: radial-gradient(circle at 34% 30%, #fff 2px, #ffffff55 3.5px, transparent 4.5px) 0 0 / 100% 46px, radial-gradient(circle at 66% 70%, #fffc 1.2px, transparent 2.6px) 0 0 / 100% 31px; animation: cet-rise 3.4s linear infinite; }
+@keyframes cet-rise { to { background-position: 0 -92px, 0 -62px; } }
+.cet-label { position: absolute; text-align: center; font-family: var(--f-title); letter-spacing: .14em; text-transform: uppercase; -webkit-text-stroke: .03em #e9d19b; color: #e9d19b; line-height: 1; }
+.cet-socket { position: absolute; border-radius: 6px; background: var(--shadow-1); box-shadow: inset 0 6px 14px #000, 0 1px 0 rgba(233, 209, 155, .4); }
+.cet-socket::before, .cet-socket::after { content: ''; position: absolute; top: 6px; bottom: 6px; width: 9px; border-radius: 3px; background: linear-gradient(90deg, #2a2418, #e9d19b 45%, #8c7e61 75%, #2a2418); }
+.cet-socket::before { left: 4px; }
+.cet-socket::after { right: 4px; }
+.cet-empty { position: absolute; inset: 9px 19px; display: grid; place-items: center; border-radius: 4px; border: 3px dashed var(--brass-lo); color: var(--dim); font-weight: 500; }
+.cet-pipe { position: absolute; height: 18px; background: linear-gradient(#2a2418, #e9d19b 35%, #6d5a38 70%, #2a2418); }
+.cet-lamp { position: absolute; border-radius: 50%; border: 4px solid var(--brass-hi); }
+.cet-gear { position: absolute; }
+
+/* ---------- notes ---------- */
+.cet-why { position: absolute; display: flex; flex-direction: column; justify-content: center; padding: 10px 20px; border: 3px solid var(--red); border-radius: 10px; background: #2a1412; line-height: 1.15; font-weight: 500; }
+.cet-why strong { color: #ffa394; }
+.cet-ribbon { position: absolute; display: grid; place-items: center; text-align: center; border: 17px solid transparent; border-image: url(../ui/art/frame.svg) 32 fill / 17px stretch; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .65)); font-weight: 700; line-height: 1.16; text-wrap: balance; padding: 0 12px; }
+.cet-ribbon.lit { border-image-source: url(../ui/art/frame-lit.svg); }
+.cet-ribbon.red { border-image-source: url(../ui/art/frame-red.svg); }
+.cet-tag { position: absolute; display: flex; flex-direction: column; align-items: center; }
+.cet-tag span { padding: 2px 16px 4px; background: var(--steel-1); border: 2px solid var(--brass-hi); border-radius: 4px; font-family: var(--f-label); letter-spacing: .1em; text-transform: uppercase; color: #f0e6c4; line-height: 1.15; white-space: nowrap; box-shadow: 0 0 0 3px var(--shadow-2), 0 6px 12px rgba(0, 0, 0, .65); }
+.cet-tag i { width: 3px; height: 22px; background: var(--brass-hi); }
+.cet-tag i::after { content: ''; display: block; width: 13px; height: 13px; margin: 18px 0 0 -5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3c4, var(--brass-hi) 45%, var(--brass-lo)); }
+.cet-chip { position: absolute; display: grid; place-items: center; padding: 4px 20px 6px; border: 3px solid var(--brass-hi); border-radius: 40px; background: var(--steel-1); font-weight: 700; line-height: 1.1; white-space: nowrap; box-shadow: 0 0 0 3px var(--shadow-2), 0 8px 18px rgba(0, 0, 0, .6); }
+
+/* ---------- gauge ---------- */
+.cet-gauge { position: absolute; display: flex; align-items: center; }
+.cet-gauge > svg { flex: none; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .6)); }
+.cet-gauge p { display: flex; align-items: center; gap: 10px; margin-left: -18px !important; padding: 4px 22px 4px 26px !important; border: 3px solid var(--brass-hi); border-left: 0; border-radius: 0 40px 40px 0; background: var(--steel-1); box-shadow: 0 0 0 3px var(--shadow-2); font-family: var(--f-label); letter-spacing: .12em; text-transform: uppercase; color: var(--label); white-space: nowrap; }
+.cet-gauge strong { font: 700 1.25em/1 var(--f-text); color: #ffd58c; letter-spacing: 0; }
+.cet .cnd-needle { transform-origin: 70px 70px; transition: none; }
+.cet .cnd-tidebar { display: inline-flex; gap: 4px; padding: 7px 14px; border-radius: 20px; border: 3px solid var(--brass-hi); background: var(--shadow-1); box-shadow: 0 0 0 3px var(--shadow-2), inset 0 2px 5px #000; }
+.cet .cnd-tidebar i { width: 14px; height: 26px; border-radius: 2px; background: #223431; }
+.cet .cnd-tidebar i.g.on { background: var(--liquid); box-shadow: 0 0 8px var(--liquid); }
+.cet .cnd-tidebar i.a.on { background: #f0b85a; box-shadow: 0 0 8px #f0b85a; }
+.cet .cnd-tidebar i.r.on { background: var(--red); box-shadow: 0 0 8px var(--red); }
+
+/* ---------- panels of marble ---------- */
+.cet-panel { position: absolute; border: 24px solid transparent; border-image: url(../ui/art/frame.svg) 32 / 24px stretch; background: var(--marble) 0 0 / 384px, var(--steel-1); background-origin: border-box; background-clip: padding-box; box-shadow: 0 22px 60px rgba(0, 0, 0, .7); }
+.cet-card { position: absolute; display: flex; align-items: center; border: 3px solid var(--brass-hi); border-radius: 12px; background: var(--steel-1); box-shadow: 0 0 0 4px var(--shadow-2), 0 14px 30px rgba(0, 0, 0, .6); line-height: 1.1; }
+.cet-card strong { display: block; font-weight: 700; }
+.cet-card small { display: block; font-size: .8em; font-weight: 500; color: var(--dim); }
+.cet-card .cnd-medal, .cet-seat .cnd-medal { display: block; }
+.cet-mark { position: absolute; display: grid; place-items: center; border-radius: 50%; border: 4px solid #0f130e; font-weight: 700; line-height: 1; }
+.cet-page { position: absolute; background: linear-gradient(100deg, #e9e2c6, #d9d0ae); color: #20281f; border-radius: 6px; box-shadow: inset 0 0 40px rgba(110, 90, 40, .45), 0 10px 26px rgba(0, 0, 0, .55); line-height: 1.2; }
+.cet-page h3 { font: 400 1.05em/1.1 var(--f-label); letter-spacing: .1em; text-transform: uppercase; color: #6d3a1c; border-bottom: 2px solid #b79c62; padding-bottom: .2em; margin-bottom: .45em; }
+.cet-page p { margin-bottom: .5em; font-weight: 700; }
+.cet-page s { color: #a03425; font-weight: 500; }
+.cet-seat { position: absolute; display: grid; place-items: center; border: 3px dashed var(--brass); border-radius: 50%; background: var(--shadow-1); color: var(--brass); }
+
+/* ---------- the player, in the game's colours ---------- */
+.cet-tu .tu-btn { border-radius: 6px; border-color: #c5aa7d; }
+.cet-tu .tu-panel { border-radius: 10px; }
+.cet-tu .tu-play { box-shadow: 0 0 0 4px #161913, 0 0 0 7px #c5aa7d, 0 0 26px rgba(210, 169, 113, .5); }
+/* a phone on its side: the drawing gets the room of the header */
+@media (max-height: 520px) and (min-width: 600px) {
+  .cet-tu header { position: absolute; inset: 0 0 auto 0; z-index: 5; padding: 6px 8px 0; pointer-events: none; }
+  .cet-tu header > * { pointer-events: auto; }
+  .cet-tu .cet-title { display: none; }
+  .cet-tu .tu-btn span { display: none; }
+  .cet-tu .tu-btn { padding: 0 11px; }
+  .cet-tu .tu-cap { font-size: 17px; margin-bottom: 3px; }
+  .cet-tu .tu-panel { padding: 1px 12px; border-radius: 8px; }
+  .cet-tu .tu-play { width: 40px; height: 40px; }
+  .cet-tu .tu-note { display: none; }
+}

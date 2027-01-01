@@ -10,7 +10,7 @@ import { toScene, type SceneState } from '../view';
 const deal: S.Random = () => 0.3;
 const people = (...who: Kind[]): Counts => who.reduce((c, k) => ({ ...c, [k]: c[k] + 1 }), zero());
 
-function play(): Record<'start' | 'ask' | 'jam' | 'told' | 'done' | 'ready' | 'fire' | 'over' | 'back', S.Session> & { trips: Counts[]; pair: Counts } {
+function play(): Record<'start' | 'ask' | 'jam' | 'told' | 'done' | 'ready' | 'asked' | 'fire' | 'over' | 'back', S.Session> & { trips: Counts[]; pair: Counts } {
   const yes = (s: S.Session) => S.predict(s, s.phase.k === 'predict' ? s.phase.cards.findIndex((c) => c.kind === 'yes') : -1);
   const pick = (s: S.Session, kind: S.CardKind) => S.predict(s, s.phase.k === 'predict' ? s.phase.cards.findIndex((c) => c.kind === kind) : -1);
   const move = (s: S.Session, id: Parameters<typeof S.chooseCondition>[1]) => S.proceed(yes(S.chooseCondition(s, id, deal)), deal);
@@ -35,8 +35,9 @@ function play(): Record<'start' | 'ask' | 'jam' | 'told' | 'done' | 'ready' | 'f
   const fire = sail(ready, pair);
   // the best way over, from the rules themselves
   const trips = S.rules(ready).ferry(ready.state)!.loads;
+  const asked = S.cross(S.setLoad(ready, trips[0]), deal);
   const over = sail(ready, trips[0]), back = sail(over, trips[1]);
-  return { start, ask, jam, told, done, ready, fire, over, back, trips, pair };
+  return { start, ask, jam, told, done, ready, asked, fire, over, back, trips, pair };
 }
 export const STORY = play();
 
@@ -55,7 +56,7 @@ export const WON = (() => {
   const r = S.rules(STORY.ready);
   let s = STORY.ready.state;
   for (const load of STORY.trips) s = r.trip(s, load).state;
-  return { state: s, stars: r.stars(s.tides), best: r.optimum };
+  return { state: s, stars: r.stars(s.tides), best: r.optimum, ways: r.ways(), way: r.wayOf(s), starsFor: r.stars };
 })();
 
 /** Imagining and going back in time belong to the other levels. */
@@ -76,3 +77,9 @@ export const HARD = (() => {
 
 export const ridersOf = (c: Counts): Kind[] => KINDS.flatMap((k) => Array<Kind>(c[k]).fill(k));
 export const count = total;
+
+/** The plates on the table in a question, and the sentence they complete. */
+export const plates = (s: S.Session): readonly S.Card[] => {
+  const p = s.phase;
+  return p.k === 'predict' || p.k === 'cause' || p.k === 'experiment' ? p.cards : p.k === 'whatif' ? p.cards ?? [] : p.k === 'cross' ? p.prompt?.cards ?? [] : [];
+};

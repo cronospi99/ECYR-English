@@ -8,6 +8,7 @@
 import { createScene } from '/src/features/conditionals/ui/sceneAdapter.ts';
 import { STORY, SWEPT, WON, IMAGINED, HARD, MEDIUM, board } from '/src/features/conditionals/tutorial/story.ts';
 import { RECIPES } from '/src/features/conditionals/tutorial/film-recipes.ts';
+import { SECONDS } from '/src/features/conditionals/tutorial/clips.ts';
 
 const canvas = document.getElementById('c');
 const scene = await createScene(canvas, () => console.error('context lost'));
@@ -32,12 +33,13 @@ const tools = {
   look: (n) => window.__cndScene.focus(n),
   play: (e) => scene.play({ ...e, id: ++events }),
 };
-async function tick(dt) {
+async function tick(film, speed = 1) {
+  const dt = film * speed;
   now += dt * 1000;
   for (const [id, t] of [...timers]) if (t.at <= now) { timers.delete(id); t.f(); }
   for (const s of steps) if (!s.done && s.at <= at + 1e-6) { s.done = true; s.run(tools); }
   scene.frame(dt);
-  at += dt;
+  at += film;
   await beat();
 }
 window.film = {
@@ -46,16 +48,19 @@ window.film = {
     recipe = RECIPES[name];
     steps = recipe.steps.map(([t, run]) => ({ at: t, run, done: false }));
     at = -(recipe.warm ?? 3);
-    for (const s of steps) if (s.at < 0) s.at = at; // the board before the clip
+    for (const s of steps) if (s.at < at) s.at = at; // the board before the clip
     while (at < -1e-6) await tick(Math.min(0.1, -at));
-    return { seconds: recipe.seconds, loop: !!recipe.loop };
+    return { seconds: SECONDS[name], loop: !!recipe.loop };
   },
   /** The next picture, `dt` seconds of the clip later. */
   async next(dt) {
-    await tick(dt * (recipe.speed ?? 1));
-    return canvas.toDataURL('image/jpeg', 0.96).slice(23);
+    await tick(dt, recipe.speed);
+    let picture = canvas.toDataURL('image/jpeg', 0.96);
+    for (let i = 0; i < 5 && picture.length < 60_000; i++) { scene.frame(1e-4); picture = canvas.toDataURL('image/jpeg', 0.96); } // came out black
+    return picture.slice(23);
   },
   places: () => Object.fromEntries(['gate', 'crank', 'raft', 'net', 'rope', 'planks'].map((n) => { const p = scene.project(n); return [n, p?.visible ? [Math.round(p.x), Math.round(p.y)] : null]; })),
+  heads: () => scene.heads().map((h) => [h.id, Math.round(h.x), Math.round(h.y)]),
   stats: () => scene.stats(),
 };
 window.ready = true;

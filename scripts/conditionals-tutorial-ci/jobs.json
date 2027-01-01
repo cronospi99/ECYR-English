@@ -1,5 +1,14 @@
 [
-  { "name": "film-a", "run": "node scripts/film-conditionals-tutorial.mjs river gate lost --still out --every 1" },
-  { "name": "film-b", "run": "node scripts/film-conditionals-tutorial.mjs fire board cross --still out --every 1" },
-  { "name": "film-c", "run": "node scripts/film-conditionals-tutorial.mjs imagine rewind win --still out --every 1" }
+  {"name":"m-river","run":"timeout 40m node scripts/film-conditionals-tutorial.mjs river --master out --dpr 1.25"},
+  {"name":"m-gate","run":"timeout 40m node scripts/film-conditionals-tutorial.mjs gate --master out --dpr 1.25"},
+  {"name":"m-lost","run":"timeout 40m node scripts/film-conditionals-tutorial.mjs lost --master out --dpr 1.25"},
+  {"name":"m-crew","run":"timeout 40m node scripts/film-conditionals-tutorial.mjs crew --master out --dpr 1.25"},
+  {"name":"m-fire","run":"timeout 40m node scripts/film-conditionals-tutorial.mjs fire --master out --dpr 1.25"},
+  {"name":"m-board","run":"timeout 40m node scripts/film-conditionals-tutorial.mjs board --master out --dpr 1.25"},
+  {"name":"m-cross","run":"timeout 40m node scripts/film-conditionals-tutorial.mjs cross --master out --dpr 1.25"},
+  {"name":"m-imagine","run":"timeout 40m node scripts/film-conditionals-tutorial.mjs imagine --master out --dpr 1.25"},
+  {"name":"m-rewind","run":"timeout 40m node scripts/film-conditionals-tutorial.mjs rewind --master out --dpr 1.25"},
+  {"name":"m-win","run":"timeout 40m node scripts/film-conditionals-tutorial.mjs win --master out --dpr 1.25"},
+  {"name":"see-wide","run":"timeout 20m node scripts/shoot-conditionals-tutorial.mjs out 1366x768"},
+  {"name":"see-phones","run":"timeout 20m node scripts/shoot-conditionals-tutorial.mjs out 844x390 390x844 --dpr 2"}
 ]
