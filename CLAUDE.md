@@ -61,7 +61,9 @@ lo delegas al subagente de la capa correspondiente. Tú sí haces:
   El código base de Da World está en este repo, en `games/da-world/` (no hace falta otro repo).
   Se construye con `node scripts/import-da-world.mjs` y genera
   `public/modules/da-world/` (nunca editar a mano).
-- Language Defenders: `src/features/defenders/` (motor en `legacy/`).
+- Language Defenders: `src/features/defenders/` (motor en `legacy/`). La dificultad sigue al jugador en `pace.ts`
+  (afloja en cualquier nivel, sube solo en Hard y Extreme); tras tocar vida, oleadas o defensores: `npm run test:defenders-pace`,
+  y `node scripts/test-defenders-pace.mjs --report 10` da la tabla de victorias con y sin ella.
 - Animaciones: siempre encendidas; el único interruptor es «Reduce motion» del Perfil. Usar `@/lib/motion`
   (`useReducedMotion`, `lessMotion`), en CSS `html.reduce-motion .x`, y en `public/modules` `_bridge/motion.js`.
   Nunca `prefers-reduced-motion`: un PC con las animaciones de Windows apagadas dejaba los juegos quietos

@@ -9,6 +9,7 @@ import { musicReading, musicScene } from './music';
 import { hasSet } from '../stage/sets';
 import { takeShot, dropShot, takeIdea, dropIdea, makeWingedBook, warmShots } from '../shots';
 import { Bars } from '../bars';
+import { Pace } from '../pace';
 import { Scenery, FAR_Z } from '../scenery';
 import { post } from '../look';
 import { Fx, SHOT_FX, LINES, COLD, EXCUSES, PARENT_LINES, pickLine } from '../fx';
@@ -99,6 +100,7 @@ for (const d of Object.values(PLANTS)) if (d.dmg && (d.kind || d.special)) d.dmg
 // vida y velocidad de los zombies, cuántos vienen y cada cuánto, qué tipos aparecen
 // (poolBias adelanta o retrasa a los enemigos duros), el sol con el que arrancas y
 // la frecuencia con que cae, y si tienes o no los libros voladores de última defensa.
+// grow: cuánto más puede subir en cada oleada si el jugador va muy bien (../pace.ts); sin él, no sube.
 export const DIFFICULTIES = {
   easy:    { name: 'Easy',    emoji: '🌱', star: 1,
              hp: 0.70, speed: 0.85, count: 0.75, interval: 1.30, poolBias: -1.0,
@@ -109,13 +111,13 @@ export const DIFFICULTIES = {
              sun: 175, sunRate: 1.00, mowers: true,
              desc: 'The standard battle. Balanced ideas, waves and distractions.' },
   hard:    { name: 'Hard',    emoji: '🔥', star: 3,
-             hp: 1.40, speed: 1.12, count: 1.30, interval: 0.82, poolBias: 1.2,
+             hp: 1.40, speed: 1.12, count: 1.30, interval: 0.82, poolBias: 1.2, grow: 1.6,
              sun: 125, sunRate: 1.18, mowers: true,
-             desc: 'Bigger crowds, tougher distractions and fewer ideas to work with.' },
+             desc: 'Bigger crowds, tougher distractions and fewer ideas to work with. It grows with you when you play well.' },
   extreme: { name: 'Extreme', emoji: '⚡', star: 4,
-             hp: 1.90, speed: 1.28, count: 1.60, interval: 0.68, poolBias: 2.4,
+             hp: 1.90, speed: 1.28, count: 1.60, interval: 0.68, poolBias: 2.4, grow: 0.5,
              sun: 100, sunRate: 1.35, mowers: false,
-             desc: 'Brutal waves, the toughest distractions early — and NO flying books to save you.' },
+             desc: 'Brutal waves, the toughest distractions early — and NO flying books to save you. It grows with you when you play well.' },
 };
 export const DEFAULT_DIFFICULTY = 'medium';
 
@@ -933,6 +935,9 @@ export class Game {
     // ritmo, variedad de zombies, sol inicial/caída y los cortacéspedes.
     this.diffId = DIFFICULTIES[cfg.difficulty] ? cfg.difficulty : DEFAULT_DIFFICULTY;
     this.diff = DIFFICULTIES[this.diffId];
+    // The battle follows the player (../pace.ts): it eases off at any difficulty and grows from Hard on. Not in the
+    // class race (same crowd for everyone in the ranking), nor in Book Blitz and the Boss Exam (only answers count there).
+    this.pace = new Pace(this.diff.grow || 0, this.mode === 'classic' && !cfg.endless);
     this._clearEntities();
     this.setTitleVisible(false);
     this._straighten();
@@ -1039,17 +1044,18 @@ export class Game {
     this.hooks.onSun(this.sunAmount);
   }
 
-  _buildZombiePool(D) {
+  // `rare`: el mismo dato para el dron y los jefes, que no aumentan cuando la partida crece con el jugador.
+  _buildZombiePool(D, rare = D) {
     const pool = [{ t: 'basic', w: 10 }];
     if (D >= 0.5) pool.push({ t: 'cone', w: 4 + D });
     if (D >= 1.5) pool.push({ t: 'book', w: 3 + D * 0.8 });
     if (D >= 2.5) pool.push({ t: 'bucket', w: 2 + D * 0.7 });
     // El globo sólo aparece cuando el jugador ya dispone del Cactus, que es su
     // único contraataque; si no, sería imposible de bajar.
-    if (D >= 3.5 && this.antiAirReady) pool.push({ t: 'balloon', w: 1.5 + D * 0.4 });
+    if (rare >= 3.5 && this.antiAirReady) pool.push({ t: 'balloon', w: 1.5 + rare * 0.4 });
     if (D >= 4) pool.push({ t: 'football', w: 1 + D * 0.5 });
     if (D >= 6) pool.push({ t: 'prof', w: 0.5 + D * 0.3 });
-    if (D >= 7) pool.push({ t: 'boss', w: 0.4 + D * 0.12 }); // jefe de dos carriles
+    if (rare >= 7) pool.push({ t: 'boss', w: 0.4 + rare * 0.12 }); // jefe de dos carriles
     return pool;
   }
 
@@ -1295,6 +1301,7 @@ export class Game {
     this._setGhost(null);
    
     const res = await this.quiz.ask();
+    this.pace.answer(res.correct);
     this.state = prev;
     this._dt();
     return res;
@@ -1477,6 +1484,9 @@ export class Game {
     this.hooks.onStreak('💡 Open Improve to level up a defender!');
   }
 
+  /** The crowd got past a defender. */
+  _pushedOut(plant) { this.pace.lose(!plant.def.kind && !plant.def.special && !plant.def.sun); this._removePlant(plant); }
+
   _removePlant(plant, now = false) {
     this.grid[plant.r][plant.c] = null;
     this.plants = this.plants.filter(p => p !== plant);
@@ -1643,7 +1653,7 @@ export class Game {
       // remate final: en unidades avanzadas el último tercio de oleadas pega más fuerte
       if (this.lateWaveTough && t > 0.6) midMul += this.lateWaveTough * ((t - 0.6) / 0.4);
     }
-    const hp0 = Math.round(def.hp * (this.zHpMul || 1) * midMul * this.diff.hp);
+    const hp0 = Math.round(def.hp * (this.zHpMul || 1) * midMul * this.diff.hp * this.pace.hp(!!(def.boss || def.flying)));
     this.zombies.push({
       type, def, mesh, r, r2, hp: hp0, maxHp: hp0, flying: !!def.flying,
       slowUntil: 0, dying: 0, phase: Math.random() * 6, flash: 0, punch: 0, emerge,
@@ -1767,7 +1777,7 @@ export class Game {
     if (this.mode === 'classic') {
       this.sunFallTimer -= dt;
       if (this.sunFallTimer <= 0) {
-        this.sunFallTimer = (8 + Math.random() * 3) * this.diff.sunRate;
+        this.sunFallTimer = (8 + Math.random() * 3) * this.diff.sunRate * this.pace.ideas;
         this._spawnSun(colX(Math.floor(Math.random() * COLS)), rowZ(Math.floor(Math.random() * ROWS)), true);
       }
     }
@@ -1838,6 +1848,11 @@ export class Game {
   }
 
   _updateWaves(dt) {
+    if (this.waveState === 'spawning' || this.waveState === 'clearing') {
+      let far = 0;
+      for (const z of this.zombies) if (!z.dying && !z.emerge) far = Math.max(far, (COLS / 2 - z.mesh.position.x) / COLS);
+      this.pace.fight(dt, far);
+    }
     if (this.waveState === 'intro') {
       this.waveTimer -= dt;
       if (this.waveTimer <= 0) this._beginWave();
@@ -1851,7 +1866,7 @@ export class Game {
         this._spawnZombie(isLast ? 'flag' : this._pickZombieType());
         this.waveSpawned++;
         const frac = this.waveSpawned / this.waveTotal;
-        this.spawnTimer = this.waveInterval * (0.7 + Math.random() * 0.5);
+        this.spawnTimer = this.waveInterval * this.pace.gap * (0.7 + Math.random() * 0.5);
         this.hooks.onWave(frac, 1, `${this._waveLabel()} — 📱 incoming`);
       }
       if (this.waveSpawned >= this.waveTotal) this.waveState = 'clearing';
@@ -1880,14 +1895,16 @@ export class Game {
 
   _beginWave() {
     this.waveNum++;
+    this.pace.wave(this.waveNum);
     this.waveState = 'spawning';
     this.waveSpawned = 0;
     const boss = (!this.endless && this.waveNum === this.totalWaves);
     // penúltima oleada: también dura y numerosa (rampa hacia la horda final)
     const nearEnd = (!this.endless && this.waveNum === this.totalWaves - 1 && this.totalWaves >= 3);
     // Progresión: variedad/cantidad/ritmo crecen oleada a oleada hasta la horda final.
-    const D = this.difficulty * 0.55 + (this.waveNum - 1) * 1.0;
-    this.zombiePool = this._buildZombiePool(D + (boss ? 3 : nearEnd ? 1.5 : 0));
+    const base = this.difficulty * 0.55 + (this.waveNum - 1) * 1.0, late = boss ? 3 : nearEnd ? 1.5 : 0;
+    const D = Math.max(0, base + this.pace.bias);
+    this.zombiePool = this._buildZombiePool(D + late, Math.min(D, base) + late);
     // cantidad: oleadas LARGAS (muchos zombies); la final y la penúltima son hordas.
     this.waveTotal = Math.round(4 + this.waveNum * 2.6 + this.difficulty * 0.5 + (boss ? 12 : nearEnd ? 5 : 0));
     // unidades avanzadas: las dos últimas oleadas traen aún más zombies
@@ -1895,7 +1912,7 @@ export class Game {
       this.waveTotal = Math.round(this.waveTotal * (1 + this.lateWaveTough * 0.35));
     }
     // …y la dificultad elegida escala la horda entera
-    this.waveTotal = Math.max(2, Math.round(this.waveTotal * this.diff.count));
+    this.waveTotal = Math.max(2, Math.round(this.waveTotal * this.diff.count * this.pace.crowd));
     // ritmo: primeras oleadas espaciadas (~4 s), las últimas casi seguidas
     this.waveInterval = Math.max((4.2 - this.waveNum * 0.3 - this.difficulty * 0.06 - (boss ? 0.7 : 0)) * this.diff.interval, 0.5);
     this.spawnTimer = 0.8;
@@ -1910,7 +1927,7 @@ export class Game {
       this.zombiePool = this._buildZombiePool(Math.min(D, 0.9)); // básico + algún cono
       this.waveInterval = Math.max(this.waveInterval, 3.2);
     }
-    this.hooks.onStreak(boss ? '🚨 FINAL CROWD — good luck!' : nearEnd ? '⚠️ Huge wave incoming!' : `🌊 Wave ${this.waveNum}!`);
+    this.hooks.onStreak(boss ? '🚨 FINAL CROWD — good luck!' : nearEnd ? '⚠️ Huge wave incoming!' : this.pace.grew ? `🌊 Wave ${this.waveNum}! You’re on fire — they come in tougher 💪` : `🌊 Wave ${this.waveNum}!`);
     SFX.wave();
     this.hooks.onWave(0, 1, `${this._waveLabel()} — 📱 incoming`);
   }
@@ -2251,7 +2268,7 @@ export class Game {
 
       const stunned = z.stunUntil > this.time;
       if (stunned) mat.color.set(0xfff6c0);
-      let speed = stunned ? 0 : z.def.speed * (slowed ? 0.45 : 1) * this.diff.speed;
+      let speed = stunned ? 0 : z.def.speed * (slowed ? 0.45 : 1) * this.diff.speed * this.pace.speed;
       // las 2 primeras oleadas avanzan más lento, para que arrancar sea tranquilo
       if (this.mode === 'classic' && this.waveNum <= 2) speed *= 0.72;
       if (z.type === 'book' && z.hp < z.maxHp * 0.45) speed *= 2;
@@ -2275,7 +2292,7 @@ export class Game {
             this._divertZombie(z, plant);
           } else if (!z.flying && z.mesh.position.x - colX(c) < 0.42 && z.mesh.position.x > colX(c) - 0.1) {
             eating = eating || plant;
-            if (plant !== eating) { plant.hp -= z.def.dmg * dt; if (plant.hp <= 0) this._removePlant(plant); }
+            if (plant !== eating) { plant.hp -= z.def.dmg * dt; if (plant.hp <= 0) this._pushedOut(plant); }
           }
         }
       }
@@ -2290,7 +2307,7 @@ export class Game {
           eating.squash = Math.max(eating.squash || 0, 0.55);
         }
         eating.hp -= z.def.dmg * dt;
-        if (eating.hp <= 0) this._removePlant(eating);
+        if (eating.hp <= 0) this._pushedOut(eating);
         plane.rotation.z = Math.sin(this.time * 13) * 0.05;
         z.mesh.userData.tick?.(dt, 'attack', z.low ? 1 : 0, z.up || 0);
       } else {
@@ -2306,6 +2323,7 @@ export class Game {
         const mower = this.mowers.find(m => m.row === z.r && !m.used);
         if (mower && !mower.active) {
           mower.active = true; mower.used = true;
+          this.pace.breach();
           SFX.mower();
         } else if (!mower && !this.mowers.some(m => m.row === z.r && m.active)) {
           this._lose();

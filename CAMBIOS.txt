@@ -8,6 +8,34 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+ENERO 2027 — LANGUAGE DEFENDERS: LA DIFICULTAD SIGUE AL JUGADOR
+======================================================================
+
+Sin pasos en Supabase. No se cambió ninguna pregunta ni audio, ni el aspecto
+ni la resolución del juego.
+
+  • El juego mira cómo va la batalla: las últimas respuestas, hasta dónde
+    llega la fila, qué defensores se pierden y si sale un libro volador.
+  • Si alguien tiene dificultades, en cualquier nivel: los que entran llegan
+    con menos vida, más despacio, más separados y en menor cantidad, y las
+    ideas del cielo caen más seguido. Cuando se recupera, vuelve poco a poco
+    a la dificultad elegida.
+  • Si va muy bien, solo en Hard y Extreme: cada oleada puede subir un poco
+    más que la anterior. Sube sobre todo el aguante; la velocidad, casi nada.
+    La primera oleada nunca sube, y hay un tope.
+  • Los jefes y los drones no crecen: ya eran los que lograban pasar.
+  • Easy y Medium nunca pasan de la dificultad que se eligió.
+  • Al crecer, el aviso de la oleada lo dice ("You’re on fire"). Cuando
+    afloja, el juego no lo anuncia.
+  • Funciona igual con oleadas agregadas, con cambio de unidades en plena
+    partida y en la pantalla central por turnos, donde cuenta toda la clase.
+  • Sin cambios: la batalla de clase en cada celular (para que la tabla sea
+    pareja), Book Blitz y Boss Exam.
+  • Código: src/features/defenders/pace.ts. Prueba con partidas completas
+    simuladas: npm run test:defenders-pace.
+
+
+======================================================================
 DICIEMBRE 2026 — MÁS ESPACIO PARA DIBUJAR EN EL CELULAR
 ======================================================================
 
