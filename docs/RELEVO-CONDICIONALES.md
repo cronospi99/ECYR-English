@@ -24,7 +24,7 @@ están unidas aquí.** El reparto sirve tal como lo propuso Duet.
 | Claude Code | The Pressure Lift: escena, personas y física | `scene-lift/`, `physics/lift/`, `ui/liftAdapter.ts`, `ui/liftPeople.ts` |
 | Claude Code | Partida para los dos mapas y registro de mapas; que suba a la balsa la persona que se toca | `session.ts`, `rules.ts`, `maps/index.ts`, `ui/text.tsx`, `ui/scenePeople.ts`, `ui/Crossing.tsx`, `ui/Who.tsx` |
 | Duet | Lo que ya hizo: `modes/deduction/` (pantalla y escena), `tutorial/`, `scene/sea.ts`, `crew.ts`. Claude Code no los edita; si hace falta un cambio, lo anota aquí | |
-| Claude Code | **Sequence, The Tidal Lock** (plan aprobado por el usuario): lógica en curso | `modes/sequence/` |
+| Claude Code | **Sequence, The Tidal Lock** (plan aprobado por el usuario): lógica y escena 3D en curso | `modes/sequence/`, `scene-lock/`, `physics/lock/` |
 | Sin empezar | Balance (The Ballast Room) y Testimony (The Records Room), aprobados: `docs/plan-modos-mapas.md`. Quien tome uno lo anota aquí antes | `modes/<modo>/` |
 
 - Lógica y oraciones de `modes/deduction/`: sin cambios después de `10c95f9`.
@@ -89,7 +89,7 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
 
 ### 2b. Menú en 3D y paso entre mapas (pedido del usuario)
 - Título elegido: **Consequence Engine**.
-- [x] `vault/`: compuerta, agua, cobre y fondo del menú en 3D (`createVaultView`), pulidos y probados con `scripts/test-conditionals-vault.mjs`.
+- [x] `vault/`: compuerta, agua, cobre y fondo del menú en 3D (`createVaultView`), pulidos y probados con `scripts/test-conditionals-vault.mjs`. Apertura rehecha desde cero y **aprobada por el usuario**: no cambiarla sin preguntarle.
       Página de prueba: `scripts/conditionals-vault-lab.html`. Falta conectarla en `ui/`.
 - **Ojo:** `vault/wet.ts` adapta textos de `scene/materials.ts` y `scene/sea.ts`; si cambian, revisar óxido, vetas y reflejos.
 - [ ] Al pulsar **Play**: gira el volante, salen los cerrojos, se abre la puerta, el agua inunda la pantalla, fundido a negro y
