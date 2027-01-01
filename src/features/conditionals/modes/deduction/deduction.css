@@ -77,6 +77,7 @@
 .ded-world li span { color: var(--dim); }
 .ded-world li strong { color: #d5f3ef; }
 
+.cnd .cnd-rig-dialog > .cnd-pause:has([data-testid='to-cases']) { padding-top: 4dvh; }
 /* the questions of the notebook: crossed out, possible, sure */
 .ded-grid { margin: 2px 0 0; display: flex; flex-direction: column; gap: 4px; }
 .ded-grid dt { font: 400 .98em/1.15 var(--f-label); letter-spacing: .05em; text-transform: uppercase; color: #5a2a14; }
@@ -87,10 +88,22 @@
 .ded-grid .only { border-color: #0f4c3c; background: #1f6b58; color: #fff6dc; }
 .ded-grid .only b { margin-right: 4px; color: #ffd08a; }
 
+/* five questions: one line for each */
+@media (min-width: 1000px) {
+  .ded-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ded-desk:has(.ded-grid.many) { grid-template-columns: minmax(0, 1fr) minmax(430px, 37%); }
+  .ded-board .many { gap: 3px; }
+  .ded-board .many > div { display: grid; grid-template-columns: 31% minmax(0, 1fr); gap: 8px; align-items: center; }
+  .ded-board .many dd { margin: 0; gap: 2px 4px; }
+  .ded-board .many dd > span { padding-inline: 7px; font-size: .93em; }
+  .ded-board:has(.many) h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
 /* ---------- panels: the book scrolls, the keys stay ---------- */
 .cnd .ded-file, .cnd .ded-notes { overflow: hidden; }
 .ded-file > .cnd-book, .ded-notes > .cnd-book { flex: 0 1 auto !important; min-height: 0; overflow-y: auto; }
 .ded-tight { display: none; }
+.ded .cnd-util { white-space: nowrap; }
 .cnd-util > b { font-size: 1.5em; line-height: .6; vertical-align: -.06em; }
 .ded-file .cnd-heading, .ded-notes .cnd-heading { display: block; }
 .ded-file .cnd-heading .cnd-sub { color: #fff3d6; text-transform: none; letter-spacing: 0; text-align: center; }

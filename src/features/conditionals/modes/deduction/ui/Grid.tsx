@@ -6,7 +6,7 @@ import { caseText } from '../sentences';
 export default function Grid({ s }: { s: Session }) {
   const vars = caseText(s.caseId).vars, open = notebook(s).options, domains = rules(s).def.vars;
   return (
-    <dl className="ded-grid" data-testid="grid">
+    <dl className={`ded-grid${Object.keys(vars).length > 3 ? ' many' : ''}`} data-testid="grid">
       {Object.entries(vars).map(([id, v]) => (
         <div key={id}>
           <dt>{t(v.name.en, v.name.es)}</dt>

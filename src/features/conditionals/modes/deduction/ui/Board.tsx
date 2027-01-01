@@ -172,7 +172,7 @@ export default function Board({ s, set, hint, onHint, coach, blocked }: Props) {
       <div className="cnd-top">
         <div className="cnd-utils">
           {p.k !== 'look' && p.k !== 'end' && <button type="button" className="cnd-util" data-testid="leave" disabled={!!jam} aria-label={t('Look around', 'Mirar alrededor')} onClick={() => { feedback.emit('select'); set(S.back(s)); }}><b aria-hidden>‹</b><span className="ded-wide"> {t('Look around', 'Mirar alrededor')}</span></button>}
-          <button type="button" className="cnd-util" data-testid="help" aria-pressed={help} onClick={() => { feedback.emit('select'); setHelp((h) => !h); }}>{help ? 'Ocultar español' : <><span className="ded-wide">Ayuda en español</span><span className="ded-tight" aria-hidden>Español</span></>}</button>
+          <button type="button" className="cnd-util" data-testid="help" aria-pressed={help} onClick={() => { feedback.emit('select'); setHelp((h) => !h); }}><span className="ded-wide">{help ? 'Ocultar español' : 'Ayuda en español'}</span><span className="ded-tight">Español</span></button>
           <button type="button" className="cnd-util" data-testid="hint" disabled={p.k === 'claim' || p.k === 'conclude'} aria-pressed={!!hint} onClick={() => { feedback.emit('select'); onHint(hint ? null : S.hint(s)); }}>{t('Hint', 'Pista')}</button>
           <button type="button" className="cnd-util" data-testid="undo" disabled={!canUndo} onClick={() => { feedback.emit('select'); set(S.undo(s)); }}>{t('Undo', 'Deshacer')}{s.undosLeft !== null && ` (${s.undosLeft})`}</button>
         </div>

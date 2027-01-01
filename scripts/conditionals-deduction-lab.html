@@ -15,7 +15,8 @@
       import { createElement } from 'react';
       import { createRoot } from 'react-dom/client';
       import Game from '/src/features/conditionals/modes/deduction/DeductionGame.tsx';
-      createRoot(document.getElementById('root')).render(createElement(Game, { onExit: () => { window.__exited = true; } }));
+      const root = createRoot(document.getElementById('root'));
+      root.render(createElement(Game, { onExit: () => root.unmount() }));
     </script>
   </body>
 </html>

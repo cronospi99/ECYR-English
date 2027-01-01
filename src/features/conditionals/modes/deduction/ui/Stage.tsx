@@ -171,7 +171,8 @@ export default function Stage(props: Props) {
   );
 }
 
-interface Hung { dx: number; dy: number }
+interface Hung { dx: number; dy: number; /** Where it would like to be: above, or to one side where there is a crowd. */ tx: number; ty: number }
+let beat = 0;
 const kept = new WeakMap<HTMLElement, Hung>();
 /** Hangs each marker near its place and lets them push one another softly until all can be read and touched. */
 function hang(layer: HTMLDivElement, lines: SVGSVGElement, project: (id: string) => { x: number; y: number; visible: boolean } | null) {
@@ -182,12 +183,23 @@ function hang(layer: HTMLDivElement, lines: SVGSVGElement, project: (id: string)
   const list = els.map((el) => {
     const at = project(el.dataset.anchor!), w = el.offsetWidth, h = el.offsetHeight;
     let k = kept.get(el);
-    if (!k) kept.set(el, (k = { dx: 0, dy: -h / 2 - 20 }));
+    if (!k) kept.set(el, (k = { dx: 0, dy: -h / 2 - 20, tx: 0, ty: -h / 2 - 20 }));
     return { el, at, w, h, k, fresh: !el.style.transform };
   }).filter((m) => { if (!m.at?.visible) { m.el.style.visibility = 'hidden'; m.el.style.transform = ''; return false; } return true; });
-  const turns = list.some((m) => m.fresh) ? 60 : 1;
+  const fresh = list.some((m) => m.fresh), turns = fresh ? 90 : 1;
+  if (fresh || beat++ % 15 === 0) {
+    // things one over another: their plates go left and right in turns, so that none covers a thing
+    const column = [...list].sort((a, b) => a.at!.y - b.at!.y);
+    let side = 0;
+    column.forEach((m) => {
+      const crowd = column.some((o) => o !== m && Math.abs(o.at!.x - m.at!.x) < (o.w + m.w) / 2 + 20 && Math.abs(o.at!.y - m.at!.y) < m.h + 46);
+      if (!crowd) { m.k.tx = 0; m.k.ty = -m.h / 2 - 20; return; }
+      const reach = m.w / 2 + 26, s = m.at!.x - reach - m.w / 2 < 4 ? 1 : m.at!.x + reach + m.w / 2 > W - 4 ? -1 : side++ % 2 ? 1 : -1;
+      m.k.tx = s * reach; m.k.ty = -8;
+    });
+  }
   for (let n = 0; n < turns; n++) {
-    for (const m of list) { m.k.dx *= 0.98; m.k.dy += (-m.h / 2 - 20 - m.k.dy) * 0.02; }
+    for (const m of list) { m.k.dx += (m.k.tx - m.k.dx) * 0.08; m.k.dy += (m.k.ty - m.k.dy) * 0.08; }
     for (let i = 0; i < list.length; i++) {
       const a = list[i];
       for (let j = i + 1; j < list.length; j++) {
