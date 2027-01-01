@@ -62,3 +62,7 @@ Sin comprobar:
 - Celulares, tabletas y computadores reales; no se midieron cuadros por segundo.
 - La escena con la consola y la música reales de Sequence, que van en otra rama.
 - Safari y Firefox.
+
+Queda por limpiar: 26 referencias `refs/esclusa/*` en el remoto, con capturas y registros de estas pruebas. No son ramas ni despliegan
+nada. GitHub no dejó borrarlas desde la sesión de Duet; quien tenga permiso:
+`git push origin $(git ls-remote origin 'refs/esclusa/*' | awk '{print ":"$2}')`.
