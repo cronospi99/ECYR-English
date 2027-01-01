@@ -1,0 +1,4 @@
+     low:silent: 6 accidents; 66 draws (beat 1), 111976 triangles at most; closest pictures drop/spill 3.6%, drop/bubbles 5.5%, spill/bubbles 5.6%; after going back 0.3%
+ok   low:silent: 7/7
+     low:high-water: 9 accidents; 64 draws (beat 1), 110580 triangles at most; closest pictures bubbles/hose 1.7%, drop/late 3.2%, spill/late 3.2%; after going back 0.3%
+ok   low:high-water: 7/7
