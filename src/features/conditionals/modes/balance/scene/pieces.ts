@@ -24,10 +24,10 @@ const DIGITS: Record<string, P2[][]> = {
 /** An enamel disc with a number, facing +Z at (x, y, z). */
 function badge(b: Builder, digit: string, x: number, y: number, z: number, r: number, fine: boolean) {
   const n = fine ? 26 : 14;
-  b.add('metal', turned([[r * 1.14, -0.05], [r * 1.14, 0.03], [r * 1.02, 0.05], [r * 0.96, 0.03]], n, 0.01), { at: [x, y, z], color: BRASS, kind: -0.2 });
+  b.add('trim', turned([[r * 1.14, -0.05], [r * 1.14, 0.03], [r * 1.02, 0.05], [r * 0.96, 0.03]], n, 0.01), { at: [x, y, z], color: BRASS, kind: -0.2 });
   b.add('glow', turned([[r, 0.026], [0, 0.028]], n, 0), { at: [x, y, z], color: [0.50, 0.44, 0.29], kind: LIT.dial });
   const k = r * 0.68;
-  for (const s of DIGITS[digit]) b.add('metal', s.length === 2 ? plate(bar(s[0], s[1], 0.2, k), 0.03, 0.004) : flatten(tube(s.map(([a, c]) => [a * k, c * k, 0] as const), 0.21 * k, fine ? 26 : 14, 7)), { at: [x, y, z + 0.022], color: INK, kind: -2 });
+  for (const s of DIGITS[digit]) b.add('trim', s.length === 2 ? plate(bar(s[0], s[1], 0.2, k), 0.03, 0.004) : flatten(tube(s.map(([a, c]) => [a * k, c * k, 0] as const), 0.21 * k, fine ? 26 : 14, 7)), { at: [x, y, z + 0.022], color: INK, kind: -2 });
 }
 const bar = (a: P2, c: P2, w: number, k: number): P2[] => { const l = Math.hypot(c[0] - a[0], c[1] - a[1]), x = (-(c[1] - a[1]) / l) * w, y = ((c[0] - a[0]) / l) * w, e = 0.12, dx = ((c[0] - a[0]) / l) * e, dy = ((c[1] - a[1]) / l) * e; return [[a[0] + x - dx, a[1] + y - dy], [a[0] - x - dx, a[1] - y - dy], [c[0] - x + dx, c[1] - y + dy], [c[0] + x + dx, c[1] + y + dy]].map(([p, q]) => [p * k, q * k] as const); };
 const flatten = (g: Raw): Raw => { for (let i = 2; i < g.p.length; i += 3) g.p[i] = Math.max(0, g.p[i] * 0.35) + 0.006; return g; };

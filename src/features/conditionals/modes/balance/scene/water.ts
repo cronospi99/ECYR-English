@@ -27,7 +27,8 @@ void main(){
   vec2 q=vP.xy; float down=${DIVE.water.toFixed(3)}+vS.x-vP.y; vec2 n=vec2(sin(q.y*2.3+uTime*1.1+sin(q.x*1.7)),sin(q.x*1.9-uTime*.9+q.y))*.5+(texture2D(uWaterTex,q*.055+uTime*.008).rg-.5)*1.2;
   col=through(n*.0036*(1.+uStir),body); float ca=texture2D(uWaterTex,vec2(q.x*.13,q.y*.045)+n*.03+uTime*.009).b, cb=texture2D(uWaterTex,vec2(q.x*.21+.4,q.y*.06)-uTime*.011).b;
   col+=vec3(.050,.170,.140)*smoothstep(.30,.85,ca*.6+cb*.5)*exp(-down*.45)*.75; float line=smoothstep(.085,.02,abs(down-.035)); col=mix(col,vec3(.40,.86,.72),line*.78)+vec3(.06,.20,.16)*exp(-down*3.4)*(.6+uStir);
-  if(uStir>.01){ float f=texture2D(uFoamTex,vec2(q.x*.16,q.y*.30+uTime*.10)).b; col=mix(col,vec3(.30,.56,.50),smoothstep(.45,.95,f+.25*uStir)*uStir*exp(-down*1.2)*.6); } a=mix(.70,.52,h);` : /* glsl */ `
+  if(uStir>.01){ float f=texture2D(uFoamTex,vec2(q.x*.16,q.y*.30+uTime*.10)).b; col=mix(col,vec3(.30,.56,.50),smoothstep(.45,.95,f+.25*uStir)*uStir*exp(-down*1.2)*.6); } a=mix(.54,.36,h); // low: what is inside must be seen without the bent picture
+` : /* glsl */ `
   vec2 q=vP.xz; vec2 A=texture2D(uWaterTex,(q+vec2(uTime*.05,uTime*.04))*vec2(.13,.20)).rg-.5, B=texture2D(uWaterTex,(q.yx-vec2(uTime*.07,uTime*.03))*vec2(.36,.22)+.37).gr-.5; vec2 sl=(A+B*.55)*(.17+.20*uStir); float rd=length(q-uRing.xy)-uRing.z*1.9, ring=exp(-rd*rd*4.)*uRing.w*exp(-uRing.z*1.1);
   vec3 N=normalize(vec3(-vS.y*1.2-sl.x,1.,-vS.z*1.2-sl.y)); float nv=max(dot(N,V),0.), F=.035+.80*pow(1.-nv,4.4); vec3 R=reflect(-V,normalize(vec3(N.x*.5,N.y,N.z*1.1))); R.y=abs(R.y); vec3 wall=mix(vec3(.060,.045,.026),vec3(.05,.19,.18),smoothstep(.15,.75,R.y));
   col=through(N.xz*vec2(.035,.045),body+vec3(.006,.03,.026)*(vS.x*4.+A.x*2.)); col=mix(col,wall+lampMirror(vP,R,.055,7)*1.5,F)+min(lampMirror(vP,R,.03,7),vec3(3.))*.12;
