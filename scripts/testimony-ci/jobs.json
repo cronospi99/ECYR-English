@@ -1,1 +1,0 @@
-[{"name":"guide","run":"SHOTS=shots QUALITY=low node scripts/test-conditionals-testimony-ui.mjs scenephone:bell"}]
