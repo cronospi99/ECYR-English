@@ -5,11 +5,11 @@
     "fuel-z": {
       "high": {
         "file": "fuel-z.glb",
-        "bytes": 465168,
+        "bytes": 465620,
         "textures": {
           "color": [
             1024,
-            155994
+            156475
           ],
           "normal": [
             1024,
@@ -55,11 +55,11 @@
       },
       "lite": {
         "file": "fuel-z.lite.glb",
-        "bytes": 157684,
+        "bytes": 157800,
         "textures": {
           "color": [
             512,
-            51767
+            51912
           ],
           "normal": [
             512,
@@ -132,24 +132,24 @@
           }
         }
       },
-      "totalBytes": 700064
+      "totalBytes": 700632
     },
     "lantern-x": {
       "high": {
         "file": "lantern-x.glb",
-        "bytes": 457492,
+        "bytes": 454796,
         "textures": {
           "color": [
             1024,
-            147982
+            146914
           ],
           "normal": [
             1024,
-            146344
+            146024
           ],
           "orm": [
             512,
-            36973
+            36377
           ]
         },
         "triangles": {
@@ -165,9 +165,8 @@
             "coat": 1584,
             "lining": 300,
             "hood": 330,
-            "hoodup": 240,
-            "hoodup_in": 60,
-            "total": 7875
+            "beret": 250,
+            "total": 7825
           },
           "lod1": {
             "stand": 31,
@@ -178,30 +177,29 @@
             "oar": 70,
             "body": 879,
             "head": 739,
-            "coat": 620,
+            "coat": 619,
             "lining": 120,
             "hood": 130,
-            "hoodup": 119,
-            "hoodup_in": 35,
-            "total": 2933
+            "beret": 109,
+            "total": 2887
           }
         }
       },
       "lite": {
         "file": "lantern-x.lite.glb",
-        "bytes": 153788,
+        "bytes": 152836,
         "textures": {
           "color": [
             512,
-            48880
+            48320
           ],
           "normal": [
             512,
-            43973
+            44206
           ],
           "orm": [
             256,
-            11565
+            11443
           ]
         },
         "triangles": {
@@ -214,12 +212,11 @@
             "oar": 70,
             "body": 879,
             "head": 739,
-            "coat": 620,
+            "coat": 619,
             "lining": 120,
             "hood": 130,
-            "hoodup": 119,
-            "hoodup_in": 35,
-            "total": 2933
+            "beret": 109,
+            "total": 2887
           }
         }
       },
@@ -266,7 +263,7 @@
           }
         }
       },
-      "totalBytes": 713584
+      "totalBytes": 709936
     },
     "watchman-y": {
       "high": {

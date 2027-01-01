@@ -17,8 +17,8 @@ export interface Group { file: string; fill: number; looks: readonly Look[] }
 export const GROUPS: Record<Kind, Group> = {
   // lantern woman. a: hair in a bun · b: felt beret
   X: { file: 'lantern-x', fill: 0.10, looks: [
-    { variant: 'a', height: 1 }, { variant: 'b', coat: '#4d5866', skin: '#f2dfd3', height: 0.97 },
-    { variant: 'b', coat: '#3f5f72', height: 1.02 }, { variant: 'a', coat: '#4a5a4c', skin: '#e3cbbb', height: 0.96 } ] },
+    { variant: 'a', height: 1 }, { variant: 'b', coat: '#566060', skin: '#f2dfd3', height: 0.97 },
+    { variant: 'b', coat: '#3d5f6b', height: 1.02 }, { variant: 'a', coat: '#4a5a4c', skin: '#e3cbbb', height: 0.96 } ] },
   // watchman. a: clean cheeks, short goatee · b: full dark beard
   Y: { file: 'watchman-y', fill: 0.15, looks: [
     { variant: 'a', height: 1 }, { variant: 'b', coat: '#d6b356', skin: '#ecd6c8', height: 0.955 },

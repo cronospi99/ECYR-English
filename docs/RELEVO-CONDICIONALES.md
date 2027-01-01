@@ -1,6 +1,6 @@
 # Relevo para Duet: juego de condicionales (el río)
 
-**Estado al 1 de enero de 2027, 02:40 UTC.** Se actualiza en cada avance; el último commit que toca este archivo dice qué
+**Estado al 1 de enero de 2027, 02:50 UTC.** Se actualiza en cada avance; el último commit que toca este archivo dice qué
 tan reciente es. Si una sesión se corta por el límite de uso, lo que haya sin guardar se pierde, pero lo de aquí no.
 
 ## Empieza aquí
@@ -41,8 +41,7 @@ Todo en `src/features/conditionals/`.
 | Escena 3D | `scene/` | Terminada |
 | Interfaz | `Game.tsx`, `ui/`, `feedback.ts` | Funciona completa; faltan ajustes visuales |
 | Unión escena + física | `ui/sceneAdapter.ts`, `ui/Stage.tsx`, `ui/flags.ts` | Empezada. Se ve con `?scene=real`; por defecto sale la vista de bloques |
-| Personaje Y | `public/models/conditionals/`, `scripts/conditionals-people/` | Terminado, con retoques pendientes |
-| Personajes X y Z | `scripts/conditionals-people/wear_x.py`, `wear_z.py` | Modelos generados, sin revisar |
+| Personajes | `people/`, `public/models/conditionals/`, `scripts/conditionals-people/` | Terminados; falta unirlos al juego |
 
 Principio que no se rompe: **la lógica decide, la física actúa.** La física y la escena solo representan el estado.
 
@@ -65,11 +64,10 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
 - [ ] Pausa con fondo al ~45 %. Sin deslizamiento interno en 360x640 en el caso normal.
 
 ### 3. Personajes
-- [ ] Módulo del juego en `people/` (cargar, clonar compartiendo malla, tinte, clips, farol, liberar memoria).
-- [ ] X: mujer adulta, capa **oscura** (salió roja: cambiarla) y farol ámbar; rema. Z: hombre, delantal de cuero y bidón rojo; no rema.
-- [ ] Nadie gemelo: variante de barba, pelo o sombrero por persona. Un cuerpo distinto por grupo.
-- [ ] Y: amarillo estable (`#d9b23a`–`#e0bd4a`) con luz cálida y fría; un pie baja 16 mm; compresión en el pecho.
-- Por persona: ≤8.000 triángulos en media, ≤3.000 en baja, 2 materiales, ≤700 KB.
+- [x] Módulo `people/` (`loadPeople`, `create`, `play`, `lampPosition`, `dispose`) y los tres grupos con variantes.
+- [ ] Revisar dentro del juego que el amarillo de Y no se vea ocre (`fill` en `people/looks.ts`).
+- Las dos personas de cada grupo comparten cara; cambian barba, gorro, tono de piel, talla y color.
+- Al acabar `step`, mover `root` los 0,8 m de `travel`; Z pasa después a `rest`. El farol no crea luz: la pone quien integra.
 
 ### 4. Unir y validar
 - [ ] Escena real por defecto, con la vista de bloques o 2D como respaldo si no hay WebGL.

@@ -3,7 +3,7 @@
 Los GLB de esta carpeta se generan con `scripts/conditionals-people/`. Combinan dos obras con licencia MIT:
 
 - **Cuerpo, cara y clips base:** Microsoft Rocketbox (https://github.com/microsoft/Microsoft-Rocketbox), modificados.
-- **Vestuario y remo:** esculpidos con código adaptado de la skill `game-creator`.
+- **Vestuario, remo, farol y bidón:** modelados con código adaptado de la skill `game-creator`.
   Copyright (c) 2026 Enrique Rocha (@soyenriquerocha) – MIT
 
 ---
