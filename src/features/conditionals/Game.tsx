@@ -164,7 +164,7 @@ export default function Game({ onExit }: { onExit?: () => void }) {
           <Stage scene={toScene(s.state, rules.def.people, rules.seats(s.state), load)} event={s.event} holo={s.holo} reducedMotion={still} lights={lights} onPick={onPick} quality={quality} paused={paused} focus={focus} onImpact={impact} choosing={!ended && s.phase.k === 'cross'} celebrate={party} onCelebrated={onCelebrated} onKind={onKind} />
           {!ended && (
           <div className="cnd-legend">
-            {KINDS.filter((k) => rules.def.people[k] > 0).map((k) => <span key={k}><Medallion kind={k} />{crewChip(k)}</span>)}
+            {KINDS.filter((k) => rules.def.people[k] > 0).map((k) => <span key={k}><Medallion kind={k} />{crewChip(k, rules.def.people[k])}</span>)}
           </div>
           )}
         </div>

@@ -59,7 +59,7 @@ function person(k: Kind, index = 0) {
   body.position.y = 0.48;
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 12), mat(0xc9a27e));
   head.position.y = 1.05;
-  const tag = label(crewName(k, index));
+  const tag = label(crewName(k, index)[0]);
   tag.position.y = 1.55;
   g.add(body, head, tag);
   if (k === 'X') {
@@ -344,7 +344,7 @@ function createStage(canvas: HTMLCanvasElement) {
         // on a finished trip the riders already count on the other bank
         const rank = travelling
           ? (ridingSide === 0 ? i - (s.far[kind] - onBoard) : i - s.far[kind])
-          : (ridingSide === 0 ? i - s.far[kind] : far ? i : -1);
+          : (ridingSide === 0 ? i - s.far[kind] : far ? s.far[kind] - 1 - i : -1);
         if (riding && rank >= 0 && rank < onBoard) {
           const seat = SEATS[seatNo++ % SEATS.length];
           const on = new THREE.Vector3(raft.position.x + seat[0], raft.position.y + 0.1, raft.position.z + seat[1]);
