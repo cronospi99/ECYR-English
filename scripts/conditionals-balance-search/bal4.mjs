@@ -26,7 +26,7 @@ const GEN = {
 };
 const fullInfo = (room) => { const ws = W.worldsOf(room), ms = R.measuresOf(room), by = new Map(); for (const w of ws) { const k = ms.map((m) => R.read(room, m, w)).join(); if (!by.has(k)) by.set(k, []); by.get(k).push(w); } const ls = R.loadingsOf(room); return [...by.values()].every((c) => ls.some((l) => c.every((w) => !R.trouble(room, l, w)))); };
 const t0 = Date.now(), want = +(process.argv[4] ?? 4), out = [], seen = new Set(); let tried = 0;
-while (Date.now() - t0 < 100000) { const [id, room] = GEN[process.argv[2]](); if (seen.has(id)) continue; seen.add(id); tried++; if (!fullInfo(room)) continue;
+while (Date.now() - t0 < +(process.env.MS ?? 100000)) { const [id, room] = GEN[process.argv[2]](); if (seen.has(id)) continue; seen.add(id); tried++; if (!fullInfo(room)) continue;
   const t = performance.now(), S = V.createSolver(room), b = S.best(S.everything), ms = performance.now() - t; if (b.togo < want || ms > 600) continue;
   const one = V.createSolver(room, R.measuresOf(room).filter((m) => m.k === 'scale' ? m.left.length === 1 && m.right.length === 1 : m.pieces.length === 1)), d1 = one.best(one.everything).togo;
   // a best game: which readings come out
