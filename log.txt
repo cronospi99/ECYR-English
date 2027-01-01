@@ -1,0 +1,4 @@
+     low:homecoming: 3 accidents; 65 draws (beat 6), 110508 triangles at most; closest pictures strain/drop 8.5%, spill/drop 9.7%, spill/strain 11.6%; after going back 0.3%
+ok   low:homecoming: 7/7
+     medium:homecoming: 3 accidents; 78 draws (beat 6), 259643 triangles at most; closest pictures strain/drop 7.7%, spill/drop 9.6%, spill/strain 11.9%; after going back 0.3%
+ok   medium:homecoming: 7/7
