@@ -6,7 +6,7 @@ import { Builder, bevelBox, lathe, tube, type RGB, type Raw } from '../scene/bui
 import { BRONZE, IRON, PAINT, pipe, type P3 } from '../scene/kit';
 import { GLOW, KIND } from '../scene/materials';
 import { along, plate, slice, strip, turned, type P2 } from './solids';
-import { LAY, LAY_KEY, MODULE, PITCH, REACH, SECTOR_TEETH, TRAVEL, Z, radius, teeth } from './gears';
+import { FIRST, LAY, LAY_KEY, MODULE, REACH, SECTOR_TEETH, TRAVEL, Z, rack, radius, teeth } from './gears';
 import { C, COPPER, DULL, EYES, EYE_R, GOLD, HINGE, HOLE, OLD_BRONZE, TAU, studs } from './model';
 
 const STEEL: RGB = [0.42, 0.4, 0.36], BLACK: RGB = [0.012, 0.011, 0.01];
@@ -44,7 +44,7 @@ export function buildFrame(b: Builder, fine: boolean) {
 
 /** The leaf: a thick stepped plug with its rubber, a recessed plate for the works, and a wet side of its own. */
 export function buildLeaf(fine: boolean) {
-  const b = new Builder(fine), seg = fine ? 64 : 36, cy = C.y, at: P3 = [0, cy, 0], eye = fine ? 40 : 20;
+  const b = new Builder(fine), seg = fine ? 64 : 32, cy = C.y, at: P3 = [0, cy, 0], eye = fine ? 40 : 20;
   b.patina = -0.26; // clean plates; the verdigris stays where pieces meet
   b.add('metal', turned([[0, -0.66], [0.4, -0.66], [0.46, -0.6], [2.05, -0.6], [2.12, -0.72], [2.32, -0.72], [2.44, -0.64], [2.44, -0.44], [2.56, -0.4], [2.58, -0.2], [2.68, -0.17], [2.68, -0.06], [2.97, -0.05], [2.97, 0.02], [2.93, 0.04], [2.93, 0.1], [2.97, 0.12], [2.97, 0.2], [2.91, 0.25], [2.66, 0.25], [2.61, 0.19], [2.6, 0.04], [0, 0.04]], seg, 0.02), { at, color: OLD_BRONZE, kind: 0.1 });
   b.add('stone', turned([[2.9, -0.05], [2.9, -0.1], [2.87, -0.13], [2.79, -0.13], [2.76, -0.1], [2.76, -0.05]].map(([r, z]): P2 => [r, z]).reverse(), seg, 0.012), { at, color: BLACK, kind: KIND.cast }); // rubber joint
@@ -94,10 +94,13 @@ export function buildLeaf(fine: boolean) {
     b.add('metal', plate([[-2.5, -0.2], [-3.2, -0.2], [-3.2, 0.2], [-2.5, 0.2]], 0.3, 0.02), { at: [0, y, -0.06], color: DULL, kind: 0.2 });
   }
   // bridge over the gears: it holds the far end of the three shafts
-  const [l, r] = LAY.map((a): P2 => [Math.cos(a) * REACH, Math.sin(a) * REACH]), top: P2 = [0, 1.02];
-  for (const [p, q] of [[l, [0, 0]], [r, [0, 0]], [[0, 0], top]] as [P2, P2][]) b.add('metal', strip([p[0], cy + p[1]], [q[0], cy + q[1]], 0.13, 0.06, 0.016), { at: [0, 0, 0.765], color: BRONZE, kind: 0 });
-  for (const p of [l, r, top]) { b.add('metal', turned([[0.1, 0.755], [0.1, 0.85], [0.07, 0.87], [0.045, 0.87], [0.04, 0.9], [0, 0.905]], fine ? 18 : 10, 0.01), { at: [p[0], cy + p[1], 0], color: GOLD, kind: -0.1 }); }
-  b.add('metal', turned([[0.08, 0.1], [0.08, 0.77], [0, 0.77]], 12, 0.01), { at: [top[0], cy + top[1], 0], color: STEEL });
+  const out = (d: number) => LAY.map((a): P2 => [Math.cos(a) * d, Math.sin(a) * d]), feet: P2[] = [...out(1.29), [0, 1.02]];
+  for (const q of feet) {
+    b.add('metal', strip([0, cy], [q[0], cy + q[1]], 0.13, 0.06, 0.016), { at: [0, 0, 0.765], color: BRONZE, kind: 0 });
+    b.add('metal', turned([[0.13, 0.04], [0.13, 0.13], [0.07, 0.16], [0.07, 0.765]], fine ? 14 : 8, 0.01), { at: [q[0], cy + q[1], 0], color: STEEL }); // pillar, outside the reach of gears and racks
+    b.add('metal', turned([[0.1, 0.755], [0.1, 0.85], [0.07, 0.87], [0, 0.875]], 6, 0.01), { at: [q[0], cy + q[1], 0], color: GOLD, kind: -0.1 });
+  }
+  for (const p of out(REACH)) b.add('metal', turned([[0.11, 0.755], [0.11, 0.85], [0.08, 0.87], [0.045, 0.87], [0.04, 0.9], [0, 0.905]], fine ? 18 : 10, 0.01), { at: [p[0], cy + p[1], 0], color: GOLD, kind: -0.1 }); // bearings of the lay shafts
   b.add('metal', turned([[0.16, 0.755], [0.16, 0.86], [0.1, 0.87], [0.1, 0.8]], fine ? 24 : 12, 0.01), { at, color: GOLD, kind: -0.1 });
   b.walls.push([-2.1, cy - 2.1, -0.5, 2.1, cy + 2.1, 0.04], ...EYES.map(([x, y]) => [x - 0.45, y - 0.45, 0.04, x + 0.45, y + 0.45, 0.2]), [-0.5, cy - 0.5, 0.1, 0.5, cy + 0.5, 0.5]);
   b.shade(0.5, 14);
@@ -145,25 +148,23 @@ export function buildLay(fine: boolean, k: number) {
   b.add('metal', wheelGear(Z.lay, 0.08, 0.13, 5), { at: [0, 0, 0.62], color: k ? COPPER : GOLD, kind: -0.1 });
   b.add('metal', turned([[radius(Z.lay) - 2.1 * MODULE, 0.69], [radius(Z.lay) - 2.1 * MODULE, 0.715], [radius(Z.lay) - 2.9 * MODULE, 0.715], [radius(Z.lay) - 2.9 * MODULE, 0.69]], fine ? 40 : 20, 0.006), { color: BRONZE, kind: -0.1 });
   b.add('metal', plate(teeth(Z.back, LAY_KEY[k]), 0.08, 0.008), { at: [0, 0, 0.5], color: BRONZE, kind: -0.1 });
-  b.add('metal', turned([[0.055, 0.1], [0.055, 0.6], [0.13, 0.61], [0.13, 0.735], [0.09, 0.75], [0, 0.75]], fine ? 16 : 9, 0.01), { color: STEEL, kind: -0.2 });
+  b.add('metal', turned([[0.05, 0.47], [0.075, 0.48], [0.075, 0.6], [0.13, 0.61], [0.13, 0.735], [0.09, 0.75], [0, 0.75]], fine ? 16 : 9, 0.01), { color: STEEL, kind: -0.2 });
   b.shade(0.2, 8);
   return b;
 }
 /** Main gear and, behind it, the sector that finds the racks one by one. */
 export function buildMain(fine: boolean) {
-  const b = new Builder(fine), p = (2 * Math.PI) / Z.sector;
+  const b = new Builder(fine);
   b.add('metal', wheelGear(Z.main, 0.08, 0.14, 4), { at: [0, 0, 0.5], color: COPPER, kind: -0.1 });
-  b.add('metal', plate(teeth(Z.sector, -(SECTOR_TEETH - 0.5) * p, SECTOR_TEETH, radius(Z.sector) - 2.6 * MODULE), 0.1, 0.01), { at: [0, 0, 0.35], color: GOLD, kind: -0.1 });
+  b.add('metal', plate(teeth(Z.sector, FIRST, -SECTOR_TEETH, radius(Z.sector) - 2.6 * MODULE), 0.1, 0.01), { at: [0, 0, 0.35], color: GOLD, kind: -0.1 });
   b.add('metal', turned([[0.16, 0.1], [0.16, 0.6], [0.09, 0.61]], fine ? 20 : 10, 0.01), { color: STEEL, kind: -0.2 });
   b.shade(0.2, 8);
   return b;
 }
 /** Bolt that points to +X: rack, rod, stop collar and a thick head. Four of them are drawn at once, turned about the centre. */
 export function buildBolt(fine: boolean) {
-  const b = new Builder(fine), n = fine ? 18 : 9, r = radius(Z.sector), bar: P2[] = [[-0.14, AXIS + 0.1], [-0.14, r + 1.25 * MODULE]];
-  for (let k = 0; k <= SECTOR_TEETH; k++) { const x = k * PITCH; bar.push([x - 0.33 * PITCH, r + 1.2 * MODULE], [x - 0.14 * PITCH, r - MODULE], [x + 0.14 * PITCH, r - MODULE], [x + 0.33 * PITCH, r + 1.2 * MODULE]); }
-  bar.push([TRAVEL + 0.18, r + 1.25 * MODULE], [TRAVEL + 0.18, AXIS + 0.1]);
-  b.add('metal', plate(bar, 0.1, 0.01), { at: [0, 0, 0.35], color: STEEL, kind: -0.2 });
+  const b = new Builder(fine), n = fine ? 18 : 9;
+  b.add('metal', plate(rack(AXIS + 0.1), 0.1, 0.01), { at: [0, 0, 0.35], color: STEEL, kind: -0.2 });
   const rod = (p: P2[], color: RGB, kind = -0.2) => b.add('metal', along('x', turned(p, n, 0.014)), { at: [0, AXIS, LIFT], color, kind });
   rod([[0, 0.74], [0.072, 0.74], [0.072, 2.1]], GOLD);
   const stop = 1.66 + TRAVEL; // it lands on the bracket when the bolt is all the way in

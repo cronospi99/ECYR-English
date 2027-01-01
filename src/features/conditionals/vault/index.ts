@@ -19,7 +19,7 @@ export interface VaultFrame { width: number; height: number; free?: { x: number;
 export interface OpenOptions { quick?: boolean; plan?: Plan; onCue?: (name: Cue, seconds: number) => void }
 
 const TIERS = {
-  low: { fine: false, dpr: 1.25, pixels: 0.8e6, shadow: 1024, mips: 3, mirror: 0, points: 0.4, jets: 16, grid: [36, 36], round: [36, 26] },
+  low: { fine: false, dpr: 1.25, pixels: 0.8e6, shadow: 1024, mips: 3, mirror: 0, points: 0.4, jets: 16, grid: [32, 30], round: [30, 20] },
   medium: { fine: true, dpr: 1.5, pixels: 1.6e6, shadow: 1536, mips: 4, mirror: 0.42, points: 1, jets: 34, grid: [60, 54], round: [52, 38] },
   high: { fine: true, dpr: 2, pixels: 3e6, shadow: 2048, mips: 5, mirror: 0.5, points: 1, jets: 34, grid: [84, 76], round: [80, 60] },
 } as const;
@@ -49,6 +49,7 @@ export function createVaultView(canvas: HTMLCanvasElement, { tier: wanted = 'med
   tunnel.visible = false; tunnel.traverse((o) => { o.castShadow = false; });
   const leaf = new THREE.Group(), body = new THREE.Group(), works = new THREE.Group(), wheel = assemble(buildWheel(T.fine), mats), lay = [0, 1].map((k) => assemble(buildLay(T.fine, k), mats)), mainGear = assemble(buildMain(T.fine), mats);
   leaf.position.set(HINGE.x, 0, HINGE.z); body.position.set(-HINGE.x, 0, -HINGE.z); works.position.set(C.x, C.y, 0); leaf.add(body);
+  if (!T.fine) [...lay, mainGear].forEach((o) => o.traverse((m) => { m.castShadow = false; }));
   lay.forEach((o, k) => o.position.set(Math.cos(LAY[k]) * REACH, Math.sin(LAY[k]) * REACH, 0));
   const bolts = new THREE.InstancedMesh(buildBolt(T.fine).geometry('metal'), mats.metal, BOLTS);
   bolts.castShadow = bolts.receiveShadow = true; bolts.frustumCulled = false; bolts.name = 'bolts';
@@ -126,7 +127,8 @@ export function createVaultView(canvas: HTMLCanvasElement, { tier: wanted = 'med
     const live = (q: number) => 1 - 0.05 * (0.5 + 0.5 * Math.sin(t * 2.1 + q * 4)) - 0.05 * Math.max(0, Math.sin(t * 0.7 + q * 9)) * (0.5 + 0.5 * Math.sin(t * 6.3 + q));
     const dim = pose.lights, half = Math.ceil(BULBS.n / 2), lit = (k: number) => { const a = k < 0 ? pose.bulbs : k ? pose.bulbs.slice(-half) : pose.bulbs.slice(0, half); return a.reduce((x, y) => x + y, 0) / a.length; };
     lampLights.forEach(([l, p], i) => { const green = i > 3; l.intensity = p * (green ? (0.55 + 0.45 * dim) * (1 + 0.25 * pose.steam) : dim) * live(i) * (i === 2 || i === 3 ? lit(T.fine ? i - 2 : -1) : 1); });
-    deep.intensity = pose.leaf > 0.001 ? 46 * pose.tunnel : 0; row.on.array.set(pose.bulbs); row.on.needsUpdate = true; (tubes.material as THREE.ShaderMaterial).uniforms.uGain.value = 0.7 + 0.3 * dim + 0.35 * pose.steam;
+    const out = 1 - pose.tunnel, wash = out * (0.35 + 0.65 * dim); // first the lamps of the passage, then what the water throws back on the leaf
+    deep.intensity = pose.leaf > 0.001 ? 46 * pose.tunnel + 11 * wash : 0; deep.color.setRGB(1 - 0.55 * out, 0.41 + 0.5 * out, 0.13 + 0.72 * out); deep.position.set(1.2 * out, C.y + 0.9 - 0.5 * out, -3.4 + 5.6 * out); row.on.array.set(pose.bulbs); row.on.needsUpdate = true; (tubes.material as THREE.ShaderMaterial).uniforms.uGain.value = 0.7 + 0.3 * dim + 0.35 * pose.steam;
     key.intensity = 300 * (0.45 + 0.55 * dim);
     glow.value = [dim * live(0), dim * live(2), 1, pose.tunnel, 0.55 + 0.45 * dim, 0.62 + 0.3 * dim, 1, 1];
     u.uLampC.value.forEach((v, i) => v.copy(lampBase[i]).multiplyScalar((i < 4 ? dim : 0.6 + 0.4 * dim) * live(i) * (i < 6 ? hazeOf[i] : i === 6 ? (pose.leaf > 0.05 ? pose.tunnel * Math.min(1, pose.leaf) : 0) : 1) * (i === 2 || i === 3 ? lit(i - 2) : 1)));

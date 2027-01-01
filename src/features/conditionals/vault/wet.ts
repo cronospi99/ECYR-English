@@ -183,7 +183,7 @@ vec3 at(float a, float v, int i, out vec4 f){
   // the leaf is in the way: what reaches it runs along its wet side
   vec2 nl=vec2(sin(uLeaf),-cos(uLeaf)); float d=dot(p.xz-vec2(${HINGE.x.toFixed(2)},${HINGE.z.toFixed(2)}),nl), hit=max(0.,1.22-d)*step(.1,uLeaf)*step(-.7,z); p.xz+=nl*hit;
   f=vec4(c,smoothstep(0.,.9,under),min(hit,1.),n); return p; }
-void main(){ int i=gl_InstanceID; vec4 f,x; float a=position.x, v=position.y; vec3 p=at(a,v,i,f), pa=at(a+.07,v,i,x), pv=at(a,min(v+.02,.995),i,x), pb=at(a,v-.02,i,x); vec3 n=cross(pa-p,pv-pb); vN=normalize(mix(normalize(n+vec3(0.,1e-5,0.)),vec3(0.,.15,.98),smoothstep(.72,.95,f.x))); vP=p; vF=f; vI=float(i); gl_Position=uBody[i]<.01?vec4(2.,2.,2.,1.):projectionMatrix*viewMatrix*vec4(p,1.); }`,
+void main(){ int i=gl_InstanceID; vec4 f,x; float a=position.x, v=position.y; vec3 p=at(a,v,i,f), pa=at(a+.07/max(cos(f.x*1.5708),.10),v,i,x), pv=at(a,min(v+.02,.995),i,x), pb=at(a,v-.02,i,x); vec3 n=cross(pv-pb,pa-p); vN=normalize(mix(normalize(n+vec3(0.,1e-5,0.)),vec3(0.,.15,.98),smoothstep(.70,1.,f.x))); vP=p; vF=f; vI=float(i); gl_Position=uBody[i]<.01?vec4(2.,2.,2.,1.):projectionMatrix*viewMatrix*vec4(p,1.); }`,
     fragmentShader: /* glsl */ `uniform float uTime,uLine; uniform vec2 uNose,uBody; ${OPEN} ${LAMP_GLSL} varying vec3 vP,vN; varying vec4 vF; varying float vI;
 void main(){
   bool main_=vI>.5; if(vP.z<.12&&length(vP.xy-vec2(0.,${C.y.toFixed(2)}))>2.95) discard;

@@ -24,16 +24,28 @@ const dark = async (page) => { const src = `data:image/png;base64,${(await page.
 const gone = (page) => page.evaluate(() => { const r = vault.renderer; vault.dispose(); vault.dispose(); return { ...r.info.memory }; });
 const names = ['wheel', 'bolt', 'bolt', 'bolt', 'bolt', 'leak', 'unseal', 'flood', 'submerged', 'black'];
 
+{ // the gears: counted teeth, turned together, never one tooth inside another
+  const page = await lab('q=low&t=0'), g = await page.evaluate(async () => { const G = await import('/src/features/conditionals/vault/gears.ts'), T = await import('/src/features/conditionals/vault/timeline.ts');
+    const inside = (p, [x, y]) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if (p[i][1] > y !== p[j][1] > y && x < ((p[j][0] - p[i][0]) * (y - p[i][1])) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
+    const put = (p, a, x = 0, y = 0) => p.map(([u, v]) => [u * Math.cos(a) - v * Math.sin(a) + x, u * Math.sin(a) + v * Math.cos(a) + y]), mid = (p) => p.flatMap((a, i) => { const b = p[(i + 1) % p.length]; return [a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]]; }), hits = (a, b) => mid(a).filter((q) => inside(b, q)).length + mid(b).filter((q) => inside(a, q)).length;
+    const { Z, REACH, LAY, MODULE } = G, end = G.wheelOf(G.END), sector = G.teeth(Z.sector, G.FIRST, -G.SECTOR_TEETH, G.radius(Z.sector) - 2.6 * MODULE); let clash = 0, racks = 0;
+    const rack = G.rack(0.7), bar = (w, i) => put(rack.map(([x, y]) => [x - G.pulled(w, i), y]), G.BOLT_ANGLE[i]); let bars = 0;
+    for (let n = 0; n <= 400; n++) { const w = (end * n) / 400; for (const k of [0, 1]) { const x = Math.cos(LAY[k]) * REACH, y = Math.sin(LAY[k]) * REACH, a = G.layOf(w, k); clash += hits(put(G.teeth(Z.hand), w), put(G.teeth(Z.lay), a, x, y)) + hits(put(G.teeth(Z.main), G.mainOf(w)), put(G.teeth(Z.back, G.LAY_KEY[k]), a, x, y)); }
+      for (let i = 0; i < 4; i++) { racks += hits(put(sector, G.mainOf(w)), bar(w, i)); bars += hits(bar(w, i), bar(w, (i + 1) % 4)); } }
+    const p = T.rest(), run = [T.LONG, T.SHORT].map((L) => { let back = 0, last = 0; for (let t = 0; t < 7; t += 0.005) { T.poseAt(t, L, p); if (t > L.bolts[0] / 2000 + 0.4 && t < L.bolts[3] / 1000) back = Math.min(back, p.wheel - last); last = p.wheel; } return { back, out: [0, 1, 2, 3].map((i) => { T.poseAt(L.bolts[i] / 1000 + 1e-4, L, p); return G.pulled(p.wheel, i) / G.TRAVEL; }) }; });
+    return { clash, racks, bars, run }; });
+  console.log('gears', JSON.stringify(g)); check('no tooth enters another gear', g.clash === 0, g.clash); check('no tooth enters a rack', g.racks === 0, g.racks); check('no rack crosses the next', g.bars === 0, g.bars); check('every bolt is fully out when its blow sounds', g.run.every((r) => r.out.every((x) => x > 0.999)), JSON.stringify(g.run)); check('the wheel never turns back once it gives', g.run.every((r) => r.back > -1e-6), JSON.stringify(g.run)); await page.close();
+}
 for (const [q, draws, tris] of [['low', 55, 90000], ['medium', 90, 220000]]) { // budgets, along the whole film
   const page = await lab(`q=${q}&t=0`);
-  const top = await page.evaluate(() => { let calls = 0, triangles = 0; for (const t of [0, 1, 2, 2.8, 3.3, 3.7, 4, 4.2, 4.4, 4.7]) { vault.still(t); const s = vault.stats(); calls = Math.max(calls, s.calls); triangles = Math.max(triangles, s.triangles); } return { calls, triangles }; });
+  const top = await page.evaluate(() => { let calls = 0, triangles = 0; for (const t of [0, 1, 2, 3.2, 3.7, 4.3, 4.7, 4.95, 5.1, 5.4, 5.7, 6, 6.3]) { vault.still(t); const s = vault.stats(); calls = Math.max(calls, s.calls); triangles = Math.max(triangles, s.triangles); } return { calls, triangles }; });
   console.log(q, top); check(`${q} draws`, top.calls <= draws, top.calls); check(`${q} triangles`, top.triangles <= tris, top.triangles);
   const m = await gone(page); check(`${q} memory`, m.geometries === 0 && m.textures === 0, JSON.stringify(m)); await page.close();
 }
 { // the long one, pressed twice, on the times of the plan
   const page = await lab('q=low'), r = await page.evaluate(async () => { const a = lab.open({}), b = vault.open({}); await a; return { same: a === b, cues, ms: performance.now() - t0 }; });
   check('double click is one film', r.same); check('cues in order', r.cues.map((c) => c[0]).filter((c) => c !== 'bolt').join() === names.filter((c) => c !== 'bolt').join() && r.cues.length === names.length, JSON.stringify(r.cues));
-  check('cues near their time', r.cues.every(([, t, ms]) => ms >= t * 1000 - 5 && ms < t * 1000 + 700), JSON.stringify(r.cues)); check('length', r.ms >= 4890 && r.ms < 6400, r.ms);
+  check('cues near their time', r.cues.every(([, t, ms]) => ms >= t * 1000 - 5 && ms < t * 1000 + 700), JSON.stringify(r.cues)); check('length', r.ms >= 6910 && r.ms < 8600, r.ms);
   check('ends in total black', (await dark(page)) === 0, await dark(page));
   await page.evaluate(() => vault.reset()); await page.waitForTimeout(400); check('comes back to the closed door', (await dark(page)) > 90); await page.close();
 }

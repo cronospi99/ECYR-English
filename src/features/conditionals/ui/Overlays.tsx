@@ -1,6 +1,6 @@
 /* Pause, settings, notebook and the confirmation panel. */
 import { useState, type CSSProperties, type ReactNode } from 'react';
-import { t } from '@/lib/gameLang';
+import { t, tx } from '@/lib/gameLang';
 import { feedback } from '../feedback';
 import * as S from '../session';
 import { KINDS } from '../rules';
@@ -11,7 +11,7 @@ import type { Confirm } from './flow';
 import { DIFFICULTY } from './Menu';
 import { setSettings, useSettings, type Quality, type Settings } from './settings';
 
-interface PauseProps { s: S.Session; onResume: () => void; onRestart: () => void; onSettings: () => void; onNotebook: () => void; onLevels: () => void }
+interface PauseProps { s: S.AnySession; onResume: () => void; onRestart: () => void; onSettings: () => void; onNotebook: () => void; onLevels: () => void }
 export function Pause({ s, onResume, onRestart, onSettings, onNotebook, onLevels }: PauseProps) {
   const rules = S.rules(s);
   const across = KINDS.reduce((a, k) => a + s.state.far[k], 0), everyone = KINDS.reduce((a, k) => a + rules.def.people[k], 0);
@@ -23,7 +23,7 @@ export function Pause({ s, onResume, onRestart, onSettings, onNotebook, onLevels
         <p>
           <b>{t(...DIFFICULTY[s.difficulty].name)}</b>
           <span>{t('Tides', 'Mareas')}: {s.state.tides}</span>
-          <span>{t('Across', 'Cruzaron')}: {across}/{everyone}</span>
+          <span>{tx(S.packFor(s).ui.done)}: {across}/{everyone}</span>
         </p>
         <TideBar tides={s.state.tides} best={rules.optimum} />
       </div>
@@ -121,7 +121,7 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
   );
 }
 
-export function ReviewList({ s }: { s: S.Session }) {
+export function ReviewList({ s }: { s: S.AnySession }) {
   if (!s.review.length) return <p>{t('Nothing to review so far.', 'Nada que repasar por ahora.')}</p>;
   return (
     <>
@@ -141,7 +141,7 @@ export function ReviewList({ s }: { s: S.Session }) {
 
 const TABS = ['laws', 'fixed'] as const;
 
-export function Notebook({ s, onClose }: { s: S.Session; onClose: () => void }): ReactNode {
+export function Notebook({ s, onClose }: { s: S.AnySession; onClose: () => void }): ReactNode {
   const [tab, setTab] = useState<(typeof TABS)[number]>('laws');
   const names = { laws: t('Laws', 'Leyes'), fixed: t('Corrected', 'Corregidas') };
   const pick = (next: (typeof TABS)[number]) => { if (next !== tab) { feedback.emit('select'); setTab(next); } };

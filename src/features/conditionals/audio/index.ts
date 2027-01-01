@@ -4,15 +4,19 @@ import { ctx } from '@/features/events/audio';
 import type { DataOf, FeedbackEvent, Score, ScoreScene } from '../feedback';
 import { doorTimes, type DoorPlan } from './door';
 import type { Engine, Impact, RiverState } from './engine';
-import type { StyleId } from './score';
+import type { ScoreMap, StyleId } from './score';
 
 export type { DoorPlan } from './door';
 export type { Impact, RiverState } from './engine';
-export type { StyleId } from './score';
+export type { ScoreMap, StyleId } from './score';
 export interface RiverScore extends Score {
   /** `actions` and `aboard` are optional; send them and reload, undo and restart sound right. */
   state(state: RiverState): void;
   impact(hit: Impact): void;
+  /** Lift only: the speed of the cabin every frame (0 at rest, about 1 on a ride, over 1 when it bolts). */
+  ride(speed: number, options?: { runaway?: boolean }): void;
+  /** Same score, other map (for a caller that keeps one score for the whole game). */
+  setMap(map: ScoreMap): void;
   /** When to emit the cues of the hatch (ms from now), on the beat of the menu tune. Works without sound too.
       To skip: emit `black`, then `reveal` (or only `reveal`). */
   doorPlan(options?: { fast?: boolean }): DoorPlan;
@@ -21,8 +25,10 @@ export interface RiverScore extends Score {
   onLamps(listener: (delaysMs: number[]) => void): () => void;
 }
 
-/** `style`: 'machine' (the user's choice, default) or 'swing'; both play the same hook. */
-export function createScore({ style }: { style?: StyleId } = {}): RiverScore {
+/** `style`: 'machine' (the user's choice, default) or 'swing'; both play the same hook.
+    `map`: 'river' (default) or 'lift', which has its own band. */
+export function createScore({ style, map: first = 'river' }: { style?: StyleId; map?: ScoreMap } = {}): RiverScore {
+  let map: ScoreMap = first;
   let audio: AudioContext | null = null;
   let engine: Engine | null = null;
   let loading = false, disposed = false, started = false, paused = false;
@@ -52,11 +58,13 @@ export function createScore({ style }: { style?: StyleId } = {}): RiverScore {
       engine = createEngine(audio, audio.destination, {
         seed: Date.now() % 100000,
         style,
+        map,
         onLamps: (times) => {
           const delays = times.map((t) => Math.max(0, Math.round((t - audio!.currentTime) * 1000)));
           lampListeners.forEach((f) => f(delays));
         },
       });
+      engine.setMap(map);
       engine.setMusic(music); engine.setSfx(sfx); engine.scene(scene);
       if (state) engine.state(state);
       if (started && !document.hidden) { engine.start(); clock(true); }
@@ -96,6 +104,8 @@ export function createScore({ style }: { style?: StyleId } = {}): RiverScore {
       run((e) => e.cue(event, data));
     },
     impact(hit) { if (engine) engine.impact(hit); },
+    ride(speed, options) { engine?.ride(speed, options); },
+    setMap(next) { map = next; engine?.setMap(next); },
     doorPlan({ fast = false } = {}) { return engine?.doorPlan(fast) ?? doorTimes(fast, 0, style); },
     onLamps(f) { lampListeners.add(f); return () => { lampListeners.delete(f); }; },
     preview(event) { this.unlock(); run((e) => e.cue(event)); },

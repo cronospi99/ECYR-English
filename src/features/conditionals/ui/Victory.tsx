@@ -2,7 +2,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { t, tx } from '@/lib/gameLang';
 import { feedback } from '../feedback';
-import { wayKey, type DifficultyId } from '../rules';
 import * as S from '../session';
 import { Star } from './Art';
 import { Btn } from './bits';
@@ -12,21 +11,17 @@ import { ReviewList } from './Overlays';
 import { read, starsKey, waysKey, write } from './storage';
 import { En, Gloss, Plate, Why } from './text';
 
-const wayName = (w: string, d: DifficultyId) => {
-  const guide = w[1] === 'G' ? t('guide rope', 'cuerda guía') : t('no guide rope', 'sin cuerda guía');
-  return d === 'easy' ? guide : `${w[0] === 'R' ? t('strong raft', 'balsa reforzada') : t('basic raft', 'balsa sin reforzar')} + ${guide}`;
-};
-
 /** The step after this one, or null at the very end. */
-export function nextTarget(s: S.Session): Target | null {
-  if (s.difficulty === 'easy') return { difficulty: 'medium', variant: 0, quick: false };
-  if (s.difficulty === 'medium') return { difficulty: 'hard', variant: 0, quick: false };
-  return s.variant + 1 < S.caseCount('hard') ? { difficulty: 'hard', variant: s.variant + 1, quick: true } : null;
+export function nextTarget(s: S.AnySession): Target | null {
+  const { mapId } = s;
+  if (s.difficulty === 'easy') return { mapId, difficulty: 'medium', variant: 0, quick: false };
+  if (s.difficulty === 'medium') return { mapId, difficulty: 'hard', variant: 0, quick: false };
+  return s.variant + 1 < S.caseCount('hard', mapId) ? { mapId, difficulty: 'hard', variant: s.variant + 1, quick: true } : null;
 }
 
 interface Props {
-  s: S.Session;
-  set: (s: S.Session) => void;
+  s: S.AnySession;
+  set: (s: S.AnySession) => void;
   still: boolean;
   /** Delays in ms from the music; without sound, a fixed rhythm. */
   lamps: number[] | null;
@@ -37,22 +32,22 @@ interface Props {
 }
 
 export default function Victory({ s, set, still, lamps, onAgain, onLevels, onFinish }: Props) {
-  const rules = S.rules(s);
+  const rules = S.rules(s), map = S.packFor(s);
   const stars = rules.stars(s.state.tides);
-  const way = wayKey(s.state);
+  const way = rules.wayOf(s.state);
   const all = rules.ways();
-  const found = new Set([...read<string[]>(waysKey(s.difficulty, s.variant), []), way]);
+  const found = new Set([...read<string[]>(waysKey(s.difficulty, s.variant, s.mapId), []), way]);
   const e = s.phase.k === 'end' ? s.phase.epilogue : undefined;
   const next = nextTarget(s);
   const [word, setWord] = useState<string | null>(null);
   const [help, setHelp] = useState(false);
 
   useEffect(() => {
-    const wk = waysKey(s.difficulty, s.variant), sk = starsKey(s.difficulty, s.variant);
+    const wk = waysKey(s.difficulty, s.variant, s.mapId), sk = starsKey(s.difficulty, s.variant, s.mapId);
     const known = read<string[]>(wk, []);
     if (!known.includes(way)) write(wk, [...known, way]);
     if (stars > read<number>(sk, 0)) write(sk, stars);
-  }, [s.difficulty, s.variant, way, stars]);
+  }, [s.mapId, s.difficulty, s.variant, way, stars]);
 
   // the stars come down one at a time
   useEffect(() => {
@@ -70,7 +65,7 @@ export default function Victory({ s, set, still, lamps, onAgain, onLevels, onFin
         <p className="cnd-stars" role="img" aria-label={`${stars} / 3 ${t('stars', 'estrellas')}`}>
           {[0, 1, 2].map((i) => <span key={i} style={{ animationDelay: `${0.45 + i * 0.38}s` }}><Star on={i < stars} /></span>)}
         </p>
-        <h2 tabIndex={-1}><span className="cnd-deco">{t('Everybody got across!', '¡Todos cruzaron!')}</span></h2>
+        <h2 tabIndex={-1}><span className="cnd-deco">{tx(map.arrived)}</span></h2>
         <div className="cnd-fill" style={{ '--v': stars / 3 } as CSSProperties} aria-hidden><i /></div>
         <p className="cnd-sr" data-testid="result">{t(`Tides used: ${s.state.tides}. Best possible: ${rules.optimum}.`, `Mareas usadas: ${s.state.tides}. Mejor posible: ${rules.optimum}.`)}</p>
         <div className="cnd-score" aria-hidden>
@@ -104,12 +99,12 @@ export default function Victory({ s, set, still, lamps, onAgain, onLevels, onFin
         <div className="cnd-actions cnd-stack">
           {next && <Btn lit data-testid="next" onClick={() => onAgain(next)}>{s.difficulty === 'hard' ? t('Next case', 'Siguiente caso') : t('Next level', 'Siguiente nivel')}</Btn>}
           {!next && <Btn lit data-testid="finish" onClick={onFinish}>{t('Continue', 'Continuar')}</Btn>}
-          <Btn data-testid="again" onClick={() => onAgain({ difficulty: s.difficulty, variant: s.variant, quick: true })}>{t('Try another way', 'Probar otra forma')}</Btn>
+          <Btn data-testid="again" onClick={() => onAgain({ mapId: s.mapId, difficulty: s.difficulty, variant: s.variant, quick: true })}>{t('Try another way', 'Probar otra forma')}</Btn>
           <Btn data-testid="levels" onClick={onLevels}>{t('Levels', 'Niveles')}</Btn>
         </div>
         <h3>{t('Ways to win', 'Formas de ganar')} ({all.filter((w) => found.has(w)).length}/{all.length})</h3>
         <ul className="cnd-ways">
-          {all.map((w) => <li key={w} data-found={found.has(w)}>{found.has(w) ? `✓ ${wayName(w, s.difficulty)}` : `? ${t('not found yet', 'sin descubrir')}`}{w === way && ` (${t('this time', 'esta vez')})`}</li>)}
+          {all.map((w) => <li key={w} data-found={found.has(w)}>{found.has(w) ? `✓ ${tx(map.wayName(w, s.difficulty))}` : `? ${t('not found yet', 'sin descubrir')}`}{w === way && ` (${t('this time', 'esta vez')})`}</li>)}
         </ul>
         <details><summary>{t('To review', 'Para repasar')}</summary><ReviewList s={s} /></details>
         <details><summary>{t('Your path', 'Tu camino')}</summary><ol>{s.path.map((x, i) => <li key={i}>{tx(x.text)} <small>({x.tides > 0 ? '+' : ''}{x.tides})</small></li>)}</ol></details>

@@ -1,20 +1,21 @@
 /* Hangs the score (audio/) and the buzz on the feedback bus. */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { createScore, type DoorPlan, type Impact, type RiverScore } from '../audio';
+import { createScore, type DoorPlan, type Impact, type RiverScore, type ScoreMap } from '../audio';
 import { doorTimes } from '../audio/door';
 import { buzz, feedback, type ScoreScene, type ScoreState } from '../feedback';
 import { getSettings, useSettings } from './settings';
 
-export function useScore(scene: ScoreScene, state: ScoreState | null, paused: boolean) {
+export function useScore(map: ScoreMap, scene: ScoreScene, state: ScoreState | null, paused: boolean) {
   const settings = useSettings();
   const [score, setScore] = useState<RiverScore | null>(null);
   const unlocked = useRef(false);
   /** Beats on which to light the lamps of the far bank; null while there is no sound. */
   const [lamps, setLamps] = useState<number[] | null>(null);
 
+  const first = useRef(map);
   // the score is small (its synth is fetched at the first tap), so it is there before any tap
   useEffect(() => {
-    const made = createScore();
+    const made = createScore({ map: first.current });
     const off = made.onLamps(setLamps);
     setScore(made);
     return () => { off(); made.stop(); made.dispose(); };
@@ -29,14 +30,14 @@ export function useScore(scene: ScoreScene, state: ScoreState | null, paused: bo
   useEffect(() => {
     if (!score) return;
     // browsers only allow sound after a first touch or key
-    const first = () => {
+    const wake = () => {
       unlocked.current = true;
       score.unlock();
       score.start();
     };
-    if (unlocked.current || navigator.userActivation?.hasBeenActive) { first(); return; }
+    if (unlocked.current || navigator.userActivation?.hasBeenActive) { wake(); return; }
     const off = () => { removeEventListener('pointerdown', go, true); removeEventListener('keydown', go, true); };
-    const go = () => { off(); first(); };
+    const go = () => { off(); wake(); };
     addEventListener('pointerdown', go, true);
     addEventListener('keydown', go, true);
     return off;
@@ -47,6 +48,8 @@ export function useScore(scene: ScoreScene, state: ScoreState | null, paused: bo
     score?.setSfx(settings.sfxOn ? settings.sfx / 100 : 0);
   }, [score, settings.music, settings.musicOn, settings.sfx, settings.sfxOn]);
 
+  // one score for the whole game: each map has its own band
+  useEffect(() => { score?.setMap(map); }, [score, map]);
   useEffect(() => { score?.scene(scene); }, [score, scene]);
   const key = state && JSON.stringify(state);
   useEffect(() => { if (key) score?.state(JSON.parse(key) as ScoreState); }, [score, key]);

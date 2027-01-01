@@ -36,9 +36,8 @@ sobre y que los distractores sean falsos de verdad.
 - **Niveles:** before / after / when; *until, as soon as* con presente; *by the time* con perfectos.
 - **Cuidado:** en la parte de tiempo no va *will* (*as soon as the light turns green*), error típico de hispanohablantes.
 
-## Escenarios
-Deduction usa el muelle del río de noche; Balance y Sequence, la sala de máquinas del ascensor; Testimony, un set pequeño nuevo
-(sala de registros con tubos neumáticos). Mismos personajes, materiales, luces y música con variaciones.
+## Escenarios y música
+Cada modo tiene su mapa y su banda sonora: **`docs/plan-modos-mapas.md`**.
 
 ## Orden de construcción
 Hasta que un modo se pueda jugar completo, aparece cerrado con «Coming soon».

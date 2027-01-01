@@ -346,10 +346,34 @@ export function createRig(c: BaseAudioContext, dest: AudioNode, seed: number) {
     voice('music', t, t + 0.16, false, [o], [amp, kill], kill);
   }
 
+  /* The cabin on the move: motor, cable and air, built the first time a lift rides (the river never pays for it). */
+  let works: { motor: AudioParam; motorGain: AudioParam; tone: AudioParam; cable: AudioParam; cableGain: AudioParam; air: AudioParam; run: AudioScheduledSourceNode[] } | null = null;
+  function motor(speed: number, runaway: boolean, t: number) {
+    if (!works) {
+      if (speed <= 0) return;
+      const o = keep(c.createOscillator()), lp = filter('lowpass', 300, 1.5), og = gain(0, sfxIn);
+      o.type = 'sawtooth'; o.frequency.value = 55; o.connect(lp); lp.connect(og); o.start();
+      const s = keep(c.createBufferSource()), bp = filter('bandpass', 300, 3), cg = gain(0, sfxIn);
+      s.buffer = noise; s.loop = true; s.connect(bp); bp.connect(cg);
+      const hp = filter('bandpass', 1500, 0.8), ag = gain(0, sfxIn);
+      s.connect(hp); hp.connect(ag); s.start();
+      loops.push(o, s);
+      works = { motor: o.frequency, motorGain: og.gain, tone: lp.frequency, cable: bp.frequency, cableGain: cg.gain, air: ag.gain, run: [o, s] };
+    }
+    const v = Math.max(0, Math.min(1.6, speed)), on = v > 0.02 ? 1 : 0, to = (p: AudioParam, x: number) => p.setTargetAtTime(x, t, 0.07);
+    // from D1-and-a-bit up two octaves: the motor is in the key of the tune
+    to(works.motor, 55 * 2 ** (v * 1.4));
+    to(works.tone, 220 + 420 * v);
+    to(works.motorGain, on * (0.035 + 0.05 * Math.min(1, v)));
+    to(works.cable, 220 + 520 * v);
+    to(works.cableGain, on * 0.16 * Math.min(1, v));
+    to(works.air, runaway ? 0.11 * Math.min(1, v) : 0);
+  }
+
   const ramp = (p: AudioParam, v: number, t: number, tc: number) => p.setTargetAtTime(v, t, tc);
 
   return {
-    c, note, drum, hit, thud, drip, ramp, rand,
+    c, note, drum, hit, thud, drip, motor, ramp, rand,
     water: water.gain, crackle: crackle.gain, hum: hum.gain,
     /** 0 = closed room (menu), 1 = the great hall. */
     space(open: boolean, t: number) { toHall.gain.setTargetAtTime(open ? 0.32 : 0, t, 0.3); toClosed.gain.setTargetAtTime(open ? 0 : 0.3, t, 0.3); },

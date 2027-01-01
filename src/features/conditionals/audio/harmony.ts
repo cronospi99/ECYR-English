@@ -1,5 +1,5 @@
 /* Pure functions over the score: which notes belong where, and which chord each half bar has. */
-import { CHORDS, SECTIONS, VICTORY, type Chord, type ChordId, type Note, type SectionId, type Style } from './score';
+import { CHORDS, SECTIONS, VICTORY, type Bar, type Chord, type ChordId, type Note, type SectionId, type Style } from './score';
 
 export const mtof = (m: number) => 440 * 2 ** ((m - 69) / 12);
 const pc = (m: number) => ((m % 12) + 12) % 12;
@@ -82,12 +82,12 @@ export interface Slot {
 }
 
 /** The form: intro, then rounds of A, A', B, (bridge), A with everybody. The seed varies who plays. */
-export function createForm(seed: number) {
+export function createForm(seed: number, chords?: Record<SectionId, readonly Bar[]>) {
   const slots: Slot[] = [];
   const rand = rng(seed);
   let round = 0, bar = 0;
   function push(id: SectionId, part: Slot['part'], lead: Lead) {
-    const s = SECTIONS[id];
+    const s = { tune: SECTIONS[id].tune, chords: chords?.[id] ?? SECTIONS[id].chords };
     for (let b = 0; b < s.chords.length; b++, bar++) {
       const ids = s.chords[b]!;
       for (const half of [0, 1] as const) {

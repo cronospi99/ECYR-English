@@ -2,9 +2,11 @@
    final scene, then the plain board, then the flat sketch. What is drawn comes
    from a SceneController (view.ts). */
 import { useEffect, useRef, useState } from 'react';
-import { t } from '@/lib/gameLang';
+import { t, type Tx, tx } from '@/lib/gameLang';
 import type { Impact } from '../audio';
 import { feedback } from '../feedback';
+import { mapOf, type MapId } from '../maps';
+import type { LiftPiece } from '../maps/lift';
 import View2D from '../View2D';
 import type { Quality, SceneController, SceneFactory, Target, ViewProps } from '../view';
 import { FORCE_GREY } from './flags';
@@ -24,7 +26,13 @@ const PATIENCE = 60_000;
 /** How long the celebration lasts before the score, and the longest wait for the last crossing. */
 const CHEER = 2300, WAIT = 14_000;
 
-const LABELS: Target[] = ['gate', 'crank', 'planks', 'rope', 'raft', 'net'];
+// the brass labels of each map, by the name its scene gives the piece
+const LIFT_LABELS: readonly LiftPiece[] = ['cable', 'brake', 'tank', 'generator', 'pump', 'lever', 'door-top', 'door-bottom'];
+const LABELS: Record<MapId, readonly (readonly [string, string])[]> = {
+  river: ['gate', 'crank', 'planks', 'rope', 'raft', 'net'].map((n) => [n, n] as const),
+  lift: LIFT_LABELS.map((n) => [n, mapOf('lift').parts[n].en.toLowerCase().replace(/^the /, '')] as const),
+};
+const LOADING: Record<MapId, Tx> = { river: ['Opening the sluice…', 'Abriendo la esclusa…'], lift: ['Calling the lift…', 'Llamando al ascensor…'] };
 const showFps = new URLSearchParams(location.search).has('fps');
 
 function first(): SceneKind {
@@ -50,7 +58,7 @@ interface Props extends ViewProps {
   onImpact: (hit: Impact) => void;
   onKind: (kind: SceneKind) => void;
   /** Which map is drawn. */
-  map?: string;
+  map?: MapId;
   /** Something is on screen. */
   onReady?: () => void;
 }
@@ -176,10 +184,10 @@ export default function Stage(props: Props) {
   if (kind === 'flat') return <div className="cnd-stage flat"><View2D {...props} />{fps}</div>;
   return (
     <div className="cnd-stage">
-      {kind === 'real' && !ready && <div className="cnd-loading" role="status"><span>{t('Opening the sluice…', 'Abriendo la esclusa…')}</span><i aria-hidden /></div>}
-      <div ref={host} className="cnd-canvas" role="img" aria-label="River scene" />
+      {kind === 'real' && !ready && <div className="cnd-loading" role="status"><span>{tx(LOADING[props.map ?? 'river'])}</span><i aria-hidden /></div>}
+      <div ref={host} className="cnd-canvas" role="img" aria-label={`${props.map === 'lift' ? 'Lift' : 'River'} scene`} />
       <div ref={tags} className="cnd-tags" aria-hidden>
-        {LABELS.map((n) => <div key={n} className="cnd-tag" data-anchor={n}><span lang="en">{n}</span><i /></div>)}
+        {LABELS[props.map ?? 'river'].map(([n, word]) => <div key={n} className="cnd-tag" data-anchor={n}><span lang="en">{word}</span><i /></div>)}
       </div>
       <Who layer={who} />
       {fps}

@@ -318,3 +318,6 @@
 .cnd-between { display: grid; place-items: center; background: #000; font: 400 20px 'Pathway Gothic One', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #cac8a2; }
 .cnd-farewell { display: flex; align-items: center; gap: 14px; }
 .cnd button.cnd-farewell-x, .cnd .cnd-farewell button { flex: none; min-height: 44px; padding: 0 16px; border: 2px solid var(--cu-hi); border-radius: 22px; background: linear-gradient(var(--enamel-hi), var(--enamel)); color: var(--cream); font-weight: 700; }
+/* the rig hangs the panel: it has no border of its own (older menu rules gave .cnd-menu one) */
+.cnd .cnd-menu.cnd-rig { border: 0; padding: 0; }
+@media (orientation: landscape) and (max-height: 500px) { .cnd .cnd-menu:not(.levels) .cnd-menu-foot { display: flex; flex-wrap: nowrap; gap: 6px; } .cnd .cnd-menu:not(.levels) .cnd-menu-foot > .cnd-btn { flex: 1 1 0; min-width: 0; } }

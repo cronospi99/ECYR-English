@@ -1,6 +1,6 @@
 /* The two bands. Each call writes one half bar (eight sixteenths) from what the board looks like now. */
 import { bassNote, chordTone, snap, allowedPcs, type Slot } from './harmony';
-import type { Layer, StyleId } from './score';
+import type { StyleId } from './score';
 import type { Drum, Inst, Rig } from './synth';
 
 export interface Band {
@@ -18,7 +18,7 @@ export interface Band {
   reading: boolean;
   cross: boolean;
   victory: boolean;
-  layers: ReadonlySet<Layer>;
+  layers: ReadonlySet<string>;
   /** 0..1, how many tides have been spent. */
   tension: number;
   openness: number;

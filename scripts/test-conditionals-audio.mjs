@@ -233,8 +233,9 @@ for (const fast of [false, true]) {
   for (const [name, ms, data] of events) { until(from + ms / 1000 + 0.008); if (name === 'black') e.scene('game'); e.cue(name, data); }
   until(t + 4);
   const bolts = log.filter((x) => x.kind === 'note' && x.name === 'bolt' && x.inst === 'bass');
-  check(bolts.length === 4 && bolts.every((b) => grid(b.t - t0).step % 2 === 0 && grid(b.t - t0).off < 0.02) && bolts.every((b, i) => !i || grid(b.t - t0).step - grid(bolts[i - 1].t - t0).step === 2),
-    `${label}: the four bolts fall on consecutive eighths`, bolts.map((b) => b.chord).join(' '));
+  const asked = p.bolts.map((ms) => from + ms / 1000);
+  check(bolts.length === 4 && bolts.every((b, i) => grid(b.t - t0).step % 2 === 0 && grid(b.t - t0).off < 0.02 && Math.abs(b.t - asked[i]) < 0.04),
+    `${label}: the four bolts fall on the eighth their plan says`, bolts.map((b) => `${b.chord}@${(b.t - from).toFixed(2)}`).join(' '));
   const tonal = log.filter((x) => x.kind === 'note' && !x.off && x.name !== 'approach');
   check(tonal.every((n) => H.allowedPcs(chordByName[n.chord]).has(pc(n.midi))), `${label}: every note fits the cadence or the chord`);
   const first = log.find((x) => x.kind === 'note' && x.name === 'reveal' && x.inst === 'bass');
@@ -260,6 +261,80 @@ for (const fast of [false, true]) {
   check(!log.slice(m).some((x) => x.kind === 'note' && x.bus === 'sfx'), 'effects off: the hatch is silent');
   e.stop(); wait(6);
   check(e.info().voices === 0, 'nothing hangs after stop', `${e.info().voices} voices`);
+}
+
+/* ---------- map 2, the Pressure Lift ---------- */
+{
+  const bad = [];
+  for (const [id, sec] of Object.entries(S.SECTIONS)) sec.tune.forEach((bar, i) => bar.forEach(([a, , m]) => {
+    if (a < 14 && !H.allowedPcs(chordIn(S.LIFT_CHORDS[id][i], a)).has(pc(m))) bad.push(`${id}${i + 1}:${m}`);
+  }));
+  check(!bad.length, 'lift: the same tune belongs to its new harmony', bad.join(' '));
+
+  const ACTIONS = ['free-cable', 'start-generator', 'feed-pump-light', 'feed-pump-brake', 'feed-brake-light', 'feed-all', 'drain-lobby', 'close-top', 'open-bottom', 'fill-half', 'fill-full', 'oil-brake', 'tighten-brake', 'bail-cabin', 'winch-down'];
+  const source = await (await import('node:fs/promises')).readFile(resolve(base, '../maps/lift.ts'), 'utf8');
+  const declared = [...source.slice(source.indexOf('export type LiftAction'), source.indexOf('export type LiftStumble')).matchAll(/'([a-z-]+)'/g)].map((m) => m[1]);
+  check(declared.length === ACTIONS.length && declared.every((a) => a in S.LIFT_LAYER), 'lift: every action of maps/lift.ts has its entry', declared.filter((a) => !(a in S.LIFT_LAYER)).join(' '));
+
+  const rig = (opts) => {
+    const f = fake(), log = [];
+    const e = createEngine(f.c, f.c.destination, { map: 'lift', seed: 13, ...opts, log: (x) => log.push(x) });
+    let t = 0;
+    const wait = (s) => { for (const end = t + s; t < end;) { t += 0.025; f.advance(t); e.tick(); } };
+    return { f, e, log, wait };
+  };
+  const st = (actions, o) => state({ actions, actionsDone: actions.length, flow: actions.includes('drain-lobby') ? 'slow' : 'fast', aboard: [], ...o });
+  const silent = ACTIONS.filter((a) => {
+    if (a === 'winch-down' || a === 'feed-all') return false;
+    const x = rig(); x.e.scene('game'); x.e.start(); x.e.state(st([a])); x.wait(3);
+    return !x.e.info().layers.length;
+  });
+  check(!silent.length, 'lift: each action leaves a layer', silent.join(' '));
+  const layersOf = (actions) => { const x = rig(); x.e.scene('game'); x.e.start(); x.e.state(st(actions)); x.wait(3); return x.e.info().layers.join(); };
+  check(layersOf(['feed-pump-light', 'feed-brake-light']) === 'clamp,glint' && !layersOf(['start-generator', 'feed-all']), 'lift: the circuits replace one another and a blown fuse takes them', layersOf(['feed-pump-light', 'feed-brake-light']));
+
+  // a whole game: play it, then load it half way
+  const order = ['free-cable', 'start-generator', 'drain-lobby', 'close-top', 'open-bottom', 'fill-half', 'tighten-brake', 'bail-cabin'];
+  const g = rig(); g.e.scene('menu'); g.e.start(); g.wait(8); g.e.scene('game'); g.e.state(st([]));
+  const counts = [];
+  order.forEach((a, i) => { g.wait(6); g.e.cue('actionOk', { id: a }); g.e.state(st(order.slice(0, i + 1))); g.wait(3); counts.push(g.e.info().layers.length); });
+  const l = rig(); l.e.scene('game'); l.e.start(); l.e.state(st(order)); l.wait(4);
+  check(l.e.info().layers.join() === g.e.info().layers.join() && counts.every((n, i) => !i || n >= counts[i - 1]), 'lift: the layers climb with the game and loading half way matches', `${counts.join(' ')}`);
+  const kinds = ['splash', 'wood', 'rope', 'net', 'dock', 'metal', 'cable', 'door', 'spark', 'brake', 'bucket', 'bell'];
+  const idle = kinds.filter((tipo) => { const before = g.f.playing.size; g.wait(1.6); const n = g.f.playing.size; g.e.impact({ tipo, fuerza: 0.8 }); const made = g.f.playing.size - n; void before; return made <= 0; });
+  check(!idle.length, 'lift: all the hits make a sound', idle.join(' '));
+  g.e.state(st(order, { phase: 'cross', aboard: ['X', 'Y'] }));
+  let voices = 0;
+  for (let i = 0; i < 120; i++) { g.e.ride(Math.sin((i / 120) * Math.PI) * 1.4, { runaway: i > 60 }); g.wait(0.025); if (i % 30 === 0) g.e.impact({ tipo: 'spark', fuerza: 1 }); voices = Math.max(voices, g.e.info().voices); }
+  g.e.ride(0); g.e.cue('arrive');
+  g.wait(3);
+  const bells = g.log.filter((x) => x.kind === 'note' && x.name === 'bell');
+  check(bells.length >= 4 && bells.every((n) => H.allowedPcs(chordByName[n.chord]).has(pc(n.midi))), 'lift: the cabin bell rings in tune', bells.slice(-4).map((n) => `${n.midi}/${n.chord}`).join(' '));
+  g.e.cue('rewind'); g.wait(3); g.e.cue('win'); g.e.scene('victory'); g.wait(6);
+  const notes = g.log.filter((x) => x.kind === 'note' && !x.off && x.name !== 'approach');
+  const out = notes.filter((n) => !H.allowedPcs(chordByName[n.chord]).has(pc(n.midi)));
+  check(!out.length, 'lift: every tonal note is in the chord or scale sounding', `${notes.length} notes ${out.slice(0, 4).map((n) => `${n.name}:${n.midi}/${n.chord}`).join(' ')}`);
+  check(voices <= 40, 'lift: never more than 40 voices', `peak ${voices}`);
+  g.e.stop(); g.wait(8);
+  check(g.e.info().voices === 0, 'lift: nothing hangs after stop');
+  g.e.dispose(); g.f.advance(g.f.c.currentTime + 10);
+  check(g.f.playing.size === 0 && g.f.connected.size === 0, 'lift: dispose frees every node and source, the motor too', `${g.f.playing.size} playing, ${g.f.connected.size} connected`);
+
+  // not a loop: the bars of five minutes differ from one another
+  const m = rig(); m.e.scene('game'); m.e.start(); m.e.state(st(order, { phase: 'cross' }));
+  const t0 = m.e.info().t0, marks = [];
+  let most = 0, early = 0;
+  for (let i = 0; i < 300; i++) { m.wait(1); most = Math.max(most, m.f.connected.size); if (i === 60) early = m.f.connected.size; }
+  for (const x of m.log) if (x.kind === 'note' && x.bus === 'music') { const bar = Math.floor((x.t - t0 + 0.02) / (4 * 60 / 104)); (marks[bar] ??= []).push(`${x.inst}${x.midi}@${Math.round((((x.t - t0) / (60 / 104 / 2)) % 8))}`); }
+  const bars = marks.filter(Boolean).map((b) => b.sort().join());
+  const repeats = bars.filter((b, i) => i && b === bars[i - 1]).length;
+  check(new Set(bars).size > bars.length * 0.85 && repeats === 0, 'lift: no mechanical repetition', `${new Set(bars).size} different bars of ${bars.length}, ${repeats} repeated back to back`);
+  check(most < 900 && m.f.connected.size < early * 1.6, 'lift: five minutes without node growth', `${early} nodes at 1 min, ${m.f.connected.size} at 5, peak ${most}`);
+
+  // one score for the whole game: changing map changes band; river stays the default
+  const x = rig({ map: undefined }); x.e.scene('game'); x.e.start(); x.wait(2);
+  const first = x.e.info().style; x.e.setMap('lift'); x.wait(3); const second = x.e.info().style; x.e.setMap('river'); x.wait(3);
+  check(first !== 'lift' && second === 'lift' && x.e.info().style === first && x.e.info().map === 'river', 'river is the default and setMap goes there and back');
 }
 
 const long = play(600, 11, true);
