@@ -1,0 +1,1 @@
+[{"name":"a","run":"node scripts/lock-ci/shoot.mjs a-"},{"name":"b","run":"node scripts/lock-ci/shoot.mjs b-"}]
