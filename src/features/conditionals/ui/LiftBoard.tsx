@@ -7,7 +7,6 @@ import { crewName } from '../crew';
 import { balanceOf, brakeOf, circuitsOf, doorsOf, leverOf, missingOf, tankOf, weightsOf, type LiftSession } from '../maps/lift-console';
 import { Medallion } from './Art';
 
-
 /** The needle leans to the heavier side; the red marks are as far as the brake can hold.
     `flat`: a long shallow arc for the slim strip, with the pivot below the frame. */
 function Scale({ cabin, tank, limit, flat }: { cabin: number; tank: number; limit: number; flat?: boolean }) {
@@ -36,19 +35,24 @@ function Scale({ cabin, tank, limit, flat }: { cabin: number; tank: number; limi
 
 const LEVEL = { empty: ['empty', 'vacío'], half: ['half full', 'a medias'], full: ['full', 'lleno'] } as const;
 
-const DESK = '(min-width: 701px) and (min-height: 501px)';
-const watchDesk = (f: () => void) => { const m = matchMedia(DESK); m.addEventListener('change', f); return () => m.removeEventListener('change', f); };
-const useWide = () => useSyncExternalStore(watchDesk, () => matchMedia(DESK).matches, () => false);
+const watcher = (query: string) => {
+  const sub = (f: () => void) => { const m = matchMedia(query); m.addEventListener('change', f); return () => m.removeEventListener('change', f); };
+  return () => useSyncExternalStore(sub, () => matchMedia(query).matches, () => false);
+};
+/** Room for the long scale. */
+const useWide = watcher('(min-width: 701px) and (min-height: 501px)');
+/** A computer: the copper plate has room for the summary of the gauges. */
+export const useDesk = watcher('(min-width: 1000px) and (min-height: 501px)');
 
-/** Cabin against tank. `strip`: the slim one that stays in sight while choosing who rides. */
-export function LiftScale({ s, strip }: { s: LiftSession; strip?: boolean }) {
+/** Cabin against tank. `strip`: the slim one that stays in sight while choosing who rides; `mini`: the one on the copper plate. */
+export function LiftScale({ s, strip, mini }: { s: LiftSession; strip?: boolean; mini?: boolean }) {
   const b = balanceOf(s), tank = tankOf(s), wide = useWide();
   return (
-    <div className={`cnd-lift-scale${strip ? ' strip' : ''}`}>
+    <div className={`cnd-lift-scale${strip ? ' strip' : ''}${mini ? ' mini' : ''}`}>
       <p><span>{t('Cabin', 'Cabina')}</span><b data-testid="cabin-weight">{b.cabin}</b><small>{b.aboard}/{b.seats} {t('aboard', 'dentro')}</small></p>
-      <Scale cabin={b.cabin} tank={b.tank} limit={b.limit} flat={strip && wide} />
+      <Scale cabin={b.cabin} tank={b.tank} limit={b.limit} flat={(strip || mini) && wide} />
       <p><span>{t('Tank', 'Tanque')}</span><b data-testid="tank-weight">{b.tank}</b><small>{tx(LEVEL[tank.level])}</small></p>
-      {strip && <p className="hold"><span>{t('Brake', 'Freno')}</span><b>{b.limit}</b><small>{t('holds', 'aguanta')}</small></p>}
+      {(strip || mini) && <p className="hold"><span>{t('Brake', 'Freno')}</span><b>{b.limit}</b><small>{t('holds', 'aguanta')}</small></p>}
     </div>
   );
 }

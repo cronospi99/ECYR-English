@@ -1,54 +1,73 @@
 # Relevo de Balance (The Ballast Room)
 
-Idea y gramática: `docs/plan-modos-mapas.md`. **A medias:** hay motor y solucionador; faltan frases, partida, casos y pruebas.
+Actualizado por Duet el 1 de enero de 2027. Rama `claude/consequence-balance`. **Terminado: se juega de principio a fin en 6 casos.**
+Sin publicar. La rama ya trae unidas `claude/consequence-sequence`, `-esclusa` y `-pulido` sobre `claude/trusting-hawking-w76maz`
+(`197f490`), sin cambiar sus archivos.
 
-## Qué hay (`src/features/conditionals/modes/balance/`)
-- `room.ts`: piezas, balanza, lecturas, estantes, casco y accidentes (`jammed`, `gives-way`, `bobs`, `crooked`).
-- `solver.ts`: mínimo exacto de medidas, mejor jugada y respuesta de la balanza.
-- Sin pruebas propias. Los buscadores de casos están en `scripts/conditionals-balance-search/` (herramienta de trabajo, no del juego).
+Para verlo: `npx vite` y `/scripts/conditionals-balance-game.html` (`?case=law`, `?view=2d` sin 3D). La sala sola:
+`/scripts/conditionals-balance-lab.html?case=law&focus=bench&q=medium`.
 
-## Reglas decididas
-1. **Balanza terca:** no hay pesos escritos. Responde la lectura posible que más trabajo deja; a igualdad, «nivelada» primero. Así no
-   existe la suerte y el mínimo es exacto.
-2. **Coste:** pesar o probar en un estante cuesta 1 marea y da derecho a una sola oración.
-3. **Pizarra:** contiene lo dicho, no lo visto. Una oración no demostrada la contamina.
-4. **Al bajar:** si la pizarra no demuestra el reparto, el escribano se niega y enseña un contraejemplo (1 marea) sin revelar si era
-   correcto. Si lo demuestra con un dato falso, falla a la vista (2 mareas) y se señala la oración culpable.
-5. **Sin pistas gratis:** estantes y casco van calzados hasta bajar; la aguja muestra la lectura, no el peso.
-6. **Corregir:** tachar es gratis, reescribir cuesta 1. Deshacer devuelve la oración, nunca lo ya visto.
-7. **Significados:** *as…as* = igual; *not as…as* = más ligera; *slightly* = diferencia de 1–2; *far* = más de 2, por colores de la
-   aguja; *twice* = exactamente el doble (gancho largo); *isn't twice as heavy as* = menos del doble; *more than twice* = más;
-   *the bigger…, the heavier* vale para todo un lote.
-8. **No ofrecer como falsas** frases defendibles: *as heavy as* si pesa más, *twice as* si pesa más del doble, *the heaviest* con empate.
+## Cómo se juega
+Pesar cuesta 1 marea. Después se elige la oración que dice lo que se vio; esa oración, no la aguja, entra en el tablero. Cuando el
+tablero alcanza, se cuelgan las piezas del batiscafo y se baja la palanca. Tres estrellas solo con el mínimo exacto.
 
 ## Casos
 
-| Nivel | Idea | Mínimo | Pesando una a una | Estado |
+| Caso | Nivel | Idea | Mínimo | Pesando una a una |
 |---|---|---|---|---|
-| Easy | 4 piezas de 1 a 4, dos aletas iguales | 2 | 4 | Válido |
-| Easy | 9 barriles, uno más pesado; hasta 4 por plato | 2 | 4 | Válido |
-| Medium | 9 piezas, una distinta; hasta 3 por plato | 3 | 5 | Válido |
-| Medium | 5 paquetes envueltos y manifiesto | 4 | 5 | Candidato |
-| Hard | Gancho largo y botavara, pesos 1, 2, 4, 5, 8, dos colores | 4 | 5 | Candidato |
-| Hard | Lotes de barriles, *the bigger…, the heavier* | 3 | 3 | Flojo: cambiarlo |
+| `lead` | Easy | 9 barriles, uno con plomo; 4 por plato | 2 | 4 |
+| `straight` | Easy | 4 bronces de 1 a 4, dos lados iguales | 2 | 4 |
+| `odd` | Medium | 9 cajas, una distinta, no se sabe si pesa más o menos; 3 por plato | 3 | 5 |
+| `shelves` | Medium | 5 equipajes, dos estantes que ceden y la quilla: *too / enough* | 3 | 4 |
+| `law` | Hard | 3 barriles que siguen una ley (*the bigger…, the heavier*) y aguja de dos colores | 3 | 5 |
+| `arm` | Hard | 5 bronces; lo que cuelga del brazo largo cuenta doble: *twice as* | 4 | 5 |
 
-- **Paquetes** (peso, tamaño): (1,1) (1,2) (2,1) (5,3) (6,1). Estante alto: 1 pieza, máximo 2, abertura 1. Medio: 2 piezas, máximo 6.
-  Quilla: 2 piezas, mínimo 5. Una pieza por plato y dos al probar. Quitar balanza, carga o abertura sube el mínimo a 5, así que
-  *too / enough* hace falta.
-- **Gancho largo:** 2 piezas a la izquierda, 1 a la derecha que cuenta doble y 2 en la quilla. Falta comprobar que sea imprescindible.
-- En los candidatos, pesar una a una cuesta solo 1 más: las 3 estrellas deben exigir el mínimo exacto.
+`shelves`, `law` y `arm` sustituyen a los tres candidatos de la nota anterior.
 
-## Falta
-- [ ] Confirmar o cambiar los casos candidatos y el flojo.
-- [ ] `say.ts` (oraciones, significado y formas rotas), `cases.ts`, `reel.ts`, `session.ts`, `index.ts`.
-- [ ] `scripts/test-conditionals-balance.mjs` y su entrada en `package.json`.
-- [ ] Textos, auditoría, escena (hereda el batiscafo de Sequence), interfaz y música.
+## Reglas decididas
+1. **Balanza terca:** responde la lectura posible que más trabajo deja; a igualdad, «nivelada» primero. No hay suerte y el mínimo es exacto.
+2. **Pizarra:** contiene lo dicho, no lo visto. Una oración verdadera pero pobre deja menos; una falsa la contamina.
+3. **Error de gramática:** no cuesta mareas; se explica y se elige otra vez.
+4. **Al bajar:** si la pizarra no demuestra el reparto, el escribano se niega y enseña un ejemplo que lo impide (1 marea), sin decir si era
+   correcto. Si lo demuestra con un dato falso, el batiscafo falla a la vista (2 mareas) y se señala la oración.
+5. **Corregir:** tachar es gratis, reescribir cuesta 1. Deshacer devuelve la oración, nunca lo ya visto ni lo gastado.
+6. Inglés y significados: `docs/auditoria-balance-ingles.md`.
 
-## Ideas descartadas
-- Pesos fijos por caso: una pesada con suerte lo resolvía casi todo. Zona intermedia en la aguja: ninguna oración la describe.
-- Estantes con balanza de dos piezas por plato: nunca hacía falta *too / enough*. Cargas que ceden al colocarlas: era pesar gratis.
+## Archivos (`src/features/conditionals/modes/balance/`)
+`room.ts` piezas y accidentes · `solver.ts` mínimo y respuestas · `cases.ts` · `say.ts` qué se puede decir y cuánto vale · `text.ts` y
+`story.ts` textos · `session.ts` partida · `physics/motion.ts` balancín y bajada · `scene/` sala 3D · `ui/` pantallas · `BalanceGame.tsx` ·
+`balance.css` (todo con prefijo `bal-`).
+- Música: `audio/arrange-ballast.ts`, un vals. Cada plato suena por su lado: el que pesa más baja y, nivelados, tocan la misma nota.
+- Portadas: `public/images/conditionals/balance/`, sacadas de la propia escena con `scripts/shot-conditionals-balance.mjs`.
+- Líneas en archivos compartidos: la fila `balance` de `modes.ts`, dos en `audio/maps.ts` y una en `package.json`.
+- De `scene-lock/` solo se importa (`buildCraft`, `Chains`, `buildHandwheel`). Del resto, `scene/`, `people/` y `vault/`, igual.
 
-## Formas rotas
-- Previstas: *more heavy than, heavier that, as heavy than, enough light for, too much heavy for, the most heavy, very heavier than*.
-  Antes de usarlas, buscar si un nativo las diría en algún contexto: si existe, no vale.
-- Descartadas por defendibles: *twice heavier than, two times heavier, is heaviest*.
+## Pruebas
+- `npm run test:conditionals-balance`: motor, mínimos, 2.400 partidas al azar, textos y música.
+- `CHROME=<chromium> node scripts/test-conditionals-balance-ui.mjs`: los 6 casos en 1366×768, 390×844 y 844×390 por la mejor ruta hasta 3
+  estrellas; teclado; fallos a propósito; sala 3D; pérdida de la tarjeta gráfica. Mide botones de 44 px, recortes y errores de consola.
+  Conviene por partes: `desktop:lead,straight`, `scene:shelves`. `sink` carga con un dato falso y ve fallar el batiscafo.
+
+Medido en Chromium sin tarjeta gráfica:
+- `medium`: hasta 107 dibujos y 182 mil triángulos (límites 120 y 300 mil). `low`: hasta 74 y 77 mil (75 y 120 mil).
+- Brillo en la balanza (p10/p50/p90/p99): 26 / 54 / 112 / 181. En el tanque el p90 llega a 149, por el cobre y los faros de cerca.
+
+Con las ramas unidas se repitieron tipos, `build`, la música de todos los mapas, la lógica de Balance y de Sequence, la entrada desde el menú
+y un caso de Balance por tamaño de pantalla. El resto de las pruebas de pantalla se pasó antes de unir.
+
+**Sin comprobar:** celulares, tabletas y computadores reales; cuadros por segundo; Safari y Firefox; cómo suena el vals (se revisó por
+programa, nadie lo ha oído); una clase real.
+
+## Unir
+Esta rama es la suma de las cuatro de Duet, así que basta una unión.
+1. `git merge origin/claude/consequence-balance` en `claude/trusting-hawking-w76maz`.
+2. Si Sequence, la esclusa o los menús cambiaron después, unir su rama encima. Los únicos choques que hubo fueron en `modes.ts` y
+   `audio/maps.ts`, donde cada rama agrega su línea: se quedan todas.
+3. `npm install`, `npm run build`, `npm run test:conditionals-balance`, `npm run test:conditionals-sequence`,
+   `node scripts/test-conditionals-audio.mjs` y las pruebas de pantalla.
+4. Abrir cada modo desde el menú y volver con «Modes», una vez en computador y otra en celular.
+5. No publicar: Esteban quiere que el juego salga completo, con su permiso.
+
+## Para Claude Code
+- Balance está cerrado; no hace falta rehacer nada. Sigue Testimony (`docs/plan-modos-mapas.md`).
+- El tutorial general no menciona Balance. Si cada modo llega a tener el suyo, este modo ya trae su hoja de caso y sus reglas en «Notebook».

@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Development only: The Records Room alone. npx vite, then /scripts/conditionals-testimony-lab.html?q=medium&case=bell&focus=all -->
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Records room lab</title>
+<style>html,body{margin:0;height:100%;background:#071012;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas id="c"></canvas>
+<script type="module">
+import { createRecordsScene } from '/src/features/conditionals/modes/testimony/scene/index.ts';
+import { caseOf } from '/src/features/conditionals/modes/testimony/cases.ts';
+const q = new URLSearchParams(location.search), canvas = document.getElementById('c'), world = createRecordsScene(canvas, { quality: q.get('q') || 'auto' });
+const size = () => world.resize({ width: innerWidth, height: innerHeight, ...(q.has('safe') ? { safe: JSON.parse(q.get('safe')) } : {}) });
+const room = (id, more = {}) => { const who = caseOf(id).who; return { who, signals: who.map(() => 'open'), speaking: null, records: 0, picked: [], cords: [], plate: false, ...more }; };
+world.set(room(q.get('case') || 'bell'), true); size(); addEventListener('resize', size); world.setFocus(q.get('focus') || 'all', true);
+window.lab = { world, room, async still(dt = 1 / 30, n = 2) { await world.loading; for (let i = 0; i < n; i++) world.render(dt); return world.stats(); } };
+if (!q.has('still')) { let last = 0; const loop = (t) => { world.render(Math.min(.05, (t - last) / 1000)); last = t; requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+window.ready = true;
+</script></html>

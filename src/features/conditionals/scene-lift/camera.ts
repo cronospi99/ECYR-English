@@ -24,7 +24,7 @@ export function look(name: string, f: Frame, at: (name: string) => THREE.Vector3
     // as wide as the people; a screen with height to spare sees the lift above them, not more floor below
     const all = people(name === 'top' ? 'deck' : 'lobby'), free = freeArea(f), xs = all.map((p) => p[0]), left = Math.min(...xs), right = Math.max(...xs);
     // a narrow screen keeps air at the sides: nobody stands against the edge of a phone
-    const air = free.width < 600 ? ((right - left) * EDGE) / (free.width - 2 * EDGE) : 0, wide = right - left + 2 * air; // the canvas of a phone is narrow but not tall
+    const air = free.width < 600 && free.height < 260 ? ((right - left) * EDGE) / (free.width - 2 * EDGE) : 0, wide = right - left + 2 * air; // a phone leaves a narrow, short strip
     if (air) all.push(...all.filter((p) => p[0] === left || p[0] === right).map(([x, y, z]) => [x === left ? x - air : x + air, y, z] as V));
     const room = Math.min(13, Math.max(3.9, (wide * 1.03 * free.height) / free.width)), floor = (name === 'top' ? FLOOR.deck : 0) - 0.55 - Math.max(0, room - 7) * 0.12;
     // upstairs the height to spare ends at the ceiling: from there on, the lobby below is worth more

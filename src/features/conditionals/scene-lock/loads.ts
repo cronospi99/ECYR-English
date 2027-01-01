@@ -7,6 +7,7 @@ import type { Uniforms } from '../scene/materials';
 import { assemble, type Mats } from '../scene/props';
 import { along, turned } from '../vault/solids';
 import { LOADS } from '../physics/lock/layout';
+import { helmet } from './details';
 import { LIT } from './layout';
 
 const TAU = Math.PI * 2, FACE: P3 = [Math.PI / 2, 0, 0];
@@ -30,9 +31,11 @@ export class Crates {
     this.group.name = 'crates'; this.group.userData.anchor = new THREE.Vector3(0, 1.1, 0.5);
     for (const c of buildCrate(mats, fine).children as THREE.Mesh[]) { const i = new THREE.InstancedMesh(c.geometry, c.material as THREE.Material, PILE.length); i.name = c.name; i.castShadow = c.castShadow; i.receiveShadow = true; i.frustumCulled = false; this.group.add(i); this.list.push(i); }
   }
-  put(k: number, p: THREE.Vector3, q: THREE.Quaternion) { this.m.compose(p, q, ONE); for (const i of this.list) { i.setMatrixAt(k, this.m); i.instanceMatrix.needsUpdate = true; } }
+  /** Middle of them all, for the lens and the labels. */
+  middle = new THREE.Vector3(); private all = PILE.map(() => new THREE.Vector3());
+  put(k: number, p: THREE.Vector3, q: THREE.Quaternion) { this.all[k].copy(p); this.middle.set(0, 0, 0); for (const a of this.all) this.middle.addScaledVector(a, 1 / PILE.length); (this.group.userData.anchor as THREE.Vector3).copy(this.middle).add(FRONTWARD); this.m.compose(p, q, ONE); for (const i of this.list) { i.setMatrixAt(k, this.m); i.instanceMatrix.needsUpdate = true; } }
 }
-const ONE = new THREE.Vector3(1, 1, 1);
+const ONE = new THREE.Vector3(1, 1, 1), FRONTWARD = new THREE.Vector3(0, 0.2, 0.5);
 /** Rings in the floor that hold the ropes of the crates. */
 export function buildRings(mats: Mats) {
   const b = new Builder(false);
@@ -54,17 +57,18 @@ export function buildCabin(mats: Mats, fine: boolean) {
   b.add('metal', lathe([[0.2, foot + 0.24], [0.27, foot + 0.34], [0.29, foot + 0.72], [0.2, foot + 0.98], [0.07, foot + 1.02], [0.06, high + 0.5]], fine ? 16 : 9), { at: [0, 0, -0.35], color: IRON, kind: -0.3 }); b.add('glow', lathe([[0.13, 0], [0, 0.02]], 12), { at: [0, foot + 0.55, -0.055], rot: FACE, color: [4.6, 1.7, 0.3], kind: LIT.craft });
   for (const s of [-1, 1]) b.add('glow', lathe([[0, high + 0.06], [0.08, high + 0.05], [0.07, high - 0.06], [0, high - 0.09]], 10), { at: [s * 0.5, -0.06, 0.55], color: [2.6, 1.35, 0.45], kind: LIT.craft });
   b.add('metal', along('x', turned([[0.1, r - 0.06], [0.1, r + 0.1], [0.06, r + 0.16], [0, r + 0.16]], 12, 0.01)), { at: [0, high + 0.2, 0], color: BRASS });
+  for (const s of [-1, 1]) helmet(b, s * 0.45, -0.72, 1.17, s * 0.28, fine ? 16 : 9); // the helmets of the two divers, hung on the drum
   const g = assemble(b, mats); g.name = 'cabin'; g.userData.anchor = new THREE.Vector3(0, 0.1, 1.0); return g;
 }
 /** Windows of the cabin: frost and a blue dusk when it is cold, clear and golden when it is warm, grey in the smoke. */
 export function cabinPanes(u: Uniforms, uWarm: { value: number }, uSmoke: { value: number }) {
   const m = new THREE.Mesh(new THREE.CylinderGeometry(CAB.r - 0.02, CAB.r - 0.02, CAB.high - CAB.low, 30, 1, true).translate(0, (CAB.high + CAB.low) / 2, 0), new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false, uniforms: { uTime: u.uTime, uFoamTex: u.uFoamTex, uWarm, uSmoke },
+    transparent: true, uniforms: { uTime: u.uTime, uFoamTex: u.uFoamTex, uWarm, uSmoke }, // it writes its depth: the water in front is measured from the glass
     vertexShader: 'varying vec3 vL,vN,vV; varying vec2 q; void main(){ vL=position; q=uv; vN=normalMatrix*normal; vec4 m=modelViewMatrix*vec4(position,1.); vV=-m.xyz; gl_Position=projectionMatrix*m; }',
-    fragmentShader: `uniform float uTime,uWarm,uSmoke; uniform sampler2D uFoamTex; varying vec3 vL,vN,vV; varying vec2 q; void main(){ float f=1.-max(dot(normalize(vN),normalize(vV)),0.); vec2 p=vec2(q.x*8.,q.y); vec2 e=min(fract(p),1.-fract(p)); float n=texture2D(uFoamTex,vec2(q.x*2.2,q.y*.35)).b, edge=1.-smoothstep(.0,.42,min(e.x,e.y)+n*.16-.08), ice=clamp(edge+n*.35-.05,0.,1.)*(1.-uWarm);
-      float s=texture2D(uFoamTex,vec2(q.x*1.6+uTime*.05,q.y*.5-uTime*.16)).b; vec3 c=mix(vec3(.10,.24,.29),vec3(.62,.30,.09),uWarm)*(.5+.8*f); float a=mix(.34,.20,uWarm)+.35*f*f; c=mix(c,vec3(.50,.74,.78),ice); a=max(a,ice*.86); c=mix(c,vec3(.10,.095,.085)*(.6+1.1*s),uSmoke); a=mix(a,.94,uSmoke); c+=vec3(.5,.6,.55)*smoothstep(.06,.0,abs(fract(q.x*4.+q.y*.25)-.5))*.10; gl_FragColor=vec4(c,a); }`,
+    fragmentShader: `uniform float uTime,uWarm,uSmoke; uniform sampler2D uFoamTex; varying vec3 vL,vN,vV; varying vec2 q; void main(){ float f=1.-max(dot(normalize(vN),normalize(vV)),0.); vec2 p=vec2(q.x*8.,q.y); vec2 e=min(fract(p),1.-fract(p)); float n=texture2D(uFoamTex,vec2(q.x*2.2,q.y*.35)).b, edge=1.-smoothstep(.0,.42,min(e.x,e.y)+n*.16-.08), ice=clamp(edge+n*.35-.05,0.,1.)*(1.-uWarm)*(1.-uSmoke);
+      float s=texture2D(uFoamTex,vec2(q.x*1.6+uTime*.05,q.y*.5-uTime*.16)).b; vec3 c=mix(vec3(.10,.24,.29),vec3(.62,.30,.09),uWarm)*(.5+.8*f)*(1.-.8*uSmoke); float a=mix(.34,.20,uWarm)+.35*f*f; c=mix(c,vec3(.25,.40,.43)*(.75+.5*n),ice); a=max(a,ice*.86); c=mix(c,vec3(.040,.030,.021)*(.35+2.1*s*s*1.6),uSmoke); a=mix(a,.97,uSmoke); c+=(1.-.8*uSmoke)*vec3(.5,.6,.55)*smoothstep(.06,.0,abs(fract(q.x*4.+q.y*.25)-.5))*.10; gl_FragColor=vec4(c,a); }`,
   }));
-  m.layers.set(1); m.renderOrder = -1; m.name = 'panes'; m.userData.skin = true; return m;
+  m.renderOrder = 1; m.name = 'panes'; m.userData.skin = true; return m;
 }
 /** Low trolley that carries a load on the rails. Origin on the floor, long side X. */
 export function buildCradle(mats: Mats, fine: boolean) {
@@ -75,10 +79,11 @@ export function buildCradle(mats: Mats, fine: boolean) {
 }
 /** A blanket over the shoulders of somebody. Feet at y = 0. */
 export function buildBlanket(mats: Mats) {
-  const b = new Builder(true), g = lathe([[0.47, 0.72], [0.43, 1.0], [0.37, 1.28], [0.25, 1.47], [0.13, 1.53]], 22);
-  for (let k = 0; k < g.p.length; k += 3) { const a = Math.atan2(g.p[k + 2], g.p[k]), f = 1 + 0.07 * Math.sin(a * 9) * (1.6 - g.p[k + 1]); g.p[k] *= f; g.p[k + 2] *= f * 0.82; }
-  b.add('stone', g, { color: [0.52, 0.19, 0.10], kind: 4 });
-  for (const y of [0.84, 0.93]) b.add('stone', lathe([[0.462 - (y - 0.72) * 0.12, y], [0.468 - (y - 0.72) * 0.12, y + 0.02], [0.455 - (y - 0.72) * 0.12, y + 0.04]], 22), { color: [0.72, 0.6, 0.38], kind: 4 });
+  const b = new Builder(true);
+  // cloth in folds, deeper towards the hem; its stripes follow them
+  const fold = (g: ReturnType<typeof lathe>) => { for (let k = 0; k < g.p.length; k += 3) { const a = Math.atan2(g.p[k + 2], g.p[k]), f = 1 + 0.10 * Math.sin(a * 9 + Math.sin(a * 2) * 0.7) * (1.55 - g.p[k + 1]); g.p[k] *= f; g.p[k + 2] *= f * 0.82; } return g; };
+  b.add('stone', fold(lathe([[0.395, 0.74], [0.42, 1.0], [0.385, 1.28], [0.255, 1.47], [0.13, 1.53]], 40)), { color: [0.52, 0.19, 0.10], kind: 4 });
+  for (const y of [0.80, 0.89]) { const r = 0.404 + (y - 0.74) * 0.096; b.add('stone', fold(lathe([[r - 0.01, y], [r + 0.004, y + 0.005], [r + 0.006, y + 0.035], [r - 0.006, y + 0.04]], 40)), { color: [0.72, 0.6, 0.38], kind: 4 }); }
   const o = assemble(b, mats); o.name = 'blanket'; return o;
 }
 /** A tube that hangs between two points, or whips about. Points are set every frame. */

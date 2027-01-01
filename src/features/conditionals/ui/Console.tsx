@@ -8,7 +8,7 @@ import * as S from '../session';
 import { Dials, Fan, Hub, Nixie } from './Art';
 import { Btn } from './bits';
 import Crossing from './Crossing';
-import LiftBoard, { LiftScale } from './LiftBoard';
+import LiftBoard, { LiftScale, useDesk } from './LiftBoard';
 import { En, Gloss, Heading, Plate, Why } from './text';
 
 export type Aim<W extends World = RiverWorld> = W['action'] | 'board' | null;
@@ -30,6 +30,7 @@ export default function Console<W extends World>({ s, set, point, pointed, coach
   const [words, setWords] = useState<string[]>([]);
   const [showWords, setShowWords] = useState(false);
   const [rejected, setRejected] = useState<string | null>(null);
+  const [showGauges, setShowGauges] = useState(false);
   const box = useRef<HTMLElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const from = useRef<DOMRect | null>(null);
@@ -254,11 +255,13 @@ export default function Console<W extends World>({ s, set, point, pointed, coach
     );
   }
 
-  const gauges = S.onMap(s, 'lift') && p.k !== 'end' ? <LiftBoard s={s} /> : null;
+  // the gauges of the lift: under the plates on a phone; on a wide screen a summary on the copper plate and a key that opens them all
+  const desk = useDesk(), lift = S.onMap(s, 'lift') && p.k !== 'end' ? s : null, plate = !!lift && desk;
+  const gauges = lift && (!desk || showGauges) ? <LiftBoard s={lift} /> : null;
   const flow = sockets?.alarm ? 'cut' : sockets?.lit ? 'amber' : 'green';
   return (
     <section
-      className={`cnd-console k-${p.k} flow-${flow}`} ref={box} aria-label={t('Machine', 'Máquina')}
+      className={`cnd-console k-${p.k} flow-${flow}${plate && showGauges ? ' gauges' : ''}`} ref={box} aria-label={t('Machine', 'Máquina')}
       onClickCapture={(e) => {
         const card = (e.target as HTMLElement).closest('[data-card]');
         if (card) from.current = card.getBoundingClientRect();
@@ -270,9 +273,11 @@ export default function Console<W extends World>({ s, set, point, pointed, coach
           {words.length > 0 && (
             <button type="button" className="cnd-util cnd-words-toggle" aria-expanded={showWords || !!word} onClick={() => { setShowWords(!(showWords || word)); setWord(null); }}>{t('Words', 'Palabras')} ({words.length})</button>
           )}
+          {plate && <button type="button" className="cnd-util" data-testid="gauges" aria-expanded={showGauges} onClick={() => { feedback.emit('select'); setShowGauges((g) => !g); scroller.current?.scrollTo({ top: 0 }); }}>{t('Gauges', 'Medidores')}</button>}
         </div>
         <div className="cnd-finial" aria-hidden><Fan /></div>
         {tip && <p className="cnd-tip">{tip}</p>}
+        {plate && !tip && !showGauges && p.k !== 'cross' && <LiftScale s={lift} mini />}
         <div className="cnd-meters">
           <Dials a={s.history.length / 14} b={total(s.state.far) / total(rules.def.people)} c={s.sentences ? s.firstTry / s.sentences : 0} />
           <Nixie value={s.state.tides} label={t('Tides used', 'Mareas gastadas')} />
@@ -289,6 +294,7 @@ export default function Console<W extends World>({ s, set, point, pointed, coach
         )}
         {/* choosing who rides, the scale stays in sight: it is what the choice is about */}
         {p.k === 'cross' && S.onMap(s, 'lift') && <LiftScale s={s} strip />}
+        {plate && gauges}
         {sockets && (
           <div className="cnd-sockets">
             <div className="cnd-socket"><span className="cnd-label">{t('Condition', 'Condición')}</span><div className="cnd-bed">{sockets.cond}</div></div>
@@ -297,7 +303,7 @@ export default function Console<W extends World>({ s, set, point, pointed, coach
           </div>
         )}
         {body}
-        {gauges}
+        {!plate && gauges}
       </div>
     </section>
   );

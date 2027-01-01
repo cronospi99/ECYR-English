@@ -28,7 +28,7 @@ export interface RiverScore extends Score {
 }
 
 /** `style` is the river's: 'machine' (the user's choice, default) or 'swing'.
-    `map`: 'river' (default), 'lift' or 'dock' (Deduction), each with its own tune and band. */
+    `map`: 'river' (default), 'lift', 'dock' (Deduction) or 'lock' (Sequence), each with its own tune and band. */
 export function createScore({ style, map: first = 'river' }: { style?: StyleId; map?: ScoreMap } = {}): RiverScore {
   let map: ScoreMap = first;
   let audio: AudioContext | null = null;

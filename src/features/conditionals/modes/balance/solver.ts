@@ -42,16 +42,29 @@ export function createSolver(room: Room, measures: readonly Measure[] = measures
   const proven = (s: Worlds): Loading | null => loadings.find((x) => inside(s, x.good))?.l ?? null;
   const widest = Math.max(...moves.map((x) => x.cells.length), 1);
 
+  /** Some loading is right in every world of both sets. The inner loop of everything: nothing is created here. */
+  const covered = (a: Worlds, b: Worlds): boolean => {
+    const n = a.length;
+    for (let g = 0; g < goods.length; g++) { const good = goods[g]; let i = 0; while (i < n && !(a[i] & b[i] & ~good[i])) i++; if (i === n) return true; }
+    return false;
+  };
+  /** One measure is enough: whatever it reads, some loading is right. */
+  const lastMove = (s: Worlds): Measure | null => {
+    for (const { m, cells } of moves) { let k = 0; while (k < cells.length && covered(s, cells[k])) k++; if (k === cells.length) return m; }
+    return null;
+  };
   const cannot = new Map<string, number>(), can = new Map<string, number>();
   /** Is it enough with `n` measures, whatever they read? Returns the first of them. */
   function within(s: Worlds, n: number): Measure | true | null {
+    if (covered(s, s)) return true;
+    if (n === 0) return null;
+    if (n === 1) return lastMove(s);
     const k = keyOf(s);
     if ((cannot.get(k) ?? -1) >= n) return null;
     let most = 0;
     const total = sizeOfSet(s);
     for (const g of goods) { const c = common(s, g); if (c > most) most = c; }
-    if (most === total) return true;
-    if (n > 0 && most * widest ** n >= total) {
+    if (most * widest ** n >= total) {
       const tries: { m: Measure; parts: Worlds[]; top: number }[] = [], seen = new Set<string>();
       for (const { m, cells } of moves) {
         const parts: Worlds[] = [];

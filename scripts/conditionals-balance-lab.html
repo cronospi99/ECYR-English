@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Development only: The Ballast Room alone. npx vite, then /scripts/conditionals-balance-lab.html?q=medium&case=law&focus=bench -->
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ballast room lab</title>
+<style>html,body{margin:0;height:100%;background:#071012;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas id="c"></canvas>
+<script type="module">
+import { createBallastScene } from '/src/features/conditionals/modes/balance/scene/index.ts';
+const q = new URLSearchParams(location.search), canvas = document.getElementById('c'), world = createBallastScene(canvas, { quality: q.get('q') || 'auto' });
+const size = () => world.resize({ width: innerWidth, height: innerHeight, ...(q.has('safe') ? { safe: JSON.parse(q.get('safe')) } : {}) });
+world.setCase(q.get('case') || 'lead'); size(); addEventListener('resize', size); world.setFocus(q.get('focus') || 'bench', true);
+window.lab = { world, async still(dt = 1 / 30, n = 2) { await world.loading; for (let i = 0; i < n; i++) world.render(dt); return world.stats(); } };
+if (!q.has('still')) { let last = 0; const loop = (t) => { world.render(Math.min(.05, (t - last) / 1000)); last = t; requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+window.ready = true;
+</script></html>
