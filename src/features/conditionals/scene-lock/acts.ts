@@ -55,12 +55,12 @@ export function actOf(fault: Fault, t: number, was: Before): Act {
     case 'hose': a.stir = 0.6 * fade(t, 0.35); a.bubbles = 0.95 * (1 - ramp(t, 4.2, 5.4)); a.swing = 0.6 * fade(t, 0.5); a.shake = 0.2 * fade(t, 5); a.tremble = 0.4 * fade(t, 0.5); break;
     case 'adrift': break;
     case 'sinks': a.shake = 0.3 * thump(t, 3.3); break;
-    case 'bubbles': a.water = was.outer > 0.5 ? 4 : was.water; a.bubbles = ramp(t, 0, 0.35) * mix(1, 0.45, ramp(t, 4, 6)); a.geyser = ramp(t, 0.15, 0.5) * mix(1, 0.3, ramp(t, 3.5, 5.5)); a.stir = 0.95 * a.bubbles; a.swing = 0.7 * a.bubbles; a.tremble = a.bubbles; a.shake = 0.35 * fade(t, 1.2); break;
+    case 'bubbles': a.water = was.outer > 0.5 ? 4 : was.water; a.bubbles = ramp(t, 0, 0.35) * mix(1, 0.65, ramp(t, 4, 6)); a.geyser = ramp(t, 0.15, 0.5) * mix(1, 0.55, ramp(t, 3.5, 5.5)); a.stir = 0.95 * a.bubbles; a.swing = 0.7 * a.bubbles; a.tremble = a.bubbles; a.shake = 0.35 * fade(t, 1.2); break;
     case 'vacuum': a.creak = Math.max(thump(t, 0.05), thump(t, 0.95), 0.8 * thump(t, 1.75)) + 0.25 * ramp(t, 0, 0.5) * (1 - ramp(t, 3, 4.5)); a.pump = 1 - ramp(t, 0.1, 1.5); a.shake = 0.85 * Math.max(thump(t, 0.05), thump(t, 0.95), 0.8 * thump(t, 1.75)); a.burnt = 0.25 * ramp(t, 0.8, 1.6) * (1 - ramp(t, 4, 6)); a.tremble = 1 - ramp(t, 1.5, 3.5); a.swing = 0.25 * fade(t, 0.7); break;
     case 'overflow': a.water = 4 + 1.06 * ramp(t, 0, 1.4); a.brim = ramp(t, 1.0, 1.7) * mix(1, 0.6, ramp(t, 4, 6)); a.spill = 7.5 * ramp(t, 1.3, 5); a.from = 'front'; a.stir = 0.7 * ramp(t, 0, 0.5); a.tremble = 0.4; a.swing = 0.25; break;
     case 'whirl': a.water = 4; a.whirl = ramp(t, 0, 1.3) * mix(1, 0.35, ramp(t, 4.5, 7)); a.stir = 0.75 * a.whirl; a.bubbles = 0.35 * a.whirl; a.tremble = 0.5 * a.whirl; break;
-    case 'strain': case 'dry-pump': a.pump = Math.max(0, 1 - ramp(t, 0.6, 2.4)); a.burnt = ramp(t, 0.15, 1.2) * mix(1, 0.55, ramp(t, 4, 7)); a.tremble = 0.8 * (1 - ramp(t, 2, 3)); a.shake = 0.3 * Math.max(thump(t, 0.25), thump(t, 0.9), thump(t, 1.7)); break;
-    case 'smoke': a.smoke = ramp(t, 0, 1.3) * mix(1, 0.42, ramp(t, 3, 4.6)); break;
+    case 'strain': case 'dry-pump': a.pump = Math.max(0, 1 - ramp(t, 0.6, 2.4)); a.burnt = ramp(t, 0.15, 1.2) * mix(1, 0.8, ramp(t, 4, 7)); a.tremble = 0.8 * (1 - ramp(t, 2, 3)); a.shake = 0.3 * Math.max(thump(t, 0.25), thump(t, 0.9), thump(t, 1.7)); break;
+    case 'smoke': a.smoke = ramp(t, 0, 1.3) * mix(1, 0.8, ramp(t, 3, 4.6)); break;
     case 'late': a.ebb = ramp(t, 0.1, 2.8); if (was.outer > 0.5) a.water = was.water - 0.68 * a.ebb; a.alarm *= 0.7; break;
     case 'cold': case 'unfinished': a.alarm *= 0.5; break;
   }

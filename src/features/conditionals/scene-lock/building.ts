@@ -48,7 +48,7 @@ function hall(b: Builder, fine: boolean) {
     for (const [x, hw, sill, top] of WINDOWS) if (x > x0 && x < x1) { const h = new THREE.Path(); arch(h, hw, sill, top); s.holes.push(new THREE.Path(h.getPoints(seg).map((p) => new THREE.Vector2(p.x + x, p.y)))); }
     b.add('stone', extrude(s, 0.5, seg), { at: [0, 0, WALL - 0.5], color: PAINT, kind: KIND.paint });
   };
-  piece(-SIDE, PILLARS[0], 0); piece(PILLARS[0], PILLARS[1], 0); piece(PILLARS[1], 3, 0); piece(3, PILLARS[2], SEA_Y + 0.35); piece(PILLARS[2], PILLARS[3], SEA_Y + 0.35); piece(PILLARS[3], SIDE, SEA_Y + 0.35);
+  piece(-SIDE, PILLARS[0], 0); piece(PILLARS[0], PILLARS[1], 0); piece(PILLARS[1], 3, 0); piece(3, PILLARS[2], SEA_Y + 0.35); piece(PILLARS[2], PILLARS[3], SEA_Y + 0.35); piece(PILLARS[3], SIDE + 7, SEA_Y + 0.35);
   WINDOWS.forEach((w) => windowBay(b, w, fine));
   for (const x of PILLARS) {
     const y0 = x > 0 ? SEA_Y - 0.4 : 0, h = CEILING - y0;
@@ -83,7 +83,7 @@ function glassSun(b: Builder, fine: boolean) {
 }
 /** The sea: its bed and the glass wall that holds it; what lives in it is in outside.ts. */
 function sea(b: Builder, fine: boolean) {
-  const bed = sheet(2, WALL, SEA_GLASS.z, 0.4, SIDE, 0, fine ? 0.7 : 1.4);
+  const bed = sheet(2, WALL, SEA_GLASS.z, 0.4, SIDE + 7, 0, fine ? 0.7 : 1.4);
   for (let k = 0; k < bed.p.length; k += 3) { const [x, , z] = [bed.p[k], 0, bed.p[k + 2]]; bed.p[k + 1] = 0.22 + 0.16 * Math.sin(x * 1.1 + z) + 0.1 * Math.sin(x * 2.7 - z * 1.9) + (z < -4 ? (-4 - z) * 0.35 : 0); }
   b.add('stone', bed, { color: [0.16, 0.19, 0.14] });
   reef(b, fine);

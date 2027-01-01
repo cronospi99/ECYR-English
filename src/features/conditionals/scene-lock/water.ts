@@ -96,7 +96,7 @@ export function towerTop() {
 export const seaFace = () => curtain(Array.from({ length: 9 }, (_, k) => [SEA_GLASS.x0 + ((SIDE - SEA_GLASS.x0) * k) / 8, SEA_GLASS.z]));
 export function seaTop() {
   const p: number[] = [], i: number[] = [], nx = 20, nz = 10;
-  for (let j = 0; j <= nz; j++) for (let k = 0; k <= nx; k++) { const z = SEA_GLASS.z + ((WALL - SEA_GLASS.z) * j) / nz, out = CHAMBER.r + CHAMBER.wall - 0.05, x0 = Math.sqrt(Math.max(0, out * out - z * z)) || 0, from = Math.max(z < -out ? 0.6 : x0, 0.6); p.push(from + ((SIDE - from) * k) / nx, 1, z); }
+  for (let j = 0; j <= nz; j++) for (let k = 0; k <= nx; k++) { const z = SEA_GLASS.z + ((WALL - SEA_GLASS.z) * j) / nz, out = CHAMBER.r + CHAMBER.wall - 0.05, x0 = Math.sqrt(Math.max(0, out * out - z * z)) || 0, from = Math.max(z < -out ? 0.6 : x0, z > CHAMBER.cut ? SEA_GLASS.x0 - 0.1 : 0.6); p.push(from + ((SIDE + 7 - from) * k) / nx, 1, z); }
   for (let j = 0; j < nz; j++) for (let k = 0; k < nx; k++) { const o = j * (nx + 1) + k, q = o + nx + 1; i.push(o, o + 1, q, o + 1, q + 1, q); }
   return grid(p, i);
 }

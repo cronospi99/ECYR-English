@@ -38,6 +38,7 @@ const TIERS: Record<Tier, Preset> = {
   medium: { fine: true, dpr: 1.5, pixels: 1.6e6, shadow: 1536, refract: true, mips: 4, lamps: 5 },
   high: { fine: true, dpr: 2, pixels: 3e6, shadow: 2048, refract: true, mips: 5, lamps: 5 },
 };
+const CHAMBER_HAZE = LAMPS.findIndex((l) => l.group === 'chamber');
 const ORDER: Tier[] = ['low', 'medium', 'high'];
 /** What can be touched. */
 const NAMES = ['load', 'craft', 'hook', 'inner', 'outer', 'bell', 'gauge', 'signal', 'fill', 'vent', 'pump', 'net'] as const;
@@ -64,7 +65,7 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
   // ---------------------------------------------------------------- the place
   const hall = assemble(buildLockHall(T.fine), mats); hall.name = 'hall';
   const city = new THREE.Mesh(new THREE.PlaneGeometry(SIDE * 2, CEILING), cityMaterial(u, T.fine)); city.position.set(0, CEILING / 2, WALL - 0.62);
-  const deep = new THREE.Mesh(new THREE.PlaneGeometry(SIDE + 4, 6.6), deepMaterial(u, uOut)); deep.position.set(SIDE / 2 + 2.4, 2.4, WALL - 0.05);
+  const deep = new THREE.Mesh(new THREE.PlaneGeometry(40, 6.6), deepMaterial(u, uOut)); deep.position.set(20.4, 2.4, WALL - 0.05);
   const craft = buildCraft(mats, T.fine), hook = buildHook(mats, T.fine), chains = new Chains(mats, T.fine), bell = buildBell(mats, T.fine), needle = buildNeedle(mats), fly = buildFlywheel(mats, T.fine);
   hook.rotation.y = CRAFT.yaw; craft.scale.setScalar(CRAFT.scale);
   // the other loads, and what lives outside
@@ -160,8 +161,9 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
     head.visible = fine;
     cast.fx.dispose(); cast.fx = createLockFx(u, fine ? 1 : 0.5); cast.fx.calm(calm); scene.add(cast.fx.group);
     for (const o of [...tiny, ...weights.flat()]) o.traverse((m) => { if ((m as THREE.Mesh).isMesh && !m.userData.skin && m.name !== 'glow') m.castShadow = false; });
-    for (const o of leaves) o.traverse((m) => { if ((m as THREE.Mesh).isMesh && !m.userData.skin) m.castShadow = fine; });
-    operators?.lod(fine ? 0 : 1); divers?.lod(1); divers?.shadows(fine);
+    for (const o of [...leaves, ...boats]) o.traverse((m) => { if ((m as THREE.Mesh).isMesh && !m.userData.skin) m.castShadow = fine; });
+    rings.traverse((m) => { m.castShadow = false; }); crates.group.traverse((m) => { if (m.name === 'metal') m.castShadow = fine; });
+    operators?.lod(fine ? 0 : 1); operators?.shadows(fine); divers?.lod(1); divers?.shadows(fine);
     key.shadow.mapSize.setScalar(T.shadow); key.shadow.normalBias = 110 / T.shadow;
     key.shadow.map?.dispose(); key.shadow.map = null;
     resize(frame);
@@ -172,7 +174,7 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
   const people = loadPeople(renderer, { lite: !T.fine }).then((k) => {
     if (disposed) { k.dispose(); return; }
     kit = k;
-    operators = new Operators(k, scene); operators.lod(T.fine ? 0 : 1); if (load === 'divers') board();
+    operators = new Operators(k, scene); operators.lod(T.fine ? 0 : 1); operators.shadows(T.fine); if (load === 'divers') board();
     dirty = true;
   });
 
@@ -244,8 +246,11 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
     const go = show.step(dt, time, calm);
     u.uTime.value = time;
     // the lamp of the chamber goes with the load: the copper keeps its colour out at sea and in the hall
-    const gone = Math.min(1, Math.max(go.leaving, go.homing) * 5); lamps[1].position.copy(CHAMBER_LAMP).lerp(P.copy(go.craft).add(V.set(0.9, 1.7, 2.7)), gone); lamps[1].intensity = 30 + 34 * gone;
-    gain.value[LIT.chamber] = 1 - 0.5 * Math.min(1, Math.max(0, (level.tower.value - 3.2) / 1.8));
+    const gone = Math.min(1, Math.max(go.leaving, go.homing) * 5); lamps[1].position.copy(CHAMBER_LAMP).lerp(P.copy(go.craft).add(V.set(0.9, 1.7, 2.7)), gone);
+    // and it steps back when the load comes up to it on the water, so that nothing burns
+    const near = Math.min(1, Math.max(0, (level.tower.value - 2.2) / 2.2)) * (1 - gone); lamps[1].position.y += near * 1.9; lamps[1].position.z += near * 1.6; lamps[1].intensity = 30 - 9 * near + 34 * gone;
+    const back = (1 - 0.6 * near) * (1 - 0.6 * show.act.smoke); u.uLampC.value[CHAMBER_HAZE].fromArray(LAMPS[CHAMBER_HAZE].c).multiplyScalar(back);
+    gain.value[LIT.chamber] = 1 - 0.55 * near; post['final'].uniforms.uHaze.value[CHAMBER_HAZE] = LAMPS[CHAMBER_HAZE].haze * (1 - 0.85 * near);
     ride(go.leaving > 0 || go.homing > 0);
     aim(false, dt);
     if (go.shake.x || go.shake.y) { camera.position.add(go.shake); camera.updateMatrixWorld(true); }
@@ -324,7 +329,8 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
       for (const n of NAMES) {
         const o = objects[n];
         if (!o || !o.visible || (n === 'craft' && objects.load !== craft) || (n === 'hook' && !hook.visible)) continue;
-        if (n === 'net') box.setFromCenterAndSize(V.set(12, SEA_Y - 1.2, -2.3), P.set(5, 3.2, 3)); else if (n === 'inner' || n === 'outer') box.setFromCenterAndSize(V.set(...atGate(n, 0, GATE.sill + GATE.height / 2, 0)), P.set(2.3, GATE.height, 2.3)); else { box.setFromObject(o); box.expandByScalar(n === 'load' || n === 'craft' ? 0 : 0.18); }
+        if (n === 'net') box.setFromCenterAndSize(V.set(12, SEA_Y - 1.2, -2.3), P.set(5, 3.2, 3)); else if (n === 'inner' || n === 'outer') box.setFromObject(o).expandByPoint(V.set(...atGate(n, 0, GATE.sill, 0))); // the opening and its leaf, wherever it is
+        else { box.setFromObject(o); box.expandByScalar(n === 'load' || n === 'craft' ? 0 : 0.18); }
         const at = ray.ray.intersectBox(box, V); if (at) hits.push({ n, d: at.distanceTo(ray.ray.origin) + (n === 'inner' || n === 'outer' ? 0 : -2.5) });
       }
       return hits.sort((p, q) => p.d - q.d).map((h) => h.n);
