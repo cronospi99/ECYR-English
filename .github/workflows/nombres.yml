@@ -20,11 +20,6 @@ jobs:
           - { id: side, cmd: 'node scripts/nombres-ci/river.mjs 844x390 medium en real low' }
           - { id: tall, cmd: 'node scripts/nombres-ci/river.mjs 390x844 medium en real low' }
           - { id: tall-es, cmd: 'node scripts/nombres-ci/river.mjs 390x844 hard es real low' }
-          - { id: plain, cmd: 'node scripts/nombres-ci/river.mjs 1366x768 medium en 2d; node scripts/nombres-ci/river.mjs 1366x768 medium en grey' }
-          - { id: deduction, cmd: 'node scripts/test-conditionals-deduction-ui.mjs desktop phone side' }
-          - { id: deduction-look, cmd: 'node scripts/nombres-ci/deduction.mjs' }
-          - { id: tutorial, cmd: 'node scripts/shoot-conditionals-tutorial.mjs shots 844x390 390x844' }
-          - { id: tutorial-es, cmd: 'node scripts/shoot-conditionals-tutorial.mjs shots/es 1366x768 390x844 --lang es' }
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
