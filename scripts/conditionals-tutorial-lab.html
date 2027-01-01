@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Development only: the Consequence Engine tutorial alone. npx vite, then /scripts/conditionals-tutorial-lab.html[?lang=es] -->
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tutorial lab</title>
+<style>html,body{margin:0;height:100%;background:#0f130e;color:#f4eedb;font:18px system-ui}[data-testid=show-tutorial]{font:inherit;padding:12px 20px}</style>
+<div id="root"></div>
+<script type="module">
+import React, { useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import '/src/styles/index.css';
+import { setGameLang } from '/src/lib/gameLang.ts';
+import Tutorial from '/src/features/conditionals/tutorial/index.tsx';
+import TutorialButton from '/src/features/conditionals/tutorial/Button.tsx';
+setGameLang(new URLSearchParams(location.search).get('lang') === 'es' ? 'es' : 'en');
+const h = React.createElement;
+function Lab() {
+  const [open, setOpen] = useState(!new URLSearchParams(location.search).has('closed'));
+  return h('div', null, h(TutorialButton), open && h(Tutorial, { onClose: () => setOpen(false) }));
+}
+createRoot(document.getElementById('root')).render(h(React.StrictMode, null, h(Lab)));
+window.ready = true;
+</script></html>
