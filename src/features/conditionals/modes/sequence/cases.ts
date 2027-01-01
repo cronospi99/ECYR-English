@@ -1,7 +1,7 @@
 /* The six cases of The Tidal Lock: how each lock is set up and what can be said about it. No answers here:
    which orders are safe comes out of machine.ts. */
 import type { Plant, SignalId, StepId } from './machine';
-import { isProcess } from './machine';
+import { isTold } from './machine';
 import { sentence, type Connector, type Sentence } from './plan';
 
 export type SequenceLevel = 'easy' | 'medium' | 'hard';
@@ -64,16 +64,17 @@ export function sentencesOf(c: Case): Sentence[] {
   const out: Sentence[] = [], can = (x: Connector) => c.says.includes(x);
   for (const step of c.steps) {
     for (const of of c.steps) if (of !== step) {
-      if (can('before')) out.push(sentence('before', step, of));
-      if (can('after')) out.push(sentence('after', step, of));
-      if (can('as-soon-as')) out.push(sentence('as-soon-as', step, of));
+      const ends = !isTold(of, c.plant);
+      if (can('before') && !isTold(step, c.plant)) out.push(sentence('before', step, of));
+      if (can('after') && ends) out.push(sentence('after', step, of));
+      if (can('as-soon-as') && ends) out.push(sentence('as-soon-as', step, of));
     }
     for (const of of c.signals) {
       if (can('when')) out.push(sentence('when', step, of));
       else if (can('after') && of !== 'tide') out.push(sentence('after', step, of));
       if (can('as-soon-as')) out.push(sentence('as-soon-as', step, of));
-      if (can('until') && isProcess(step) && !c.plant.selfStop.includes(step) && step !== 'charge' && step !== 'heat' && of !== 'tide') out.push(sentence('until', step, of));
-      if (can('by-the-time')) out.push(sentence('by-the-time', step, of));
+      if (can('until') && isTold(step, c.plant) && of !== 'tide') out.push(sentence('until', step, of));
+      if (can('by-the-time') && !isTold(step, c.plant)) out.push(sentence('by-the-time', step, of));
     }
   }
   return out;

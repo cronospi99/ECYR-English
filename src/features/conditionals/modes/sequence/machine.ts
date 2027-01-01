@@ -25,6 +25,9 @@ export const PROCESS = ['fill', 'drain', 'charge', 'heat'] as const satisfies re
 export type ProcessId = (typeof PROCESS)[number];
 export const isProcess = (id: StepId): id is ProcessId => (PROCESS as readonly string[]).includes(id);
 
+/** Water and pumps of a case that run until they are told to stop. */
+export const isTold = (id: StepId, p: Plant) => (id === 'fill' || id === 'drain') && !p.selfStop.includes(id);
+
 /** What the instruments tell, each one once. */
 export type SignalId =
   /** Level with the sea. */ | 'bell'
@@ -91,6 +94,7 @@ export const FAULTS = [
   /** Air and water fight in the pipe: bubbles everywhere. */ 'bubbles',
   /** Air sucked out: the walls creak and the pump stops. */ 'vacuum',
   /** More water than fits. */ 'overflow',
+  /** The gate is open and the filling pump still pushes: a whirlpool spins the load. */ 'whirl',
   /** The pump tries to empty the sea. */ 'strain',
   /** The pump has nothing left to pump and overheats. */ 'dry-pump',
   /** The stove has no air. */ 'smoke',
@@ -143,7 +147,7 @@ export function beat(l: Lock, running: ReadonlySet<StepId>, p: Plant): Beat {
     if (l.inner) wrong('spill');
     else if (l.water >= SEA) wrong('overflow');
     else { n.water++; if (piped) squeeze(1); }
-  }
+  } else if (running.has('fill')) wrong('whirl');
   if (running.has('drain')) {
     if (l.outer) wrong('strain');
     else if (l.water <= 0) wrong('dry-pump');

@@ -12,8 +12,11 @@
              still get in between in that beat: for that there are other sentences.
    - by the time: «By the time the tide turns, we'll have OPENED»  finished at that moment or earlier; it may be much
              earlier, and it may overlap with anything. If that moment never comes, it asks for nothing.
-   Starting, stopping and opening take no time; only the beats do. */
-import { FAULTS, PROCESS, act, arrived, beat, isProcess, keyOf, signalsOf, startOf, type Fault, type Lock, type Plant, type ProcessId, type SignalId, type StepId } from './machine';
+   Starting, stopping and opening take no time; only the beats do.
+
+   «Let the water in» has no end of its own: «after we let the water in» could mean two moments. So with what runs until
+   it is told, only its start can be named (before) and only an instrument ends it (until). See sentencesOf (cases.ts). */
+import { FAULTS, PROCESS, act, arrived, beat, isProcess, isTold, keyOf, signalsOf, startOf, type Fault, type Lock, type Plant, type ProcessId, type SignalId, type StepId } from './machine';
 
 export type Connector = 'before' | 'after' | 'when' | 'until' | 'as-soon-as' | 'by-the-time';
 export const SIGNALS: readonly SignalId[] = ['bell', 'needle', 'light', 'tide', 'valve'];
@@ -99,7 +102,7 @@ export function createLock(plant: Plant, steps: readonly StepId[]) {
     const out: Move[] = [];
     for (const s of steps) {
       if (!(done & begun(s))) { if (law.start(done, s)) out.push({ k: 'start', step: s }); }
-      else if (!(done & ended(s)) && (afterFault || !isProcess(s) || !(plant.selfStop.includes(s) || s === 'charge' || s === 'heat')) && law.stop(done, s)) out.push({ k: 'stop', step: s });
+      else if (!(done & ended(s)) && (afterFault || !isProcess(s) || isTold(s, plant)) && law.stop(done, s)) out.push({ k: 'stop', step: s });
     }
     return out.filter((m) => law.comes(done, done | bitsOf(m)));
   }
@@ -177,6 +180,21 @@ export function createLock(plant: Plant, steps: readonly StepId[]) {
   /** Is there any order at all, good or bad, that obeys them? */
   const possible = (lines: readonly Sentence[]) => { const e = explore(lines); return e.good >= 0 || e.faults.some((f) => ending(f.done, f.lock, e.law)); };
 
+  /** Several bad orders that these sentences allow, each of them to the end: at most one for each way of going wrong. */
+  function dangers(lines: readonly Sentence[], limit = 12): (readonly Move[])[] {
+    const e = explore(lines), out: Move[][] = [], seen = new Set<string>();
+    for (const f of e.faults) {
+      const kind = `${f.fault}:${f.move.k === 'beat' ? '' : f.move.step}`;
+      if (seen.has(kind)) continue;
+      const rest = ending(f.done, f.lock, e.law);
+      if (!rest) continue;
+      seen.add(kind);
+      out.push([...e.path(f.node), f.move, ...rest]);
+      if (out.length === limit) break;
+    }
+    return out;
+  }
+
   function judge(lines: readonly Sentence[]): Verdict {
     const e = explore(lines);
     const ranked = e.faults.map((f, i) => ({ f, i })).sort((a, b) => FAULTS.indexOf(a.f.fault) - FAULTS.indexOf(b.f.fault) || a.i - b.i);
@@ -209,7 +227,7 @@ export function createLock(plant: Plant, steps: readonly StepId[]) {
     }
     return true;
   }
-  return { plant, steps, judge, feasible, possible, obeys, explore };
+  return { plant, steps, judge, dangers, feasible, possible, obeys, explore };
 }
 export type LockRules = ReturnType<typeof createLock>;
 
