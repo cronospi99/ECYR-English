@@ -55,7 +55,7 @@ ok(S.rules(STORY.done).canBoard(STORY.done.state) && !S.rules(STORY.start).actio
 
 // --- crew
 ok(LEVELS.every((d) => { const r = RIVER.difficulties[d]; return [...r.neverTogether].sort().join() === 'X,Z' && [...r.rowers].sort().join() === 'X,Y'; }), 'X and Z never together; only X and Y row, in every level');
-ok(CREW.X.role === 'lamp' && CREW.Z.role === 'fuel' && said('crew').includes(`${CREW.X.name} has a lamp, and ${CREW.Z.name} has fuel.`) && said('crew').includes(`Only ${CREW.X.name} and ${CREW.Y.name} can row.`), 'the names come from crew.ts');
+ok(CREW.X.role === 'lamp' && CREW.Z.role === 'fuel' && said('crew').includes(`${CREW.X.name} has a lamp, and ${CREW.Z.name} has fuel.`) && ['X', 'Y', 'Z'].every((k) => CREW[k].people.slice(0, RIVER.difficulties.easy.people[k]).every((n) => said('crew').split('. ').at(-1).includes(n) === RIVER.difficulties.easy.rowers.includes(k))), 'the names come from crew.ts, and everybody who rows in Easy is named');
 ok(STORY.fire.phase.k === 'feedback' && STORY.fire.phase.stumble.kind === 'flare' && STORY.fire.state.tides > STORY.ready.state.tides, 'together they burn, and it costs');
 
 // --- cross

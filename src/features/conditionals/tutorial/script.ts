@@ -6,8 +6,11 @@
    same id. scripts/test-conditionals-tutorial.mjs compares every claim with the rules. */
 import type { Step } from '@/features/tutorials/timeline';
 import { CREW } from '../crew';
+import { RIVER } from '../maps/river';
 
-const { X, Y, Z } = CREW;
+const { X, Z } = CREW, here = RIVER.difficulties.easy.people;
+/** Everybody who can row in the level that is told here: naming only one of each group would not be true. */
+const rowers = (['X', 'Y'] as const).flatMap((k) => CREW[k].people.slice(0, here[k])), last = rowers.pop();
 
 export const CHAPTERS = [
   { id: 'goal', title: ['The goal', 'La meta'], beats: [
@@ -39,7 +42,7 @@ export const CHAPTERS = [
   { id: 'crew', title: ['Who can cross?', '¿Quién puede cruzar?'], beats: [
     { say: `${X.name} has a lamp, and ${Z.name} has fuel.`, es: `${X.name} lleva lámpara y ${Z.name} lleva combustible.` },
     { mood: 'hype', say: 'Never put them on the raft together!', es: '¡Nunca los pongas juntos en la balsa!' },
-    { say: `Only ${X.name} and ${Y.name} can row.`, es: `Solo ${X.name} y ${Y.name} pueden remar.` },
+    { say: `Only ${rowers.join(', ')} and ${last} can row.`, es: `Solo ${rowers.join(', ')} y ${last} pueden remar.` },
   ] },
   { id: 'cross', title: ['The crossing', 'El cruce'], beats: [
     { say: 'Choose who gets on, and press Cross.', es: 'Elige quién sube y pulsa Cruzar.' },

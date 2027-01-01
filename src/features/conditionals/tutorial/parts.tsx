@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { bump, clamp01, easeInOut, easeOut, lerp, pop } from '@/features/tutorials/kit';
 import { t } from '@/lib/gameLang';
 import { Fan, Gauge, Medallion } from '../ui/Art';
+import { RIVER } from '../maps/river';
 import { crewSkill, crewTitle } from '../ui/crewText';
 import type { Kind } from '../rules';
 
@@ -154,7 +155,9 @@ export function Tides({ value, best, x, y, size, f, k, beat = 0 }: { value: numb
   );
 }
 
-/** One group: medallion, name, what it carries and if it rows. */
+/** How many of each group there are in the level that is told here. */
+const CAST = RIVER.difficulties.easy.people;
+/** One group: medallion, names, what it carries and if it rows. */
 export function CrewCard({ kind, r, f, k, dim = 0, mark, ring = 0 }: { kind: Kind; r: Box; f: number; k: number; dim?: number; mark?: { ok: boolean; k: number }; ring?: number }) {
   if (k <= 0.004) return null;
   const tall = r.h > r.w * 0.8, m = tall ? Math.min(r.w * 0.62, r.h * 0.5) : Math.min(r.h * 0.8, r.w * 0.36);
@@ -167,7 +170,7 @@ export function CrewCard({ kind, r, f, k, dim = 0, mark, ring = 0 }: { kind: Kin
         <Medallion kind={kind} />
         {mark && mark.k > 0 && <span className="cet-mark" style={{ right: -m * 0.12, bottom: -m * 0.08, width: m * 0.5, height: m * 0.5, fontSize: m * 0.34, background: mark.ok ? '#62cfbb' : '#ff7562', color: '#10201c', ...pop(mark.k, 0.3) }}>{mark.ok ? '✓' : '✕'}</span>}
       </span>
-      <span><strong>{crewTitle(kind)}</strong><small>{crewSkill(kind)}</small></span>
+      <span><strong>{crewTitle(kind, 0, CAST[kind])}</strong><small>{crewSkill(kind, CAST[kind])}</small></span>
     </div>
   );
 }
