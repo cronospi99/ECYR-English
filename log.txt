@@ -1,0 +1,5 @@
+d-low 0 {"tier":"low","scale":1,"size":[1193,671],"calls":54,"triangles":7872,"geometries":0,"textures":1,"programs":0} 8s
+d-low 1 {"tier":"low","scale":1,"size":[1193,671],"calls":80,"triangles":104581,"geometries":61,"textures":25,"programs":30} 10s
+d-low 2 {"tier":"low","scale":1,"size":[1193,671],"calls":65,"triangles":97551,"geometries":62,"textures":25,"programs":34} 12s
+d-lowb 0 {"tier":"low","scale":1,"size":[1193,671],"calls":54,"triangles":7872,"geometries":0,"textures":1,"programs":0} 7s
+d-lowb 1 {"tier":"low","scale":1,"size":[1193,671],"calls":70,"triangles":113152,"geometries":55,"textures":32,"programs":28} 8s
