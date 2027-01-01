@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /** Plays the six cases of the Testimony mode in a browser, from the case file to three stars, by the best route:
  *
- *    node scripts/test-conditionals-testimony-ui.mjs [desktop phone side tablet keyboard slips scene scenephone lost menu]
+ *    node scripts/test-conditionals-testimony-ui.mjs [desktop phone side tablet keyboard slips objection scene scenephone lost menu]
  *
  *  desktop 1366×768, phone 390×844, side 844×390 and tablet 820×1180 use the flat drawing (no WebGL) and real clicks; keyboard
- *  never touches the mouse; slips goes wrong in every way there is (jam, loose cord, objection, refusal, marks against the file,
- *  a seal that stops, undo, hint, panels); scene and scenephone play a case over the 3D room; lost takes the graphics context
+ *  never touches the mouse; slips goes wrong in every way there is (jam, loose cord, refusal, marks against the file,
+ *  a seal that stops, undo, hint, panels); objection ties a record that nobody said; scene and scenephone play a case over the 3D room; lost takes the graphics context
  *  away in the middle; menu comes in from the title of the game and goes back to it. Without names, all of them. Names can run
  *  side by side, and `phone:bell,key` plays only those cases.
  *  SHOTS=<dir> keeps pictures of the two scene runs, at the size and quality of SIZE=1366x768 and QUALITY=medium. */
@@ -19,7 +19,7 @@ import { createServer } from 'vite';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RUNS = {
   desktop: { w: 1366, h: 768, view: '2d' }, phone: { w: 390, h: 844, view: '2d', touch: true }, side: { w: 844, h: 390, view: '2d', touch: true }, tablet: { w: 820, h: 1180, view: '2d', touch: true, only: ['bell', 'watch'] }, keyboard: { w: 1366, h: 768, view: '2d', keys: true },
-  slips: { w: 1366, h: 768, view: '2d' }, scene: { w: 960, h: 540, view: '3d', only: ['key'] }, scenephone: { w: 390, h: 844, view: '3d', only: ['bell'] }, lost: { w: 960, h: 540, view: '3d' }, menu: { w: 1366, h: 768, view: '2d' },
+  slips: { w: 1366, h: 768, view: '2d' }, objection: { w: 1366, h: 768, view: '3d' }, scene: { w: 960, h: 540, view: '3d', only: ['key'] }, scenephone: { w: 390, h: 844, view: '3d', only: ['bell'] }, lost: { w: 960, h: 540, view: '3d' }, menu: { w: 1366, h: 768, view: '2d' },
 };
 const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(RUNS);
 const server = await createServer({ root: ROOT, logLevel: 'error', cacheDir: `node_modules/.vite-testimony-${names[0].replace(/\W/g, '-')}`, server: { port: 0, hmr: false, watch: null } });
@@ -109,6 +109,17 @@ for (const asked of names) {
       await start('valve'); await call('t1');
       await page.evaluate(() => { const c = document.querySelector('.cnd-canvas canvas'); (c.getContext('webgl2') ?? c.getContext('webgl')).getExtension('WEBGL_lose_context').loseContext(); });
       await page.waitForSelector('.tes-stage[data-kind="flat"]', { timeout: 20_000 }); assert.equal(await page.locator('[data-phase="file"]').count(), 1, 'the game goes on where it was'); assert.ok(await page.locator('.tes-flat').count(), 'the room is drawn flat'); await write();
+    } else if (name === 'objection') {
+      // a true record against a false one: the person who was misquoted protests, and it can be put right
+      const card = '[data-testid="cards"] [data-kind="said"][data-action="2"]';
+      for (let n = 0; ; n++) {
+        assert.ok(n < 30, 'the cards never allowed it'); await start('bell'); await call('p1'); if (await page.locator(card).count()) break;
+        await touch('[data-testid="later"]'); await phase('desk'); await touch('[data-testid="pause"]'); await touch('[data-testid="to-cases"]'); await touch('[data-testid="yes"]'); await page.waitForSelector('[data-case]');
+      }
+      await touch(card); await phase('desk'); await page.evaluate(() => { const M = window.M; window.M = { ...M, phase: { k: 'desk' }, entries: [{ ...M.entries[0], claim: { line: 'p1', told: 2, form: 0 }, due: false }] }; });
+      await call('c1'); await write(); await touch('[data-pick="0"]'); await touch('[data-pick="1"]'); await shot('picked'); await touch('[data-testid="tie"]'); await phase('objection'); await fits('objection'); await shot('objection');
+      assert.equal(await tides(), 4, 'two calls and two tides'); assert.equal(await page.locator('.tes-wrong li').count(), 1, 'only the false record is pointed at');
+      await touch('[data-fix="0"]'); await phase('file'); await fits('writing it again'); await page.evaluate(() => { window.M = window.S.open(window.M, 0); }); await write(); assert.equal(await tides(), 5); await tie([0, 1]);
     } else if (name === 'slips') {
       const ends = async (sel) => { await page.waitForSelector(sel, { timeout: 20_000 }); };
       // the first case, with everything that can go wrong in it

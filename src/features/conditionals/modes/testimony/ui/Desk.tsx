@@ -1,6 +1,6 @@
 /* The desk under the room. What it shows is what can be done now: ask, write down, tie two records, mark and seal, or read why it
    did not hold. */
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { t, tx } from '@/lib/gameLang';
 import { feedback } from '../../../feedback';
 import { Btn } from '../../../ui/bits';
@@ -36,6 +36,11 @@ export default function Desk({ s, set, onSeal, sealing, speaking, onListen, hint
     addEventListener('keydown', key); return () => removeEventListener('keydown', key);
   }, [blocked]);
 
+  /** On a small screen the questions and the file are one long page: this goes to one or the other. */
+  const jump = (k: 0 | 1) => { feedback.emit('hover'); const d = desk.current, f = d?.querySelector<HTMLElement>('.tes-folder'); d?.scrollTo({ top: k && f ? f.offsetTop - d.offsetTop - 2 : 0, behavior: 'smooth' }); };
+  const first = p.k === 'desk' && !s.threads.length && s.entries.filter((e) => e.claim).length > 1;
+  useEffect(() => { if (!first) return; const late = setTimeout(() => { const d = desk.current, f = d?.querySelector<HTMLElement>('.tes-folder'); if (d && f) d.scrollTo({ top: f.offsetTop - d.offsetTop - 2, behavior: 'smooth' }); }, 250); return () => clearTimeout(late); }, [first, s.entries]);
+
   const es = (l: Line) => help && <span className="cnd-sub" lang="es">{l.es}</span>, says = (l: Line, cls = '') => <p className={`cnd-sentence ${cls}`}><Read text={l.en} onWord={setWord} />{es(l)}</p>;
   const toDesk = (lit = true) => <Btn lit={lit} data-testid="to-desk" onClick={() => set(S.back(s))}>{t('Back to the desk', 'Volver al escritorio')}</Btn>, toJudge = (lit = false) => <Btn lit={lit} data-testid="to-judge" onClick={() => set(S.toJudge(s))}>{t('Change the marks', 'Cambiar las marcas')}</Btn>;
   /** What was really said in a record, next to what was written. */
@@ -60,7 +65,7 @@ export default function Desk({ s, set, onSeal, sealing, speaking, onListen, hint
           </section>); })}
       </div>
     );
-    bar = <><Heading>{pair ? t(`Records ${pair[0] + 1} and ${pair[1] + 1}`, `Fichas ${pair[0] + 1} y ${pair[1] + 1}`) : L(story.goal)}</Heading><Btn lit={!!pair && !done} data-testid="tie" disabled={!pair || !!done} onClick={() => set(S.tie(s))}><Knot />{done ? t('Already tied', 'Ya están atadas') : t('Both can’t be true', 'No pueden ser verdad las dos')}</Btn><Btn data-testid="judge" lit={hint?.k === 'judge'} disabled={!any} onClick={() => set(S.toJudge(s))}>{t('Mark the witnesses', 'Marcar a los testigos')}</Btn></>;
+    bar = <><div className="tes-jump" role="group" aria-label={t('Go to', 'Ir a')}><button type="button" className="cnd-util" onClick={() => jump(0)}>{t('Questions', 'Preguntas')}</button><button type="button" className="cnd-util" data-testid="jump-file" onClick={() => jump(1)}>{t('The file', 'El expediente')} ({s.entries.length})</button></div><Heading>{pair ? t(`Records ${pair[0] + 1} and ${pair[1] + 1}`, `Fichas ${pair[0] + 1} y ${pair[1] + 1}`) : L(story.goal)}</Heading><Btn lit={!!pair && !done} data-testid="tie" disabled={!pair || !!done} onClick={() => set(S.tie(s))}><Knot />{done ? t('Already tied', 'Ya están atadas') : t('Both can’t be true', 'No pueden ser verdad las dos')}</Btn><Btn data-testid="judge" lit={hint?.k === 'judge'} disabled={!any} onClick={() => set(S.toJudge(s))}>{t('Mark the witnesses', 'Marcar a los testigos')}</Btn></>;
   } else if (p.k === 'file') {
     const e = s.entries[p.entry], l = r.line(e.line), bad = p.slip ? brokenLine(s.caseId, p.cards[p.tried!]) : null, on = speaking?.line === l.id, away = c.known.includes('friday-dock');
     tip = t('What does the file have to say? One card has a grammar mistake, and only one of the others says the same as the witness.', '¿Qué debe decir el expediente? Una placa tiene un error de gramática, y solo una de las demás dice lo mismo que el testigo.');
@@ -82,7 +87,7 @@ export default function Desk({ s, set, onSeal, sealing, speaking, onListen, hint
   } else if (p.k === 'judge') {
     const ok = S.allowed(s), full = S.complete(s);
     tip = t('Read the knots: who is in them? Then mark every witness.', 'Lee los nudos: ¿quién está en ellos? Después marca a cada testigo.');
-    body = <div className="tes-marks"><Heading>{t('Who told the truth?', '¿Quién dijo la verdad?')}</Heading>{c.who.map((w) => <div key={w} role="group" aria-label={nameOf(w)} className="tes-judged" data-witness={w}><span><Face who={w} /><b>{nameOf(w)}</b></span>{c.labels.map((k: Label) => <button key={k} type="button" data-mark={k} className={`tes-label ${k}`} aria-pressed={s.marks[w] === k} disabled={sealing} onClick={() => { feedback.emit('select'); set(S.mark(s, w, k)); }}><Mark label={k} />{L(SHORT[k])}</button>)}</div>)}</div>;
+    body = <div className="tes-marks"><Heading>{t('Who told the truth?', '¿Quién dijo la verdad?')}</Heading>{c.who.map((w) => <div key={w} role="group" aria-label={nameOf(w)} className="tes-judged" data-witness={w} style={{ '--n': c.labels.length } as CSSProperties}><span><Face who={w} /><b>{nameOf(w)}</b></span>{c.labels.map((k: Label) => <button key={k} type="button" data-mark={k} className={`tes-label ${k}`} aria-pressed={s.marks[w] === k} disabled={sealing} onClick={() => { feedback.emit('select'); set(S.mark(s, w, k)); }}><Mark label={k} />{L(SHORT[k])}</button>)}</div>)}</div>;
     bar = <><p className={`tes-note${ok ? '' : ' bad'}`} role="status">{ok ? '' : c.labels.includes('slow') ? t('Only one is lying and only one has the slow watch.', 'Solo una persona miente y solo una tiene el reloj atrasado.') : t('Only one of them is lying.', 'Solo una persona miente.')}</p><Btn data-testid="to-desk" disabled={sealing} onClick={() => set(S.back(s))}>{t('Back to the desk', 'Volver al escritorio')}</Btn><Btn lit={full && ok} silent data-testid="seal" disabled={!full || !ok || sealing} onClick={onSeal}>{t('Seal the file', 'Sellar el expediente')}</Btn></>;
   } else if (p.k === 'refused') {
     aside = false; body = <><div className="tes-verdict bad" role="alert"><Heading>{t('Wait. The file doesn’t prove it yet.', 'Espera. El expediente todavía no lo prueba.')}</Heading><p>{t('Everything you wrote could be true and this could still be the story:', 'Todo lo que escribiste puede ser verdad y aun así la historia podría ser esta:')}</p></div><div className="tes-world" data-testid="world"><ul>{worldLabels(s.caseId, p.world).map((x) => <li key={x.who} className={x.label}><Mark label={x.label} /><Face who={x.who} /><span lang="en">{nameOf(x.who)} {LABEL[x.label].en}</span>{es({ en: '', es: `${nameOf(x.who)} ${LABEL[x.label].es}` })}</li>)}</ul>{says(factLine(s.caseId, p.world))}</div><div className="cnd-actions">{toJudge()}{toDesk()}</div></>;

@@ -1,38 +1,46 @@
 [
-  {
-    "name": "desktop1",
-    "run": "node scripts/test-conditionals-testimony-ui.mjs desktop:bell,cake,key menu"
-  },
-  {
-    "name": "desktop2",
-    "run": "node scripts/test-conditionals-testimony-ui.mjs desktop:valve,compass,watch"
-  },
-  {
-    "name": "phone1",
-    "run": "node scripts/test-conditionals-testimony-ui.mjs phone:bell,cake,key"
-  },
-  {
-    "name": "phone2",
-    "run": "node scripts/test-conditionals-testimony-ui.mjs phone:valve,compass,watch"
-  },
-  {
-    "name": "side",
-    "run": "node scripts/test-conditionals-testimony-ui.mjs side:bell,key,watch"
-  },
-  {
-    "name": "side2",
-    "run": "node scripts/test-conditionals-testimony-ui.mjs side:cake,valve,compass"
-  },
-  {
-    "name": "keys",
-    "run": "node scripts/test-conditionals-testimony-ui.mjs keyboard:bell,valve slips tablet"
-  },
-  {
-    "name": "scene",
-    "run": "SHOTS=shots SIZE=1366x768 QUALITY=medium node scripts/test-conditionals-testimony-ui.mjs scene:key"
-  },
-  {
-    "name": "scenephone",
-    "run": "SHOTS=shots QUALITY=low node scripts/test-conditionals-testimony-ui.mjs scenephone:bell lost"
-  }
+ {
+  "name": "desktop2",
+  "run": "node scripts/test-conditionals-testimony-ui.mjs desktop:valve,compass,watch"
+ },
+ {
+  "name": "phone1",
+  "run": "node scripts/test-conditionals-testimony-ui.mjs phone:bell,cake,key"
+ },
+ {
+  "name": "phone2",
+  "run": "node scripts/test-conditionals-testimony-ui.mjs phone:valve,compass,watch"
+ },
+ {
+  "name": "side",
+  "run": "node scripts/test-conditionals-testimony-ui.mjs side:bell,key,watch"
+ },
+ {
+  "name": "side2",
+  "run": "node scripts/test-conditionals-testimony-ui.mjs side:cake,valve,compass"
+ },
+ {
+  "name": "keys",
+  "run": "node scripts/test-conditionals-testimony-ui.mjs keyboard:bell,valve slips tablet"
+ },
+ {
+  "name": "scenephone",
+  "run": "SHOTS=shots QUALITY=low node scripts/test-conditionals-testimony-ui.mjs scenephone:bell lost"
+ },
+ {
+  "name": "desktop1",
+  "run": "node scripts/test-conditionals-testimony-ui.mjs desktop:bell,cake,key"
+ },
+ {
+  "name": "menu",
+  "run": "node scripts/test-conditionals-testimony-ui.mjs menu"
+ },
+ {
+  "name": "objection",
+  "run": "SHOTS=shots SIZE=1366x768 QUALITY=medium node scripts/test-conditionals-testimony-ui.mjs objection"
+ },
+ {
+  "name": "scene",
+  "run": "SHOTS=shots SIZE=1366x768 QUALITY=medium timeout 900 node scripts/test-conditionals-testimony-ui.mjs scene:key"
+ }
 ]

@@ -67,7 +67,7 @@ export function createRecordsScene(canvas: HTMLCanvasElement, { quality = 'auto'
   const tagOf = (entry: number) => { const [x, y] = drawerAt(entry), i = Math.floor((Math.abs(x) - BANK.x0) / CELL.w), j = Math.floor((y - BANK.y0) / CELL.h); return ((x > 0 ? 1 : 0) * BANK.cols + i) * BANK.rows + j; };
   scene.add(city, hall, pulley, type, press, hole, pipes, flutes, bulbs, tags, steam.mesh);
   const objects: Record<string, THREE.Object3D> = { type, press }; type.userData.anchor = new THREE.Vector3(0, 0.6, 0); press.userData.anchor = new THREE.Vector3(0, 0.9, 0);
-  BOOTH.xs.forEach((x, i) => { const o = new THREE.Object3D(); o.position.set(x, 2.1, BOOTH.front + 0.1); objects[`booth:${i}`] = o; scene.add(o); });
+  BOOTH.xs.forEach((x, i) => { const o = new THREE.Object3D(); o.position.set(x, BOOTH.sill + 0.2, BOOTH.front + 0.2); objects[`booth:${i}`] = o; scene.add(o); });
   const o3 = (o: THREE.Object3D, f: (m: THREE.Mesh) => void) => o.traverse((m) => { if ((m as THREE.Mesh).isMesh) f(m as THREE.Mesh); });
   const wipe = (g: THREE.Object3D) => { o3(g, (m) => m.geometry.dispose()); g.removeFromParent(); };
   function furnish() {
