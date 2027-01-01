@@ -20,6 +20,6 @@ export const MODES: readonly Mode[] = [
   { id: 'conditions', title: ['Conditions', 'Condiciones'], topic: 'zero to mixed conditionals', level: 'A2–C1', state: 'ready', maps: ['river'] },
   { id: 'deduction', title: ['Deduction', 'Deducción'], topic: 'must / might / can\'t', level: 'B1–C1', state: 'ready', maps: ['crank', 'lamp', 'raft', 'oar', 'rope', 'can'], load: () => import('./modes/deduction/DeductionGame') },
   { id: 'sequence', title: ['Sequence', 'Secuencia'], topic: 'before / after / until', level: 'A2–B2', state: 'soon', maps: [] },
-  { id: 'balance', title: ['Balance', 'Equilibrio'], topic: 'comparatives, too / enough', level: 'A2–B1', state: 'soon', maps: [] },
+  { id: 'balance', title: ['Balance', 'Equilibrio'], topic: 'comparatives, too / enough', level: 'A2–B1', state: 'ready', maps: ['lead', 'straight', 'odd', 'shelves', 'law', 'arm'], load: () => import('./modes/balance/BalanceGame') },
   { id: 'testimony', title: ['Testimony', 'Testimonios'], topic: 'reported speech', level: 'B1–B2', state: 'soon', maps: [] },
 ];

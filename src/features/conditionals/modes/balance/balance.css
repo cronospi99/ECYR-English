@@ -90,6 +90,7 @@
 .cnd .bal-board .cnd-sub { color: #b7d3c6; }
 button.bal-line:hover:not(:disabled) { border-color: var(--ember); }
 .bal-lines .due .bal-line { border: 2px dashed var(--ember); }
+.bal .bal-lines .due .bal-line:disabled { opacity: 1; }
 .bal-lines .open .bal-line { border-color: #ffe3ae; background: rgba(255, 170, 80, .16); }
 .bal-lines .mark .bal-line { border-color: #ff7a62; box-shadow: 0 0 12px rgba(255, 90, 70, .5); }
 .cnd .bal-strike { flex: none; width: 44px; min-height: 44px; border: 1.5px solid #4d7a69; border-radius: 6px; background: rgba(5, 16, 12, .5); color: #ffb3a4; font: 700 22px/1 var(--f-text); }
