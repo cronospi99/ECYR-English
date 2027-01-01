@@ -35,7 +35,7 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
   });
   // for the browser tests
   const jolt = river;
-  const probe = { engine: jolt.engine, stats: view.stats, disposed: false, busy: () => jolt.busy || folk.busy, focus: (n: string) => (view as { setFocus?: (n: string) => void }).setFocus?.(n) };
+  const probe = { engine: jolt.engine, stats: view.stats, disposed: false, busy: () => jolt.busy || folk.busy, view, people: folk.trace, focus: (n: string) => (view as { setFocus?: (n: string) => void }).setFocus?.(n) };
   (window as unknown as { __cndScene?: typeof probe }).__cndScene = probe;
 
   let prev: { key: string; tides: number; riders: Kind[]; crowd: Crowd; on: string[] } | null = null;
@@ -47,10 +47,14 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
     const tall = height > width * 0.75 && window.innerHeight > window.innerWidth;
     const safe = party ? (tall ? { x: 0, y: 50, width, height: height * 0.34 } : { x: 0, y: 0, width: width * (window.innerHeight < 500 ? 0.46 : 0.6), height: height * 0.9 })
       : small() ? { x: 0, y: window.innerHeight < 500 ? 46 : 40, width, height: height - (window.innerHeight < 500 ? 50 : 96) } // upright: clear of the gauges and the legend
-      : focused === 'near' || focused === 'far' ? { x: 0, y: height * 0.22, width, height: height * 0.74 } : undefined;
+      : focused.startsWith('board-') || focused === 'near' || focused === 'far' ? { x: 0, y: height * 0.22, width, height: height * 0.74 } : undefined;
     view.resize(safe ? { width, height, safe } : { width, height });
   };
   let reduced = false, event = 0, lights = '', holo: WhatIfId | null = null, focused = '', asked = '', closeUp = 0, trip = 0;
+  /** The raft waits for whoever is still on the steps; this is its departure. */
+  let sail: (() => void) | null = null;
+  const depart = () => { const go = sail; sail = null; folk.hurry(false); go?.(); };
+  const sailing = () => river.busy || !!sail;
   const focus = (want: string) => {
     if (want === focused) return;
     focused = want;
@@ -58,7 +62,7 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
     (view as { setFocus?: (n: string) => void }).setFocus?.(want);
   };
   /** Choosing who crosses wants the people waiting (and the raft) in view. */
-  const look = () => (asked === 'raft' && !river.busy ? (prev?.crowd.raftSide ? 'far' : 'near') : small() ? asked : closeUp > 0 ? asked : 'all');
+  const look = () => (asked === 'raft' && !sailing() ? (prev?.crowd.raftSide ? 'board-far' : 'board-near') : small() ? asked : closeUp > 0 ? asked : 'all');
 
   return {
     applyState(s) {
@@ -66,12 +70,13 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
       const key = JSON.stringify(next), riders = aboard(s.load);
       const crowd: Crowd = { people: s.people, far: s.far, raftSide: s.raftSide, order: s.crew?.order };
       const on = boarding(crowd, s.load, s.crew?.aboard);
+      if (sail && (key !== prev?.key || on.join() !== prev.on.join())) { folk.finish(); depart(); }
       view.setCrank(s.vars.crank === 'fitted' ? 'fitted' : 'loose');
       if (!prev) {
         river.applyState(next, riders.length);
         folk.place(crowd, on);
       } else if (key !== prev.key) {
-        const sailing = prev.riders.length ? prev.riders : riders;
+        const riding = prev.riders.length ? prev.riders : riders;
         const id = ++trip;
         // undo, rewind and restart go back in time
         if (s.tides < prev.tides) {
@@ -81,10 +86,11 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
         } else {
           // whoever was on the raft stays on it until it arrives
           const crossing = next.raftSide !== prev.crowd.raftSide && prev.on.length > 0;
-          folk.place(crossing ? prev.crowd : crowd, crossing ? prev.on : on, crossing || reduced);
-          if (crossing) folk.finish();
-          void river.playTo(next, { riders: sailing.length, duracionMax: reduced ? 0 : undefined })
+          const go = () => void river.playTo(next, { riders: riding.length, duracionMax: reduced ? 0 : undefined })
             .then(() => { if (id === trip && prev) { folk.place(prev.crowd, prev.on, reduced); river.setRiders(prev.riders.length); } });
+          if (!crossing) folk.place(crowd, on, reduced);
+          else if (reduced) folk.finish();
+          if (crossing && folk.busy) { sail = go; folk.hurry(true); } else go();
         }
       } else if (on.join() !== prev.on.join()) {
         trip++;
@@ -95,7 +101,7 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
       const turned = !!prev && prev.crowd.raftSide !== crowd.raftSide;
       prev = { key, tides: s.tides, riders, crowd, on };
       // «Who goes back?»: look at the bank the raft is on now (with less motion there is no voyage to follow)
-      if (turned && !party && asked === 'raft' && !river.busy) focus(look());
+      if (turned && !party && asked === 'raft' && !sailing()) focus(look());
     },
     play(e: SceneEvent | null) {
       if (!e || e.id === event) return;
@@ -135,6 +141,7 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
     },
     frame(dt) {
       view.setPaused(dt === 0);
+      if (sail && !folk.busy) depart();
       if (dt === 0) river.pause();
       else {
         river.resume();
@@ -145,15 +152,15 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
       if (closeUp > 0 && (closeUp -= dt) <= 0) focus('all');
       folk.update(dt, river.busy);
       // while the raft sails a phone follows it and a big screen sees the whole river
-      if (!party && river.busy !== sailingNow) {
+      if (!party && river.busy !== sailingNow && !sail) {
         sailingNow = river.busy;
         if (asked === 'raft') focus(sailingNow ? (small() ? 'raft' : 'all') : look());
       }
       view.render(dt, river.time);
     },
     resize(width, height) { size = { width, height }; frameFor(); },
-    busy: () => river.busy || folk.busy,
-    finish() { river.skip(); folk.finish(); },
+    busy: () => sailing() || folk.busy,
+    finish() { folk.finish(); depart(); river.skip(); folk.finish(); },
     celebrate() {
       party = true;
       folk.finish();
@@ -167,7 +174,9 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
     who(x, y) { const p = folk.pick(x, y); return p && `${p.kind}${p.index}`; },
     stats: () => view.stats(),
     tap(x, y) {
-      if (river.busy || folk.busy) {
+      if (sailing() || folk.busy) {
+        folk.finish(); // first aboard, if the raft was waiting
+        depart();
         river.skip();
         folk.finish();
         return null;
@@ -178,6 +187,7 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
       return target ? { type: 'thing', target } : null;
     },
     dispose() {
+      sail = null;
       stop();
       canvas.removeEventListener('webglcontextlost', lost);
       river.dispose();

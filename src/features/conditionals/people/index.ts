@@ -94,6 +94,19 @@ export class Person {
     this.current = a;
   }
   update(dt: number) { this.mixer.update(dt); }
+  /** Puts the clip that is playing at a point of it (0..1): whoever moves the feet sets the pace (walk.ts). */
+  seek(at: number) { const a = this.current; if (a) a.time = (((at % 1) + 1) % 1) * a.getClip().duration; }
+  /** Poses the body at a point of a clip without touching what it plays; only to measure it. */
+  measure(name: ClipName, at: readonly number[], each: (at: number) => void) {
+    const clip = this.t.clips.get(name);
+    if (!clip) return;
+    const mixer = new THREE.AnimationMixer(this.root), action = mixer.clipAction(clip);
+    action.play();
+    for (const u of at) { mixer.setTime(u * clip.duration); this.root.updateMatrixWorld(true); each(u); }
+    action.stop();
+    mixer.uncacheAction(clip, this.root);
+  }
+  bone(name: string) { return this.root.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(name)); }
   /** World position of the right hand (where the oar, the lantern or the can is held). */
   handPosition(out: THREE.Vector3) { return this.hand ? this.hand.getWorldPosition(out) : this.root.getWorldPosition(out); }
   /** World position of the lantern's flame; null for Y and Z. */

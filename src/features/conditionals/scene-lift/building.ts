@@ -153,6 +153,10 @@ export function buildHotel(fine: boolean) {
   for (const x of [x0, x1]) b.box('metal', x, deck - 0.22, SLAB.front + 0.06, 0.16, 0.62, 0.34, { color: BRASS, solid: false });
   b.box('metal', (x0 + x1) / 2, deck - 0.5, SLAB.front + 0.04, x1 - x0, 0.05, 0.08, { color: BRASS, b: 0, solid: false });
   for (let k = 1; k < 4; k++) b.box('metal', x0 + ((x1 - x0) * k) / 4, deck - 0.02, (hole + SLAB.front) / 2, 0.035, 0.05, SLAB.front - hole, { color: BRASS, b: 0, solid: false });
+  // a slatted walk over the glass, from the door to both sides: whoever comes out steps on something, and the gaps still show the cabin
+  const walk = { z0: hole + 0.03, z1: 3.42, n: fine ? 13 : 9 }, pitch = (walk.z1 - walk.z0) / walk.n;
+  for (let k = 0; k < walk.n; k++) { const tone = 0.34 + ((k * 7) % 5) * 0.03; b.box('wood', (x0 + x1) / 2, deck - 0.016, walk.z0 + pitch * (k + 0.5), x1 - x0 - 0.1, 0.044, pitch * 0.7, { color: [tone, tone * 0.62, tone * 0.36], b: 0, solid: false }); }
+  for (const z of [walk.z0 - 0.01, walk.z1 + 0.01]) b.box('metal', (x0 + x1) / 2, deck - 0.02, z, x1 - x0, 0.06, 0.05, { color: BRASS, b: 0, solid: false });
   for (const [a, c, t] of [[-S, x0, 0.09], [x0, x1, 0.045], [x1, S, 0.09]] as const) b.box('metal', (a + c) / 2, deck + 0.05, SLAB.front + 0.06, c - a, t, t < 0.05 ? 0.1 : 0.34, { color: BRASS, solid: false });
   for (let x = -S + 0.4; x < S; x += 0.92) if (x < x0 - 0.3 || x > x1 + 0.3) b.add('metal', chevron(0.5, 0.34, 0.09), { at: [x, deck - 0.42, SLAB.front + 0.09], color: BRONZE });
   if (fine) { rivets(b, [-15, deck - 0.5, SLAB.front + 0.2], [x0 - 0.2, deck - 0.5, SLAB.front + 0.2], 29, FRONT, BRASS); rivets(b, [x1 + 0.2, deck - 0.5, SLAB.front + 0.2], [15, deck - 0.5, SLAB.front + 0.2], 25, FRONT, BRASS); }

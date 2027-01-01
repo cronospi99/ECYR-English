@@ -143,7 +143,7 @@ export const SETS: Record<CaseId, CaseSet> = {
       'empty-raft': { at: [-3.9, 0.35, 0], r: 1.9, pitch: 34, yaw: -12 },
     },
     build: () => {},
-    end: { actors: [{ kind: 'Y', at: [-8.5, Q, -12.3, 0.5], without: 'Oar' }, { kind: 'X', at: [-7.0, Q, -11.6, -0.2] }, { kind: 'Z', at: [-8.9, Q, -10.2, 0.4] }], crank: 'fitted', gate: 1, look: { at: [-7.4, 2.55, -12.0], r: 3.5, pitch: 11, yaw: -4 } },
+    end: { actors: [{ kind: 'Y', at: [-8.5, Q, -12.3, 0.5], without: 'Oar' }, { kind: 'X', at: [-7.0, Q, -11.6, -0.2] }, { kind: 'Z', at: [-8.58, Q, -10.2, 0.4] }], crank: 'fitted', gate: 1, look: { at: [-7.4, 2.55, -12.0], r: 3.5, pitch: 11, yaw: -4 } },
   },
   /* The dock lamp is out: no drops on it, its door locked, the raft level. */
   lamp: {
@@ -183,7 +183,7 @@ export const SETS: Record<CaseId, CaseSet> = {
   /* The oar is gone and the dock lamp is out: wet ground with a dry ring, soot rings by the bridge, moss on the planks. */
   oar: {
     phys: {}, crank: 'fitted', lit: false, film: { kind: 'moss', clue: 'dusty-planks' }, puddle: [-8.5, Q, 4.15],
-    actors: [{ kind: 'X', at: [-8.9, Q, -6.9, 0.7] }, { kind: 'Z', at: [-9.9, Q, 3.3, 0.7] }, { kind: 'Y', at: [-8.9, Q, 0.9, 0.8], without: 'Oar' }],
+    actors: [{ kind: 'X', at: [-8.58, Q, -6.9, 0.7] }, { kind: 'Z', at: [-9.9, Q, 3.3, 0.7] }, { kind: 'Y', at: [-8.9, Q, 0.9, 0.8], without: 'Oar' }],
     spots: {
       'still-net': { at: [0.5, 0.5, 9.4], r: 3.3, pitch: 24, yaw: -4 },
       'hidden-hook': { at: [-10.75, 2.55, -0.7], r: 1.5, pitch: 15, yaw: -4 },
@@ -200,14 +200,14 @@ export const SETS: Record<CaseId, CaseSet> = {
         b.add('mark', ring(0.155, 0.2), { at: [x, Q + 0.007, z], color: [0.15, 0.11, 0.06] });
       }
     },
-    end: { actors: [{ kind: 'Y', at: [-8.2, Q, -12.0, 0.4] }, { kind: 'X', at: [-7.0, Q, -11.2, -0.1] }, { kind: 'Z', at: [-8.9, Q, -10.2, 0.5] }], look: { at: [-7.8, 2.2, -11.4], r: 2.6, pitch: 11, yaw: -4 } },
+    end: { actors: [{ kind: 'Y', at: [-8.2, Q, -12.0, 0.4] }, { kind: 'X', at: [-7.0, Q, -11.2, -0.1] }, { kind: 'Z', at: [-8.58, Q, -10.2, 0.5] }], look: { at: [-7.8, 2.2, -11.4], r: 2.6, pitch: 11, yaw: -4 } },
   },
   /* The bridge has fallen: torn rope coiled on the dock, its knot still on the ring, X's lamp lit, a clean roof over the wheel. */
   rope: {
     phys: { bridge: 'fallen', rope: 'hand', planks: 'near', drift: 'near' }, crank: 'fitted', lit: true,
     actors: [{ kind: 'X', at: [-8.5, Q, 0.2, 0.65] }, { kind: 'Y', at: [-9.9, Q, 1.6, 0.8] }, { kind: 'Z', at: [-8.8, Q, 3.3, 0.6] }],
     spots: {
-      'frayed-end': { at: [-6.95, 1.32, -0.8], r: 0.72, pitch: 23, yaw: 24 },
+      'frayed-end': { at: [-7.4, 1.32, -2.2], r: 0.72, pitch: 28, yaw: -52 },
       'knot-in-ring': { at: [-6.2, 1.42, -8.95], r: 0.6, pitch: 30, yaw: -32 },
       'lamp-burnt-all-night': { at: [-8.25, 2.2, 0.45], r: 1.15, pitch: 8, yaw: 2 },
       'clean-ceiling': { at: [-7.75, 4.3, -12.9], r: 1.35, pitch: -13, yaw: -8 },
@@ -216,15 +216,15 @@ export const SETS: Record<CaseId, CaseSet> = {
     build: (part) => {
       const b = part();
       gateHood(b);
-      // the end that gave way, out of the coil
-      b.add('rope', tube([[-6.82, 1.33, -1.42], [-6.72, 1.27, -1.18], [-6.84, 1.25, -0.95], [-6.95, 1.27, -0.78]], 0.05, 22, 7), { color: [0.46, 0.35, 0.2] });
-      fray(b, [-6.95, 1.27, -0.78], [-0.3, 0.12, 1], 0.3, 5, 26);
+      // the end that gave way, out of the coil, on the side away from the steps
+      b.add('rope', tube([[-6.95, 1.33, -1.95], [-7.06, 1.27, -2.2], [-7.26, 1.25, -2.3], [-7.46, 1.27, -2.2]], 0.05, 22, 7), { color: [0.46, 0.35, 0.2] });
+      fray(b, [-7.46, 1.27, -2.2], [-1, 0.12, 0.45], 0.3, 5, 26);
       // and the stub that stayed on the ring
       knot(b, -6.2, 1.36, -8.95, 0.095, [0.46, 0.35, 0.2]);
       b.add('rope', tube([[-6.12, 1.33, -8.92], [-5.96, 1.27, -8.88], [-5.88, 1.12, -8.84], [-5.87, 0.98, -8.82]], 0.045, 18, 7), { color: [0.46, 0.35, 0.2] });
       fray(b, [-5.87, 1.24, -8.82], [0.1, -0.2, 0.3], 0.2, 9, 14);
     },
-    end: { actors: [{ kind: 'X', at: [-7.6, Q, -5.4, 0.9] }, { kind: 'Z', at: [-8.7, Q, -6.3, 0.9] }, { kind: 'Y', at: [-8.9, Q, -4.9, 0.9] }], look: { at: [-7.0, 2.15, -6.0], r: 3.2, pitch: 15, yaw: -4 } },
+    end: { actors: [{ kind: 'X', at: [-6.95, Q, -5.6, 0.9] }, { kind: 'Z', at: [-7.75, Q, -6.2, 0.9] }, { kind: 'Y', at: [-8.58, Q, -4.9, 0.9] }], look: { at: [-7.0, 2.15, -6.0], r: 3.2, pitch: 15, yaw: -4 } },
   },
   /* The can is on the far bank: dry cushion, wrapped bell, folded blanket, muddy boots, whole cobwebs across the bridge. */
   can: {

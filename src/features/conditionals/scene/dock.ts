@@ -6,7 +6,8 @@ import * as THREE from 'three';
 import { Builder, lathe, prism, random, raw, sheet, tube, type RGB } from './builder';
 import { GLOW, KIND } from './materials';
 import { RIVER } from './layout';
-import { POSTS } from '../physics/layout';
+import { buildLanding, inFlight, quaySheets } from './landing';
+import { LANDING, POSTS } from '../physics/layout';
 import { AMBER, BRASS, BRONZE, COPPER, DARK, FLOOR, GREEN, IRON, LAMP, OLD, PAINT, PALE, STONE, TIMBER, archFrame, banner, chevron, fan, gauge, gear, lantern, pipe, rail, relief, rivets, rounded, sconce, valve, vial, type P3 } from './kit';
 
 function tower(b: Builder, side: number, fine: boolean) {
@@ -184,16 +185,15 @@ export function buildDock(fine: boolean) {
   const b = new Builder(fine), r = random(7);
   for (const s of [-1, 1]) {
     const x0 = Math.min(s * 6, s * 13.2), x1 = Math.max(s * 6, s * 13.2);
-    b.walls.push([x0, -3, -19, x1, 1.19, 20]);
-    b.add('stone', sheet(2, -14.6, 20, x0, x1, 1.185, 0.75), { color: FLOOR, kind: KIND.floor });
-    b.add('stone', sheet((-s as 1 | -1), -2.6, 1.05, -14, 20, s * 6, 0.6), { color: STONE });
+    quaySheets(b, s, x0, x1);
     for (let z = -13.6; z < 19; ) { // coping stones
-      const l = 1.25 + r() * 0.7, t = 0.85 + r() * 0.3;
-      b.box('stone', s * 6.27, 1.06, z + l / 2, 0.58, 0.28, fine ? l - 0.02 : l, { color: [PALE[0] * t, PALE[1] * t, PALE[2] * t], b: 0.035, solid: false });
+      const l = 1.25 + r() * 0.7, t = 0.85 + r() * 0.3, stone = (a: number, c: number) => { if (c - a > 0.05) b.box('stone', s * 6.27, 1.06, (a + c) / 2, 0.58, 0.28, fine ? c - a - 0.02 : c - a, { color: [PALE[0] * t, PALE[1] * t, PALE[2] * t], b: 0.035, solid: false }); };
+      // the ones that meet the flight down to the water are cut there
+      if (inFlight(z, l)) { stone(z, LANDING.z0); stone(LANDING.z1, z + l); } else stone(z, z + l);
       z += l;
     }
     for (let z = -11; z < 18; z += 3.4) b.box('stone', s * 6.02, -0.7, z, 0.22, 3.2, 0.5, { color: STONE, b: 0.05, solid: false });
-    b.box('metal', s * 5.98, 0.45, 2.5, 0.05, 0.09, 31, { color: COPPER, kind: 0.3, b: 0, solid: false });
+    buildLanding(b, s, fine);
     b.trim = true;
     wall(b, s, fine);
     tower(b, s, fine);
