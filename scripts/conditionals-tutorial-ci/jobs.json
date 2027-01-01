@@ -1,0 +1,5 @@
+[
+  { "name": "film-a", "run": "node scripts/film-conditionals-tutorial.mjs river gate lost --still out --every 1" },
+  { "name": "film-b", "run": "node scripts/film-conditionals-tutorial.mjs fire board cross --still out --every 1" },
+  { "name": "film-c", "run": "node scripts/film-conditionals-tutorial.mjs imagine rewind win --still out --every 1" }
+]
