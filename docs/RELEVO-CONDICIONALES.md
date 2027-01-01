@@ -1,6 +1,6 @@
 # Relevo para Duet: juego de condicionales (el río)
 
-**Estado al 1 de enero de 2027, 02:15 UTC.** Se actualiza en cada avance; el último commit que toca este archivo dice qué
+**Estado al 1 de enero de 2027, 02:20 UTC.** Se actualiza en cada avance; el último commit que toca este archivo dice qué
 tan reciente es. Si una sesión se corta por el límite de uso, lo que haya sin guardar se pierde, pero lo de aquí no.
 
 ## Empieza aquí
@@ -25,6 +25,8 @@ tan reciente es. Si una sesión se corta por el límite de uso, lo que haya sin 
 - Estados que deben funcionar: inicio, pausa, reinicio, victoria, cambio de nivel y varios tamaños de pantalla.
 - Personajes hechos con la skill `game-creator` y los cuerpos Rocketbox.
 - Música: eligió la **versión B, «Máquina en marcha»**. La primera le pareció aburrida y demasiado calmada.
+- **X, Y y Z son provisionales:** tendrán nombres propios, que el usuario dará más adelante. Primero se pule el juego; no
+  inventes nombres. Lo visible debe salir de una sola tabla; los ids internos X/Y/Z no cambian.
 - El nombre del juego lo dará después: está en una sola constante, `GAME_TITLE` en `ui/Menu.tsx`.
 
 ## Qué está hecho
@@ -40,7 +42,7 @@ Todo en `src/features/conditionals/`.
 | Interfaz | `Game.tsx`, `ui/`, `feedback.ts` | Funciona completa; faltan ajustes visuales |
 | Unión escena + física | `ui/sceneAdapter.ts`, `ui/Stage.tsx`, `ui/flags.ts` | Empezada. Se ve con `?scene=real`; por defecto sale la vista de bloques |
 | Personaje Y | `public/models/conditionals/`, `scripts/conditionals-people/` | Terminado, con retoques pendientes |
-| Personajes X y Z | `scripts/conditionals-people/wear_x.py`, `wear_z.py` | A medias |
+| Personajes X y Z | `scripts/conditionals-people/wear_x.py`, `wear_z.py` | Modelos generados, sin revisar |
 
 Principio que no se rompe: **la lógica decide, la física actúa.** La física y la escena solo representan el estado.
 
@@ -83,6 +85,7 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
       No afirmes FPS que no se hayan medido en un equipo real.
 
 ### 5. Solo con permiso del usuario
+- [ ] Nombres propios de los personajes y del juego, y volver a auditar las oraciones donde aparezcan.
 - [ ] Enlazarlo en la sección de juegos, portada y nombre, entrada en `CAMBIOS.txt` y subir a `main` (publica solo).
 
 ## Comprobaciones
