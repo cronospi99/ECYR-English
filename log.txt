@@ -1,0 +1,4 @@
+a-smoke 0 {"tier":"high","scale":1,"size":[1600,900],"calls":54,"triangles":7872,"geometries":0,"textures":1,"programs":0} 7s
+a-smoke2 0 {"tier":"high","scale":1,"size":[1600,900],"calls":54,"triangles":7872,"geometries":0,"textures":1,"programs":0} 6s
+a-smoke3 0 {"tier":"high","scale":1,"size":[1600,900],"calls":54,"triangles":7872,"geometries":0,"textures":1,"programs":0} 7s
+a-strain 0 {"tier":"high","scale":1,"size":[1600,900],"calls":54,"triangles":7872,"geometries":0,"textures":1,"programs":0} 6s
