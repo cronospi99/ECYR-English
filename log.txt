@@ -1,0 +1,5 @@
+     low:one-breath: 7 accidents; 69 draws (beat 8), 113546 triangles at most; closest pictures bubbles/smoke 0.5%, smoke/strain 0.7%, bubbles/strain 0.9%; after going back 0.3%
+  FAIL low:one-breath: accidents that look the same: [["bubbles/smoke",0.5],["smoke/strain",0.7],["bubbles/strain",0.9]]
+BAD  low:one-breath: 6/7
+     medium:one-breath: 7 accidents; 82 draws (beat 8), 255871 triangles at most; closest pictures smoke/strain 1%, bubbles/smoke 1.5%, bubbles/strain 2%; after going back 0.3%
+ok   medium:one-breath: 7/7
