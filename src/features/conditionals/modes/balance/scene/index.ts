@@ -63,7 +63,8 @@ export function createBallastScene(canvas: HTMLCanvasElement, { quality = 'auto'
 
   // ---------------------------------------------------------------- the place
   const hall = assemble(buildHall(T.fine), mats); hall.name = 'hall';
-  const city = new THREE.Mesh(new THREE.PlaneGeometry(SIDE * 2, CEILING), seaMaterial(u, T.fine)); city.position.set(0, CEILING / 2, WALL - 0.5);
+  const city = new THREE.Mesh(new THREE.PlaneGeometry(SIDE * 2, CEILING), seaMaterial(u, T.fine)); { const m = city.material; m.fragmentShader = m.fragmentShader.replace(/}\s*$/, ' gl_FragColor.rgb *= 0.74; }'); } // the city stays behind the glass: the scale and the sub are the brightest things here
+  city.position.set(0, CEILING / 2, WALL - 0.5);
   const needle = buildNeedle(mats), sub = buildSub(mats, T.fine), chains = new Chains(mats, T.fine, 90), cart = new THREE.Group(), pans = new THREE.Group(), lever = new THREE.Group();
   needle.position.set(SCALE.x, SCALE.dial, SCALE.z + 0.15);
   scene.add(hall, city, needle, sub, chains.mesh, cart, lever);
@@ -109,8 +110,8 @@ export function createBallastScene(canvas: HTMLCanvasElement, { quality = 'auto'
     cart.add(buildCounter(mats, fine, width));
     const old = new Map(items.map((i) => [i.id, i])); items.forEach((i) => clear(i.o));
     items = c.room.pieces.map((id) => { const o = buildPiece(mats, fine, id, kind), was = old.get(id); scene.add(o); objects[id] = o; return { id, o, from: new THREE.Vector3(), seat: was?.seat ?? '', t: 1, to: new THREE.Vector3(), now: was?.now ?? new THREE.Vector3() }; });
-    for (const i of items) o3(i.o, (m) => { m.castShadow = fine || m.name === 'wood'; });
-    for (const t of trays) o3(t.o, (m) => { m.castShadow = fine && m.name === 'wood'; }); for (const o of [needle, wheel, chains.mesh]) o3(o, (m) => { m.castShadow = false; });
+    for (const i of items) o3(i.o, (m) => { m.castShadow = fine; }); // low: the soft shade on the floor is enough
+    for (const t of trays) o3(t.o, (m) => { m.castShadow = fine && m.name === 'wood'; }); for (const o of [needle, wheel, chains.mesh, ...(fine ? [] : [cart])]) o3(o, (m) => { m.castShadow = false; });
     dirty = true;
   }
   const o3 = (o: THREE.Object3D, f: (m: THREE.Mesh) => void) => o.traverse((m) => { if ((m as THREE.Mesh).isMesh && !m.userData.skin && m.name !== 'glow') f(m as THREE.Mesh); });

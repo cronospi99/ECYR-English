@@ -6,7 +6,8 @@
  *  desktop 1366×768, phone 390×844 and side 844×390 use the flat drawing (no WebGL) and real clicks; keyboard never touches
  *  the mouse; slips goes wrong on purpose (jam, refusal, sunk load, undo, crossing out, hint, panels); scene plays a case over
  *  the 3D room; lost takes the graphics context away in the middle. Without names, all of them. Names can run side by side, and
- *  `phone:lead,straight` plays only those cases. */
+ *  `phone:lead,straight` plays only those cases.
+ *  SHOTS=<dir> keeps pictures of the two scene runs, at the size and quality of SIZE=1366x768 and QUALITY=medium. */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,7 +18,7 @@ import { createServer } from 'vite';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RUNS = {
   desktop: { w: 1366, h: 768, view: '2d' }, phone: { w: 390, h: 844, view: '2d', touch: true }, side: { w: 844, h: 390, view: '2d', touch: true }, keyboard: { w: 1366, h: 768, view: '2d', keys: true },
-  slips: { w: 1366, h: 768, view: '2d' }, scene: { w: 960, h: 540, view: '3d', only: ['straight', 'shelves'] }, lost: { w: 960, h: 540, view: '3d' },
+  slips: { w: 1366, h: 768, view: '2d' }, scene: { w: 960, h: 540, view: '3d', only: ['straight', 'shelves'] }, scenephone: { w: 390, h: 844, view: '3d', only: ['lead'] }, lost: { w: 960, h: 540, view: '3d' },
 };
 const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(RUNS);
 const server = await createServer({ root: ROOT, logLevel: 'error', cacheDir: `node_modules/.vite-balance-${names[0].replace(/\W/g, '-')}`, server: { port: 0, hmr: false, watch: null } });
@@ -27,11 +28,13 @@ const browser = await chromium.launch({ ...(process.env.CHROME ? { executablePat
 let failed = 0;
 
 for (const asked of names) {
-  const [name, some] = asked.split(':'), run = { ...RUNS[name], ...(some ? { only: some.split(',') } : {}) }, errors = [], time = Date.now();
+  const [name, some] = asked.split(':'), run = { ...RUNS[name], ...(some ? { only: some.split(',') } : {}) }, errors = [], time = Date.now(), keep = run.view === '3d' && process.env.SHOTS; let n = 0;
+  if (run.view === '3d' && process.env.SIZE) [run.w, run.h] = process.env.SIZE.split('x').map(Number);
   const ctx = await browser.newContext({ viewport: { width: run.w, height: run.h }, hasTouch: !!run.touch, isMobile: !!run.touch }), page = await ctx.newPage();
   page.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/GPU stall|AudioContext/.test(m.text())) errors.push(m.text().slice(0, 300)); });
   page.on('pageerror', (e) => /given AudioParam is not connected/.test(String(e)) || errors.push(String(e.stack).slice(0, 400))); // a fault of audio/synth.ts, noted in docs/RELEVO-DEDUCTION.md
-  await page.addInitScript(() => localStorage.setItem('conditionals:settings', JSON.stringify({ quality: 'low', lessMotion: true })));
+  await page.addInitScript((quality) => localStorage.setItem('conditionals:settings', JSON.stringify({ quality, lessMotion: true })), (keep && process.env.QUALITY) || 'low');
+  const shot = async (what) => { if (!keep) return; await page.waitForTimeout(1800); await page.screenshot({ path: path.join(process.env.SHOTS, `${name}-${++n}-${what}.png`), timeout: 90_000 }); };
   /** One touch: a real one, a key, or (over the 3D scene, slow without a graphics card) a direct one. */
   const touch = async (sel, key) => {
     const el = page.locator(sel).first();
@@ -68,7 +71,7 @@ for (const asked of names) {
     for (const id of m.k === 'load' ? m.pieces : m.left) await put(id, 'l');
     if (m.k === 'scale') for (const id of m.right) await put(id, 'r');
   };
-  const weigh = async (m) => { await fill(m); await touch('[data-testid="weigh"]'); await phase('say'); await page.evaluate((x) => { const { S, M } = window; M.entries.push({ seen: { k: 'measure', m: x, reading: S.caseRules(M.caseId).solver.reply(S.truth(M), x) }, claim: null }); }, m); };
+  const weigh = async (m, ready) => { if (!ready) await fill(m); await touch('[data-testid="weigh"]'); await phase('say'); await page.evaluate((x) => { const { S, M } = window; M.entries.push({ seen: { k: 'measure', m: x, reading: S.caseRules(M.caseId).solver.reply(S.truth(M), x) }, claim: null }); }, m); };
   /** Writes the card that says what was seen (or one of another worth). */
   const write = async (want = 'full') => {
     const claims = await page.locator('[data-testid="cards"] [data-kind="said"]').evaluateAll((l) => l.map((e) => e.dataset.action));
@@ -81,15 +84,15 @@ for (const asked of names) {
     await touch('[data-testid="load"]'); await phase('load'); await fits('load');
     const only = await page.locator('.bal-place').count() === 1;
     for (const [piece, place] of Object.entries(l)) { if (!(await page.locator(`.bal-place[data-place="${place}"]`).count())) continue; if (!only) await touch(`.bal-place[data-place="${place}"]`); await touch(`[data-piece="${piece}"]`); }
-    await fits('loaded'); await touch('[data-testid="pull"]');
+    await fits('loaded'); await shot('loaded'); await touch('[data-testid="pull"]');
   };
   const play = async (id) => {
     await touch(`[data-case="${id}"]`); await page.waitForSelector('[data-testid="start"]'); await fits(`${id}, file`); await touch('[data-testid="start"]', 'Enter'); await phase('bench'); await begin(id); await fits(`${id}, bench`);
     for (let guard = 0; guard < 9; guard++) {
       const n = await next(); if (n.load) { await load(n.load); break; }
-      await weigh(n.m); await fits(`${id}, cards`); await write();
+      await fill(n.m); if (!guard) await shot('bench'); await weigh(n.m, true); await fits(`${id}, cards`); if (guard === 1) await shot('cards'); await write();
     }
-    await page.waitForSelector('.bal-ending', { timeout: 40_000 }); await page.waitForTimeout(300); await fits(`${id}, ending`);
+    await page.waitForSelector('.bal-ending', { timeout: 40_000 }); await page.waitForTimeout(300); await fits(`${id}, ending`); await shot('ending');
     assert.match(await page.locator('.cnd-stars').getAttribute('aria-label'), /^3/, `${id}: three stars`);
     await touch('[data-testid="cases"]'); await page.waitForSelector('[data-case]');
   };
