@@ -234,7 +234,7 @@ button.tes-record:hover { border-color: var(--ember); }
   .cnd .tes-case { aspect-ratio: 1.25; } .tes-case .cnd-ministars svg { width: 18px; height: 18px; }
   .tes-cases footer .cnd-btn { min-width: 110px; }
   .tes .cnd-tabs { flex-wrap: nowrap; gap: 3px; } .cnd .tes-notes .cnd-tabs button { padding: 2px 7px 6px; letter-spacing: .01em; font-size: 16px; }
-  .cnd .tes-keys > * { flex: 1 1 96px; }
+  .cnd .tes-keys > * { flex: 1 1 96px; } .cnd .tes-guide .tes-keys > * { flex: 1 1 60px; min-width: 0; padding-inline: 6px; }
 }
 @media (orientation: landscape) and (max-height: 500px) {
   .cnd .cnd-console.tes-console { height: auto; }
@@ -242,7 +242,7 @@ button.tes-record:hover { border-color: var(--ember); }
   .tes-judged { grid-template-columns: 110px repeat(auto-fit, minmax(84px, 1fr)); } .tes-judged > span { grid-column: auto; }
   .cnd .tes-bar .cnd-ask { display: none; }
   .tes-flat { inset: 46px 4px 4px; height: calc(100% - 50px); }
-  .tes-guide .cnd-page { min-height: 0; } .tes-step-art { min-height: 60px; } .tes-step-art svg { width: 52px; height: 52px; }
+  .cnd .tes-guide .cnd-page { min-height: 0; flex-flow: row wrap; gap: 4px 18px; } .tes-guide .cnd-page p { flex: 0 0 100%; max-width: none; } .tes-step-art { min-height: 54px; } .tes-step-art svg { width: 46px; height: 46px; } .tes-step-art .tes-face.big { width: 44px; height: 44px; } .tes-step-art.said { font-size: 1em; }
   .tes-cases { justify-content: flex-start; gap: 8px; padding-block: 8px; } .cnd .tes-cases h1 { font-size: 30px; } .tes-cases header p { display: none; }
   .tes-levels { gap: 14px; } .tes-levels section { gap: 7px; } .tes-levels h2 .cnd-emblem { width: 34px; } .tes-levels h2 small { font-size: 14px; }
   .cnd .tes-case { aspect-ratio: 2.3; } .tes-case-name { bottom: 4px; left: 8px; } .tes-case-name b { font-size: 18px; } .tes-case .cnd-ministars svg { width: 16px; height: 16px; }
