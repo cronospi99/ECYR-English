@@ -2,6 +2,7 @@
    is drawn comes from a SceneController (view.ts). To plug the final scene in,
    change `loadScene`. */
 import { useEffect, useRef, useState } from 'react';
+import { t } from '@/lib/gameLang';
 import { feedback } from '../feedback';
 import View2D from '../View2D';
 import { REAL_SCENE } from './flags';
@@ -25,6 +26,7 @@ function hasWebGL() {
 
 export default function Stage(props: ViewProps & { quality: Quality; paused: boolean; focus: string; onImpact: (hit: Impact) => void }) {
   const [webgl, setWebgl] = useState(hasWebGL);
+  const [loading, setLoading] = useState(REAL_SCENE);
   const host = useRef<HTMLDivElement>(null);
   const tags = useRef<HTMLDivElement>(null);
   const scene = useRef<SceneController | null>(null);
@@ -64,6 +66,7 @@ export default function Stage(props: ViewProps & { quality: Quality; paused: boo
     void loadScene().then((make) => make(canvas, fail, (hit) => latest.current.onImpact(hit))).then((c) => {
       if (gone) return c.dispose();
       scene.current = c;
+      setLoading(false);
       c.setQuality(latest.current.quality);
       c.resize(el.clientWidth, el.clientHeight);
       apply();
@@ -99,6 +102,7 @@ export default function Stage(props: ViewProps & { quality: Quality; paused: boo
   if (!webgl) return <div className="cnd-stage flat"><View2D {...props} /></div>;
   return (
     <div className="cnd-stage">
+      {loading && <div className="cnd-loading" role="status"><span>{t('Opening the sluice…', 'Abriendo la esclusa…')}</span><i aria-hidden /></div>}
       <div ref={host} className="cnd-canvas" role="img" aria-label="River scene" />
       <div ref={tags} className="cnd-tags" aria-hidden>
         {LABELS.map((n) => <div key={n} className="cnd-tag" data-anchor={n}><span lang="en">{n}</span><i /></div>)}

@@ -159,6 +159,11 @@
 .cnd-thing, .cnd-lit { cursor: pointer; }
 .cnd-lit { filter: drop-shadow(0 0 3px #ffd58c) drop-shadow(0 0 3px #ffd58c); }
 .cnd-svg-t { fill: #f4eedb; font: 7px var(--f-text); }
+/* the final scene is a big download: a short wait under a brass bar (comes in late, so a quick load never shows it) */
+.cnd-loading { position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 10px; width: min(420px, 80%); font: 400 var(--t-label) var(--f-label); letter-spacing: .12em; text-transform: uppercase; color: var(--label); animation: cnd-fade .2s .35s both; }
+.cnd-loading i { position: relative; width: 100%; height: 18px; overflow: hidden; border: 2px solid var(--brass-hi); border-radius: 10px; background: var(--shadow-1); box-shadow: 0 0 0 3px var(--shadow-2), inset 0 3px 6px #000; }
+.cnd-loading i::after { content: ''; position: absolute; top: 2px; bottom: 2px; left: 0; width: 38%; border-radius: 7px; background: linear-gradient(#fff0c0, #d2a971 45%, #6d5126); animation: cnd-load 1.2s ease-in-out infinite alternate; }
+@keyframes cnd-load { to { transform: translateX(163%); } }
 .cnd-tags { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .cnd-tag { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; visibility: hidden; }
 .cnd-tag span {
@@ -636,6 +641,8 @@
   .cnd-console:is(.k-plan, .k-predict) .cnd-actions { margin-right: auto; }
   .cnd-console .cnd-rack { gap: 4px; }
   .cnd-rod { left: 0; right: 0; }
+  .cnd-token small, .cnd-seat > span { display: none; }
+  .cnd-seat { min-width: 44px; min-height: 44px; justify-content: center; }
   .cnd .cnd-settings { gap: 4px; }
   .cnd-set { min-height: 46px; padding: 1px 0; }
 }

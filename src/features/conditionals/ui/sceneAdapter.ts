@@ -1,38 +1,14 @@
 /* The final scene and the physical river behind the SceneController contract.
    The rules decide; the physics acts it out; the scene draws it. */
-import * as THREE from 'three';
-import { createRiverPhysics, SEATS, type RiverPhysics } from '../physics';
+import { createRiverPhysics, type RiverPhysics } from '../physics';
 import { KINDS, type Kind } from '../rules';
 import { createRiverScene } from '../scene';
 import type { WhatIfId } from '../sentences';
+import { boarding, createPeople, type Crowd, type RiverPeople } from './scenePeople';
 import type { SceneController, SceneEvent, SceneFactory, SceneState, Target } from '../view';
 
 const HOLOGRAM: Record<WhatIfId, Target> = { stronger: 'raft', rope: 'rope', gate: 'gate', bridge: 'bridge' };
-const COLOUR: Record<Kind, number> = { X: 0xffa62b, Y: 0xf4df4e, Z: 0xff5a48 };
 const small = () => window.innerWidth < 700 || window.innerHeight < 500;
-
-/** Stand-ins on the raft until ../people arrives: one plain figure per seat, coloured by group. */
-function seatPeople(raft: THREE.Object3D) {
-  const body = new THREE.CapsuleGeometry(0.28, 0.75, 4, 10);
-  const figures = [0, 1, 2].map(() => {
-    const m = new THREE.Mesh(body, new THREE.MeshStandardMaterial({ roughness: 0.8 }));
-    m.name = 'seat-person';
-    m.visible = false;
-    m.castShadow = true;
-    raft.add(m);
-    return m;
-  });
-  return (riders: readonly Kind[]) => {
-    const places = SEATS[Math.min(3, riders.length)];
-    figures.forEach((m, i) => {
-      const at = places[i];
-      m.visible = !!at;
-      if (!at) return;
-      m.position.set(at[0], 0.82, at[1]);
-      (m.material as THREE.MeshStandardMaterial).color.setHex(COLOUR[riders[i]]);
-    });
-  };
-}
 
 const aboard = (load: SceneState['load']) => KINDS.flatMap((k) => Array<Kind>(load[k]).fill(k));
 
@@ -46,9 +22,15 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
     view.dispose();
     throw e;
   }
+  await view.loading; // the loading bar stays up until there is something to see
   const lost = (e: Event) => { e.preventDefault(); onLost(); };
   canvas.addEventListener('webglcontextlost', lost);
-  const seat = seatPeople(view.objects.raft);
+  let folk: RiverPeople | null = null;
+  try {
+    folk = await createPeople(view, small() || view.tier === 'low');
+  } catch (e) {
+    console.info('Conditionals: the people could not be loaded.', e);
+  }
   const stop = river.onImpact((hit) => {
     onImpact?.({ tipo: hit.tipo, fuerza: hit.fuerza });
     if (hit.tipo === 'splash') view.react('splash', { x: hit.x, y: hit.y, z: hit.z });
@@ -57,17 +39,24 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
   const probe = { engine: river.engine, stats: view.stats, disposed: false, busy: () => river.busy };
   (window as unknown as { __cndScene?: typeof probe }).__cndScene = probe;
 
-  let prev: { key: string; tides: number; riders: Kind[]; seats: number } | null = null;
-  let reduced = false, event = 0, lights = '', holo: WhatIfId | null = null, focused = '', trip = 0;
+  let prev: { key: string; tides: number; riders: Kind[]; crowd: Crowd; on: string[] } | null = null;
+  let reduced = false, event = 0, lights = '', holo: WhatIfId | null = null, focused = '', asked = '', closeUp = 0, trip = 0;
+  const focus = (want: string) => {
+    if (want === focused) return;
+    focused = want;
+    (view as { setFocus?: (n: string) => void }).setFocus?.(want);
+  };
 
   return {
     applyState(s) {
       const next = { vars: s.vars, raftSide: s.raftSide };
       const key = JSON.stringify(next), riders = aboard(s.load);
+      const crowd: Crowd = { people: s.people, far: s.far, raftSide: s.raftSide };
+      const on = boarding(crowd, s.load);
       view.setCrank(s.vars.crank === 'fitted' ? 'fitted' : 'loose');
       if (!prev) {
         river.applyState(next, riders.length);
-        seat(riders);
+        folk?.place(crowd, on);
       } else if (key !== prev.key) {
         const sailing = prev.riders.length ? prev.riders : riders;
         const id = ++trip;
@@ -75,18 +64,22 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
         if (s.tides < prev.tides) {
           if (reduced) river.applyState(next, riders.length);
           else void river.reverse(1.4, next);
-          seat(riders);
+          folk?.place(crowd, on, true);
         } else {
-          seat(sailing);
+          // whoever was on the raft stays on it until it arrives
+          const crossing = next.raftSide !== prev.crowd.raftSide && prev.on.length > 0;
+          folk?.place(crossing ? prev.crowd : crowd, crossing ? prev.on : on, crossing || reduced);
+          if (crossing) folk?.finish();
           void river.playTo(next, { riders: sailing.length, duracionMax: reduced ? 0 : undefined })
-            .then(() => { if (id === trip && prev) { seat(prev.riders); river.setRiders(prev.riders.length); } });
+            .then(() => { if (id === trip && prev) { folk?.place(prev.crowd, prev.on, reduced); river.setRiders(prev.riders.length); } });
         }
-      } else if (riders.join() !== prev.riders.join()) {
+      } else if (on.join() !== prev.on.join()) {
+        trip++;
         river.skip();
         river.setRiders(riders.length);
-        seat(riders);
-      }
-      prev = { key, tides: s.tides, riders, seats: s.seats };
+        folk?.place(crowd, on, reduced);
+      } else if (KINDS.some((k) => s.far[k] !== prev!.crowd.far[k])) folk?.place(crowd, on);
+      prev = { key, tides: s.tides, riders, crowd, on };
     },
     play(e: SceneEvent | null) {
       if (!e || e.id === event) return;
@@ -113,11 +106,12 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
     setReducedMotion(on) { reduced = on; view.setReducedMotion(on); },
     setQuality: (q) => view.setQuality(q),
     setFocus(name) {
-      // the camera only closes in where the whole river would be too small to read
-      const want = small() ? name : 'all';
-      if (want === focused) return;
-      focused = want;
-      (view as { setFocus?: (n: string) => void }).setFocus?.(want);
+      // 'hold': the result of an action is being shown, the camera stays
+      if (name === 'hold' || name === asked) return;
+      asked = name;
+      // a phone follows the action; a big screen sees the whole river and only leans in at the bridge
+      closeUp = !small() && name === 'bridge' ? 2.6 : 0;
+      focus(small() || closeUp > 0 ? name : 'all');
     },
     project: (name) => (name === 'planks' && prev?.key.includes('"planks":"none"') ? null : view.project(name)),
     react(cue) {
@@ -133,14 +127,19 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
       }
       view.applyTransforms(river.transforms());
       view.setNetHit(river.net[0], river.net[1]);
+      if (closeUp > 0 && (closeUp -= dt) <= 0) focus('all');
+      folk?.update(dt, river.busy);
       view.render(dt, river.time);
     },
     resize(width, height) { if (width && height) view.resize({ width, height }); },
     tap(x, y) {
-      if (river.busy) {
+      if (river.busy || folk?.busy) {
         river.skip();
+        folk?.finish();
         return null;
       }
+      const who = folk?.pick(x, y);
+      if (who) return { type: 'person', ...who };
       const target = view.pick(x, y)[0] as Target | undefined;
       return target ? { type: 'thing', target } : null;
     },
@@ -148,6 +147,7 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
       stop();
       canvas.removeEventListener('webglcontextlost', lost);
       river.dispose();
+      folk?.dispose(); // before the scene: it owns what the people use
       view.dispose();
       // hands the context back at once: browsers only allow a few
       view.renderer.forceContextLoss();

@@ -5,6 +5,7 @@ import { KINDS, type Kind } from './rules';
 import type { Pick, SceneController, SceneEvent, SceneFactory, SceneState, Target } from './view';
 import type { WhatIfId } from './sentences';
 
+import { crewName } from './crew';
 const COLOR: Record<Kind, number> = { X: 0xd98a1f, Y: 0xd9c23a, Z: 0xc9402f };
 
 interface Props {
@@ -52,13 +53,13 @@ function label(text: string) {
   s.scale.set(0.52, 0.52, 1);
   return s;
 }
-function person(k: Kind) {
+function person(k: Kind, index = 0) {
   const g = new THREE.Group();
   const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.26, 0.45, 4, 12), mat(COLOR[k]));
   body.position.y = 0.48;
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 12), mat(0xc9a27e));
   head.position.y = 1.05;
-  const tag = label(k);
+  const tag = label(crewName(k, index));
   tag.position.y = 1.55;
   g.add(body, head, tag);
   if (k === 'X') {
@@ -334,7 +335,7 @@ function createStage(canvas: HTMLCanvasElement) {
         const far = i < s.far[kind];
         const target = bankSpot(far ? 1 : 0, kind, i);
         if (!m) {
-          m = person(kind);
+          m = person(kind, i);
           m.position.copy(target);
           m.userData.pick = { type: 'person', kind, index: i } satisfies Pick;
           scene.add(m);

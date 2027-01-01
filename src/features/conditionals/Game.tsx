@@ -6,13 +6,13 @@ import '@fontsource/poiret-one/latin-400.css';
 import '@fontsource/pathway-gothic-one/latin-400.css';
 import '@fontsource/alegreya-sans/latin-500.css';
 import '@fontsource/alegreya-sans/latin-700.css';
-import { t, tx, useGameLang } from '@/lib/gameLang';
+import { t, useGameLang } from '@/lib/gameLang';
 import { feedback } from './feedback';
 import { KINDS, total, zero, type Kind } from './rules';
-import { PEOPLE } from './sentences';
 import * as S from './session';
 import { Defs, Medallion } from './ui/Art';
 import { art } from './ui/assets';
+import { crewChip } from './ui/crewText';
 import Console, { type Aim } from './ui/Console';
 import { cuesFor, riders, scoreState } from './ui/cues';
 import { flowReducer, initialFlow, isPaused, top, type Target } from './ui/flow';
@@ -134,7 +134,8 @@ export default function Game({ onExit }: { onExit?: () => void }) {
     const lights = pointed ? LIGHTS[pointed] : s.phase.k === 'predict' ? LIGHTS[s.phase.action] : [];
     const load = s.phase.k === 'cross' ? s.phase.load : zero();
     const won = total(s.state.far) === total(rules.def.people);
-    const focus = won ? 'far' : s.phase.k === 'cross' ? 'raft' : (lights[0] ?? 'near');
+    const about = s.phase.k === 'predict' ? LIGHTS[s.phase.action] : [];
+    const focus = won ? 'far' : s.phase.k === 'cross' ? 'raft' : s.phase.k === 'feedback' ? 'hold' : about.includes('bridge') ? 'bridge' : (about[0] ?? 'near');
     const onPick = (pick: Pick) => {
       if (pick.type === 'person') {
         const { kind, index } = pick;
@@ -154,7 +155,7 @@ export default function Game({ onExit }: { onExit?: () => void }) {
         <div className="cnd-world">
           <Stage scene={toScene(s.state, rules.def.people, rules.seats(s.state), load)} event={s.event} holo={s.holo} reducedMotion={still} lights={lights} onPick={onPick} quality={quality} paused={paused} focus={focus} onImpact={impact} />
           <div className="cnd-legend">
-            {KINDS.filter((k) => rules.def.people[k] > 0).map((k) => <span key={k}><Medallion kind={k} />{tx(PEOPLE[k].chip)}</span>)}
+            {KINDS.filter((k) => rules.def.people[k] > 0).map((k) => <span key={k}><Medallion kind={k} />{crewChip(k)}</span>)}
           </div>
         </div>
         <Hud s={s} set={act} onNotebook={() => dispatch({ type: 'open', overlay: 'notebook' })} onPause={() => dispatch({ type: 'pause' })} />

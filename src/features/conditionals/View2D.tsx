@@ -2,6 +2,8 @@
 import { KINDS, type Kind } from './rules';
 import type { Target, ViewProps } from './view';
 
+import { crewName } from './crew';
+
 const FILL: Record<Kind, string> = { X: '#ffa62b', Y: '#f4df4e', Z: '#ff6a58' };
 
 export default function View2D({ scene: s, holo, lights, onPick }: ViewProps) {
@@ -73,7 +75,7 @@ export default function View2D({ scene: s, holo, lights, onPick }: ViewProps) {
           return (
             <g key={`${k}${i}`} transform={`translate(${x} ${y})`} className="cnd-thing" onClick={() => onPick({ type: 'person', kind: k, index: i })}>
               <circle r={aboard ? 7 : 10} fill={FILL[k]} />
-              <text y="4" textAnchor="middle" fontSize="11" fontWeight="700" fill="#0d1418">{k}</text>
+              <text y="4" textAnchor="middle" fontSize="11" fontWeight="700" fill="#0d1418">{crewName(k, i)}</text>
             </g>
           );
         }),

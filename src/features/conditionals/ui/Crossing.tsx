@@ -1,11 +1,12 @@
 /* Who gets on the raft: seats on the deck, one medallion per group. */
 import { t, tx } from '@/lib/gameLang';
 import { feedback } from '../feedback';
-import { KINDS, total, type Kind } from '../rules';
-import { PEOPLE } from '../sentences';
+import { KINDS, total } from '../rules';
+import { crewName } from '../crew';
 import * as S from '../session';
 import { Medallion } from './Art';
 import { Btn } from './bits';
+import { crewSkill, crewTitle } from './crewText';
 import { En, Heading, Plate, Why } from './text';
 
 interface Props {
@@ -40,8 +41,6 @@ export default function Crossing({ s, set, help, onWord }: Props) {
   }
 
   const riders = KINDS.flatMap((k) => Array.from({ length: p.load[k] }, (_, i) => ({ k, i })));
-  const name = (k: Kind) => tx(PEOPLE[k].chip).split(' · ').slice(0, 2).join(' · ');
-  const skill = (k: Kind) => tx(PEOPLE[k].chip).split(' · ')[2];
   return (
     <div className="cnd-body cnd-cross">
       <Heading>{s.state.raftSide === 0 ? t('Who crosses?', '¿Quién cruza?') : t('Who goes back?', '¿Quién vuelve?')}</Heading>
@@ -66,7 +65,7 @@ export default function Crossing({ s, set, help, onWord }: Props) {
         {Array.from({ length: seats }, (_, n) => {
           const r = riders[n];
           return r ? (
-            <button key={n} type="button" className="cnd-seat full" data-seat={r.k} aria-label={t(`Remove ${r.k} from seat ${n + 1}`, `Quitar a ${r.k} del puesto ${n + 1}`)}
+            <button key={n} type="button" className="cnd-seat full" data-seat={r.k} aria-label={t(`Remove ${crewName(r.k, r.i)} from seat ${n + 1}`, `Quitar a ${crewName(r.k, r.i)} del puesto ${n + 1}`)}
               onClick={() => set(S.toggleRider(s, r.k, r.i))}>
               <Medallion kind={r.k} />
               <span>{t('Seat', 'Puesto')} {n + 1}</span>
@@ -87,9 +86,9 @@ export default function Crossing({ s, set, help, onWord }: Props) {
               onPointerEnter={(e) => { if (e.pointerType === 'mouse') feedback.emit('hover'); }}
               onClick={() => set(S.toggleRider(s, k, canAdd ? p.load[k] : p.load[k] - 1))}>
               <Medallion kind={k} />
-              <strong>{name(k)}</strong>
+              <strong>{crewTitle(k)}</strong>
               <small>{t(`${waiting} left`, `quedan ${waiting}`)}</small>
-              <small>{skill(k)}</small>
+              <small>{crewSkill(k)}</small>
             </button>
           );
         })}
