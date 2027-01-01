@@ -16,7 +16,19 @@ El vestíbulo de un hotel sumergido se inunda. Todas las personas deben subir a 
 - Cada subida vacía el tanque en el vestíbulo: el agua sube. Eso es la marea.
 Es una variante propia del acertijo clásico de las cestas y la polea (dominio público).
 
-## Preparación (variables orientativas; se ajustan con el buscador)
+## Números finales (comprobados por programa; mandan sobre lo orientativo de abajo)
+| Nivel | Personas X/Y/Z | Óptimo (mareas) | Viajes |
+|---|---|---|---|
+| Easy | 2/1/1 | 9 | 3 |
+| Medium | 2/2/2 | 14 | 7 |
+| Hard 1 | 2/2/2 | 14 | 7 |
+| Hard 2 (tanque lleno pesa 5) | 2/2/2 | 15 | 9 |
+| Hard 3 (tanque 5, freno oxidado) | 2/2/1 | 15 | 7 |
+
+Tanque: vacío 1, medio 3, lleno 6. Caben 3 personas. Freno: gastado aguanta 1 de diferencia; apretado +1 (+2 en Easy); con
+corriente +1. Un viaje cuesta 1 marea; +1 al subir sin bomba y +1 al bajar sin luz.
+
+## Preparación (idea inicial)
 | Pieza | Estados | Consecuencia encadenada |
 |---|---|---|
 | Generador | apagado / en marcha | Da energía a **dos de tres** circuitos: bomba, freno y luz |
@@ -46,7 +58,8 @@ bronce y lámparas ámbar abajo, cubierta seca y cálida arriba, el mar tras los
 pisos en computador y sigue a la cabina en celular. Mismos límites que el río.
 
 ## Orden y estado
-- [ ] Motor de reglas ampliado sin cambiar el río; datos del ascensor; pruebas y medidas (`physics/lift/`).
+- [x] Motor de reglas ampliado sin cambiar el río; `maps/lift.ts`; movimiento en `physics/lift/`; `npm run test:conditionals-lift`.
+- [ ] Conectar en `session.ts` (hoy usa `RIVER` fijo en la caché y en `caseCount`). Pasar `rideOf(state, load, def)` a `playTo`.
 - [ ] Oraciones en inglés con ayuda en español, y auditoría.
 - [ ] Escena 3D del atrio.
 - [ ] Interfaz: pesos, balanza de la cabina y vista de respaldo.

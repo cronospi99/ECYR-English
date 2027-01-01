@@ -1,9 +1,37 @@
-/* Map 1, the river: variables, actions and difficulty settings. Data only:
-   the sentences are in ../sentences.ts and the engine in ../rules.ts. */
-import type { MapDef } from '../rules';
+/* Map 1, the river: variables, actions, difficulty settings and how the raft works.
+   The sentences are in ../sentences.ts and the engine in ../rules.ts. */
+import { total, wayKey, type Counts, type MapDef, type RiverWorld, type Transport } from '../rules';
+
+const isReady = (s: { raftSide: 0 | 1; far: Counts }) => s.raftSide === 0 && total(s.far) === 0;
+
+/** The raft: somebody must row, fire and fuel never travel together, and both banks have to be safe. */
+const raft: Transport<RiverWorld> = {
+  canBoard: (s) => s.vars.raft === 'shore' && s.vars.current === 'slow',
+  seats: (s, def) => (s.vars.planks === 'raft' ? def.seats.reinforced : def.seats.base),
+  maxSeats: (def) => def.seats.reinforced,
+  tripCost: (s, def) => (s.vars.rope === 'guide' ? def.tripCost.guide : def.tripCost.free),
+  judge(_, load, { near, far }, def) {
+    if (def.rowers.every((r) => load[r] === 0)) return { end: 'refused', kind: 'nobody-rows' };
+    const [a, b] = def.neverTogether;
+    if (load[a] > 0 && load[b] > 0) return { end: 'mishap', kind: 'flare' };
+    const unsafe = (c: Counts) => !!def.bankGuard && c[a] > 0 && c[b] > 0 && c[def.bankGuard] === 0;
+    return unsafe(far) || unsafe(near) ? { end: 'mishap', kind: 'bankfire' } : { end: 'ok' };
+  },
+  canAct: isReady,
+  inPreparation: isReady,
+  way: (s) => ({ reinforced: s.vars.planks === 'raft', guide: s.vars.rope === 'guide' }),
+  wayKey,
+  withSeats: (s, size, ready) => ({
+    ...s,
+    vars: ready
+      ? { ...s.vars, current: 'slow', rope: 'hand', planks: size === 'reinforced' ? 'raft' : 'none' }
+      : { ...s.vars, planks: size === 'reinforced' ? 'raft' : s.vars.planks },
+  }),
+};
 
 export const RIVER: MapDef = {
   id: 'river',
+  transport: raft,
   start: { bridge: 'hanging', crank: 'stored', current: 'strong', rope: 'bridge', planks: 'bridge', raft: 'shore' },
   actions: [
     {

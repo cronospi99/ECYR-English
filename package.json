@@ -52,6 +52,7 @@
     "test:tutorials": "node scripts/test-tutorials.mjs",
     "test:conditionals": "node scripts/test-conditionals.mjs && node scripts/test-conditionals-flow.mjs",
     "test:conditionals-physics": "node scripts/test-conditionals-physics.mjs",
+    "test:conditionals-lift": "node scripts/test-conditionals-lift.mjs",
     "test:impostor": "node scripts/test-impostor.mjs",
     "impostor:units": "node scripts/build-impostor-units.mjs"
   },
