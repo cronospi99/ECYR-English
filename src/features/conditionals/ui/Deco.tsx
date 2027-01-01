@@ -63,10 +63,14 @@ export function Needle({ value }: { value: number }) {
 
 const ICON = {
   resume: <path d="M8 5l12 7-12 7Z" />,
-  restart: <path d="M12 4a8 8 0 1 1-7.4 5H7.9a5 5 0 1 0 1.8-2.2L12 9H4V1.5l3.5 3.4A8 8 0 0 1 12 4Z" />,
+  restart: <><path d="M13 5.2a7.4 7.4 0 1 1-7.9 5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /><path d="M14 .6v9.2L6.4 5.2Z" /></>,
   settings: <path fillRule="evenodd" d="M10 2h4l.5 2.7 1.7.7 2.3-1.5 2.8 2.8-1.5 2.3.7 1.7 2.7.5v4l-2.7.5-.7 1.7 1.5 2.3-2.8 2.8-2.3-1.5-1.7.7-.5 2.7h-4l-.5-2.7-1.7-.7-2.3 1.5-2.8-2.8 1.5-2.3-.7-1.7L1 14v-4l2.7-.5.7-1.7-1.5-2.3 2.8-2.8 2.3 1.5 1.7-.7ZM12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Z" />,
   book: <path d="M3 4c3-1.6 6-1.4 8.3.6V21C9 19.2 6 19 3 20.4ZM21 4c-3-1.6-6-1.4-8.3.6V21c2.3-1.8 5.3-2 8.3-.6Z" />,
   banner: <path d="M3 3h18v2.5H3ZM6 7h12v14l-6-4.5L6 21Z" />,
+  film: <path fillRule="evenodd" d="M2 4h20v16H2ZM4 6v2.4h2V6ZM4 10.8v2.4h2v-2.4ZM4 15.6V18h2v-2.4ZM18 6v2.4h2V6ZM18 10.8v2.4h2v-2.4ZM18 15.6V18h2v-2.4ZM9.5 8v8l6.5-4Z" />,
+  back: <path d="M11 4v5h10v6H11v5L2 12Z" />,
+  close: <path d="M5.6 3 12 9.4 18.4 3 21 5.6 14.6 12l6.4 6.4-2.6 2.6-6.4-6.4L5.6 21 3 18.4 9.4 12 3 5.6Z" />,
+  exit: <path d="M3 3h10v3H6v12h7v3H3ZM14 7l7 5-7 5v-3.4H9v-3.2h5Z" />,
 };
 export const Icon = ({ name }: { name: keyof typeof ICON }) => (
   <svg className="cnd-key" viewBox="0 0 24 24" aria-hidden focusable="false">{ICON[name]}</svg>

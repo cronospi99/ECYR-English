@@ -735,3 +735,36 @@
   .cnd .cnd-end .cnd-score div { min-width: 90px; padding: 0 12px; }
   .cnd .cnd-end .cnd-score b { display: inline; font-size: 1.5em; margin-right: 6px; }
 }
+
+/* the lift on a wide screen: a summary of the gauges on the copper plate; the Gauges key opens them all above the sockets */
+.cnd-lift-scale.mini { flex: none; align-items: center; gap: 18px; margin: -9px auto; padding: 0 16px; border: 2px solid var(--brass); border-radius: 10px; background: var(--shadow-1); box-shadow: 0 0 0 2px #160f08, inset 0 3px 8px #000; }
+.cnd-lift-scale.mini p { flex-direction: row; align-items: baseline; gap: 7px; min-width: 0; margin: 0; }
+.cnd-lift-scale.mini p span { font: 400 max(16px, var(--t-small))/1 var(--f-label); }
+.cnd-lift-scale.mini p b { font-size: calc(var(--t-label) * 1.35); }
+.cnd-lift-scale.mini .hold b { color: #ff7a5c; }
+.cnd-lift-scale.mini .cnd-lift-dial { width: 150px; height: 44px; flex: none; }
+@media (max-width: 1199px) { .cnd-lift-scale.mini p small { display: none; } .cnd-lift-scale.mini { gap: 12px; } }
+.cnd .cnd-console.gauges:not(.k-cross) { max-height: 58dvh; }
+.cnd .cnd-console.gauges.k-cross { max-height: 66dvh; }
+@media (min-width: 701px) and (min-height: 501px) {
+  .cnd-lift { margin: 0; padding: 10px 16px; gap: 10px; }
+  .cnd-lift > .cnd-lift-scale { justify-content: center; align-items: center; gap: clamp(20px, 5vw, 90px); }
+  .cnd-lift > .cnd-lift-scale p b { font-size: 46px; }
+  .cnd-lift > .cnd-lift-scale .cnd-lift-dial { width: 230px; max-width: none; }
+  .cnd-lift-state li { padding: 3px 14px; }
+  .cnd-lift ul.cnd-lift-people { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+}
+/* nothing in the gauges under 14px */
+.cnd-lift, .cnd-lift-scale.strip p span, .cnd-lift-scale.strip p small, .cnd-lift-scale p small, .cnd-lift-people small { font-size: max(14px, calc(var(--t-small) * .88)); }
+/* phone: a longer scale and bigger figures; the key that starts the ride never leaves the screen */
+@media (max-width: 700px) {
+  .cnd-lift-scale.strip { justify-content: space-between; gap: 6px; padding: 3px 10px; }
+  .cnd-lift-scale.strip p b { font-size: 30px; }
+  .cnd-lift-scale.strip .cnd-lift-dial { width: 112px; }
+}
+@media (max-width: 700px), (max-height: 500px) {
+  .cnd-cross > .cnd-actions { position: sticky; bottom: -6px; z-index: 2; margin-top: 2px; padding: 6px 0 8px; background: linear-gradient(transparent, var(--steel-1) 9px); }
+  .cnd-svg-t { font-size: 9.5px; }
+}
+/* the flat sketch on a phone uses the height it has */
+@media (orientation: portrait) { .cnd-stage.flat .cnd-svg { inset: 26px 0 auto; height: calc(100% - 84px); } .cnd-play:has(.cnd-crew) .cnd-stage.flat .cnd-svg { height: calc(100% - 34px); } }
