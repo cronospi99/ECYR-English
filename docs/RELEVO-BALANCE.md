@@ -1,7 +1,8 @@
 # Relevo de Balance (The Ballast Room)
 
-Actualizado por Duet el 1 de enero de 2027. Rama `claude/consequence-balance`, sobre `claude/trusting-hawking-w76maz` (`197f490`) y
-con `claude/consequence-esclusa` (`58ac3c5`) ya unida sin tocarla. **Terminado: se juega de principio a fin en 6 casos.** Sin publicar.
+Actualizado por Duet el 1 de enero de 2027. Rama `claude/consequence-balance`. **Terminado: se juega de principio a fin en 6 casos.**
+Sin publicar. La rama ya trae unidas `claude/consequence-sequence`, `-esclusa` y `-pulido` sobre `claude/trusting-hawking-w76maz`
+(`197f490`), sin cambiar sus archivos.
 
 Para verlo: `npx vite` y `/scripts/conditionals-balance-game.html` (`?case=law`, `?view=2d` sin 3D). La sala sola:
 `/scripts/conditionals-balance-lab.html?case=law&focus=bench&q=medium`.
@@ -45,21 +46,26 @@ tablero alcanza, se cuelgan las piezas del batiscafo y se baja la palanca. Tres 
 - `npm run test:conditionals-balance`: motor, mínimos, 2.400 partidas al azar, textos y música.
 - `CHROME=<chromium> node scripts/test-conditionals-balance-ui.mjs`: los 6 casos en 1366×768, 390×844 y 844×390 por la mejor ruta hasta 3
   estrellas; teclado; fallos a propósito; sala 3D; pérdida de la tarjeta gráfica. Mide botones de 44 px, recortes y errores de consola.
-  Conviene por partes: `desktop:lead,straight`, `scene:shelves`.
+  Conviene por partes: `desktop:lead,straight`, `scene:shelves`. `sink` carga con un dato falso y ve fallar el batiscafo.
 
 Medido en Chromium sin tarjeta gráfica:
-- `medium`: hasta 107 dibujos y 181 mil triángulos (límites 120 y 300 mil). `low`: hasta 74 y 77 mil (75 y 120 mil).
+- `medium`: hasta 107 dibujos y 182 mil triángulos (límites 120 y 300 mil). `low`: hasta 74 y 77 mil (75 y 120 mil).
 - Brillo en la balanza (p10/p50/p90/p99): 26 / 54 / 112 / 181. En el tanque el p90 llega a 149, por el cobre y los faros de cerca.
+
+Con las ramas unidas se repitieron tipos, `build`, la música de todos los mapas, la lógica de Balance y de Sequence, la entrada desde el menú
+y un caso de Balance por tamaño de pantalla. El resto de las pruebas de pantalla se pasó antes de unir.
 
 **Sin comprobar:** celulares, tabletas y computadores reales; cuadros por segundo; Safari y Firefox; cómo suena el vals (se revisó por
 programa, nadie lo ha oído); una clase real.
 
 ## Unir
-1. `git merge origin/claude/consequence-balance` en `claude/trusting-hawking-w76maz`. Trae también la esclusa.
-2. Si chocan `modes.ts`, `audio/maps.ts` o `package.json`, quedarse con las líneas de todos: cada rama solo agrega las suyas.
-3. `npm install`, `npx tsc -b`, `npm run test:conditionals-balance`, `node scripts/test-conditionals-audio.mjs`, la prueba de pantalla y
-   `npm run build`.
-4. Abrir Balance desde el menú y volver con «Modes» una vez en computador y otra en celular.
+Esta rama es la suma de las cuatro de Duet, así que basta una unión.
+1. `git merge origin/claude/consequence-balance` en `claude/trusting-hawking-w76maz`.
+2. Si Sequence, la esclusa o los menús cambiaron después, unir su rama encima. Los únicos choques que hubo fueron en `modes.ts` y
+   `audio/maps.ts`, donde cada rama agrega su línea: se quedan todas.
+3. `npm install`, `npm run build`, `npm run test:conditionals-balance`, `npm run test:conditionals-sequence`,
+   `node scripts/test-conditionals-audio.mjs` y las pruebas de pantalla.
+4. Abrir cada modo desde el menú y volver con «Modes», una vez en computador y otra en celular.
 5. No publicar: Esteban quiere que el juego salga completo, con su permiso.
 
 ## Para Claude Code
