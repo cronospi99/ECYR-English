@@ -50,4 +50,15 @@ buzos · `fx.ts` chorros, burbujas, humo · `water.ts` · `building.ts` y `outsi
 `moving.ts`, `details.ts` piezas · `camera.ts` encuadres.
 
 ## Comprobado y sin comprobar
-@@CHECKED@@
+Comprobado en Chromium (sin tarjeta gráfica), 1 de enero de 2027:
+- Los 6 casos completos y sus 15 accidentes, en `low` y `medium`, sin errores de consola ni de shader.
+- Máximos: `low` 70 dibujos y 112 mil triángulos (límites 75 y 120 mil); `medium` 90 y 261 mil (límites 120 y 300 mil).
+- Cada accidente se distingue de los demás del mismo caso; al volver atrás no queda nada.
+- `pick`, etiquetas, impactos, menos movimiento, pausa, cambio de calidad sin fugas, pérdida de contexto y `dispose` en cero.
+- Operarios: 132 px de alto en 1080p, 73 en un celular de 390 px y 49 en horizontal.
+- Brillo del área visible (p10/p50/p90/p99): 20–22 / 53–60 / 119–133 / 180–185. El p90 pasa un poco de la guía (95–115) por el mar.
+
+Sin comprobar:
+- Celulares, tabletas y computadores reales; no se midieron cuadros por segundo.
+- La escena con la consola y la música reales de Sequence, que van en otra rama.
+- Safari y Firefox.
