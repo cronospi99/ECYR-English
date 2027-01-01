@@ -32,6 +32,11 @@ juego ni contenido.
   • Arreglo: al pasar al siguiente nivel, la cámara se quedaba en la orilla
     de la celebración y las jugadas no se veían. Ahora vuelve al río o al
     ascensor.
+  • El cruce se ve completo: suben, reman unos seis segundos con la cámara
+    acompañando, y bajan. El ascensor también sube despacio. Se puede saltar
+    con un toque, Espacio o Enter.
+  • El mapa se puede acercar, alejar y mover (río y ascensor): rueda y
+    arrastrar, dos dedos en el celular, botones + y −, flechas y 0 para volver.
   • Notas técnicas: docs/RELEVO-CONDICIONALES.md.
   • Sin comprobar todavía: fluidez y sonido en celulares y computadores
     reales, Safari y Firefox.

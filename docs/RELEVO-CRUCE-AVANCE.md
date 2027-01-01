@@ -8,16 +8,15 @@ Base: commit `a7c6670`. Carpeta: `src/features/conditionals/`. Orden: 1) río, 2
   scene/index.ts, water.ts (estela), Stage.tsx, Console.tsx, Hud.tsx, Game.tsx, conditionals.css, scripts/conditionals-tour/drive.mjs.
   `test-conditionals-physics` 13.283 ok; `test-conditionals-landing` 40 ok (pies <= 3 cm, tambien en viaje; sin exclusion).
   Medido: 6.4 s (5.4 s en movimiento), vel. max 2.16 m/s, acel. max 2.45 m/s2, camara max 0.28 m por cuadro a 30 fps.
-  Visto en el juego real a 1366x768 y 390x844 (hojas en el scratchpad `cruce/`). Falta: cruce.mp4 y repetir la batería completa al final.
+  Visto en el juego real a 1366x768 y 390x844 (hojas en el scratchpad `cruce/`). Video en el scratchpad `cruce/cruce.mp4`.
 - [x] 2. Ascensor escrito: lift.ts (ride 6.45-6.8 s, 4.8-5.2 s de cabina en marcha, winch 6.8 s (4.3 s); max 2.56 m/s y 2.79 m/s2), liftPeople.ts (paso 1.2, espera), liftAdapter.ts (`sail`, `voyage`),
   scene-lift/index.ts (foco cabina con filtro). `test-conditionals-lift` 48.811 ok. Visto en el juego en 1366x768 y 390x844, 0 errores.
-  En vertical la consola baja a 40dvh durante el viaje (`--tall`, `.k-sail`) para que la escena crezca: falta volver a mirarlo en 390x844.
-- [~] 3. Cámara interactiva escrita: scene/orbit.ts (MapView: ventana sobre la toma más amplia; no puede atravesar nada), ui/mapView.ts (gestos y teclas),
-  ui/MapButtons.tsx, `hands` en view.ts y en los dos adaptadores, Stage.tsx, CSS. Compila. Prueba nueva `scripts/test-conditionals-view.mjs [river|lift] [desk|phone]`:
-  34 + 35 ok en el río (PC, teléfono) y 37 + 38 en el ascensor. Límites del ascensor: `HOUSE` en scene-lift/camera.ts (no se ve fuera del hotel).
-  La vista movida conserva su tamaño cuando la consola cambia de alto (`MapView.wide` + `seat`).
-  Dibujos medidos con la vista normal, cerca y lejos: media <= 93, baja <= 74 (río y ascensor).
-  Falta: vista.jpg del ascensor, partida dibujada Easy -> Medium -> Try another way en los dos mapas.
+  En vertical la consola baja a 40dvh durante el viaje (`--tall`, `.k-sail`) para que la escena crezca: visto en 390x844.
+- [x] 3. Cámara interactiva: scene/orbit.ts (MapView: ventana sobre la toma más amplia; no puede atravesar nada), ui/mapView.ts (gestos y teclas),
+  ui/MapButtons.tsx, `hands` en view.ts y en los dos adaptadores, Stage.tsx, CSS. Límites del ascensor: `HOUSE` en scene-lift/camera.ts.
+  `LAB=http://localhost:5173 node scripts/test-conditionals-view.mjs [river|lift] [desk|phone]`: 34 + 35 + 37 + 38 ok.
+  Dibujos con la vista normal, cerca y lejos: media <= 93, baja <= 74. Partida dibujada Easy -> Medium -> Try another way bien en los dos mapas, PC y teléfono.
+- [ ] 4. Otra fase: clips `cross`/`board` del tutorial y llevar `MapView` a Deduction, Sequence, Balance y Testimony.
 
 ## Diseño decidido (río)
 - `physics/tuning.ts`: `cross` 1.2 -> ~5.8 s (balsa vacía: 1.2 como antes). `physics/river.ts` `raftRail`: posición = integral de una velocidad

@@ -51,7 +51,9 @@ for (const map of ['river', 'lift'].filter((m) => !only || only === m)) for (con
     if (map === 'lift') { await tap(page, '[data-map="lift"]'); await page.waitForTimeout(300); }
     await tap(page, '[data-level="easy"]');
     for (let i = 0; i < 5; i++) { await page.waitForTimeout(600); await tap(page, '[data-testid="guide-skip"]') || await tap(page, '[data-testid="skip"]') || await tap(page, '[data-testid="start"]'); }
-    await go((v) => v.phase === 'plan'); await calm();
+    await go((v) => v.phase === 'plan');
+    // the door of the platform is still opening over the scene: nobody can touch it yet
+    await page.waitForFunction(() => { const r = document.querySelector('.cnd-canvas canvas')?.getBoundingClientRect(); return r && r.height > 100 && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest('.cnd-canvas'); }, null, { timeout: 30000 }); await calm();
 
     /* ---------- moving it ---------- */
     // the back wall of the hotel goes from -16.1 to 17.9 m: beyond it there is nothing. How far past its ends the picture goes, in pixels
@@ -113,7 +115,7 @@ for (const map of ['river', 'lift'].filter((m) => !only || only === m)) for (con
     ok(`${name}: the page does not move`, await page.evaluate(() => scrollY === 0 && (visualViewport?.scale ?? 1) === 1 && getComputedStyle(document.querySelector('.cnd-canvas canvas')).touchAction === 'none' && getComputedStyle(document.querySelector('.cnd-scroll')).touchAction !== 'none'));
 
     /* ---------- the machine opens and closes under it ---------- */
-    await page.evaluate(() => window.__cndScene.view.hands.zoomAt(1.2)); await calm(); // far from the closest, which depends on the height
+    await page.evaluate((k) => window.__cndScene.view.hands.zoomAt(k), touch ? 1.2 : 1.8); await calm(); // away from both limits, which depend on the height
     const size = () => page.evaluate(() => { const c = window.__cndScene.view.camera, r = document.querySelector('.cnd-canvas canvas').clientHeight; return { metre: r * c.projectionMatrix.elements[5], h: r }; }), r0 = await size();
     for (const grow of [90, -40]) {
       await page.evaluate((g) => { const e = document.querySelector('.cnd-console'), h = e.offsetHeight + g; e.style.minHeight = '0'; e.style.maxHeight = 'none'; e.style.height = `${h}px`; }, grow); await page.waitForTimeout(400); await calm();
@@ -173,7 +175,7 @@ for (const map of ['river', 'lift'].filter((m) => !only || only === m)) for (con
       ok(`${name}: ${what}: and the view can be moved again`, (await eye()).moved);
     }
     ok(`${name}: clean console`, !bad.length, bad.slice(0, 3).join(' | '));
-  } catch (e) { console.log('   on screen:', await page.evaluate(() => [location.pathname, ['.cnd-curtain.closed', '.cnd-loading', '.cnd-console', '.cnd-menu', '.cnd-victory', '.cnd-stage.flat'].filter((q) => document.querySelector(q)).join(), document.body.innerText.slice(0, 200)].join(' | ')).catch(String)); ok(`${name}: to the end`, false, String(e.stack).slice(0, 500)); }
+  } catch (e) { console.log('   on screen:', await page.evaluate(() => [location.pathname, ['.cnd-curtain.closed', '.cnd-loading', '.cnd-console', '.cnd-menu', '.cnd-victory', '.cnd-stage.flat'].filter((q) => document.querySelector(q)).join(), document.body.innerText.slice(0, 60), [...document.querySelectorAll('[data-testid="view-in"], canvas')].map((q) => { const r = q.getBoundingClientRect(); return [q.tagName, q.className, r.x, r.y, r.width, r.height].join(' '); }).join('; ')].join(' | ')).catch(String)); ok(`${name}: to the end`, false, String(e.stack).slice(0, 1600)); }
   await ctx.close();
 }
 await browser.close();
