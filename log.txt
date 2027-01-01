@@ -1,0 +1,6 @@
+e-phone 0 {"tier":"low","scale":1,"size":[390,440],"calls":54,"triangles":7872,"geometries":0,"textures":1,"programs":0} 5s
+e-phone 1 {"tier":"low","scale":1,"size":[390,440],"calls":66,"triangles":115687,"geometries":52,"textures":25,"programs":26} 5s
+e-phone 2 {"tier":"low","scale":1,"size":[390,440],"calls":47,"triangles":104040,"geometries":53,"textures":25,"programs":29} 6s
+e-side 0 {"tier":"medium","scale":1,"size":[844,390],"calls":54,"triangles":7872,"geometries":0,"textures":1,"programs":0} 6s
+e-side 1 {"tier":"medium","scale":1,"size":[844,390],"calls":77,"triangles":259661,"geometries":54,"textures":29,"programs":31} 7s
+e-big 0 {"tier":"high","scale":1,"size":[1920,1080],"calls":54,"triangles":7872,"geometries":0,"textures":1,"programs":0} 7s
