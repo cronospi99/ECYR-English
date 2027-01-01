@@ -11,6 +11,7 @@ import { Post } from './post';
 import { createFx, type Fx } from './fx';
 import { createMarks } from './marks';
 import { Shot, applyShot, focusPoints, shapeOf, solveShot, type Frame } from './camera';
+import { MapView } from './orbit';
 import { CRANK } from './layout';
 import { WAVE_PERIOD, waveHeight } from './waves';
 import { BODIES, BODY, BREAK, BRIDGE_Z, NODES, PLANKS, STRIDE, raftPose, raftSpot, restPose, type Phys } from '../physics/layout';
@@ -180,6 +181,7 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
   let focus = 'all', travel = 1, pace = 0.55;
   /** Where the eyes are on the raft that crosses: behind it, and never with a jerk. */
   const eyes = [0, 0];
+  const hands = new MapView(), widest = new Shot();
   /** Solves where the lens should be now and moves it there; `cut` = without travelling. */
   function aim(cut = false, dt = 0) {
     const sails = focus === 'sail', moving = focus === 'all' ? null : pointOf(sails ? 'raft' : focus, V);
@@ -193,8 +195,9 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
     }
     travel = cut ? 1 : Math.min(1, travel + dt / pace);
     if (travel >= 1) shot.copy(to); else shot.mix(from, to, travel * travel * (3 - 2 * travel));
-    applyShot(camera, shot, frame);
-    fx.uPx.value = (1.3 * canvas.height) / (frame.height * shot.perPx);
+    const seenFrom = hands.over(shot, cut ? 0 : dt);
+    applyShot(camera, seenFrom, frame);
+    fx.uPx.value = (1.3 * canvas.height) / (frame.height * seenFrom.perPx);
   }
   function setFocus(name: string, now = false) {
     const next = name === 'all' || focusPoints(name, (n) => pointOf(n === 'sail' ? 'raft' : n, V)) ? name : 'all';
@@ -209,6 +212,7 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
   function resize(f: Frame) {
     const old = frame, soft = !!f.ease && ready && !calm && f.width === old.width;
     frame = f;
+    hands.wide(f, solveShot({ width: f.width, height: f.height }, null, widest));
     const area = f.width * f.height, dpr = Math.min(window.devicePixelRatio || 1, T.dpr, Math.sqrt(T.pixels / area)) * (auto ? governor.scale : 1);
     renderer.setPixelRatio(1);
     renderer.setSize(Math.max(2, Math.round(f.width * dpr)), Math.max(2, Math.round(f.height * dpr)), false);
@@ -271,7 +275,7 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
     holograms.set(name, { root, step });
   }
   /** Visual answer to something that happened. `target` is an object name or a point. */
-  function react(event: SceneReaction, target?: string | { x: number; y?: number; z: number }, on = true) {
+  function react(event: SceneReaction, target?: string | { x: number; y?: number; z: number; /** Of a splash, 1 = a plank that falls. */ size?: number }, on = true) {
     const at = typeof target === 'string' ? pointOf(target, new THREE.Vector3()) : target ? new THREE.Vector3(target.x, target.y ?? level, target.z) : null;
     const name = typeof target === 'string' ? target : null;
     dirty = true;
@@ -279,7 +283,7 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
     if (event === 'success') { warm = 1; if (name) { highlight(name); chosen = 1.1; } }
     if (event === 'select' && name) { highlight(name); chosen = 0.45; }
     if (event === 'error') { alarm = 1; if (at && !calm) fx.fire('spark', at); }
-    if (event === 'splash') { const p = at ?? new THREE.Vector3(0, level, -4); w.uRing.value.set(p.x, p.z, 0, 1); if (!calm) fx.fire('splash', p.setY(level + 0.05)); }
+    if (event === 'splash') { const p = at ?? new THREE.Vector3(0, level, -4), size = (typeof target === 'object' && target.size) || 1; w.uRing.value.set(p.x, p.z, 0, size); if (!calm) fx.fire('splash', p.setY(level + 0.05), size); }
     if (event === 'flare') { flame = 1; const p = at ?? pointOf('raft', new THREE.Vector3())!; flash.position.copy(p).setY(p.y + 1.3); if (!calm) fx.fire('flare', p); }
     if (event === 'win') wonAt = on ? time : -1;
   }
@@ -408,6 +412,15 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
 
   return {
     scene, camera, renderer, objects,
+    /** The view in the hands of the player (orbit.ts). */
+    hands: {
+      zoomAt(factor: number, x?: number, y?: number) { hands.zoomAt(factor, x, y); dirty = true; },
+      drag(dx: number, dy: number) { hands.drag(dx, dy); dirty = true; },
+      fling(vx?: number, vy?: number) { hands.fling(vx, vy); dirty = true; },
+      release() { hands.release(); dirty = true; },
+      get moved() { return hands.moved; },
+      get zoom() { return hands.zoom; },
+    },
     /** The two gangways: where people step between the quay and the raft. */
     gangways,
     /** Poses being drawn (rows of the physics). */
@@ -425,7 +438,7 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
     /** Metres the river rises over its normal height (tides). Stays under the quay. */
     setLevel(v: number, now = false) { levelTo = THREE.MathUtils.clamp(v, -0.4, 0.55); if (now) level = levelTo; dirty = true; },
     setQuality(q: Quality) { auto = q === 'auto'; governor.reset(); const next = auto ? tier : (q as Tier); if (next !== tier) applyTier(next); else resize(frame); },
-    setReducedMotion(on: boolean) { calm = on; seaCalm.value = +on; fx.calm(on); dirty = true; },
+    setReducedMotion(on: boolean) { calm = hands.calm = on; seaCalm.value = +on; fx.calm(on); dirty = true; },
     setPaused(on: boolean) { paused = on; dirty = true; },
     setCrank,
     /** Where things rest when no physics is running (same names as the physics uses). */

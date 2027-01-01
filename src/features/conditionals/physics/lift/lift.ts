@@ -5,15 +5,15 @@ import { BODIES, BRAKE, CABIN, CHANNEL as C, CHANNELS, channelsOf, DOOR, FLOOR, 
 
 /* ---------- how it feels (seconds and metres) ---------- */
 export const TUNING = {
-  /** A ride, doors included: gentle with little difference of weight, lively near the limit of the brake. */
-  ride: { slow: 2.4, fast: 1.9 },
-  winch: 2.4, runaway: 2.3, flood: 1.5, fuse: 0.9, water: 1.1, door: 0.6, refuse: 0.6, jolt: 0.7, small: 0.45, rewind: 1.2,
+  /** A ride, doors included, slow enough to watch it: gentle with little difference of weight, lively near the limit of the brake. */
+  ride: { slow: 6.6, fast: 5.9 },
+  winch: 6, runaway: 2.3, flood: 1.5, fuse: 0.9, water: 1.1, door: 0.6, refuse: 0.6, jolt: 0.7, small: 0.45, rewind: 1.2,
   /** Rebound on arrival (m), swing of the cabin (rad) and how much the cable gives per unit of weight (m). */
-  rebound: 0.07, swing: 0.008, stretch: 0.008,
+  rebound: 0.05, swing: 0.008, stretch: 0.008,
   /** How far it runs before the emergency brake bites (0..1 of the way). */
   runs: 0.62,
   /** Share of a ride with each door. */
-  doors: 0.14,
+  doors: 0.11,
   impacts: { perSecond: 12, gap: 0.05 },
   maxFrame: 0.25,
 } as const;
@@ -154,12 +154,12 @@ export function createLift(options: LiftOptions): LiftPhysics {
     if (scene === 'ride' || scene === 'winch') {
       // One door closes, the cabin goes, it rebounds a little and the other door opens.
       const up = to[C.lift] > from[C.lift], go = clamp((p - D) / (1 - 2 * D - 0.1), 0, 1);
-      const e = scene === 'winch' ? smooth(go) + ring(go, 5) * 0.012 : smooth(go);
+      const e = scene === 'winch' ? smooth(go) + Math.sin(go * Math.PI * 10) * bump(go) * 0.006 : smooth(go);
       mixed(C.lift, e);
       mixed(up ? C.lower : C.upper, smooth(p / D));
       mixed(up ? C.upper : C.lower, smooth((p - 1 + D) / D));
       const after = clamp((p - 1 + D + 0.1) / (D + 0.1), 0, 1), R = TUNING.rebound * (scene === 'winch' ? 0.3 : 1);
-      extra.bounce = (up ? -1 : 1) * R * Math.abs(Math.sin(after * Math.PI * 2)) * (1 - after) ** 2;
+      extra.bounce = (up ? -1 : 1) * R * Math.sin(after * Math.PI * 2) * (1 - after) ** 2 * smooth(after * 2);
       extra.sway = TUNING.swing * ring(clamp((p - D * 0.5) / (1 - D * 0.5), 0, 1), 3);
       extra.lever = bump(clamp(p / 0.5, 0, 1));
       // The lock of the floor takes the weight as the door opens: it ends exactly level with the floor.
@@ -247,7 +247,10 @@ export function createLift(options: LiftOptions): LiftPhysics {
   function watch(s: Show) {
     clearTimeout(s.timer);
     if (options.watchdog === false) return;
-    s.timer = setTimeout(() => { if (show === s && !frozen) api.skip(); }, (s.length / s.speed) * 1000 + 1500);
+    // a slow computer takes longer than that and is not stopped: only when nothing has moved since the last look
+    let seen = -1;
+    const look = () => { if (show !== s || frozen) return; if (clock === seen) { api.skip(); return; } seen = clock; s.timer = setTimeout(look, 1500); };
+    s.timer = setTimeout(look, (s.length / s.speed) * 1000);
   }
   function start(scene: Scene, end: Shown, o: LiftPlay): Promise<Ending> {
     if (dead) return Promise.resolve('skipped');

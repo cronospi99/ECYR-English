@@ -2,7 +2,7 @@
    final scene, then the plain board, then the flat sketch. What is drawn comes
    from a SceneController (view.ts). */
 import { useEffect, useRef, useState } from 'react';
-import { tx, type Tx } from '@/lib/gameLang';
+import { t, tx, type Tx } from '@/lib/gameLang';
 import type { Impact } from '../audio';
 import { feedback } from '../feedback';
 import { mapOf, type MapId } from '../maps';
@@ -12,6 +12,8 @@ import LiftView2D from './LiftView2D';
 import type { Quality, Ride, SceneController, SceneFactory, Target, ViewProps } from '../view';
 import { FORCE_GREY } from './flags';
 import Fps from './Fps';
+import MapButtons from './MapButtons';
+import { attachMapView, mapKey } from './mapView';
 import { useSettings } from './settings';
 import Who, { placeWho } from './Who';
 
@@ -25,7 +27,9 @@ const load = (kind: 'real' | 'grey', map: string): Promise<SceneFactory> => {
 /** A download that never answers must not leave an empty screen. */
 const PATIENCE = 60_000;
 /** How long the celebration lasts before the score, and the longest wait for the last crossing. */
-const CHEER = 2300, WAIT = 14_000;
+const CHEER = 2300, WAIT = 30_000;
+/** The touch that sent them off must not be the one that skips the trip; and a picture without a trip takes this long. */
+const GRACE = 600, PLAIN = 1200;
 
 // the brass labels of each map, by the name its scene gives the piece
 const LIFT_LABELS: readonly LiftPiece[] = ['cable', 'brake', 'tank', 'generator', 'pump', 'lever', 'door-top', 'door-bottom'];
@@ -61,6 +65,10 @@ interface Props extends ViewProps {
   onImpact: (hit: Impact) => void;
   onRide?: Ride;
   onKind: (kind: SceneKind) => void;
+  /** People are crossing (the number of that trip): a tap, Space or Enter skips it. */
+  away?: number | null;
+  /** They have got there. */
+  onLanded?: () => void;
   /** Which map is drawn. */
   map?: MapId;
   /** Something is on screen. */
@@ -80,7 +88,8 @@ export default function Stage(props: Props) {
   const scene = useRef<SceneController | null>(null);
   const latest = useRef(props);
   const settings = useSettings();
-  const { celebrate } = props;
+  const { celebrate, away = null } = props;
+  const left = useRef(0);
 
   const apply = () => {
     const c = scene.current;
@@ -117,6 +126,29 @@ export default function Stage(props: Props) {
     return () => { clearInterval(tick); clearTimeout(arm); removeEventListener('pointerdown', skip); removeEventListener('keydown', skip); };
   }, [celebrate]);
 
+  // a crossing is there to be watched: the game goes on when the raft (or the cabin) has arrived
+  const [canSkip, setCanSkip] = useState(false);
+  const [moved, setMoved] = useState(false);
+  useEffect(() => {
+    if (away === null) return;
+    const started = left.current = performance.now();
+    let over = false;
+    const watch = setInterval(() => {
+      const c = scene.current, now = performance.now() - started;
+      if (over || (c?.voyage ? c.voyage() : now < (latest.current.reducedMotion ? 0 : PLAIN))) { if (now > GRACE) setCanSkip(!!c?.voyage); return; }
+      over = true;
+      latest.current.onLanded?.();
+    }, 80);
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== ' ' && e.key !== 'Enter') return;
+      if (e.repeat || latest.current.paused || performance.now() - started < GRACE || (e.target instanceof Element && e.target.closest('button, a, input, select, dialog'))) return;
+      e.preventDefault();
+      scene.current?.finish?.();
+    };
+    addEventListener('keydown', key);
+    return () => { clearInterval(watch); removeEventListener('keydown', key); setCanSkip(false); };
+  }, [away]);
+
   useEffect(() => {
     if (kind === 'flat') return;
     const el = host.current!;
@@ -134,9 +166,11 @@ export default function Stage(props: Props) {
     const late = setTimeout(() => fail('it took too long'), PATIENCE);
     const observer = new ResizeObserver(() => scene.current?.resize(el.clientWidth, el.clientHeight));
     const at = (e: MouseEvent) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] as const; };
+    const touch = attachMapView(canvas, () => scene.current?.hands, (x, y) => !!scene.current?.who?.(x, y));
     const click = (e: MouseEvent) => {
       const c = scene.current;
-      if (!c) return;
+      if (touch.dragged()) return; // the map was moved: nothing was chosen
+      if (!c || (latest.current.away != null && performance.now() - left.current < GRACE)) return;
       const id = c.who?.(...at(e));
       if (id) pointed.current = { id, until: performance.now() + 2500 };
       const hit = c.tap(...at(e));
@@ -167,6 +201,7 @@ export default function Stage(props: Props) {
         c.frame(latest.current.paused ? 0 : dt);
         if (!tags.current) return; // leaving: the screen is gone before the loop is stopped
         place(c, tags.current);
+        setMoved(!!c.hands?.moved);
         const one = pointed.current.until > now ? pointed.current.id : null;
         if (who.current) placeWho(who.current, c, latest.current.choosing && !c.busy?.(), one);
       };
@@ -178,6 +213,8 @@ export default function Stage(props: Props) {
       cancelAnimationFrame(raf);
       observer.disconnect();
       stop();
+      touch.detach();
+      setMoved(false);
       canvas.removeEventListener('click', click);
       canvas.removeEventListener('pointermove', move);
       scene.current?.dispose();
@@ -192,12 +229,16 @@ export default function Stage(props: Props) {
   return (
     <div className="cnd-stage">
       {kind === 'real' && !ready && <div className="cnd-loading" role="status"><span>{tx(LOADING[props.map ?? 'river'])}</span><i aria-hidden /></div>}
-      <div ref={host} className="cnd-canvas" role="img" aria-label={`${props.map === 'lift' ? 'Lift' : 'River'} scene`} />
+      <div ref={host} className="cnd-canvas" role="application" tabIndex={0} data-testid="scene"
+        aria-label={`${props.map === 'lift' ? t('The lift', 'El ascensor') : t('The river', 'El río')}. ${t('Arrow keys move the view, + and - zoom, 0 goes back.', 'Las flechas mueven la vista, + y - acercan y alejan, 0 la devuelve.')}`}
+        onKeyDown={(e) => { if (mapKey(e, scene.current?.hands)) e.preventDefault(); }} />
       {/* choosing who rides is about the people: the names of the pieces step back and the medallions hang on each head */}
-      <div ref={tags} className={`cnd-tags${props.choosing ? ' off' : ''}`} aria-hidden>
+      <div ref={tags} className={`cnd-tags${props.choosing || away !== null ? ' off' : ''}`} aria-hidden>
         {LABELS[props.map ?? 'river'].map(([n, word]) => <div key={n} className="cnd-tag" data-anchor={n}><span lang="en">{word}</span><i /></div>)}
       </div>
       <Who layer={who} />
+      {kind === 'real' && ready && !celebrate && <MapButtons hands={() => scene.current?.hands} moved={moved} />}
+      {canSkip && <button type="button" className="cnd-skip-trip" data-testid="skip-trip" onClick={() => scene.current?.finish?.()}>{t('Tap to skip', 'Toca para saltar')}<i aria-hidden>»</i></button>}
       {fps}
     </div>
   );

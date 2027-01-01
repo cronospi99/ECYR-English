@@ -36,7 +36,7 @@ const HURRY = 1.2, RUSH = 1.25;
 const GAP = 1.15;
 /** Where they travel, looking ahead: [forward, to the right]. Who rows stands by the right-hand side, where the oar
  *  reaches the water (further out when the planks are on); who does not, on the other one. */
-const ROWERS: readonly (readonly number[])[] = [[], [-0.25], [-0.85, 0.35], [-1.05, -0.3, 0.45]];
+const ROWERS: readonly (readonly number[])[] = [[], [-0.25], [-0.85, 0.35], [-0.98, -0.2, 0.6]];
 const GUESTS: readonly (readonly (readonly [number, number])[])[] = [[], [[0.3, -0.5]], [[-0.35, -0.6], [0.7, -0.5]], [[-0.6, -0.75], [0.6, -0.6], [0, 0.3]]];
 const ROW_Z = { bare: 1.15, planked: 1.45 };
 const LANTERN = 0.7;
@@ -217,7 +217,7 @@ export async function createPeople(view: RiverScene, lite: boolean) {
       for (let p = 0; p < places.length; p++) if (!order.includes(p) && p < n === rower(who[order.length])) go([...order, p]);
     };
     go([]);
-    return who.map((_, n): XZ => { const [x, z] = places[best[n]], o = who[n]; return deck.level(x, z, facing(), o.walk.stance(o.kind === 'Z' ? 'rest' : 'idle')); });
+    return who.map((_, n): XZ => { const [x, z] = places[best[n]], o = who[n]; return deck.level(x, z, facing(), o.walk.stance(o.kind === 'Z' ? 'rest' : 'idle'), n > 2 ? 2 : 8); });
   }
   /** Who rows takes the stance, in two short steps, and waits with the blade over the water. */
   function ready() {

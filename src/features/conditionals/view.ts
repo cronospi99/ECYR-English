@@ -4,6 +4,7 @@
 import type { Impact } from './audio';
 import type { Cue } from './feedback';
 import type { PersonId, Roster } from './roster';
+import type { MapHands } from './ui/mapView';
 import type { ActionId, Counts, Kind, State, Stumble, Vars, World } from './rules';
 import type { WhatIfId } from './sentences';
 
@@ -82,6 +83,8 @@ export interface SceneController {
   /** Brings the camera closer ('near', 'raft', 'far', 'all' or a thing). Only the final scene. */
   setFocus?(name: string): void;
   /* Only the final scene has these. */
+  /** The view in the hands of the player. */
+  hands?: MapHands;
   /** Something is still moving (crossing, people walking). */
   busy?(): boolean;
   /** People are crossing (or riding): from the press of the button until they can get off. */

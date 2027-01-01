@@ -22,9 +22,11 @@ interface Props<W extends World> {
   still: boolean;
   /** A panel is over the game: keys 1-4 are off. */
   blocked: boolean;
+  /** People are crossing: nothing to choose until they get there. */
+  away?: boolean;
 }
 
-export default function Console<W extends World>({ s, set, point, pointed, coach, still, blocked }: Props<W>) {
+export default function Console<W extends World>({ s, set, point, pointed, coach, still, blocked, away = false }: Props<W>) {
   const [help, setHelp] = useState(false);
   const [word, setWord] = useState<string | null>(null);
   const [words, setWords] = useState<string[]>([]);
@@ -37,7 +39,7 @@ export default function Console<W extends World>({ s, set, point, pointed, coach
   const cond = useRef('');
   const rules = S.rules(s), map = S.packFor(s);
   const p = s.phase;
-  const phaseKey = `${p.k}:${'i' in p ? p.i : ''}:${s.history.length}:${p.k === 'cross' && p.prompt ? 'q' : ''}:${p.k === 'whatif' ? p.pick ?? '' : ''}`;
+  const phaseKey = `${p.k}:${'i' in p ? p.i : ''}:${s.history.length}:${p.k === 'cross' && p.prompt ? 'q' : ''}:${p.k === 'whatif' ? p.pick ?? '' : ''}:${away ? 'away' : ''}`;
   if (p.k === 'predict') cond.current = p.cond.en;
 
   // New question: top of the machine, focus on its title, Spanish help closed again.
@@ -70,6 +72,10 @@ export default function Console<W extends World>({ s, set, point, pointed, coach
     );
   }, [phaseKey, rejected, still]);
 
+  // the machine keeps its size while they cross, so that the scene above does not move
+  const tall = useRef(0);
+  useLayoutEffect(() => { if (!away && box.current) tall.current = box.current.offsetHeight; });
+
   // Keys 1-4 pick the plates.
   useEffect(() => {
     if (blocked) return;
@@ -90,7 +96,7 @@ export default function Console<W extends World>({ s, set, point, pointed, coach
 
   const aim = (o: Aim<W>) => ({ onMouseEnter: () => point(o), onMouseLeave: () => point(null), onFocus: () => point(o), onBlur: () => point(null) });
 
-  const tip = !coach || (p.k === 'predict' && p.failed) ? null
+  const tip = away || !coach || (p.k === 'predict' && p.failed) ? null
     : p.k === 'plan' ? t('1/3 · Pick a condition: what will you try?', '1/3 · Elige una condición: ¿qué vas a intentar?')
     : p.k === 'predict' ? t('2/3 · Predict the result. Watch the verb form.', '2/3 · Predice el resultado. Cuida la forma del verbo.')
     : p.k === 'feedback' ? t('3/3 · Each action costs tides (turns) and the water rises. Fewer tides, more stars.', '3/3 · Cada acción gasta mareas (turnos) y el agua sube. Menos mareas, más estrellas.')
@@ -124,7 +130,16 @@ export default function Console<W extends World>({ s, set, point, pointed, coach
 
   /* ---------- what is under them ---------- */
   let body: ReactNode = null;
-  if (p.k === 'plan') {
+  if (away) {
+    const said = p.k === 'cross' ? p.message : p.k === 'feedback' ? p.sentence : undefined;
+    sockets = null;
+    body = (
+      <div className="cnd-body cnd-away" data-testid="away">
+        <Heading>{s.state.raftSide === 1 ? t('On the way over…', 'De camino al otro lado…') : t('On the way back…', 'De regreso…')}</Heading>
+        {said && <p className="cnd-sentence"><En text={said.en} onWord={setWord} />{help && <span className="cnd-sub" lang="es">{said.es}</span>}</p>}
+      </div>
+    );
+  } else if (p.k === 'plan') {
     const board = rules.canBoard(s.state);
     body = (
       <div className="cnd-body">
@@ -257,11 +272,11 @@ export default function Console<W extends World>({ s, set, point, pointed, coach
 
   // the gauges of the lift: under the plates on a phone; on a wide screen a summary on the copper plate and a key that opens them all
   const desk = useDesk(), lift = S.onMap(s, 'lift') && p.k !== 'end' ? s : null, plate = !!lift && desk;
-  const gauges = lift && (!desk || showGauges) ? <LiftBoard s={lift} /> : null;
+  const gauges = lift && !away && (!desk || showGauges) ? <LiftBoard s={lift} /> : null;
   const flow = sockets?.alarm ? 'cut' : sockets?.lit ? 'amber' : 'green';
   return (
     <section
-      className={`cnd-console k-${p.k} flow-${flow}${plate && showGauges ? ' gauges' : ''}`} ref={box} aria-label={t('Machine', 'Máquina')}
+      className={`cnd-console k-${away ? 'sail' : p.k} flow-${flow}${plate && showGauges ? ' gauges' : ''}`} ref={box} aria-label={t('Machine', 'Máquina')} style={away ? { height: tall.current, maxHeight: 'none' } : undefined}
       onClickCapture={(e) => {
         const card = (e.target as HTMLElement).closest('[data-card]');
         if (card) from.current = card.getBoundingClientRect();
@@ -293,7 +308,7 @@ export default function Console<W extends World>({ s, set, point, pointed, coach
           </div>
         )}
         {/* choosing who rides, the scale stays in sight: it is what the choice is about */}
-        {p.k === 'cross' && S.onMap(s, 'lift') && <LiftScale s={s} strip />}
+        {p.k === 'cross' && !away && S.onMap(s, 'lift') && <LiftScale s={s} strip />}
         {plate && gauges}
         {sockets && (
           <div className="cnd-sockets">

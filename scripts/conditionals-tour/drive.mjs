@@ -18,12 +18,12 @@ const look = (page) => page.evaluate(() => {
     end: has('.cnd-victory'), phase: c && [...c.classList].find((x) => x.startsWith('k-'))?.slice(2),
     yes: has('.cnd-console [data-kind="yes"]'), go: has('.cnd-console [data-testid="continue"]'), run: has('.cnd-console [data-testid="experiment"]'),
     cross: has('.cnd-console [data-testid="cross"]'), covered: has('.cnd-curtain.closed') || has('.cnd-loading'),
-    aboard: document.querySelectorAll('.cnd-seat.full').length, text: c?.innerText.slice(0, 4000) ?? '',
+    sailing: has('.cnd-console.k-sail'), aboard: document.querySelectorAll('.cnd-seat.full').length, text: c?.innerText.slice(0, 4000) ?? '',
   };
 });
 
 /** Returns `step(until?)`: plays until the score panel, or until `until(look, state)` is true. `seen` is told of every new screen. */
-export function player(page, { map = 'river', level = 'easy', variant = 0, seen = async () => {}, pause = 120 } = {}) {
+export function player(page, { map = 'river', level = 'easy', variant = 0, seen = async () => {}, pause = 120, /** Watch every crossing to the end instead of skipping it. */ watch = false } = {}) {
   const rules = S.rulesFor(level, variant, map);
   let state = rules.initial(), last = '', doing = null, trips = 0;
   const best = (s) => rules.moves(s).find((m) => m.cost + rules.togo(m.to) === rules.togo(s));
@@ -34,6 +34,7 @@ export function player(page, { map = 'river', level = 'easy', variant = 0, seen 
       if (v.text !== last) { last = v.text; await seen(v.end ? 'end' : v.phase, state, v); }
       if (v.end) return { tides: state.tides, best: rules.optimum, trips };
       if (await until(v, state)) return null;
+      if (v.sailing) { if (!watch) await tap(page, '[data-testid="skip-trip"]'); await page.waitForTimeout(pause); continue; }
       if (v.phase === 'plan') {
         // a sentence already known is done with one touch and comes straight back here
         if (doing) { state = rules.apply(state, doing).state; doing = null; }

@@ -8,7 +8,7 @@ import { BookIcon, Gauge, PauseIcon, Plumbing, TideBar, Tube } from './Art';
 import { Btn } from './bits';
 import { DIFFICULTY, GAME_SUBTITLE } from './Menu';
 
-export default function Hud<W extends World>({ s, set, onNotebook, onPause }: { s: S.Session<W>; set: (s: S.Session<W>) => void; onNotebook: () => void; onPause: () => void }) {
+export default function Hud<W extends World>({ s, set, away, onNotebook, onPause }: { s: S.Session<W>; /** People are crossing. */ away?: boolean; set: (s: S.Session<W>) => void; onNotebook: () => void; onPause: () => void }) {
   const rules = S.rules(s);
   const notes = s.laws.length + s.review.length;
   const tides = s.state.tides;
@@ -23,7 +23,7 @@ export default function Hud<W extends World>({ s, set, onNotebook, onPause }: { 
         <TideBar tides={tides} best={rules.optimum} />
       </div>
       {rules.def.whatIfs > 0 && (
-        <button type="button" className="cnd-tubes" data-testid="whatif" disabled={!S.canAsk(s)}
+        <button type="button" className="cnd-tubes" data-testid="whatif" disabled={away || !S.canAsk(s)}
           aria-label={t(`What if…? (${s.whatIfs} left)`, `What if…? (quedan ${s.whatIfs})`)}
           onClick={() => { feedback.emit('select'); set(S.openWhatIf(s)); }}>
           <span className="cnd-rackbars">{Array.from({ length: rules.def.whatIfs }, (_, i) => <Tube key={i} full={i < s.whatIfs} />)}</span>

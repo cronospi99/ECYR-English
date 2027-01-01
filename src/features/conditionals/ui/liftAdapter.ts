@@ -51,19 +51,27 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact, onRide
 
   interface Seen { key: string; shown: Shown; crowd: LiftCrowd; on: PersonId[] }
   let prev: Seen | null = null;
-  let size = { width: 0, height: 0 }, party = false, ridingNow = false, disposed = false;
+  let size = { width: 0, height: 0 }, party = false, stage = '', disposed = false;
   let reduced = false, event = 0, lights = '', holo: string | null = null, focused = '', asked = '', closeUp = 0, trip = 0;
+  /** The cabin waits for whoever is still walking to it; this is its departure. */
+  let sail: (() => void) | null = null;
+  /** People are on their way; and somebody asked to see the end at once. */
+  let crossing = false, hasty = false;
+  const depart = () => { const go = sail; sail = null; folk.hurry(false); go?.(); };
+  /** To the end of whatever is moving. */
+  const jump = () => { hasty = !!sail || crossing; folk.finish(); depart(); clockwork.skip(); folk.finish(); };
   /** The last ones who were in the cabin: what goes wrong with them is told after they were taken off the list. */
   let riders: readonly PersonId[] = [];
   // the motor of the cabin: the trip on which it bolted, and whether it is sounding
   let bolting = -1, humming = false;
   const hum = (dt: number) => {
     const runaway = bolting === trip && clockwork.busy;
-    const speed = dt === 0 ? 0 : (Math.abs(clockwork.levels()[LEVEL.speed]) / 6) * (runaway ? 1.3 : 1);
+    const speed = dt === 0 ? 0 : Math.abs(clockwork.levels()[LEVEL.speed]) / (runaway ? 4.6 : 2);
     if (speed > 0.01 || humming) onRide?.(speed, { runaway });
     humming = speed > 0.01;
   };
 
+  let framed = '';
   const frameFor = () => {
     const { width, height } = size;
     if (!width || !height) return;
@@ -71,8 +79,11 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact, onRide
     const tall = height > width * 0.75 && window.innerHeight > window.innerWidth;
     const safe = party ? (tall ? { x: 0, y: 50, width, height: height * 0.34 } : { x: 0, y: 0, width: width * (window.innerHeight < 500 ? 0.52 : 0.6), height: height * 0.9 })
       : small() ? { x: 0, y: window.innerHeight < 500 ? 46 : 40, width, height: height - (window.innerHeight < 500 ? 50 : 96) } // upright: clear of the gauges and the legend
-      : focused === 'bottom' || focused === 'top' ? { x: 0, y: height * 0.22, width, height: height * 0.74 } : undefined;
-    view.resize(safe ? { width, height, safe } : { width, height });
+      : focused === 'bottom' || focused === 'top' || focused === 'cabin' ? { x: 0, y: height * 0.22, width, height: height * 0.74 } : undefined;
+    const next = JSON.stringify([width, height, safe]);
+    if (next === framed) return;
+    view.resize({ width, height, safe, ease: !!framed && !reduced });
+    framed = next;
   };
   const focus = (want: string) => {
     if (want === focused) return;
@@ -81,19 +92,22 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact, onRide
     view.setFocus(want);
   };
   /** Choosing who rides wants the people waiting in view. */
-  const look = () => (asked === 'raft' && !clockwork.busy ? (prev?.crowd.raftSide ? 'top' : 'bottom') : small() ? asked || 'all' : closeUp > 0 ? asked : 'all');
+  const look = () => (asked === 'raft' && crossing ? 'cabin' : asked === 'raft' && !clockwork.busy ? (!!prev?.crowd.raftSide !== !!sail ? 'top' : 'bottom') : small() ? asked || 'all' : closeUp > 0 ? asked : 'all');
   const weightOf = (ids: readonly PersonId[]) => weigh(countsOf(ids), DEF.weights);
   /** People and weight of the state, once the cabin has stopped. */
-  const arrive = (id: number) => { if (id === trip && prev && !disposed) { clockwork.setRiders(weightOf(prev.on)); folk.place(prev.crowd, prev.on, reduced); } };
+  const arrive = (id: number, now = reduced) => { if (id === trip && prev && !disposed) { clockwork.setRiders(weightOf(prev.on)); folk.place(prev.crowd, prev.on, now); } };
 
   return {
+    hands: view.hands,
     applyState(s: SceneState) {
       const shown: Shown = { vars: s.vars as unknown as LiftVars, raftSide: s.raftSide, tides: s.tides };
       const key = JSON.stringify([shown.vars, shown.raftSide]);
       const crowd: LiftCrowd = { people: s.people, far: s.far, raftSide: s.raftSide, order: s.crew?.order };
       const on = boardingOf(crowd, s.load, s.crew);
       if (on.length) riders = on;
+      if (sail && (key !== prev?.key || on.join() !== prev.on.join())) { folk.finish(); depart(); }
       if (!prev || key !== prev.key || s.tides !== prev.shown.tides) view.setState(shown);
+      if (prev && (key !== prev.key || s.tides < prev.shown.tides)) view.hands.release(); // something to see: back to the camera of the game
       if (!prev) {
         clockwork.applyState(shown, weightOf(on));
         folk.place(crowd, on);
@@ -106,9 +120,19 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact, onRide
       } else if (key !== prev.key) {
         // whoever was in the cabin stays in it until it arrives
         const riding = shown.raftSide !== prev.shown.raftSide && prev.on.length > 0, id = ++trip;
-        folk.place(riding ? prev.crowd : crowd, riding ? prev.on : on, riding || reduced);
+        if (!riding || reduced) folk.place(riding ? prev.crowd : crowd, riding ? prev.on : on, riding || reduced);
         const ride = riding ? rideOf(prev.shown as LiftState, countsOf(prev.on), DEF) : { weight: 0 };
-        void clockwork.playTo(shown, { ...ride, duracionMax: reduced ? 0 : undefined }).then(() => arrive(id));
+        const go = () => {
+          crossing = riding && !reduced;
+          void clockwork.playTo(shown, { ...ride, duracionMax: reduced ? 0 : undefined }).then(() => {
+            const now = reduced || hasty;
+            hasty = false;
+            if (riding) crossing = false;
+            arrive(id, now);
+          });
+        };
+        // the doors close when everybody is in
+        if (riding && !reduced && folk.busy) { sail = go; folk.hurry(true); } else go();
       } else {
         // a tide more: a little more water down there
         if (s.tides > prev.shown.tides) void clockwork.playTo(shown, { weight: weightOf(on), duracionMax: reduced ? 0 : undefined });
@@ -129,6 +153,7 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact, onRide
     play(e: SceneEvent | null) {
       if (!e || e.id === event) return;
       event = e.id;
+      if (e.type === 'mishap') view.hands.release();
       if (e.type === 'mishap' || e.type === 'refused') {
         const kind: string = e.kind, load = e.load ?? zero();
         // a ride that goes wrong is a mishap of the brake, with people
@@ -183,6 +208,7 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact, onRide
     },
     frame(dt) {
       view.setPaused(dt === 0);
+      if (sail && !folk.busy) depart();
       if (dt === 0) clockwork.pause();
       else {
         clockwork.resume();
@@ -195,19 +221,19 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact, onRide
       cabin.quaternion.fromArray(rows, 3);
       folk.update(dt);
       if (closeUp > 0 && (closeUp -= dt) <= 0) focus('all');
-      // while the cabin moves a phone follows it, close enough to see the riders behind the glass
-      if (!party && clockwork.busy !== ridingNow) {
-        ridingNow = clockwork.busy;
-        if (asked === 'raft') focus(ridingNow ? (small() ? 'cabin' : 'all') : look());
-      }
+      // the camera goes with the cabin, close enough to see the riders behind the glass
+      const now = crossing ? 'ride' : sail ? 'wait' : clockwork.busy ? 'play' : 'rest';
+      if (now !== stage) { stage = now; if (!party && asked === 'raft') focus(look()); }
       view.render(dt, clockwork.time);
       hum(dt);
     },
     resize(width, height) { size = { width, height }; frameFor(); },
-    busy: () => clockwork.busy || folk.busy,
-    finish() { clockwork.skip(); folk.finish(); },
+    busy: () => clockwork.busy || !!sail || folk.busy,
+    voyage: () => !!sail || crossing,
+    finish: jump,
     celebrate() {
       party = true;
+      view.hands.release();
       folk.finish();
       view.react('win');
       folk.cheer();
@@ -219,9 +245,8 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact, onRide
     who(x, y) { const p = folk.pick(x, y); return p && `${p.kind}${p.index}`; },
     stats: () => view.stats(),
     tap(x, y) {
-      if (clockwork.busy || folk.busy) {
-        clockwork.skip();
-        folk.finish();
+      if (clockwork.busy || sail || folk.busy) {
+        jump();
         return null;
       }
       const who = folk.pick(x, y);

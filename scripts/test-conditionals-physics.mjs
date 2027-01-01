@@ -155,7 +155,7 @@ for (const engine of ['jolt', 'kinematic']) {
     ok(done === 'done', `${engine} ${name} #${seed}: ended as ${done}`);
     ok(!bad, `${engine} ${name} #${seed}: ${bad}`);
     ok(jump < 0.5 && (T_RAFT(w) < 0.3), `${engine} ${name} #${seed}: jump of ${jump.toFixed(2)} m in one frame`);
-    ok(t <= 5, `${engine} ${name} lasts ${t.toFixed(2)} s`);
+    ok(t <= (from.raftSide !== to.raftSide ? 6.6 : 5), `${engine} ${name} lasts ${t.toFixed(2)} s`);
     phys.setRiders(0);
     for (let i = 0; i < 40; i++) phys.update(1 / 60);
     const g = gap(phys, to, h);
@@ -180,7 +180,7 @@ for (const [name, , to] of CASES) {
 ok(P.SEATS.every((s, n) => s.length === n && s.every(([x, z]) => Math.abs(x) <= 1.2 && Math.abs(z) <= 1.4)), 'seats on the deck');
 
 /* ---------- 2. single events, their length, skip, haste, interruption ---------- */
-for (const name of Object.keys(DURATION)) ok(DURATION[name] <= (name === 'bridgeFalls' || name === 'raftSwept' ? 2.5 : 1.2), `${name} is too long`);
+for (const name of Object.keys(DURATION)) ok(DURATION[name] <= (name === 'bridgeFalls' || name === 'raftSwept' ? 2.5 : name === 'cross' ? 6.5 : 1.2), `${name} is too long`);
 for (const engine of ['jolt', 'kinematic']) {
   const h = water(1);
   for (const at of [0, 0.02, 0.4, 1.3, 2.9]) {

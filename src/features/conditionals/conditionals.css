@@ -798,6 +798,24 @@
 /* the flat sketch on a phone uses the height it has */
 @media (orientation: portrait) { .cnd-stage.flat .cnd-svg { inset: 26px 0 auto; height: calc(100% - 84px); } .cnd-play:has(.cnd-crew) .cnd-stage.flat .cnd-svg { height: calc(100% - 34px); } }
 .cnd-tags.off { display: none; }
+/* the view is the player's: drag, wheel, two fingers, these buttons or the keys */
+.cnd-canvas canvas { touch-action: none; cursor: grab; }
+.cnd-canvas canvas[data-dragging] { cursor: grabbing; }
+.cnd-canvas:focus-visible { outline: 3px solid var(--amber); outline-offset: -3px; }
+.cnd-map-view { position: absolute; right: 8px; bottom: 8px; z-index: 1; display: flex; flex-direction: column-reverse; gap: 6px; }
+.cnd .cnd-map-view button { width: 44px; height: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; border: 1px solid var(--brass); border-radius: 50%; background: rgba(10, 18, 17, .72); color: var(--cream); }
+.cnd .cnd-map-view button:hover { border-color: var(--brass-hi); background: rgba(10, 18, 17, .92); }
+.cnd-map-view svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+/* while they cross: the machine rests and the scene offers to skip */
+.cnd-play:has(.k-sail) .cnd-legend { display: none; }
+.cnd-away { margin: auto; text-align: center; }
+.cnd button.cnd-skip-trip {
+  position: absolute; left: 50%; bottom: 8px; z-index: 1; transform: translateX(-50%); min-height: 44px; padding: 0 20px; display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid var(--brass); border-radius: 22px; background: rgba(10, 18, 17, .72); font: 700 var(--t-small)/1 var(--f-text); color: var(--cream); animation: cnd-skip-in .4s ease-out;
+}
+.cnd button.cnd-skip-trip:hover { border-color: var(--brass-hi); background: rgba(10, 18, 17, .9); }
+.cnd-skip-trip i { font-style: normal; color: var(--amber); }
+@keyframes cnd-skip-in { from { opacity: 0; } }
 .cnd-token { min-width: 0; }
 .cnd-token strong { max-width: 100%; text-wrap: balance; }
 @media (min-width: 1600px) and (min-height: 900px) { .cnd-hud::before { width: 30vh; } }

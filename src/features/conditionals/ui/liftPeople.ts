@@ -16,14 +16,16 @@ interface One { person: Person; kind: Kind; index: number; where: Where | null; 
 
 const SOLE = 0.03; // the carpet of the cabin
 const LANE = 2.65, SILL = DOOR.z - 0.15;
-const LANTERN = 0.7, HURRY = 1.9;
+const LANTERN = 0.7;
+/** Their pace (1.4 m/s, how anybody walks), the one of somebody the cabin waits for, and the seconds between two people at the door. */
+const HURRY = 1.2, RUSH = 1.25, GAP = 0.9;
 
 export async function createPeople(view: LiftScene, lite: boolean) {
   const kit = await loadPeople(view.renderer, { lite });
   const all = new Map<string, One>();
   const lanterns: THREE.PointLight[] = [];
   const v = new THREE.Vector3(), cabin = view.objects.cabin;
-  let aboard: string[] = [];
+  let aboard: string[] = [], rush = false;
 
   const places = () => SEATS[Math.min(3, aboard.length)];
   const seatPoint = (o: One) => { const [x, z] = places()[o.seat] ?? [0, 0]; return cabin.localToWorld(new THREE.Vector3(x, SOLE, z)); };
@@ -57,11 +59,11 @@ export async function createPeople(view: LiftScene, lite: boolean) {
     if (to === 'cabin' && from !== 'cabin') {
       const y = FLOOR[from];
       o.legs = [at(x, y, LANE), at(x, y, SILL), () => seatPoint(o)];
-      o.wait = (aboard.length - 1 - o.seat) * 0.45; // the one at the back goes in first
+      o.wait = (aboard.length - 1 - o.seat) * GAP; // the one at the back goes in first
     } else if (from === 'cabin' && o.spot) {
       const y = FLOOR[to as 'lobby' | 'deck'], s = o.spot, door = THREE.MathUtils.clamp(o.person.root.position.x * 0.6, -0.4, 0.4);
       o.legs = [at(door, y, SILL), at(door, y, LANE), at(s[0], s[1], s[2])];
-      o.wait = o.seat * 0.45;
+      o.wait = o.seat * GAP;
     } else if (from === to && o.spot) { const s = o.spot; o.legs = [at(s[0], s[1], s[2])]; o.wait = 0.3; }
     else settle(o); // from one floor to the other without the cabin: the story skips there
   }
@@ -72,8 +74,8 @@ export async function createPeople(view: LiftScene, lite: boolean) {
   function advance(o: One, dt: number) {
     const root = o.person.root;
     if (o.wait > 0) { o.wait -= dt; return; }
-    let go = (o.person.info('walk')?.speed || 1.3) * root.scale.x * HURRY * dt; // feet and ground agree
-    o.person.play('walk', { fade: 0.15, speed: HURRY });
+    let go = (o.person.info('walk')?.speed || 1.3) * root.scale.x * (rush ? RUSH : HURRY) * dt; // feet and ground agree
+    o.person.play('walk', { fade: 0.15, speed: rush ? RUSH : HURRY });
     while (o.legs.length) {
       const to = o.legs[0]();
       v.copy(to).sub(root.position);
@@ -139,6 +141,8 @@ export async function createPeople(view: LiftScene, lite: boolean) {
     get busy() { for (const o of all.values()) if (o.legs.length) return true; return false; },
     /** Everybody at once where they were going. */
     finish() { for (const o of all.values()) if (o.legs.length) { o.cheers = false; settle(o); } },
+    /** The cabin is waiting for them. */
+    hurry(on: boolean) { rush = on; },
     /** Every frame: the riders go up and down with the cabin, which the physics moves. */
     update(dt: number) {
       cabin.updateMatrixWorld();
