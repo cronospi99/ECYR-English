@@ -30,11 +30,13 @@ export class MapView {
   /** Something is still travelling. */
   get busy() { return (this.on ? this.weight < 1 : this.weight > 0) || Math.abs(this.want.zoom / this.at.zoom - 1) > 0.002 || Math.hypot(this.want.x - this.at.x, this.want.y - this.at.y) > this.all.perPx * 0.2 || !!(this.speed.x || this.speed.y); }
 
-  /** The widest picture for this canvas. */
+  /** The widest picture for this canvas. A view already moved stays where it was: the machine under it only opens or closes. */
   wide(f: Frame, shot: Shot) {
+    const was = [this.want, this.at].map((w) => { const m = new Shot().copy(this.all); m.perPx /= w.zoom; m.ox = w.x; m.oy = w.y + (f.width === this.width ? ((this.height - f.height) / 2) * m.perPx : 0); return m; });
+    const moved = this.on || this.weight > 0;
     this.all.copy(shot); this.width = f.width; this.height = f.height;
     this.most = Math.max(1.5, (shot.perPx * f.height * shot.dist) / CLOSE);
-    this.keep(this.want); this.keep(this.at);
+    if (moved) { this.seat(was[0], this.want); this.seat(was[1], this.at); } else { this.keep(this.want); this.keep(this.at); }
   }
   /** Never out of the widest picture. */
   private keep(w: { zoom: number; x: number; y: number }) {
@@ -43,15 +45,17 @@ export class MapView {
     w.x = clamp(w.x, ox - free * this.width, ox + free * this.width);
     w.y = clamp(w.y, oy - free * this.height, oy + free * this.height);
   }
+  /** The part of the widest picture that shows what `a` shows: the same point in the middle, and as near. */
+  private seat(a: Shot, to: { zoom: number; x: number; y: number }) {
+    const w = this.all, p = new THREE.Vector3(a.ox, a.oy, -1).multiplyScalar(a.dist).applyQuaternion(a.quat).add(a.pos).sub(w.pos).applyQuaternion(w.quat.clone().invert());
+    const far = Math.max(1, -p.z);
+    to.zoom = (w.perPx * far) / (a.perPx * a.dist); to.x = p.x / far; to.y = p.y / far;
+    this.keep(to);
+  }
   /** Takes over from what is on screen: the same point in the middle, and as near. */
   private take() {
     if (this.on) return;
-    const a = this.last, w = this.all, p = new THREE.Vector3(a.ox, a.oy, -1).multiplyScalar(a.dist).applyQuaternion(a.quat).add(a.pos);
-    const size = a.perPx * a.dist;
-    p.sub(w.pos).applyQuaternion(w.quat.clone().invert());
-    const far = Math.max(1, -p.z);
-    Object.assign(this.want, { zoom: (w.perPx * far) / size, x: p.x / far, y: p.y / far });
-    this.keep(this.want); Object.assign(this.at, this.want);
+    this.seat(this.last, this.want); Object.assign(this.at, this.want);
     this.speed.x = this.speed.y = 0;
     this.on = true;
     if (this.calm) this.weight = 1;

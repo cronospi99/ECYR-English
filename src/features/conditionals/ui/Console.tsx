@@ -1,5 +1,5 @@
 /* The copper machine: condition and result sockets, and a rack of plates. */
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { t, tx } from '@/lib/gameLang';
 import { feedback } from '../feedback';
 import { total, type RiverWorld, type World } from '../rules';
@@ -276,7 +276,7 @@ export default function Console<W extends World>({ s, set, point, pointed, coach
   const flow = sockets?.alarm ? 'cut' : sockets?.lit ? 'amber' : 'green';
   return (
     <section
-      className={`cnd-console k-${away ? 'sail' : p.k} flow-${flow}${plate && showGauges ? ' gauges' : ''}`} ref={box} aria-label={t('Machine', 'Máquina')} style={away ? { height: tall.current, maxHeight: 'none' } : undefined}
+      className={`cnd-console k-${away ? 'sail' : p.k} flow-${flow}${plate && showGauges ? ' gauges' : ''}`} ref={box} aria-label={t('Machine', 'Máquina')} style={away ? { '--tall': `${tall.current}px` } as CSSProperties : undefined}
       onClickCapture={(e) => {
         const card = (e.target as HTMLElement).closest('[data-card]');
         if (card) from.current = card.getBoundingClientRect();

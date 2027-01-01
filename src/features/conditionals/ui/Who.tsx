@@ -15,7 +15,7 @@ export function placeWho(layer: HTMLElement, c: SceneController, all: boolean, o
   const heads = (c.heads?.() ?? []).filter((h) => all || h.id === one).sort((a, b) => b.y - a.y);
   // x is the middle of each label, y its top; the gauges, buttons and labels over the scene are taken too
   const placed: { x: number; y: number; w: number; h: number }[] = [], origin = heads.length ? layer.getBoundingClientRect() : null;
-  const taken = !origin ? [] : [...document.querySelectorAll('.cnd-gauge, .cnd-tubes, .cnd-tubes-name, .cnd-tool, .cnd-where span, .cnd-tag span')]
+  const taken = !origin ? [] : [...document.querySelectorAll('.cnd-gauge, .cnd-tubes, .cnd-tubes-name, .cnd-tool, .cnd-where span, .cnd-tag span, .cnd-map-view button')]
     .filter((e) => getComputedStyle(e).visibility === 'visible').map((e) => e.getBoundingClientRect()).filter((r) => r.width).map((r) => ({ x: (r.left + r.right) / 2 - origin.left, y: r.top - origin.top, w: r.width, h: r.height }));
   const covers = (s: (typeof placed)[number], o: (typeof placed)[number]) => Math.abs(o.x - s.x) < (o.w + s.w) / 2 && s.y < o.y + o.h && o.y < s.y + s.h;
   const shown = new Set<string>();

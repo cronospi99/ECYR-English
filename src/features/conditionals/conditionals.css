@@ -160,7 +160,7 @@
 }
 .cnd-tag i { width: 2px; height: 12px; background: var(--brass-hi); }
 .cnd-tag i::after { content: ''; display: block; width: 8px; height: 8px; margin: 9px 0 0 -3px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3c4, var(--brass-hi) 45%, var(--brass-lo)); }
-.cnd-legend { position: absolute; left: 8px; bottom: 6px; display: flex; flex-wrap: wrap; gap: 2px 14px; max-width: calc(100% - 16px); padding: 3px 12px; border: 1px solid var(--brass); border-radius: 20px; background: var(--steel-1); font-size: var(--t-small); pointer-events: none; }
+.cnd-legend { position: absolute; left: 8px; bottom: 6px; display: flex; flex-wrap: wrap; gap: 2px 14px; max-width: calc(100% - 68px); padding: 3px 12px; border: 1px solid var(--brass); border-radius: 20px; background: var(--steel-1); font-size: var(--t-small); pointer-events: none; }
 .cnd-legend span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .cnd-legend .cnd-medal { width: 24px; height: 24px; }
 
@@ -534,7 +534,7 @@
   .cnd-tag span { padding: 0 6px; letter-spacing: .04em; }
   .cnd-tag i { height: 7px; }
   .cnd-tag i::after { margin-top: 4px; }
-  .cnd-legend { gap: 0 8px; left: 4px; bottom: 3px; max-width: calc(100% - 8px); padding: 2px 8px; border-radius: 10px; }
+  .cnd-legend { gap: 0 8px; left: 4px; bottom: 3px; max-width: calc(100% - 64px); padding: 2px 8px; border-radius: 10px; }
   .cnd-legend .cnd-medal { width: 18px; height: 18px; }
   .cnd-play:has(.cnd-crew) .cnd-legend { display: none; } /* the crossing says the same, and the scene needs the room */
   .cnd-seat i, .cnd-seat .cnd-medal { width: 48px; height: 48px; }
@@ -807,6 +807,8 @@
 .cnd .cnd-map-view button:hover { border-color: var(--brass-hi); background: rgba(10, 18, 17, .92); }
 .cnd-map-view svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 /* while they cross: the machine rests and the scene offers to skip */
+.cnd-console.k-sail { height: var(--tall); max-height: none; }
+@media (orientation: portrait) { .cnd-console.k-sail { height: min(var(--tall), 40dvh); min-height: 0; } } /* the trip is what there is to see */
 .cnd-play:has(.k-sail) .cnd-legend { display: none; }
 .cnd-away { margin: auto; text-align: center; }
 .cnd button.cnd-skip-trip {
