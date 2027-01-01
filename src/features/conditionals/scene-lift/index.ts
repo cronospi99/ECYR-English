@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { Governor, type Quality, type SceneReaction, type Tier } from '../scene';
 import { Builder } from '../scene/builder';
 import { Shot, applyShot, shapeOf, solveShot, type Frame } from '../scene/camera';
+import { MapView } from '../scene/orbit';
 import { createMarks } from '../scene/marks';
 import { createEnvironment, glowMaterial, lightPerson, loadTextures } from '../scene/materials';
 import { Post } from '../scene/post';
@@ -149,34 +150,49 @@ export function createLiftScene(canvas: HTMLCanvasElement, { quality = 'auto', r
   }
   // ---------------------------------------------------------------- lens
   const shot = new Shot(), from = new Shot(), to = new Shot(), seen = new THREE.Vector3(0, -99, 0);
-  let focus = 'all', travel = 1;
+  let focus = 'all', travel = 1, pace = 0.55;
+  /** Where the eyes are on the cabin: behind it, and never with a jerk. */
+  const eyes = [0, 0];
+  const hands = new MapView(), widest = new Shot();
   const where = (name: string) => (name === 'cabin' ? V.copy(cabin.position) : pointOf(name, V));
   function solve() { solveShot({ ...frame, safe: freeArea(frame) }, look(focus, frame, () => (where(focus) ? V.copy(seen) : null)), to); }
   /** Solves where the lens should be now and moves it there; `cut` = without travelling. */
   function aim(cut = false, dt = 0) {
     const at = where(focus); // follows what moves a little late, without its shakes
-    if (cut) { if (at) seen.copy(at); solve(); } else if (at && Math.abs(at.y - seen.y) > 0.01) { seen.lerp(at, 1 - Math.exp(-dt * 5)); solve(); }
-    travel = cut ? 1 : Math.min(1, travel + dt / 0.55);
+    if (focus === 'cabin') {
+      const k = cut ? 1 : 1 - Math.exp(-7 * dt);
+      eyes[0] += (at!.y - eyes[0]) * k; eyes[1] += (eyes[0] - eyes[1]) * k;
+      seen.copy(at!).setY(eyes[1]); solve();
+    } else if (cut) { if (at) seen.copy(at); solve(); } else if (at && Math.abs(at.y - seen.y) > 0.01) { seen.lerp(at, 1 - Math.exp(-dt * 5)); solve(); }
+    travel = cut ? 1 : Math.min(1, travel + dt / pace);
     if (travel >= 1) shot.copy(to); else shot.mix(from, to, travel * travel * (3 - 2 * travel));
-    applyShot(camera, shot, frame);
-    fx.uPx.value = (1.3 * canvas.height) / (frame.height * shot.perPx);
+    const seenFrom = hands.over(shot, cut ? 0 : dt);
+    applyShot(camera, seenFrom, frame);
+    fx.uPx.value = (1.3 * canvas.height) / (frame.height * seenFrom.perPx);
   }
   function setFocus(name: string, now = false) {
     const asked = ALIAS[name] ?? name;
     const next = look(asked, frame, where) ? asked : 'all';
     if (next === focus) return;
-    const at = where(next); if (at) seen.copy(at);
+    const at = where(next); if (at) { seen.copy(at); eyes.fill(at.y); }
+    pace = next === 'cabin' || focus === 'cabin' ? 1.4 : 0.55;
     focus = next; from.copy(shot); solve(); travel = 0; dirty = true;
     if (now || calm || paused) aim(true);
   }
   function resize(f: Frame) {
+    const old = frame, soft = !!f.ease && ready && !calm && f.width === old.width;
     frame = f;
+    const bare = { width: f.width, height: f.height };
+    hands.wide(f, solveShot({ ...bare, safe: freeArea(bare) }, look('all', bare, () => null), widest));
     const area = f.width * f.height, dpr = Math.min(window.devicePixelRatio || 1, T.dpr, Math.sqrt(T.pixels / area)) * (auto ? governor.scale : 1);
     renderer.setPixelRatio(1);
     renderer.setSize(Math.max(2, Math.round(f.width * dpr)), Math.max(2, Math.round(f.height * dpr)), false);
     post.setSize(canvas.width, canvas.height);
     w.uScreen.value.set(canvas.width, canvas.height);
-    aim(true);
+    if (soft) { // the top edge stays: what changes is how much there is below it
+      shot.oy += ((old.height - f.height) / 2) * shot.perPx;
+      from.copy(shot); travel = 0; solve(); aim();
+    } else aim(true);
     const shape = shapeOf(f.width, f.height);
     post.look.vignette = shape === 'wide' ? 0.5 : 0.2;
     post.look.exposure = shape === 'short' ? 0.9 : shape === 'tall' ? 0.84 : 0.82;
@@ -350,7 +366,7 @@ export function createLiftScene(canvas: HTMLCanvasElement, { quality = 'auto', r
     get time() { return time; },
     get level() { return levels[LEVEL.lobby]; },
     setQuality(q: Quality) { auto = q === 'auto'; governor.reset(); const next = auto ? tier : (q as Tier); if (next !== tier) applyTier(next); else resize(frame); },
-    setReducedMotion(on: boolean) { calm = on; seaCalm.value = +on; fx.calm(on); dirty = true; },
+    setReducedMotion(on: boolean) { calm = hands.calm = on; seaCalm.value = +on; fx.calm(on); dirty = true; },
     setPaused(on: boolean) { paused = on; dirty = true; },
     /** State of the rules. The look of the brake and the jam always come from here; the rest, only while no physics is running. */
     setState(next: { vars?: Partial<LiftVars>; raftSide?: 0 | 1; tides?: number }) { if (next.vars) shown.vars = { ...shown.vars, ...next.vars }; shown.raftSide = next.raftSide ?? shown.raftSide; shown.tides = next.tides ?? shown.tides; dirty = true; },
@@ -362,6 +378,15 @@ export function createLiftScene(canvas: HTMLCanvasElement, { quality = 'auto', r
     resize,
     /** 'all', 'bottom', 'cabin', 'top' (or 'near', 'raft', 'far') or the name of an object. Travels in about half a second. */
     setFocus,
+    /** The view in the hands of the player (orbit.ts). */
+    hands: {
+      zoomAt(factor: number, x?: number, y?: number) { hands.zoomAt(factor, x, y); dirty = true; },
+      drag(dx: number, dy: number) { hands.drag(dx, dy); dirty = true; },
+      fling(vx?: number, vy?: number) { hands.fling(vx, vy); dirty = true; },
+      release() { hands.release(); dirty = true; },
+      get moved() { return hands.moved; },
+      get zoom() { return hands.zoom; },
+    },
     get focus() { return focus; },
     /** Where the label of an object goes, in CSS pixels of the canvas. */
     project(name: string | THREE.Vector3) {

@@ -74,7 +74,8 @@ function Conditions({ onExit, onMode, atModes }: { onExit?: () => void; onMode: 
   const over = top(flow);
   const paused = isPaused(flow);
   // who is on the raft while it crosses: they get off when it lands
-  const [sailing, setSailing] = useState<{ who: Kind[]; id: number } | null>(null);
+  const [sailing, setSailing] = useState<{ who: Kind[]; id: number; /** They get there when the scene says so; what goes wrong takes its own time. */ trip: boolean; arrives?: boolean } | null>(null);
+  const away = sailing?.trip ? sailing.id : null;
 
   // a new play-through is dealt whenever the flow asks for one
   if (flow.run !== run && flow.target) {
@@ -88,9 +89,11 @@ function Conditions({ onExit, onMode, atModes }: { onExit?: () => void; onMode: 
   const act = useCallback((next: S.AnySession) => {
     if (!session) return;
     const e = next.event !== session.event ? next.event : null;
-    if (e?.type === 'trip' || (e?.type === 'mishap' && e.load)) setSailing({ who: riders(e.load!), id: e.id });
+    const cues = cuesFor(session, next), trip = e?.type === 'trip' || e?.type === 'rush';
+    if (e && (trip || (e.type === 'mishap' && e.load))) setSailing({ who: 'load' in e && e.load ? riders(e.load) : [], id: e.id, trip, arrives: trip && cues.some((c) => c.name === 'arrive') });
     else if (next.history.length < session.history.length) setSailing(null);
-    cuesFor(session, next).forEach((c) => feedback.emit(c.name, c.data as never));
+    // the welcome sounds when they get there
+    cues.forEach((c) => { if (!trip || c.name !== 'arrive') feedback.emit(c.name, c.data as never); });
     setSession(next);
   }, [session]);
 
@@ -146,11 +149,16 @@ function Conditions({ onExit, onMode, atModes }: { onExit?: () => void; onMode: 
   // chosen on the level screen: the short film
   const [fromLevels, setFromLevels] = useState(false);
 
+  const land = useCallback(() => {
+    if (drawn.current !== 'real') impact({ tipo: 'dock', fuerza: 0.5 });
+    if (sailing?.arrives) feedback.emit('arrive');
+    setSailing(null);
+  }, [sailing, impact]);
   useEffect(() => {
-    if (!sailing) return;
-    const land = setTimeout(() => { if (drawn.current !== 'real') impact({ tipo: 'dock', fuerza: 0.5 }); setSailing(null); }, still ? 0 : 1200);
-    return () => clearTimeout(land);
-  }, [sailing, still, impact]);
+    if (!sailing || sailing.trip) return;
+    const id = setTimeout(land, still ? 0 : 1200);
+    return () => clearTimeout(id);
+  }, [sailing, still, land]);
   const splash = session?.event?.type === 'splash' ? session.event.id : null;
   useEffect(() => { if (splash !== null && drawn.current !== 'real') impact({ tipo: 'splash', fuerza: 0.8 }); }, [splash, impact]);
 
@@ -212,7 +220,8 @@ function Conditions({ onExit, onMode, atModes }: { onExit?: () => void; onMode: 
     const load = s.phase.k === 'cross' ? s.phase.load : zero();
     const won = total(s.state.far) === total(rules.def.people);
     const about: readonly string[] = s.phase.k === 'predict' ? lit(s.phase.action) : [];
-    const focus = won ? 'far' : s.phase.k === 'cross' ? 'raft' : s.phase.k === 'feedback' ? 'hold' : about.includes('bridge') ? 'bridge' : (about[0] ?? 'near');
+    // while they cross the camera goes with them, whatever comes next
+    const focus = away !== null ? 'raft' : won ? 'far' : s.phase.k === 'cross' ? 'raft' : s.phase.k === 'feedback' ? 'hold' : about.includes('bridge') ? 'bridge' : (about[0] ?? 'near');
     const onPick = (pick: Pick) => {
       if (pick.type === 'person') {
         if (s.phase.k === 'cross') act(S.toggleRider(s, pick.kind, S.idOf(pick.kind, pick.index)));
@@ -228,7 +237,7 @@ function Conditions({ onExit, onMode, atModes }: { onExit?: () => void; onMode: 
     game = (
       <main className={`cnd-screen cnd-play${ended ? ' won' : ''}`} inert={depth > 0 || ended}>
         <div className="cnd-world">
-          <Stage key={s.mapId} map={s.mapId} scene={toScene(s.state, rules.def.people, rules.seats(s.state), load, S.rosterOf(s))} event={s.event as SceneEvent | null} holo={s.holo as WhatIfId | null} reducedMotion={still} lights={lights} onPick={onPick} quality={quality} paused={paused} focus={focus} onImpact={impact} onRide={ride} choosing={!ended && s.phase.k === 'cross'} celebrate={party} onCelebrated={onCelebrated} onKind={onKind} onReady={onReady} />
+          <Stage key={s.mapId} map={s.mapId} scene={toScene(s.state, rules.def.people, rules.seats(s.state), load, S.rosterOf(s))} event={s.event as SceneEvent | null} holo={s.holo as WhatIfId | null} reducedMotion={still} lights={lights} onPick={onPick} quality={quality} paused={paused} focus={focus} onImpact={impact} onRide={ride} choosing={!ended && away === null && s.phase.k === 'cross'} away={ended ? null : away} onLanded={land} celebrate={party} onCelebrated={onCelebrated} onKind={onKind} onReady={onReady} />
           {!ended && (
           <div className="cnd-legend">
             {KINDS.filter((k) => rules.def.people[k] > 0).map((k) => <span key={k}><Medallion kind={k} />{crewChip(k, rules.def.people[k], s.mapId)}</span>)}
@@ -237,8 +246,8 @@ function Conditions({ onExit, onMode, atModes }: { onExit?: () => void; onMode: 
         </div>
         {!ended && (
           <>
-            <Hud s={s} set={act} onNotebook={() => dispatch({ type: 'open', overlay: 'notebook' })} onPause={() => dispatch({ type: 'pause' })} />
-            <Console key={flow.run} s={s} set={act} point={point} pointed={pointed} coach={coach} still={still} blocked={depth > 0} />
+            <Hud s={s} set={act} away={away !== null} onNotebook={() => dispatch({ type: 'open', overlay: 'notebook' })} onPause={() => dispatch({ type: 'pause' })} />
+            <Console key={flow.run} s={s} set={act} point={point} pointed={pointed} coach={coach} still={still} blocked={depth > 0} away={away !== null} />
           </>
         )}
       </main>

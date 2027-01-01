@@ -120,7 +120,7 @@ const LINKS = 15;
 
 /** What there is to stand on over the raft, seen from above: its boards and, when it is reinforced, every plank as it lies. */
 class DeckMap {
-  private static CELL = 0.03; private static W = 110; private static D = 130;
+  private static CELL = 0.02; private static W = 166; private static D = 196;
   private h = new Float32Array(DeckMap.W * DeckMap.D);
   private a = new THREE.Vector3(); private b = new THREE.Vector3(); private c = new THREE.Vector3(); private m = new THREE.Matrix4(); private own = new THREE.Matrix4();
   /** `over` = meshes that may lie on the raft (rows of planks). */
@@ -152,7 +152,7 @@ class DeckMap {
   /** What a shoe rests on: the highest thing under its sole. `yaw` in the axes of the raft; x, z = its middle. */
   shoe(x: number, z: number, yaw: number) {
     let top = -9;
-    for (const d of [-0.11, -0.04, 0.04, 0.11]) for (const e of [-0.05, 0, 0.05]) top = Math.max(top, this.cell(x + Math.sin(yaw) * d + Math.cos(yaw) * e, z + Math.cos(yaw) * d - Math.sin(yaw) * e));
+    for (const d of [-0.105, -0.035, 0.035, 0.105]) for (const e of [-0.045, 0, 0.045]) top = Math.max(top, this.cell(x + Math.sin(yaw) * d + Math.cos(yaw) * e, z + Math.cos(yaw) * d - Math.sin(yaw) * e));
     return top > -1 ? top : FEET.bare;
   }
   /** How uneven the ground is under a shoe, metres. */
@@ -166,15 +166,15 @@ class DeckMap {
     let px = x, pz = z;
     if (this.rough(x, z, yaw) > 0.015) {
       let least = Infinity;
-      for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) { const cost = Math.hypot(i, j) * 0.03 + this.rough(x + i * 0.03, z + j * 0.03, yaw) * 4; if (cost < least) { least = cost; px = x + i * 0.03; pz = z + j * 0.03; } }
+      for (let i = -8; i <= 8; i++) for (let j = -8; j <= 8; j++) { const cost = Math.hypot(i, j) * 0.03 + this.rough(x + i * 0.03, z + j * 0.03, yaw) * 4; if (cost < least) { least = cost; px = x + i * 0.03; pz = z + j * 0.03; } }
     }
     return [px, pz, this.shoe(px, pz, yaw)];
   }
-  /** The nearest place to (x, z) where somebody who looks to `yaw` stands level; `feet` = middles of the shoes, in their own axes. */
-  level(x: number, z: number, yaw: number, feet: readonly (readonly [x: number, z: number])[]): [x: number, z: number, y: number] {
+  /** The nearest place to (x, z) where somebody who looks to `yaw` stands level; `reach` = how far along x, in steps of 4 cm; `feet` = middles of the shoes, in their own axes. */
+  level(x: number, z: number, yaw: number, feet: readonly (readonly [x: number, z: number])[], reach = 8): [x: number, z: number, y: number] {
     let best: [number, number, number] = [x, z, this.shoe(x, z, yaw)], least = Infinity;
     const c = Math.cos(yaw), q = Math.sin(yaw);
-    for (let i = -8; i <= 8; i++) for (let j = -8; j <= 8; j++) {
+    for (let i = -reach; i <= reach; i++) for (let j = -8; j <= 8; j++) {
       const px = x + i * 0.04, pz = z + j * 0.04;
       if (Math.abs(px) > 1.05 || Math.abs(pz) > 1.6) continue;
       let top = -9, low = 9, bad = 0;

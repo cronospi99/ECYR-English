@@ -131,7 +131,7 @@ const ROPE = y(make(all[0][1].initial()), BODY.cabin) + y(make(all[0][1].initial
 function run(ph, name, dt = 1 / 120, hurry = 1) {
   const before = Float32Array.from(ph.transforms()), lv = Float32Array.from(ph.levels());
   let t = 0, top = 0;
-  while (ph.busy && t < 6) {
+  while (ph.busy && t < 8) {
     ph.update(dt); t += dt;
     const a = ph.transforms(), l = ph.levels();
     for (let i = 0; i < BODIES; i++) {
@@ -167,7 +167,7 @@ for (const [name, r] of all) for (const s of r.states()) for (const m of r.moves
   ok(resting(cut, m.to), `${name} ${id} skip`);
   if (played % 40 === 0) await q;
 }
-ok(longest < 2.6, `longest event ${longest.toFixed(2)} s`);
+ok(longest < 6.7, `longest event ${longest.toFixed(2)} s`);
 console.log(`movement: ${played} different moves, longest ${longest.toFixed(2)} s, fastest body ${fastest.toFixed(1)} m/s`);
 
 const [, hard] = all[2];
@@ -183,6 +183,16 @@ for (const [s, n] of [[ready, 'down'], [above, 'up']]) for (const e of ['runaway
   run(ph, `${e} ${n}`);
   ok(resting(ph, s), `${e} ${n} leaves everything as it was`);
   ok(e === 'runaway' ? sparks > 0.9 && move > 3 && kinds.includes('spark') : sparks === 0 && move < 0.06, `${e} ${n} sparks ${sparks.toFixed(2)} move ${move.toFixed(2)}`);
+}
+// A ride is there to be watched: 4 to 5 seconds on the way, and neither the speed nor the push ever leap.
+for (const [from, to, o, what] of [[ready, above, { weight: 5, force: 1 }, 'up, lively'], [ready, above, { weight: 3, force: 0 }, 'up, gentle'], [above, ready, { weight: 2, force: 0.5 }, 'down'], [above, ready, {}, 'by the winch']]) {
+  const ph = make(from), at = [], dt = 1 / 60;
+  ph.playTo(to, o);
+  while (ph.busy) { at.push(y(ph, BODY.cabin)); ph.update(dt); }
+  const v = at.slice(1).map((q, i) => (q - at[i]) / dt), a = v.slice(1).map((q, i) => (q - v[i]) / dt), most = (l) => Math.max(...l.map(Math.abs));
+  const seconds = v.filter((q) => Math.abs(q) > 0.05).length * dt, jerk = most(a.slice(1).map((q, i) => q - a[i]));
+  ok(seconds > 3.5 && seconds < 5.2 && most(v) < 3 && most(a) < 3.3 && jerk < 0.6, `${what}: ${seconds.toFixed(2)} s, ${most(v).toFixed(2)} m/s, ${most(a).toFixed(2)} m/s2, jerk ${jerk.toFixed(2)}`);
+  console.log(`ride ${what}: ${(at.length * dt).toFixed(1)} s, ${seconds.toFixed(1)} s moving, at most ${most(v).toFixed(2)} m/s and ${most(a).toFixed(2)} m/s2`);
 }
 {
   // Same picture at the same moment with any frame rate, and twice the same.

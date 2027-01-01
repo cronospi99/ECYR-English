@@ -31,9 +31,11 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
   }
   const lost = (e: Event) => { e.preventDefault(); onLost(); };
   canvas.addEventListener('webglcontextlost', lost);
+  /** People are on their way over; and somebody asked to see the end at once. */
+  let crossing = false, hasty = false;
   const stop = river.onImpact((hit) => {
     onImpact?.({ tipo: hit.tipo, fuerza: hit.fuerza });
-    if (hit.tipo === 'splash') view.react('splash', { x: hit.x, y: hit.y, z: hit.z });
+    if (hit.tipo === 'splash') view.react('splash', { x: hit.x, y: hit.y, z: hit.z, size: crossing ? 0.5 : 1 }); // an oar is not a plank
   });
   // for the browser tests
   const jolt = river;
@@ -59,8 +61,7 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
   let reduced = false, event = 0, lights = '', holo: WhatIfId | null = null, focused = '', asked = '', closeUp = 0, trip = 0;
   /** The raft waits for whoever is still on the steps; this is its departure. */
   let sail: { go: () => void; cast: number } | null = null;
-  /** People are on their way over; and somebody asked to see the end at once. */
-  let crossing = false, hasty = false, stage = '';
+  let stage = '';
   /** Everybody is on: the gangway goes up and the rowers take their places. */
   const castOff = () => { sail!.cast = 0; view.gangways.away = true; folk.ready(); };
   const depart = () => { const go = sail?.go; sail = null; folk.hurry(false); go?.(); };
@@ -74,15 +75,17 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
     (view as { setFocus?: (n: string) => void }).setFocus?.(want);
   };
   /** Choosing who crosses wants the people waiting (and the raft) in view. */
-  const look = () => (asked === 'raft' && (crossing || (sail && sail.cast >= 0)) ? 'sail' : asked === 'raft' && !river.busy ? (prev?.crowd.raftSide ? 'board-far' : 'board-near') : small() ? asked || 'all' : closeUp > 0 ? asked : 'all');
+  const look = () => (asked === 'raft' && (crossing || (sail && sail.cast >= 0)) ? 'sail' : asked === 'raft' && !river.busy ? (!!prev?.crowd.raftSide !== !!sail ? 'board-far' : 'board-near') : small() ? asked || 'all' : closeUp > 0 ? asked : 'all');
 
   return {
+    hands: view.hands,
     applyState(s) {
       const next = { vars: s.vars, raftSide: s.raftSide };
       const key = JSON.stringify(next), riders = aboard(s.load);
       const crowd: Crowd = { people: s.people, far: s.far, raftSide: s.raftSide, order: s.crew?.order };
       const on = boarding(crowd, s.load, s.crew?.aboard);
       if (sail && (key !== prev?.key || on.join() !== prev.on.join())) { folk.finish(); depart(); }
+      if (prev && (key !== prev.key || s.tides < prev.tides)) view.hands.release(); // something to see: back to the camera of the game
       view.setCrank(s.vars.crank === 'fitted' ? 'fitted' : 'loose');
       if (!prev) {
         river.applyState(next, riders.length);
@@ -128,6 +131,7 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
     play(e: SceneEvent | null) {
       if (!e || e.id === event) return;
       event = e.id;
+      if (e.type === 'mishap') view.hands.release();
       if (e.type === 'mishap' && (e.kind === 'flare' || e.kind === 'bankfire')) view.react('flare', e.kind === 'flare' ? 'raft' : 'departure');
       else if (e.type === 'splash') view.react('splash');
       else if (e.type === 'jam') view.react('error');
@@ -185,6 +189,7 @@ export const createScene: SceneFactory = async (canvas, onLost, onImpact): Promi
     finish: jump,
     celebrate() {
       party = true;
+      view.hands.release();
       folk.finish();
       view.react('win');
       folk.cheer();
