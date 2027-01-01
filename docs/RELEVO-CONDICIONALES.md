@@ -1,6 +1,6 @@
 # Relevo para Duet: juego de condicionales (el río)
 
-**Estado al 1 de enero de 2027, 02:50 UTC.** Se actualiza en cada avance; el último commit que toca este archivo dice qué
+**Estado al 1 de enero de 2027, 03:20 UTC.** Se actualiza en cada avance; el último commit que toca este archivo dice qué
 tan reciente es. Si una sesión se corta por el límite de uso, lo que haya sin guardar se pierde, pero lo de aquí no.
 
 ## Empieza aquí
@@ -39,8 +39,8 @@ Todo en `src/features/conditionals/`.
 | Música y efectos | `audio/` | Terminado. `createScore()` da la B; `{ style: 'swing' }`, la A |
 | Física | `physics/` | Terminado. Jolt con respaldo cinemático. `physics/layout.ts` es la **única fuente de medidas** |
 | Escena 3D | `scene/` | Terminada |
-| Interfaz | `Game.tsx`, `ui/`, `feedback.ts` | Funciona completa; faltan ajustes visuales |
-| Unión escena + física | `ui/sceneAdapter.ts`, `ui/Stage.tsx`, `ui/flags.ts` | Empezada. Se ve con `?scene=real`; por defecto sale la vista de bloques |
+| Interfaz | `Game.tsx`, `ui/`, `feedback.ts` | Terminada; quedan detalles |
+| Unión escena + física | `ui/sceneAdapter.ts`, `ui/Stage.tsx`, `ui/flags.ts` | Funciona con `?scene=real`; falta hacerla la vista por defecto |
 | Personajes | `people/`, `public/models/conditionals/`, `scripts/conditionals-people/` | Terminados; falta unirlos al juego |
 
 Principio que no se rompe: **la lógica decide, la física actúa.** La física y la escena solo representan el estado.
@@ -56,12 +56,11 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
   guía, sección 5.
 
 ### 2. Interfaz (`ui/`, `conditionals.css`)
-- [ ] A 1920x1080: frases ≥24 px, ranuras ≥26, CONDITION/RESULT ≥30 en letra déco, botones ≥22, etiquetas ≥20.
-- [ ] Panel del menú al tamaño de la lámina 2 (~680 px) y título en relieve sobre placa remachada.
-- [ ] Niveles como tres estandartes grandes colgados de una barra de latón.
-- [ ] Consola con cobre y volumen, remate de abanico, manómetros y tubos con brillo. Fondo liso detrás del texto.
-- [ ] «Ayuda en español» y «Words» en la placa superior, sin quitar ancho a las frases.
-- [ ] Pausa con fondo al ~45 %. Sin deslizamiento interno en 360x640 en el caso normal.
+- [x] Tamaños para proyectar, menú, estandartes, consola de cobre, HUD, pausa y celulares pequeños.
+- [x] Nombres en una sola tabla: `crew.ts` (uno por persona) y `ui/crewText.ts`. Los oficios (lamp, guard, fuel) están escritos
+      en unas 26 líneas de `sentences.ts`.
+- [ ] Cifras modernas (`lining-nums`): el 0 parece una «o».
+- [ ] Puntos suspensivos que quedan solos en una línea.
 
 ### 3. Personajes
 - [x] Módulo `people/` (`loadPeople`, `create`, `play`, `lampPosition`, `dispose`) y los tres grupos con variantes.
@@ -70,6 +69,11 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
 - Al acabar `step`, mover `root` los 0,8 m de `travel`; Z pasa después a `rest`. El farol no crea luz: la pone quien integra.
 
 ### 4. Unir y validar
+- [x] Escena, física, personas, sonido y cámara unidos (`ui/sceneAdapter.ts`, `ui/scenePeople.ts`).
+- [ ] La capa de X se ve pálida dentro del juego: revisar `lightPerson` y la luz del farol.
+- [ ] Victoria con la escena montada y festejo visible; medallones sobre las personas; rutas a pie que no atraviesen objetos.
+- [ ] En celular, el foco `near` debe incluir la balsa.
+- [ ] Carpeta empaquetada para el enlace privado y contador de FPS opcional.
 - [ ] Escena real por defecto, con la vista de bloques o 2D como respaldo si no hay WebGL.
 - [ ] Topes del juego completo con 6 personas: media ≤180 llamadas y 450.000 triángulos; baja ≤110 y 200.000.
 - [ ] Partidas completas de los tres niveles y los tres casos con Jolt y con el respaldo; pausa, reinicio, recarga, Esc,
