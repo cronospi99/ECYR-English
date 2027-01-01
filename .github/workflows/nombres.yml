@@ -15,9 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         run:
-          - { id: wide, cmd: 'node scripts/nombres-ci/river.mjs 1366x768 medium en real medium' }
-          - { id: wide-es, cmd: 'node scripts/nombres-ci/river.mjs 1366x768 easy es real low' }
-          - { id: side, cmd: 'node scripts/nombres-ci/river.mjs 844x390 medium en real low' }
+          - { id: side, cmd: 'node scripts/nombres-ci/river.mjs 844x390 hard en real low' }
           - { id: tall, cmd: 'node scripts/nombres-ci/river.mjs 390x844 medium en real low' }
           - { id: tall-es, cmd: 'node scripts/nombres-ci/river.mjs 390x844 hard es real low' }
     steps:

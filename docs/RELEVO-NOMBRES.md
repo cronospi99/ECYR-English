@@ -15,7 +15,8 @@ X, Y y Z siguen siendo los ids. Para cambiar un nombre basta `crew.ts`.
 
 ## Cómo se ve
 
-- **Sobre cada persona**: su medallón con el nombre completo (`ui/Who.tsx`). Las etiquetas no se tapan entre sí y esquivan los medidores.
+- **Sobre cada persona**: su medallón con el nombre completo (`ui/Who.tsx`). Las etiquetas no se tapan entre sí y esquivan los medidores y los letreros.
+  En celular vertical, las dos mujeres quedan al fondo y su etiqueta puede rozar un letrero.
 - **Grupos**: por sus nombres y su oficio, «Catherine & Jessica · lamp · row». Si el nivel tiene una sola persona en el grupo, aparece solo ella.
   Con dos, el oficio y el verbo van en plural (guards, row / reman); con una, en singular.
 - **Al cruzar** (`ui/Crossing.tsx`): cada tarjeta nombra a quien está en esta orilla, y el puesto ocupado dice quién subió en vez de «Seat 1»
@@ -26,7 +27,7 @@ X, Y y Z siguen siendo los ids. Para cambiar un nombre basta `crew.ts`.
 
 ## Archivos
 
-`crew.ts`, `ui/crewText.ts`, `ui/Crossing.tsx`, `ui/Who.tsx`, `View2D.tsx`, `view3d.ts`, la línea de la leyenda en `Game.tsx`, cuatro líneas de
+`crew.ts`, `ui/crewText.ts`, `ui/Crossing.tsx`, `ui/Who.tsx`, `View2D.tsx`, `view3d.ts`, la línea de la leyenda en `Game.tsx`, unas pocas líneas de
 `conditionals.css` (`.cnd-who b`, `.cnd-token` en pantalla ancha y la leyenda en celular durante el cruce) y `scripts/test-conditionals-names.mjs` (nuevo).
 
 No se tocaron menús, compuerta, `Stage`, `Hud`, `Victory`, `session.ts`, `rules.ts`, `sentences.ts` ni el ascensor.
@@ -55,8 +56,10 @@ Después: `npx tsc -b --noEmit`, `npm run build`, `npm run test:conditionals`, `
    `Crossing` y `Who` lo lean.
 2. **Error que ya estaba, en la otra orilla** (`Game.tsx`, `onPick`): tocar a quien ya está en la balsa sube a otra persona en vez de bajarla.
    Donde dice `side ? index : index - s.state.far[kind]` debe decir `side ? s.state.far[kind] - 1 - index : index - s.state.far[kind]`.
-3. En el ascensor, usar `crewName`, `crewTitle(k, desde, hasta)` y `crewChip(k, cuántos)`; el segundo mapa también puede tener una sola persona.
-4. En `docs/RELEVO-CONDICIONALES.md`, quitar que los nombres son provisionales y marcar hecho el punto de la sección 5.
+3. **Ya estaba: en «Who goes back?» la cámara sigue en la orilla de salida** (`setFocus`), así que no se ve a quienes pueden volver.
+   La tarjeta sí los nombra.
+4. En el ascensor, usar `crewName`, `crewTitle(k, desde, hasta)` y `crewChip(k, cuántos)`; el segundo mapa también puede tener una sola persona.
+5. En `docs/RELEVO-CONDICIONALES.md`, quitar que los nombres son provisionales y marcar hecho el punto de la sección 5.
 
 ## Comprobado
 
