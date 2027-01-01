@@ -1,7 +1,7 @@
 # Consequence Engine: cada modo con su mapa y su música
 
 Plan del 1 de enero de 2027, pedido por el usuario. Desarrolla `docs/plan-modos.md` y manda sobre su sección «Escenarios».
-**Es un plan: Sequence, Balance y Testimony no están empezados.**
+**Aprobado por el usuario el 1 de enero de 2027.** Sequence está en curso; Balance y Testimony no están empezados.
 
 Reglas que valen para todos:
 - La oración es la jugada. Gramática rota = la máquina se atasca sin coste. Significado equivocado = consecuencia visible y mareas.
@@ -108,7 +108,3 @@ Topes de cada escena: los del ascensor (media ≤120 llamadas y 300.000 triángu
 
 Pasos de cada modo: lógica y 6 casos (2 por nivel) con prueba → oraciones → auditoría de inglés → escena → interfaz → música →
 validación en todos los tamaños. Un modo se abre en el menú solo cuando se juega completo.
-
-## Por decidir con el usuario
-- Nombres de los mapas nuevos: The Tidal Lock, The Ballast Room y The Records Room son propuesta.
-- Si Duet y Claude Code se reparten los modos, uno entero por cada uno para no cruzarse.

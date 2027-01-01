@@ -24,7 +24,8 @@ están unidas aquí.** El reparto sirve tal como lo propuso Duet.
 | Claude Code | The Pressure Lift: escena, personas y física | `scene-lift/`, `physics/lift/`, `ui/liftAdapter.ts`, `ui/liftPeople.ts` |
 | Claude Code | Partida para los dos mapas y registro de mapas; que suba a la balsa la persona que se toca | `session.ts`, `rules.ts`, `maps/index.ts`, `ui/text.tsx`, `ui/scenePeople.ts`, `ui/Crossing.tsx`, `ui/Who.tsx` |
 | Duet | Lo que ya hizo: `modes/deduction/` (pantalla y escena), `tutorial/`, `scene/sea.ts`, `crew.ts`. Claude Code no los edita; si hace falta un cambio, lo anota aquí | |
-| Libre | Sequence, Balance y Testimony: nadie los ha empezado. Quien tome uno lo anota aquí antes | `modes/<modo>/` |
+| Claude Code | **Sequence, The Tidal Lock** (plan aprobado por el usuario): lógica en curso | `modes/sequence/` |
+| Sin empezar | Balance (The Ballast Room) y Testimony (The Records Room), aprobados: `docs/plan-modos-mapas.md`. Quien tome uno lo anota aquí antes | `modes/<modo>/` |
 
 - Lógica y oraciones de `modes/deduction/`: sin cambios después de `10c95f9`.
 - `audio/synth.ts`: corregido el error al cerrar el juego a mitad de una nota.
