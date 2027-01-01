@@ -10,12 +10,12 @@ Idea aprobada: `docs/plan-modos-mapas.md`.
 | Oraciones y textos | `text.ts`, `story.ts` | Terminados. Nuevo `orderOf(line)`: la explicación cita la oración en el mismo orden que la tira |
 | Interfaz | `SequenceGame.tsx`, `sequence.css`, `ui/` | Terminada |
 | Música | `audio/arrange-lock.ts`, `audio/lock-time.ts` | Terminada |
-| Escena 3D | `scene-lock/`, `physics/lock/` | La cierra su hilo |
+| Escena 3D | `scene-lock/`, `physics/lock/` | Terminada por su hilo y unida aquí en su versión final (56b511ef) |
 | Portadas de los casos | `public/images/conditionals/sequence/` | Sacadas de la escena con `scripts/shot-conditionals-sequence.mjs` |
 | Abrir el modo | `modes.ts` | Abierto (`ready`) |
 
 ## Para unir
-1. Unir `claude/consequence-esclusa` y luego `claude/consequence-sequence` sobre la rama de integración. Antes, si el clon es parcial:
+1. Unir `claude/consequence-sequence` (ya trae la esclusa) sobre la rama de integración. Antes, si el clon es parcial:
    `git fetch --unshallow`.
 2. Fuera de `modes/sequence/` solo hay líneas añadidas: `modes.ts` (la entrada `sequence`), `package.json` (una orden),
    `audio/maps.ts`, `audio/score.ts` (6 acordes), `audio/synth.ts` (instrumento `marimba` y un cierre más seguro de las notas),
@@ -50,6 +50,9 @@ mala. Con la palanca, cada trabajo es una voz (`LOCK_VOICE`) que entra en canon 
 ## Sin comprobar
 - Ningún celular, tableta ni computador real: ni fluidez, ni tacto, ni cómo suena. La música se midió (volumen parejo con el río y el muelle), nadie la ha oído.
 - Firefox y Safari. Todo se probó en Chromium sin tarjeta gráfica.
+
+Comprobado el 1 de enero de 2027 con la escena final: las 8 partidas de navegador, la lógica, el audio, los nombres, los tipos, la compilación y la
+entrada y salida desde el menú de la versión compilada.
 
 ## Lógica: cómo se usa
 - `touch` (gratis) da 4 tarjetas: 3 correctas y 1 rota. `answer` cuesta 1 marea; una rota atasca gratis. `pull` ejecuta: si falla, 2 mareas
