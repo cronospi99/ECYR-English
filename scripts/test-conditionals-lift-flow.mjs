@@ -98,8 +98,8 @@ function ready(mapId, d, variant = 0) {
 const go = (s) => { let n = S.cross(s, seeded(5)); if (n.phase.k === 'cross' && n.phase.prompt) n = S.answerTrip(n, kind(n.phase.prompt.cards, 'yes')); return n; };
 
 if (part === 'people') {
-  ok(same(MAPS.map((m) => m.id), ['river', 'lift']) && same(MAPS.map((m) => m.enabled), [true, false]), 'the two maps, the lift still closed');
-  ok(nextMap('river') === null && nextMap('lift') === null, 'nothing opens after the river yet');
+  ok(same(MAPS.map((m) => m.id), ['river', 'lift']) && MAPS.every((m) => m.enabled), 'the two maps, both open');
+  ok(nextMap('river') === 'lift' && nextMap('lift') === null, 'the lift comes after the river, and nothing after it');
   ok(S.newSession('easy').mapId === 'river', 'a game without a map is one of the river');
   for (const m of MAPS) {
     text(m.title, 'title'); [...m.intro.story, m.intro.goal, ...m.intro.rules('hard'), ...m.help, m.arrived, m.stuck].forEach((l) => text(l, `${m.id} texts`));
