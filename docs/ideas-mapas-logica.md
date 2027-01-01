@@ -1,7 +1,7 @@
 # Juego de lógica: temas, segundo mapa y acertijos (propuesta)
 
-Propuesta del 1 de enero de 2027. **Decisión del usuario:** el foco es el modo de condicionales. Los otros temas
-quedan como modos de juego para desarrollar después: aparecen en el menú cerrados («Coming later») y no se construye su lógica.
+Propuesta del 1 de enero de 2027. **Decisión del usuario:** los modos Deduction, Testimony, Balance y Sequence están
+**aprobados**: diseño y orden en `docs/plan-modos.md`.
 Los acertijos nuevos del río y el mapa 3 siguen como propuesta.
 Arte y sonido: `docs/arte-condicionales/GUIA.md`. Regla fija: la oración es la acción; la gramática cambia lo que pasa.
 

@@ -77,11 +77,14 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
 - [ ] Sonido de la apertura, afinado con la música (`audio/`).
 - [ ] Play entra en la primera dificultad sin completar; «Levels» aparte para elegir.
 - [ ] Registro de mapas: al completar uno, fundido a negro y paso al siguiente. Hoy solo existe el río; el ascensor está en construcción.
-- [ ] Modos futuros visibles pero cerrados en «Levels» (`modes.ts`): Deduction, Testimony, Balance y Sequence. **No desarrollar
-      su lógica todavía:** el usuario quiere centrarse en condicionales.
+- [ ] Barra de modos en «Levels» (`modes.ts`): Conditions abierto; Deduction, Testimony, Balance y Sequence con «Coming soon»
+      hasta que se puedan jugar completos.
 
 ### 2c. Segundo mapa: The Pressure Lift (aprobado)
 - Diseño, orden y casillas en **`docs/plan-ascensor.md`**. Primero va la versión jugable del río.
+
+### 2d. Otros modos (aprobados)
+- Diseño y orden en **`docs/plan-modos.md`**. Van después del río jugable y del ascensor, uno por uno, empezando por Deduction.
 
 ### 3. Personajes
 - [x] Módulo `people/` (`loadPeople`, `create`, `play`, `lampPosition`, `dispose`) y los tres grupos con variantes.
