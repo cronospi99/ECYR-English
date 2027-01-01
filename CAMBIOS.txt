@@ -29,6 +29,9 @@ juego ni contenido.
     balsa. El juego avisa que alguien debe remar para devolverla.
   • Más modelado en The Ballast Room y The Records Room.
   • Pruebas: npm run test:conditionals y las demás test:conditionals-*.
+  • Arreglo: al pasar al siguiente nivel, la cámara se quedaba en la orilla
+    de la celebración y las jugadas no se veían. Ahora vuelve al río o al
+    ascensor.
   • Notas técnicas: docs/RELEVO-CONDICIONALES.md.
   • Sin comprobar todavía: fluidez y sonido en celulares y computadores
     reales, Safari y Firefox.
