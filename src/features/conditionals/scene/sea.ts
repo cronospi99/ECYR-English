@@ -90,11 +90,14 @@ void main(){
     float s=e.x+shift-turn(1.)*20.*23., m=(fract(s/23.)-.5)*23., car=step(abs(m),1.35)*go, cut=smoothstep(.02,.06+px,abs(fract(m/.9)-.5)*.9), seat=.62+.38*soft(abs(fract(m/.30)-.5)*.30,.090,px);
     c=mix(c,vec3(.050,.030,.014),car*cut*smoothstep(px,-px,abs(y)-.125)*.9); c+=vec3(1.25,.82,.32)*car*soft(abs(fract(m/.9)-.5)*-.9+.45,.36,px)*seat*soft(abs(y-.015),.070,px)*.85;
     c+=vec3(.50,.30,.10)*go*exp(-pow(y/.34,2.))*exp(-pow(max(abs(m)-1.2,0.)/.7,2.))*.30; }
-  boat(c,q+d*16.+vec2(shift,0.),25.,20.,1.,6.85-lift*2.1,1.25,mist*.24,go,px);
+  float high=1.; // two lanes, one over the other, for the price of one
   #ifdef FINE
-    boat(c,q+d*14.-vec2(shift,0.),31.,15.,-1.,4.6-lift,1.35,mist*.22,go,px);
+    high=step(5.75-lift*1.55,q.y+d.y*15.);
+  #endif
+  boat(c,q+d*mix(14.,16.,high)+vec2(shift*(high*2.-1.),0.),mix(31.,25.,high),mix(15.,20.,high),high*2.-1.,mix(4.6-lift,6.85-lift*2.1,high),1.3,mist*.23,go,px);
+  #ifdef FINE
     p=q+d*12.; t=city(p,6.6,63.,5.6*tall,px); c=mix(c,mist*.22+vec3(.002,.012,.013),t.x*.95); c+=vec3(1.35,.84,.28)*t.y*.80; c+=vec3(1.20,.92,.40)*t.z*.66;
-    p=q+d*9.; c+=vec3(.22,.44,.40)*go*(vent(p-vec2(-4.3+lift*2.,0.),2.2,px)+vent(p-vec2(5.9-lift*9.,0.),2.5,px))*.75;
+    p=q+d*9.; c+=vec3(.22,.44,.40)*go*vent(p-vec2(p.x<.8-lift*3.5?-4.3+lift*2.:5.9-lift*9.,0.),2.3,px)*.75;
     for(int i=0;i<5;i++){ // a slow school of fish
       float k=float(i), sp=(6.+floor(2.5*h1(k+3.)))*34./PERIOD; vec2 f=vec2(mod(uTime*sp+k*5.3+h1(k)*9.,34.)-17.,5.2+1.1*h1(k+7.)+lift*.6+.25*wave(57.,k*.16)); if(side) f.x-=1.; vec2 e=(q+d*4.-f); float s=.55+.5*h1(k+1.); e/=s;
       float fish=smoothstep(.06,-.02,length(e*vec2(1.,3.4))-.42), tail=smoothstep(.05,-.02,abs(e.y)-.55*(-e.x-.34))*step(-.68,e.x)*step(e.x,-.34);
