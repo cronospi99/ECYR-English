@@ -5,7 +5,7 @@ import { feedback } from '../feedback';
 import * as S from '../session';
 import { Star } from './Art';
 import { Btn } from './bits';
-import { Rig } from './Deco';
+import { Icon, Rig } from './Deco';
 import type { Target } from './flow';
 import { ReviewList } from './Overlays';
 import { read, starsKey, waysKey, write } from './storage';
@@ -107,10 +107,10 @@ export default function Victory({ s, set, still, lamps, onAgain, onLevels, onFin
         </div>
         {/* always in sight: the epilogue scrolls above them */}
         <div className="cnd-actions cnd-end-foot">
-          {next && <Btn lit data-testid="next" onClick={() => onAgain(next)}>{s.difficulty === 'hard' ? t('Next case', 'Siguiente caso') : t('Next level', 'Siguiente nivel')}</Btn>}
-          {!next && <Btn lit data-testid="finish" onClick={onFinish}>{t('Continue', 'Continuar')}</Btn>}
-          <Btn data-testid="again" onClick={() => onAgain({ mapId: s.mapId, difficulty: s.difficulty, variant: s.variant, quick: true })}>{t('Try another way', 'Probar otra forma')}</Btn>
-          <Btn data-testid="levels" onClick={onLevels}>{t('Levels', 'Niveles')}</Btn>
+          {next && <Btn lit data-testid="next" onClick={() => onAgain(next)}><Icon name="resume" />{s.difficulty === 'hard' ? t('Next case', 'Siguiente caso') : t('Next level', 'Siguiente nivel')}</Btn>}
+          {!next && <Btn lit data-testid="finish" onClick={onFinish}><Icon name="resume" />{t('Continue', 'Continuar')}</Btn>}
+          <Btn data-testid="again" onClick={() => onAgain({ mapId: s.mapId, difficulty: s.difficulty, variant: s.variant, quick: true })}><Icon name="restart" />{t('Try another way', 'Probar otra forma')}</Btn>
+          <Btn data-testid="levels" onClick={onLevels}><Icon name="banner" />{t('Levels', 'Niveles')}</Btn>
         </div>
       </div>
       </Rig>

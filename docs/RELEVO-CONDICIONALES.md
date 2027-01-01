@@ -1,6 +1,6 @@
 # Relevo para Duet: juego de condicionales (el río)
 
-**Estado al 1 de enero de 2027, 07:06 UTC.** El mapa del río ya se juega completo con la escena final. Se actualiza en cada avance; el último commit que toca este archivo dice qué
+**Estado al 1 de enero de 2027, 09:50 UTC, rama `claude/consequence-pulido`.** El río, el ascensor y Deduction se juegan completos desde el menú. Se actualiza en cada avance; el último commit que toca este archivo dice qué
 tan reciente es. Si una sesión se corta por el límite de uso, lo que haya sin guardar se pierde, pero lo de aquí no.
 
 ## Empieza aquí
@@ -30,7 +30,10 @@ trae su propia nota de estado. El orden de unión queda anotado aquí cuando ter
 
 - Archivos compartidos: `modes.ts`, `audio/maps.ts` y `package.json`. Cada quien agrega solo sus líneas.
 - Lógica y oraciones de `modes/deduction/`: sin cambios después de `10c95f9`.
-- `audio/synth.ts`: corregido el error al cerrar el juego a mitad de una nota.
+- **Duet 1 terminó.** `claude/consequence-pulido` sale de `197f490`. Además de su fila tocó, poco: `people/looks.ts` (capas de X más
+  oscuras), `audio/synth.ts` (cerrar el juego a mitad de una nota ya no da error), `tutorial/Button.tsx` (icono) y
+  `scripts/test-conditionals-lift-flow.mjs` (esperaba el ascensor cerrado). Se une sin conflictos con Sequence y con la esclusa
+  (probado el 1 de enero; Sequence ya trae la esclusa). Orden propuesto: esta, Sequence y luego Balance cuando termine.
 
 ## Qué pidió el usuario
 
@@ -79,13 +82,13 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
 - [x] Tamaños para proyectar, menú, estandartes, consola de cobre, HUD, pausa y celulares pequeños.
 - [x] Nombres en una sola tabla: `crew.ts` (uno por persona) y `ui/crewText.ts`. Los oficios (lamp, guard, fuel) están escritos
       en unas 26 líneas de `sentences.ts`.
-- [ ] Cifras modernas (`lining-nums`): el 0 parece una «o».
-- [ ] Puntos suspensivos que quedan solos en una línea.
+- [x] Cifras modernas (`lining-nums`).
+- [x] Puntos suspensivos que quedaban solos en una línea; el recorrido automático lo revisa en cada pantalla.
 
-- [ ] **Pasada de precisión gráfica** pedida por el usuario: pausa, ajustes y cuaderno se ven planos; material real (latón con
+- [x] **Pasada de precisión gráfica** pedida por el usuario: pausa, ajustes y cuaderno se ven planos; material real (latón con
       bisel, mármol, remaches), jerarquía e iconos en los botones, cinco estados con relieve, perillas en vez de deslizadores
       genéricos y título grabado.
-- [ ] **Más cobre, ámbar y verde en todos los menús:** cobre rojizo con óxido en las juntas, ámbar como luz (bombillas,
+- [x] **Más cobre, ámbar y verde en todos los menús:** cobre rojizo con óxido en las juntas, ámbar como luz (bombillas,
       filamentos) y verde de líquido y esmalte. Paneles con función: manómetros, tubos, perillas.
 - Propuesta de otros temas, segundo mapa y acertijos: `docs/ideas-mapas-logica.md` (sin aprobar).
 
@@ -94,18 +97,19 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
 - [x] `vault/`: compuerta, agua, cobre y fondo del menú en 3D (`createVaultView`), pulidos y probados con `scripts/test-conditionals-vault.mjs`. Apertura rehecha desde cero y **aprobada por el usuario**: no cambiarla sin preguntarle.
       Página de prueba: `scripts/conditionals-vault-lab.html`. Falta conectarla en `ui/`.
 - **Ojo:** `vault/wet.ts` adapta textos de `scene/materials.ts` y `scene/sea.ts`; si cambian, revisar óxido, vetas y reflejos.
-- [ ] Al pulsar **Play**: gira el volante, salen los cerrojos, se abre la puerta, el agua inunda la pantalla, fundido a negro y
+- [x] Al pulsar **Play**: gira el volante, salen los cerrojos, se abre la puerta, el agua inunda la pantalla, fundido a negro y
       aparece el mapa. Se puede saltar. Liberar la escena del menú antes de crear la del mapa.
 - [x] Sonido de la apertura en `audio/door.ts` (`score.doorPlan()` da los tiempos). Falta conectarlo en `ui/Menu.tsx`.
-- [ ] Play entra en la primera dificultad sin completar; «Levels» aparte para elegir.
+- [x] Play entra en la primera dificultad sin completar; «Levels» aparte para elegir.
 - [x] Registro de mapas (`maps/index.ts`): río → fundido a negro → ascensor → despedida. Los dos se juegan desde el menú; enlace privado del usuario actualizado el 1 de enero a las 08:25 UTC con esta versión.
-- [ ] Retoques pedidos: botones de la victoria siempre a la vista, ascensor en móvil (gente pegada a los bordes), balanza más grande.
-- [ ] Barra de modos en «Levels» (`modes.ts`): Conditions abierto; Deduction, Testimony, Balance y Sequence con «Coming soon»
+- [x] Retoques pedidos: botones de la victoria siempre a la vista, gente del ascensor lejos de los bordes en celular y balanza más
+      grande. En computador la balanza va resumida en la consola y «Gauges» abre el tablero (`ui/Console.tsx`, `ui/LiftBoard.tsx`).
+- [x] Ascensor sin WebGL: `ui/LiftView2D.tsx` (antes salía el dibujo del río).
+- [x] Barra de modos en «Levels» (`modes.ts`): Conditions abierto; Deduction, Testimony, Balance y Sequence con «Coming soon»
       hasta que se puedan jugar completos.
 
 ### 2c. Segundo mapa: The Pressure Lift (aprobado)
-- Diseño, orden y casillas en **`docs/plan-ascensor.md`**. En curso: `scene-lift/` (a medias) y correcciones de inglés en
-  `sentences-lift.ts`. Página de prueba: `scripts/conditionals-lift-lab.html`.
+- Diseño, orden y casillas en **`docs/plan-ascensor.md`**. Escena, interfaz y unión terminadas. Página de prueba: `scripts/conditionals-lift-lab.html`.
 - **Al conectarlo en `session.ts`:** rebobinar «stranded» debe volver a *antes del viaje* que dejó a una sola persona arriba; si
   vuelve a antes del cabrestante, habría que pagar otra vez las 5 mareas.
 
@@ -114,7 +118,7 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
 - [x] Lógica de Deduction: `modes/worlds.ts` y `modes/deduction/` (6 casos); prueba `npm run test:conditionals-deduction`.
 - [x] Deduction: oraciones (`modes/deduction/sentences.ts`) escritas, auditadas y corregidas.
 - [x] Deduction: interfaz y escena, hechas por Duet (`docs/RELEVO-DEDUCTION.md`).
-- [ ] Deduction: abrirlo desde la barra de modos.
+- [x] Deduction: abrirlo desde la barra de modos.
 
 ### 2e. Portada
 - [x] Portada aprobada por el usuario: `public/covers/consequence-engine.webp` y `-2x.webp`. Sirve de referencia de color y de
@@ -123,22 +127,27 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
 
 ### 3. Personajes
 - [x] Módulo `people/` (`loadPeople`, `create`, `play`, `lampPosition`, `dispose`) y los tres grupos con variantes.
-- [ ] Revisar dentro del juego que el amarillo de Y no se vea ocre (`fill` en `people/looks.ts`).
+- [x] El amarillo de Y se revisó dentro del juego: se lee amarillo, sin cambios.
 - Las dos personas de cada grupo comparten cara; cambian barba, gorro, tono de piel, talla y color.
 - Al acabar `step`, mover `root` los 0,8 m de `travel`; Z pasa después a `rest`. El farol no crea luz: la pone quien integra.
 
 ### 4. Unir y validar
 - [x] Escena, física, personas, sonido y cámara unidos (`ui/sceneAdapter.ts`, `ui/scenePeople.ts`).
-- [ ] La capa de X se ve pálida dentro del juego: revisar `lightPerson` y la luz del farol.
+- [x] La capa de X se veía pálida: telas más oscuras en `people/looks.ts`.
 - [ ] Victoria con la escena montada y festejo visible; medallones sobre las personas; rutas a pie que no atraviesen objetos.
 - [x] En celular, el foco `near` incluye la balsa.
 - [x] Carpeta empaquetada (`scripts/build-conditionals-standalone.mjs <carpeta>`) y contador de FPS en Settings.
 - [x] Escena real por defecto, con vista simple como respaldo si no hay WebGL.
-- [ ] Topes del juego completo con 6 personas: media ≤180 llamadas y 450.000 triángulos; baja ≤110 y 200.000.
-- [ ] Partidas completas de los tres niveles y los tres casos con Jolt y con el respaldo; pausa, reinicio, recarga, Esc,
-      teclado, español, texto grande; 1920x1080, 1366x768, 820x1180, 844x390, 390x844 y 360x640.
-- [ ] 0 errores y avisos de consola; `npm run build`; memoria liberada al salir.
-- [ ] Auditar los textos nuevos en inglés con `corrector-evaluador-ingles`.
+- [x] Topes con 6 personas (media ≤180 llamadas y 450.000 triángulos; baja ≤110 y 200.000). Medido: río en media 75 y 280.000;
+      ascensor en baja 65 y 135.000. Ascensor en media, medido solo con 4 personas: 92 y 256.000.
+- [x] Partidas completas por la mejor ruta en río y ascensor (fácil, medio y los tres casos difíciles), con la vista simple. Río y
+      ascensor en 1366x768 y 390x844; uno o los dos en 1920x1080, 820x1180, 844x390 y 360x640; con español y texto grande.
+- [x] En 3D con movimiento completo: fácil de río y de ascensor desde el menú, y difícil del ascensor en su página de prueba.
+- [ ] Medio y los difíciles del río en 3D desde el menú; física de respaldo dentro del navegador.
+- [x] 0 errores de consola en esos recorridos; `npm run build` limpio; memoria en cero al salir de un nivel.
+- [ ] `test-conditionals-vault.mjs`: 22 bien y 3 mal en la nube. Las 3 miden segundos de la apertura y allí, sin tarjeta gráfica,
+      un cuadro tarda más que la película. `vault/` no cambió. Repetir en un equipo con tarjeta gráfica.
+- [ ] Auditar los textos nuevos en inglés con `corrector-evaluador-ingles`. De esta rama: «Gauges» y los rótulos de `LiftView2D.tsx`.
 - [x] Enlace privado entregado al usuario. Faltan sus cifras de FPS en computador y celular: **la fluidez solo se puede medir ahí.**
       No afirmes FPS que no se hayan medido en un equipo real.
 
@@ -154,7 +163,9 @@ npm run test:conditionals                                   # reglas, oraciones 
 npm run test:conditionals-physics                           # ~20 s
 node scripts/test-conditionals-audio.mjs                    # música
 NODE_PATH=$(npm root -g) node scripts/test-conditionals-scene.mjs   # escena, ~45 s
-node scripts/build-conditionals-standalone.mjs salida.html  # todo en un HTML para probar
+node scripts/build-conditionals-standalone.mjs <carpeta>     # juego empaquetado
+# recorrido: juega solo por la mejor ruta y falla con errores, botones tapados o pequeños y letra diminuta
+BASE=http://localhost:PUERTO NODE_PATH=$(npm root -g) node scripts/conditionals-tour/tour.mjs 390x844 es large lift   # river | lift | chain
 ```
 
 - Páginas de prueba con `npm run dev`: `/scripts/conditionals-scene-lab.html`, `/scripts/conditionals-people/preview.html` y

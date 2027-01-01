@@ -12,7 +12,7 @@ import type { Quality } from '../view';
 import Door from './Door';
 import { Emblem, Star } from './Art';
 import { Btn, LangSwitch } from './bits';
-import { Lock, ModeMark, Rig } from './Deco';
+import { Icon, Lock, ModeMark, Rig } from './Deco';
 import type { Screen } from './flow';
 import { lastTarget } from './progress';
 import { read, starsKey, waysKey } from './storage';
@@ -89,9 +89,9 @@ export default function Menu({ screen, cases, still, paused, quality, quick, doo
           <Btn lit className="cnd-wide cnd-play-btn" data-testid="play" onClick={onStart} onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} onFocus={() => setHover(true)} onBlur={() => setHover(false)}>{t('Play', 'Jugar')}</Btn>
           <div className="cnd-menu-foot">
             <TutorialButton />
-            <Btn data-testid="levels-open" onClick={onPlay}>{t('Levels', 'Niveles')}</Btn>
-            <Btn data-testid="settings" onClick={onSettings}>{t('Settings', 'Ajustes')}</Btn>
-            {onExit && <Btn onClick={onExit}>{t('Exit', 'Salir')}</Btn>}
+            <Btn data-testid="levels-open" onClick={onPlay}><Icon name="banner" />{t('Levels', 'Niveles')}</Btn>
+            <Btn data-testid="settings" onClick={onSettings}><Icon name="settings" />{t('Settings', 'Ajustes')}</Btn>
+            {onExit && <Btn onClick={onExit}><Icon name="exit" />{t('Exit', 'Salir')}</Btn>}
             <LangSwitch />
           </div>
         </div>
@@ -160,8 +160,8 @@ export default function Menu({ screen, cases, still, paused, quality, quick, doo
             </div>
           )}
           <div className="cnd-menu-foot">
-            <Btn data-testid="back" onClick={onBack}>{t('Back', 'Volver')}</Btn>
-            <Btn data-testid="settings" onClick={onSettings}>{t('Settings', 'Ajustes')}</Btn>
+            <Btn data-testid="back" onClick={onBack}><Icon name="back" />{t('Back', 'Volver')}</Btn>
+            <Btn data-testid="settings" onClick={onSettings}><Icon name="settings" />{t('Settings', 'Ajustes')}</Btn>
             <LangSwitch />
           </div>
         </div>

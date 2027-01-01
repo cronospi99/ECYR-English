@@ -8,6 +8,7 @@ import { feedback } from '../feedback';
 import { mapOf, type MapId } from '../maps';
 import type { LiftPiece } from '../maps/lift';
 import View2D from '../View2D';
+import LiftView2D from './LiftView2D';
 import type { Quality, Ride, SceneController, SceneFactory, Target, ViewProps } from '../view';
 import { FORCE_GREY } from './flags';
 import Fps from './Fps';
@@ -187,12 +188,13 @@ export default function Stage(props: Props) {
   }, [kind]);
 
   const fps = (showFps || settings.fps) && <Fps scene={scene} quality={props.quality} kind={kind} />;
-  if (kind === 'flat') return <div className="cnd-stage flat"><View2D {...props} />{fps}</div>;
+  if (kind === 'flat') return <div className="cnd-stage flat">{props.map === 'lift' ? <LiftView2D {...props} /> : <View2D {...props} />}{fps}</div>;
   return (
     <div className="cnd-stage">
       {kind === 'real' && !ready && <div className="cnd-loading" role="status"><span>{tx(LOADING[props.map ?? 'river'])}</span><i aria-hidden /></div>}
       <div ref={host} className="cnd-canvas" role="img" aria-label={`${props.map === 'lift' ? 'Lift' : 'River'} scene`} />
-      <div ref={tags} className="cnd-tags" aria-hidden>
+      {/* choosing who rides is about the people: the names of the pieces step back and the medallions hang on each head */}
+      <div ref={tags} className={`cnd-tags${props.choosing ? ' off' : ''}`} aria-hidden>
         {LABELS[props.map ?? 'river'].map(([n, word]) => <div key={n} className="cnd-tag" data-anchor={n}><span lang="en">{word}</span><i /></div>)}
       </div>
       <Who layer={who} />
@@ -208,7 +210,7 @@ function place(c: SceneController, layer: HTMLDivElement) {
   const origin = layer.getBoundingClientRect();
   const placed = [...document.querySelectorAll('.cnd-gauge, .cnd-tubes, .cnd-tool, .cnd-where span')].map((e) => {
     const r = e.getBoundingClientRect();
-    return { l: r.left - origin.left, t: r.top - origin.top, w: r.width, h: r.height };
+    return { l: r.left - origin.left, t: r.top - origin.top, w: r.width, h: r.height + 4 };
   }).filter((r) => r.w);
   const fixed = placed.length;
   for (const el of layer.children as HTMLCollectionOf<HTMLElement>) {

@@ -116,7 +116,7 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
           options={[['normal', t('Normal', 'Normal')], ['large', t('Large', 'Grande')]]} />
         <div className="cnd-set"><span>{t('Language', 'Idioma')}</span><LangSwitch /></div>
       </div>
-      <Btn lit data-autofocus data-testid="close" onClick={onClose}>{t('Close', 'Cerrar')}</Btn>
+      <Btn lit data-autofocus data-testid="close" onClick={onClose}><Icon name="close" />{t('Close', 'Cerrar')}</Btn>
     </Dialog>
   );
 }
@@ -175,7 +175,7 @@ export function Notebook({ s, onClose }: { s: S.AnySession; onClose: () => void 
           {!s.review.length && <p className="cnd-example" lang="en"><small>{t('Example', 'Ejemplo')}</small><s>If it will rain, we will stay.</s><br />If it rains, we will stay.</p>}
         </div>
       </div>
-      <Btn lit data-autofocus data-testid="close" onClick={onClose}>{t('Close', 'Cerrar')}</Btn>
+      <Btn lit data-autofocus data-testid="close" onClick={onClose}><Icon name="close" />{t('Close', 'Cerrar')}</Btn>
     </Dialog>
   );
 }
