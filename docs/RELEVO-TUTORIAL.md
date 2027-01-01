@@ -75,10 +75,18 @@ Después: `npx tsc -b --noEmit`, `npm run build`, `npm run test:conditionals`, `
 
 ## Comprobado
 
-PRUEBAS
+- `tsc`, `npm run build`, `test:conditionals` y `test:tutorials`: bien. `test-conditionals-tutorial.mjs`: 63 comprobaciones, 0 fallos.
+- En navegador, completo y sin errores de consola: 1366×768, 1920×1080, 844×390 y 390×844, en inglés y en español, y con «menos
+  movimiento». Abre con el botón, avanza, se detiene, se adelanta con la barra, se reinicia y se cierra.
+- De principio a fin con grabaciones de prueba en lugar de la voz: subtítulo, voz y clip van juntos (el clip, a 0,02 s de su sitio).
+- Los dos tutoriales anteriores: `e2e/tutorials.spec.ts`, 13 de 13.
+- Une sin conflictos con `claude/consequence-ciudad` y `claude/consequence-deduction` (a 1 de enero).
+
+**Sin comprobar**: la voz real de Ava diciendo estas frases (pide una cuenta con sesión), un celular o iPhone de verdad (ahí se usa el
+`.mp4`, que no se pudo ver en navegador) y el botón puesto en el menú.
 
 ## Mensaje para Claude Code
 
 > El tutorial de Consequence Engine está listo en `claude/consequence-tutorial`, solo con archivos nuevos. Une esa rama a la tuya,
 > pon `<TutorialButton />` en el pie del menú de título como dice `docs/RELEVO-TUTORIAL.md` y revisa que quepa en el celular.
-> Si cambiaste alguna regla o texto del río, corre `node scripts/test-conditionals-tutorial.mjs`. No publiques sin permiso de Esteban.
+> Si cambiaste alguna regla o texto del río, corre `node scripts/test-conditionals-tutorial.mjs`. No publiques sin permiso del usuario.

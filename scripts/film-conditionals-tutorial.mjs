@@ -2,7 +2,7 @@
 /** Films the clips of the Consequence Engine tutorial with the real scene of the game.
  *  Run it again when the look of the river changes: node scripts/film-conditionals-tutorial.mjs [clip ...]
  *  Needs Chromium (Playwright) and ffmpeg (libvpx-vp9, libx264). Writes src/features/conditionals/tutorial/film/.
- *  --master <dir> keeps near-lossless files and skips the final ones; --from <dir> encodes from those, without a browser.
+ *  --master <dir> keeps near-lossless files and skips the final ones; --from <dir> encodes from those, without a browser (--only mp4 leaves the webm as it is).
  *  --still <dir> only takes one picture of each clip, every <--every> seconds. */
 import { spawn, execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -27,8 +27,8 @@ function encode(master, name, loop) {
   const cut = (w, h) => [...(loop ? ['-filter_complex', `[0]trim=0:${MELT},setpts=PTS-STARTPTS[a];[0]trim=${MELT},setpts=PTS-STARTPTS[b];[b][a]xfade=transition=fade:duration=${MELT}:offset=${(secs - 2 * MELT).toFixed(3)},${size(w, h)}[v]`, '-map', '[v]'] : ['-vf', size(w, h)]), '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv'];
   const f = (ext) => path.join(OUT, `${name}.${ext}`);
   // short distances between key frames: the bar of the tutorial jumps anywhere
-  ff('-i', master, ...cut(1600, 900), '-c:v', 'libvpx-vp9', '-crf', '47', '-b:v', '0', '-g', '24', '-row-mt', '1', '-cpu-used', '2', '-an', f('webm'));
-  ff('-i', master, ...cut(W, H), '-c:v', 'libx264', '-crf', '29', '-preset', 'veryslow', '-g', '24', '-profile:v', 'high', '-movflags', '+faststart', '-an', f('mp4'));
+  if (opt.only !== 'mp4') ff('-i', master, ...cut(1600, 900), '-c:v', 'libvpx-vp9', '-crf', '47', '-b:v', '0', '-g', '24', '-row-mt', '1', '-cpu-used', '2', '-an', f('webm'));
+  ff('-i', master, ...cut(W, H), '-c:v', 'libx264', '-crf', '29', '-preset', 'veryslow', '-g', '24', '-profile:v', 'high', '-level', '4.0', '-refs', '4', '-movflags', '+faststart', '-an', f('mp4'));
   ff('-i', f('mp4'), '-frames:v', '1', '-vf', 'scale=960:-2', '-c:v', 'libwebp', '-quality', '62', f('webp'));
   console.log(name, ['webm', 'mp4', 'webp'].map((e) => `${e} ${(fs.statSync(f(e)).size / 1024).toFixed(0)} KB`).join(' · '));
 }

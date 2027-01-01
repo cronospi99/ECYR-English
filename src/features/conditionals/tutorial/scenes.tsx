@@ -79,7 +79,7 @@ const done = STORY.done.phase.k === 'feedback' ? STORY.done.phase : null;
 
 /** How much of the machine is on the table. The second time it is for a false prediction. */
 const again = (c: Clock) => c.on('works') && c.b('works', 1, -0.08, 0) > 0;
-const machineUp = (c: Clock) => (c.p('works') >= 1 ? 0 : again(c) ? c.b('works', 1, -0.08, 0.12) * (1 - c.p('works', 0.95, 1)) : c.b('goal', 2, 0.02, 0.5) * (1 - easeInOut(c.b('works', 0, 0.3, 0.52))));
+const machineUp = (c: Clock) => (c.on('tides') ? 0 : again(c) ? c.b('works', 1, -0.08, 0.12) * (1 - c.p('works', 0.95, 1)) : c.b('goal', 2, 0.02, 0.5) * (1 - easeInOut(c.b('works', 0, 0.3, 0.52))));
 const crossUp = (c: Clock) => (c.on('cross') ? c.p('cross', 0, 0.09) * (1 - easeInOut(c.b('cross', 2, -0.14, 0.02))) : 0);
 const crewUp = (c: Clock) => (c.on('crew') ? c.p('crew', 0.02, 0.14) * (1 - c.p('cross', 0, 0.05)) * (1 - c.b('crew', 1, -0.05, 0.12) * (1 - c.b('crew', 2, -0.1, 0.08))) : 0);
 /** Upright, the film goes down to the middle when nothing else is on the table. */
@@ -91,7 +91,7 @@ function settle(c: Clock, l: Lay): Lay {
 }
 
 function TheMachine({ c, l }: { c: Clock; l: Lay }) {
-  if (c.p('works') >= 1) return null;
+  if (c.on('tides')) return null;
   const why = again(c), up = machineUp(c);
   const four = l.rack(offered.length), three = l.rack(cards.length);
 

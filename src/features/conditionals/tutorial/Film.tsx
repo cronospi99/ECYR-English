@@ -50,7 +50,7 @@ export default function Film({ name, at, o = 1, style }: { name: ClipName; at: n
         <video ref={video} muted playsInline preload="auto" loop={loop} disablePictureInPicture tabIndex={-1}
           onLoadedMetadata={(e) => { e.currentTarget.currentTime = last.current.at; }}>
           {webm && <source src={webm} type='video/webm; codecs="vp9"' />}
-          {mp4 && <source src={mp4} type='video/mp4; codecs="avc1.64001F"' />}
+          {mp4 && <source src={mp4} type='video/mp4; codecs="avc1.640028"' />}
         </video>
       )}
     </div>
