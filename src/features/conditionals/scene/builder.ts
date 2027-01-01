@@ -102,6 +102,8 @@ export class Builder {
   walls: number[][] = [];
   /** Added to `kind` of every metal piece: negative = polished, positive = greener. */
   patina = 0;
+  /** Metal that hangs on walls goes to a mesh of its own, 'trim', that throws no shadow: half the cost. */
+  trim = false;
   constructor(public bevel = true) {}
   private bucket(name: string) {
     let b = this.buckets.get(name);
@@ -109,7 +111,7 @@ export class Builder {
     return b;
   }
   add(name: string, g: Raw, { at = [0, 0, 0], rot = [0, 0, 0], color = [1, 1, 1], kind = 0, matrix }: Put = {}) {
-    const b = this.bucket(name), base = b.p.length / 3;
+    const b = this.bucket(name === 'metal' && this.trim ? 'trim' : name), base = b.p.length / 3;
     if (matrix) M.copy(matrix); else M.compose(V.set(at[0], at[1], at[2]), Q.setFromEuler(E.set(rot[0], rot[1], rot[2])), ONE);
     N.getNormalMatrix(M);
     for (let k = 0; k < g.p.length; k += 3) {

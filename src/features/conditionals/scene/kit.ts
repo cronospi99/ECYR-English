@@ -6,7 +6,7 @@ import { GLOW, KIND } from './materials';
 export const STONE: RGB = [0.118, 0.106, 0.08], PALE: RGB = [0.225, 0.205, 0.158], DARK: RGB = [0.026, 0.046, 0.034], PAINT: RGB = [0.088, 0.118, 0.074], FLOOR: RGB = [1, 1, 1];
 export const BRASS: RGB = [0.78, 0.47, 0.15], BRONZE: RGB = [0.4, 0.245, 0.105], COPPER: RGB = [0.52, 0.24, 0.12], IRON: RGB = [0.075, 0.08, 0.078];
 export const TIMBER: RGB = [0.13, 0.086, 0.052], OLD: RGB = [0.19, 0.132, 0.084];
-export const LAMP: RGB = [6.5, 2.9, 0.75], GREEN: RGB = [0.1, 1.9, 0.92], AMBER: RGB = [3.0, 1.05, 0.2];
+export const LAMP: RGB = [6.5, 2.9, 0.75], GREEN: RGB = [0.09, 1.55, 0.56], AMBER: RGB = [3.0, 1.05, 0.2];
 export type P3 = readonly [number, number, number];
 
 export const chevron = (w: number, h: number, t: number): Raw => prism([[-w / 2, h], [0, h - w * 0.42], [w / 2, h], [w / 2, h - t], [0, h - w * 0.42 - t], [-w / 2, h - t]], 0.09);

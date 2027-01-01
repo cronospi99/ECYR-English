@@ -66,7 +66,7 @@ export function Medallion({ kind }: { kind: Kind }) {
 export function Star({ on = true }: { on?: boolean }) {
   return (
     <svg viewBox="0 0 100 100" aria-hidden focusable="false" className={on ? 'cnd-star' : 'cnd-star off'}>
-      <path d="M50 3l12 33 35 1-28 22 10 34-29-20-29 20 10-34L3 37l35-1Z" fill={on ? 'url(#g-brass)' : '#14282b'} stroke={on ? '#1c1105' : '#8a6128'} strokeWidth="2.5" />
+      <path d="M50 3l12 33 35 1-28 22 10 34-29-20-29 20 10-34L3 37l35-1Z" fill={on ? 'url(#g-brass)' : '#14282b'} stroke={on ? '#1c1105' : '#c5aa7d'} strokeWidth={on ? 2.5 : 4} />
       {on && <path d="M50 3v50l12-17ZM97 37L50 53l19 6ZM79 93L50 53v20ZM21 93l10-34 19-6ZM3 37l47 16-12-17Z" fill="#fff3c4" opacity=".4" />}
       <circle cx="50" cy="53" r="8" fill={on ? 'url(#g-brass)' : '#14282b'} stroke={on ? '#1c1105' : '#8a6128'} strokeWidth="2" />
     </svg>

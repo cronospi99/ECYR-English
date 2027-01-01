@@ -1,4 +1,4 @@
-# Farolera (X): cuerpo Rocketbox con vestido y botas + capa larga, capucha baja (o puesta, variante), blusa, broche y farol.
+# Farolera (X): cuerpo Rocketbox con vestido y botas + capa larga, capucha baja, boina (variante), blusa, broche y farol.
 # La capa parte de una tienda tensada sobre el cuerpo y cae con la tela de Blender; abajo cuelga de columnas de huesos.
 # Método adaptado de la skill game-creator (scripts/sculpt): Copyright (c) 2026 Enrique Rocha (@soyenriquerocha) – MIT
 # Cuerpo: Microsoft Rocketbox (MIT, Copyright (c) 2020 Microsoft).
@@ -61,18 +61,14 @@ def pair(fn, na, ns, name, bone, imp, cen, lin=True, weight=None):  # cara de fu
     v, _ = fn(na, ns, False); f = orient(v, rows_faces(ns, na), cen); hv, dk = fn(na * 9, ns * 9, True); hf = orient(hv, rows_faces(ns * 9, na * 9), cen); u = np.stack([(f % na) / na * .62, (f // na) / (ns - 1) * .24], -1); W_ = rigid(bone, len(v)) if weight is None else weight(v)
     parts[name] = dict(mat='coat', kind='hood', v=v, f=f, n=normals(v, f), fuv=u, W=W_, imp=imp, hi=hi(hv, hf, dk))
     if lin: v2, _ = fn(max(na // 2, 9), max(ns // 2 + 1, 5), False); f2 = orient(v2, rows_faces(max(ns // 2 + 1, 5), max(na // 2, 9)), cen)[:, ::-1]; n2 = max(na // 2, 9); parts[name + '_in'] = dict(mat='coat', kind='lining', v=v2, f=f2, n=normals(v2, f2), fuv=np.stack([(f2 % n2) / n2 * .62, (f2 // n2) / max(ns // 2, 4) * .24], -1), W=rigid(bone, len(v2)) if weight is None else weight(v2), imp=imp * .6)
-pair(cowl, 30, 9, 'hood', 'VarA', 1.0, V(0, .06, 1.38), lin=False)
-# ---------- capucha puesta (variante): del borde de la frente a la nuca, por encima del moño ----------
-hd = at('Head'); hc = V(0, hd[1] + .0, hd[2] + .085); print('cabeza', hd.round(3), H['v'][:, 1].min().round(3), H['v'][:, 1].max().round(3))
-def cowl_up(na, ns, fine):
-    b_ = np.linspace(-1.0, 1.0, na); rows, dk = [], []  # b: de un hombro al otro por encima; s: de la cara a la espalda
-    for s in np.linspace(0, 1, ns):
-        th = b_ * np.radians(146 + 34 * sst(.22, .50, s)); low_ = np.clip(-np.cos(th), 0, 1); c = np.sqrt(np.clip(1 - (np.clip((s - .60) / .40, 0, .997)) ** 2.4, 0, 1)); wx = (.101 + .020 * np.sin(np.pi * np.clip(s, 0, .5))) * (.10 + .90 * c); y = hc[1] - .066 + s * (.285 - .100 * low_ ** 1.5) - .040 * (1 - s) * low_ - .014 * np.cos(th) * (1 - s); x = np.sin(th) * wx * (1 + .10 * low_); up = np.where(np.cos(th) > 0, .126 + .016 * np.sin(np.pi * np.clip(s, 0, .5)), .200); z = hc[2] - .030 * s + np.cos(th) * up * (.10 + .90 * c)
-        fold = (.007 * np.sin(s * 9 + 2 * np.cos(th)) + .004 * np.sin(s * 17 + 3 * th)) * sst(0, .2, s); x, z = x + np.sin(th) * fold, z + np.cos(th) * fold; rows.append(np.stack([x, y, z], -1)); dk.append(np.full(na, np.exp(-((s - .09) / .012) ** 2)))
-    v = np.array(rows).reshape(-1, 3)
-    if fine: v = v + normals(v, rows_faces(ns, na)) * (1.8 * mm * np.tanh(noise(v, (18, 14, 18), 1)))[:, None]
-    return v, np.array(dk).ravel()
-pair(cowl_up, 19, 10, 'hoodup', 'VarB', .9, hc)
+pair(cowl, 30, 9, 'hood', 'Bip01 Spine2', 1.0, V(0, .06, 1.38), lin=False)
+# ---------- boina de fieltro (variante): ladeada, deja ver la cara, el pelo y el moño ----------
+hv0 = H['v']; cap_ = hv0[(hv0[:, 2] > hv0[:, 2].max() - .085) & (hv0[:, 1] < .135)]; top = hv0[hv0[:, 1] < .12][:, 2].max(); y0, y1, hx = cap_[:, 1].min(), cap_[:, 1].max(), np.abs(cap_[:, 0]).max(); hc = V(0, (y0 + y1) / 2 + .004, top - .046); print('boina', hc.round(3), hx.round(3), y0.round(3), y1.round(3)); ta, tb = np.radians(-11), np.radians(13); RB = np.array([[np.cos(tb), 0, np.sin(tb)], [0, 1, 0], [-np.sin(tb), 0, np.cos(tb)]]) @ np.array([[1, 0, 0], [0, np.cos(ta), -np.sin(ta)], [0, np.sin(ta), np.cos(ta)]])
+def beret(ns, nt, fine):
+    s, th = np.meshgrid(np.linspace(0, 1, ns), np.linspace(0, 2 * np.pi, nt, endpoint=False), indexing='ij'); rx, ry = hx + .004, (y1 - y0) / 2 + .002; a, b = np.clip(s / .68, 0, 1), np.clip((s - .68) / .32, 0, 1); rad = 1.27 * np.sin(a * np.pi / 2) ** .9 * (1 - b) + b * (1.27 - .30 * sst(0, .8, b)); z = .050 * np.cos(a * np.pi / 2) ** .7 + .012 - .040 * sst(0, 1, b) + .006 * np.sin(th * 2 + .6) * a * (1 - b); x, y = np.cos(th) * rx * rad + .012 * (1 - b), np.sin(th) * ry * rad + .008 * (1 - b)
+    if fine: q = np.stack([x, y, z], -1).reshape(-1, 3); w = (2.4 * mm * np.tanh(noise(q, (20, 20, 20), 1)) + .8 * mm * np.tanh(noise(q, (60, 60, 60), 2))).reshape(s.shape) * (1 - b); x, y, z = x + np.cos(th) * w * a, y + np.sin(th) * w * a, z + w * (1 - a * .6)
+    return np.stack([x, y, z], -1).reshape(-1, 3) @ RB.T + hc, np.stack([s * np.cos(th), s * np.sin(th)], -1).reshape(-1, 2) * .16, (np.exp(-((s - .93) / .02) ** 2) * .8).ravel()
+c, u1, _ = beret(9, 20, False); f = np.vstack([grid_faces(9, 20, True)[20:], [[20, 20 + (i + 1) % 20, 20 + i] for i in range(1, 19)]]); f = orient(c, f, hc - V(0, 0, .03)); hv, _, dk = beret(110, 240, True); parts['beret'] = dict(mat='coat', kind='felt', v=c, f=f, n=normals(c, f), fuv=u1[f], W=rigid('VarB', len(c)), imp=1.0, hi=hi(hv, orient(hv, grid_faces(110, 240, True), hc - V(0, 0, .03)), dk))
 # ---------- cuello de la blusa y broche ----------
 nk = H['v'][(H['v'][:, 2] > 1.40) & (H['v'][:, 2] < 1.52)]
 def stand(nt, ns, fine):
@@ -93,7 +89,7 @@ for n, (v, f, u) in lantern().items(): parts[n] = dict(mat='body', kind=dict(lan
 parts['oar'] = oar_part()
 # ---------- cuerpo: solo lo que se ve (la capa abierta enseña casi todo) ----------
 v = B['v']; back = (v[:, 1] > .07) & (v[:, 2] > .95) & (np.abs(v[:, 0]) < .13); parts['body'] = skin_part('body', ~back[B['f']].all(1), .95); parts['head'] = skin_part('head', np.ones(len(H['f']), bool), 1.5)
-cl = dict(coat=(.20, .04, .05), lining=(.36, .17, .11), hood=(.20, .04, .05), hoodup=(.17, .035, .04), hoodup_in=(.36, .17, .11), stand=(.5, .45, .36), clasp=(.5, .3, .08), lantern=(.45, .28, .09), glass=(1, .6, .2), roller=(.2, .1, .05), oar=(.3, .16, .06)); cams = [((0, -4.6, 1.3), (-.1, 0, .88)), ((-3.3, -3.3, 1.5), (0, 0, .88)), ((4.6, 0, 1.3), (0, 0, .88)), ((1.5, 4.4, 1.6), (0, 0, .88))]
-save(parts, COL, {}, cl, dict(low=('low', cams, (420, 800))), hide=('hoodup', 'hoodup_in', 'oar'))
-if '--b' in sys.argv: save(parts, COL, {}, cl, dict(lowb=('low', [((-.7, -1.9, 1.7), (0, 0, 1.45)), ((1.9, -.3, 1.7), (0, 0, 1.45)), ((.9, 1.7, 1.9), (0, 0, 1.45))], (560, 620))), hide=('hood', 'oar'))
-save(parts, COL, {}, cl, dict(bust=('high', [((-.7, -1.9, 1.7), (0, 0, 1.45)), ((1.9, -.3, 1.7), (0, 0, 1.45)), ((.9, 1.7, 1.9), (0, 0, 1.45))], (560, 620))), hide=('hoodup', 'hoodup_in', 'oar'))
+cl = dict(coat=(.04, .10, .12), lining=(.36, .17, .11), hood=(.04, .10, .12), beret=(.1, .1, .1), stand=(.5, .45, .36), clasp=(.5, .3, .08), lantern=(.45, .28, .09), glass=(1, .6, .2), roller=(.2, .1, .05), oar=(.3, .16, .06)); cams = [((0, -4.6, 1.3), (-.1, 0, .88)), ((-3.3, -3.3, 1.5), (0, 0, .88)), ((4.6, 0, 1.3), (0, 0, .88)), ((1.5, 4.4, 1.6), (0, 0, .88))]
+save(parts, COL, {}, cl, dict(low=('low', cams, (420, 800))), hide=('lining', 'oar'))
+if '--b' in sys.argv: save(parts, COL, {}, cl, dict(lowb=('low', [((-.7, -1.9, 1.7), (0, 0, 1.45)), ((1.9, -.3, 1.7), (0, 0, 1.45)), ((.9, 1.7, 1.9), (0, 0, 1.45))], (560, 620))), hide=('lining', 'oar'))
+save(parts, COL, {}, cl, dict(bust=('high', [((-.7, -1.9, 1.7), (0, 0, 1.45)), ((1.9, -.3, 1.7), (0, 0, 1.45)), ((.9, 1.7, 1.9), (0, 0, 1.45))], (560, 620))), hide=('lining', 'oar'))

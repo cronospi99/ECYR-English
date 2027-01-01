@@ -1,6 +1,6 @@
 # Relevo para Duet: juego de condicionales (el río)
 
-**Estado al 1 de enero de 2027, 02:20 UTC.** Se actualiza en cada avance; el último commit que toca este archivo dice qué
+**Estado al 1 de enero de 2027, 02:30 UTC.** Se actualiza en cada avance; el último commit que toca este archivo dice qué
 tan reciente es. Si una sesión se corta por el límite de uso, lo que haya sin guardar se pierde, pero lo de aquí no.
 
 ## Empieza aquí
@@ -38,7 +38,7 @@ Todo en `src/features/conditionals/`.
 | Reglas, mapa y oraciones | `rules.ts`, `maps/river.ts`, `sentences.ts`, `session.ts` | Terminado. Inglés auditado dos veces. No tocar salvo error |
 | Música y efectos | `audio/` | Terminado. `createScore()` da la B; `{ style: 'swing' }`, la A |
 | Física | `physics/` | Terminado. Jolt con respaldo cinemático. `physics/layout.ts` es la **única fuente de medidas** |
-| Escena 3D | `scene/` | Aceptada y en segunda ronda de mejoras |
+| Escena 3D | `scene/` | Aceptada; quedan retoques cortos |
 | Interfaz | `Game.tsx`, `ui/`, `feedback.ts` | Funciona completa; faltan ajustes visuales |
 | Unión escena + física | `ui/sceneAdapter.ts`, `ui/Stage.tsx`, `ui/flags.ts` | Empezada. Se ve con `?scene=real`; por defecto sale la vista de bloques |
 | Personaje Y | `public/models/conditionals/`, `scripts/conditionals-people/` | Terminado, con retoques pendientes |
@@ -49,13 +49,10 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
 ## Qué falta, en orden
 
 ### 1. Escena (`scene/`)
-- [ ] Encuadre en PC: que se vea el ventanal con la ciudad, leve tres cuartos, personas y balsa ~25 % más grandes, red
-      justo encima de la consola (tapa hasta el 24 % inferior).
-- [ ] Celular: `setFocus('near'|'raft'|'far'|'all'|nombre)`; personas de 48 px o más (ahora ~23).
-- [ ] El puente debe verse roto: tablas partidas y ladeadas, cuerda deshilachada, sin cambiar los cuerpos de la física.
-- [ ] Menos turquesa; más oliva, marrón y latón. El óxido rojo de la izquierda, a marrón.
-- [ ] Espuma de los muros discontinua y fina; agua más oscura con reflejos verticales largos.
-- [ ] Madera y piedra más mojadas y gastadas; más tubos y piezas en la compuerta; estandartes propios.
+- [x] Segunda ronda aceptada: encuadre, ventanal, puente roto, color, agua, materiales y `setFocus` para celular.
+- [ ] Retoques: incrustaciones del suelo más finas y de latón (parecen pintura amarilla), luz de relleno para las personas,
+      ciudad más déco, brillo quemado del suelo en vertical `far`.
+- En celular empieza en `setFocus('near')`: con `'all'` las personas miden 23 px.
 - Límites de la escena sola: media ≤120 llamadas de dibujo y 300.000 triángulos; baja ≤75 y 120.000. Brillo: tabla de la
   guía, sección 5.
 
@@ -69,7 +66,7 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
 
 ### 3. Personajes
 - [ ] Módulo del juego en `people/` (cargar, clonar compartiendo malla, tinte, clips, farol, liberar memoria).
-- [ ] X: mujer adulta, capa oscura y farol ámbar; rema. Z: hombre, delantal de cuero y bidón rojo; no rema.
+- [ ] X: mujer adulta, capa **oscura** (salió roja: cambiarla) y farol ámbar; rema. Z: hombre, delantal de cuero y bidón rojo; no rema.
 - [ ] Nadie gemelo: variante de barba, pelo o sombrero por persona. Un cuerpo distinto por grupo.
 - [ ] Y: amarillo estable (`#d9b23a`–`#e0bd4a`) con luz cálida y fría; un pie baja 16 mm; compresión en el pecho.
 - Por persona: ≤8.000 triángulos en media, ≤3.000 en baja, 2 materiales, ≤700 KB.

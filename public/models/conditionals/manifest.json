@@ -2,80 +2,349 @@
   "generatedBy": "scripts/conditionals-people",
   "copyright": "Cuerpo y clips base: Microsoft Rocketbox, Copyright (c) 2020 Microsoft (MIT). Vestuario: código adaptado de game-creator, Copyright (c) 2026 Enrique Rocha (@soyenriquerocha) – MIT",
   "characters": {
-    "watchman-y": {
+    "fuel-z": {
       "high": {
-        "file": "watchman-y.glb",
-        "bytes": 459616,
+        "file": "fuel-z.glb",
+        "bytes": 465168,
         "textures": {
           "color": [
             1024,
-            155960
+            155994
           ],
           "normal": [
             1024,
-            142424
+            154502
           ],
           "orm": [
             512,
-            40111
+            38169
           ]
         },
         "triangles": {
           "lod0": {
-            "collar": 290,
-            "roll": 144,
-            "oar": 188,
-            "body": 1430,
-            "head": 2120,
-            "coat": 2949,
-            "hat": 682,
-            "total": 7803
+            "armL": 640,
+            "cuffL": 99,
+            "cuffR": 100,
+            "collar": 169,
+            "can": 220,
+            "canh": 190,
+            "body": 2449,
+            "head": 2150,
+            "apron": 560,
+            "strap": 119,
+            "cap": 290,
+            "beanie": 240,
+            "total": 7226
           },
           "lod1": {
-            "collar": 109,
-            "roll": 54,
-            "oar": 92,
-            "body": 590,
+            "armL": 249,
+            "cuffL": 41,
+            "cuffR": 41,
+            "collar": 69,
+            "can": 110,
+            "canh": 90,
+            "body": 1020,
+            "head": 759,
+            "apron": 220,
+            "strap": 52,
+            "cap": 127,
+            "beanie": 98,
+            "total": 2876
+          }
+        }
+      },
+      "lite": {
+        "file": "fuel-z.lite.glb",
+        "bytes": 157684,
+        "textures": {
+          "color": [
+            512,
+            51767
+          ],
+          "normal": [
+            512,
+            48035
+          ],
+          "orm": [
+            256,
+            12339
+          ]
+        },
+        "triangles": {
+          "lod1": {
+            "armL": 249,
+            "cuffL": 41,
+            "cuffR": 41,
+            "collar": 69,
+            "can": 110,
+            "canh": 90,
+            "body": 1020,
+            "head": 759,
+            "apron": 220,
+            "strap": 52,
+            "cap": 127,
+            "beanie": 98,
+            "total": 2876
+          }
+        }
+      },
+      "clips": {
+        "file": "fuel-z.clips.glb",
+        "bytes": 77212,
+        "clips": {
+          "m_idle": {
+            "duration": 6,
+            "loop": true,
+            "speed": 0,
+            "root": "static",
+            "rootY": 0.8952
+          },
+          "m_rest": {
+            "duration": 6,
+            "loop": true,
+            "speed": 0,
+            "root": "static",
+            "rootY": 0.8952
+          },
+          "m_walk": {
+            "duration": 1.2,
+            "loop": true,
+            "speed": 1.0117,
+            "root": "xy",
+            "rootY": 0.8979
+          },
+          "m_step": {
+            "duration": 3.1,
+            "loop": false,
+            "speed": 0,
+            "root": "xyz",
+            "rootY": 0.8952,
+            "travel": 0.8,
+            "contact": 2.35,
+            "then": "rest"
+          },
+          "m_cheer": {
+            "duration": 2.4,
+            "loop": true,
+            "speed": 0,
+            "root": "static",
+            "rootY": 0.8252
+          }
+        }
+      },
+      "totalBytes": 700064
+    },
+    "lantern-x": {
+      "high": {
+        "file": "lantern-x.glb",
+        "bytes": 457492,
+        "textures": {
+          "color": [
+            1024,
+            147982
+          ],
+          "normal": [
+            1024,
+            146344
+          ],
+          "orm": [
+            512,
+            36973
+          ]
+        },
+        "triangles": {
+          "lod0": {
+            "stand": 64,
+            "clasp": 110,
+            "lantern": 270,
+            "glass": 40,
+            "roller": 28,
+            "oar": 130,
+            "body": 2599,
+            "head": 2120,
+            "coat": 1584,
+            "lining": 300,
+            "hood": 330,
+            "hoodup": 240,
+            "hoodup_in": 60,
+            "total": 7875
+          },
+          "lod1": {
+            "stand": 31,
+            "clasp": 30,
+            "lantern": 128,
+            "glass": 20,
+            "roller": 12,
+            "oar": 70,
+            "body": 879,
             "head": 739,
-            "coat": 1059,
-            "hat": 250,
-            "total": 2893
+            "coat": 620,
+            "lining": 120,
+            "hood": 130,
+            "hoodup": 119,
+            "hoodup_in": 35,
+            "total": 2933
+          }
+        }
+      },
+      "lite": {
+        "file": "lantern-x.lite.glb",
+        "bytes": 153788,
+        "textures": {
+          "color": [
+            512,
+            48880
+          ],
+          "normal": [
+            512,
+            43973
+          ],
+          "orm": [
+            256,
+            11565
+          ]
+        },
+        "triangles": {
+          "lod1": {
+            "stand": 31,
+            "clasp": 30,
+            "lantern": 128,
+            "glass": 20,
+            "roller": 12,
+            "oar": 70,
+            "body": 879,
+            "head": 739,
+            "coat": 620,
+            "lining": 120,
+            "hood": 130,
+            "hoodup": 119,
+            "hoodup_in": 35,
+            "total": 2933
+          }
+        }
+      },
+      "clips": {
+        "file": "lantern-x.clips.glb",
+        "bytes": 102304,
+        "clips": {
+          "m_idle": {
+            "duration": 6,
+            "loop": true,
+            "speed": 0,
+            "root": "static",
+            "rootY": 0.9194
+          },
+          "m_walk": {
+            "duration": 1.2,
+            "loop": true,
+            "speed": 1.2138,
+            "root": "xy",
+            "rootY": 0.9167
+          },
+          "m_step": {
+            "duration": 1.9,
+            "loop": false,
+            "speed": 0,
+            "root": "xyz",
+            "rootY": 0.9194,
+            "travel": 0.8
+          },
+          "m_row": {
+            "duration": 2.6,
+            "loop": true,
+            "speed": 0,
+            "root": "static",
+            "rootY": 0.8444,
+            "water": -0.25
+          },
+          "m_cheer": {
+            "duration": 2.4,
+            "loop": true,
+            "speed": 0,
+            "root": "static",
+            "rootY": 0.8644
+          }
+        }
+      },
+      "totalBytes": 713584
+    },
+    "watchman-y": {
+      "high": {
+        "file": "watchman-y.glb",
+        "bytes": 454552,
+        "textures": {
+          "color": [
+            1024,
+            151826
+          ],
+          "normal": [
+            1024,
+            145221
+          ],
+          "orm": [
+            512,
+            40523
+          ]
+        },
+        "triangles": {
+          "lod0": {
+            "collar": 249,
+            "roll": 110,
+            "oar": 170,
+            "body": 1300,
+            "head": 1980,
+            "beard": 250,
+            "coat": 2560,
+            "hat": 560,
+            "total": 7179
+          },
+          "lod1": {
+            "collar": 100,
+            "roll": 50,
+            "oar": 84,
+            "body": 560,
+            "head": 720,
+            "beard": 99,
+            "coat": 1010,
+            "hat": 239,
+            "total": 2862
           }
         }
       },
       "lite": {
         "file": "watchman-y.lite.glb",
-        "bytes": 158208,
+        "bytes": 157504,
         "textures": {
           "color": [
             512,
-            52883
+            51543
           ],
           "normal": [
             512,
-            46240
+            46864
           ],
           "orm": [
             256,
-            12605
+            12658
           ]
         },
         "triangles": {
           "lod1": {
-            "collar": 109,
-            "roll": 54,
-            "oar": 92,
-            "body": 590,
-            "head": 739,
-            "coat": 1059,
-            "hat": 250,
-            "total": 2893
+            "collar": 100,
+            "roll": 50,
+            "oar": 84,
+            "body": 560,
+            "head": 720,
+            "beard": 99,
+            "coat": 1010,
+            "hat": 239,
+            "total": 2862
           }
         }
       },
       "clips": {
         "file": "watchman-y.clips.glb",
-        "bytes": 98224,
+        "bytes": 97984,
         "clips": {
           "m_idle": {
             "duration": 6,
@@ -116,7 +385,7 @@
           }
         }
       },
-      "totalBytes": 716048
+      "totalBytes": 710040
     }
   }
 }

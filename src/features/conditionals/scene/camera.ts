@@ -19,18 +19,18 @@ const SAFE: Record<Shape, (w: number, h: number) => [number, number, number, num
   wide: (w, h) => [0, 0, w, h * 0.765], short: (w, h) => [0, 0, w, h * 0.7], tall: (w) => [0, 84, w, 268],
 };
 const ALL: Record<Shape, View> = {
-  wide: { pitch: 14.5, yaw: -8, fov: 34, aim: [0, 1, -3], across: [[-11.2, 1.2, 4.3], [9.9, 1.2, 4.2], [-6.7, 1.2, 9], [6.7, 1.2, 9]], down: [[0, 8.0, -23], [0, 0.1, 9.5]] },
+  wide: { pitch: 13.6, yaw: -8, fov: 32, aim: [0, 1, -3], across: [[-11.2, 1.2, 4.3], [9.9, 1.2, 4.2], [-6.7, 1.2, 9], [6.7, 1.2, 9]], down: [[0, 7.5, -23], [0, 0.1, 9.5]] },
   short: { pitch: 18, yaw: -5, fov: 33, aim: [0, 1, -3], across: [[-11.2, 1.2, 4.3], [10.4, 1.2, 4.2], [-6.6, 1.2, 9], [6.6, 1.2, 9]], down: [[0, 6.2, -16.5], [0, 0.1, 9.6]] },
   tall: { pitch: 31, yaw: 0, fov: 40, aim: [0, 1, -3], across: [[-11.3, 1.2, 4.3], [10.4, 1.2, 4.2], [-6.6, 1.2, 9.2], [6.6, 1.2, 9.2]], down: [[0, 4.3, -16.5], [0, 0.1, 9.8]] },
 };
 export const shapeOf = (w: number, h: number): Shape => (h > w ? 'tall' : h < 520 ? 'short' : 'wide');
 
-const crowd = (bank: 'near' | 'far'): V[] => Object.values(PEOPLE_SPOTS[bank]).flat().flatMap(([x, y, z]) => [[x - 0.4, y, z], [x + 0.4, y + 2, z]] as V[]);
+const crowd = (bank: 'near' | 'far'): V[] => Object.values(PEOPLE_SPOTS[bank]).flat().flatMap(([x, y, z]) => [[x - 0.4, y, z], [x + 0.4, y + 1.85, z]] as V[]);
 const around = (c: THREE.Vector3, rx: number, up: number, down: number): V[] => [[c.x - rx, c.y - down, c.z + 0.6], [c.x + rx, c.y - down, c.z + 0.6], [c.x - rx, c.y + up, c.z - 0.6], [c.x + rx, c.y + up, c.z - 0.6]];
 /** Closer looks. `at` gives where a moving object is now. */
-export function focusPoints(name: string, at: (name: string) => THREE.Vector3 | null): { points: V[]; pitch: number; yaw: number } | null {
-  if (name === 'near' || name === 'departure') return { points: crowd('near'), pitch: 23, yaw: 14 };
-  if (name === 'far' || name === 'arrival' || name === 'door') return { points: [...crowd('far'), [12.6, 3.6, -5.5]], pitch: 23, yaw: -14 };
+export function focusPoints(name: string, at: (name: string) => THREE.Vector3 | null): { points: V[]; pitch: number; yaw: number; fov?: number } | null {
+  if (name === 'near' || name === 'departure') return { points: crowd('near'), pitch: 19, yaw: 13, fov: 17 };
+  if (name === 'far' || name === 'arrival' || name === 'door') return { points: [...crowd('far'), [12.6, 3.4, -5.5]], pitch: 19, yaw: -13, fov: 17 };
   if (name === 'net') return { points: [[-6.7, 2.2, RIVER.netZ], [6.7, 2.2, RIVER.netZ], [0, 0, RIVER.netZ + 0.6], [0, 0.4, 4.6]], pitch: 24, yaw: 0 };
   if (name === 'bridge') return { points: [[-6.9, 1.9, RIVER.bridgeZ], [6.9, 1.9, RIVER.bridgeZ], [0, 0, RIVER.bridgeZ + 1.6], [0, 3, RIVER.bridgeZ - 2]], pitch: 20, yaw: -6 };
   if (name === 'gate') return { points: [[-8.6, 0, RIVER.gateZ], [6.4, 0, RIVER.gateZ], [0, 6.4, RIVER.gateZ], [0, 0, RIVER.gateZ + 3]], pitch: 12, yaw: -5 };
@@ -59,7 +59,7 @@ export function solveShot(f: Frame, focus: ReturnType<typeof focusPoints>, out: 
   let view = ALL[shape];
   if (focus) {
     const n = focus.points.length, aim = [0, 1, 2].map((a) => focus.points.reduce((s, p) => s + p[a] / n, 0)) as unknown as V;
-    view = { pitch: focus.pitch, yaw: focus.yaw, fov: 30, aim, across: focus.points, down: focus.points };
+    view = { pitch: focus.pitch, yaw: focus.yaw, fov: focus.fov ?? 24, aim, across: focus.points, down: focus.points };
   }
   const pitch = THREE.MathUtils.degToRad(view.pitch), yaw = THREE.MathUtils.degToRad(view.yaw);
   target.set(...view.aim);

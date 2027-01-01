@@ -38,7 +38,7 @@ def sample(img, uv): h, w = img.shape[:2]; c = np.stack([np.clip(uv[:, 1], 0, 1)
 def tex(n, k): i = Image.open(f'{work}/{n}_{k}.png').convert('RGB'); s = i.size[0]; i = i.resize((1024, 1024), Image.LANCZOS) if s > 1024 else i; return np.asarray(i, np.float32) / 255
 rng = np.random.default_rng(1); DIR = rng.normal(size=(64, 3)); DIR /= np.linalg.norm(DIR, axis=1)[:, None]
 # oclusión: todo el personaje vestido (objetos de la mano y piezas de la variante, aparte)
-ALONE = {k for k, p in PT.items() if p.get('space') or k in ('beard', 'beanie', 'hoodup', 'hoodup_in')}
+ALONE = {k for k, p in PT.items() if p.get('space') or k in ('beard', 'beanie', 'beret')}
 sc_v, sc_f, o0 = [], [], 0
 for k in order:
     if k in ALONE: continue
@@ -58,7 +58,7 @@ for pi, k in enumerate(order):
             ix = np.where(hit < 0)[0]
             if len(ix): l_, i_, ti = R.intersects_location(P_[ix] - sgn * Ns[ix] * gap, sgn * Ns[ix], multiple_hits=False); ok = np.linalg.norm(l_ - P_[ix][i_], axis=1) < gap * 1.9; hit[ix[i_[ok]]] = ti[ok]; loc[ix[i_[ok]]] = l_[ok]
         g = hit >= 0; print(k, 'texels', len(P_), 'sin rayo', (~g).mean().round(4)); tb = trimesh.triangles.points_to_barycentric(h['v'][h['f'][hit[g]]], loc[g]).clip(0, 1); Nh = Ns.copy(); Nh[g] = (hn[h['f'][hit[g]]] * tb[..., None]).sum(1); Nh /= np.linalg.norm(Nh, axis=1)[:, None]; Nh = np.where(((Nh * Ns).sum(1) < 0)[:, None], -Nh, Nh); A = np.zeros((len(P_), h['a'].shape[1])); A[g] = (h['a'][h['f'][hit[g]]] * tb[..., None]).sum(1); A[~g, 3:] = P_[~g]; Q = A[:, 3:]
-        kd = p['kind']; ao = shade(R if p.get('space') else SCN, P_, Nh, .06 if p.get('space') else .22) if kd != 'oar' else np.ones(len(P_)); hf_ = shade(R, loc, Nh, .03) if kd in ('coat', 'hat', 'cape', 'hood', 'apron', 'tweed', 'knit', 'can', 'canh') else np.ones(len(P_)); em = 0
+        kd = p['kind']; ao = shade(R if p.get('space') else SCN, P_, Nh, .06 if p.get('space') else .22) if kd != 'oar' else np.ones(len(P_)); hf_ = shade(R, loc, Nh, .03) if kd in ('coat', 'hat', 'cape', 'hood', 'apron', 'tweed', 'knit', 'felt', 'can', 'canh') else np.ones(len(P_)); em = 0
         x, y, z = Q.T; grain = nz(Q, (420, 420, 420), 3)
         if kd in looks.CLOTH: c, ro, me, em = looks.CLOTH[kd](dict(Q=Q, loc=loc, A=A, ao=ao, hf=hf_, N=Nh, nz=nz, fbm=fbm, sst=sst, T=TINT * GAIN, id=ID, k=k))
         elif k in ('coat', 'hat'):
@@ -66,7 +66,7 @@ for pi, k in enumerate(order):
             hem = (sst(.62, .40, z) if k == 'coat' else sst(.55, .92, np.hypot(x / .19, (y + .02) / .22))) * (.80 + .55 * np.tanh(blot * 1.2 + streak * .5)); from_sleeve = sst(1.08, .93, z) * (np.abs(x) > .33) if k == 'coat' else 0
             dirt = np.clip(.80 * np.clip(hem, 0, 1) + .40 * from_sleeve * np.clip(.6 + blot * .5, 0, 1) + .62 * dark + .62 * (1 - hf_) * 1.6 + .34 * np.clip(streak * .7 - .1, 0, 1) + .30 * np.clip(blot - .15, 0, 1), 0, .95)
             fade = np.clip(.35 * top + .22 * np.clip(fine, 0, 1) + .25 * sst(.05, .35, Nh[:, 2]) * np.clip(-blot, 0, 1), 0, 1)  # hombros y copa, desteñidos
-            c = np.ones((len(P_), 3)) * (.93 + .07 * np.tanh(blot) + .02 * grain)[:, None]; c = c * (1 - fade[:, None] * np.array([.02, -.10, -1.6])); c *= 1 - dirt[:, None] * np.array([.74, .80, .70])
+            c = np.ones((len(P_), 3)) * (.93 + .07 * np.tanh(blot) + .02 * grain)[:, None]; c = c * (1 - fade[:, None] * np.array([.02, -.06, -.45])); c *= 1 - dirt[:, None] * np.array([.74, .80, .70])
             c = c * (1 - horn[:, None]) + horn[:, None] * np.array([.060, .036, .020]) / TINT * .9; c = c * (1 - metal[:, None]) + metal[:, None] * np.array([.42, .27, .11]) / TINT * (.75 + .25 * np.tanh(fine))[:, None]
             # mojado: base satinada, regueros y gotas brillantes, suciedad y bordes mates
             wet = np.clip(.5 + .5 * np.tanh(streak * .9 + blot * .5), 0, 1); dr = nz(Q, (150, 150, 120), 4); drop = np.clip((dr - 1.25) * 2.6, 0, 1) * np.clip(Nh[:, 2] + .55, 0, 1) * (1 - dirt); ro = .47 - .24 * wet + .30 * dirt + .05 * fine; ro = ro * (1 - drop) + .10 * drop; ro = np.where(horn > .5, .38, ro); ro = np.where(metal > .5, .42, ro); c *= 1 + .10 * drop[:, None]
@@ -98,6 +98,7 @@ meta['ibm'] = add((ibm).transpose(0, 2, 1), '<f4')
 for pi, k in enumerate(order):
     p = PT[k]; f = p['f']; uv = U[off[pi]:off[pi + 1]]; key = np.c_[f.reshape(-1), np.round(uv.reshape(-1, 2) * 65536)]; _, ix, inv = np.unique(key, axis=0, return_index=True, return_inverse=True); vi = f.reshape(-1)[ix]; Rr = np.eye(3) if p.get('space') else R3; w = p['W'][vi]; top = np.argsort(-w, 1)[:, :4]; tw = np.take_along_axis(w, top, 1); tw /= tw.sum(1, keepdims=True)
     e = dict(name=k, mat=p['mat'], kind=p['kind'], pos=add(p['v'][vi] @ Rr.T, '<f4'), nrm=add(p['n'][vi] @ Rr.T, '<f4'), uv=add(uv.reshape(-1, 2)[ix], '<f4'), jnt=add(top, '<u4'), wgt=add(tw, '<f4'), idx=add(inv, '<u4'), morphs={q: add(d[vi] @ R3.T, '<f4') for q, d in p.get('m', {}).items()}); meta['parts'].append(e)
+meta.update(id=ID, double=CFG['double'], gain=GAIN, props=CFG['props'], vars=list(CFG['vars']))
 open(work + '/char.bin', 'wb').write(b''.join(blob)); json.dump(meta, open(work + '/char.json', 'w'))
 
 if '--view' in sys.argv:  # vista rápida con el atlas ya horneado

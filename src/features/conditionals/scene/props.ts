@@ -12,9 +12,10 @@ export const createMats = (u: Uniforms, glow: THREE.ShaderMaterial): Mats => ({ 
 /** Turns the buckets of a builder into meshes of one group. */
 export function assemble(b: Builder, mats: Mats, group = new THREE.Group()) {
   for (const name of b.buckets.keys()) {
-    const m = new THREE.Mesh(b.geometry(name), mats[name as keyof Mats]);
+    const m = new THREE.Mesh(b.geometry(name), mats[(name === 'trim' ? 'metal' : name) as keyof Mats]);
     m.name = name;
-    m.castShadow = m.receiveShadow = name !== 'glow';
+    m.receiveShadow = name !== 'glow';
+    m.castShadow = m.receiveShadow && name !== 'trim';
     group.add(m);
   }
   return group;
@@ -72,12 +73,12 @@ function plank(z0: number, z1: number, jag0: number, jag1: number, seed: number)
   return g;
 }
 /** How each plank ended up: 0 whole, 1 snapped in the middle, 2 only one half left. Fixed, so a plank is the same one wherever it goes. */
-const WEAR = [0, 0, 0, 1, 0, 0, 2, 0, 1, 0, 2, 0, 2, 0];
+const WEAR = [0, 0, 0, 1, 0, 0, 2, 2, 0, 0, 1, 0, 2, 0];
 /** Every plank, posed from rows of numbers (x y z, quaternion, visible): one instanced mesh per kind of wear. */
 export class Planks {
   mesh = new THREE.Group();
   private at: { m: THREE.InstancedMesh; k: number }[] = [];
-  private size: THREE.Vector3[] = []; private lean: THREE.Quaternion[] = [];
+  private size: THREE.Vector3[] = []; private lean: THREE.Quaternion[] = []; private drop: THREE.Vector3[] = [];
   private q = new THREE.Quaternion(); private p = new THREE.Vector3(); private m = new THREE.Matrix4(); private none = new THREE.Vector3(0, 0, 0); private flat = new THREE.Quaternion(); private t = new THREE.Quaternion();
   constructor(material: THREE.Material, public count: number, worn = true) {
     const kind = (i: number) => (worn ? WEAR[i % PLANKS] : 0), r = random(21), c = new THREE.Color(), e = new THREE.Euler();
@@ -95,25 +96,28 @@ export class Planks {
       this.at.push({ m, k: used[v]++ });
       m.setColorAt(this.at[i].k, c.setRGB((0.27 - 0.03 * grey) * t, (0.205 + 0.022 * grey) * t, (0.135 + 0.055 * grey) * t));
       this.size.push(new THREE.Vector3(0.84 + r() * 0.12, 1, 0.92 + r() * 0.1));
-      this.lean.push(new THREE.Quaternion().setFromEuler(e.set((r() - 0.5) * 0.12 * hang, (r() - 0.5) * (v ? 0.4 : 0.24) * hang + (v === 2 && i % 4 === 2 ? Math.PI : 0), (r() - 0.5) * (v ? 0.5 : 0.3) * hang)));
+      const dangle = v === 2 ? 0.95 + 0.25 * r() : 0, front = i % PLANKS !== 7; // most hang from the near rope, where they are seen
+      this.lean.push(new THREE.Quaternion().setFromEuler(e.set(dangle + (r() - 0.5) * 0.12 * hang, (front && v === 2 ? Math.PI : 0) + (r() - 0.5) * 0.3 * hang, (r() - 0.5) * (v ? 0.3 : 0.5) * hang, 'YXZ')));
+      const L = PLANK_SIZE[2] / 2;
+      this.drop.push(new THREE.Vector3(0, -L * Math.sin(dangle), (front ? 1 : -1) * L * (1 - Math.cos(dangle))));
     }
   }
   static geometry(kind: number) {
     const b = new Builder(false), L = PLANK_SIZE[2] / 2;
     if (kind === 0) b.add('wood', plank(-L, L, 0.07, 0.09, 5));
-    if (kind === 1) { b.add('wood', plank(-L, 0.02, 0.05, 0.3, 11), { at: [0, -0.10, 0.02], rot: [0.2, 0.05, 0] }); b.add('wood', plank(0.16, L, 0.34, 0.08, 17), { at: [0.04, -0.13, 0], rot: [-0.27, -0.1, 0.06] }); }
-    if (kind === 2) { b.add('wood', plank(-L, 0.12, 0.06, 0.46, 29), { at: [0, -0.38, -0.12], rot: [0.44, 0, 0.06] }); b.add('wood', plank(-0.1, 0.42, 0.2, 0.3, 31), { matrix: new THREE.Matrix4().makeRotationY(0.12).scale(new THREE.Vector3(0.22, 0.7, 1)).setPosition(0.26, -0.3, 0.02) }); }
+    if (kind === 1) { b.add('wood', plank(-L, 0.02, 0.05, 0.3, 11), { at: [0, -0.12, 0.02], rot: [0.25, 0.05, 0] }); b.add('wood', plank(0.16, L, 0.34, 0.08, 17), { at: [0.04, -0.13, 0], rot: [-0.33, -0.1, 0.06] }); }
+    if (kind === 2) { b.add('wood', plank(-L, 0.2, 0.06, 0.5, 29)); b.add('wood', plank(-0.1, 0.42, 0.2, 0.3, 31), { matrix: new THREE.Matrix4().makeRotationY(0.12).scale(new THREE.Vector3(0.22, 0.7, 1)).setPosition(0.26, 0.01, 0.1) }); }
     return b.geometry('wood');
   }
-  /** Planks near the raft lie flat (they are its deck); anywhere else they are crooked. */
-  setRows(a: Float32Array, first: number, raft: THREE.Vector3) {
+  /** On the bridge they hang crooked, and the half ones dangle from a rope by their good end; floating or on the raft they lie flat. */
+  setRows(a: Float32Array, first: number) {
     for (let i = 0; i < this.count; i++) {
-      const o = (first + i) * STRIDE, { m, k } = this.at[i], far = THREE.MathUtils.clamp(Math.hypot(a[o] - raft.x, a[o + 2] - raft.z) - 2.3, 0, 1);
+      const o = (first + i) * STRIDE, { m, k } = this.at[i], hung = THREE.MathUtils.clamp(1.7 - Math.abs(a[o + 2] - BRIDGE_Z), 0, 1);
       this.q.set(a[o + 3], a[o + 4], a[o + 5], a[o + 6]);
-      const turned = Math.abs(this.lean[i].y) > 0.8; // boards that show the other half keep that turn
-      this.flat.set(0, turned ? 1 : 0, 0, turned ? 0 : 1);
-      this.q.multiply(this.t.slerpQuaternions(this.flat, this.lean[i], far));
-      this.m.compose(this.p.set(a[o], a[o + 1], a[o + 2]), this.q, a[o + 7] ? this.size[i] : this.none);
+      this.p.copy(this.drop[i]).multiplyScalar(hung).applyQuaternion(this.q);
+      this.p.x += a[o]; this.p.y += a[o + 1]; this.p.z += a[o + 2];
+      this.q.multiply(this.t.slerpQuaternions(this.flat, this.lean[i], hung));
+      this.m.compose(this.p, this.q, a[o + 7] ? this.size[i] : this.none);
       m.setMatrixAt(k, this.m);
     }
     for (const c of this.mesh.children) (c as THREE.InstancedMesh).instanceMatrix.needsUpdate = true;
@@ -134,7 +138,7 @@ export class Frays {
       b.add('rope', tube([[x * 0.03, 0.03, z * 0.03], [x * o, -l * 0.35, z * o], [x * o * (0.6 + r()), -l, z * o * (0.6 + r())]], 0.009 + r() * 0.008, 4, 3), { color: [0.5, 0.4, 0.25] });
     }
     this.mesh = new THREE.InstancedMesh(b.geometry('rope'), material, TUFTS.length);
-    this.mesh.name = 'frays'; this.mesh.castShadow = true; this.mesh.frustumCulled = false;
+    this.mesh.name = 'frays'; this.mesh.frustumCulled = false;
   }
   setRows(a: Float32Array) {
     TUFTS.forEach(([row, size], i) => {

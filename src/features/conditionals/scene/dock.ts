@@ -189,13 +189,15 @@ export function buildDock(fine: boolean) {
     b.add('stone', sheet((-s as 1 | -1), -2.6, 1.05, -14, 20, s * 6, 0.6), { color: STONE });
     for (let z = -13.6; z < 19; ) { // coping stones
       const l = 1.25 + r() * 0.7, t = 0.85 + r() * 0.3;
-      b.box('stone', s * 6.27, 1.06, z + l / 2, 0.58, 0.28, l - 0.02, { color: [PALE[0] * t, PALE[1] * t, PALE[2] * t], b: 0.035, solid: false });
+      b.box('stone', s * 6.27, 1.06, z + l / 2, 0.58, 0.28, fine ? l - 0.02 : l, { color: [PALE[0] * t, PALE[1] * t, PALE[2] * t], b: 0.035, solid: false });
       z += l;
     }
     for (let z = -11; z < 18; z += 3.4) b.box('stone', s * 6.02, -0.7, z, 0.22, 3.2, 0.5, { color: STONE, b: 0.05, solid: false });
     b.box('metal', s * 5.98, 0.45, 2.5, 0.05, 0.09, 31, { color: COPPER, kind: 0.3, b: 0, solid: false });
+    b.trim = true;
     wall(b, s, fine);
     tower(b, s, fine);
+    b.trim = false;
     b.box('stone', s * 11.4, 0.6, -16.6, 3.6, 5.2, 1.8, { color: STONE, b: 0.06 });
     b.box('stone', s * 11.4, 3.3, -16.5, 3.8, 0.24, 2.1, { color: PALE, b: 0.05 });
     b.box('metal', s * 11.4, 3.12, -15.5, 3.7, 0.07, 0.1, { color: BRASS, solid: false });
@@ -203,7 +205,9 @@ export function buildDock(fine: boolean) {
     b.box('metal', s * 10.5, 1.2, s < 0 ? 8.2 : 1.4, 1.0, 0.05, 1.0, { color: BRONZE, kind: 0.1, solid: false }); // grate
     for (let k = -3; k <= 3; k++) b.box('metal', s * 10.5 + k * 0.13, 1.235, s < 0 ? 8.2 : 1.4, 0.045, 0.04, 0.86, { color: BRASS, b: 0, solid: false });
   }
+  b.trim = true;
   endWall(b, fine);
+  b.trim = false;
   for (const [s, z] of [[1, -3.4], [-1, 5.3]]) pipe(b, [[s * 6.5, 0.72, z], [s * 5.98, 0.72, z]], 0.17, 0.25); // outfalls
   for (const s of [-1, 1]) pipe(b, [[s * 5.3, 2.05, -14.9], [s * 4.75, 2.05, -14.9], [s * 4.6, 2.05, -14.5]], 0.15, 0.2);
   // ---- departure bank: landing with steps, bronze door, stairs to the upper walk
@@ -223,9 +227,11 @@ export function buildDock(fine: boolean) {
   sconce(b, -1, 4.2, 0.65, GLOW.warm, LAMP);
   rail(b, -6.42, -13.2, -6.42, -9.35, 1.2);
   rail(b, -6.42, -6.5, -6.42, -2.75, 1.2);
+  b.trim = true;
   arrival(b);
   banner(b, -11.75, 6.75, -10.7, 1.55, 3.1);
   banner(b, 11.75, 6.75, -11.4, 1.55, 3.1);
+  b.trim = false;
   // bollards and mooring rings
   const bollard = lathe([[0.24, 0], [0.24, 0.07], [0.17, 0.12], [0.11, 0.2], [0.1, 0.46], [0.17, 0.52], [0.19, 0.58], [0.1, 0.64], [0.07, 0.7], [0.12, 0.76], [0.13, 0.84], [0.08, 0.93], [0, 0.96]], fine ? 14 : 9);
   for (const z of [-11.6, -10.1, -6.2, -4.9, -3.6, 3.2, 4.6, 6.0, 7.4]) b.add('metal', bollard, { at: [6.62, 1.2, z], color: BRASS });

@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { LEAKS, buildDock, glassGeometry } from './dock';
 import { assemble, buildCrank, buildGate, buildNet, buildRaft, buildRing, createMats, Frays, Planks, Rope } from './props';
-import { LAMPS, MOON, createEnvironment, createUniforms, glowMaterial, loadTextures } from './materials';
+import { LAMPS, MOON, createEnvironment, createUniforms, glowMaterial, lightPerson, loadTextures } from './materials';
 import { MAX_FLOATERS, chuteGrid, createWaterUniforms, riverGrid, waterMaterial } from './water';
 import { seaMaterial } from './sea';
 import { Post } from './post';
@@ -21,7 +21,7 @@ export type { Frame } from './camera';
 
 interface Preset { fine: boolean; dpr: number; pixels: number; shadow: number; refract: boolean; mips: number; lamps: number; particles: number; grid: [number, number] }
 const TIERS: Record<Tier, Preset> = {
-  low: { fine: false, dpr: 1.25, pixels: 0.8e6, shadow: 1024, refract: false, mips: 3, lamps: 3, particles: 0.35, grid: [44, 120] },
+  low: { fine: false, dpr: 1.25, pixels: 0.8e6, shadow: 1024, refract: false, mips: 3, lamps: 3, particles: 0.35, grid: [40, 104] },
   medium: { fine: true, dpr: 1.5, pixels: 1.6e6, shadow: 1536, refract: true, mips: 4, lamps: 5, particles: 1, grid: [84, 220] },
   high: { fine: true, dpr: 2, pixels: 3e6, shadow: 2048, refract: true, mips: 5, lamps: 5, particles: 1, grid: [84, 220] },
 };
@@ -206,7 +206,7 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
     aim(true);
     const shape = shapeOf(f.width, f.height); // small screens see more dark wall: open the light a little
     post.look.vignette = shape === 'wide' ? 0.5 : 0.2;
-    post.look.exposure = shape === 'short' ? 0.98 : shape === 'tall' ? 0.86 : 0.86;
+    post.look.exposure = shape === 'short' ? 0.9 : shape === 'tall' ? 0.84 : 0.82;
     dirty = true;
   }
 
@@ -238,7 +238,7 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
     if (name === 'raft' || name === 'planks' || name === 'bridge') {
       const p = new Planks(marks.holo, PLANKS, name !== 'bridge'), change: Partial<Phys> = name === 'bridge' ? { bridge: 'hanging', rope: 'bridge', planks: 'bridge' } : { planks: 'raft' };
       root.add(p.mesh); p.mesh.children.forEach((m) => { m.userData.own = true; });
-      step = () => { pose(change); p.setRows(ghost, BODY.plank, raft.position); };
+      step = () => { pose(change); p.setRows(ghost, BODY.plank); };
       if (name === 'bridge') root.position.y = 0.02;
     } else if (name === 'rope') {
       const r = new Rope(marks.holo, 0.075, 80, 6); r.mesh.userData.own = true; root.add(r.mesh);
@@ -280,7 +280,7 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
     }
     place(raft, BODY.raft); place(ring, BODY.ring);
     ring.visible = rows[BODY.ring * STRIDE + 7] > 0;
-    planks.setRows(rows, BODY.plank, raft.position);
+    planks.setRows(rows, BODY.plank);
     frays.setRows(rows);
     let x = 0, y = 0, z = 0, n = 0;
     boards.forEach((b, k) => { place(b, BODY.plank + k); b.visible = rows[(BODY.plank + k) * STRIDE + 7] > 0; if (b.visible && k >= 3 && k < 7) { x += b.position.x; y += b.position.y; z += b.position.z; n++; } });
@@ -442,6 +442,8 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
       }
       return hits.sort((p, q) => p.d - q.d).map((h) => h.n);
     },
+    /** Soft fill and a cold edge for a character, so it reads over the dark floor. Once per character. */
+    lightPerson,
     highlight, react, render,
     stats: () => ({ tier, scale: governor.scale, size: [canvas.width, canvas.height], calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, ...renderer.info.memory, programs: renderer.info.programs?.length ?? 0 }),
     dispose() {

@@ -121,7 +121,7 @@ try {
     await page.close();
   }
   // ---- the whole action inside the free strip of each screen
-  for (const [size, strip] of [[{ width: 1920, height: 1080 }, [0, 853]], [{ width: 390, height: 844 }, [84, 352]], [{ width: 844, height: 390 }, [0, 273]]]) {
+  for (const [size, strip] of [[{ width: 1920, height: 1080 }, [0, 826]], [{ width: 390, height: 844 }, [84, 352]], [{ width: 844, height: 390 }, [0, 273]]]) {
     const { page, bad } = await open('q=low', size);
     const out = await page.evaluate(async () => {
       const P = await import('/src/features/conditionals/scene/layout.ts'), V = lab.THREE.Vector3, w = lab.world, pts = { gate: new V(0, 3, -16), netL: new V(-6.2, 1.4, 9), netR: new V(6.2, 1.4, 9), netMid: new V(0, 0.1, 9.5), door: new V(12.8, 1.4, -5.5) };
@@ -131,6 +131,20 @@ try {
     });
     console.log(`${size.width}x${size.height}: a person is ${out.person} px tall`);
     for (const [n, p] of out.out) ok(p.x >= 0 && p.x <= size.width && p.y >= strip[0] - 1 && p.y <= strip[1] + 1, `${size.width}x${size.height}: ${n} at ${Math.round(p.x)},${Math.round(p.y)}`);
+    if (size.width < 900) for (const [name, bank] of [['near', 'near'], ['far', 'far'], ['raft', null], ['gate', null], ['crank', null], ['bridge', null], ['net', null], ['all', null]]) { // closer looks
+      const r = await page.evaluate(async ([name, bank]) => {
+        const P = await import('/src/features/conditionals/scene/layout.ts'), V = lab.THREE.Vector3, w = lab.world;
+        const from = w.camera.position.clone(); w.setFocus(name); let t = 0, far = 0;
+        for (; t < 1.5; t += 0.1) { const p = w.camera.position.clone(); w.render(0.1); const d = p.distanceTo(w.camera.position); if (d < 0.05 && t > 0.15) break; far = Math.max(far, d); }
+        const list = bank ? Object.values(P.PEOPLE_SPOTS[bank]).flat() : [], people = list.map((p) => { const a = w.project(new V(p[0], p[1], p[2])), b = w.project(new V(p[0], p[1] + 1.75, p[2])); return { h: a.y - b.y, x: a.x, y0: b.y, y1: a.y }; });
+        return { t, moved: from.distanceTo(w.camera.position), jump: far, people, label: bank || name === 'all' ? null : w.project(name) };
+      }, [name, bank]);
+      ok(r.t <= 0.75, `${size.width}: focus ${name} takes ${r.t}`); ok(r.moved > 1 && r.jump < r.moved * 0.7, `${size.width}: focus ${name} jumps`);
+      for (const p of r.people) ok(p.h >= 48 && p.x > 0 && p.x < size.width && p.y0 >= strip[0] - 1 && p.y1 <= strip[1] + 1, `${size.width}: ${name} ${JSON.stringify(p)}`);
+      if (r.label) ok(r.label.x > 0 && r.label.x < size.width && r.label.y > strip[0] && r.label.y < strip[1], `${size.width}: label ${name} ${JSON.stringify(r.label)}`);
+      if (r.people.length) console.log(`  focus ${name}: people ${Math.round(Math.min(...r.people.map((p) => p.h)))}-${Math.round(Math.max(...r.people.map((p) => p.h)))} px`);
+    }
+    if (size.width < 900) { const cut = await page.evaluate(() => { const w = lab.world; w.setReducedMotion(true); w.setFocus('near'); const a = w.camera.position.clone(); w.render(0.05); return a.distanceTo(w.camera.position); }); ok(cut < 0.01, 'with less motion the lens travels'); }
     ok(!bad.length, bad.join('\n')); await page.close();
   }
 } finally { await browser.close(); await server.close(); }

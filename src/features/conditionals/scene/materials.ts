@@ -98,12 +98,12 @@ const SURFACES: Record<Surface, string> = {
         lines=min(min(abs(p.x-.62),abs(p.x-.80)),min(abs(p.x-5.5),abs(p.x-5.32))); chev=min(min(abs(cd-.46),abs(cd-.66)),abs(cd-1.12)); green=step(cd,.46);
       }
       green=max(green,border); chev=mix(chev,9.,border);
-      float d=min(lines,chev); inlay=(1.-smoothstep(.016,.024+px*.7,d))*clamp(.036/px,.2,1.);
+      float d=min(lines,chev); inlay=(1.-smoothstep(.0085,.0135+px*.7,d))*clamp(.020/px,.14,1.);
       vec2 g=p/vec2(1.18,1.533); vec2 gl=abs(fract(g)-.5), gw=fwidth(g)+.004; vec2 l=smoothstep(.5-gw-.006,vec2(.5)-gw*.2,gl); joint=max(l.x,l.y)/(1.+16.*max(gw.x,gw.y));
       float tone=.84+.3*fract(sin(dot(floor(g),vec2(12.99,78.2)))*43758.5); vec3 v=texture2D(uMarbleTex,vWP.xz*.21+floor(g)*.37).rgb;
       float vein=smoothstep(.10,.95,v.r); vec3 pale=vec3(.128,.118,.088)*(.5+.75*v.g)+vec3(.30,.275,.215)*vein, dark=vec3(.022,.046,.034)*(.5+.9*v.g)+vec3(.30,.31,.24)*vein*.8;
       diffuseColor.rgb*=mix(max(pale,.03),dark,green)*tone; mar=1.; base=.3; slope*=.10;
-      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.56,.20),inlay); metal=inlay*.9; gold=inlay;
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.50,.385,.215),inlay); metal=inlay*.72; gold=inlay;
     } else if(kind>1.5){ // ---- painted steel, flaking over rust
       float old=texture2D(uMarbleTex,vTuv*.62+.2).b*.62+texture2D(uFoamTex,vTuv*1.3).b*.26+.2*(1.-t.b)+.22*vSurf.y;
       float drip=texture2D(uWoodTex,vec2(vTuv.x*1.1,vTuv.y*.35)).b; old+=.16*(.5-drip);
@@ -187,12 +187,34 @@ export function surface(u: Uniforms, kind: Surface, o: THREE.MeshStandardMateria
         { float occ=1.-.8*vSurf.y; outgoingLight-=(reflectedLight.indirectDiffuse+reflectedLight.indirectSpecular)*(1.-occ);
           if(wet>.02){ vec3 V=normalize(cameraPosition-vWP), Nw=inverseTransformDirection(normal,viewMatrix), R=reflect(-V,Nw);
             float F=.035+.965*pow(1.-max(dot(V,Nw),0.),5.);
-            outgoingLight+=min(lampMirror(vWP,R,.05+roughnessFactor*.34,${COUNT})*F*wet*1.9,vec3(.9))*occ; if(gold>.02) outgoingLight+=min(lampMirror(vWP,R,.16,${COUNT}),vec3(3.))*vec3(1.,.72,.34)*gold*.30*occ; } }
+            vec3 mir=lampMirror(vWP,R,.05+roughnessFactor*.34,${COUNT})*F*wet*1.9; outgoingLight+=mir/(1.+1.5*max(mir.r,max(mir.g,mir.b)))*occ; // never burns if(gold>.02) outgoingLight+=min(lampMirror(vWP,R,.11,${COUNT}),vec3(2.))*vec3(.9,.74,.48)*gold*.26*occ; } }
         #include <opaque_fragment>`)
-      .replace('#include <aomap_fragment>', kind === 'metal' ? '' : 'reflectedLight.directSpecular*=.07; // the lamps are mirrored by shape further down');
+      .replace('#include <aomap_fragment>', kind === 'metal' ? '' : 'reflectedLight.directSpecular=min(reflectedLight.directSpecular*.07,vec3(.16)); // the lamps are mirrored by shape further down');
   };
   m.customProgramCacheKey = () => `river-${kind}`;
   return m;
+}
+/** People stand out without washing the picture: a soft fill that keeps the colour of their clothes, and a thin cold
+ *  edge from the great window. Call it once per character (safe to repeat); it only touches their own materials. */
+export function lightPerson(root: THREE.Object3D) {
+  root.traverse((o) => {
+    const list = (o as THREE.Mesh).material;
+    for (const m of (Array.isArray(list) ? list : list ? [list] : []) as THREE.MeshStandardMaterial[]) {
+      if (!m.isMeshStandardMaterial || m.userData.lit) continue;
+      m.userData.lit = true;
+      const before = m.onBeforeCompile.bind(m), key = m.customProgramCacheKey();
+      m.onBeforeCompile = (s, r) => {
+        before(s, r);
+        s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `{
+          vec3 Np=inverseTransformDirection(normal,viewMatrix); float e=1.-max(dot(normalize(vViewPosition),normal),0.);
+          outgoingLight+=diffuseColor.rgb*vec3(.235,.215,.180)*(.62+.38*Np.y);
+          outgoingLight+=vec3(.060,.125,.130)*e*e*e*smoothstep(-.5,.7,Np.y*.7-Np.z*.7); }
+          #include <opaque_fragment>`);
+      };
+      m.customProgramCacheKey = () => `${key}|person`;
+      m.needsUpdate = true;
+    }
+  });
 }
 /** Lit glass and tubes. aSurf.x picks which group of lamps it belongs to. */
 export const GLOW = { warm: 0, door: 1, neon: 2, win: 3, dial: 4, vial: 5, relief: 6, arch: 7 } as const;
@@ -202,7 +224,7 @@ export function glowMaterial(u: Uniforms, gain: { value: number[] }) {
     vertexShader: 'attribute vec2 aSurf; uniform float uGain[8]; varying vec3 vC,vN,vV,vW; varying float vL; void main(){ vL=step(abs(aSurf.x-5.),.4); vW=(modelMatrix*vec4(position,1.)).xyz; vC=color*uGain[int(aSurf.x+.5)]; vec4 p=modelViewMatrix*vec4(position,1.); vV=-p.xyz; vN=normalMatrix*normal; gl_Position=projectionMatrix*p; }',
     fragmentShader: `varying vec3 vC,vN,vV,vW; varying float vL; uniform float uTime; void main(){ float f=max(dot(normalize(vN),normalize(vV)),0.);
       vec3 c=vC*(.45+.75*f*f)+vC.g*.16*f; // lamps are hotter in the middle
-      if(vL>.5){ float w=sin(vW.y*9.-uTime*1.7+sin(vW.x*31.+vW.y*4.)*1.4)*.5+.5, b=smoothstep(.93,1.,sin(vW.y*23.-uTime*3.1+vW.z*60.)*sin(vW.x*47.+vW.y*7.)); float side=1.-f; c=vC*(.10+.30*w*w+.75*f*f*f)+vC*b*.8+vec3(.30,.34,.26)*smoothstep(.10,.0,abs(side-.45)); // liquid, bubbles and a line of light on the glass }
+      if(vL>.5){ float w=sin(vW.y*9.-uTime*1.7+sin(vW.x*31.+vW.y*4.)*1.4)*.5+.5, b=smoothstep(.93,1.,sin(vW.y*23.-uTime*3.1+vW.z*60.)*sin(vW.x*47.+vW.y*7.)); float side=1.-f; c=vC*(.10+.30*w*w+.75*f*f*f)+vC*b*.8+vec3(.30,.34,.26)*smoothstep(.10,.0,abs(side-.45)); }
       gl_FragColor=vec4(c,1.); }`,
   });
 }
