@@ -27,7 +27,7 @@ tan reciente es. Si una sesión se corta por el límite de uso, lo que haya sin 
 - Música: eligió la **versión B, «Máquina en marcha»**. La primera le pareció aburrida y demasiado calmada.
 - **X, Y y Z son provisionales:** tendrán nombres propios, que el usuario dará más adelante. Primero se pule el juego; no
   inventes nombres. Lo visible debe salir de una sola tabla; los ids internos X/Y/Z no cambian.
-- El nombre del juego es **Consequence Engine**. Está en: está en una sola constante, `GAME_TITLE` en `ui/Menu.tsx`.
+- El nombre del juego es **Consequence Engine**. Está en una sola constante, `GAME_TITLE` en `ui/Menu.tsx`.
 
 ## Qué está hecho
 
@@ -65,6 +65,8 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
 - [ ] **Pasada de precisión gráfica** pedida por el usuario: pausa, ajustes y cuaderno se ven planos; material real (latón con
       bisel, mármol, remaches), jerarquía e iconos en los botones, cinco estados con relieve, perillas en vez de deslizadores
       genéricos y título grabado.
+- [ ] **Más cobre, ámbar y verde en todos los menús:** cobre rojizo con óxido en las juntas, ámbar como luz (bombillas,
+      filamentos) y verde de líquido y esmalte. Paneles con función: manómetros, tubos, perillas.
 - Propuesta de otros temas, segundo mapa y acertijos: `docs/ideas-mapas-logica.md` (sin aprobar).
 
 ### 2b. Menú en 3D y paso entre mapas (pedido del usuario)
@@ -98,7 +100,7 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
       No afirmes FPS que no se hayan medido en un equipo real.
 
 ### 5. Solo con permiso del usuario
-- [ ] Nombres propios de los personajes y del juego, y volver a auditar las oraciones donde aparezcan.
+- [ ] Nombres propios de los personajes, y volver a auditar las oraciones donde aparezcan.
 - [ ] Enlazarlo en la sección de juegos, portada y nombre, entrada en `CAMBIOS.txt` y subir a `main` (publica solo).
 
 ## Comprobaciones
