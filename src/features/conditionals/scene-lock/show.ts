@@ -84,7 +84,7 @@ export function createShow(c: Cast, onImpact: (i: LockImpact) => void) {
 
   // ---------------------------------------------------------------- crates
   function crates(dt: number, p: Pose, lv: number) {
-    const top = heightOf(lv), tide = c.level.sea.value, loose = p.held < 0.5, falling = fault === 'drop', leaving = awayT >= 0, netted = netK > 0.5;
+    const top = heightOf(lv), tide = c.level.sea.value, loose = p.held < 0.5 || fault === 'snap', falling = fault === 'drop', leaving = awayT >= 0, netted = netK > 0.5;
     const up = loadY('cargo', { held: 1, charge: 0 }, lv) - CHAMBER.floor, strain = loose ? 0 : clamp(up / 0.28);
     let inNet = 0;
     PILE.forEach(([px, py, pz, pa], k) => {
@@ -252,7 +252,7 @@ export function createShow(c: Cast, onImpact: (i: LockImpact) => void) {
   }
   // ---------------------------------------------------------------- water, bubbles and smoke
   function effects(p: Pose, lv: number, vent: number) {
-    const fx = c.fx, top = heightOf(lv), W = c.water, white = [0.42, 0.46, 0.40] as const, grey = [0.13, 0.125, 0.115] as const;
+    const fx = c.fx, top = heightOf(lv), W = c.water, white = [0.42, 0.46, 0.40] as const, grey = [0.085, 0.078, 0.07] as const;
     for (let i = 0; i < 10; i++) fx.hush(i);
     // filling: a jet while the mouth is in the air, bubbles when it is covered
     const filling = p.fill ? flow : 0;
@@ -278,7 +278,7 @@ export function createShow(c: Cast, onImpact: (i: LockImpact) => void) {
     // air pipe: steam while the water pushes the air out, a geyser when the sea gets in
     const puff = Math.max(vent === 1 && p.fill ? 0.75 : 0, vent === 1 && p.heat ? 0.35 : 0, act.geyser); steamK += (puff - steamK) * 0.12;
     fx.smoke('vent', VENT_MOUTH.x, VENT_MOUTH.y + 0.1, VENT_MOUTH.z, 0.75 + act.geyser * 0.75, white, steamK);
-    fx.smoke('pump', PUMP.x, 1.9, PUMP.z + 0.1, 0.8 + act.burnt * 0.9, act.burnt > 0.05 ? grey : white, Math.max(act.burnt, flow * (p.drain ? 0.28 : 0)));
+    fx.smoke('pump', PUMP.x, 1.9, PUMP.z + 0.1, 0.8 + act.burnt * 1.15, act.burnt > 0.05 ? grey : white, Math.max(act.burnt * 1.25, flow * (p.drain ? 0.28 : 0)));
     if (load === 'divers' && homeT < 0) { const y = c.cabin.position.y + 1.4; fx.smoke('stove', c.cabin.position.x + 0.05, y, c.cabin.position.z - 0.2, 0.55 + act.smoke * 0.75, act.smoke > 0.05 ? grey : white, y < top ? 0 : Math.max(act.smoke, p.heat ? 0.4 : 0)); } else fx.smoke('stove', 0, -5, 0, 0.1, grey, 0);
     const breath = calm ? 0.25 : 0.25 + 0.2 * Math.sin(time * 0.31); fx.smoke('left', -8.6, 0.05, -0.6, 0.9, white, breath); fx.smoke('right', 7.4, 6.95, -0.4, 0.6, white, breath * 0.8);
     if (fault === 'bubbles' && !calm && Math.floor(faultT * 1.6) < 7 && hit(`geyser${Math.floor(faultT * 1.6)}`, 'steam', VENT_MOUTH.x, VENT_MOUTH.y, VENT_MOUTH.z, 0.4)) fx.fire('splash', VENT_MOUTH.x, VENT_MOUTH.y + 0.1, VENT_MOUTH.z, 0.75);

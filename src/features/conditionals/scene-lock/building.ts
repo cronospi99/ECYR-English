@@ -61,7 +61,8 @@ function hall(b: Builder, fine: boolean) {
   b.box('stone', 0, CEILING + 0.3, -2.4, SIDE * 2, 0.6, 9, { color: DARK, kind: KIND.marble }); // ceiling beam, seen from below
   for (const [y, t, c] of [[CEILING - 0.14, 0.16, BRASS], [CEILING - 0.4, 0.07, BRONZE]] as const) b.box('metal', 0, y, WALL + 0.12, SIDE * 2, t, 0.3, { color: c, solid: false });
   // both ends of the hall, closed: on a low, wide picture they come into view
-  for (const k of [-1, 1]) { b.box('stone', k * (SIDE + 0.3), CEILING / 2, 0.4, 0.6, CEILING, 13.4, { color: PAINT, kind: KIND.paint }); for (const z of [-4.2, -0.6, 3.0]) { b.box('stone', k * (SIDE - 0.1), CEILING / 2, z, 0.5, CEILING, 0.9, { color: DARK, kind: KIND.marble, b: 0.05 }); for (const [y, t] of [[0.5, 0.2], [CEILING - 0.9, 0.16]]) b.box('metal', k * (SIDE - 0.1), y, z, 0.6, t, 1.04, { color: BRASS, b: 0.03, solid: false }); } }
+  b.box('stone', SIDE + 0.3, CEILING / 2, 4.6, 0.6, CEILING, 5.6, { color: PAINT, kind: KIND.paint }); b.box('stone', SIDE + 0.3, (CEILING + 6.4) / 2, -2.2, 0.6, CEILING - 6.4, 8, { color: PAINT, kind: KIND.paint });
+  for (const k of [-1]) { b.box('stone', k * (SIDE + 0.3), CEILING / 2, 0.4, 0.6, CEILING, 13.4, { color: PAINT, kind: KIND.paint }); for (const z of [-4.2, -0.6, 3.0]) { b.box('stone', k * (SIDE - 0.1), CEILING / 2, z, 0.5, CEILING, 0.9, { color: DARK, kind: KIND.marble, b: 0.05 }); for (const [y, t] of [[0.5, 0.2], [CEILING - 0.9, 0.16]]) b.box('metal', k * (SIDE - 0.1), y, z, 0.6, t, 1.04, { color: BRASS, b: 0.03, solid: false }); } }
   for (let x = -17.5; x < SIDE; x += 5) b.box('metal', x, CEILING - 0.18, -2.2, 0.34, 0.5, 8, { color: BRONZE, kind: 0.16, b: 0.04 });
   // dry floor: everywhere but under the sea
   b.add('stone', sheet(2, WALL, 24, -SIDE, -3.6, 0, step), tiles); b.add('stone', sheet(2, -0.2, 24, -3.6, 3.6, 0, step), tiles); b.add('stone', sheet(2, 1.9, 24, 3.6, SIDE, 0, step), tiles);
@@ -146,7 +147,7 @@ export function buildLockHall(fine: boolean) {
   glassSun(b, fine);
   // what makes it a city: a bench, crates and bottles of air on the quay
   const r = random(3);
-  for (const [x, z, s] of [[-9.0, 0.4, 0.8], [-9.9, 0.1, 0.95], [-9.3, 0.3, 0.6], [-12.0, -3.9, 1.0]]) { const y = s === 0.6 ? 1.1 : 0.0; b.board('wood', x, y + s / 2, z, s * 1.15, s, s, r() * 50, { color: [0.2, 0.125, 0.07], b: 0.03 }); for (const q of [-0.36, 0.36]) b.box('metal', x + q * s, y + s / 2, z, 0.07, s + 0.03, s + 0.03, { color: BRONZE, b: 0.01, solid: false }); }
+  for (const [x, z, s] of [[-14.6, 0.4, 0.8], [-15.5, 0.1, 0.95], [-14.9, 0.3, 0.6], [-13.4, -4.6, 1.0]]) { const y = s === 0.6 ? 1.1 : 0.0; b.board('wood', x, y + s / 2, z, s * 1.15, s, s, r() * 50, { color: [0.2, 0.125, 0.07], b: 0.03 }); for (const q of [-0.36, 0.36]) b.box('metal', x + q * s, y + s / 2, z, 0.07, s + 0.03, s + 0.03, { color: BRONZE, b: 0.01, solid: false }); }
   for (let k = 0; k < 3; k++) b.add('metal', along('y', turned([[0, 0], [0.2, 0], [0.2, 1.2], [0.12, 1.42], [0.06, 1.5], [0, 1.6]], fine ? 14 : 8, 0.03)), { at: [-7.0 - k * 0.48, 0, -5.0], color: k === 1 ? ENAMEL : COPPER, kind: 0.05 });
   fan(b, GAUGE.x, GAUGE.y + GAUGE.r + 0.1, GAUGE.z - 0.1, 0, 0.5, 9);
   vial(b, GAUGE.x - 1.2, 3.2, GAUGE.z - 0.2, 2.2, 0.1, [0.09, 1.3, 0.5]);

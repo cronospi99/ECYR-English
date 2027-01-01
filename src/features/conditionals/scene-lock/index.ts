@@ -110,7 +110,7 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
   const lamp = (x: number, y: number, z: number, c: [number, number, number], power: number, far: number) => { const l = new THREE.PointLight(new THREE.Color(...c), power, far, 2); l.position.set(x, y, z); return l; };
   const WARM: [number, number, number] = [1, 0.58, 0.24];
   // in order of importance: 'low' keeps the first three
-  const lamps = [lamp(-7.4, 4.1, -2.2, WARM, 62, 14), lamp(0, 5.3, 0.9, [1, 0.72, 0.42], 30, 11), lamp(8.2, 4.4, -2.2, [0.30, 0.95, 0.86], 46, 14), lamp(-5.2, 9.2, 2.0, WARM, 26, 11), lamp(5.2, 9.2, 2.0, WARM, 26, 11)];
+  const lamps = [lamp(-7.4, 4.1, -2.2, WARM, 62, 14), lamp(0, 5.3, 0.9, [1, 0.72, 0.42], 30, 11), lamp(8.2, 4.4, -2.2, [0.30, 0.95, 0.86], 46, 14), lamp(-6.6, 9.7, 3.0, WARM, 15, 11), lamp(6.4, 9.7, 3.0, WARM, 17, 11)], CHAMBER_LAMP = lamps[1].position.clone();
   const head = new THREE.SpotLight(new THREE.Color(1, 0.86, 0.52), 0, 16, 0.5, 0.7, 1.4); head.position.set(1.5, 0.6, 0); head.target.position.set(8, 0, 0); craft.add(head, head.target);
   scene.add(key, key.target, fill, ...lamps);
   scene.traverse((o) => { if ((o as THREE.Light).isLight) o.layers.enableAll(); });
@@ -243,6 +243,9 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
     time = clock ?? (time + dt) % WAVE_PERIOD;
     const go = show.step(dt, time, calm);
     u.uTime.value = time;
+    // the lamp of the chamber goes with the load: the copper keeps its colour out at sea and in the hall
+    const gone = Math.min(1, Math.max(go.leaving, go.homing) * 5); lamps[1].position.copy(CHAMBER_LAMP).lerp(P.copy(go.craft).add(V.set(0.9, 1.7, 2.7)), gone); lamps[1].intensity = 30 + 34 * gone;
+    gain.value[LIT.chamber] = 1 - 0.5 * Math.min(1, Math.max(0, (level.tower.value - 3.2) / 1.8));
     ride(go.leaving > 0 || go.homing > 0);
     aim(false, dt);
     if (go.shake.x || go.shake.y) { camera.position.add(go.shake); camera.updateMatrixWorld(true); }
@@ -255,7 +258,7 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
     if (load === 'divers') { const f = show.fault; divers?.update(dt, f === 'cold' ? show.faultTime : -1, f === 'smoke' ? Math.min(1, Math.max(0, (show.faultTime - 3) * 2)) : 0, show.warmth, calm); }
     if (show.arrived()) react('win');
     post.look.warm = 0.5 * Math.sin(Math.min(1, warm) * Math.PI) * (calm ? 0.5 : 1);
-    post.look.alarm = 0.8 * Math.max(Math.sin(Math.min(1, alarm) * Math.PI), 0.45 * show.act.alarm) * (calm ? 0.6 : 1);
+    post.look.alarm = 0.8 * Math.max(Math.sin(Math.min(1, alarm) * Math.PI), 0.3 * show.act.alarm) * (calm ? 0.6 : 1);
   }
   function draw() {
     renderer.info.reset();

@@ -19,7 +19,7 @@ export function look(name: string, f: Frame, at: (name: string) => THREE.Vector3
   if (name === 'sea') return { points: [[0.5, 0.2, 1.7], [12, 0.2, 1.7], [0.5, 6.6, 0], [12, 6.6, 0]], pitch: 6, yaw: -7, fov: 26 };
   if (name === 'ride') { // with the load on its way: out to sea, or home
     const l = at('load'); if (!l) return null;
-    const x = Math.max(-8.6, Math.min(12.4, l.x)), w = tall ? 3.6 : 5.4;
+    const x = Math.max(-8.6, Math.min(10.6, l.x)), w = tall ? 3.6 : 5.4;
     return { points: [[x - w, 0.3, 1.8], [x + w, 0.3, 1.8], [x - w, 7.0, 0], [x + w, 7.0, 0]], pitch: 7, yaw: Math.max(-9, Math.min(7, -x * 0.7)), fov: 24 };
   }
   const c = at(name);

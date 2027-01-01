@@ -103,7 +103,7 @@ export class Divers {
       const root = person.root;
       if (cold >= 0) { // through the city gate to the quay, one after the other, and there they get their blankets
         if (root.parent !== this.scene) this.scene.add(root);
-        const way = [[-2.0, -2.1], [-3.5, -3.75], [-5.9, -3.3], [-7.7, -1.2], QUAY[i]] as const, t = Math.max(0, cold - 0.25 - i * 0.7) / 3.6, k = Math.min(1, t) * (way.length - 1), q = Math.min(way.length - 2, Math.floor(k)), f = k - q, [a, b] = [way[q], way[q + 1]], there = t >= 1;
+        const way = [[-2.0, -2.1], [-3.5, -3.75], [-5.9, -3.3], [-8.9, -0.6], [-7.5, 2.0], QUAY[i]] as const, t = Math.max(0, cold - 0.25 - i * 0.7) / 4.2, k = Math.min(1, t) * (way.length - 1), q = Math.min(way.length - 2, Math.floor(k)), f = k - q, [a, b] = [way[q], way[q + 1]], there = t >= 1;
         const shiver = calm ? 0 : Math.sin(cold * 47 + i) * 0.006 * Math.min(1, cold);
         root.position.set(a[0] + (b[0] - a[0]) * f + shiver, q ? 0.02 : 0.3 - 0.28 * f, a[1] + (b[1] - a[1]) * f);
         const yaw = there ? 0.25 - i * 0.5 : Math.atan2(b[0] - a[0], b[1] - a[1]), d = Math.atan2(Math.sin(yaw - root.rotation.y), Math.cos(yaw - root.rotation.y)); root.rotation.set(there ? 0.07 : 0, root.rotation.y + d * Math.min(1, dt * 9), 0);

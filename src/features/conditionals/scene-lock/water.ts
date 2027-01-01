@@ -45,7 +45,7 @@ void main(){
   ${face ? /* glsl */ `
   vec2 q=vec2(vP.x+vP.z*.6,vP.y); float down=uTop+vS.x-vP.y, st=uStir*INSIDE_;
   vec2 n=vec2(sin(q.y*2.3+uTime*1.1+sin(q.x*1.7)),sin(q.x*1.9-uTime*.9+q.y))*.5+(texture2D(uWaterTex,q*.055+uTime*.008).rg-.5)*1.2;
-  col=through(n*.0042*(1.+st*1.4),body);
+  col=through(n*.0030*(1.+st*1.4),body);
   float ca=texture2D(uWaterTex,vec2(q.x*.13,q.y*.045)+n*.03+uTime*.009).b, cb=texture2D(uWaterTex,vec2(q.x*.21+.4,q.y*.06)-uTime*.011).b;
   col+=vec3(.050,.170,.140)*smoothstep(.30,.85,ca*.6+cb*.5)*exp(-down*.45)*.75;
   float line=smoothstep(.085,.02,abs(down-.035)); col=mix(col,vec3(.40,.86,.72),line*.78)+vec3(.06,.20,.16)*exp(-down*3.4)*(.6+st);

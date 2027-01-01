@@ -71,4 +71,4 @@ export const INLET = { x: 3.2, y: 1.3, z: 1.25 } as const;
 /** Top of the cradle over the rails, and how high the floor of the tower stands over that of the hall. */
 export const CRADLE = { top: 0.56, step: 0.2 } as const;
 /** Quay of the city where the divers step out. */
-export const QUAY: readonly (readonly [number, number])[] = [[-7.35, 1.15], [-6.45, 1.5]];
+export const QUAY: readonly (readonly [number, number])[] = [[-6.95, 3.0], [-6.0, 3.25]];
