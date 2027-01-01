@@ -783,3 +783,10 @@
 }
 /* the flat sketch on a small phone: the legend already names everybody, so the drawing takes the strip */
 @media (orientation: portrait) and (max-height: 700px) { .cnd-stage.flat .cnd-svg { inset: 8px 0 auto; height: calc(100% - 10px); } .cnd-play:has(.cnd-stage.flat) .cnd-legend { display: none; } }
+/* phone: every key of the crossing on one line, so that they never cover who can ride */
+@media (max-width: 700px), (max-height: 500px) {
+  .cnd-cross > .cnd-actions { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+  .cnd-cross > .cnd-actions > .cnd-btn { min-width: 0; padding: 0 2px; font-size: min(var(--t-btn), 17px); line-height: 1.1; }
+  .cnd-cross > .cnd-actions > .cnd-recall { grid-row: 2; grid-column: 1 / -1; }
+  .cnd-cross > .cnd-crew .cnd-token { padding-block: 2px; }
+}
