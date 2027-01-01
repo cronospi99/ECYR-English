@@ -77,6 +77,8 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
 - [ ] Sonido de la apertura, afinado con la música (`audio/`).
 - [ ] Play entra en la primera dificultad sin completar; «Levels» aparte para elegir.
 - [ ] Registro de mapas: al completar uno, fundido a negro y paso al siguiente. Hoy solo existe el río.
+- [ ] Modos futuros visibles pero cerrados en «Levels» (`modes.ts`): Deduction, Testimony, Balance y Sequence. **No desarrollar
+      su lógica todavía:** el usuario quiere centrarse en condicionales.
 
 ### 3. Personajes
 - [x] Módulo `people/` (`loadPeople`, `create`, `play`, `lampPosition`, `dispose`) y los tres grupos con variantes.

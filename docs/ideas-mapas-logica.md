@@ -1,13 +1,16 @@
 # Juego de lógica: temas, segundo mapa y acertijos (propuesta)
 
-Propuesta del 1 de enero de 2027. El nombre ya está elegido; **temas, mapas y acertijos
-siguen sin aprobar**: no construirlos sin su visto bueno.
+Propuesta del 1 de enero de 2027. **Decisión del usuario:** el foco es el modo de condicionales. Los otros temas
+quedan como modos de juego para desarrollar después: aparecen en el menú cerrados («Coming later») y no se construye su lógica.
+Los mapas y acertijos nuevos siguen como propuesta.
 Arte y sonido: `docs/arte-condicionales/GUIA.md`. Regla fija: la oración es la acción; la gramática cambia lo que pasa.
 
 ## Nombre
 **Consequence Engine**, elegido por el usuario. Subtítulo: «Every sentence moves the machine».
 
-## Otros temas de gramática
+## Modos futuros
+Deduction, Testimony (reported speech), Balance (comparativos) y Sequence (orden en el tiempo). Las tres últimas filas, sin modo aún.
+
 | Tema | Nivel | Acertijo que lo usa de verdad |
 |---|---|---|
 | Deducción: must / might / can't (have) | B1–C1 | Investigar quién abrió la válvula; afirmar de más cuesta una marea |
@@ -20,13 +23,13 @@ Arte y sonido: `docs/arte-condicionales/GUIA.md`. Regla fija: la oración es la 
 
 ## Mapa 2: The Pressure Lift
 Pozo vertical de un hotel sumergido: cabina de latón, contrapeso, tanques de lastre y tres pisos que se inundan.
-Condicionales + comparativos.
+**Solo condicionales**, como el río. Los comparativos quedan para el modo Balance.
 - **Contrapeso:** la cabina sube solo si pesa menos que el contrapeso; si la diferencia es demasiada, salta el freno.
 - **Esclusa:** nunca pueden estar abiertas dos puertas a la vez.
 - **Un solo generador:** alimenta dos de tres circuitos (luz, bomba, cabina).
 
 ## Mapa 3: The Records Room
-Archivo con tubos neumáticos y un apagón sin explicar. Deducción + reported speech.
+Archivo con tubos neumáticos y un apagón sin explicar. Es para los modos Deduction y Testimony, no para condicionales.
 
 ## Acertijos nuevos para el río
 - **El farol que se agota:** dura un número fijo de mareas y nadie cruza a oscuras.
