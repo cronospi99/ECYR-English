@@ -24,7 +24,7 @@ function film(fault, test = () => true) {
   return reelOf(plant, def.steps, { moves: [...seen.path(f.node), f.move], fault });
 }
 /** Plays a reel up to `t` beats and then `more` seconds, without drawing. `pace` = seconds of a beat. */
-function play(reel, t = reel.length, more = 0, pace = 0.9, dt = 1 / 30) { for (let s = 0; s < t; s += dt / pace) { world.setMoment(momentAt(reel, s)); world.advance(dt); } world.setMoment(momentAt(reel, t + (t >= reel.length ? 1 : 0))); world.advance(more); }
+function play(reel, t = reel.length, more = 0, pace = 0.9, dt = 1 / 30) { t = Math.min(t, reel.length); for (let s = 0; s < t; s += dt / pace) { world.setMoment(momentAt(reel, s)); world.advance(dt); } world.setMoment(momentAt(reel, t + (t >= reel.length ? 1 : 0))); world.advance(more); }
 /** In the page itself: ?film=surge or ?film=good plays it again and again. */
 let show = q.get('film') ? film(q.get('film') === 'good' ? null : q.get('film')) : null, clock = 0;
 window.lab = { world, at, plant, film, play, faults, momentAt, async still(dt = 1 / 30, n = 2) { await world.loading; for (let i = 0; i < n; i++) world.render(dt); return world.stats(); } };

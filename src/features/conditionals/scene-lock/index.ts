@@ -182,7 +182,7 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
   // ---------------------------------------------------------------- lens
   const shot = new Shot(), from = new Shot(), to = new Shot(), seen = new THREE.Vector3(0, -99, 0);
   let focus = 'all', lens = 'all', travel = 1, haste = 0.55;
-  const where = (name: string) => pointOf(name, V);
+  const where = (name: string) => pointOf(name === 'ride' ? 'load' : name, V);
   function solve() { solveShot({ ...frame, safe: freeArea(frame) }, look(lens, frame, () => (where(lens) ? V.copy(seen) : null)), to); }
   /** Solves where the lens should be now and moves it there; `cut` = without travelling. */
   function aim(cut = false, dt = 0) {

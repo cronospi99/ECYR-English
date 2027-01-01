@@ -14,7 +14,7 @@ export function look(name: string, f: Frame, at: (name: string) => THREE.Vector3
   const shape = shapeOf(f.width, f.height), tall = shape === 'tall';
   if (name === 'all') return tall
     ? { points: [[-5.75, 0.1, 2], [5.75, 0.1, 2], [-5.75, 9.0, 0], [5.75, 9.0, 0], [0, -0.3, 3.9], [0, 9.9, 0]], pitch: 8, yaw: 0, fov: 24 }
-    : { points: [[-8.5, -0.1, 3.2], [8.5, -0.1, 3.2], [0, -0.35, 3.9], [0, 10.6, 0]], pitch: 8, yaw: 0, fov: 24 };
+    : { points: [[-8.5, -0.1, 3.2], [8.5, -0.1, 3.2], [0, -0.2, 3.9], [0, 9.75, 0]], pitch: 8, yaw: 0, fov: 24 };
   if (name === 'tower') return { points: [[-4.2, 0, 2], [4.2, 0, 2], [0, -0.2, 3.9], [0, 7.6, 0]], pitch: 8, yaw: 0, fov: 24 };
   if (name === 'sea') return { points: [[0.5, 0.2, 1.7], [12, 0.2, 1.7], [0.5, 6.6, 0], [12, 6.6, 0]], pitch: 6, yaw: -7, fov: 26 };
   if (name === 'ride') { // with the load on its way: out to sea, or home
