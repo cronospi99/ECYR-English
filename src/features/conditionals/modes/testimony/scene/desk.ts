@@ -16,7 +16,7 @@ const part = (b: Builder, mats: Mats, name: string) => { const g = assemble(b, m
 export function buildDesk(mats: Mats, fine: boolean) {
   const b = new Builder(fine), { x, y, z, w, d } = DESK, n = fine ? 26 : 14, f = z + d / 2;
   b.box('stone', x, y / 2 - 0.05, z, w - 0.5, y - 0.18, d - 0.3, { color: GREEN, kind: KIND.marble, b: 0.03 }); b.box('metal', x, 0.07, z, w - 0.36, 0.14, d - 0.16, { color: BRONZE, b: 0.03 }); b.box('wood', x, y - 0.06, z, w, 0.12, d, { color: WALNUT, b: 0.035 }); b.box('metal', x, y - 0.145, z, w - 0.08, 0.05, d - 0.08, { color: BRASS, b: 0.015, solid: false });
-  b.box('stone', x + 0.05, y + 0.006, z + 0.12, 3.9, 0.02, 0.9, { color: [0.03, 0.085, 0.06], kind: KIND.cloth, b: 0, solid: false }); // green felt
+  b.box('stone', x, y + 0.006, z + 0.12, 3.4, 0.02, 0.9, { color: [0.03, 0.085, 0.06], kind: KIND.cloth, b: 0, solid: false }); // green felt
   for (const s of [-1, 1]) { b.box('stone', x + s * (w / 2 - 0.22), (y - 0.12) / 2, z, 0.42, y - 0.12, d - 0.14, { color: DARK, kind: KIND.marble, b: 0.05 }); for (const q of [-1, 0, 1]) b.box('metal', x + s * (w / 2 - 0.22) + q * 0.12, y / 2, f - 0.06, 0.05, y - 0.26, 0.05, { color: q ? BRONZE : BRASS, b: 0.012, solid: false }); }
   for (let k = -9; k <= 9; k++) b.add('metal', strip([0, 0.17], [Math.sin(k * 0.155) * 2.15, 0.17 + Math.cos(k * 0.155) * 0.56 * (1 - Math.abs(k) * 0.028)], 0.045, 0.03, 0.008), { at: [x, 0, f - 0.155], color: k & 1 ? BRONZE : BRASS }); b.add('metal', plate(slice(0, 0.24, -Math.PI / 2, Math.PI / 2, 14), 0.06, 0.015), { at: [x, 0.17, f - 0.15], color: BRASS });
   // typewriter: stepped copper body with its fan, basket and the two rails of the carriage
@@ -28,12 +28,12 @@ export function buildDesk(mats: Mats, fine: boolean) {
   // seal press: foot, anvil, two columns, head with its wheel
   const px = DESK.press, pz = z - 0.05; b.box('metal', px, top + 0.06, pz, 0.98, 0.12, 0.78, { color: BRONZE, b: 0.035 }); b.add('metal', lathe([[0.3, 0], [0.3, 0.06], [0.22, 0.1], [0.22, 0.17], [0, 0.17]], n), { at: [px, top + 0.11, pz + 0.05], color: BRASS, kind: -0.1 });
   for (const s of [-1, 1]) { b.add('metal', lathe([[0.1, 0], [0.1, 0.06], [0.055, 0.1], [0.05, 0.92], [0.09, 0.97], [0.09, 1.03], [0, 1.03]], n), { at: [px + s * 0.38, top + 0.1, pz - 0.05], color: GOLD }); }
-  b.add('metal', plate([[-0.56, 0], [0.56, 0], [0.56, 0.16], [0.4, 0.16], [0.28, 0.3], [-0.28, 0.3], [-0.4, 0.16], [-0.56, 0.16]], 0.26, 0.03), { at: [px, top + 1.08, pz - 0.18], color: COPPER }); for (let k = -3; k <= 3; k++) b.add('metal', strip([0, 0.02], [Math.sin(k * 0.34) * 0.26, 0.02 + Math.cos(k * 0.34) * 0.24], 0.03, 0.02, 0.005), { at: [px, top + 1.09, pz + 0.08], color: BRASS }); gauge(b, px, top + 0.02 - 0.7 + 0.72, pz + 0.395, 0.055, 0.6);
+  b.add('metal', plate([[-0.56, 0], [0.56, 0], [0.56, 0.16], [0.4, 0.16], [0.28, 0.3], [-0.28, 0.3], [-0.4, 0.16], [-0.56, 0.16]], 0.26, 0.03), { at: [px, top + 1.08, pz - 0.18], color: COPPER }); for (let k = -3; k <= 3; k++) b.add('metal', strip([0, 0.02], [Math.sin(k * 0.34) * 0.26, 0.02 + Math.cos(k * 0.34) * 0.24], 0.03, 0.02, 0.005), { at: [px, top + 1.09, pz + 0.08], color: BRASS });
   // hatch of the tubes
   const hx = DESK.hatch, hz = z - 0.1; b.add('metal', lathe([[0.3, 0], [0.3, 0.05], [0.24, 0.1], [0.21, 0.14], [0.21, 0.3], [0.25, 0.34], [0.25, 0.4], [0.17, 0.42], [0.15, 0.36]], n), { at: [hx, top, hz], color: BRASS }); b.box('glow', hx, top + 0.24, hz + 0.215, 0.13, 0.07, 0.02, { color: [3.2, 1.5, 0.45], kind: LIT.desk, b: 0, solid: false }); gauge(b, hx + 0.4, top + 0.17, hz + 0.1, 0.12, -0.6); b.box('metal', hx + 0.4, top + 0.03, hz + 0.06, 0.2, 0.06, 0.16, { color: BRONZE, b: 0.01, solid: false });
   // plates waiting, ink, and the bell of the desk
-  for (let k = 0; k < 5; k++) b.box('metal', 0.72 + (k % 2) * 0.014, top + 0.012 + k * 0.014, z + 0.18, 0.42, 0.009, 0.3, { rot: [0, 0.1 - k * 0.05, 0], color: COPPER, kind: -0.15, b: 0, solid: false });
-  b.add('metal', lathe([[0.1, 0], [0.1, 0.02], [0.085, 0.03], [0.08, 0.09], [0.03, 0.13], [0.03, 0.16], [0, 0.17]], n), { at: [0.5, top, z - 0.33], color: IRON }); b.add('metal', lathe([[0.1, 0], [0.11, 0.015], [0.1, 0.03], [0.09, 0.07], [0.05, 0.1], [0.015, 0.11], [0.02, 0.14], [0, 0.15]], n), { at: [0.85, top, z - 0.3], color: GOLD, kind: -0.25 });
+  for (let k = 0; k < 5; k++) b.box('metal', 1.3 + (k % 2) * 0.014, top + 0.012 + k * 0.014, z + 0.18, 0.42, 0.009, 0.3, { rot: [0, 0.1 - k * 0.05, 0], color: COPPER, kind: -0.15, b: 0, solid: false });
+  b.add('metal', lathe([[0.1, 0], [0.1, 0.02], [0.085, 0.03], [0.08, 0.09], [0.03, 0.13], [0.03, 0.16], [0, 0.17]], n), { at: [1.0, top, z - 0.33], color: IRON }); b.add('metal', lathe([[0.1, 0], [0.11, 0.015], [0.1, 0.03], [0.09, 0.07], [0.05, 0.1], [0.015, 0.11], [0.02, 0.14], [0, 0.15]], n), { at: [-1.2, top, z + 0.1], color: GOLD, kind: -0.25 });
   b.shade(1.1, fine ? 11 : 7); return part(b, mats, 'desk');
 }
 /** Keys of the typewriter, in two halves that go down by turns. */
@@ -65,9 +65,9 @@ export function buildCapsule(mats: Mats, fine: boolean) {
 /** A drawer with its box and cards: it stands in front of the one of the wall and slides out. */
 export function buildDrawer(mats: Mats, fine: boolean) {
   const b = new Builder(fine), w = CELL.w - 0.05, h = CELL.h - 0.05, L = 0.95;
-  b.add('wood', plate([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]], 0.1, 0.022), { at: [0, 0, -0.04], color: [0.36, 0.2, 0.095] }); for (const s of [-1, 1]) b.box('wood', s * (w / 2 - 0.05), -0.03, -L / 2, 0.035, h - 0.1, L, { color: WALNUT, b: 0, solid: false }); b.box('wood', 0, -h / 2 + 0.05, -L / 2, w - 0.1, 0.03, L, { color: WALNUT, b: 0, solid: false });
+  b.add('wood', plate([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]], 0.1, 0.022), { at: [0, 0, -0.04], color: [0.27, 0.15, 0.072] }); for (const s of [-1, 1]) b.box('wood', s * (w / 2 - 0.05), -0.03, -L / 2, 0.035, h - 0.1, L, { color: WALNUT, b: 0, solid: false }); b.box('wood', 0, -h / 2 + 0.05, -L / 2, w - 0.1, 0.03, L, { color: WALNUT, b: 0, solid: false });
   for (let k = 0; k < 9; k++) b.box('metal', (k % 3) * 0.006, -0.015 + (k % 2) * 0.01, -0.14 - k * 0.085, w - 0.17, h - 0.14, 0.012, { rot: [-0.1, 0, 0], color: k % 4 === 1 ? COPPER : IVORY, kind: k % 4 === 1 ? -0.2 : -1, b: 0, solid: false });
-  b.add('metal', plate([[-0.17, 0.035], [0.17, 0.035], [0.17, 0.155], [-0.17, 0.155]], 0.02, 0.005), { at: [0, 0, 0.055], color: BRASS, kind: -0.1 }); b.box('metal', 0, 0.095, 0.078, 0.29, 0.075, 0.006, { color: IVORY, kind: -1, b: 0, solid: false }); b.add('metal', turned([[0.03, 0], [0.03, 0.035], [0.05, 0.05], [0.045, 0.085], [0, 0.095]], fine ? 12 : 7, 0.006), { at: [0, -0.075, 0.06], color: BRASS, kind: -0.1 }); return part(b, mats, 'drawer');
+  b.add('metal', plate([[-0.17, 0.035], [0.17, 0.035], [0.17, 0.155], [-0.17, 0.155]], 0.02, 0.005), { at: [0, 0, 0.055], color: BRASS, kind: -0.1 }); b.box('stone', 0, 0.095, 0.078, 0.29, 0.075, 0.006, { color: [0.5, 0.42, 0.26], kind: KIND.paint, b: 0, solid: false }); b.add('metal', turned([[0.03, 0], [0.03, 0.035], [0.05, 0.05], [0.045, 0.085], [0, 0.095]], fine ? 12 : 7, 0.006), { at: [0, -0.075, 0.06], color: BRASS, kind: -0.1 }); return part(b, mats, 'drawer');
 }
 /** Shade of enamel on its cable. The origin is where it hangs from. */
 export function buildLamp(mats: Mats, fine: boolean) {
@@ -81,13 +81,13 @@ export function buildShutter(mats: Mats, fine: boolean) {
 
 /** Where the plug of a cord goes in: `side` -1 or 1 of the horn of a booth. */
 export const jackAt = (booth: number, side: number): P3 => [BOOTH.xs[booth] + side * 0.66, BOOTH.hornY + 0.1, BOOTH.front + 0.2];
-const COLOURS: RGB[] = [[0.95, 0.5, 0.1], [0.2, 0.75, 0.55], [0.85, 0.22, 0.12], [0.75, 0.68, 0.45]];
+const COLOURS: RGB[] = [[1.9, 0.85, 0.14], [0.2, 0.75, 0.55], [1.5, 0.3, 0.14], [0.75, 0.68, 0.45]];
 interface Cord { rope: Rope; rows: Float32Array; a: P3; b: P3; on: number; fall: number; live: boolean }
 /** Cords that join what two witnesses said: silk, with plugs. They sag, and a wrong one lets go and falls. */
 export class Cords {
   group = new THREE.Group(); plugs: THREE.InstancedMesh; list: Cord[]; private m = new THREE.Matrix4(); private none = new THREE.Matrix4().makeScale(0, 0, 0);
   constructor(mats: Mats, fine: boolean) {
-    this.list = COLOURS.map((c) => { const rope = new Rope(mats.rope, 0.032, fine ? 34 : 18, fine ? 8 : 5, c as unknown as number[]); rope.mesh.visible = false; rope.mesh.castShadow = false; this.group.add(rope.mesh); return { rope, rows: new Float32Array(9 * STRIDE), a: [0, 0, 0], b: [0, 0, 0], on: 0, fall: -1, live: false }; });
+    this.list = COLOURS.map((c) => { const rope = new Rope(mats.rope, 0.042, fine ? 34 : 18, fine ? 8 : 5, c as unknown as number[]); rope.mesh.visible = false; rope.mesh.castShadow = false; this.group.add(rope.mesh); return { rope, rows: new Float32Array(9 * STRIDE), a: [0, 0, 0], b: [0, 0, 0], on: 0, fall: -1, live: false }; });
     const b = new Builder(fine); b.add('metal', turned([[0.02, -0.08], [0.02, 0], [0.045, 0.01], [0.05, 0.12], [0.035, 0.17], [0.03, 0.22], [0, 0.22]], fine ? 12 : 7, 0.005), { color: BRASS, kind: -0.2 }); this.plugs = new THREE.InstancedMesh(b.geometry('metal'), mats.metal, 8); this.plugs.frustumCulled = false; this.plugs.castShadow = false; this.group.add(this.plugs); this.group.name = 'cords';
   }
   /** Cords that stay: [booth, booth]. The same booth twice = a loop from one side to the other. */

@@ -42,8 +42,8 @@ export function fluteMaterial(u: Uniforms, open: { value: number[] }) {
     fragmentShader: `uniform float uTime; uniform sampler2D uFoamTex; varying vec3 vP; varying vec2 vQ; varying float vO; ${LAMP_GLSL} void main(){
       float k=vQ.x*15., f=fract(k)-.5, ridge=f*2., px=fwidth(k); vec3 V=normalize(cameraPosition-vP), N=normalize(vec3(ridge*.75,0.,1.)); float e=pow(1.-max(dot(N,V),0.),2.);
       float dirt=texture2D(uFoamTex,vQ*vec2(.3,.24)).b, flute=mix(.5+.5*cos(f*6.2832),.5,clamp(px*.7,0.,1.));
-      vec3 idle=vec3(.018,.050,.040)*(.5+dirt)+vec3(.060,.110,.088)*flute*(.35+.65*vQ.y)+vec3(.16,.105,.045)*(1.-vQ.y)*.22, lit=vec3(.34,.20,.075)*(.25+.75*flute)*(.45+.55*vQ.y);
-      vec3 m=lampMirror(vP,reflect(-V,N),.16,7)*.05; float a=mix(.72+.16*flute,.13+.12*flute+.10*e,vO);
+      vec3 idle=vec3(.018,.050,.040)*(.5+dirt)+vec3(.060,.110,.088)*flute*(.35+.65*vQ.y)+vec3(.16,.105,.045)*(1.-vQ.y)*.22, lit=vec3(.30,.19,.08)*(.25+.75*flute)*(.35+.65*vQ.y);
+      vec3 m=lampMirror(vP,reflect(-V,N),.16,7)*.05; float a=mix(.74+.16*flute,.05+.07*flute+.10*e,vO);
       gl_FragColor=vec4(mix(idle,lit,vO)+m/(1.+2.*m.r)+vec3(.05,.12,.10)*e,a); }`,
   });
 }

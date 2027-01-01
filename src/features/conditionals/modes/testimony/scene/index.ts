@@ -82,11 +82,11 @@ export function createRecordsScene(canvas: HTMLCanvasElement, { quality = 'auto'
   Object.assign(key.shadow.camera, { left: -14.5, right: 14.5, top: 10, bottom: -10, near: 6, far: 54 }); key.shadow.bias = -0.0006;
   const fill = new THREE.DirectionalLight(new THREE.Color(1, 0.9, 0.74), 0.34); fill.position.set(-3, 8, 24);
   const lamp = (x: number, y: number, z: number, c: [number, number, number], power: number, far: number) => { const l = new THREE.PointLight(new THREE.Color(...c), power, far, 2); l.position.set(x, y, z); return l; }, WARM: [number, number, number] = [1, 0.6, 0.27];
-  const swing = lamp(LAMP.x, LAMP.hang - LAMP.length - 0.25, LAMP.z, [1, 0.74, 0.42], 26, 9), voice = lamp(0, 2.9, -2.1, [1, 0.72, 0.4], 0, 6), lamps = [lamp(-8.2, 4.6, 0.6, WARM, 46, 13), lamp(8.2, 4.6, 0.6, WARM, 46, 13), swing, voice, lamp(0, 5.4, 0.2, WARM, 26, 11)];
+  const swing = lamp(LAMP.x, LAMP.hang - LAMP.length - 0.25, LAMP.z, [1, 0.74, 0.42], 34, 9), voice = lamp(0, 2.9, -2.1, [1, 0.72, 0.4], 0, 6), lamps = [lamp(-8.2, 4.6, 0.6, WARM, 46, 13), lamp(8.2, 4.6, 0.6, WARM, 46, 13), swing, voice, lamp(0, 6.6, 1.8, WARM, 34, 13)];
   scene.add(key, key.target, fill, ...lamps); scene.traverse((o) => { if ((o as THREE.Light).isLight) o.layers.enableAll(); }); scene.environmentIntensity = 0.44; let env = createEnvironment(renderer); scene.environment = env.texture;
 
   // ---------------------------------------------------------------- state
-  const V = new THREE.Vector3(), A = new THREE.Vector3(), B = new THREE.Vector3(), K = new THREE.Color(), UP = new THREE.Vector3(0, 0, 1);
+  const V = new THREE.Vector3(), A = new THREE.Vector3(), B = new THREE.Vector3(), K = new THREE.Color(), UP = new THREE.Vector3(0, 0, 1), HUE = new THREE.Color();
   const ways = ([-1, 1] as const).map((s) => new THREE.CatmullRomCurve3(tubePath(s).map((p) => new THREE.Vector3(...p)))), wayOf = (s: -1 | 1) => ways[s < 0 ? 0 : 1];
   let post: Post, frame: Frame = { width: canvas.clientWidth || 960, height: canvas.clientHeight || 540 }, show: Room = IDLE, act: Act | null = null, crew: (Person | null)[] = [], kit: Awaited<ReturnType<typeof loadPeople>> | null = null;
   let time = 40, last = 0, paused = false, dirty = true, ready = false, lost = false, disposed = false, calm = reducedMotion, warm = 0, alarm = 0, chosen = 0, shake = 0, struck = [0, 0], rise = 0, slide = 0, strokes = 0, wave = -1, flash = -1, kick = 0, say = 0;
@@ -94,7 +94,7 @@ export function createRecordsScene(canvas: HTMLCanvasElement, { quality = 'auto'
 
   function people() {
     for (const p of crew) p?.dispose(); crew = []; if (!kit) return;
-    crew = show.who.map((w, i) => { const p = kit!.create(kindOf(w), indexOf(w)); p.root.position.set(BOOTH.xs[i], BOOTH.floor, BOOTH.front - 0.78); p.root.rotation.y = -BOOTH.xs[i] * 0.045; p.root.scale.multiplyScalar(PERSON_SIZE); lightPerson(p.root); p.setLod(1); o3(p.root, (m) => { m.castShadow = false; }); p.play('idle', { at: i * 0.27, fade: 0 }); scene.add(p.root); return p; }); dirty = true;
+    crew = show.who.map((w, i) => { const p = kit!.create(kindOf(w), indexOf(w)); p.root.position.set(BOOTH.xs[i], BOOTH.floor, BOOTH.front - 0.72); p.root.rotation.y = -BOOTH.xs[i] * 0.045; p.root.scale.multiplyScalar(PERSON_SIZE); lightPerson(p.root); p.setLod(1); o3(p.root, (m) => { m.castShadow = false; }); p.play('idle', { at: i * 0.27, fade: 0 }); scene.add(p.root); return p; }); dirty = true;
   }
   const loadingPeople = loadPeople(renderer, { lite: !T.fine }).then((k) => { if (disposed) { k.dispose(); return; } kit = k; people(); });
 
@@ -143,7 +143,7 @@ export function createRecordsScene(canvas: HTMLCanvasElement, { quality = 'auto'
   function put(dt: number) {
     const k = (r: number) => 1 - Math.exp(-dt * r);
     say += ((show.speaking === null ? 0 : 1) - say) * k(7);
-    for (let i = 0; i < 4; i++) { const on = show.speaking === i, s = show.signals[i] ?? 'shut'; open.value[i] += ((on ? 1 : s === 'shut' || !show.who[i] ? 0 : s === 'open' ? 0.42 : 0.58) - open.value[i]) * k(6); const g = LIT.booth[i]; gain.value[g] += ((on ? 1.25 : !show.who[i] ? 0.05 : s === 'shut' ? 0.16 : 0.5) - gain.value[g]) * k(6); blink[i] = on && !calm ? 0.8 + 0.2 * Math.sin(time * 9) : 1; const c = on && s !== 'honest' && s !== 'liar' && s !== 'slow' ? [3.2, 1.7, 0.6] : SIGNAL[show.who[i] ? s : 'shut']; bulbs.getColorAt(i, K); bulbs.setColorAt(i, K.lerp(new THREE.Color(...(c as [number, number, number])).multiplyScalar(blink[i]), k(9))); if (on) voice.position.x = BOOTH.xs[i]; }
+    for (let i = 0; i < 4; i++) { const on = show.speaking === i, s = show.signals[i] ?? 'shut'; open.value[i] += ((on ? 1 : s === 'shut' || !show.who[i] ? 0 : s === 'open' ? 0.42 : 0.58) - open.value[i]) * k(6); const g = LIT.booth[i]; gain.value[g] += ((on ? 1.25 : !show.who[i] ? 0.05 : s === 'shut' ? 0.16 : 0.5) - gain.value[g]) * k(6); blink[i] = on && !calm ? 0.8 + 0.2 * Math.sin(time * 9) : 1; const c = on && s !== 'honest' && s !== 'liar' && s !== 'slow' ? [3.2, 1.7, 0.6] : SIGNAL[show.who[i] ? s : 'shut']; bulbs.getColorAt(i, K); bulbs.setColorAt(i, K.lerp(HUE.setRGB(...(c as [number, number, number])).multiplyScalar(blink[i]), k(9))); if (on) voice.position.x = BOOTH.xs[i]; }
     bulbs.instanceColor!.needsUpdate = true; voice.intensity = 15 * say;
     if (wave >= 0) { wave += dt; if (wave > 4) wave = -1; } const lit = new Set(Array.from({ length: show.records }, (_, e) => tagOf(e))), hot = new Set(show.picked.map(tagOf));
     for (let q = 0; q < tags.count; q++) { const col = Math.floor(q / BANK.rows) % BANK.cols, goal = hot.has(q) ? 2.6 : lit.has(q) ? 0.9 : wave >= 0 ? 2.4 * Math.exp(-(((wave * 4 - col - (q % BANK.rows) * 0.16) / 1.4) ** 2)) + 0.5 * ease((wave * 4 - col) / 3) : 0; glow[q] += (goal - glow[q]) * k(wave >= 0 ? 14 : 4); const pick = hot.has(q); tags.setColorAt(q, K.setRGB(glow[q] * (pick ? 0.3 : 1), glow[q] * (pick ? 1 : 0.52), glow[q] * (pick ? 0.75 : 0.14))); } tags.instanceColor!.needsUpdate = true;
@@ -154,7 +154,7 @@ export function createRecordsScene(canvas: HTMLCanvasElement, { quality = 'auto'
   }
   function step(dt: number, clock?: number) {
     time = clock ?? (time + dt) % 600; put(dt); u.uTime.value = time; warm = Math.max(0, warm - dt * 1.15); alarm = Math.max(0, alarm - dt * 1.7); if (chosen > 0) { chosen -= dt; if (chosen <= 0) marks.clearAll(); } marks.uGlow.value = calm ? 1 : 0.82 + 0.18 * Math.sin(time * 5); for (const p of crew) p?.update(dt);
-    post.look.warm = 0.5 * Math.sin(Math.min(1, warm) * Math.PI) * (calm ? 0.5 : 1); post.look.alarm = 0.7 * Math.sin(Math.min(1, alarm) * Math.PI) * (calm ? 0.6 : 1);
+    post.look.warm = 0.5 * Math.sin(Math.min(1, warm) * Math.PI) * (calm ? 0.5 : 1); post.look.alarm = 0.45 * Math.sin(Math.min(1, alarm) * Math.PI) * (calm ? 0.6 : 1);
   }
   function draw() { renderer.info.reset(); renderer.shadowMap.needsUpdate = true; camera.layers.set(0); renderer.setRenderTarget(post.main); renderer.clear(); renderer.render(scene, camera); post.takeGrab(camera); camera.layers.set(1); renderer.setRenderTarget(post.main); renderer.render(scene, camera); post.finish(camera); }
   function render(dt: number, clock?: number) {
@@ -212,9 +212,9 @@ function fluteGeometry() {
   g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('aBooth', new THREE.Float32BufferAttribute(a, 1)); g.setIndex(idx); return g;
 }
 /** A breath of steam: soft round points that rise and open. */
-function puffs(n = 26) {
+function puffs(n = 44) {
   const g = new THREE.BufferGeometry(), seed = Float32Array.from({ length: n * 3 }, (_, i) => (Math.sin(i * 91.7 + 3) * 43758.5) % 1), uni = { uAt: { value: new THREE.Vector3() }, uAge: { value: 9 }, uSize: { value: 620 } }; g.setAttribute('position', new THREE.BufferAttribute(seed, 3)); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 99);
-  const mesh = new THREE.Points(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: uni, vertexShader: 'uniform vec3 uAt; uniform float uAge,uSize; varying float vA; void main(){ vec3 s=position; float t=max(0.,uAge-abs(s.x)*.35), o=1.-exp(-t*3.); vec3 p=uAt+vec3(s.x*.9,abs(s.y)*.5+.25,s.z*.35+.25)*o*.9; p.y+=t*.35; vA=smoothstep(0.,.08,t)*exp(-t*2.1)*.34; vec4 q=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*q; gl_PointSize=uSize*(.10+.34*o)*projectionMatrix[1][1]*.5/-q.z; }', fragmentShader: 'varying float vA; void main(){ float d=length(gl_PointCoord-.5)*2.; gl_FragColor=vec4(vec3(.62,.55,.44),vA*smoothstep(1.,0.,d)); }' })); mesh.visible = false;
+  const mesh = new THREE.Points(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: uni, vertexShader: 'uniform vec3 uAt; uniform float uAge,uSize; varying float vA; void main(){ vec3 s=position; float t=max(0.,uAge-abs(s.x)*.35), o=1.-exp(-t*3.); vec3 p=uAt+vec3(s.x*.9,abs(s.y)*.5+.25,s.z*.35+.25)*o*.9; p.y+=t*.35; vA=smoothstep(0.,.08,t)*exp(-t*1.9)*.15; vec4 q=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*q; gl_PointSize=uSize*(.22+.62*o)*projectionMatrix[1][1]*.5/-q.z; }', fragmentShader: 'varying float vA; void main(){ float d=length(gl_PointCoord-.5)*2.; gl_FragColor=vec4(vec3(.62,.55,.44),vA*smoothstep(1.,0.,d)); }' })); mesh.visible = false;
   return { mesh, at(x: number, y: number, z: number) { uni.uAt.value.set(x, y, z); uni.uAge.value = 0; mesh.visible = true; }, step(dt: number) { uni.uAge.value += dt; if (uni.uAge.value > 2.6) mesh.visible = false; } };
 }
 export type RecordsScene = ReturnType<typeof createRecordsScene>;

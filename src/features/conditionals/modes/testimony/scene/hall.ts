@@ -58,7 +58,7 @@ function bank(b: Builder, s: 1 | -1, fine: boolean) {
     const x = s * (x0 + (i + 0.5) * CELL.w), y = y0 + (j + 0.5) * CELL.h, q = ((i * 7 + j * 13 + (s > 0 ? 3 : 0)) % 9) / 9, tone: RGB = [OAK[0] * (0.62 + q * 0.5), OAK[1] * (0.6 + q * 0.5), OAK[2] * (0.6 + q * 0.5)], g = front(i, j);
     g.uv = []; for (let k = 0; k < g.p.length; k += 3) g.uv.push(q * 3.1 + g.p[k + 1] * 0.9, q * 5.3 + i * 0.37 + g.p[k] * 0.5); // the grain runs along the drawer
     b.add('wood', g, { at: [x, y, z - 0.05], color: tone });
-    if (fine || j < 10) { b.add('metal', frame, { at: [x, y + 0.095, z + 0.035], color: BRASS, kind: -0.1 }); b.add('metal', card, { at: [x, y + 0.095, z + 0.051], color: CARD, kind: -1 }); b.add('metal', pull, { at: [x, y - 0.075, z + 0.035], color: GOLD }); }
+    if (fine || j < 10) { b.add('metal', frame, { at: [x, y + 0.095, z + 0.035], color: BRASS, kind: -0.1 }); b.add('stone', card, { at: [x, y + 0.095, z + 0.051], color: CARD, kind: KIND.paint }); b.add('metal', pull, { at: [x, y - 0.075, z + 0.035], color: GOLD }); }
   }
   for (let i = 0; i <= cols; i += 2) b.box('metal', s * (x0 + i * CELL.w), (y0 + y1) / 2, z + 0.03, 0.06, y1 - y0, 0.09, { color: i % 4 ? BRONZE : BRASS, b: 0.012, solid: false });
   // rail and ladder
@@ -73,8 +73,9 @@ function booth(b: Builder, i: number, fine: boolean) {
   b.box('stone', x, (floor + top) / 2, back - 0.05, w + 0.3, top + 0.3, 0.12, { color: [0.055, 0.12, 0.09], kind: KIND.marble, b: 0, solid: false }); for (const s of [-1, 1]) b.box('stone', x + s * (hw + 0.03), (top + 0.4) / 2, (front + back) / 2, 0.1, top + 0.4, d, { color: [0.05, 0.1, 0.075], kind: KIND.marble, b: 0 });
   b.box('stone', x, floor - 0.06, (front + back) / 2, w, 0.1, d, { color: DARK, b: 0 }); b.box('metal', x, top + 0.36, (front + back) / 2, w, 0.06, d, { color: BRONZE, b: 0 });
   // light of the booth: a fan of glass over the head of the witness and two bars
-  for (let k = -3; k <= 3; k++) { const a = k * 0.34; b.add('glow', strip([Math.sin(a) * 0.3, Math.cos(a) * 0.3], [Math.sin(a) * 0.74, Math.cos(a) * 0.74], 0.1, 0.04, 0.008), { at: [x, top - 0.72, back + 0.04], color: [3.2, 1.55, 0.5], kind: LIT.booth[i] }); }
-  for (const s of [-1, 1]) b.box('glow', x + s * (hw - 0.16), (sill + top) / 2 - 0.2, back + 0.05, 0.05, top - sill - 0.9, 0.04, { color: [2.6, 1.25, 0.4], kind: LIT.booth[i], b: 0, solid: false });
+  for (let k = -3; k <= 3; k++) { const a = k * 0.34; b.add('glow', strip([Math.sin(a) * 0.3, Math.cos(a) * 0.3], [Math.sin(a) * 0.74, Math.cos(a) * 0.74], 0.1, 0.04, 0.008), { at: [x, top - 0.72, back + 0.04], color: [1.9, 0.85, 0.24], kind: LIT.booth[i] }); }
+  b.box('glow', x, (sill + top) / 2 - 0.3, back + 0.03, w - 0.62, top - sill - 1.0, 0.02, { color: [0.62, 0.3, 0.095], kind: LIT.booth[i], b: 0, solid: false }); for (const q of [-1, 0, 1]) b.box('metal', x + q * 0.33, (sill + top) / 2 - 0.3, back + 0.06, 0.03, top - sill - 1.0, 0.03, { color: BRONZE, b: 0, solid: false }); // alabaster behind the witness
+  for (const s of [-1, 1]) b.box('glow', x + s * (hw - 0.16), (sill + top) / 2 - 0.2, back + 0.05, 0.05, top - sill - 0.9, 0.04, { color: [1.7, 0.8, 0.24], kind: LIT.booth[i], b: 0, solid: false });
   // counter: marble with a frame, and the horn that comes out of it
   b.box('stone', x, sill / 2 + 0.02, front - 0.1, w, sill - 0.04, 0.34, { color: GREEN, kind: KIND.marble, b: 0.03 }); b.box('wood', x, sill + 0.03, front - 0.02, w + 0.02, 0.09, 0.62, { color: WALNUT, b: 0.025 }); b.box('metal', x, sill - 0.05, front + 0.1, w, 0.06, 0.08, { color: BRASS, b: 0.015, solid: false }); b.box('metal', x, 0.16, front + 0.1, w, 0.3, 0.08, { color: BRONZE, b: 0.02, solid: false });
   const hx = x, hy = BOOTH.hornY, hz = front + 0.09;
@@ -93,13 +94,14 @@ function booth(b: Builder, i: number, fine: boolean) {
 function works(b: Builder, fine: boolean) {
   const z = BOOTH.front; b.box('stone', 0, 4.42, -3.8, 9.1, 0.34, 1.5, { color: DARK, kind: KIND.marble, b: 0.04 }); b.box('metal', 0, 4.63, -3.72, 9.2, 0.1, 1.62, { color: BRASS, b: 0.025, solid: false }); b.box('metal', 0, 4.25, -3.76, 9.1, 0.06, 1.56, { color: BRONZE, b: 0.015, solid: false });
   b.box('stone', 0, 2.3, -4.62, 9.6, 4.5, 0.1, { color: DARK, b: 0 }); for (const x of [-2.36, 0, 2.36]) { b.box('stone', x, 2.1, -3.75, 0.24, 4.3, 1.62, { color: DARK, kind: KIND.marble, b: 0.03 }); b.box('metal', x, 2.35, -2.91, 0.1, 4.0, 0.1, { color: BRASS, b: 0.02, solid: false }); }
+  for (const x of BOOTH.xs) { b.box('stone', x, 3.92, -3.12, 2.14, 0.72, 0.2, { color: GREEN, kind: KIND.marble, b: 0.03 }); for (const s of [-1, 1]) for (let k = 0; k < 3; k++) b.box('metal', x + s * (0.99 - k * 0.09), 3.92, -3.0, 0.03, 0.6 - k * 0.12, 0.04, { color: k & 1 ? BRONZE : BRASS, b: 0.008, solid: false }); }
   for (const x of [-2.36, 2.36]) gauge(b, x, 4.05, z + 0.12, 0.2, x * 0.3); fan(b, 0, 4.66, z - 0.25, 0, 0.62, 9); for (const x of [-3.54, 3.54]) fan(b, x, 4.66, z - 0.3, 0, 0.4, 7);
   b.box('stone', 0, 0.09, -2.55, 9.5, 0.18, 1.0, { color: PALE, b: 0.03 }); b.box('metal', 0, 0.17, -2.06, 9.5, 0.05, 0.05, { color: BRASS, b: 0.01, solid: false });
   for (const s of [-1, 1] as const) {
     const c = new THREE.CatmullRomCurve3(tubePath(s).map((p) => new THREE.Vector3(...p))), up = new THREE.Vector3(0, 0, 1), q = new THREE.Quaternion(), ring = turned([[0.15, -0.06], [0.2, -0.05], [0.2, 0.05], [0.15, 0.06]], fine ? 18 : 10, 0.01);
     for (let k = 0; k <= 12; k++) { const t = 0.02 + (k / 12) * 0.97, p = c.getPointAt(t), M = new THREE.Matrix4().makeRotationFromQuaternion(q.setFromUnitVectors(up, c.getTangentAt(t))).setPosition(p); b.add('metal', ring, { matrix: M, color: k % 2 ? BRASS : COPPER, kind: -0.05 }); }
-    b.box('metal', s * 4.92, 3.05, 0.2, 0.06, 0.06, 1.4, { color: BRONZE, b: 0, solid: false }); for (const x of [7.2, 9.6, 12]) b.box('metal', s * x, 4.5, BANK.z + 0.24, 0.06, 0.08, 0.5, { color: BRONZE, b: 0, solid: false });
-    b.add('metal', lathe([[0, -0.42], [0.1, -0.36], [0.22, -0.16], [0.22, 0.16], [0.1, 0.36], [0, 0.42]], 14), { at: [s * 4.92, 1.6, 0.98], color: COPPER, kind: 0.05 }); pipe(b, [[s * 4.92, 0, 0.98], [s * 4.92, 2.2, 0.98]], 0.07, 0.08, COPPER); gauge(b, s * 4.92, 1.6, 1.2, 0.15, s * 0.8);
+    b.box('metal', s * 4.92, 3.05, -1.45, 0.06, 0.06, 3.0, { color: BRONZE, b: 0, solid: false }); for (const x of [7.2, 9.6, 12]) b.box('metal', s * x, 4.5, BANK.z + 0.24, 0.06, 0.08, 0.5, { color: BRONZE, b: 0, solid: false });
+    b.add('metal', lathe([[0, -0.42], [0.1, -0.36], [0.22, -0.16], [0.22, 0.16], [0.1, 0.36], [0, 0.42]], 14), { at: [s * 5.42, 0.95, 0.2], color: COPPER, kind: 0.05 }); pipe(b, [[s * 5.42, 0, 0.2], [s * 5.42, 1.5, 0.2], [s * 5.1, 1.75, 0.16]], 0.06, 0.08, COPPER); gauge(b, s * 5.42, 0.98, 0.42, 0.14, s * 0.8);
   }
   void tube;
 }
