@@ -65,6 +65,18 @@ git merge origin/claude/consequence-ciudad
 
 - Si `sea.ts` no cambió en tu rama, entra sin conflictos. En `scene/index.ts` son solo las 3 líneas de arriba.
 - Después: `npx tsc -b --noEmit` y las pruebas de escena, compuerta y ascensor.
+- Comprobado el 1 de enero de 2027, 06:40 UTC: Deduction (`7e59a12`), tutorial (`6fe804e`), nombres (`a16efbc`) y ciudad se unen sobre
+  `10c95f9` sin conflictos, y pasan `tsc`, `npm run build` y `npm run test:conditionals`.
+
+## Cuándo se publica
+
+El usuario decidió (1 de enero de 2027) que la ciudad salga **con el juego completo**, cuando todo el proyecto termine. No se publica
+por separado ni antes. Antes de subir el juego a `main`:
+
+- [ ] Esta rama unida al juego.
+- [ ] Repetidas las pruebas de escena, compuerta y ascensor con todo unido.
+- [ ] Fluidez vista en un computador y un celular reales.
+- [ ] El usuario confirma que el juego está terminado y se publica.
 
 ## Mensaje para Claude Code
 
