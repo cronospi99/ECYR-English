@@ -1,4 +1,4 @@
-# Temporary: looks at the Consequence Engine tutorial in a real browser. Only on this branch; removed before merging.
+# Temporary: removes the references that the checks of the tutorial left. Deleted in the next commit.
 name: Tutorial de Consequence Engine
 on:
   push:
@@ -6,38 +6,10 @@ on:
     paths: ['scripts/conditionals-tutorial-ci/**']
 permissions:
   contents: write
-concurrency:
-  group: tutorial-consecuencias
-  cancel-in-progress: true
 jobs:
-  plan:
+  clean:
     runs-on: ubuntu-latest
-    outputs: { jobs: "${{ steps.r.outputs.jobs }}" }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: scripts/conditionals-tutorial-ci }
-      - id: r
-        run: echo "jobs=$(jq -c . scripts/conditionals-tutorial-ci/jobs.json)" >> "$GITHUB_OUTPUT"
-  run:
-    needs: plan
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix: { job: "${{ fromJson(needs.plan.outputs.jobs) }}" }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm }
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-      - name: Trabajo
-        env: { CMD: "${{ matrix.job.run }}" }
-        run: mkdir -p out && (bash -c "$CMD" 2>&1 | tee out/log.txt) || true
-      # The results go to a reference that is not a branch: nothing is deployed and the list of branches stays clean.
-      - name: Resultados
-        env: { NAME: "${{ matrix.job.name }}" }
-        run: |
-          cd out && git init -q && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "$NAME"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/tutorial/$NAME"
+      - run: git ls-remote origin 'refs/tutorial/*' | cut -f2 | while read -r ref; do git push origin --delete "$ref"; done
