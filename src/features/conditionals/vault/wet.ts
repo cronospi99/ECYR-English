@@ -56,9 +56,10 @@ export function agedMetal(u: Uniforms) {
     before(s, r);
     s.fragmentShader = s.fragmentShader.replace('vec3(.062,.140,.105)*(.55+.8*t.b)', 'mix(vec3(.050,.105,.082),vec3(.085,.285,.255),smoothstep(.35,.7,t.b))*(.5+.8*t.b)').replace('float green=smoothstep(.52,.86,', 'float green=smoothstep(.60,.76,')
       .replace('#include <opaque_fragment>', `{ vec3 k=reflectedLight.directSpecular; outgoingLight-=k-k/(1.+.55*max(k.r,max(k.g,k.b))); } // a lamp on polished copper glows, it does not burn
+        { vec3 c=outgoingLight; float k=smoothstep(.04,.75,c.r); c.g=max(c.g,c.r*mix(.37,.53,k)); c.b=max(c.b,c.r*mix(.17,.29,k)); c.r*=1.-.16*k; float l=dot(c,vec3(.3,.59,.11)); outgoingLight=mix(vec3(l),c,.86); } // brown in the shade, rose gold in the light, never orange paint
         #include <opaque_fragment>`);
   };
-  m.customProgramCacheKey = () => 'vault-metal';
+  m.customProgramCacheKey = () => 'vault-metal-2';
   return m;
 }
 /** Black marble with clearer veins. */
@@ -71,7 +72,8 @@ export function veined(u: Uniforms) {
 /** The drowned city behind the great window, kept dim: the title goes in front. */
 export function city(u: Uniforms, fine: boolean) {
   const shape = new THREE.Shape(archLine(WINDOW.w / 2, WINDOW.h).map(([x, y]) => new THREE.Vector2(x, y))), g = new THREE.ShapeGeometry(shape, 1).translate(WINDOW.x, WINDOW.y, 0.07), m = seaMaterial(u, fine);
-  m.fragmentShader = m.fragmentShader.replace('city(p*.62', 'city(p*1.02').replace('city(p*.78', 'city(p*1.25').replace('city(p,6.6', 'city(p*1.5,6.6').replace('gl_FragColor=vec4(c*1.15,1.);', 'gl_FragColor=vec4(c*vec3(.42,.47,.46)*smoothstep(-1.5,3.,vP.y),1.);');
+  m.fragmentShader = m.fragmentShader.replace('city(p*.62', 'city(p*1.9').replace('city(p*.78', 'city(p*2.3').replace('city(p,6.6', 'city(p*2.7,6.6').replace('gl_FragColor=vec4(c*1.15,1.);', 'gl_FragColor=vec4(c*vec3(.31,.37,.365)*smoothstep(-1.5,3.,vP.y),1.);')
+    .replace('mist*.36,t.x*.94', 'mist*.60,t.x*.72').replace('mist*.22+vec3(.002,.012,.013),t.x*.95', 'mist*.46,t.x*.78').replace('t.y*.72', 't.y*.24').replace('t.y*.80', 't.y*.26').replace('t.y*.5;', 't.y*.18;');
   const mesh = new THREE.Mesh(g, m); mesh.name = 'city'; return mesh;
 }
 /** Wet black marble. With a mirror it shows the room upside down; without one, the lamps as streaks. */
@@ -106,13 +108,13 @@ const HEIGHT = /* glsl */ `
 uniform float uTime,uFront,uLevel,uHead,uReach,uPower,uLeaf;
 // height of the water over the floor; f = how much of it there is here; j = how much of it falls from the door
 float flood(vec2 p, out float f, out float j){
-  float z=max(p.y,0.), t=uTime, ax=abs(p.x), wide=2.5+.62*z;
-  float lat=smoothstep(wide,wide*.5,ax), gap=${HINGE.x.toFixed(2)}+(z-.1)*cos(uLeaf)/max(.05,sin(uLeaf)); lat*=smoothstep(gap-.5,gap+.7,p.x); // only past the free edge of the leaf
-  float k=clamp(1.-z/uReach,0.,1.), pr=p.y<0.?1.:k*k*(1.7-.7*k);
+  float z=max(p.y,0.), t=uTime, ax=abs(p.x), side=p.x<0.?0.:2.1, wide=2.55+.34*z+min(z,1.2)*(.30*sin(z*2.9-t*9.+side)+.22*sin(z*6.7-t*15.+side*2.)+.12*sin(z*12.-t*23.));
+  float q0=min(ax/wide,1.), lat=sqrt(max(0.,1.-q0*q0)), gap=${HINGE.x.toFixed(2)}+(z-.1)*cos(uLeaf)/max(.05,sin(uLeaf)); lat*=smoothstep(gap-.5,gap+.7,p.x); // only past the free edge of the leaf
+  float s0=clamp(z/uReach,0.,1.), k=1.-s0, pr=1.-s0*s0*(1.35-.35*s0);
   j=pr*lat; float rough=sin(p.x*2.3+t*3.1)*.5+sin(p.x*4.1-p.y*3.3+t*9.)*.3+sin(p.y*5.2-t*13.+p.x*1.7)*.35;
-  float jet=j*(uHead+.45*rough*(1.-.5*k))+(p.y<0.?.72:0.);
-  float a=p.x*.8, r=length(vec2(a,z))+.35*sin(p.x*1.3+1.)+.22*sin(p.x*3.1+t*1.5); f=p.y<0.?1.:smoothstep(uFront,uFront-1.1,r);
-  float roll=exp(-pow((r-uFront+1.1)/.8,2.))*.62*uPower, w=(.10+.05*uLevel)*(sin(r*2.7-t*7.)+.6*sin(r*4.9-t*10.+p.x*1.3)+.5*sin(p.x*2.2+t*2.4+p.y));
+  float jet=j*(uHead+rough*(.10+.55*s0))+(p.y<0.?.72:0.);
+  float a=p.x*.8, r=length(vec2(a,z))+.55*sin(p.x*.85+1.)+.34*sin(p.x*2.1+t*1.2+z*.6)+.20*sin(p.x*4.7-t*2.+z*1.4); f=p.y<0.?1.:smoothstep(uFront,uFront-1.1,r);
+  float roll=exp(-pow((r-uFront+1.1)/.8,2.))*(.55+.25*sin(p.x*1.7+t*2.))*uPower, w=(.10+.05*uLevel)*(sin(r*2.7-t*7.)+.6*sin(r*4.9-t*10.+p.x*1.3)+.5*sin(p.x*2.2+t*2.4+p.y));
   float back=exp(-z*.9)*smoothstep(7.,2.,ax)*.5*uPower; // it piles up against the wall
   return max(0.,(uLevel+roll+back+w*uPower)*f)+jet;
 }`;
@@ -139,7 +141,7 @@ void main(){
   vec3 a=texture2D(uWaterTex,run*.17+vec2(0.,-t*.95)).rgb, b=texture2D(uWaterTex,run*.41+vec2(.3+t*.07,-t*1.7)).rgb; vec2 s=(a.rg-.5)*1.2+(b.rg-.5)*.9; N=normalize(N+vec3(s.x,0.,s.y)*(.35+.25*uPower));
   vec2 uv=gl_FragCoord.xy/uRes; float z=eyeZ(gl_FragCoord.z); vec2 bend=N.xz*vec2(-.05,.045)*min(1.,vF.z*1.6); vec4 g=texture2D(uGrab,uv+bend); if(g.a<z) g=texture2D(uGrab,uv);
   float deep=clamp(g.a-z,0.,6.)+.18*vF.z; vec3 glow=lampLight(vP)*.022;
-  vec3 body=vec3(.0015,.019,.0160)+vec3(.007,.050,.042)*clamp(vF.z*.2,0.,1.)+glow*vec3(.5,.8,.5);
+  vec3 body=vec3(.0015,.019,.0160)+vec3(.007,.050,.042)*clamp(vF.z*.2,0.,1.)+glow*vec3(.5,.8,.5); vec3 amber=lampLight(vP)*vec3(1.,.62,.24)*(.035+.17*pow(1.-clamp(N.y,0.,1.),2.))*exp(-.22*vF.z); body+=amber*(.5+1.1*a.r); // lamplight crosses the thin parts
   vec3 c=g.rgb*exp(-deep*vec3(1.15,.42,.52)); c=mix(c,body,1.-exp(-deep*.85));
   float F=.03+.97*pow(1.-max(dot(N,V),0.),5.); F=min(F,.34); vec3 R=reflect(-V,N); R.y=abs(R.y);
   #ifdef MIRROR
@@ -148,10 +150,10 @@ void main(){
   vec3 lamp=lampMirror(vP,R,.34,7); c+=lamp/(1.+.4*lamp)*F*1.3+vec3(.02,.07,.06)*F;
   // foam: torn in the fall, thick at the front, thin veins behind
   float drop=smoothstep(.04,.45,vF.y); vec2 st=mix(vec2(1.),vec2(1.9,.42),drop); float n1=texture2D(uFoamTex,run*.15*st+vec2(0.,-t*.62)).r, n2=texture2D(uFoamTex,run*.39*st+vec2(.4,-t*1.15)).g, n3=texture2D(uFoamTex,run*.95*st+vec2(.1,-t*2.1)).g, n=n1*.5+n2*.4+n3*.26;
-  float edge=smoothstep(.95,.25,vF.x)+.0, fall=vF.y*(1.-vF.y)*2.5+.24*vF.y; float want=clamp(edge*1.1+fall*.62+.16*uPower,0.,1.);
-  float foam=smoothstep(1.02-want*.95,1.34-want*.80,n+.18); foam*=smoothstep(.02,.25,vF.x+vF.y); foam=clamp(foam,0.,.94);
-  vec3 lit=vec3(.115,.205,.185)*(.45+.75*max(N.y,0.))+lampLight(vP)*.13; lit*=(.35+.55*n2+.55*n3)*mix(.25,1.,smoothstep(-2.,.8,vP.z)); c=mix(c,lit,foam);
-  float al=max(smoothstep(.03,.28,vF.x+.35*(n-.5)),smoothstep(.02,.2,vF.y)); gl_FragColor=vec4(c,al*(1.-.9*smoothstep(.45,.95,uLine))); }`,
+  float edge=smoothstep(.92,.2,vF.x)*(1.-step(.3,vF.y)), rip=smoothstep(.55,.12,vF.y)*smoothstep(.0,.05,vF.y), crest=smoothstep(.10,.42,length(s))*smoothstep(.55,.95,N.y); float want=clamp(edge*1.05+rip*.62+.17*drop+.30*crest*uPower,0.,1.);
+  float foam=smoothstep(1.06-want*.92,1.36-want*.84,n+.18); foam=clamp(foam,0.,.96);
+  vec3 lit=vec3(.205,.345,.285)*(.42+.75*max(N.y,0.))+lampLight(vP)*.15; lit*=(.12+.72*n2+.72*n3)*mix(.25,1.,smoothstep(-2.,.8,vP.z)); c=mix(c,lit,foam);
+  float al=max(smoothstep(.12,.42,vF.x+.9*(n-.55)),smoothstep(.06,.30,vF.y+.34*(n-.55))); gl_FragColor=vec4(c,al*(1.-.9*smoothstep(.45,.95,uLine))); }`,
   });
   const mesh = new THREE.Mesh(g, m);
   mesh.name = 'flood'; mesh.frustumCulled = false; mesh.layers.set(1); mesh.renderOrder = 2; mesh.visible = false;
@@ -183,15 +185,19 @@ export function jets(u: Uniforms, w: Wet, count: number) {
     const a = Math.PI * (0.38 - 0.95 * ((k + 0.5 * r()) / count)) , R = 3.0, x = Math.cos(a), y = Math.sin(a), s = 1.5 + 2.4 * r();
     at.push(x * R, C.y + y * R, 0.3, r()); dir.push(x * 0.12 * s + (r() - 0.5) * 1.1, y * 0.2 * s + 0.5 * r(), 1.2 + s * (0.5 + r()));
   }
+  const streams = Math.round(count * 0.7);
+  for (let k = 0; k < streams; k++) { const a = Math.PI * (0.42 - 0.72 * ((k + r()) / streams)), R = 2.2 + 0.35 * r(), s = r(); at.push(Math.cos(a) * R, C.y + Math.sin(a) * R, 0.1, 1 + s); dir.push(0.5 + 1.5 * r(), 0.4 + 1.7 * r() * Math.max(0.2, Math.sin(a) + 0.6), 3 + 3.2 * r()); }
+  count += streams;
   g.setAttribute('aAt', new THREE.InstancedBufferAttribute(new Float32Array(at), 4)); g.setAttribute('aDir', new THREE.InstancedBufferAttribute(new Float32Array(dir), 3)); g.instanceCount = count;
   const m = new THREE.ShaderMaterial({
     uniforms: share(u, w), transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
-    vertexShader: `attribute vec4 aAt; attribute vec3 aDir; uniform float uLeak,uTime; varying vec2 vQ; varying float vS; varying vec3 vP;
+    vertexShader: `attribute vec4 aAt; attribute vec3 aDir; uniform float uLeak,uTime,uPower,uLeaf; varying vec2 vQ; varying float vS,vBig; varying vec3 vP;
       vec3 way(float s){ vec3 p=aAt.xyz+aDir*s*.75; p.y-=4.9*s*s*.55; return p; }
-      void main(){ float s=position.y+.5, on=smoothstep(aAt.w*.7,aAt.w*.7+.3,uLeak); s*=on; vec3 p=way(s), d=normalize(way(s+.03)-p), side=normalize(cross(d,cameraPosition-p)); float wob=.9+.1*sin(uTime*31.+aAt.w*40.);
-        p+=side*position.x*(.022+.20*s*s)*wob; p.y=max(p.y,.02); vQ=vec2(position.x+.5,s); vS=aAt.w; vP=p; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
-    fragmentShader: `uniform float uTime,uLeak; uniform sampler2D uFoamTex; ${LAMP_GLSL} varying vec2 vQ; varying float vS; varying vec3 vP; void main(){
+      void main(){ float s=position.y+.5, big=step(1.,aAt.w), on=mix(smoothstep(aAt.w*.7,aAt.w*.7+.3,uLeak),smoothstep(.1+.25*(aAt.w-1.),.75,uPower)*smoothstep(.12,.3,uLeaf),big); s*=on; vBig=big; vec3 p=way(s), d=normalize(way(s+.03)-p), side=normalize(cross(d,cameraPosition-p)); float wob=.9+.1*sin(uTime*31.+aAt.w*40.);
+        p+=side*position.x*mix(.022+.20*s*s,.16+.62*s,big)*wob; p.y=max(p.y,.02); vQ=vec2(position.x+.5,s); vS=aAt.w; vP=p; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
+    fragmentShader: `uniform float uTime,uLeak,uLine; uniform sampler2D uFoamTex; ${LAMP_GLSL} varying vec2 vQ; varying float vS,vBig; varying vec3 vP; void main(){
       float n=texture2D(uFoamTex,vec2(vQ.x*.22+vS*3.,vQ.y*.55-uTime*2.3)).g, c=1.-abs(vQ.x-.5)*2., a=smoothstep(.0,.5,c)*mix(1.,smoothstep(.35,.75,n+.3*c),smoothstep(.05,.45,vQ.y))*smoothstep(1.,.45,vQ.y)*(1.-.45*vQ.y)*min(1.,uLeak*3.);
+      if(vBig>.5){ float e=texture2D(uFoamTex,vec2(vQ.x*.5+vS*5.,vQ.y*.40-uTime*1.5)).r*.55+n*.5; a=smoothstep(.34+.34*vQ.y,.62+.3*vQ.y,e*smoothstep(0.,.55,c)+.12)*smoothstep(1.,.5,vQ.y)*smoothstep(0.,.08,vQ.y)*.85*(1.-smoothstep(.2,.6,uLine)); }
       vec3 l=vec3(.22,.38,.32)+lampLight(vP)*.13; gl_FragColor=vec4(l*a,a*.6); }`,
   });
   const mesh = new THREE.Mesh(g, m);
@@ -204,7 +210,7 @@ export function specks(u: Uniforms, w: Wet, k: number, bolts: readonly (readonly
   const at: number[] = [], s: number[] = [], r = random(17), put = (kind: number, n: number, f: () => [number, number, number]) => { for (let i = 0; i < n; i++) { at.push(...f()); s.push(kind, r(), r(), r()); } };
   put(0, Math.round(110 * k), () => [-7 + 14 * r(), 0.3 + 7 * r(), 0.8 + 7 * r()]);
   put(1, Math.max(6, Math.round(14 * k)), () => { const a = r() * Math.PI * 2; return r() < 0.6 ? [Math.sin(a) * 3.1, C.y - Math.abs(Math.cos(a)) * 3.05, 0.42] : [(r() < 0.5 ? -1 : 1) * (5.85 + 0.2 * r()), 7.3, 0.45]; });
-  put(2, Math.round(620 * k), () => [(r() - 0.5) * 4.6, 0.7 + 3.6 * r(), 0.3]);
+  put(2, Math.round(1100 * k), () => [(r() - 0.5) * 4.6, 0.7 + 3.6 * r(), 0.3]);
   bolts.forEach((b, i) => put(4 + i, Math.round(26 * k), () => [b[0] + (r() - 0.5) * 0.3, b[1] + (r() - 0.5) * 0.3, b[2] + 0.1]));
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3)); g.setAttribute('aS', new THREE.Float32BufferAttribute(s, 4));
@@ -214,7 +220,7 @@ export function specks(u: Uniforms, w: Wet, k: number, bolts: readonly (readonly
       void main(){ vec3 p=position; float size=.012, a=0.; vec3 tint=vec3(0.); vSoft=1.;
         if(aS.x<.5){ float t=uLive*(.03+.05*aS.y); p+=vec3(sin(t*3.+aS.z*40.)*.5,sin(t*2.1+aS.w*40.)*.35,cos(t*2.3+aS.y*40.)*.4); size=.009+.014*aS.z; a=.34*(1.-uPower); tint=lampLight(p)*.14+vec3(.012,.018,.014); }
         else if(aS.x<1.5){ float per=2.4+3.5*aS.y, t=mod(uLive+aS.z*per,per), hang=.9; t-=hang; if(t<0.){ size=.022*(1.+t/hang); a=.8; } else { p.y-=4.9*t*t; size=.026; a=p.y>0.?.8:0.; } tint=vec3(.10,.17,.14)+lampLight(p)*.16; }
-        else if(aS.x<2.5){ float life=.55+.5*aS.y, t=mod(uTime*(.8+.4*aS.w)+aS.z*life,life); vec3 v; float q=fract(aS.y*7.3); if(q<.55){ float g=(aS.z-.5)*2.5, f=max(uFront-.9,.3); p=vec3(sin(g)*f*1.2,.35+.4*uPower,cos(g)*f); v=vec3(sin(g)*2.2,1.6+3.6*aS.w*q*1.8,cos(g)*3.2); } else { float h=q*2.2-1.2; p=vec3(${(HINGE.x + 1).toFixed(2)}+4.6*aS.z,1.2+3.9*aS.w*(1.-.5*aS.z),.55+1.4*aS.z*min(1.,uReach*.3)); p.x=mix(p.x,2.2,.4); v=vec3(.9+h,1.2+2.2*h,2.5+3.*aS.z)*min(1.,uReach*.25); } p+=v*t; p.y-=4.9*t*t; if(p.y<.05) a=0.; else a=uPower*(1.-t/life); size=.022+.03*aS.y; vSoft=0.; tint=vec3(.15,.26,.23)+lampLight(p)*.16; if(aS.w>.72){ size=.35+.9*t; a*=.15; vSoft=1.; p.y+=.2; } }
+        else if(aS.x<2.5){ float life=.55+.5*aS.y, t=mod(uTime*(.8+.4*aS.w)+aS.z*life,life); vec3 v; float q=fract(aS.y*7.3); if(q<.55){ float g=(aS.z-.5)*2.5, f=max(uFront-.9,.3); p=vec3(sin(g)*f*1.2,.35+.4*uPower,cos(g)*f); v=vec3(sin(g)*2.2,1.6+3.6*aS.w*q*1.8,cos(g)*3.2); } else { float h=q*2.2-1.2; p=vec3(${(HINGE.x + 1).toFixed(2)}+4.6*aS.z,1.2+3.9*aS.w*(1.-.5*aS.z),.55+1.4*aS.z*min(1.,uReach*.3)); p.x=mix(p.x,2.2,.4); v=vec3(.9+h,1.2+2.2*h,2.5+3.*aS.z)*min(1.,uReach*.25); } p+=v*t; p.y-=4.9*t*t; if(p.y<.05) a=0.; else a=uPower*(1.-t/life); size=.016+.05*aS.y*aS.y; vSoft=0.; tint=vec3(.24,.38,.32)+lampLight(p)*.20; if(aS.w>.80){ size=.30+1.0*t; a*=.16; vSoft=1.; p.y+=.2; } }
         else { int i=int(aS.x-3.5); float t=uStruck[i], life=.55+.9*aS.y; if(t<life){ float q=1.-exp(-t*5.); vec3 v=vec3((aS.y-.5)*1.5,(aS.z-.4)*1.3,.5+1.2*aS.w); if(aS.w>.45){ p+=v*q*.8; p.y-=.25*t; size=.05+.30*q; a=.17*(1.-t/life); tint=vec3(.055,.050,.036)+lampLight(p)*.05; } else { p+=v*t*1.6; p.y-=4.9*t*t; size=.02; a=.8*(1.-t/life); vSoft=0.; tint=vec3(.12,.15,.11)+lampLight(p)*.2; } } }
         vec4 q=viewMatrix*vec4(p,1.); gl_Position=projectionMatrix*q; float px=size*uPx/max(.2,-q.z); gl_PointSize=clamp(px,1.3,90.); a*=min(1.,px/1.3+.25)*smoothstep(.4,1.4,-q.z); if(a<.004) gl_Position=vec4(2.,2.,2.,1.); vC=vec4(tint*a,a); }`,
     fragmentShader: 'varying vec4 vC; varying float vSoft; void main(){ float d=length(gl_PointCoord-.5)*2., k=mix(smoothstep(1.,.5,d),exp(-d*d*3.)*smoothstep(1.,.7,d),vSoft); gl_FragColor=vec4(vC.rgb*k,vC.a*k*.75); }',

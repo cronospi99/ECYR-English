@@ -29,7 +29,8 @@ const crowd = (bank: 'near' | 'far'): V[] => Object.values(PEOPLE_SPOTS[bank]).f
 const around = (c: THREE.Vector3, rx: number, up: number, down: number): V[] => [[c.x - rx, c.y - down, c.z + 0.6], [c.x + rx, c.y - down, c.z + 0.6], [c.x - rx, c.y + up, c.z - 0.6], [c.x + rx, c.y + up, c.z - 0.6]];
 /** Closer looks. `at` gives where a moving object is now. */
 export function focusPoints(name: string, at: (name: string) => THREE.Vector3 | null): { points: V[]; pitch: number; yaw: number; fov?: number } | null {
-  if (name === 'near' || name === 'departure') return { points: crowd('near'), pitch: 19, yaw: 13, fov: 17 };
+  if (name === 'near' || name === 'departure') return { points: [...crowd('near'), [-2.6, 0.2, -1.8], [-2.6, 1.9, 1.8]], // the raft at the quay too
+    pitch: 19, yaw: 13, fov: 17 };
   if (name === 'far' || name === 'arrival' || name === 'door') return { points: [...crowd('far'), [12.6, 3.4, -5.5]], pitch: 19, yaw: -13, fov: 17 };
   if (name === 'net') return { points: [[-6.7, 2.2, RIVER.netZ], [6.7, 2.2, RIVER.netZ], [0, 0, RIVER.netZ + 0.6], [0, 0.4, 4.6]], pitch: 24, yaw: 0 };
   if (name === 'bridge') return { points: [[-6.9, 1.9, RIVER.bridgeZ], [6.9, 1.9, RIVER.bridgeZ], [0, 0, RIVER.bridgeZ + 1.6], [0, 3, RIVER.bridgeZ - 2]], pitch: 20, yaw: -6 };

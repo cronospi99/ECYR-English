@@ -13,7 +13,7 @@ import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
-export const BASIS_PATH = '/vendor/basis/';
+export const BASIS_PATH = `${import.meta.env.BASE_URL}vendor/basis/`;
 
 type AnyRenderer = Parameters<KTX2Loader['detectSupport']>[0];
 

@@ -73,6 +73,19 @@ export interface SceneController {
   setQuality(quality: Quality): void;
   /** Brings the camera closer ('near', 'raft', 'far', 'all' or a thing). Only the final scene. */
   setFocus?(name: string): void;
+  /* Only the final scene has these. */
+  /** Something is still moving (crossing, people walking). */
+  busy?(): boolean;
+  /** Ends every movement at once. */
+  finish?(): void;
+  /** Everybody made it: lamps, cheers, the far bank. */
+  celebrate?(): void;
+  /** Screen position above each person's head. */
+  heads?(): Head[];
+  /** Who is at a point of the canvas. */
+  who?(x: number, y: number): string | null;
+  /** Figures for the frame counter. */
+  stats?(): { tier: string; size: number[]; calls: number; triangles: number };
   /** Where the brass label of a thing goes, or null if the thing is not there. */
   project(name: Target): ScenePoint | null;
   /** Anything else the interface felt (see feedback.ts). */
@@ -84,6 +97,7 @@ export interface SceneController {
   tap(x: number, y: number): Pick | null;
   dispose(): void;
 }
+export interface Head { id: string; kind: Kind; index: number; x: number; y: number }
 /** May throw (no WebGL); the interface then draws the flat sketch. */
 export type SceneFactory = (canvas: HTMLCanvasElement, onLost: () => void, onImpact?: (hit: Impact) => void) => SceneController | Promise<SceneController>;
 

@@ -1,36 +1,65 @@
-/* The river on screen. It owns the loop, the brass labels and the fallback; what
-   is drawn comes from a SceneController (view.ts). To plug the final scene in,
-   change `loadScene`. */
+/* The river on screen. It owns the loop, the brass labels and the fallbacks: the
+   final scene, then the plain board, then the flat sketch. What is drawn comes
+   from a SceneController (view.ts). */
 import { useEffect, useRef, useState } from 'react';
 import { t } from '@/lib/gameLang';
+import type { Impact } from '../audio';
 import { feedback } from '../feedback';
 import View2D from '../View2D';
-import { REAL_SCENE } from './flags';
-import type { Impact } from '../audio';
 import type { Quality, SceneController, SceneFactory, Target, ViewProps } from '../view';
+import { FORCE_GREY } from './flags';
+import Fps from './Fps';
+import { useSettings } from './settings';
+import Who, { placeWho } from './Who';
 
-const loadScene = (): Promise<SceneFactory> => (REAL_SCENE ? import('./sceneAdapter') : import('../view3d')).then((m) => m.createScene);
+export type SceneKind = 'real' | 'grey' | 'flat';
+const load: Record<'real' | 'grey', () => Promise<SceneFactory>> = {
+  real: () => import('./sceneAdapter').then((m) => m.createScene),
+  grey: () => import('../view3d').then((m) => m.createScene),
+};
+/** A download that never answers must not leave an empty screen. */
+const PATIENCE = 60_000;
+/** How long the celebration lasts before the score, and the longest wait for the last crossing. */
+const CHEER = 2300, WAIT = 14_000;
 
 const LABELS: Target[] = ['gate', 'crank', 'planks', 'rope', 'raft', 'net'];
+const showFps = new URLSearchParams(location.search).has('fps');
 
-function hasWebGL() {
+function first(): SceneKind {
   try {
-    if (new URLSearchParams(location.search).get('view') === '2d') return false;
+    if (new URLSearchParams(location.search).get('view') === '2d') return 'flat';
     const gl = document.createElement('canvas').getContext('webgl2');
     gl?.getExtension('WEBGL_lose_context')?.loseContext();
-    return !!gl;
+    return !gl ? 'flat' : FORCE_GREY ? 'grey' : 'real';
   } catch {
-    return false;
+    return 'flat';
   }
 }
 
-export default function Stage(props: ViewProps & { quality: Quality; paused: boolean; focus: string; onImpact: (hit: Impact) => void }) {
-  const [webgl, setWebgl] = useState(hasWebGL);
-  const [loading, setLoading] = useState(REAL_SCENE);
+interface Props extends ViewProps {
+  quality: Quality;
+  paused: boolean;
+  focus: string;
+  /** Choosing who crosses: everybody wears a medallion. */
+  choosing: boolean;
+  /** The level is won: cheer, then call onCelebrated. */
+  celebrate: boolean;
+  onCelebrated: () => void;
+  onImpact: (hit: Impact) => void;
+  onKind: (kind: SceneKind) => void;
+}
+
+export default function Stage(props: Props) {
+  const [kind, setKind] = useState(first);
+  const [ready, setReady] = useState(false);
   const host = useRef<HTMLDivElement>(null);
   const tags = useRef<HTMLDivElement>(null);
+  const who = useRef<HTMLDivElement>(null);
+  const pointed = useRef<{ id: string | null; until: number }>({ id: null, until: 0 });
   const scene = useRef<SceneController | null>(null);
   const latest = useRef(props);
+  const settings = useSettings();
+  const { celebrate } = props;
 
   const apply = () => {
     const c = scene.current;
@@ -47,31 +76,63 @@ export default function Stage(props: ViewProps & { quality: Quality; paused: boo
   };
   useEffect(() => { latest.current = props; apply(); });
   useEffect(() => { scene.current?.setQuality(props.quality); }, [props.quality]);
+  useEffect(() => { latest.current.onKind(kind); }, [kind]);
+
+  // the ending: wait for the last crossing, cheer, hand over to the score; a tap or a key skips
+  useEffect(() => {
+    if (!celebrate) return;
+    const started = performance.now();
+    let cheered = 0, over = false;
+    const done = () => { if (!over) { over = true; latest.current.onCelebrated(); } };
+    const cheer = () => { cheered = performance.now(); scene.current?.celebrate?.(); };
+    const tick = setInterval(() => {
+      const now = performance.now();
+      if (!cheered) { if (!scene.current?.busy?.() || now - started > WAIT) cheer(); }
+      else if (now - cheered > (latest.current.reducedMotion ? 300 : CHEER)) done();
+    }, 100);
+    const skip = () => { scene.current?.finish?.(); if (!cheered) cheer(); done(); };
+    const arm = setTimeout(() => { addEventListener('pointerdown', skip); addEventListener('keydown', skip); }, 400);
+    return () => { clearInterval(tick); clearTimeout(arm); removeEventListener('pointerdown', skip); removeEventListener('keydown', skip); };
+  }, [celebrate]);
 
   useEffect(() => {
-    if (!webgl) return;
+    if (kind === 'flat') return;
     const el = host.current!;
     // A canvas of our own per mount: a disposed WebGL context cannot be used again.
     const canvas = document.createElement('canvas');
     el.appendChild(canvas);
     let gone = false, raf = 0;
-    const fail = () => setWebgl(false);
+    setReady(false);
+    const fail = (why?: unknown) => {
+      if (gone) return;
+      console.info(`Conditionals: the ${kind} scene is not available.`, why ?? '');
+      gone = true;
+      setKind(kind === 'real' ? 'grey' : 'flat');
+    };
+    const late = setTimeout(() => fail('it took too long'), PATIENCE);
     const observer = new ResizeObserver(() => scene.current?.resize(el.clientWidth, el.clientHeight));
+    const at = (e: MouseEvent) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] as const; };
     const click = (e: MouseEvent) => {
-      const r = canvas.getBoundingClientRect();
-      const hit = scene.current?.tap(e.clientX - r.left, e.clientY - r.top);
+      const c = scene.current;
+      if (!c) return;
+      const id = c.who?.(...at(e));
+      if (id) pointed.current = { id, until: performance.now() + 2500 };
+      const hit = c.tap(...at(e));
       if (hit) latest.current.onPick(hit);
     };
+    const move = (e: PointerEvent) => { if (e.pointerType === 'mouse') pointed.current = { id: scene.current?.who?.(...at(e)) ?? null, until: Infinity }; };
     const stop = feedback.on((cue) => scene.current?.react(cue));
-    void loadScene().then((make) => make(canvas, fail, (hit) => latest.current.onImpact(hit))).then((c) => {
+    void load[kind]().then((make) => make(canvas, () => fail('the context was lost'), (hit) => latest.current.onImpact(hit))).then((c) => {
       if (gone) return c.dispose();
+      clearTimeout(late);
       scene.current = c;
-      setLoading(false);
+      setReady(true);
       c.setQuality(latest.current.quality);
       c.resize(el.clientWidth, el.clientHeight);
       apply();
       observer.observe(el);
       canvas.addEventListener('click', click);
+      canvas.addEventListener('pointermove', move);
       let last = performance.now();
       let drawnPaused = false;
       const loop = (now: number) => {
@@ -83,30 +144,37 @@ export default function Stage(props: ViewProps & { quality: Quality; paused: boo
         drawnPaused = latest.current.paused;
         c.frame(latest.current.paused ? 0 : dt);
         place(c, tags.current!);
+        const one = pointed.current.until > now ? pointed.current.id : null;
+        if (who.current) placeWho(who.current, c, latest.current.choosing && !c.busy?.(), one);
       };
       raf = requestAnimationFrame(loop);
     }).catch(fail);
     return () => {
       gone = true;
+      clearTimeout(late);
       cancelAnimationFrame(raf);
       observer.disconnect();
       stop();
       canvas.removeEventListener('click', click);
+      canvas.removeEventListener('pointermove', move);
       scene.current?.dispose();
       scene.current = null;
       canvas.remove();
     };
     // the loop reads the latest props through a ref
-  }, [webgl]);
+  }, [kind]);
 
-  if (!webgl) return <div className="cnd-stage flat"><View2D {...props} /></div>;
+  const fps = (showFps || settings.fps) && <Fps scene={scene} quality={props.quality} kind={kind} />;
+  if (kind === 'flat') return <div className="cnd-stage flat"><View2D {...props} />{fps}</div>;
   return (
     <div className="cnd-stage">
-      {loading && <div className="cnd-loading" role="status"><span>{t('Opening the sluice…', 'Abriendo la esclusa…')}</span><i aria-hidden /></div>}
+      {kind === 'real' && !ready && <div className="cnd-loading" role="status"><span>{t('Opening the sluice…', 'Abriendo la esclusa…')}</span><i aria-hidden /></div>}
       <div ref={host} className="cnd-canvas" role="img" aria-label="River scene" />
       <div ref={tags} className="cnd-tags" aria-hidden>
         {LABELS.map((n) => <div key={n} className="cnd-tag" data-anchor={n}><span lang="en">{n}</span><i /></div>)}
       </div>
+      <Who layer={who} />
+      {fps}
     </div>
   );
 }

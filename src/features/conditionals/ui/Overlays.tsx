@@ -87,6 +87,10 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
           <span>{t('Less motion', 'Menos movimiento')}</span>
           <Switch name="lessMotion" label={t('Less motion', 'Menos movimiento')} on={s.lessMotion} onChange={(v) => setSettings({ lessMotion: v })} />
         </div>
+        <div className="cnd-set">
+          <span>Show FPS</span>
+          <Switch name="fps" label="Show FPS" on={s.fps} onChange={(v) => setSettings({ fps: v })} />
+        </div>
         <Choice<Quality> label={t('Quality', 'Calidad')} name="quality" value={s.quality} onChange={(quality) => setSettings({ quality })}
           options={[['auto', 'Auto'], ['high', t('High', 'Alta')], ['medium', t('Medium', 'Media')], ['low', t('Low', 'Baja')]]} />
         <Choice<Settings['textSize']> label={t('Text size', 'Tamaño de texto')} name="textSize" value={s.textSize} onChange={(textSize) => setSettings({ textSize })}

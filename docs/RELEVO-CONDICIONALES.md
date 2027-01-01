@@ -1,6 +1,6 @@
 # Relevo para Duet: juego de condicionales (el río)
 
-**Estado al 1 de enero de 2027, 03:01 UTC.** Se actualiza en cada avance; el último commit que toca este archivo dice qué
+**Estado al 1 de enero de 2027, 03:45 UTC.** El mapa del río ya se juega completo con la escena final. Se actualiza en cada avance; el último commit que toca este archivo dice qué
 tan reciente es. Si una sesión se corta por el límite de uso, lo que haya sin guardar se pierde, pero lo de aquí no.
 
 ## Empieza aquí
@@ -40,8 +40,8 @@ Todo en `src/features/conditionals/`.
 | Física | `physics/` | Terminado. Jolt con respaldo cinemático. `physics/layout.ts` es la **única fuente de medidas** |
 | Escena 3D | `scene/` | Terminada |
 | Interfaz | `Game.tsx`, `ui/`, `feedback.ts` | Terminada; quedan detalles |
-| Unión escena + física | `ui/sceneAdapter.ts`, `ui/Stage.tsx`, `ui/flags.ts` | Funciona con `?scene=real`; falta hacerla la vista por defecto |
-| Personajes | `people/`, `public/models/conditionals/`, `scripts/conditionals-people/` | Terminados; falta unirlos al juego |
+| Unión escena + física | `ui/sceneAdapter.ts`, `ui/Stage.tsx`, `ui/flags.ts` | Es la vista por defecto; sin WebGL cae a la vista simple |
+| Personajes | `people/`, `public/models/conditionals/`, `scripts/conditionals-people/` | Terminados y unidos al juego |
 
 Principio que no se rompe: **la lógica decide, la física actúa.** La física y la escena solo representan el estado.
 
@@ -71,7 +71,7 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
 
 ### 2b. Menú en 3D y paso entre mapas (pedido del usuario)
 - Título elegido: **Consequence Engine**.
-- [x] `vault/`: compuerta y fondo del menú en 3D (`createVaultView`), probados con `scripts/test-conditionals-vault.mjs`.
+- [x] `vault/`: compuerta, agua, cobre y fondo del menú en 3D (`createVaultView`), pulidos y probados con `scripts/test-conditionals-vault.mjs`.
       Página de prueba: `scripts/conditionals-vault-lab.html`. Falta conectarla en `ui/`.
 - **Ojo:** `vault/wet.ts` adapta textos de `scene/materials.ts` y `scene/sea.ts`; si cambian, revisar óxido, vetas y reflejos.
 - [ ] Al pulsar **Play**: gira el volante, salen los cerrojos, se abre la puerta, el agua inunda la pantalla, fundido a negro y
@@ -83,10 +83,15 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
       hasta que se puedan jugar completos.
 
 ### 2c. Segundo mapa: The Pressure Lift (aprobado)
-- Diseño, orden y casillas en **`docs/plan-ascensor.md`**. Primero va la versión jugable del río.
+- Diseño, orden y casillas en **`docs/plan-ascensor.md`**. En curso: `scene-lift/` (a medias) y correcciones de inglés en
+  `sentences-lift.ts`. Página de prueba: `scripts/conditionals-lift-lab.html`.
+- **Al conectarlo en `session.ts`:** rebobinar «stranded» debe volver a *antes del viaje* que dejó a una sola persona arriba; si
+  vuelve a antes del cabrestante, habría que pagar otra vez las 5 mareas.
 
 ### 2d. Otros modos (aprobados)
 - Diseño y orden en **`docs/plan-modos.md`**. Van después del río jugable y del ascensor, uno por uno, empezando por Deduction.
+- [x] Lógica de Deduction: `modes/worlds.ts` y `modes/deduction/` (6 casos); prueba `npm run test:conditionals-deduction`.
+- [ ] Deduction: oraciones (`modes/deduction/sentences.ts`, en curso), auditoría de inglés, interfaz y escena.
 
 ### 2e. Portada
 - [x] Portada aprobada por el usuario: `public/covers/consequence-engine.webp` y `-2x.webp`. Sirve de referencia de color y de
@@ -103,15 +108,15 @@ Principio que no se rompe: **la lógica decide, la física actúa.** La física 
 - [x] Escena, física, personas, sonido y cámara unidos (`ui/sceneAdapter.ts`, `ui/scenePeople.ts`).
 - [ ] La capa de X se ve pálida dentro del juego: revisar `lightPerson` y la luz del farol.
 - [ ] Victoria con la escena montada y festejo visible; medallones sobre las personas; rutas a pie que no atraviesen objetos.
-- [ ] En celular, el foco `near` debe incluir la balsa.
-- [ ] Carpeta empaquetada para el enlace privado y contador de FPS opcional.
-- [ ] Escena real por defecto, con la vista de bloques o 2D como respaldo si no hay WebGL.
+- [x] En celular, el foco `near` incluye la balsa.
+- [x] Carpeta empaquetada (`scripts/build-conditionals-standalone.mjs <carpeta>`) y contador de FPS en Settings.
+- [x] Escena real por defecto, con vista simple como respaldo si no hay WebGL.
 - [ ] Topes del juego completo con 6 personas: media ≤180 llamadas y 450.000 triángulos; baja ≤110 y 200.000.
 - [ ] Partidas completas de los tres niveles y los tres casos con Jolt y con el respaldo; pausa, reinicio, recarga, Esc,
       teclado, español, texto grande; 1920x1080, 1366x768, 820x1180, 844x390, 390x844 y 360x640.
 - [ ] 0 errores y avisos de consola; `npm run build`; memoria liberada al salir.
 - [ ] Auditar los textos nuevos en inglés con `corrector-evaluador-ingles`.
-- [ ] Enlace privado para que el usuario lo juegue en su computador y su celular: **la fluidez solo se puede medir ahí.**
+- [x] Enlace privado entregado al usuario. Faltan sus cifras de FPS en computador y celular: **la fluidez solo se puede medir ahí.**
       No afirmes FPS que no se hayan medido en un equipo real.
 
 ### 5. Solo con permiso del usuario

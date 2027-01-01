@@ -13,10 +13,11 @@ export interface Settings {
   quality: Quality;
   lessMotion: boolean;
   textSize: 'normal' | 'large';
+  fps: boolean;
 }
 
 const KEY = 'conditionals:settings';
-const DEFAULTS: Settings = { music: 60, musicOn: true, sfx: 80, sfxOn: true, vibration: true, quality: 'auto', lessMotion: false, textSize: 'normal' };
+const DEFAULTS: Settings = { music: 60, musicOn: true, sfx: 80, sfxOn: true, vibration: true, quality: 'auto', lessMotion: false, textSize: 'normal', fps: false };
 
 function load(): Settings {
   try { return { ...DEFAULTS, ...(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Settings>) }; } catch { return DEFAULTS; }

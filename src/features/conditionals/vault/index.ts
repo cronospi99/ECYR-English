@@ -63,7 +63,7 @@ export function createVaultView(canvas: HTMLCanvasElement, { tier: wanted = 'med
   const lampLights: [THREE.PointLight, number][] = [];
   const lamp = (p: THREE.Vector3, c: number, power: number, reach: number) => { const l = new THREE.PointLight(c, power, reach, 1.8); l.position.copy(p); l.layers.enableAll(); scene.add(l); lampLights.push([l, power]); };
   SCONCES.forEach(([x, y, z]) => lamp(new THREE.Vector3(x * 0.95, y + 0.1, z + 1.5), 0xffa458, 11, 8));
-  if (T.fine) { LOW_LIGHT.forEach((p) => lamp(p, 0xff8a34, 7, 5.5)); TUBE_LIGHT.forEach((p) => lamp(p, 0x2bd08a, 5.5, 5)); } else lamp(new THREE.Vector3(0, 0.5, BULBS.z + 0.5), 0xff8a34, 11, 7);
+  if (T.fine) { LOW_LIGHT.forEach((p) => lamp(p, 0xffab6b, 4.2, 5.5)); TUBE_LIGHT.forEach((p) => lamp(p, 0x3cc896, 3.4, 4.5)); } else lamp(new THREE.Vector3(0, 0.5, BULBS.z + 0.5), 0xffab6b, 7, 7);
   const cold = new THREE.DirectionalLight(0x58c4c0, 1.15); cold.position.set(-9, 8, 5); cold.target.position.set(-3, 2, 0); cold.layers.enableAll(); // the sea, somewhere up to the left
   key.layers.enableAll(); scene.add(key, key.target, cold, cold.target);
   // the same lamps as the shaders see them
@@ -123,7 +123,7 @@ export function createVaultView(canvas: HTMLCanvasElement, { tier: wanted = 'med
     const on = pose.head > 0.05 || pose.front > 0;
     w.front.value = pose.front; w.level.value = pose.level; w.head.value = pose.head; w.reach.value = pose.reach; w.power.value = pose.power; w.leaf.value = pose.leaf; w.leak.value = pose.leak; w.line.value = pose.line; w.struck.value = pose.struck;
     u.uTime.value = t; w.film.value = t; u.uLevel.value = -0.3 + Math.min(2.6, pose.level * 1.2);
-    tunnel.visible = pose.leaf > 0.002 || warming; water.visible = on || warming; spouts.visible = pose.leak > 0.01 || warming; under.visible = pose.line > 0.02 || warming;
+    tunnel.visible = pose.leaf > 0.002 || warming; water.visible = on || warming; spouts.visible = pose.leak > 0.01 || pose.power > 0.05 || warming; under.visible = pose.line > 0.02 || warming;
     post.look.exposure = 1.04 * (1 - pose.black); post.look.grain = 0.026 * (1 - pose.black); post.look.haze = 1 + 1.6 * pose.power; post.look.bloom = 0.42;
   }
   let warming = false;

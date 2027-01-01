@@ -111,13 +111,13 @@ export function buildWall(fine: boolean) {
       b.add('metal', strip(q(S[i], -1), q(S[i + 1], 1), w, h), { color: c, kind: 0.02 });
     }
     const arc: P2[] = []; for (let i = 0; i <= 16; i++) { const a = 0.06 + (i / 16) * 1.06; arc.push([s * Math.sin(a) * 3.2, cy + Math.cos(a) * 3.2]); }
-    b.add('metal', plate([...arc, [s * 3.4, cy + 1.5], ...S.slice(1, 8).reverse().map(([x, y]): P2 => [s * x, cy + y]), [s * 0.2, cy + 3.62]], 0.07), { color: BRONZE, kind: 0.34 });
+    b.add('metal', plate([...arc, [s * 3.4, cy + 1.5], ...S.slice(1, 8).reverse().map(([x, y]): P2 => [s * x, cy + y]), [s * 0.2, cy + 3.62]], 0.07), { color: BRONZE, kind: 0.16 });
     // side posts, and ribbed copper plates closing the lower corners
     b.box('metal', s * 3.52, 2.47, 0.12, 0.42, 4.94, 0.24, { color: OLD_BRONZE, kind: 0.1, b: 0.03 });
     b.box('metal', s * 3.52, 2.47, 0.25, 0.24, 4.8, 0.06, { color: BRONZE, kind: 0.05, b: 0.02, solid: false });
     for (const y of [0.35, 0.8, 3.7, 4.2, 4.65]) if (s > 0 || y < 1) studs(b, s * 3.52, y, 0, 0.28, 1, 0.055);
     const low: P2[] = []; for (let i = 0; i <= 12; i++) { const a = Math.PI - 0.24 - (i / 12) * 1.0; low.push([s * Math.sin(a) * 3.22, cy + Math.cos(a) * 3.22]); }
-    b.add('metal', plate([...low, [s * 3.3, 0.02], [s * 0.78, 0.02]], 0.06), { color: DULL, kind: 0.2 });
+    b.add('metal', plate([...low, [s * 3.3, 0.02], [s * 0.78, 0.02]], 0.06), { color: DULL, kind: 0.06 });
     for (let k = 0; k < 3; k++) b.add('metal', strip([s * (2.2 + k * 0.3), 0.06], [s * (2.75 + k * 0.17), 0.95 + k * 0.34], 0.06, 0.13), { color: COPPER });
   }
   for (let k = -2; k <= 2; k++) b.box('metal', k * 0.105, cy + 5.2, 0.17, 0.07, 3.9 - Math.abs(k) * 0.14, 0.36 - Math.abs(k) * 0.06, { color: k ? BRONZE : GOLD, b: 0.015, solid: false });
@@ -169,6 +169,7 @@ export function buildTunnel(fine: boolean) {
 /** The leaf itself, closed. */
 export function buildLeaf(fine: boolean) {
   const b = new Builder(fine), seg = fine ? 80 : 40, cy = C.y, at: P3 = [0, cy, 0];
+  b.patina = -0.17; // clean plates; the verdigris stays where pieces meet
   b.add('metal', turned([[0, -1.02], [2.34, -1.02], [2.46, -0.94], [2.46, -0.72], [2.6, -0.68], [2.6, -0.36], [2.52, -0.33], [2.52, -0.22], [2.62, -0.18], [2.97, -0.16], [2.97, 0.27], [2.9, 0.34], [2.5, 0.34], [2.46, 0.24], [2.4, 0.24], [2.38, 0.29], [2.22, 0.29], [2.18, 0.13], [0, 0.13]], seg, 0.022), { at, color: OLD_BRONZE, kind: 0.1 });
   for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI; b.add('metal', strip([Math.cos(a) * -2.4, Math.sin(a) * -2.4], [Math.cos(a) * 2.4, Math.sin(a) * 2.4], 0.16, 0.1), { at: [0, cy, -1.0], rot: [0, Math.PI, 0], color: DULL, kind: 0.3 }); } // ribs of the wet side
   for (const r of [2.84, 2.585]) b.add('metal', turned([[r, 0.33], [r, 0.372], [r - 0.035, 0.372], [r - 0.035, 0.33]], seg, 0.008), { at, color: r > 2.7 ? COPPER : GOLD });

@@ -11,8 +11,8 @@ import type { Screen } from './flow';
 import { read, starsKey, waysKey } from './storage';
 
 /** The only place the provisional name is written. */
-export const GAME_TITLE = 'Title to come';
-export const GAME_SUBTITLE = 'Conditionals prototype';
+export const GAME_TITLE = 'Consequence Engine';
+export const GAME_SUBTITLE = 'Every sentence moves the machine';
 
 export const DIFFICULTY: Record<DifficultyId, { name: Tx; cefr: string; text: Tx }> = {
   easy: { name: ['Easy', 'Fácil'], cefr: 'A2', text: ['Zero and first conditionals', 'Zero y first conditional'] },

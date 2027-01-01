@@ -150,7 +150,7 @@ export class PeopleKit {
 const LAMP_GLOW = 5;
 
 /** Loads the chosen groups (all by default). Each file is downloaded once, however many people there are. */
-export async function loadPeople(renderer: THREE.WebGLRenderer, { kinds = KINDS, lite = false, base = '/models/conditionals/' }: LoadOptions = {}): Promise<PeopleKit> {
+export async function loadPeople(renderer: THREE.WebGLRenderer, { kinds = KINDS, lite = false, base = `${import.meta.env.BASE_URL}models/conditionals/` }: LoadOptions = {}): Promise<PeopleKit> {
   const urls: string[] = [], templates = new Map<Kind, Template>();
   const get = (file: string) => { const url = base + file; urls.push(url); return loadGLTF(url, renderer as never); };
   const done = await Promise.allSettled(kinds.map(async (kind) => {

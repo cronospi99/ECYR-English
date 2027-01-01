@@ -16,10 +16,12 @@
   --k: 1;
   --t: calc(16px * var(--k)); --t-small: calc(16px * var(--k)); --t-plate: calc(16px * var(--k)); --t-slot: calc(16px * var(--k));
   --t-label: calc(18px * var(--k)); --t-tag: calc(16px * var(--k)); --t-btn: calc(16px * var(--k));
-  font: 500 var(--t)/1.3 var(--f-text); font-variant-numeric: lining-nums; color-scheme: dark; -webkit-tap-highlight-color: transparent;
+  font: 500 var(--t)/1.3 var(--f-text); color-scheme: dark; -webkit-tap-highlight-color: transparent;
 }
 .cnd.large { --k: 1.16; }
 .cnd *, .cnd *::before, .cnd *::after { box-sizing: border-box; }
+/* full-height figures everywhere: old-style ones turn 0 into a letter o. (Each `font:` shorthand resets this.) */
+.cnd, .cnd *, .cnd *::before { font-variant-numeric: lining-nums tabular-nums !important; font-feature-settings: 'lnum' 1, 'tnum' 1; }
 .cnd h1, .cnd h2, .cnd h3, .cnd h4, .cnd p, .cnd ul, .cnd ol { margin: 0; }
 .cnd h2 { outline: none; }
 .cnd h3, .cnd h4 { font: 400 1.2em/1.2 var(--f-label); letter-spacing: .06em; text-transform: uppercase; color: var(--label); }
@@ -102,7 +104,9 @@
   box-shadow: 0 0 0 3px var(--shadow-2), inset 0 0 0 4px var(--steel-1), inset 0 0 0 5px var(--brass);
 }
 .cnd-sunburst { width: 260px; max-width: 70%; height: 40px; color: var(--brass-hi); }
-.cnd .cnd-title h1 { font-size: clamp(30px, min(5vw, 8.5dvh), 76px); font-weight: 400; text-align: center; line-height: 1.05; }
+.cnd-nameplate { container-type: inline-size; }
+/* CONSEQUENCE is about 7.2em wide */
+.cnd .cnd-title h1 { font-size: min(12.8cqi, 8.5dvh); font-weight: 400; text-align: center; line-height: 1.05; }
 .cnd-subtitle { font: 400 1.05em/1.2 var(--f-label); letter-spacing: .24em; text-transform: uppercase; color: var(--label); margin-top: 6px !important; text-align: center; }
 .cnd-neon { width: 56%; height: 5px; margin-top: 14px; border-radius: 3px; background: #ffd9d0; box-shadow: 0 0 6px 2px var(--red), 0 0 22px 5px rgba(255, 90, 70, .5); }
 .cnd-title h1 { display: flex; flex-direction: column; align-items: center; }
@@ -380,7 +384,7 @@
   .cnd-menu:not(.levels) { width: min(63dvh, 52vw); height: calc(100% - 7dvh); justify-content: space-between; padding: 1.5dvh 2.2dvh; }
   .cnd-menu:not(.levels) .cnd-title { flex: 1 0 auto; justify-content: center; }
   .cnd-menu .cnd-nameplate { flex: 1; justify-content: center; margin-block: .6dvh; border-width: 4px; }
-  .cnd-menu .cnd-title h1 { font-size: clamp(52px, min(11dvh, 6.4vw), 150px); line-height: 1.04; white-space: nowrap; }
+  .cnd-menu .cnd-title h1 { font-size: min(11dvh, 12.8cqi); line-height: 1.04; white-space: nowrap; }
   .cnd-menu .cnd-title h1 .cnd-deco { filter: drop-shadow(0 2px 0 #8c6a36) drop-shadow(0 2px 0 #4d3a18) drop-shadow(0 4px 0 #0b0f0c) drop-shadow(0 10px 8px rgba(0, 0, 0, .7)); }
   .cnd-menu .cnd-fan { width: 280px; height: 7dvh; }
   .cnd-menu .cnd-sunburst { width: 70%; height: 5.5dvh; }
@@ -393,6 +397,18 @@
 @media (min-width: 1600px) and (min-height: 900px) {
   .cnd-finial .cnd-fan { width: 270px; height: 68px; }
 }
+
+/* ---------- people's medallions, frame counter ---------- */
+.cnd-who { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.cnd-who > span { position: absolute; left: 0; top: 0; width: clamp(30px, 3.6dvh, 44px); aspect-ratio: 1; visibility: hidden; }
+.cnd-who .cnd-medal { display: block; width: 100%; height: 100%; filter: drop-shadow(0 3px 3px #000a); }
+.cnd-who b { position: absolute; right: -6px; bottom: -4px; min-width: 19px; padding: 0 4px; border: 2px solid var(--brass-hi); border-radius: 10px; background: var(--shadow-1); font: 700 13px/15px var(--f-text); text-align: center; color: var(--cream); }
+.cnd-fps { position: absolute; left: 6px; top: 45%; z-index: 6; margin: 0; padding: 4px 8px; border: 1px solid var(--brass); border-radius: 6px; background: rgba(9, 13, 11, .88); font: 700 13px/1.35 var(--f-text); color: #9ae5cd; white-space: pre; pointer-events: none; }
+
+/* ---------- the ending: the scene stays, the score comes in beside it ---------- */
+.cnd-play.won { grid-template: 'world' minmax(0, 1fr) / minmax(0, 1fr) !important; }
+.cnd-play.won .cnd-tags, .cnd-play.won .cnd-who { display: none; }
+.cnd-play.won .cnd-stage { top: 0; }
 
 /* ---------- dialogs ---------- */
 .cnd-veil { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 10px; background: rgba(9, 13, 11, .45); animation: cnd-fade .18s ease-out; }
@@ -420,7 +436,10 @@
 .cnd-choice button[aria-pressed='true'] { border-color: var(--amber); background: var(--steel-3); color: #ffe6bb; font-weight: 700; }
 
 /* ---------- victory ---------- */
-.cnd-victory { display: grid; place-items: center; padding: 10px; background: radial-gradient(90% 70% at 50% 20%, #357077, transparent 70%), var(--marble) 0 0 / 384px, var(--shadow-1); }
+.cnd-victory { display: grid; place-items: center end; z-index: 4; padding: 10px 3vw; background: linear-gradient(90deg, transparent 40%, rgba(8, 12, 10, .78) 62%); animation: cnd-fade .35s ease-out; }
+@media (min-width: 1000px) { .cnd-victory .cnd-end { width: min(700px, 40vw); } }
+@media (orientation: portrait) { .cnd-victory { place-items: end center; padding: 8px; background: linear-gradient(transparent 26%, rgba(8, 12, 10, .8) 42%); } .cnd-victory .cnd-end { max-height: 64dvh; } }
+@media (orientation: landscape) and (max-height: 500px) { .cnd-victory .cnd-end { width: 52vw; } }
 .cnd-end { width: min(760px, 100%); max-height: 100%; background: var(--steel-1); text-align: center; align-items: stretch; }
 .cnd-lamps { display: flex; justify-content: space-between; padding: 0 8px; }
 .cnd-lamps i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--brass-hi); background: var(--steel-3); position: relative; }
@@ -643,8 +662,13 @@
   .cnd-rod { left: 0; right: 0; }
   .cnd-token small, .cnd-seat > span { display: none; }
   .cnd-seat { min-width: 44px; min-height: 44px; justify-content: center; }
-  .cnd .cnd-settings { gap: 4px; }
-  .cnd-set { min-height: 46px; padding: 1px 0; }
+  .cnd .cnd-settings { width: min(780px, 100%); gap: 2px; padding-block: 0 4px; }
+  .cnd-settings .cnd-sets { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
+  .cnd-set { min-height: 46px; padding: 0; }
+  .cnd-volume { flex-basis: 100%; }
+  .cnd-volume input { min-width: 40px; }
+  .cnd-menu.levels > .cnd-heading { font-size: 17px; }
+  .cnd-banner small:not(.cnd-record) { display: none; }
 }
 
 /* ---------- less motion, pause ---------- */

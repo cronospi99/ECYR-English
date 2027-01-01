@@ -16,12 +16,13 @@ export const boarding = (c: Crowd, load: Counts): string[] =>
 
 type Where = 'near' | 'far' | 'raft';
 type Leg = { walk: () => THREE.Vector3 } | { step: number; toY: number };
-interface One { person: Person; kind: Kind; index: number; where: Where | null; legs: Leg[]; t: number; fromY: number; seat: number }
+interface One { person: Person; kind: Kind; index: number; where: Where | null; legs: Leg[]; t: number; fromY: number; seat: number; wait: number }
 
-const DECK = 0.15, QUAY = 1.2;
+const DECK = 0.15, QUAY = 1.2, LANE = 7.6;
 /** Where the step between quay and deck starts, on each side. */
 const QUAY_EDGE = 5.95, RAFT_EDGE = 5.15;
-const HURRY = 2.2; // walking at life speed would keep the class waiting
+const LANTERN = 0.7;
+const HURRY = 1.9; // walking at life speed would keep the class waiting
 const SIGN = { near: -1, far: 1 } as const;
 
 export async function createPeople(view: RiverScene, lite: boolean) {
@@ -57,24 +58,33 @@ export async function createPeople(view: RiverScene, lite: boolean) {
     }
     o.person.play(rowing && o.where === 'raft' && o.kind !== 'Z' ? 'row' : restClip(o), { fade: 0.15 });
   }
+  /* Barrels sit behind x = 11 and the bollards outside |z| < 3: the lane at |x| = 7.6, in
+     line with the raft, is free on both banks. */
+  const at = (x: number, y: number, z: number) => () => new THREE.Vector3(x, y, z);
   function route(o: One, from: Where, to: Where) {
-    const root = o.person.root, z = () => view.objects.raft.position.z;
+    const root = o.person.root, lane = () => view.objects.raft.position.z + (o.seat - 1) * 0.85;
     if (to === 'raft' && from !== 'raft') {
-      const s = SIGN[from];
-      o.legs = [{ walk: () => new THREE.Vector3(s * QUAY_EDGE, QUAY, z() + (o.seat - 1) * 0.6) }, { step: -s, toY: DECK }, { walk: () => seatPoint(o) }];
+      const s = SIGN[from], z = lane();
+      o.legs = [{ walk: at(s * LANE, QUAY, z) }, { walk: at(s * QUAY_EDGE, QUAY, z) }, { step: -s, toY: DECK }, { walk: () => seatPoint(o) }];
     } else if (from === 'raft' && to !== 'raft') {
-      const s = SIGN[to], [x, y, zz] = spotOf(o, to);
-      o.legs = [{ walk: () => new THREE.Vector3(s * RAFT_EDGE, DECK, root.position.z) }, { step: s, toY: QUAY }, { walk: () => new THREE.Vector3(x, y, zz) }];
+      const s = SIGN[to], [x, y, zz] = spotOf(o, to), z = lane();
+      o.legs = [{ walk: () => new THREE.Vector3(s * RAFT_EDGE, DECK, root.position.z) }, { step: s, toY: QUAY }, { walk: at(s * LANE, QUAY, z) }, { walk: at(x, y, zz) }];
     } else return settle(o); // across the river without the raft: the story skips there
     o.t = 0;
+    o.wait = o.seat * 0.45; // one after another, not through each other
   }
+  const turn = (root: THREE.Object3D, yaw: number, dt: number) => {
+    const d = Math.atan2(Math.sin(yaw - root.rotation.y), Math.cos(yaw - root.rotation.y));
+    root.rotation.set(0, root.rotation.y + d * Math.min(1, dt * 12), 0);
+  };
   function advance(o: One, dt: number) {
     const leg = o.legs[0], root = o.person.root;
+    if (o.wait > 0) { o.wait -= dt; return; }
     if ('walk' in leg) {
-      const to = leg.walk(), speed = (o.person.info('walk')?.speed || 1.3) * HURRY;
+      const to = leg.walk(), speed = (o.person.info('walk')?.speed || 1.3) * root.scale.x * HURRY; // feet and ground agree
       v.copy(to).sub(root.position);
       const far = Math.hypot(v.x, v.z), go = speed * dt;
-      if (far > 0.05) root.rotation.set(0, Math.atan2(v.x, v.z), 0);
+      if (far > 0.05) turn(root, Math.atan2(v.x, v.z), dt);
       o.person.play('walk', { fade: 0.15, speed: HURRY });
       if (far <= go) { root.position.copy(to); o.legs.shift(); o.t = 0; } else root.position.lerp(to, go / far);
     } else {
@@ -113,10 +123,10 @@ export async function createPeople(view: RiverScene, lite: boolean) {
           const person = kit.create(kind, i);
           view.lightPerson(person.root); // without it they read dark against the floor
           view.scene.add(person.root);
-          o = { person, kind, index: i, where: null, legs: [], t: 0, fromY: 0, seat: 0 };
+          o = { person, kind, index: i, where: null, legs: [], t: 0, fromY: 0, seat: 0, wait: 0 };
           all.set(id, o);
           if (kind === 'X' && !lite && lanterns.length < 2) {
-            const light = new THREE.PointLight(0xffb25a, 1.6, 5);
+            const light = new THREE.PointLight(0xffb25a, LANTERN, 5);
             light.layers.enableAll();
             light.userData.holder = person;
             view.scene.add(light);
@@ -136,6 +146,14 @@ export async function createPeople(view: RiverScene, lite: boolean) {
 
   return {
     place,
+    cheer() { for (const o of all.values()) o.person.play('cheer', { onEnd: () => o.person.play('idle') }); },
+    /** Where the head of everybody is drawn, for the little medallions. */
+    heads() {
+      return [...all].flatMap(([id, o]) => {
+        const p = view.project(v.copy(o.person.root.position).setY(o.person.root.position.y + 2.05 * o.person.root.scale.y));
+        return p?.visible ? [{ id, kind: o.kind, index: o.index, x: p.x, y: p.y }] : [];
+      });
+    },
     get busy() { return [...all.values()].some((o) => o.legs.length > 0); },
     /** Everybody at once where they were going. */
     finish() { for (const o of all.values()) if (o.legs.length) settle(o); },
@@ -155,6 +173,9 @@ export async function createPeople(view: RiverScene, lite: boolean) {
         light.visible = view.tier !== 'low';
         holder.root.updateMatrixWorld();
         holder.lampPosition(light.position);
+        // pushed away from her own body: a point light a hand's width from cloth burns it white
+        v.copy(light.position).sub(holder.root.position).setY(0).normalize();
+        light.position.addScaledVector(v, 0.45).y -= 0.25;
       }
     },
     /** Who is under a point of the canvas, by how close the chest is drawn. */

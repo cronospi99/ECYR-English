@@ -1,3 +1,3 @@
-/** `?scene=real` draws the final scene and runs the physical river (ui/sceneAdapter.ts).
- *  Until the scene is approved the grey board stays as the default. */
-export const REAL_SCENE = new URLSearchParams(location.search).get('scene') === 'real';
+/** The final scene and the physical river are the game. `?scene=grey` forces the plain board,
+ *  which also takes over by itself when the final one cannot start (see ui/Stage.tsx). */
+export const FORCE_GREY = new URLSearchParams(location.search).get('scene') === 'grey';

@@ -1,7 +1,7 @@
 /* The conditionals game. No router and no login: the route page and the
    stand-alone file both mount this component. Screens follow ui/flow.ts; the
    rules live in rules.ts and session.ts. */
-import { useCallback, useEffect, useReducer, useState, useSyncExternalStore, type CSSProperties } from 'react';
+import { useCallback, useEffect, useReducer, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import '@fontsource/poiret-one/latin-400.css';
 import '@fontsource/pathway-gothic-one/latin-400.css';
 import '@fontsource/alegreya-sans/latin-500.css';
@@ -16,13 +16,12 @@ import { crewChip } from './ui/crewText';
 import Console, { type Aim } from './ui/Console';
 import { cuesFor, riders, scoreState } from './ui/cues';
 import { flowReducer, initialFlow, isPaused, top, type Target } from './ui/flow';
-import { REAL_SCENE } from './ui/flags';
 import Hud from './ui/Hud';
 import Menu from './ui/Menu';
 import { ConfirmPanel, Notebook, Pause, SettingsPanel } from './ui/Overlays';
 import Particles from './ui/Particles';
 import { resolveQuality, useSettings } from './ui/settings';
-import Stage from './ui/Stage';
+import Stage, { type SceneKind } from './ui/Stage';
 import { knownKey, read, write } from './ui/storage';
 import { useScore } from './ui/useScore';
 import Victory from './ui/Victory';
@@ -69,6 +68,13 @@ export default function Game({ onExit }: { onExit?: () => void }) {
     setSession(next);
   }, [session]);
 
+  // the final scene makes its own impact sounds; the fallbacks need them made here
+  const drawn = useRef<SceneKind>('grey');
+  const onKind = useCallback((k: SceneKind) => { drawn.current = k; }, []);
+  // the winning run whose celebration is over
+  const [celebrated, setCelebrated] = useState(-1);
+  const party = flow.screen === 'victory' && celebrated !== flow.run;
+  const onCelebrated = useCallback(() => setCelebrated(flow.run), [flow.run]);
   const { lamps, impact } = useScore(
     flow.screen === 'title' ? 'menu' : flow.screen === 'levels' ? 'levels' : flow.screen === 'victory' ? 'victory' : 'game',
     session && flow.screen !== 'title' && flow.screen !== 'levels' ? scoreState(session, sailing?.who ?? null) : null,
@@ -77,11 +83,11 @@ export default function Game({ onExit }: { onExit?: () => void }) {
 
   useEffect(() => {
     if (!sailing) return;
-    const land = setTimeout(() => { if (!REAL_SCENE) impact({ tipo: 'dock', fuerza: 0.5 }); setSailing(null); }, still ? 0 : 1200);
+    const land = setTimeout(() => { if (drawn.current !== 'real') impact({ tipo: 'dock', fuerza: 0.5 }); setSailing(null); }, still ? 0 : 1200);
     return () => clearTimeout(land);
   }, [sailing, still, impact]);
   const splash = session?.event?.type === 'splash' ? session.event.id : null;
-  useEffect(() => { if (splash !== null && !REAL_SCENE) impact({ tipo: 'splash', fuerza: 0.8 }); }, [splash, impact]);
+  useEffect(() => { if (splash !== null && drawn.current !== 'real') impact({ tipo: 'splash', fuerza: 0.8 }); }, [splash, impact]);
 
   const ended = session?.phase.k === 'end';
   useEffect(() => {
@@ -128,7 +134,8 @@ export default function Game({ onExit }: { onExit?: () => void }) {
   const count = still || paused || quality === 'low' ? 0 : quality === 'high' ? 34 : 18;
 
   let game = null;
-  if (session && flow.screen === 'game') {
+  if (session && (flow.screen === 'game' || flow.screen === 'victory')) {
+    const ended = flow.screen === 'victory';
     const s = session;
     const rules = S.rules(s);
     const lights = pointed ? LIGHTS[pointed] : s.phase.k === 'predict' ? LIGHTS[s.phase.action] : [];
@@ -151,15 +158,21 @@ export default function Game({ onExit }: { onExit?: () => void }) {
       else card?.focus();
     };
     game = (
-      <main className="cnd-screen cnd-play" inert={depth > 0}>
+      <main className={`cnd-screen cnd-play${ended ? ' won' : ''}`} inert={depth > 0 || ended}>
         <div className="cnd-world">
-          <Stage scene={toScene(s.state, rules.def.people, rules.seats(s.state), load)} event={s.event} holo={s.holo} reducedMotion={still} lights={lights} onPick={onPick} quality={quality} paused={paused} focus={focus} onImpact={impact} />
+          <Stage scene={toScene(s.state, rules.def.people, rules.seats(s.state), load)} event={s.event} holo={s.holo} reducedMotion={still} lights={lights} onPick={onPick} quality={quality} paused={paused} focus={focus} onImpact={impact} choosing={!ended && s.phase.k === 'cross'} celebrate={party} onCelebrated={onCelebrated} onKind={onKind} />
+          {!ended && (
           <div className="cnd-legend">
             {KINDS.filter((k) => rules.def.people[k] > 0).map((k) => <span key={k}><Medallion kind={k} />{crewChip(k)}</span>)}
           </div>
+          )}
         </div>
-        <Hud s={s} set={act} onNotebook={() => dispatch({ type: 'open', overlay: 'notebook' })} onPause={() => dispatch({ type: 'pause' })} />
-        <Console key={flow.run} s={s} set={act} point={point} pointed={pointed} coach={coach} still={still} blocked={depth > 0} />
+        {!ended && (
+          <>
+            <Hud s={s} set={act} onNotebook={() => dispatch({ type: 'open', overlay: 'notebook' })} onPause={() => dispatch({ type: 'pause' })} />
+            <Console key={flow.run} s={s} set={act} point={point} pointed={pointed} coach={coach} still={still} blocked={depth > 0} />
+          </>
+        )}
       </main>
     );
   }
@@ -182,7 +195,7 @@ export default function Game({ onExit }: { onExit?: () => void }) {
         </div>
       )}
       {game}
-      {flow.screen === 'victory' && session && (
+      {flow.screen === 'victory' && session && !party && (
         <div className="cnd-layer" inert={depth > 0}>
           <Victory s={session} set={act} still={still} lamps={lamps} onAgain={(target) => dispatch({ type: 'again', target })} onLevels={() => dispatch({ type: 'exitVictory' })} />
         </div>

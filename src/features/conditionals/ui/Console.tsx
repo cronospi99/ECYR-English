@@ -111,13 +111,13 @@ export default function Console({ s, set, point, pointed, coach, still, blocked 
     sockets = { cond: last ? filled(last[0]) : empty(s.offered.length ? choose : '—', s.offered.length > 0), res: last ? filled(last[1]) : empty('—', false), alarm: false, lit: !!last };
   } else if (p.k === 'predict') {
     const bad = p.why ? p.cards.find((c) => c.kind === 'bad' && c.line.en === rejected) : undefined;
-    sockets = { cond: filled(`${p.cond.en}, …`, { fresh: !rejected }), res: bad ? filled(`… ${bad.line.en}.`, { fresh: true, red: true }) : empty(choose, true), alarm: !!p.why, lit: false };
+    sockets = { cond: filled(`${p.cond.en},\u00a0…`, { fresh: !rejected }), res: bad ? filled(`…\u00a0${bad.line.en}.`, { fresh: true, red: true }) : empty(choose, true), alarm: !!p.why, lit: false };
   } else if (p.k === 'feedback' && p.sentence) {
     const [a, b] = split(p.sentence);
     sockets = b ? { cond: filled(a), res: filled(b, { fresh: true }), alarm: !!p.stumble, lit: !p.stumble } : null;
   } else if (p.k === 'whatif' && p.pick) {
     const w = whatIf(p.pick, s.state.vars.current === 'slow');
-    sockets = { cond: filled(`${w.cond.en}, …`, { fresh: !p.cards }), res: p.shown ? filled(`${w.yes.en}.`, { fresh: true }) : empty(choose, true), alarm: !!p.why, lit: p.shown };
+    sockets = { cond: filled(`${w.cond.en},\u00a0…`, { fresh: !p.cards }), res: p.shown ? filled(`${w.yes.en}.`, { fresh: true }) : empty(choose, true), alarm: !!p.why, lit: p.shown };
   }
 
   /* ---------- what is under them ---------- */
@@ -132,7 +132,7 @@ export default function Console({ s, set, point, pointed, coach, still, blocked 
         <div className="cnd-rack">
           {s.offered.map((id, i) => {
             const c = S.condOf(s.difficulty, id);
-            return <Plate key={id} n={i + 1} help={help} data-action={id} {...aim(id)} line={{ en: `${c.en}, …`, es: `${c.es}, …` }}
+            return <Plate key={id} n={i + 1} help={help} data-action={id} {...aim(id)} line={{ en: `${c.en},\u00a0…`, es: `${c.es},\u00a0…` }}
               tag={S.isKnown(s, id) ? t('✓ you know this one: one tap does it', '✓ ya la sabes: se hace con un toque') : undefined} onClick={() => set(S.chooseCondition(s, id))} />;
           })}
           {board && (
@@ -152,11 +152,11 @@ export default function Console({ s, set, point, pointed, coach, still, blocked 
         <div className="cnd-actions">
           {!p.failed && <Btn data-testid="cancel" onClick={() => set(S.cancelCondition(s))}>{t('Back', 'Volver')}</Btn>}
         </div>
-        {help && <p className="cnd-sub">{p.cond.es}, …</p>}
+        {help && <p className="cnd-sub">{p.cond.es},{'\u00a0'}…</p>}
         <div className="cnd-rack">
           {p.cards.map((c, i) => (p.why && c.kind === 'bad' && c.line.en === rejected
             ? <Why key={c.line.en} why={p.why} />
-            : <Plate key={c.line.en} n={i + 1} help={help} data-kind={c.kind} line={{ en: `… ${c.line.en}.`, es: `… ${c.line.es}.` }}
+            : <Plate key={c.line.en} n={i + 1} help={help} data-kind={c.kind} line={{ en: `…\u00a0${c.line.en}.`, es: `…\u00a0${c.line.es}.` }}
               onClick={() => { setRejected(c.kind === 'bad' ? c.line.en : null); set(S.predict(s, i)); }} />))}
           {p.why && !rejected && <Why why={p.why} />}
         </div>
@@ -232,7 +232,7 @@ export default function Console({ s, set, point, pointed, coach, still, blocked 
           <div className="cnd-rack">
             {S.whatIfChoices(s).slice(0, 4).map((id, i) => {
               const c = whatIf(id, slow).cond;
-              return <Plate key={id} n={i + 1} help={help} line={{ en: `${c.en}, …`, es: `${c.es}, …` }} onClick={() => set(S.pickWhatIf(s, id))} />;
+              return <Plate key={id} n={i + 1} help={help} line={{ en: `${c.en},\u00a0…`, es: `${c.es},\u00a0…` }} onClick={() => set(S.pickWhatIf(s, id))} />;
             })}
           </div>
         )}
@@ -240,7 +240,7 @@ export default function Console({ s, set, point, pointed, coach, still, blocked 
           <>
             <Why why={p.why} />
             <div className="cnd-rack">
-              {p.cards!.map((c, i) => <Plate key={c.line.en} n={i + 1} help={help} data-kind={c.kind} line={{ en: `… ${c.line.en}.`, es: `… ${c.line.es}.` }} onClick={() => set(S.answerWhatIf(s, i))} />)}
+              {p.cards!.map((c, i) => <Plate key={c.line.en} n={i + 1} help={help} data-kind={c.kind} line={{ en: `…\u00a0${c.line.en}.`, es: `…\u00a0${c.line.es}.` }} onClick={() => set(S.answerWhatIf(s, i))} />)}
             </div>
           </>
         )}
