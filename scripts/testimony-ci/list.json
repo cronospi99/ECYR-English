@@ -1,0 +1,9 @@
+[{"name":"all","case":"key","room":{"signals":["open","heard","liar","honest"],"records":3,"picked":[1],"cords":[[0,2]]}},
+{"name":"bell3","case":"bell","room":{"speaking":1,"plate":true}},
+{"name":"witness","case":"key","focus":"witness:1","room":{"speaking":1}},
+{"name":"desk","case":"key","focus":"desk","room":{"plate":true}},
+{"name":"press","focus":"press","act":["seal",true],"skip":0.7},
+{"name":"jam","focus":"drawers:-1","act":["jam",0],"skip":2.0,"room":{"records":2}},
+{"name":"hi","case":"key","w":1366,"h":768,"q":"high","focus":"booths","room":{"cords":[[0,1],[1,3]],"records":4}},
+{"name":"phone","w":390,"h":844,"q":"low"},
+{"name":"low","case":"key","q":"low","w":844,"h":390}]

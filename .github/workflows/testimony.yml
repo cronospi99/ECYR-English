@@ -1,0 +1,29 @@
+# Temporary: looks at the records room in a real browser. Only on this branch; removed before it is finished.
+name: Testimony
+on:
+  push:
+    branches: ['claude/consequence-testimony']
+    paths: ['scripts/testimony-ci/**']
+permissions:
+  contents: write
+concurrency:
+  group: testimony
+  cancel-in-progress: true
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: bash scripts/testimony-ci/run.sh
+      - name: Keep the results as one loose blob (no branch, no commit)
+        if: always()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          tar -cf s.tar -C shots . && base64 -w0 s.tar > s.b64
+          jq -n --rawfile c s.b64 '{content:$c,encoding:"base64"}' > s.json
+          echo "::notice title=blob::$(gh api repos/$GITHUB_REPOSITORY/git/blobs --input s.json --jq .sha)"
