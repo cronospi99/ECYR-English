@@ -40,6 +40,7 @@ export interface Room {
   /** Most pieces in a pan, and on a shelf to try it. */
   pan: number;
   trial: number;
+  /** The scale has a long hook: one piece on it against one in the pan. */
   longArm?: boolean;
   /** Pieces that hang further out on the right side of the hull count this many times. */
   boom?: number;
@@ -89,7 +90,7 @@ function groups(list: readonly PieceId[], most: number): PieceId[][] {
 /** Is this a measure that the room allows? */
 export function allowed(r: Room, m: Measure): boolean {
   const known = (g: readonly PieceId[], most: number) => g.length > 0 && g.length <= most && g.every((p, i) => r.pieces.includes(p) && g.indexOf(p) === i);
-  if (m.k === 'scale') return known(m.left, r.pan) && known(m.right, r.pan) && !m.left.some((p) => m.right.includes(p)) && (!m.long || !!r.longArm);
+  if (m.k === 'scale') return known(m.left, r.pan) && known(m.right, r.pan) && !m.left.some((p) => m.right.includes(p)) && (!m.long || (!!r.longArm && m.left.length === 1 && m.right.length === 1));
   const at = r.places.find((p) => p.id === m.place);
   return !!at && known(m.pieces, m.k === 'fit' ? 1 : r.trial) && (m.k === 'fit' ? at.opening !== undefined : at[m.limit] !== undefined);
 }
@@ -99,7 +100,7 @@ export function measuresOf(r: Room): Measure[] {
   for (const left of sides) for (const right of sides) {
     if (left.some((p) => right.includes(p))) continue;
     if (left.length > right.length || (left.length === right.length && at(left) < at(right))) out.push({ k: 'scale', left, right });
-    if (r.longArm) out.push({ k: 'scale', left, right, long: true });
+    if (r.longArm && left.length === 1 && right.length === 1) out.push({ k: 'scale', left, right, long: true });
   }
   for (const p of r.places) {
     for (const pieces of groups(r.pieces, r.trial)) for (const limit of ['most', 'least'] as const) if (p[limit] !== undefined) out.push({ k: 'load', pieces, place: p.id, limit });

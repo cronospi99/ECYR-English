@@ -1,12 +1,15 @@
 /* What does not move: the tower in section, the hall of the city on its left, the sea behind glass on its right,
    the platforms of the operators and the beam of the crane. Everything lands in a handful of meshes. */
 import * as THREE from 'three';
-import { Builder, lathe, prism, random, raw, sheet, type RGB, type Raw } from '../scene/builder';
+import { Builder, lathe, prism, random, raw, sheet, tube, type RGB } from '../scene/builder';
 import { KIND } from '../scene/materials';
 import { BRASS, BRONZE, COPPER, DARK, FLOOR as WHITE, IRON, LAMP, PAINT, PALE, STONE, TIMBER, fan, lantern, rail, rivets, vial, type P3 } from '../scene/kit';
 import { along, plate, turned } from '../vault/solids';
-import { CHAMBER, CRANE, DECK_Y, GATE, GAUGE, PLINTH, SEA_GLASS, SEA_Y, atGate, facing, heightOf, type Side } from '../physics/lock/layout';
+import { CHAMBER, CRANE, DECK_Y, GATE, GAUGE, PLINTH, SEA_GLASS, SEA_Y, heightOf } from '../physics/lock/layout';
 import { CEILING, LIT, PILLARS, SIDE, WALL, WINDOWS } from './layout';
+import { HOME } from './ways';
+import { reef } from './outside';
+import { gateTower } from './gates';
 import { buildPlant } from './plant';
 import { FRONT, frontArc } from './water';
 import { around, shell } from './solids';
@@ -15,8 +18,6 @@ const FACE: P3 = [Math.PI / 2, 0, 0], DEG = Math.PI / 180;
 export const SEAGREEN: RGB = [0.05, 0.105, 0.088], ENAMEL: RGB = [0.62, 0.56, 0.42];
 function arch(o: THREE.Path, hw: number, y0: number, y1: number) { o.moveTo(-hw, y0); o.lineTo(hw, y0); o.lineTo(hw, y1 - hw); o.absellipse(0, y1 - hw, hw, hw, 0, Math.PI, false, 0); o.lineTo(-hw, y0); return o; }
 const extrude = (s: THREE.Shape, depth: number, curveSegments: number) => raw(new THREE.ExtrudeGeometry(s, { depth, curveSegments, bevelEnabled: false }));
-/** Puts a piece in the frame of a gate: local X along the opening, Y up, Z towards the axis of the tower. */
-export const gateFrame = (side: Side, y = 0) => new THREE.Matrix4().makeRotationY(facing(side)).setPosition(...atGate(side, 0, y, 0));
 
 function windowBay(b: Builder, [x, hw, sill, top]: readonly number[], fine: boolean) {
   const seg = fine ? 14 : 7, spring = top - hw, z = WALL - 0.24;
@@ -64,28 +65,25 @@ function hall(b: Builder, fine: boolean) {
   b.add('stone', sheet(2, WALL, 24, -SIDE, -3.6, 0, step), tiles); b.add('stone', sheet(2, -0.2, 24, -3.6, 3.6, 0, step), tiles); b.add('stone', sheet(2, 1.9, 24, 3.6, SIDE, 0, step), tiles);
   b.add('stone', sheet(2, WALL, -2.2, -3.6, 0.3, 0, step), tiles);
   b.box('stone', 0.15, 3.3, (WALL - 3.7) / 2, 0.5, 6.7, -3.7 - WALL, { color: PAINT, kind: KIND.paint }); // between the city and the sea, behind the tower
-  // rails that bring the cradle to the inner gate
-  const M = gateFrame('inner'), put = (name: string, x: number, y: number, z: number, w: number, h: number, d: number, color: RGB) => { const g = new Builder(fine); g.box(name, 0, 0, 0, w, h, d, { b: 0.01 }); const q = g.buckets.get(name)!; b.add(name, { p: q.p, n: q.n, i: q.i, uv: q.uv }, { matrix: new THREE.Matrix4().copy(M).multiply(new THREE.Matrix4().makeTranslation(x, y, z)), color }); };
-  for (const s of [-1, 1]) put('metal', s * 0.72, 0.1, -2.5, 0.09, 0.14, 4.6, IRON);
-  for (let k = 0; k < 8; k++) put('wood', 0, 0.04, -0.6 - k * 0.56, 1.9, 0.08, 0.2, TIMBER);
+  // rails on which the cradle takes a load home
+  const way = HOME.getSpacedPoints(fine ? 26 : 13).slice(fine ? 9 : 5), side = new THREE.Vector3();
+  const lines = [-1, 1].map((s) => way.map((p, i) => { side.subVectors(way[Math.min(i + 1, way.length - 1)], way[Math.max(0, i - 1)]).normalize(); return [p.x - side.z * s * 0.62, 0.13, p.z + side.x * s * 0.62] as const; }));
+  for (const l of lines) b.add('metal', tube(l, 0.055, fine ? 40 : 16, 5), { color: [0.4, 0.36, 0.28], kind: -0.3 });
+  way.forEach((p, i) => { if (i % 2 || i > way.length - 2) return; const q = way[i + 1]; b.box('wood', p.x, 0.04, p.z, 1.9, 0.08, 0.22, { rot: [0, Math.atan2(q.x - p.x, q.z - p.z), 0], color: TIMBER }); });
 }
 /** Lit glass behind the inner gate: through the open gate the city shows as a sunrise. */
 function glassSun(b: Builder, fine: boolean) {
   const x = -4.0, y0 = 0.5, z = WALL + 0.1, hw = 1.55, h = 4.3;
-  for (let k = 0; k < 9; k++) { const a = (k / 9) * Math.PI, c = ((k + 1) / 9) * Math.PI, far = (t: number): [number, number] => { const l = Math.min(hw / Math.max(1e-3, Math.abs(Math.cos(t))), h / Math.max(1e-3, Math.sin(t))); return [Math.cos(t) * l, Math.sin(t) * l]; }; const edge = [far(a), ...(Math.abs(far(a)[0]) >= hw - 0.01 !== Math.abs(far(c)[0]) >= hw - 0.01 ? [[Math.sign(Math.cos((a + c) / 2)) * hw, h] as [number, number]] : []), far(c)]; b.add('glow', prism([[0, 0], ...edge], 0.03), { at: [x, y0, z], color: k % 2 ? [2.1, 0.86, 0.17] : [1.35, 0.46, 0.07], kind: LIT.city }); b.add('metal', plate([[-0.035, 0], [0.035, 0], [0.035, Math.hypot(...far(a))], [-0.035, Math.hypot(...far(a))]], 0.08, 0.01), { at: [x, y0, z], rot: [0, 0, a - Math.PI / 2], color: BRASS }); }
+  for (let k = 0; k < 9; k++) { const a = (k / 9) * Math.PI, c = ((k + 1) / 9) * Math.PI, far = (t: number): [number, number] => { const l = Math.min(hw / Math.max(1e-3, Math.abs(Math.cos(t))), h / Math.max(1e-3, Math.sin(t))); return [Math.cos(t) * l, Math.sin(t) * l]; }; const edge = [far(a), ...(Math.abs(far(a)[0]) >= hw - 0.01 !== Math.abs(far(c)[0]) >= hw - 0.01 ? [[Math.sign(Math.cos((a + c) / 2)) * hw, h] as [number, number]] : []), far(c)]; b.add('glow', prism([[0, 0], ...edge], 0.03), { at: [x, y0, z], color: k % 2 ? [1.05, 0.46, 0.10] : [0.60, 0.22, 0.04], kind: LIT.city }); b.add('metal', plate([[-0.035, 0], [0.035, 0], [0.035, Math.hypot(...far(a))], [-0.035, Math.hypot(...far(a))]], 0.08, 0.01), { at: [x, y0, z], rot: [0, 0, a - Math.PI / 2], color: BRASS }); }
   b.add('metal', turned([[0.6, 0], [0.6, 0.12], [0.42, 0.2], [0, 0.24]], fine ? 24 : 12, 0.02), { at: [x, y0, z], color: BRASS });
   for (const s of [-1, 1]) b.box('metal', x + s * (hw + 0.08), y0 + h / 2, z + 0.06, 0.18, h + 0.3, 0.3, { color: BRONZE, b: 0.03, solid: false }); for (const y of [y0 - 0.08, y0 + h + 0.08]) b.box('metal', x, y, z + 0.06, hw * 2 + 0.34, 0.18, 0.3, { color: BRONZE, b: 0.03, solid: false });
 }
-/** The sea: bed, reefs and the glass wall that holds it. */
+/** The sea: its bed and the glass wall that holds it; what lives in it is in outside.ts. */
 function sea(b: Builder, fine: boolean) {
-  const r = random(7), bed = sheet(2, WALL, SEA_GLASS.z, 0.4, SIDE, 0, fine ? 0.7 : 1.4);
+  const bed = sheet(2, WALL, SEA_GLASS.z, 0.4, SIDE, 0, fine ? 0.7 : 1.4);
   for (let k = 0; k < bed.p.length; k += 3) { const [x, , z] = [bed.p[k], 0, bed.p[k + 2]]; bed.p[k + 1] = 0.22 + 0.16 * Math.sin(x * 1.1 + z) + 0.1 * Math.sin(x * 2.7 - z * 1.9) + (z < -4 ? (-4 - z) * 0.35 : 0); }
   b.add('stone', bed, { color: [0.16, 0.19, 0.14] });
-  const rock = raw(new THREE.IcosahedronGeometry(1, fine ? 2 : 1));
-  for (const [x, z, s, h] of [[7.1, -5.4, 1.3, 1.7], [12.4, -5.2, 1.5, 2.3], [15.6, -4.0, 1.5, 1.3], [5.0, 0.8, 0.5, 0.4], [9.0, 0.9, 0.7, 0.45], [13.4, 0.7, 0.9, 0.7], [17.5, -1, 1.2, 0.9]]) {
-    const g: Raw = { p: [...rock.p], n: [...rock.n], i: rock.i }; for (let k = 0; k < g.p.length; k += 3) { const q = 1 + 0.22 * Math.sin(g.p[k] * 5 + x) * Math.cos(g.p[k + 1] * 4 + z * 3); g.p[k] *= s * q; g.p[k + 1] *= h * q; g.p[k + 2] *= s * 0.8 * q; }
-    b.add('stone', g, { at: [x, 0.2, z], rot: [0, r() * 6, 0], color: [0.10, 0.13, 0.10], kind: 0 });
-  }
+  reef(b, fine);
   b.box('metal', 3.9, 3.3, 1.1, 0.16, 6.5, 1.3, { color: [0.16, 0.13, 0.09], kind: 0.2, b: 0.02 }); b.add('stone', sheet(2, -0.2, 2, 3.5, 4.1, 0, 9), { color: WHITE, kind: KIND.floor }); // it closes against the tower
   const { x0, z, top } = SEA_GLASS, mid = (x0 + SIDE) / 2, w = SIDE - x0;
   b.box('stone', mid, 0.14, z + 0.06, w, 0.62, 0.9, { color: STONE, b: 0.06 });
@@ -119,22 +117,6 @@ function tower(b: Builder, fine: boolean) {
   b.add('metal', arc(FRONT - 0.14, FRONT + 0.16, top - 0.22, top), { color: BRASS }); b.add('metal', arc(FRONT - 0.08, FRONT + 0.1, top - 0.34, top - 0.26), { color: BRONZE });
   const posts = frontArc(FRONT, 10); for (const k of [1, 9]) b.add('metal', lathe([[0.07, 0.5], [0.07, 0.7], [0.045, 0.78], [0.045, top - 0.5], [0.08, top - 0.3]], fine ? 10 : 6), { at: [posts[k][0], 0, posts[k][1]], color: BRASS });
   b.walls.push([-R, 0, -R, R, 0.3, 1], [-R, head, -R, -2.6, top, 0.4], [2.6, head, -R, R, top, 0.4], [-1.6, 0, -R - 0.3, 1.6, top, -r]);
-}
-/** Posts, head and counterweight guides over each gate, with a lamp that says open or shut. */
-function gateTower(b: Builder, side: Side, fine: boolean) {
-  const M = gateFrame(side), T = new THREE.Matrix4(), color = side === 'inner' ? BRASS : BRONZE, w = GATE.width / 2, n = fine ? 12 : 8;
-  const put = (name: string, g: Raw, x: number, y: number, z: number, c: RGB, kind = 0) => b.add(name, g, { matrix: new THREE.Matrix4().copy(M).multiply(T.makeTranslation(x, y, z)), color: c, kind });
-  const box = (x: number, y: number, z: number, a: number, h: number, d: number, c: RGB, kind = 0, name = 'metal') => { const g = plate([[-a / 2, -h / 2], [a / 2, -h / 2], [a / 2, h / 2], [-a / 2, h / 2]], d, 0.02); put(name, g, x, y, z - d / 2, c, kind); };
-  for (const s of [-1, 1]) {
-    box(s * (w + 0.2), GATE.head / 2, 0, 0.26, GATE.head, 0.62, BRONZE, 0.1); box(s * (w + 0.2), GATE.head / 2, 0.33, 0.1, GATE.head, 0.08, color); // guides
-    box(s * (w + 0.62), 7.9, -0.1, 0.06, 2.6, 0.4, IRON);
-    put('metal', turned([[0.3, 0], [0.3, 0.3], [0.2, 0.42], [0, 0.42]], n, 0.02), s * 1.05, GATE.head, 0.05, color);
-  }
-  box(0, GATE.head, 0, w * 2 + 1.5, 0.3, 0.5, BRONZE, 0.08); box(0, GATE.head + 0.22, 0, w * 2 + 1.1, 0.12, 0.4, color);
-  // stepped portal round the opening, on the side of the tower
-  for (const [o, d, c] of [[0.02, 0.5, color], [0.16, 0.4, BRONZE]] as const) { for (const s of [-1, 1]) box(s * (w + o), GATE.sill + GATE.height / 2, 0.42, 0.12, GATE.height + 0.2, d, c); box(0, GATE.sill + GATE.height + 0.06 + o, 0.42, GATE.width + 0.3, 0.14, d, c); }
-  if (side === 'inner') for (const s of [-1, 1]) for (const y of [1.3, 2.4, 3.5]) put('glow', plate([[-0.05, -0.32], [0.05, -0.32], [0.05, 0.32], [-0.05, 0.32]], 0.05), s * (w - 0.02), y, -0.62, [5.4, 2.5, 0.7], LIT.city); // lamps in the passage: on that side it is warm
-  box(0, GATE.sill - 0.08, 0.3, GATE.width + 0.3, 0.14, 1.1, BRONZE, 0.1);
 }
 function decks(b: Builder, fine: boolean) {
   for (const s of [-1, 1]) {

@@ -20,14 +20,23 @@ export function atGate(side: Side, along: number, y: number, out: number): [numb
 /** Turn about Y that makes local +Z look at the axis of the chamber. */
 export const facing = (side: Side) => (side === 'outer' ? -1 : 1) * (Math.PI / 2 - GATE.angle);
 
-/** The bathyscaphe: origin in the middle of its hull, bow towards local +X. `draft` = from its keel to the waterline;
-    `yaw` = how it hangs, with its great eye towards whoever looks. */
-export const CRAFT = { length: 4.0, radius: 0.94, keel: 1.42, draft: 1.2, eyes: 0.95, top: 1.28, hang: 2.45, yaw: -0.3 } as const;
+/** The loads. Origin in the middle of each; `keel` = down to what it stands on, `draft` = from there to the waterline
+    when it floats, `eye` = up to where the hooks take it, `hang` = height in its chains, `reach` = half its width. */
+export const LOADS = {
+  bathyscaphe: { keel: 1.22, draft: 1.03, eye: 0.95, eyes: 0.82, hang: 2.45, reach: 2.1 },
+  cargo: { keel: 0, draft: 0.45, eye: 1.9, eyes: 0.5, hang: 0.3, reach: 1.5 },
+  divers: { keel: 1.38, draft: 1.95, eye: 1.62, eyes: 0.34, hang: 2.0, reach: 1.15 },
+} as const;
+/** The bathyscaphe was drawn at full size and stands a little smaller, to leave the gates in sight; `yaw` = how it hangs,
+    with its great eye towards whoever looks. */
+export const CRAFT = { scale: 0.86, radius: 0.94, keel: 1.42, eyes: 0.95, yaw: -0.3 } as const;
 /** Beam of the crane and the place of its two chains. */
-export const CRANE = { y: 10.1, z: 0, chains: [-CRAFT.eyes, CRAFT.eyes] } as const;
+export const CRANE = { y: 10.1, z: 0, chains: 2 } as const;
 /** Platforms of the two operators and where they stand: x, y, z, facing. */
 export const DECK_Y = 6.9;
-export const CREW = [[-5.05, DECK_Y, 0.75, 0.35], [5.05, DECK_Y, 0.75, -0.35]] as const;
+export const CREW = [[-5.15, DECK_Y, 0.95, 0.35], [5.15, DECK_Y, 0.95, -0.35]] as const;
+/** They are drawn a little larger than life, to be read from afar. */
+export const CREW_SIZE = 1.24;
 export const GAUGE = { x: -4.85, y: 4.75, z: 1.5, r: 0.84 } as const;
 export const BELL = { x: 0, y: 9.45, z: -1.5 } as const;
 export const PUMP = { x: -5.0, y: 0, z: 1.15 } as const;
@@ -35,8 +44,15 @@ export const SEA_GLASS = { x0: 3.98, z: 1.75, top: 6.45 } as const;
 /** Front edge of the floor of the tower: the plinth that carries the glass. */
 export const PLINTH = 3.95;
 
-/** Where a load floats, or where the chains hold it. */
-export function craftY(l: Pick<Lock, 'held'>, water: number) {
-  const afloat = heightOf(water) + CRAFT.keel - CRAFT.draft, floor = CHAMBER.floor + CRAFT.keel;
-  return l.held ? Math.max(CRAFT.hang, Math.min(afloat, CRAFT.hang + 1.2)) : Math.max(floor, afloat);
+/** Where a load floats, or where the chains hold it. Crates do not hang: their ropes keep them down. */
+export function loadY(load: keyof typeof LOADS, l: Pick<Lock, 'held' | 'charge'>, water: number, charged = false) {
+  const q = LOADS[load], deep = charged ? (1 - Math.min(1, l.charge / 3)) * 0.35 : 0, floor = CHAMBER.floor + q.keel, afloat = heightOf(water) + q.keel - q.draft - deep;
+  if (load === 'cargo') return l.held ? floor + Math.min(0.28, Math.max(0, afloat - floor)) : Math.max(floor, afloat);
+  return Math.max(l.held ? q.hang : floor, afloat);
 }
+/** Mouth of the filling pipe, under the sea; the tide (beats still to come) and the spring of the air valve, in lamps. */
+export const MOUTH = { x: 7.3, y: 1.55, z: 0.5 } as const;
+export const TIDE_MARK = { x: 4.5, y: 6.18, z: 2.14, step: 0.27 } as const;
+export const SPRING_MARK = { x: -3.72, y: 7.95, z: 1.0, step: 0.24 } as const;
+/** How much the sea goes down when the tide turns. */
+export const EBB = 0.85;

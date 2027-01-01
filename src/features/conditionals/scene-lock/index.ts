@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import type { Plant } from '../modes/sequence/machine';
 import type { Moment } from '../modes/sequence/reel';
 import { loadPeople, type Person } from '../people';
-import { BELL, CHAMBER, CRAFT, CRANE, CREW, GATE, GAUGE, atGate, facing, heightOf, type Side } from '../physics/lock/layout';
+import { BELL, CHAMBER, CRAFT, CRANE, CREW, CREW_SIZE, GATE, GAUGE, LOADS, atGate, facing, heightOf, type Side } from '../physics/lock/layout';
 import { Governor, type Quality, type SceneReaction, type Tier } from '../scene';
 import { Builder, lathe } from '../scene/builder';
 import { Shot, applyShot, shapeOf, solveShot, type Frame } from '../scene/camera';
@@ -21,9 +21,13 @@ import { freeArea, look } from './camera';
 import { buildCraft } from './craft';
 import { CEILING, LAMPS, LIT, SIDE, WALL } from './layout';
 import { cityMaterial, createLockMats, createLockUniforms, deepMaterial } from './materials';
-import { Chains, buildBell, buildFlywheel, buildHandwheel, buildHook, buildLeaf, buildNeedle, buildPiston, buildSheave, buildWeight } from './moving';
+import { Chains, buildBell, buildFlywheel, buildHandwheel, buildHook, buildNeedle, buildPiston, buildSheave, buildWeight } from './moving';
 import { FLYWHEEL, PISTONS, SIGNAL, WHEELS, gaugeAngle } from './plant';
 import { poseOf, type Pose } from './pose';
+import { PILOT, PILOT_R, buildLeaf } from './gates';
+import { Crates, PILE, buildCabin, buildRings, cabinPanes } from './loads';
+import { BOATS, buildBoat, buildNet, shoal, weed } from './outside';
+import { AWAY } from './ways';
 import { createLockWater, seaFace, seaTop, towerFace, towerTop, waterMaterial } from './water';
 
 interface Preset { fine: boolean; dpr: number; pixels: number; shadow: number; refract: boolean; mips: number; lamps: number }
@@ -33,10 +37,8 @@ const TIERS: Record<Tier, Preset> = {
   high: { fine: true, dpr: 2, pixels: 3e6, shadow: 2048, refract: true, mips: 5, lamps: 5 },
 };
 const ORDER: Tier[] = ['low', 'medium', 'high'];
-const REST: Pose = { water: 0, air: 0, inner: 1, outer: 0, vent: 0, held: 1, y: CRAFT.hang, fill: false, drain: false, charge: false, heat: false, bell: false, green: false, out: false };
+const REST: Pose = { water: 0, air: 0, inner: 1, outer: 0, vent: 0, held: 1, y: LOADS.bathyscaphe.hang, fill: false, drain: false, charge: false, heat: false, bell: false, green: false, out: false, net: 0, warmth: 0 };
 const SIDES: readonly Side[] = ['inner', 'outer'];
-/** The way out: through the gate and away to the right, in sight all the time. */
-const WAY = new THREE.CatmullRomCurve3([[0, 3, 0], [1.1, 2.5, -1.1], [2.78, 2.32, -2.98], [4.6, 2.35, -4.2], [8.6, 2.6, -3.6], [14, 3.2, -1.6], [22, 3.7, -0.8]].map((p) => new THREE.Vector3(...(p as [number, number, number]))));
 export interface LockSceneOptions { quality?: Quality; reducedMotion?: boolean; onReady?: () => void }
 
 export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', reducedMotion = false, onReady }: LockSceneOptions = {}) {
@@ -60,7 +62,15 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
   const city = new THREE.Mesh(new THREE.PlaneGeometry(SIDE * 2, CEILING), cityMaterial(u, T.fine)); city.position.set(0, CEILING / 2, WALL - 0.62);
   const deep = new THREE.Mesh(new THREE.PlaneGeometry(SIDE + 4, 6.6), deepMaterial(u, uOut)); deep.position.set(SIDE / 2 + 2.4, 2.4, WALL - 0.05);
   const craft = buildCraft(mats, T.fine), hook = buildHook(mats, T.fine), chains = new Chains(mats, T.fine), bell = buildBell(mats, T.fine), needle = buildNeedle(mats), fly = buildFlywheel(mats, T.fine);
-  hook.rotation.y = CRAFT.yaw;
+  hook.rotation.y = CRAFT.yaw; craft.scale.setScalar(CRAFT.scale);
+  // the other loads, and what lives outside
+  const crates = new Crates(mats, T.fine), rings = buildRings(mats), cabin = buildCabin(mats, T.fine), uWarm = { value: 0 }, uSmoke = { value: 0 }, uFlow = { value: 0.5 }, uOpen = { value: 0 }, uFull = { value: 0 };
+  const boats = BOATS.map((at, i) => { const b = buildBoat(mats, T.fine); b.position.set(...at); b.rotation.y = i ? 0.5 : 0.2; return b; }), net = buildNet(u, uOpen, uFull, T.fine);
+  rings.position.y = CHAMBER.floor; cabin.add(cabinPanes(u, uWarm, uSmoke));
+  const Q = new THREE.Quaternion(), P = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
+  PILE.forEach(([x, y, z, a], k) => crates.put(k, P.set(x, y, z), Q.setFromAxisAngle(UP, a)));
+  for (const o of [crates.group, rings, cabin, net, ...boats]) o.visible = false;
+  scene.add(crates.group, rings, cabin, net, ...boats, weed(u, uFlow, T.fine), shoal(u, T.fine));
   const leaves = SIDES.map((s) => buildLeaf(mats, T.fine, s)), weights = SIDES.map(() => [buildWeight(mats, T.fine), buildWeight(mats, T.fine)]), sheaves = SIDES.map(() => [buildSheave(mats, T.fine), buildSheave(mats, T.fine)]);
   const wheels = { fill: buildHandwheel(mats, T.fine), vent: buildHandwheel(mats, T.fine), outer: buildHandwheel(mats, T.fine) }, pistons = PISTONS.map(() => buildPiston(mats, T.fine));
   for (const k of ['fill', 'vent', 'outer'] as const) { const [x, y, z, r, a] = WHEELS[k]; wheels[k].position.set(x, y, z); wheels[k].rotation.set(0, a, 0, 'YXZ'); wheels[k].scale.setScalar(r); }
@@ -73,8 +83,8 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
   const signal = assemble(bulb, mats); signal.position.set(...SIGNAL);
   scene.add(hall, city, deep, craft, hook, chains.mesh, bell, needle, fly, mark, signal, ...leaves, ...weights.flat(), ...sheaves.flat(), ...Object.values(wheels), ...pistons);
   // a lamp on the rim of the tower for each gate: green when it is open, an ember when it is shut
-  const pilots = new THREE.InstancedMesh(new THREE.SphereGeometry(0.15, 14, 10), new THREE.MeshBasicMaterial(), 2), OPEN = new THREE.Color(0.06, 1.9, 0.65), SHUT = new THREE.Color(0.55, 0.11, 0.02), tint = new THREE.Color();
-  SIDES.forEach((_, i) => { pilots.setMatrixAt(i, new THREE.Matrix4().makeTranslation(i ? 2.75 : -2.75, CHAMBER.top + 0.16, 2.5)); pilots.setColorAt(i, SHUT); });
+  const pilots = new THREE.InstancedMesh(new THREE.SphereGeometry(PILOT_R, 18, 12), new THREE.MeshBasicMaterial(), 2), OPEN = new THREE.Color(0.06, 1.9, 0.65), SHUT = new THREE.Color(0.55, 0.11, 0.02), tint = new THREE.Color();
+  SIDES.forEach((_, i) => { pilots.setMatrixAt(i, new THREE.Matrix4().makeTranslation(...PILOT[i ? 'outer' : 'inner'])); pilots.setColorAt(i, SHUT); });
   scene.add(pilots);
   /** Small things whose shadow nobody misses. */
   const tiny = [hook, bell, needle, fly, mark, signal, ...sheaves.flat(), ...Object.values(wheels), ...pistons];
@@ -109,9 +119,10 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
   let frame: Frame = { width: canvas.clientWidth || 960, height: canvas.clientHeight || 540 };
   let time = 40, last = 0, paused = false, dirty = true, ready = false, lost = false, disposed = false, calm = reducedMotion;
   let warm = 0, alarm = 0, chosen = 0, away = 0, turned = 0, level = 0, flow = 0;
+  let plant: Plant | undefined, load: Plant['load'] = 'bathyscaphe';
   let pose: Pose = { ...REST }, green: number | undefined;
   seaCalm.value = +calm;
-  const objects: Record<string, THREE.Object3D> = { craft, inner: leaves[0], outer: leaves[1], hook, bell, gauge: needle, signal, fill: wheels.fill, vent: wheels.vent, pump: fly };
+  const objects: Record<string, THREE.Object3D> = { craft, load: craft, net, inner: leaves[0], outer: leaves[1], hook, bell, gauge: needle, signal, fill: wheels.fill, vent: wheels.vent, pump: fly };
 
   // ---------------------------------------------------------------- quality
   const swap = (to: THREE.Object3D, from: THREE.Object3D) => from.children.forEach((c, i) => {
@@ -152,7 +163,7 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
   const people = loadPeople(renderer, { lite: !T.fine }).then((k) => {
     if (disposed) { k.dispose(); return; }
     kit = k;
-    CREW.forEach(([x, y, z, a], i) => { const p = k.create(i ? 'X' : 'Y', i); p.root.position.set(x, y, z); p.root.rotation.y = a; lightPerson(p.root); p.setLod(T.fine ? 0 : 1); scene.add(p.root); crew.push(p); });
+    CREW.forEach(([x, y, z, a], i) => { const p = k.create(i ? 'X' : 'Y', i); p.root.position.set(x, y, z); p.root.rotation.y = a; p.root.scale.multiplyScalar(CREW_SIZE); lightPerson(p.root); p.setLod(T.fine ? 0 : 1); scene.add(p.root); crew.push(p); });
     dirty = true;
   });
 
@@ -229,12 +240,13 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
     // the load: in its chains, afloat, or on its way
     if (pose.out) away = Math.min(1, away + dt / 7); else away = 0;
     const bob = calm ? 0 : (1 - pose.held) * Math.sin(time * 1.1) * 0.035, sway = calm ? 0 : Math.sin(time * 0.7) * 0.012 * pose.held;
-    if (away > 0) { const t = away * away * (3 - 2 * away) * 0.9 + away * 0.1; WAY.getPoint(t, craft.position); WAY.getTangent(t, V); craft.position.y += (1 - Math.min(1, t * 8)) * (pose.y - 3) + bob; const turn = Math.min(1, t * 9); craft.rotation.set(0, CRAFT.yaw + (Math.atan2(-V.z, V.x) - CRAFT.yaw) * turn * turn * (3 - 2 * turn), 0); } else { craft.position.set(0, pose.y + bob, 0); craft.rotation.set(sway, CRAFT.yaw, sway); }
+    if (away > 0) { const t = away * away * (3 - 2 * away) * 0.9 + away * 0.1; AWAY.getPoint(t, craft.position); AWAY.getTangent(t, V); craft.position.y += (1 - Math.min(1, t * 8)) * (pose.y - 2.5) + bob; const turn = Math.min(1, t * 9); craft.rotation.set(0, CRAFT.yaw + (Math.atan2(-V.z, V.x) - CRAFT.yaw) * turn * turn * (3 - 2 * turn), 0); } else { craft.position.set(0, pose.y + bob, 0); craft.rotation.set(sway, CRAFT.yaw, sway); }
     craft.userData.screw.rotation.x = time * (away > 0 ? 14 : 0);
     head.intensity = 34 * Math.min(1, away * 6); uOut.value = Math.min(1, away * 3);
-    const c = Math.cos(CRAFT.yaw), n = Math.sin(CRAFT.yaw), eyes = pose.y + CRAFT.top * 0.86, grip = eyes + (1 - pose.held) * (8.0 - eyes);
+    const c = Math.cos(CRAFT.yaw), n = Math.sin(CRAFT.yaw), q0 = LOADS[load], eyes = pose.y + q0.eye, grip = eyes + (1 - pose.held) * (8.0 - eyes);
+    crates.group.position.y = cabin.position.y = pose.y; cabin.position.y += bob; uOpen.value = pose.net; uWarm.value = Math.min(1, pose.warmth / 3);
     hook.position.set(0, grip, 0); hook.rotation.x = sway;
-    const runs: [number, number, number, number][] = CRANE.chains.map((x) => [x * c, -x * n, CRANE.y - 0.2, grip + 0.78]);
+    const runs: [number, number, number, number][] = (load === 'cargo' ? [] : [-q0.eyes, q0.eyes]).map((x) => [x * c, -x * n, CRANE.y - 0.2, grip + 0.78]);
     SIDES.forEach((s, i) => { for (const q of [-1, 1]) { const [x, , z] = atGate(s, q * 1.05, 0, 0), a = atGate(s, q * 2.07, 0, -0.05); runs.push([x, z, GATE.head - 0.1, leaves[i].position.y + GATE.height + 0.6], [a[0], a[2], GATE.head + 0.1, weights[i][0].position.y + 1.3]); } });
     chains.set(runs);
     needle.rotation.z = gaugeAngle(pose.water) + (calm ? 0 : Math.sin(time * 23) * 0.012 * flow);
@@ -303,9 +315,9 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
     setReducedMotion(on: boolean) { calm = on; seaCalm.value = +on; dirty = true; },
     setPaused(on: boolean) { paused = on; dirty = true; },
     /** How this case is fitted out: what the gauge and the lamp are for. */
-    setPlant(p: Plant) { green = p.needle; dirty = true; },
+    setPlant(p: Plant) { plant = p; load = p.load; green = p.needle; craft.visible = load === 'bathyscaphe'; crates.group.visible = rings.visible = net.visible = load === 'cargo'; hook.visible = load !== 'cargo'; boats.forEach((b) => { b.visible = load === 'cargo'; }); cabin.visible = load === 'divers'; objects.load = load === 'cargo' ? crates.group : load === 'divers' ? cabin : craft; dirty = true; },
     /** One instant of the reel (momentAt): the whole machine goes there. */
-    setMoment(m: Moment) { pose = poseOf(m); dirty = true; },
+    setMoment(m: Moment) { pose = poseOf(m, plant); dirty = true; },
     resize, setFocus,
     get focus() { return focus; },
     /** Where the label of an object goes, in CSS pixels of the canvas. */

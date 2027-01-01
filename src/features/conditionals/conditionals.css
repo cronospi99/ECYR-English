@@ -729,3 +729,9 @@
 .cnd-tag[data-off='left'] span::before { content: '\25C2\00A0'; color: #ffd08a; }
 .cnd-tag[data-off='right'] span::after { content: '\00A0\25B8'; color: #ffd08a; }
 .cnd-tag:is([data-off='left'], [data-off='right']) i { visibility: hidden; }
+/* a phone lying down: the epilogue needs the height more than the decoration does */
+@media (orientation: landscape) and (max-height: 500px) {
+  .cnd-end .cnd-fill { display: none; }
+  .cnd .cnd-end .cnd-score div { min-width: 90px; padding: 0 12px; }
+  .cnd .cnd-end .cnd-score b { display: inline; font-size: 1.5em; margin-right: 6px; }
+}

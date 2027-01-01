@@ -2,6 +2,7 @@
    each: the surface, and the face against the glass. A bright line marks the level so that it reads at a glance. */
 import * as THREE from 'three';
 import { LAMP_GLSL, type Uniforms } from '../scene/materials';
+import { WAVE_GLSL } from '../scene/waves';
 import { CHAMBER, PLINTH, SEA_GLASS, SEA_Y } from '../physics/lock/layout';
 import { SIDE, WALL } from './layout';
 
@@ -9,59 +10,70 @@ export const createLockWater = () => ({
   uGrab: { value: null as THREE.Texture | null }, uScreen: { value: new THREE.Vector2(1, 1) },
   /** rings of a splash: x, z, age, size. */
   uRing: { value: new THREE.Vector4(0, 0, 99, 0) },
-  /** 0..1: how stirred the water of the tower is, and how many bubbles rise through it. */
-  uStir: { value: 0 }, uBubbles: { value: 0 },
+  /** 0..1: how stirred the water of the tower is, and how much it turns round. */
+  uStir: { value: 0 }, uWhirl: { value: 0 },
+  /** Water on the floor of the hall: where it comes from (x, z) and how far it has got. */
+  uSpill: { value: new THREE.Vector3(0, 0, 0) },
 });
 export type LockWater = ReturnType<typeof createLockWater>;
-const VERT = `uniform float uTop,uTime; varying vec3 vP; varying float vDepth; varying float vUp;
-  float ripple(vec2 q){ return sin(q.x*2.1+uTime*1.3)*.012+sin(q.y*2.9-uTime*1.7+q.x)*.010+sin((q.x+q.y)*5.1+uTime*2.6)*.005; }
-  void main(){ vec3 p=position; vUp=p.y; p.y=p.y>.5?uTop+ripple(p.xz):uFoot; vP=p; vec4 m=viewMatrix*vec4(p,1.); vDepth=-m.z; gl_Position=projectionMatrix*m; }`;
+const VERT = `uniform float uTop,uTime,uFoot,uSwell,uStir,uWhirl; varying vec3 vP,vS; varying float vDepth; ${WAVE_GLSL}
+  void main(){ vec3 p=position; vS=waveSample(p.x,p.z,uTime,0.)*uSwell*(1.+uStir*INSIDE_*1.6); float top=uTop+vS.x; if(INSIDE_>.5) top-=uWhirl*1.25*exp(-dot(p.xz,p.xz)*.55); p.y=p.y>.5?top:uFoot; vP=p; vec4 m=viewMatrix*vec4(p,1.); vDepth=-m.z; gl_Position=projectionMatrix*m; }`;
 
-/** `inside` = the water of the tower. */
+/** `inside` = the water of the tower. The surface is that of the river of the first map (same waves, mirrors and foam),
+ *  in sea green; the face against the glass is smooth, with slow curtains of light. */
 export function waterMaterial(u: Uniforms, w: LockWater, face: boolean, inside: boolean, fine: boolean, refract: boolean) {
-  const m = new THREE.ShaderMaterial({
+  return new THREE.ShaderMaterial({
     transparent: !refract, depthWrite: refract || !face, side: THREE.DoubleSide,
-    uniforms: { ...u, ...w, uTop: { value: SEA_Y }, uFoot: { value: inside ? CHAMBER.floor : 0.2 } } as unknown as Record<string, THREE.IUniform>,
-    defines: { ...(fine ? { FINE: '' } : {}), ...(refract ? { REFRACT: '' } : {}), ...(inside ? { INSIDE: '' } : {}) },
-    vertexShader: `uniform float uFoot; ${VERT}`,
+    uniforms: { ...u, ...w, uTop: { value: SEA_Y }, uFoot: { value: inside ? CHAMBER.floor : 0.2 }, uSwell: { value: inside ? 0.16 : 0.34 } } as unknown as Record<string, THREE.IUniform>,
+    defines: { INSIDE_: inside ? '1.' : '0.', ...(fine ? { FINE: '' } : {}), ...(refract ? { REFRACT: '' } : {}) },
+    vertexShader: VERT,
     fragmentShader: /* glsl */ `
-uniform float uTime,uTop,uFoot,uStir,uBubbles; uniform vec3 uMoonCol; uniform vec4 uRing; uniform sampler2D uWaterTex,uFoamTex,uGrab; uniform vec2 uScreen;
-varying vec3 vP; varying float vDepth; ${LAMP_GLSL}
-/** What is behind, dimmed and tinted by the water in between. */
-vec3 through(vec2 off, vec3 body, out float gone){
+uniform float uTime,uTop,uFoot,uStir,uWhirl; uniform vec3 uMoonCol; uniform vec4 uRing; uniform sampler2D uWaterTex,uFoamTex,uGrab; uniform vec2 uScreen;
+varying vec3 vP,vS; varying float vDepth; ${LAMP_GLSL}
+/* What is behind, dimmed and tinted by the water in between. Warm colours last longer in the sea than in truth: the copper has to shine. */
+vec3 through(vec2 off, vec3 body){
   #ifdef REFRACT
-    vec2 uv=gl_FragCoord.xy/uScreen; vec4 g=texture2D(uGrab,uv+off); if(g.a<vDepth) g=texture2D(uGrab,uv); float th=clamp(g.a-vDepth,0.,14.);
-    vec3 k=exp(-th*vec3(.26,.060,.075)); gone=1.-k.g; return g.rgb*k*.95+body*(1.-k);
+    vec2 uv=gl_FragCoord.xy/uScreen; vec4 g=texture2D(uGrab,uv+off); if(g.a<vDepth) g=texture2D(uGrab,uv); float th=clamp(g.a-vDepth,0.,12.);
+    vec3 k=exp(-th*${inside ? 'vec3(.155,.040,.052)' : 'vec3(.115,.045,.055)'}); return g.rgb*k+body*(1.-k);
   #else
-    gone=.5; return body;
+    return body;
   #endif
 }
 void main(){
   vec3 V=normalize(cameraPosition-vP), lamps=min(lampLight(vP),vec3(2.)); float h=clamp((vP.y-uFoot)/5.,0.,1.);
-  vec3 body=mix(vec3(.016,.105,.105),vec3(.050,.310,.285),h)+lamps*vec3(.020,.045,.034); float gone=0., a=1.; vec3 col;
+  vec3 body=mix(vec3(.016,.120,.118),vec3(.055,.345,.315),h)+lamps*vec3(.018,.040,.030); float a=1.; vec3 col;
   ${face ? /* glsl */ `
-  vec2 q=vec2(vP.x+vP.z*.6,vP.y); vec2 n=texture2D(uWaterTex,q*vec2(.22,.16)+vec2(uTime*.012,-uTime*.02)).rg-.5, n2=texture2D(uWaterTex,q*.5+.3+uTime*.02).rg-.5;
-  float down=uTop-vP.y, ca=texture2D(uWaterTex,vec2(q.x*.33,q.y*.10)+n*.15+uTime*.016).b;
-  col=through((n+n2*.5)*.0065*(1.+uStir*2.),body,gone);
-  col+=vec3(.050,.170,.140)*smoothstep(.45,.95,ca)*exp(-down*.55)*.8;
-  float line=smoothstep(.075,.02,abs(down-.03)); col=mix(col,vec3(.34,.78,.64),line*.72)+vec3(.06,.20,.16)*exp(-down*3.4)*(.6+uStir);
-  #ifdef INSIDE
-    float f=texture2D(uFoamTex,q*vec2(.5,.35)-vec2(0.,uTime*(.25+.5*uStir))).g; col=mix(col,vec3(.22,.42,.37),smoothstep(.62,.92,f+uStir*.35)*uStir*exp(-down*.5)*.75);
-    #ifdef FINE
-      if(uBubbles>.01){ for(int i=0;i<2;i++){ float s=2.6+float(i)*2.1; vec2 b=vec2(q.x*s,q.y*s-uTime*(2.6+float(i)))+float(i)*7.; vec2 c=floor(b), e=fract(b)-.5; float r=fract(sin(dot(c,vec2(12.9,78.2)))*43758.5); e.x+=(r-.5)*.5; float R=.12+.2*fract(r*7.), l=length(e)/R; col+=vec3(.20,.42,.36)*step(1.-uBubbles*.6,r)*smoothstep(1.,.8,l)*smoothstep(.2,.95,l); } }
-    #endif
-  #endif
-  a=mix(.74,.56,h);` : /* glsl */ `
-  vec2 q=vP.xz; vec2 s=(texture2D(uWaterTex,q*.16+vec2(uTime*.016,uTime*.011)).rg-.5)+(texture2D(uWaterTex,q.yx*.37-uTime*.019).gr-.5)*.6;
-  s*=.16+.5*uStir; float rd=length(q-uRing.xy)-uRing.z*2.1, ring=exp(-rd*rd*5.)*uRing.w*exp(-uRing.z*1.6); s+=normalize(q-uRing.xy+1e-3)*ring*cos(rd*9.)*.8;
-  vec3 N=normalize(vec3(-s.x,1.,-s.y)); float F=.04+.62*pow(1.-max(dot(N,V),0.),4.); vec3 R=reflect(-V,N); R.y=abs(R.y);
-  col=through(N.xz*.05,body,gone); vec3 refl=vec3(.035,.085,.080)+vec3(.05,.17,.16)*smoothstep(.1,.7,R.y)+lampMirror(vP,R,.06,7)*1.7; col=mix(col,refl,F);
-  float foam=texture2D(uFoamTex,q*.34+s*.3).r*.6+texture2D(uFoamTex,q*.8-uTime*.01).r*.45; col=mix(col,vec3(.20,.34,.30)+lamps*.1,smoothstep(.95-.55*uStir,1.35-.55*uStir,foam+ring)*.7);
-  a=.86;`}
-  gl_FragColor=vec4(min(col,vec3(1.3)),a);
+  vec2 q=vec2(vP.x+vP.z*.6,vP.y); float down=uTop+vS.x-vP.y, st=uStir*INSIDE_;
+  vec2 n=vec2(sin(q.y*2.3+uTime*1.1+sin(q.x*1.7)),sin(q.x*1.9-uTime*.9+q.y))*.5+(texture2D(uWaterTex,q*.055+uTime*.008).rg-.5)*1.2;
+  col=through(n*.0042*(1.+st*1.4),body);
+  float ca=texture2D(uWaterTex,vec2(q.x*.13,q.y*.045)+n*.03+uTime*.009).b, cb=texture2D(uWaterTex,vec2(q.x*.21+.4,q.y*.06)-uTime*.011).b;
+  col+=vec3(.050,.170,.140)*smoothstep(.30,.85,ca*.6+cb*.5)*exp(-down*.45)*.75;
+  float line=smoothstep(.085,.02,abs(down-.035)); col=mix(col,vec3(.40,.86,.72),line*.78)+vec3(.06,.20,.16)*exp(-down*3.4)*(.6+st);
+  if(st>.01){ float f=texture2D(uFoamTex,vec2(q.x*.16,q.y*.30+uTime*.10)).b; col=mix(col,vec3(.30,.56,.50),smoothstep(.35,.95,f+.35*st)*st*exp(-down*1.5)*.7); }
+  a=mix(.70,.52,h);` : /* glsl */ `
+  vec2 q=vP.xz; float run=uTime*.12;
+    if(uWhirl*INSIDE_>.01){ float r=length(q), t=uWhirl*(5.5/(r+.7)+uTime*1.6); q=mat2(cos(t),-sin(t),sin(t),cos(t))*q; }
+  vec2 A=texture2D(uWaterTex,(q+vec2(run,uTime*.05))*vec2(.13,.20)).rg-.5, B=texture2D(uWaterTex,(q.yx-vec2(uTime*.07,-run))*vec2(.36,.22)+.37).gr-.5, C=texture2D(uWaterTex,(q-vec2(uTime*.05,run))*.05+.11).rg-.5;
+  vec2 sl=(A+B*.55+C*.7)*(.17+.20*uStir*INSIDE_); float rd=length(vP.xz-uRing.xy)-uRing.z*2.1, ring=exp(-rd*rd*5.)*uRing.w*exp(-uRing.z*1.6); sl+=normalize(vP.xz-uRing.xy+1e-3)*ring*cos(rd*9.)*.8;
+  vec3 N=normalize(vec3(-vS.y*1.2-sl.x,1.,-vS.z*1.2-sl.y)); float nv=max(dot(N,V),0.), F=.035+.80*pow(1.-nv,4.4); vec3 R=reflect(-V,normalize(vec3(N.x*.5,N.y,N.z*1.1))); R.y=abs(R.y);
+  vec3 wall=mix(vec3(.030,.030,.022),vec3(.05,.19,.18),smoothstep(.15,.75,R.y)); ${inside ? 'wall=mix(wall,vec3(.115,.060,.026),smoothstep(.5,.1,R.y));' : 'wall+=vec3(.05,.20,.19)*smoothstep(.36,.28,abs(fract((vP.x+R.x*3.-6.5)/7.)-.5));'}
+  col=through(N.xz*vec2(.035,.045),body+vec3(.006,.03,.026)*(vS.x*4.+A.x*2.));
+  vec3 refl=wall+lampMirror(vP,R,.055,7)*1.7; col=mix(col,refl,F)+min(lampMirror(vP,R,.03,7),vec3(3.))*.14;
+  float amt=clamp(uStir*INSIDE_*.55+ring*1.2+.08+uWhirl*INSIDE_*.5,0.,1.1); vec2 fq=q+sl*.5-vec2(run*.5,0.); vec3 f1=texture2D(uFoamTex,fq*.30).rgb, f2=texture2D(uFoamTex,fq*.66+.4-uTime*.01).rgb; float w=f1.r*.62+f2.r*.42+f1.g*.12, t2=1.02-amt*.86, foam=smoothstep(t2,t2+.42,w)*(.55+.45*f2.g)*smoothstep(.02,.2,amt);
+  col=mix(col,vec3(.19,.34,.30)+lamps*.28,clamp(foam,0.,1.)*.8); a=.88;`}
+  gl_FragColor=vec4(min(col,vec3(1.2)),a);
 }`,
   });
-  return m;
+}
+/** Water on the floor of the hall, thin, with its front of foam. */
+export function spillMaterial(u: Uniforms, w: LockWater) {
+  return new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, uniforms: { ...u, uSpill: w.uSpill } as unknown as Record<string, THREE.IUniform>,
+    vertexShader: 'varying vec3 vP; void main(){ vP=(modelMatrix*vec4(position,1.)).xyz; gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }',
+    fragmentShader: `uniform float uTime; uniform vec3 uSpill; uniform sampler2D uWaterTex,uFoamTex; varying vec3 vP; ${LAMP_GLSL} void main(){ vec2 q=vP.xz, d=q-uSpill.xy; float n=texture2D(uFoamTex,q*.09+.2).b, e=uSpill.z*(.72+.5*n)-length(d*vec2(.8,1.)); if(e<0.) discard;
+      vec2 run=normalize(d+1e-3)*uTime*.35; vec2 s=(texture2D(uWaterTex,q*.20-run*.35).rg-.5)*.34; vec3 V=normalize(cameraPosition-vP), N=normalize(vec3(-s.x,1.,-s.y)), R=reflect(-V,N); R.y=abs(R.y); float F=.06+.8*pow(1.-max(dot(N,V),0.),3.);
+      float f=texture2D(uFoamTex,q*.45-run*.5).r, foam=smoothstep(.55,.0,e)*.9+smoothstep(.45,.9,f)*.4; vec3 c=vec3(.03,.17,.155)+vec3(.05,.15,.14)*F+lampMirror(vP,R,.07,7)*F*1.6; c=mix(c,vec3(.34,.52,.46),clamp(foam,0.,1.)*.75); gl_FragColor=vec4(min(c,vec3(1.1)),smoothstep(0.,.12,e)*mix(.62,.9,clamp(foam,0.,1.))); }`,
+  });
 }
 const grid = (p: number[], i: number[]) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(i); return g; };
 /** Face of the water against a line of points on the floor; y = 0 at the foot, 1 at the surface. */

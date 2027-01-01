@@ -3,7 +3,7 @@
 import { Builder, lathe, type RGB } from '../scene/builder';
 import { BRASS, BRONZE, COPPER, IRON, pipe, type P3 } from '../scene/kit';
 import { along, plate, slice, turned } from '../vault/solids';
-import { BELL, CHAMBER, CRANE, DECK_Y, GAUGE, PUMP } from '../physics/lock/layout';
+import { BELL, CHAMBER, CRANE, DECK_Y, GAUGE, MOUTH, PUMP, SPRING_MARK, TIDE_MARK } from '../physics/lock/layout';
 import { LIT } from './layout';
 
 const TAU = Math.PI * 2, UP: P3 = [Math.PI / 2, 0, 0], ENAMEL: RGB = [0.72, 0.66, 0.5], GREEN: RGB = [0.05, 0.14, 0.095];
@@ -24,11 +24,20 @@ export function buildPlant(b: Builder, fine: boolean) {
   b.box('metal', FLYWHEEL[0] + 0.3, 0.7, z, 0.3, 0.9, 0.5, { color: GREEN, kind: -0.2, b: 0.05 });
   // ---- pipes: suction from the floor of the tower, delivery behind it to the sea, filling main, air pipe
   pipe(b, [[x + 0.9, 0.85, z + 0.05], [-3.9, 0.85, z + 0.05], [-3.55, 0.16, z - 0.5]], 0.15, 0.08); pipe(b, [[x, 1.2, z - 0.4], [x, 1.2, z - 1.0], [x, 5.9, z - 1.0], [x - 2.6, 5.9, z - 1.0], [x - 2.6, 6.8, z - 1.0]], 0.13, 0.16);
-  pipe(b, [[6.9, 1.3, 2.2], [5.6, 1.3, 2.25], [4.55, 1.3, 2.2], [3.62, 1.3, 1.9], [3.35, 1.3, 1.3]], 0.2, 0.06); pipe(b, [[6.9, 1.3, 2.25], [6.9, 1.3, 1.7]], 0.2, 0.1);
+// filling main: a bell mouth with its grille out in the sea, a flange on the glass, the valve, and into the tower
+  pipe(b, [[MOUTH.x, 1.3, MOUTH.z], [6.5, 1.3, MOUTH.z + 0.1], [6.2, 1.3, 1.0], [6.2, 1.3, 2.25], [5.4, 1.3, 2.26], [4.55, 1.3, 2.2], [3.62, 1.3, 1.9], [3.3, 1.3, 1.35]], 0.2, 0.03, COPPER);
+  b.add('metal', along('x', turned([[0.2, 0], [0.24, 0.1], [0.44, 0.42], [0.47, 0.5], [0.41, 0.5], [0.2, 0.14]], n, 0.015)), { at: [MOUTH.x - 0.1, 1.3, MOUTH.z], color: BRASS, kind: -0.1 });
+  for (let k = -2; k <= 2; k++) { const l = Math.sqrt(0.42 * 0.42 - (k * 0.15) ** 2); b.box('metal', MOUTH.x + 0.38, 1.3, MOUTH.z + k * 0.15, 0.03, l * 2, 0.03, { color: BRONZE, b: 0, solid: false }); }
+  for (const z of [1.62, 1.95]) b.add('metal', turned([[0.38, -0.05], [0.38, 0.05], [0.2, 0.07]], n, 0.015), { at: [6.2, 1.3, z], color: BRASS, kind: -0.1 }); for (let k = 0; k < 8; k++) b.add('metal', lathe([[0.035, 0], [0.03, 0.04], [0, 0.05]], 6), { at: [6.2 + Math.cos(k * 0.785) * 0.31, 1.3 + Math.sin(k * 0.785) * 0.31, 2.0], rot: UP, color: COPPER });
+  for (const x of [5.3]) b.add('metal', along('x', turned([[0.28, -0.06], [0.28, 0.06], [0.2, 0.07]], n, 0.01)), { at: [x, 1.3, 2.26], color: BRASS });
+  b.box('stone', MOUTH.x - 0.4, 0.6, MOUTH.z, 0.4, 1.0, 0.4, { color: [0.118, 0.106, 0.08], b: 0.04 });
   b.add('metal', along('y', turned([[0, -0.1], [0.3, -0.1], [0.3, 0.34], [0.2, 0.42], [0.11, 0.46], [0.11, 0.62], [0, 0.62]], n, 0.02)), { at: [4.55, 1.2, 2.24], color: BRONZE, kind: 0.04 });
   b.add('metal', lathe([[0.045, 1.8], [0.045, 2.0]], 8), { at: [4.55, 0, 2.24], color: BRASS });
   pipe(b, [[-3.2, CHAMBER.top + 0.1, 0.55], [-3.2, DECK_Y + 1.02, 0.55], [-4.15, DECK_Y + 1.02, 0.7], [-4.15, DECK_Y + 2.1, 0.7]], 0.11, 0.1); // air
-  b.add('metal', lathe([[0.1, 0], [0.24, 0.02], [0.3, 0.14], [0.12, 0.26], [0, 0.28]], n), { at: [-4.15, DECK_Y + 2.1, 0.7], color: BRASS });
+  b.add('metal', lathe([[0.1, -0.1], [0.2, -0.06], [0.24, 0.04], [0.24, 0.1], [0.13, 0.1]], n), { at: [-4.15, DECK_Y + 2.1, 0.7], color: BRASS });
+  // plates of the lamps that count: beats of tide on the beam of the glass, turns of spring beside the valve
+  b.box('metal', TIDE_MARK.x + TIDE_MARK.step * 2.5, TIDE_MARK.y, TIDE_MARK.z - 0.08, TIDE_MARK.step * 6 + 0.16, 0.32, 0.08, { color: [0.05, 0.11, 0.1], kind: -0.3, b: 0.03, solid: false }); b.box('metal', TIDE_MARK.x + TIDE_MARK.step * 2.5, TIDE_MARK.y, TIDE_MARK.z - 0.11, TIDE_MARK.step * 6 + 0.28, 0.42, 0.06, { color: BRASS, kind: -0.1, b: 0.03, solid: false });
+  b.box('metal', SPRING_MARK.x, SPRING_MARK.y + SPRING_MARK.step * 2, SPRING_MARK.z - 0.08, 0.28, SPRING_MARK.step * 5 + 0.1, 0.07, { color: BRASS, kind: -0.1, b: 0.03, solid: false });
   pipe(b, [[3.2, DECK_Y + 0.05, 0.6], [3.2, DECK_Y + 1.02, 0.6], [4.15, DECK_Y + 1.02, 0.72], [4.15, DECK_Y, 0.72]], 0.08, 0.14, BRONZE);
   for (const k of ['vent', 'outer'] as const) { const [vx, vy, vz] = WHEELS[k]; b.add('metal', lathe([[0.14, -0.3], [0.17, -0.1], [0.06, 0], [0.05, 0.14]], 10), { at: [vx, vy, vz - 0.16], rot: UP, color: BRONZE }); }
   // ---- big gauge on its column; the needle and the green line are drawn apart

@@ -66,8 +66,11 @@ interface Props extends ViewProps {
   onReady?: () => void;
 }
 
+/** The plain board (view3d) only draws the river: the other maps fall straight to their flat sketch. */
+const plain = (kind: SceneKind, map: MapId = 'river'): SceneKind => (kind === 'grey' && map !== 'river' ? 'flat' : kind);
+
 export default function Stage(props: Props) {
-  const [kind, setKind] = useState(first);
+  const [kind, setKind] = useState(() => plain(first(), props.map));
   const [ready, setReady] = useState(false);
   const host = useRef<HTMLDivElement>(null);
   const tags = useRef<HTMLDivElement>(null);
@@ -125,7 +128,7 @@ export default function Stage(props: Props) {
       if (gone) return;
       console.info(`Conditionals: the ${kind} scene is not available.`, why ?? '');
       gone = true;
-      setKind(kind === 'real' ? 'grey' : 'flat');
+      setKind(plain(kind === 'real' ? 'grey' : 'flat', latest.current.map));
     };
     const late = setTimeout(() => fail('it took too long'), PATIENCE);
     const observer = new ResizeObserver(() => scene.current?.resize(el.clientWidth, el.clientHeight));
