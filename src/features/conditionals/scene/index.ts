@@ -5,7 +5,7 @@ import { LEAKS, buildDock, glassGeometry } from './dock';
 import { assemble, buildCrank, buildGate, buildNet, buildRaft, buildRing, createMats, Frays, Planks, Rope } from './props';
 import { LAMPS, MOON, createEnvironment, createUniforms, glowMaterial, lightPerson, loadTextures } from './materials';
 import { MAX_FLOATERS, chuteGrid, createWaterUniforms, riverGrid, waterMaterial } from './water';
-import { seaMaterial } from './sea';
+import { seaCalm, seaMaterial } from './sea';
 import { Post } from './post';
 import { createFx, type Fx } from './fx';
 import { createMarks } from './marks';
@@ -115,6 +115,7 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
   let frame: Frame = { width: canvas.clientWidth || 960, height: canvas.clientHeight || 540 };
   let time = 40, flow = 1, flowTo = 1, gateAt = 0, gateTo = 0, level = 0, levelTo = 0, last = 0;
   let paused = false, dirty = true, ready = false, lost = false, disposed = false, calm = reducedMotion;
+  seaCalm.value = +calm;
   let warm = 0, alarm = 0, flame = 0, wonAt = -1, chosen = 0;
   /** Poses of everything that floats or hangs. Ours while nobody sends others. */
   const rows = new Float32Array(BODIES * STRIDE), spot = new Float64Array(3), ghost = new Float32Array(BODIES * STRIDE);
@@ -400,7 +401,7 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
     /** Metres the river rises over its normal height (tides). Stays under the quay. */
     setLevel(v: number, now = false) { levelTo = THREE.MathUtils.clamp(v, -0.4, 0.55); if (now) level = levelTo; dirty = true; },
     setQuality(q: Quality) { auto = q === 'auto'; governor.reset(); const next = auto ? tier : (q as Tier); if (next !== tier) applyTier(next); else resize(frame); },
-    setReducedMotion(on: boolean) { calm = on; fx.calm(on); dirty = true; },
+    setReducedMotion(on: boolean) { calm = on; seaCalm.value = +on; fx.calm(on); dirty = true; },
     setPaused(on: boolean) { paused = on; dirty = true; },
     setCrank,
     /** Where things rest when no physics is running (same names as the physics uses). */

@@ -1,7 +1,8 @@
-[["base","scene","q=high&people=near","1920x1080",1,"base-pc",[40,46]],
- ["base","scene","q=low&people=near","1366x768",1,"base-low",[40]],
- ["base","scene","q=medium&people=near&focus=near","390x844",2,"base-tall",[40]],
- ["base","scene","q=low&people=near","844x390",2,"base-short",[40]],
- ["base","vault","q=medium&t=0","1366x768",1,"base-vault",[0]],
- ["base","lift","q=medium","1366x768",1,"base-lift",[40]]]
- 
+[["now","scene","q=high&people=near","1920x1080",1,"now-pc",[40,43,46,52]],
+ ["now","scene","q=low&people=near","1366x768",1,"now-low",[40]],
+ ["now","scene","q=medium&people=near&focus=near","390x844",2,"now-tall",[40]],
+ ["now","scene","q=medium&people=near&focus=far","390x844",2,"now-tallfar",[40]],
+ ["now","scene","q=low&people=near","844x390",2,"now-short",[40]],
+ ["now","scene","q=medium&flow=0&focus=gate","1366x768",1,"now-gate",[40]],
+ ["now","vault","q=medium&t=0","1366x768",1,"now-vault",[0,1]],
+ ["now","lift","q=medium","1366x768",1,"now-lift",[40,46]]]
