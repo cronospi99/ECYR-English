@@ -153,13 +153,13 @@
 .cnd-loading i::after { content: ''; position: absolute; top: 2px; bottom: 2px; left: 0; width: 38%; border-radius: 7px; background: linear-gradient(#fff0c0, #d2a971 45%, #6d5126); animation: cnd-load 1.2s ease-in-out infinite alternate; }
 @keyframes cnd-load { to { transform: translateX(163%); } }
 .cnd-tags { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.cnd-tag { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; visibility: hidden; }
+.cnd-tag { position: absolute; left: 0; top: 0; visibility: hidden; }
 .cnd-tag span {
-  padding: 1px 12px 2px; background: var(--steel-1); border: 2px solid var(--brass-hi); border-radius: 3px; font: 400 var(--t-tag)/1.2 var(--f-label); letter-spacing: .1em; text-transform: uppercase; color: #f0e6c4;
+  display: block; white-space: nowrap; padding: 1px 12px 2px; background: var(--steel-1); border: 2px solid var(--brass-hi); border-radius: 3px; font: 400 var(--t-tag)/1.2 var(--f-label); letter-spacing: .1em; text-transform: uppercase; color: #f0e6c4;
   box-shadow: 0 0 0 2px var(--shadow-2), 0 4px 8px rgba(0, 0, 0, .6);
 }
-.cnd-tag i { width: 2px; height: 12px; background: var(--brass-hi); }
-.cnd-tag i::after { content: ''; display: block; width: 8px; height: 8px; margin: 9px 0 0 -3px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3c4, var(--brass-hi) 45%, var(--brass-lo)); }
+.cnd-tag i { position: absolute; z-index: -1; left: 0; top: 0; width: 2px; transform-origin: 1px 0; background: var(--brass-hi); box-shadow: 0 0 2px #000a; }
+.cnd-tag i::after { content: ''; position: absolute; left: -3px; bottom: -5px; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3c4, var(--brass-hi) 45%, var(--brass-lo)); }
 .cnd-legend { position: absolute; left: 8px; bottom: 6px; display: flex; flex-wrap: wrap; gap: 2px 14px; max-width: calc(100% - 68px); padding: 3px 12px; border: 1px solid var(--brass); border-radius: 20px; background: var(--steel-1); font-size: var(--t-small); pointer-events: none; }
 .cnd-legend span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .cnd-legend .cnd-medal { width: 24px; height: 24px; }
@@ -532,8 +532,6 @@
   .cnd-tool ~ .cnd-tool { margin-left: 0; }
   .cnd-tool > span { display: none; }
   .cnd-tag span { padding: 0 6px; letter-spacing: .04em; }
-  .cnd-tag i { height: 7px; }
-  .cnd-tag i::after { margin-top: 4px; }
   .cnd-legend { gap: 0 8px; left: 4px; bottom: 3px; max-width: calc(100% - 64px); padding: 2px 8px; border-radius: 10px; }
   .cnd-legend .cnd-medal { width: 18px; height: 18px; }
   .cnd-play:has(.cnd-crew) .cnd-legend { display: none; } /* the crossing says the same, and the scene needs the room */
@@ -606,8 +604,6 @@
   .cnd-tool ~ .cnd-tool { margin-left: 0; }
   .cnd-tool > span { display: none; }
   .cnd-tag span { padding: 0 5px; letter-spacing: .04em; }
-  .cnd-tag i { height: 6px; }
-  .cnd-tag i::after { margin-top: 3px; }
   .cnd-legend { display: none; gap: 0 6px; left: 3px; bottom: 2px; padding: 1px 6px; border-radius: 9px; }
   .cnd-legend .cnd-medal { width: 16px; height: 16px; }
   .cnd-seat i, .cnd-seat .cnd-medal { width: 40px; height: 40px; }
@@ -888,3 +884,7 @@
 }
 /* in the rooms with markers a drag can begin on one of them: the page does not take it */
 .cnd button.ded-spot, .cnd button.bal-tag { touch-action: none; }
+/* the lift's scale shares the copper plate with three keys: one row, and the little clocks, which only dress it, make room */
+@media (min-width: 701px) { .cnd-top:has(> .mini) > .cnd-utils { flex: none; flex-wrap: nowrap; } }
+@media (min-width: 701px) and (max-width: 1365px) { .cnd-top:has(> .mini) .cnd-dials { display: none; } }
+@media (min-width: 701px) and (max-width: 1199px) { .cnd.large .cnd-top > .mini { padding-inline: 8px; gap: 8px; } .cnd.large .cnd-top > .mini .cnd-lift-dial { width: 104px; height: 32px; } .cnd.large .cnd-top:has(> .mini) .cnd-util { padding-inline: 9px; } }

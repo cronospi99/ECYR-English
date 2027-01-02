@@ -1,6 +1,7 @@
 /* The dock at night for the Deduction mode: the river's own scene (scene/), dressed for each case, with its own lens.
    It only draws: what is open, seen or solved comes from the rules. */
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { applyShot, solveShot, shapeOf, Shot, type Frame } from '../../../scene/camera';
 import { createRiverScene } from '../../../scene';
 import { MapView, handsOf } from '../../../scene/orbit';
@@ -123,6 +124,8 @@ export async function createDeductionScene(canvas: HTMLCanvasElement, onLost: ()
     people = list.map((actor, i) => {
       const person = kit.create(actor.kind, 0);
       view.lightPerson(person.root);
+      // on the plainest pictures the coat gives the shadow for the whole person, as in the game of the river
+      if (view.tier === 'low') person.root.traverse((o) => { if ((o as THREE.SkinnedMesh).isSkinnedMesh && !o.name.includes('_coat_')) o.castShadow = false; });
       person.root.position.set(actor.at[0], actor.at[1], actor.at[2]);
       person.root.rotation.y = actor.at[3];
       person.play(actor.clip ?? 'idle', { fade: 0, at: i * 0.37 });
@@ -155,14 +158,10 @@ export async function createDeductionScene(canvas: HTMLCanvasElement, onLost: ()
       parts.push({ root, clue, end });
     }
     // panes of the dock lamp
-    const panes = new THREE.Group();
-    for (const [x, y, z, w, h, turned] of lampPanes(LAMP_AT)) {
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mats.glass);
-      m.position.set(x, y, z);
-      if (turned) m.rotation.y = Math.PI / 2;
-      m.layers.set(1);
-      panes.add(m);
-    }
+    const sheets = lampPanes(LAMP_AT).map(([x, y, z, w, h, turned]) => { const g = new THREE.PlaneGeometry(w, h); if (turned) g.rotateY(Math.PI / 2); return g.translate(x, y, z); });
+    const panes = new THREE.Mesh(mergeGeometries(sheets), mats.glass);
+    sheets.forEach((g) => g.dispose());
+    panes.layers.set(1);
     view.scene.add(panes);
     parts.push({ root: panes });
     // dust or moss: a second skin over the boards of the bridge, moving with them

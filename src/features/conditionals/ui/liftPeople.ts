@@ -12,7 +12,7 @@ import type { LiftScene } from '../scene-lift';
 export interface LiftCrowd extends Whereabouts { order?: Order }
 type Where = 'lobby' | 'deck' | 'cabin';
 type Spot = readonly [x: number, y: number, z: number, facing: number];
-interface One { person: Person; kind: Kind; index: number; where: Where | null; spot: Spot | null; legs: (() => THREE.Vector3)[]; seat: number; wait: number; face: number; cheers: boolean }
+interface One { person: Person; kind: Kind; index: number; where: Where | null; spot: Spot | null; legs: (() => THREE.Vector3)[]; seat: number; wait: number; face: number; cheers: boolean; plain?: boolean }
 
 const SOLE = 0.03; // the carpet of the cabin
 const LANE = 2.65, SILL = DOOR.z - 0.15;
@@ -148,6 +148,8 @@ export async function createPeople(view: LiftScene, lite: boolean) {
       cabin.updateMatrixWorld();
       for (const o of all.values()) {
         o.person.setLod(view.tier === 'low' ? 1 : 0);
+        // on the plainest pictures the coat gives the shadow for the whole person, as in the river
+        if (o.plain !== (view.tier === 'low')) { o.plain = view.tier === 'low'; o.person.root.traverse((m) => { const k = m as THREE.SkinnedMesh; if (k.isSkinnedMesh && !k.name.includes('_coat_')) k.castShadow = !o.plain; }); }
         if (o.legs.length) { if (dt > 0) advance(o, dt); } else {
           if (o.where === 'cabin') o.person.root.position.copy(seatPoint(o));
           if (dt > 0) turn(o.person.root, o.face, dt, 7);

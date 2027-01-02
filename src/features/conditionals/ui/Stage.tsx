@@ -15,6 +15,7 @@ import Fps from './Fps';
 import MapButtons from './MapButtons';
 import { attachMapView, mapKey } from './mapView';
 import { useSettings } from './settings';
+import { placeTags } from './tags';
 import Who, { placeWho } from './Who';
 
 export type SceneKind = 'real' | 'grey' | 'flat';
@@ -200,7 +201,7 @@ export default function Stage(props: Props) {
         drawnPaused = latest.current.paused;
         c.frame(latest.current.paused ? 0 : dt);
         if (!tags.current) return; // leaving: the screen is gone before the loop is stopped
-        place(c, tags.current);
+        placeTags(tags.current, (n) => c.project(n as Target) ?? null, POINTED);
         setMoved(!!c.hands?.moved);
         const one = pointed.current.until > now ? pointed.current.id : null;
         if (who.current) placeWho(who.current, c, latest.current.choosing && !c.busy?.(), one);
@@ -242,31 +243,4 @@ export default function Stage(props: Props) {
       {fps}
     </div>
   );
-}
-
-/** Hangs each label over its thing, inside the stage and without piling up. */
-function place(c: SceneController, layer: HTMLDivElement) {
-  const W = layer.clientWidth, H = layer.clientHeight;
-  // the gauges and buttons of the HUD are taken too
-  const origin = layer.getBoundingClientRect();
-  const placed = [...document.querySelectorAll('.cnd-gauge, .cnd-tubes, .cnd-tool, .cnd-where span')].map((e) => {
-    const r = e.getBoundingClientRect();
-    return { l: r.left - origin.left, t: r.top - origin.top, w: r.width, h: r.height + 4 };
-  }).filter((r) => r.w);
-  const fixed = placed.length;
-  for (const el of layer.children as HTMLCollectionOf<HTMLElement>) {
-    const at = c.project(el.dataset.anchor as Target);
-    const off = at && !at.visible && POINTED.includes(el.dataset.anchor!) && at.y > 0 && at.y < H ? (at.x < 0 ? 'left' : at.x > W ? 'right' : '') : '';
-    if (el.dataset.off !== off) el.dataset.off = off;
-    if (!at || (!at.visible && !off)) { el.style.visibility = 'hidden'; continue; }
-    const w = el.offsetWidth, h = el.offsetHeight;
-    const l = Math.max(2, Math.min(W - w - 2, at.x - w / 2));
-    let t = Math.max(2, Math.min(H - h - 2, at.y - h));
-    const hits = (o: (typeof placed)[number]) => l < o.l + o.w && l + w > o.l && t < o.t + o.h && t + h - 12 > o.t;
-    // under the HUD, then clear of the labels already hung
-    for (let i = 0; i < placed.length; i++) if (hits(placed[i])) t = i >= fixed && t + h < placed[i].t + placed[i].h && placed[i].t - h + 12 > 2 ? placed[i].t - h + 12 : placed[i].t + placed[i].h;
-    placed.push({ l, t, w, h });
-    el.style.visibility = 'visible';
-    el.style.transform = `translate(${Math.round(l)}px, ${Math.round(t)}px)`;
-  }
 }

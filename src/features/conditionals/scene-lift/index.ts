@@ -144,6 +144,8 @@ export function createLiftScene(canvas: HTMLCanvasElement, { quality = 'auto', r
     scene.add(fx.group);
     lamps.forEach((l, i) => { l.visible = i < T.lamps; });
     for (const o of [...leaves, ...cases, brake, tangle, lever, cog]) o.traverse((m) => { if ((m as THREE.Mesh).isMesh && !m.userData.skin && m.name !== 'glow') m.castShadow = T.fine; }); // small things
+    // the ropes are thin and the floor of the cabin lies inside its frame: their shadows are only worth it with the finer map
+    for (const m of [...cable.root.children, ...cabin.children.filter((c) => c.name === 'wood' || c.name === 'stone')]) m.castShadow = T.fine;
     key.shadow.mapSize.setScalar(T.shadow); key.shadow.normalBias = 110 / T.shadow;
     key.shadow.map?.dispose(); key.shadow.map = null;
     resize(frame);

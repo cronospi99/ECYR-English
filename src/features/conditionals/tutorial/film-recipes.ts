@@ -48,18 +48,17 @@ export const RECIPES: Record<ClipName, Recipe> = {
     [BEFORE, ({ show, story, look }) => { show(story.STORY.ready, story.STORY.pair); look('raft'); }],
     [0.9, ({ play, story }) => play({ type: 'mishap', kind: 'flare', load: story.STORY.pair, from: 0 })],
   ] },
-  /** Who crosses gets on. */
-  board: { speed: 1.25, steps: [
+  /** Who crosses gets on, and the raft leaves. */
+  board: { warm: 10, steps: [
     [BEFORE, ({ show, story, look }) => { show(story.STORY.ready); look('raft'); }],
-    [0.4, ({ show, story }) => show(story.STORY.ready, of(0, 1, 0))],
-    [1.3, ({ show, story }) => show(story.STORY.ready, story.STORY.trips[0])],
+    [-7.5, ({ show, story }) => show(story.STORY.ready, of(0, 0, 1))],
+    [-4.4, ({ show, story }) => show(story.STORY.ready, story.STORY.trips[0])],
+    [2.6, ({ show, story }) => show(story.STORY.over)],
   ] },
-  /** One clean crossing, and somebody brings the raft back. */
-  cross: { speed: 1.2, steps: [
-    [BEFORE, ({ show, story }) => show(story.STORY.ready, story.STORY.trips[0])],
-    [0.2, ({ show, story }) => show(story.STORY.over)],
-    [2, ({ show, story }) => show(story.STORY.over, story.STORY.trips[1])],
-    [3, ({ show, story }) => show(story.STORY.back)],
+  /** Somebody rows the raft back. */
+  cross: { warm: 12, steps: [
+    [BEFORE, ({ show, story }) => show(story.STORY.over, story.STORY.trips[1])],
+    [-2.2, ({ show, story }) => show(story.STORY.back)],
   ] },
   /** The stronger raft, only imagined. */
   imagine: { loop: true, steps: [

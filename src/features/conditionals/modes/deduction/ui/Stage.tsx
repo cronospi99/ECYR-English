@@ -181,10 +181,10 @@ export default function Stage(props: Props) {
   );
 }
 
-interface Hung { dx: number; dy: number; /** Where it would like to be: above, or to one side where there is a crowd. */ tx: number; ty: number }
+interface Hung { dx: number; dy: number; /** Where it goes: above its thing, or the nearest free place. */ tx: number; ty: number }
 let beat = 0;
 const kept = new WeakMap<HTMLElement, Hung>();
-/** Hangs each marker near its place and lets them push one another softly until all can be read and touched. */
+/** Hangs each marker near its place, where it covers no other, and takes it there softly: all can be read and touched. */
 function hang(layer: HTMLDivElement, lines: SVGSVGElement, project: (id: string) => { x: number; y: number; visible: boolean } | null) {
   const W = layer.clientWidth, H = layer.clientHeight, els = [...layer.children] as HTMLElement[];
   if (!els.length) { if (lines.childElementCount) lines.replaceChildren(); return; }
@@ -196,37 +196,32 @@ function hang(layer: HTMLDivElement, lines: SVGSVGElement, project: (id: string)
     if (!k) kept.set(el, (k = { dx: 0, dy: -h / 2 - 20, tx: 0, ty: -h / 2 - 20 }));
     return { el, at, w, h, k, fresh: !el.style.transform };
   }).filter((m) => { if (!m.at?.visible) { m.el.style.visibility = 'hidden'; m.el.style.transform = ''; return false; } return true; });
-  const fresh = list.some((m) => m.fresh), turns = fresh ? 90 : 1;
-  if (fresh || beat++ % 15 === 0) {
-    // things one over another: their plates go left and right in turns, so that none covers a thing
-    const column = [...list].sort((a, b) => a.at!.y - b.at!.y);
+  const fresh = list.some((m) => m.fresh);
+  if (fresh || beat++ % 6 === 0) {
+    // things one over another: their plates would rather go left and right in turns, so that none covers a thing
+    const column = [...list].sort((a, b) => a.at!.y - b.at!.y), put: typeof taken = [];
     let side = 0;
-    column.forEach((m) => {
-      const crowd = column.some((o) => o !== m && Math.abs(o.at!.x - m.at!.x) < (o.w + m.w) / 2 + 20 && Math.abs(o.at!.y - m.at!.y) < m.h + 46);
-      if (!crowd) { m.k.tx = 0; m.k.ty = -m.h / 2 - 20; return; }
-      const reach = m.w / 2 + 26, s = m.at!.x - reach - m.w / 2 < 4 ? 1 : m.at!.x + reach + m.w / 2 > W - 4 ? -1 : side++ % 2 ? 1 : -1;
-      m.k.tx = s * reach; m.k.ty = -8;
-    });
-  }
-  for (let n = 0; n < turns; n++) {
-    for (const m of list) { m.k.dx += (m.k.tx - m.k.dx) * 0.08; m.k.dy += (m.k.ty - m.k.dy) * 0.08; }
-    for (let i = 0; i < list.length; i++) {
-      const a = list[i];
-      for (let j = i + 1; j < list.length; j++) {
-        const b = list[j], ax = a.at!.x + a.k.dx, ay = a.at!.y + a.k.dy, bx = b.at!.x + b.k.dx, by = b.at!.y + b.k.dy;
-        const ox = (a.w + b.w) / 2 + 6 - Math.abs(ax - bx), oy = (a.h + b.h) / 2 + 5 - Math.abs(ay - by);
-        if (ox <= 0 || oy <= 0) continue;
-        // the short way out; the places themselves decide the side
-        if (oy < ox) { const s = (a.at!.y - b.at!.y || ay - by || 1) > 0 ? 1 : -1; a.k.dy += s * oy * 0.25; b.k.dy -= s * oy * 0.25; } else { const s = (ax - bx || 1) > 0 ? 1 : -1; a.k.dx += s * ox * 0.25; b.k.dx -= s * ox * 0.25; }
+    for (const m of column) {
+      const { x, y } = m.at!, crowd = column.some((o) => o !== m && Math.abs(o.at!.x - x) < (o.w + m.w) / 2 + 20 && Math.abs(o.at!.y - y) < m.h + 46);
+      const reach = m.w / 2 + 26, s = x - reach - m.w / 2 < 4 ? 1 : x + reach + m.w / 2 > W - 4 ? -1 : side % 2 ? 1 : -1;
+      if (crowd) side++;
+      const px = crowd ? s * reach : 0, py = crowd ? -8 : -m.h / 2 - 20;
+      const clear = (cx: number, cy: number, air: number) => (r: (typeof taken)[number]) => cx + m.w / 2 + air <= r.x || cx - m.w / 2 - air >= r.x + r.w || cy + m.h / 2 + air <= r.y || cy - m.h / 2 - air >= r.y + r.h;
+      // the free place nearest to that one; where it already is counts as a little nearer, so that it stays
+      let least = Infinity, tx = px, ty = py;
+      for (let i = -24; i <= 24; i++) for (let j = -18; j <= 18; j++) {
+        const cx = Math.max(4 + m.w / 2, Math.min(W - 4 - m.w / 2, x + px + i * 12)), cy = Math.max(4 + m.h / 2, Math.min(H - 4 - m.h / 2, y + py + j * 10));
+        const dx = cx - x, dy = cy - y;
+        let cost = Math.hypot(dx - px, dy - py) + Math.hypot(dx, dy) * 0.3 - (Math.hypot(dx - m.k.tx, dy - m.k.ty) < 9 ? 14 : 0);
+        if (cost >= least || ![...taken, ...put].every(clear(cx, cy, 5))) continue;
+        for (const o of column) if (!clear(cx, cy, 8)({ x: o.at!.x, y: o.at!.y, w: 0, h: 0 })) cost += o === m ? 30 : 60;
+        if (cost < least) { least = cost; tx = dx; ty = dy; }
       }
-      for (const r of taken) {
-        const x = a.at!.x + a.k.dx, y = a.at!.y + a.k.dy;
-        if (x + a.w / 2 > r.x - 4 && x - a.w / 2 < r.x + r.w + 4 && y + a.h / 2 > r.y && y - a.h / 2 < r.y + r.h + 4) { if (r.y > H / 2) a.k.dx += (r.x - 4 - (x + a.w / 2)) * 0.4; else a.k.dy += (r.y + r.h + 4 - (y - a.h / 2)) * 0.4; } // the keys of the view are at the bottom, on the right
-      }
-      a.k.dx += Math.max(0, 4 + a.w / 2 - (a.at!.x + a.k.dx)) - Math.max(0, a.at!.x + a.k.dx + a.w / 2 + 4 - W);
-      a.k.dy += Math.max(0, 4 + a.h / 2 - (a.at!.y + a.k.dy)) - Math.max(0, a.at!.y + a.k.dy + a.h / 2 + 4 - H);
+      m.k.tx = tx; m.k.ty = ty;
+      put.push({ x: x + tx - m.w / 2, y: y + ty - m.h / 2, w: m.w, h: m.h });
     }
   }
+  for (const m of list) { const go = m.fresh ? 1 : 0.16; m.k.dx += (m.k.tx - m.k.dx) * go; m.k.dy += (m.k.ty - m.k.dy) * go; }
   while (lines.childElementCount > list.length) lines.lastElementChild!.remove();
   list.forEach((m, i) => {
     const x = m.at!.x + m.k.dx, y = m.at!.y + m.k.dy;
