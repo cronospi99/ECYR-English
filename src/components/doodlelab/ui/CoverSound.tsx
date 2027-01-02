@@ -15,7 +15,7 @@ export function CoverSound() {
   return (
     <span className="flex items-center gap-2.5">
       {wide && held && <span role="status" data-testid="music-hint" className="dd-rise rounded-full bg-[#061c2c]/80 px-4 py-2 text-[15px] font-bold whitespace-nowrap text-[#f4e9d3]">{t('Click anywhere for the music', 'Haz clic en cualquier parte y suena la música')}</span>}
-      <MusicBtn player={band} className="dd-round" />
+      <MusicBtn player={band} className="dd-round !h-[46px] !w-[46px] !bg-[#061c2c]/80" />
     </span>
   );
 }
