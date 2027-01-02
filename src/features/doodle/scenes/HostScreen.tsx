@@ -86,7 +86,7 @@ export function HostScreen({ host, me, onExit }: { host: DoodleHost; me: DoodleC
       {host.phase === 'end' && <Btn tone="line" onClick={() => host.again()} title={t('Back to the room, with an empty album', 'Vuelve a la sala, con el álbum vacío')}>{t('Play again', 'Jugar otra vez')}</Btn>}
       {host.phase !== 'lobby' && <AddPlayersBtn onClick={() => setAdding(true)} />}
       <span className="flex items-center gap-2">
-        <MusicBtn className="!h-[46px] !w-[46px]" />
+        <MusicBtn player={band} className="!h-[46px] !w-[46px]" />
         <button type="button" onClick={() => { if (confirm(t('Close the room?', '¿Cerrar la sala?'))) onExit(); }} className="dd-round" aria-label={t('Close', 'Cerrar')} title={t('Close', 'Cerrar')}><X size={21} /></button>
       </span>
     </>

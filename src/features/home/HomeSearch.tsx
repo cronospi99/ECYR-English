@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { BookOpen, Dumbbell, Gamepad2, GraduationCap, Languages, Search, Sigma, X, type LucideIcon } from 'lucide-react';
 import { MODULES } from '@/content/catalog';
 import { cn } from '@/lib/cn';
+import { prime } from '@/lib/soundtrack/prime';
 
 /**
  * "Find a topic": type a grammar point, a word, a unit theme or a section and jump straight to it.
@@ -128,7 +129,7 @@ export function HomeSearch() {
     return () => document.removeEventListener('pointerdown', away);
   }, []);
 
-  const go = (e: Entry) => { setOpen(false); setQ(''); nav(e.to); };
+  const go = (e: Entry) => { prime(e.to); setOpen(false); setQ(''); nav(e.to); };
   const onKey = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); setSel((s) => Math.min(results.length - 1, s + 1)); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); setSel((s) => Math.max(0, s - 1)); }

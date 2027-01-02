@@ -42,7 +42,7 @@ export function useShowScore(host: YdHost, calm: boolean) {
   }, []);
   const { phase, drawer } = host, spin = phase === 'spin' ? host.endsAt : 0;
   useEffect(() => {
-    if (phase === 'lobby') { band.hush(); band.play('youdraw_theme', { from: -0.5 }); }
+    if (phase === 'lobby') { if (band.due !== 'youdraw_theme') { band.hush(); band.play('youdraw_theme', { from: -0.5 }); } } // already playing since the cover
     else if (phase === 'spin') {
       // the wheel turns for a bar and a half; the piece for choosing starts on the very beat it stops
       const start = perfOf(spin) - SPIN_MS, land = start + (calm ? 0 : SPIN_LAND);

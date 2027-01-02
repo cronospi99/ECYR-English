@@ -1,6 +1,6 @@
 /* Frame of every game of the Doodle Lab: the sky canvas behind, the page in the middle, and the layer
    for transitions and confetti on top. It also sets the document title and honours reduced motion. */
-import { useCallback, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, type ReactNode, type SyntheticEvent } from 'react';
 import { useLocation } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import { cn } from '@/lib/cn';
@@ -13,7 +13,7 @@ import { SkyCtx, useSky } from './sky';
 
 export const Sky = ({ m, children }: { m: SkyMode; children: ReactNode }) => { useSky(m); return children; };
 
-export function LabShell({ title, sky, className, onTap, children }: { title: string; sky: SkyMode; className?: string; /** First taps, in the events that let phones and browsers turn the sound on. */ onTap?: () => void; children: ReactNode }) {
+export function LabShell({ title, sky, className, onTap, children }: { title: string; sky: SkyMode; className?: string; /** First taps, in the events that let phones and browsers turn the sound on. */ onTap?: (e: SyntheticEvent) => void; children: ReactNode }) {
   const calm = useCalm();
   const root = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null);
   const cosmos = useRef<Cosmos | null>(null), mode = useRef<SkyMode>(sky);

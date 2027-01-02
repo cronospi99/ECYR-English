@@ -33,14 +33,16 @@ class Conductor {
           slots = new Map ();
           on = { music: true, fx: true };
           users = 0;
+          subs = new Set ();
           score ; base ; vol ;
-          share ; rest ; lowTo = 1;
-  constructor(score , base , vol = { music: 0.6, fx: 0.75 }, o = {}) { this.score = score; this.base = base; this.vol = { ...vol }; this.share = !!o.share; this.rest = !!o.rest; this.beat = 60_000 / score.bpm; }
+          share ; rest ; lowTo = 1; warm ;
+  constructor(score , base , vol = { music: 0.6, fx: 0.75 }, o = {}) { this.score = score; this.base = base; this.vol = { ...vol }; this.share = !!o.share; this.rest = !!o.rest; this.warm = o.warm; this.beat = 60_000 / score.bpm; }
   /* ---------------------------------------------------------------- sound on and off */
-  /** Keep the band available while a screen is mounted. `loud` ignores the mute switch of iPhones (projector). */
-  open(loud = false) {
+  /** Keep the band available while a screen is mounted. `loud` ignores the mute switch of iPhones (projector).
+      `skip` names the taps that must not wake it. */
+  open(loud = false, skip ) {
     this.users++; if (this.share) poolUsers++;
-    const wake = () => { this.unlock(); };
+    const wake = (e ) => { if (!skip?.(e)) this.unlock(); };
     const evs = ['pointerdown', 'touchend', 'keydown'] ;
     evs.forEach((e) => addEventListener(e, wake, { passive: true, capture: true }));
     const vis = () => { if (!this.C) return; if (!document.hidden) this.unlock(); else if (this.rest) void this.C.suspend().catch(() => {}); };
@@ -60,19 +62,21 @@ class Conductor {
   unlock() {
     try {
       if (!this.C) {
-        const c = this.C = (this.share && pool) || new AudioContext({ latencyHint: 'interactive' }), lim = c.createDynamicsCompressor(), g = () => c.createGain();
+        const c = this.C = (this.share ? pool : this.warm?.()) || new AudioContext({ latencyHint: 'interactive' }), lim = c.createDynamicsCompressor(), g = () => c.createGain();
         lim.threshold.value = -4; lim.knee.value = 3; lim.ratio.value = 14; lim.attack.value = 0.002; lim.release.value = 0.12;
         if (this.share) pool = c;
         this.music = g(); this.low = g(); this.duck = g(); this.fx = g(); this.low.gain.value = this.lowTo;
         this.music.gain.value = this.on.music ? this.vol.music : 0; this.fx.gain.value = this.on.fx ? this.vol.fx : 0;
         this.music.connect(this.low); this.low.connect(this.duck); this.duck.connect(lim); this.fx.connect(lim); lim.connect(c.destination);
-        const woke = () => { if (c.state === 'running') this.resync(); };
+        const woke = () => { if (c.state === 'running') this.resync(); this.subs.forEach((f) => f()); };
         if (this.share) c.addEventListener('statechange', woke); else c.onstatechange = woke;
       }
       if (this.C.state !== 'running') void this.C.resume().catch(() => {});
     } catch { this.C = null; /* no Web Audio: the game works in silence */ }
   }
   get running() { return this.C?.state === 'running'; }
+  /** Tells when the browser allows the sound or takes it away. */
+  watch(f ) { this.subs.add(f); return () => { this.subs.delete(f); }; }
   setMusic(on ) { this.on.music = on; this.fade(this.music, on ? this.vol.music : 0); if (on) { this.wants.forEach((w) => void this.load(w.cue)); this.resync(); } else if (this.C) this.leave(this.C.currentTime + 0.12, 0.06); }
   setFx(on ) { this.on.fx = on; this.fade(this.fx, on ? this.vol.fx : 0); }
   /** Volumes of the player (a game with its own sliders). */
@@ -121,6 +125,8 @@ class Conductor {
   /** The cue that sounds now (or should: the clock keeps going with the music off). */
           sounding() { const now = performance.now(); let w = null; for (const x of this.wants) if (x.at <= now + 5) w = x; return w ? { cue: w.cue, perf: w.at - w.beat * this.beat } : null; }
   get playing() { return this.sounding()?.cue ?? null; }
+  /** The last cue asked for, whether it sounds already, waits for its moment or for the first tap. */
+  get due() { return this.wants[this.wants.length - 1]?.cue ?? null; }
   /* ---------------------------------------------------------------- music */
   play(cue , o = {}) {
     const def = this.score.cues[cue]; if (!def) return;
@@ -133,9 +139,9 @@ class Conductor {
     this.wants = this.wants.filter((w) => w.at < at - 1);
     const now = performance.now(), past = this.wants.filter((w) => w.at <= now);
     this.wants = [...past.slice(-1), ...this.wants.filter((w) => w.at > now)];
-    const w = { cue, at, beat };
+    const w = { cue, at, beat, fresh: o.fresh };
     this.wants.push(w);
-    if (this.on.music) void this.load(cue);
+    if (this.on.music) void (o.fresh ? this.file(cue) : this.load(cue));
     this.enter(w);
   }
   /** Changes to a version of the same music with more or fewer players, on the next multiple of `grid` beats and without
@@ -149,6 +155,7 @@ class Conductor {
           enter(w ) {
     const c = this.C, f = this.ready.get(w.cue);
     if (!c || c.state !== 'running' || !this.on.music || !f || !this.wants.includes(w)) return;
+    if (w.fresh) { w.fresh = false; w.at = performance.now() + 30 + Math.min(0.3, c.outputLatency || c.baseLatency || 0) * 1000; }
     const def = this.score.cues[w.cue] , spb = this.beat / 1000, t = this.when(w.at), now = c.currentTime + 0.012, late = Math.max(0, now - t), start = Math.max(now, t);
     const i = this.wants.indexOf(w), heir = this.wants[i + 1];
     if (heir && this.when(heir.at) <= now) return; // its time is over

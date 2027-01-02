@@ -15,11 +15,13 @@ import { HostRoute } from './scenes/Host';
 import { Join } from './scenes/Join';
 import { PlayRoute } from './scenes/Play';
 import { band } from '@/components/doodlelab/music/band';
+import { quiet, useCoverMusic } from '@/components/doodlelab/music/cover';
 
 export default function YouDrawApp() {
   useLang();
+  useCoverMusic('youdraw_theme');
   return (
-    <LabShell title="You Draw" sky="stage" onTap={() => band.unlock()}>
+    <LabShell title="You Draw" sky="stage" onTap={(e) => { if (!quiet(e)) band.unlock(); }}>
       <Routes>
         <Route index element={<Sky m="stage"><Home /></Sky>} />
         <Route path="host" element={<HostRoute />} />

@@ -4,6 +4,7 @@ import { ChevronRight } from 'lucide-react';
 import { AppIcon } from '@/components/icons';
 import { EventsCardArt } from '@/features/events/menu/CardArt';
 import { GameLangToggle } from '@/components/GameLangToggle';
+import { prime } from '@/lib/soundtrack/prime';
 import { t, useGameLang, type Tx } from '@/lib/gameLang';
 import { MODULES } from '@/content/catalog';
 import { FavoriteButton, FavoritesNotice, MAX_FAVORITES, registerFavoriteIds, useFavorites } from './favorites';
@@ -199,7 +200,7 @@ export function LiveGames() {
   const { ids } = useFavorites();
   const soloOff = SOLO3D.filter((f) => !ids.includes(f.id));
   return (
-    <section className="mb-8">
+    <section className="mb-8" onClick={(e) => { const a = (e.target as Element).closest('a[href]'); if (a) prime(a.getAttribute('href')!); }}>
       <FavoritesNotice />
       <div className="mb-3 flex items-center justify-end gap-2 px-1 text-[13px] font-semibold text-label-2">{t('Games language', 'Idioma de los juegos')} <GameLangToggle dark={false} /></div>
       <FavoritesBar />

@@ -2,8 +2,11 @@
 /* Banda sonora en un navegador real: graba lo que sale por los parlantes y lo compara con lo que se ve.
      node scripts/test-soundtrack-live.mjs          (arranca Vite y un relay propios)
    Mide: la ruleta de You Draw (pines y nombre contra el sonido), los últimos diez segundos y el golpe en cero,
-   el podio, la cuenta de Pass the Doodle, que no haya saturación, y que los celulares no pongan música. */
+   el podio, la cuenta de Pass the Doodle, que no haya saturación, y que los celulares no pongan música. Y la portada de
+   los dos juegos en un navegador que pide un toque antes de sonar: desde el menú, con enlace directo, al recargar y en celular.
+     node scripts/test-soundtrack-live.mjs cover    (solo esa parte) */
 import { spawn } from 'node:child_process';
+import fs from 'node:fs';
 import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
@@ -42,8 +45,8 @@ function recorder() {
   window.__map = () => { const c = window.__actx, r = []; for (let i = 0; i < 9; i++) r.push(performance.now() - c.currentTime * 1000); return r.sort((a, b) => a - b)[4] + (c.outputLatency || c.baseLatency || 0) * 1000; };
 }
 const errors = [];
-async function open(w, h, opts = {}) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: h }, ...opts }), p = await ctx.newPage(); p.setDefaultTimeout(45_000);
+async function open(w, h, opts = {}, from = browser) {
+  const ctx = await from.newContext({ viewport: { width: w, height: h }, ...opts }), p = await ctx.newPage(); p.setDefaultTimeout(45_000);
   await ctx.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort()); await p.addInitScript(recorder);
   p.on('pageerror', (e) => errors.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text().slice(0, 200)); });
   p.go = async (u) => { await p.goto(`http://localhost:${PORT}${u}`, { waitUntil: 'domcontentloaded' }); await p.waitForSelector('.dd-root'); await p.waitForFunction(() => !document.querySelector('.intro')); };
@@ -132,7 +135,55 @@ async function phone() {
   ok(await p.evaluate(() => !window.__rec.env.some((x) => x[1] > 1e-6)), 'y no pone música'); await p.evaluate(() => window.__ydc.onSound('turn')); await sleep(600); ok(await p.evaluate(() => window.__rec.env.some((x) => x[1] > 1e-3)), '«tu turno» sí suena en el celular');
   await p.context().close(); await h.context().close();
 }
-for (const f of [show, doodle, phone]) try { console.log(f.name); await f(); } catch (e) { fail++; console.log('  FAIL ', f.name, String(e.stack || e).slice(0, 700)); }
+/** La música desde que se abre cada juego, con la regla de un navegador normal: nada suena antes de un toque. */
+async function cover() {
+  const strict = await chromium.launch({ args: ['--autoplay-policy=document-user-activation-required'] }), shots = path.join(ROOT, 'test-results/portada'); fs.mkdirSync(shots, { recursive: true });
+  const sum = (p, n = 200) => p.evaluate((k) => (window.__rec?.env ?? []).slice(-k).reduce((s, x) => s + x[1], 0), n), dbg = (p) => p.evaluate(() => window.__band?.debug());
+  const sounds = async (p, cue, ms = 20_000) => { await p.waitForFunction((c) => { const d = window.__band?.debug(); return d?.state === 'running' && d.playing === c && d.voices.length === 1; }, cue, { timeout: ms }); await sleep(700); return (await sum(p)) > 1e-3; };
+  const files = (p) => p.evaluate(() => performance.getEntriesByType('resource').filter((r) => /doodle-lab/.test(r.name)).map((r) => r.name.split('/').at(-1)));
+  const silent = async (p) => { await sleep(900); return (await sum(p)) < 1e-4; };
+  for (const g of [{ name: 'Pass the Doodle', base: '/doodle', cue: 'doodle_theme' }, { name: 'You Draw', base: '/youdraw', cue: 'youdraw_theme' }]) try {
+    const say = (c, m) => ok(c, `${g.name}: ${m}`), you = g.base === '/youdraw';
+    const room = async (p) => { if (you) { await p.getByRole('button', { name: "I'm the teacher" }).click(); await p.waitForFunction(() => window.__yd?.relay.status === 'open'); } else { await p.getByRole('button', { name: 'Create room' }).click(); await p.locator('label:has-text("I play too")').click(); await p.getByRole('button', { name: 'Create room' }).filter({ visible: true }).click(); await p.waitForFunction(() => window.__dd?.host.relay.status === 'open'); } };
+    // 1. desde la página de juegos: el clic en la carta basta
+    let p = await open(1280, 720, {}, strict); p.on('dialog', (d) => d.accept());
+    await p.goto(`http://localhost:${PORT}/games`, { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => !document.querySelector('.intro')); await p.locator(`a[href="${g.base}"]`).first().click(); await p.waitForSelector('.dd-root');
+    say(await sounds(p, g.cue), 'desde el menú suena sin otro toque'); await sleep(500); say(await p.getByTestId('music-hint').count() === 0, 'desde el menú no pide el clic');
+    await p.screenshot({ path: path.join(shots, `${g.base.slice(1)}-pc.png`) });
+    // 2. de la portada a la sala: la misma música, sin cortes y sin doble
+    const a = await dbg(p); await room(p); await sleep(1200); const b = await dbg(p);
+    say(b.voices.length === 1 && b.voices[0].start === a.voices[0].start, 'pasa a la sala con la misma música, sin cortarse ni doblarse');
+    const { env } = await heard(p), now = await p.evaluate(() => performance.now()); let hole = 0, run = 0; for (const [, e] of slice(env, now - 2500, now - 300)) { run = e < 1e-6 ? run + 1 : 0; hole = Math.max(hole, run); } say(hole < 30, `sin silencios en el paso (el mayor, ${f1(hole * 2.9)} ms)`);
+    // 3. en plena partida se cierra la sala: vuelve la portada con su tema, y al menú en silencio
+    if (you) await p.evaluate(() => { const y = window.__yd; for (const [i, name] of ['Ana', 'Beto', 'Cata'].entries()) y.players.set('q' + i, { peer: 'q' + i, name, av: i * 999, score: 0, online: true, guessed: false, gain: 0, drawn: 0, lastGuess: 0 }); y.start(); });
+    if (you) { await p.waitForFunction(() => window.__yd.phase === 'choose'); say((await dbg(p)).playing === 'y_choose', 'la partida sigue con sus piezas'); }
+    await p.getByRole('button', { name: 'Close', exact: true }).click(); await p.waitForURL(`**${g.base}`); say(await sounds(p, g.cue) && (await dbg(p)).wants.length <= 2, 'al cerrar la sala queda solo el tema de la portada');
+    // otra ventana encima: la portada descansa
+    const hide = (v) => p.evaluate((x) => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => x }); document.dispatchEvent(new Event('visibilitychange')); }, v);
+    await hide(true); say(await silent(p), 'la portada calla con la página oculta'); await hide(false); say(await sounds(p, g.cue), 'y vuelve al mostrarse');
+    await p.getByRole('link', { name: 'Back' }).click(); await p.waitForURL('**/games'); say(await silent(p) && !(await dbg(p)).wants.length, 'al salir del juego se detiene');
+    await p.locator(`a[href="${g.base}"]`).first().click(); say(await sounds(p, g.cue), 'al volver a entrar suena otra vez'); await p.context().close();
+    // 4. enlace directo y recarga
+    p = await open(1280, 720, {}, strict); await p.go(g.base); await sleep(1800);
+    const d0 = await dbg(p); say(d0.state !== 'running' && await silent(p), `enlace directo: el navegador espera un toque (${d0.state})`); say(await p.getByTestId('music-hint').isVisible(), 'enlace directo: la portada lo dice'); await p.screenshot({ path: path.join(shots, `${g.base.slice(1)}-directo.png`) });
+    await p.mouse.click(640, 700); say(await sounds(p, g.cue), 'enlace directo: suena con un clic en cualquier parte');
+    const d1 = await dbg(p); say(d1.cur - d1.voices[0].start < 3 && Math.abs(d1.voices[0].start - d1.voices[0].zero - (you ? 63.75 : 63.5)) < 0.05, 'enlace directo: empieza en su primera nota'); await sleep(500); say(await p.getByTestId('music-hint').count() === 0, 'enlace directo: el aviso se va');
+    await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForSelector('.dd-root'); await p.waitForFunction(() => window.__band); await sleep(2500); console.log('   al recargar, antes de tocar:', (await dbg(p)).state);
+    // 5. el botón ♪: el primer toque la enciende, el segundo la apaga, y queda apagada al recargar
+    const was = (await dbg(p)).state === 'running'; if (!was) { await p.getByRole('button', { name: 'Music off' }).click(); say(await sounds(p, g.cue), 'recarga: el primer toque, aunque sea en ♪, la enciende'); }
+    await p.getByRole('button', { name: 'Music off' }).click(); say(await silent(p), 'el botón ♪ la apaga'); await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForSelector('.dd-root'); await p.waitForFunction(() => window.__band); await p.mouse.click(640, 700); await sleep(1200);
+    say(await silent(p) && await p.getByTestId('music-hint').count() === 0, 'apagada se queda apagada al recargar'); await room(p); await sleep(700); say(await silent(p), 'y también en la sala'); await p.getByRole('button', { name: 'Music on' }).click(); say(await sounds(p, g.cue), '♪ la enciende en la sala'); await p.context().close();
+    // 6. celular
+    p = await open(390, 844, { isMobile: true, hasTouch: true }, strict); await p.go(g.base); await sleep(1500); say((await files(p)).length === 0, 'celular con enlace directo: no descarga música'); await p.screenshot({ path: path.join(shots, `${g.base.slice(1)}-celular.png`) });
+    await p.getByRole('button', { name: 'Join with a code' }).tap(); await p.waitForURL('**/join'); say(await silent(p) && !(await files(p)).some((f) => /theme/.test(f)), 'celular: unirse con código no suena ni un instante'); if (!you) { await p.touchscreen.tap(195, 20); say(await silent(p), 'celular: la página de unirse sigue callada'); }
+    await p.getByRole('link', { name: 'Back' }).tap(); await p.waitForURL(`**${g.base}`); await sleep(400); await p.touchscreen.tap(195, 820); say(await sounds(p, g.cue), 'celular: la portada suena con un toque');
+    await p.getByRole('button', { name: 'Join with a code' }).tap(); await p.waitForURL('**/join'); say(await silent(p), 'celular: al unirse se calla'); await p.context().close();
+    p = await open(360, 640, { isMobile: true, hasTouch: true }, strict); await p.go(g.base); say(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'celular de 360 px: nada se sale a lo ancho'); await p.screenshot({ path: path.join(shots, `${g.base.slice(1)}-360.png`) }); await p.context().close();
+  } catch (e) { ok(false, `${g.name}: ${String(e.stack || e).slice(0, 600)}`); }
+  await strict.close();
+}
+const only = process.argv[2];
+for (const f of [cover, show, doodle, phone].filter((x) => !only || x.name === only)) try { console.log(f.name); await f(); } catch (e) { fail++; console.log('  FAIL ', f.name, String(e.stack || e).slice(0, 700)); }
 ok(!errors.length, 'consola sin errores ' + [...new Set(errors)].slice(0, 5).join(' | '));
 console.log(`Banda sonora en vivo: ${pass} bien, ${fail} mal`);
 await browser.close(); await server.close(); relay.kill(); process.exit(fail ? 1 : 0);

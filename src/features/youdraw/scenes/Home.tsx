@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, GraduationCap, Users } from 'lucide-react';
 import { relayConfigured } from '@/lib/relay';
 import { TITLES } from '@/components/doodlelab/music/band';
+import { CoverSound } from '@/components/doodlelab/ui/CoverSound';
 import { MusicCredit } from '@/features/games/music';
 import { t } from '@/features/classwars/i18n';
 import { useCalm, useWide } from '@/components/doodlelab/hooks';
@@ -36,8 +37,8 @@ export function Home() {
       <div className="dd-page">
         <div className="yd-home">
           <div className="top flex w-full items-center justify-between">
-            <Link to="/games" className="dd-round !bg-[#0b2a3f]" aria-label={t('Back', 'Volver')}><ArrowLeft /></Link>
-            <LangSeg />
+            <Link to="/games" data-quiet className="dd-round !bg-[#0b2a3f]" aria-label={t('Back', 'Volver')}><ArrowLeft /></Link>
+            <span className="flex items-center gap-2.5"><CoverSound /><LangSeg /></span>
           </div>
           <div className="flex w-full flex-col items-center gap-[clamp(10px,2.200vh,26px)] self-center min-[900px]:landscape:items-start">
             <h1 className="m-0 w-full"><Logo className="mx-auto block h-auto w-[min(100%,calc(42vh*2.04))] max-w-[380px] min-[900px]:landscape:mx-0 min-[900px]:landscape:max-w-[760px]" /></h1>
@@ -47,7 +48,7 @@ export function Home() {
             {!wide && <div className="h-[clamp(150px,calc(100dvh-530px),320px)] w-full max-w-[420px] sm:h-[410px] sm:max-w-[520px]"><StudioCard calm={calm} /></div>}
             <div className="dd-rise flex w-full max-w-[560px] flex-col gap-4 sm:flex-row min-[900px]:landscape:max-w-none" style={{ ['--i' as string]: 9 }}>
               <Btn big className="flex-1 min-[900px]:landscape:flex-none" onClick={() => nav('/youdraw/host')}><GraduationCap size={26} /> {t("I'm the teacher", 'Soy el profe')}</Btn>
-              <Btn big tone="cream" className="flex-1 min-[900px]:landscape:flex-none" onClick={() => nav('/youdraw/join')}><Users size={24} /> {t('Join with a code', 'Unirme con código')}</Btn>
+              <Btn data-quiet big tone="cream" className="flex-1 min-[900px]:landscape:flex-none" onClick={() => nav('/youdraw/join')}><Users size={24} /> {t('Join with a code', 'Unirme con código')}</Btn>
             </div>
           </div>
           {wide && <span aria-hidden />}

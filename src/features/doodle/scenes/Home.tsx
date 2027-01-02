@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { relayConfigured } from '@/lib/relay';
 import { TITLES } from '@/components/doodlelab/music/band';
+import { CoverSound } from '@/components/doodlelab/ui/CoverSound';
 import { MusicCredit } from '@/features/games/music';
 import { t } from '@/features/classwars/i18n';
 import { useCalm, useMedia, useWide } from '@/components/doodlelab/hooks';
@@ -97,8 +98,8 @@ export function Home() {
       <div className="dd-page">
         <div className="dd-home">
           <div className="top flex w-full items-center justify-between">
-            <Link to="/games" className="dd-round" aria-label={t('Back', 'Volver')}><ArrowLeft /></Link>
-            <LangSeg />
+            <Link to="/games" data-quiet className="dd-round" aria-label={t('Back', 'Volver')}><ArrowLeft /></Link>
+            <span className="flex items-center gap-2.5"><CoverSound /><LangSeg /></span>
           </div>
           <div className="flex w-full flex-col items-center gap-[clamp(10px,2vh,24px)] self-center lg:items-start">
             <h1 className="m-0 w-full"><Logo className="mx-auto block h-auto w-[min(100%,calc(48vh*2.33))] max-w-[420px] min-[900px]:mx-0 min-[900px]:max-w-[860px]" /></h1>
@@ -114,7 +115,7 @@ export function Home() {
             )}
             <div className="dd-rise flex w-full max-w-[560px] flex-col gap-4 sm:flex-row min-[900px]:max-w-none" style={{ ['--i' as string]: 9 }}>
               <button type="button" className="dd-btn dd-btn-go dd-btn-lg flex-1 min-[900px]:flex-none" onClick={() => nav('/doodle/create')}>{t('Create room', 'Crear sala')}</button>
-              <button type="button" className="dd-btn dd-btn-cream dd-btn-lg flex-1 min-[900px]:flex-none" onClick={() => nav('/doodle/join')}>{t('Join with a code', 'Unirme con código')}</button>
+              <button data-quiet type="button" className="dd-btn dd-btn-cream dd-btn-lg flex-1 min-[900px]:flex-none" onClick={() => nav('/doodle/join')}>{t('Join with a code', 'Unirme con código')}</button>
             </div>
           </div>
           {wide && <div className="relative grid place-items-center" style={par(-9)}><Mascot pose="fly" size={Math.min(innerWidth * 0.24, innerHeight * 0.42)} /></div>}

@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Play, SkipForward, UserRoundPen, Volume2, VolumeX, X } from 'lucide-react';
 import { JoinQr } from '@/components/ui/JoinQr';
+import { band } from '@/components/doodlelab/music/band';
 import { MusicBtn } from '@/features/games/music';
 import { t } from '@/features/classwars/i18n';
 import { makeCode, relayConfigured } from '@/lib/relay';
@@ -79,7 +80,7 @@ function HostScreen({ host, onExit }: { host: YdHost; onExit: () => void }) {
       {ph !== 'lobby' && <AddPlayersBtn onClick={() => setAdding(true)} />}
       <span className="flex items-center gap-2">
         <MuteBtn />
-        <MusicBtn className="!h-[46px] !w-[46px]" />
+        <MusicBtn player={band} className="!h-[46px] !w-[46px]" />
         <button type="button" onClick={() => { if (confirm(t('Close the room?', '¿Cerrar la sala?'))) onExit(); }} className="dd-round" aria-label={t('Close', 'Cerrar')} title={t('Close', 'Cerrar')}><X size={21} /></button>
       </span>
     </>

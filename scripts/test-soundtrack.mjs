@@ -70,7 +70,16 @@ const big = b.hit('finale', { duck: 0 }); ok(big != null, 'final'); const f = pl
 // 6. apagar y encender la música la deja en su sitio
 b.setMusic(false); await settle(); ok(!live().some((s) => s.loop), 'apagada'); ms += 4000; b.setMusic(true); await settle();
 const back = live().filter((s) => s.loop).at(-1); ok(back && near(back.off - HEAD, 4.13, 0.03), `al volver sigue en su sitio (${back && back.off - HEAD})`);
-// 7. archivos y ruleta
+// 7. portada: espera al primer toque y empieza en su primera nota, una sola vez
+{
+  state = 'suspended'; const warm = new Ctx(), c = new Conductor(score, '/c/', undefined, { warm: () => warm }), at0 = played.length; let seen = 0;
+  c.watch(() => seen++); c.play('doodle_theme', { from: -1, fresh: true }); await settle(); ms += 40_000; await settle();
+  ok(played.length === at0 && c.due === 'doodle_theme', 'portada: callada hasta el primer toque'); c.unlock(); await settle();
+  const v = played.at(-1); ok(played.length === at0 + 1 && near(v.off, HEAD + 63.5, 0.002) && near(v.t - warm.currentTime, 0.03, 0.005), `portada: con el toque empieza desde el principio (${v.off - HEAD})`);
+  ok(c.C === warm && seen > 0, 'portada: usa el reproductor que ya abrió el toque del menú');
+  ms += 5000; c.setMusic(false); ms += 1000; c.setMusic(true); await settle(); ok(near(played.at(-1).off - HEAD, 63.5 + 6 - 64, 0.05), `portada: después sigue en su sitio (${played.at(-1).off - HEAD})`);
+}
+// 8. archivos y ruleta
 const dir = path.join(ROOT, 'public/audio/doodle-lab'), files = [score.effects, ...Object.values(score.cues).map((c) => c.src)];
 ok(files.every((x) => fs.existsSync(path.join(dir, x))), 'están todos los archivos'); ok(fs.readdirSync(dir).filter((x) => x.endsWith('.mp3')).length === files.length, 'no sobra ninguno');
 ok(fs.existsSync(path.join(ROOT, 'public/audio/hoodie-weather.mp3')), 'la canción anterior sigue en el repositorio');

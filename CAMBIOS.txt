@@ -8,6 +8,30 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+ENERO 2027 — PASS THE DOODLE Y YOU DRAW: MÚSICA DESDE LA PORTADA
+======================================================================
+
+Sin pasos en Supabase. No se cambió ningún texto, dibujo ni audio: es la misma
+banda sonora de los 60.
+
+  • El tema de cada juego suena apenas se abre, y sigue sin cortarse ni
+    repetirse al pasar a «Crear sala» y a la sala.
+  • Desde el menú de juegos o el buscador suena de una vez. Con un enlace
+    directo o al recargar, algunos navegadores no dejan sonar nada hasta el
+    primer toque: entonces empieza con un clic en cualquier parte, y en el
+    computador la portada lo dice.
+  • Botón ♪ nuevo en la portada. Lo que se escoja queda guardado y es el mismo
+    interruptor de la sala.
+  • Al salir del juego se detiene, y la portada calla si se cambia de pestaña.
+  • Celulares: entrar con código o con el QR sigue en silencio. En la portada
+    la música suena también en un celular, pero «Unirme con código» no la
+    enciende, y la apaga si venía sonando.
+  • Código: components/doodlelab/music/cover.ts y lib/soundtrack/prime.ts.
+    Pruebas: npm run test:soundtrack y npm run test:soundtrack-live.
+  • Sin comprobar todavía: un iPhone o Safari reales.
+
+
+======================================================================
 ENERO 2027 — JUEGO NUEVO: CONSEQUENCE ENGINE
 ======================================================================
 
