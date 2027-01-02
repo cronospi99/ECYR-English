@@ -126,6 +126,14 @@ for (const map of ['river', 'lift'].filter((m) => !only || only === m)) for (con
 
     /* ---------- choosing people with the view moved ---------- */
     await go((v, s) => v.cross && s.raftSide === 0); await calm();
+    if (!touch) { // who crosses: nobody loses the last line (who rows, how much they weigh) on a low screen
+      for (const [x, y] of [[1280, 720], [1024, 600], [w, h]]) for (const large of [false, true]) {
+        await page.setViewportSize({ width: x, height: y }); await page.evaluate((l) => document.querySelector('.cnd').classList.toggle('large', l), large); await page.waitForTimeout(350);
+        const cut = await page.evaluate(() => { const b = document.querySelector('.cnd-scroll'), low = b.getBoundingClientRect().bottom; b.scrollTop = 0; return Math.round(Math.max(b.scrollHeight - b.clientHeight, ...[...document.querySelectorAll('.cnd-token, .cnd-deck, .cnd-cross .cnd-btn')].map((e) => e.getBoundingClientRect().bottom - low))); });
+        ok(`${name}: who crosses, whole at ${x}x${y}${large ? ', large text' : ''}`, cut <= 1, cut);
+      }
+      await page.evaluate(() => document.querySelector('.cnd').classList.remove('large')); await calm();
+    }
     await page.evaluate(() => window.__cndScene.view.hands.zoomAt(1.25)); await calm(); await page.waitForTimeout(300);
     if (map === 'lift') {
       await page.evaluate(() => window.__cndScene.view.hands.zoomAt(0.01)); await calm();

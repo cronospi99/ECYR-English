@@ -16,7 +16,14 @@ Base: commit `a7c6670`. Carpeta: `src/features/conditionals/`. Orden: 1) río, 2
   ui/MapButtons.tsx, `hands` en view.ts y en los dos adaptadores, Stage.tsx, CSS. Límites del ascensor: `HOUSE` en scene-lift/camera.ts.
   `LAB=http://localhost:5173 node scripts/test-conditionals-view.mjs [river|lift] [desk|phone]`: 34 + 35 + 37 + 38 ok.
   Dibujos con la vista normal, cerca y lejos: media <= 93, baja <= 74. Partida dibujada Easy -> Medium -> Try another way bien en los dos mapas, PC y teléfono.
-- [ ] 4. Otra fase: clips `cross`/`board` del tutorial y llevar `MapView` a Deduction, Sequence, Balance y Testimony.
+- [x] 4. Fase 3, punto 1 (ascensor sin vacío): paredes laterales `flanks()` en scene-lift/building.ts, `FLANK` en layout.ts, `HOUSE` en camera.ts.
+  Mismos dibujos (media 95, baja 75). `test-conditionals-lift` mide todas las tomas en 6 tamaños (49.084 ok).
+- [x] 5. Fase 3, punto 2 (consola «Who crosses?»): final de conditionals.css, persona al lado del medallón si la pantalla mide 600-880 px de alto.
+  `test-conditionals-view.mjs` lo mide a 1280x720, 1024x600 y 1366x768, también con letra grande.
+- [x] 6. Fase 3, punto 3 (cámara en Deduction, Sequence, Balance, Testimony): `handsOf`, `sameFrame`, `close` en scene/orbit.ts; `room`/`ROOM`
+  (o `section`/`HALL`) en la cámara de cada sala; los cuatro `ui/Stage.tsx`. Probar: `LAB=... node scripts/test-conditionals-rooms-view.mjs [modo] [desk|phone|side]`.
+  «Otra vez» y «Siguiente caso»: `CHROME=/opt/pw-browsers/chromium node scripts/test-conditionals-<modo>-ui.mjs again`.
+- [ ] 7. Fase 3, punto 4: clips `cross` y `board` del tutorial (ver abajo).
 
 ## Diseño decidido (río)
 - `physics/tuning.ts`: `cross` 1.2 -> ~5.8 s (balsa vacía: 1.2 como antes). `physics/river.ts` `raftRail`: posición = integral de una velocidad
