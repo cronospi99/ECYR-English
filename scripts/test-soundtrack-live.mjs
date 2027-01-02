@@ -138,10 +138,16 @@ async function phone() {
 /** La música desde que se abre cada juego, con la regla de un navegador normal: nada suena antes de un toque. */
 async function cover() {
   const strict = await chromium.launch({ args: ['--autoplay-policy=document-user-activation-required'] }), shots = path.join(ROOT, 'test-results/portada'); fs.mkdirSync(shots, { recursive: true });
-  const sum = (p, n = 200) => p.evaluate((k) => (window.__rec?.env ?? []).slice(-k).reduce((s, x) => s + x[1], 0), n), dbg = (p) => p.evaluate(() => window.__band?.debug());
-  const sounds = async (p, cue, ms = 20_000) => { await p.waitForFunction((c) => { const d = window.__band?.debug(); return d?.state === 'running' && d.playing === c && d.voices.length === 1; }, cue, { timeout: ms }); await sleep(700); return (await sum(p)) > 1e-3; };
-  const files = (p) => p.evaluate(() => performance.getEntriesByType('resource').filter((r) => /doodle-lab/.test(r.name)).map((r) => r.name.split('/').at(-1)));
-  const silent = async (p) => { await sleep(900); return (await sum(p)) < 1e-4; };
+  /** Energía que sale en los próximos milisegundos (con el reproductor en pausa no sale nada). */
+  const sum = async (p, ms = 600) => { const n = await p.evaluate(() => window.__rec?.env.length ?? 0); await sleep(ms); return p.evaluate((k) => (window.__rec?.env ?? []).slice(k).reduce((s, x) => s + x[1], 0), n); }, dbg = (p) => p.evaluate(() => window.__band?.debug());
+  const sounds = async (p, cue, ms = 20_000) => { await p.waitForFunction((c) => { const d = window.__band?.debug(); return d?.state === 'running' && d.playing === c && d.voices.length === 1; }, cue, { timeout: ms }); return (await sum(p, 800)) > 1e-3; };
+  const silent = async (p) => { await sleep(700); return (await sum(p)) < 1e-4; };
+  // Playwright cuenta como toque todo lo que pregunta a la página (evaluate, selectores). Antes del primer toque solo se
+  // escucha lo que ella misma cuenta por la consola.
+  const spy = () => setInterval(() => { const at = (re) => { const e = [...document.querySelectorAll('button')].find((x) => re.test(x.textContent + x.ariaLabel)), r = e?.getBoundingClientRect(); return r && [r.x + r.width / 2, r.y + r.height / 2]; }, d = window.__band?.debug();
+    console.log('__s' + JSON.stringify({ root: !!document.querySelector('.dd-root'), path: location.pathname, active: navigator.userActivation?.hasBeenActive, state: d?.state, cue: d?.playing, voices: d?.voices.length, due: d?.wants.length, hint: !!document.querySelector('[data-testid=music-hint]'), loud: (window.__rec?.env ?? []).some((x) => x[1] > 1e-6), files: performance.getEntriesByType('resource').filter((r) => /doodle-lab.*theme/.test(r.name)).length, join: at(/Join with a code/), note: at(/Music off/) })); }, 200);
+  const passive = async (w, h, url, opts) => { const p = await open(w, h, opts, strict); await p.addInitScript(spy); p.on('console', (m) => { if (m.text().startsWith('__s')) p.now = JSON.parse(m.text().slice(3)); }); await p.goto(`http://localhost:${PORT}${url}`, { waitUntil: 'commit' }); return p; };
+  const tells = async (p, f, ms = 30_000) => { for (let i = 0; i < ms / 100; i++) { if (p.now && f(p.now)) return p.now; await sleep(100); } return null; };
   for (const g of [{ name: 'Pass the Doodle', base: '/doodle', cue: 'doodle_theme' }, { name: 'You Draw', base: '/youdraw', cue: 'youdraw_theme' }]) try {
     const say = (c, m) => ok(c, `${g.name}: ${m}`), you = g.base === '/youdraw';
     const room = async (p) => { if (you) { await p.getByRole('button', { name: "I'm the teacher" }).click(); await p.waitForFunction(() => window.__yd?.relay.status === 'open'); } else { await p.getByRole('button', { name: 'Create room' }).click(); await p.locator('label:has-text("I play too")').click(); await p.getByRole('button', { name: 'Create room' }).filter({ visible: true }).click(); await p.waitForFunction(() => window.__dd?.host.relay.status === 'open'); } };
@@ -164,19 +170,20 @@ async function cover() {
     await p.getByRole('link', { name: 'Back' }).click(); await p.waitForURL('**/games'); say(await silent(p) && !(await dbg(p)).wants.length, 'al salir del juego se detiene');
     await p.locator(`a[href="${g.base}"]`).first().click(); say(await sounds(p, g.cue), 'al volver a entrar suena otra vez'); await p.context().close();
     // 4. enlace directo y recarga
-    p = await open(1280, 720, {}, strict); await p.go(g.base); await sleep(1800);
-    const d0 = await dbg(p); say(d0.state !== 'running' && await silent(p), `enlace directo: el navegador espera un toque (${d0.state})`); say(await p.getByTestId('music-hint').isVisible(), 'enlace directo: la portada lo dice'); await p.screenshot({ path: path.join(shots, `${g.base.slice(1)}-directo.png`) });
-    await p.mouse.click(640, 700); say(await sounds(p, g.cue), 'enlace directo: suena con un clic en cualquier parte');
+    p = await passive(1280, 720, g.base); const d0 = await tells(p, (x) => x.root && x.hint);
+    say(d0 && d0.state === 'suspended' && !d0.active && !d0.loud, `enlace directo: el navegador espera un toque y la portada lo dice (${JSON.stringify(p.now)})`); await sleep(2500); await p.mouse.click(300, 690);
+    say((await tells(p, (x) => x.loud && x.cue === g.cue && x.voices === 1, 6000)) != null, 'enlace directo: suena con un clic en cualquier parte');
     const d1 = await dbg(p); say(d1.cur - d1.voices[0].start < 3 && Math.abs(d1.voices[0].start - d1.voices[0].zero - (you ? 63.75 : 63.5)) < 0.05, 'enlace directo: empieza en su primera nota'); await sleep(500); say(await p.getByTestId('music-hint').count() === 0, 'enlace directo: el aviso se va');
-    await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForSelector('.dd-root'); await p.waitForFunction(() => window.__band); await sleep(2500); console.log('   al recargar, antes de tocar:', (await dbg(p)).state);
-    // 5. el botón ♪: el primer toque la enciende, el segundo la apaga, y queda apagada al recargar
-    const was = (await dbg(p)).state === 'running'; if (!was) { await p.getByRole('button', { name: 'Music off' }).click(); say(await sounds(p, g.cue), 'recarga: el primer toque, aunque sea en ♪, la enciende'); }
-    await p.getByRole('button', { name: 'Music off' }).click(); say(await silent(p), 'el botón ♪ la apaga'); await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForSelector('.dd-root'); await p.waitForFunction(() => window.__band); await p.mouse.click(640, 700); await sleep(1200);
-    say(await silent(p) && await p.getByTestId('music-hint').count() === 0, 'apagada se queda apagada al recargar'); await room(p); await sleep(700); say(await silent(p), 'y también en la sala'); await p.getByRole('button', { name: 'Music on' }).click(); say(await sounds(p, g.cue), '♪ la enciende en la sala'); await p.context().close();
+    p.now = null; await p.reload({ waitUntil: 'commit' }); const r0 = await tells(p, (x) => x.root && x.note && x.state && (x.hint || x.loud)); console.log('   al recargar, antes de tocar:', JSON.stringify(r0));
+    // 5. el botón ♪: si la música espera, el primer toque la enciende; después la apaga, y queda apagada al recargar
+    if (!r0.loud) { await sleep(1200); await p.mouse.click(...p.now.note); say((await tells(p, (x) => x.loud && x.voices === 1, 6000)) != null, 'recarga: el primer toque, aunque sea en ♪, la enciende'); }
+    await p.getByRole('button', { name: 'Music off' }).click(); say(await silent(p), 'el botón ♪ la apaga'); p.now = null; await p.reload({ waitUntil: 'commit' }); await tells(p, (x) => x.root && x.state); await sleep(1500); await p.mouse.click(300, 690); await sleep(1200);
+    say(!p.now.loud && !p.now.hint, 'apagada se queda apagada al recargar'); await room(p); await sleep(700); say(await silent(p), 'y también en la sala'); await p.getByRole('button', { name: 'Music on' }).click(); say(await sounds(p, g.cue), '♪ la enciende en la sala'); await p.context().close();
     // 6. celular
-    p = await open(390, 844, { isMobile: true, hasTouch: true }, strict); await p.go(g.base); await sleep(1500); say((await files(p)).length === 0, 'celular con enlace directo: no descarga música'); await p.screenshot({ path: path.join(shots, `${g.base.slice(1)}-celular.png`) });
-    await p.getByRole('button', { name: 'Join with a code' }).tap(); await p.waitForURL('**/join'); say(await silent(p) && !(await files(p)).some((f) => /theme/.test(f)), 'celular: unirse con código no suena ni un instante'); if (!you) { await p.touchscreen.tap(195, 20); say(await silent(p), 'celular: la página de unirse sigue callada'); }
-    await p.getByRole('link', { name: 'Back' }).tap(); await p.waitForURL(`**${g.base}`); await sleep(400); await p.touchscreen.tap(195, 820); say(await sounds(p, g.cue), 'celular: la portada suena con un toque');
+    const tel = { isMobile: true, hasTouch: true };
+    p = await passive(390, 844, g.base, tel); await tells(p, (x) => x.root && x.join && x.state); await sleep(2500); say(p.now.files === 0 && !p.now.active, 'celular con enlace directo: no descarga música'); await p.touchscreen.tap(...p.now.join); const j = await tells(p, (x) => /join$/.test(x.path)); await sleep(1500);
+    say(j && !p.now.loud && p.now.files === 0 && !p.now.due, 'celular: unirse con código no suena ni un instante'); await p.touchscreen.tap(195, 20); await sleep(1200); say(!p.now.loud && p.now.files === 0, 'celular: la página de unirse sigue callada'); await p.context().close();
+    p = await passive(390, 844, g.base, tel); await tells(p, (x) => x.root && x.join && x.state); await sleep(2500); await p.screenshot({ path: path.join(shots, `${g.base.slice(1)}-celular.png`) }); await p.touchscreen.tap(195, 130); say((await tells(p, (x) => x.loud && x.cue === g.cue && x.voices === 1, 8000)) != null, 'celular: la portada suena con un toque');
     await p.getByRole('button', { name: 'Join with a code' }).tap(); await p.waitForURL('**/join'); say(await silent(p), 'celular: al unirse se calla'); await p.context().close();
     p = await open(360, 640, { isMobile: true, hasTouch: true }, strict); await p.go(g.base); say(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'celular de 360 px: nada se sale a lo ancho'); await p.screenshot({ path: path.join(shots, `${g.base.slice(1)}-360.png`) }); await p.context().close();
   } catch (e) { ok(false, `${g.name}: ${String(e.stack || e).slice(0, 600)}`); }
