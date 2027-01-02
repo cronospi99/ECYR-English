@@ -887,4 +887,4 @@
   .cnd-cross > .cnd-actions > .cnd-btn { padding-inline: 2px; line-height: 1.1; }
 }
 /* in the rooms with markers a drag can begin on one of them: the page does not take it */
-.ded-spot, .bal-tag { touch-action: none; }
+.cnd button.ded-spot, .cnd button.bal-tag { touch-action: none; }

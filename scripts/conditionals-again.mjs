@@ -9,23 +9,23 @@ export const AGAIN = (ids) => [[ids[0], false, 'again'], [ids[0], true, 'next'],
 export const sceneNow = async (page) => {
   await page.waitForTimeout(1500);
   return page.evaluate(() => {
-    const out = {}, at = window.__cndRoom.camera.position.clone(), walk = (o, in0) => {
+    const out = [], at = window.__cndRoom.camera.position.clone(), walk = (o) => {
       if (!o.visible || o.isBone || o.isSkinnedMesh || o.isLight || o.isPoints) return;
-      if (o.isMesh) { const p = o.getWorldPosition(at.clone()), k = [o.name, o.geometry.attributes.position?.count, o.count ?? 1, Math.round(p.x * 4), Math.round(p.y * 4), Math.round(p.z * 4)].join('|'); out[k] = (out[k] ?? 0) + 1; }
-      o.children.forEach((c) => walk(c, in0));
+      if (o.isMesh) { const p = o.getWorldPosition(at.clone()), k = [o.name, o.geometry.attributes.position?.count, o.count ?? 1].join('|'); out.push({ k, p: p.toArray() }); }
+      o.children.forEach(walk);
     };
     walk(window.__cndRoom.scene);
     return { title: document.querySelector('.cnd-where [lang]')?.textContent, moved: window.__cndRoom.hands.moved, things: out };
   });
 };
-/** 1 = the same things in the same places. */
-export const alike = (a, b) => { const keys = new Set([...Object.keys(a.things), ...Object.keys(b.things)]); let same = 0, all = 0; for (const k of keys) { same += Math.min(a.things[k] ?? 0, b.things[k] ?? 0); all += Math.max(a.things[k] ?? 0, b.things[k] ?? 0); } return same / all; };
+/** 1 = the same things in the same places (to a hand's breadth: some of them sway). */
+export const alike = (a, b) => { const left = [...b.things]; let same = 0; for (const t of a.things) { const i = left.findIndex((u) => u.k === t.k && Math.hypot(...u.p.map((v, n) => v - t.p[n])) < 0.3); if (i >= 0) { left.splice(i, 1); same++; } } return same / (a.things.length + left.length); };
 
 /** `starts` = the scene when each of the three games began; `ends` = when they finished. */
 export function checkAgain({ starts, ends }) {
   const [one, two, three] = starts, pct = (a, b) => Number((alike(a, b) * 100).toFixed(1));
   const seen = { 'again / the beginning': pct(two, one), 'again / the end': pct(two, ends[0]), 'next / the end': pct(three, ends[1]), 'next / the case before': pct(three, one) };
-  assert.ok(Object.keys(one.things).length > 3, 'there is something in the scene');
+  assert.ok(one.things.length > 3, 'there is something in the scene');
   assert.ok(alike(two, one) >= 0.97, `played again, the scene is as it was at the beginning: ${JSON.stringify(seen)}`);
   assert.ok(alike(two, ends[0]) < alike(two, one), `and not as it ended: ${JSON.stringify(seen)}`);
   assert.equal(two.title, one.title);

@@ -37,6 +37,7 @@ for (const asked of names) {
   page.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/GPU stall|AudioContext/.test(m.text())) errors.push(m.text().slice(0, 300)); });
   page.on('pageerror', (e) => /given AudioParam is not connected/.test(String(e)) || errors.push(String(e.stack).slice(0, 400))); // a fault of audio/synth.ts, noted in docs/RELEVO-DEDUCTION.md
   await page.addInitScript((quality) => localStorage.setItem('conditionals:settings', JSON.stringify({ quality, lessMotion: true })), (keep && process.env.QUALITY) || 'low');
+  if (name === 'again') await page.addInitScript(() => { window.requestAnimationFrame = (f) => setTimeout(() => f(performance.now()), 250); }); // without a graphics card each frame is slow: fewer of them
   const shot = async (what) => { if (!keep) return; await page.waitForTimeout(1800); await page.screenshot({ path: path.join(process.env.SHOTS, `${name}-${++n}-${what}.png`), timeout: 90_000 }); };
   /** One touch: a real one, a key, or (over the 3D scene, slow without a graphics card) a direct one. */
   const touch = async (sel, key) => {

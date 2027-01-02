@@ -33,6 +33,7 @@ for (const name of names) {
   // leaving while a note still rings: a fault of audio/synth.ts (untie), noted in docs/RELEVO-DEDUCTION.md
   page.on('pageerror', (e) => /given AudioParam is not connected/.test(String(e)) || errors.push(String(e.stack).slice(0, 400)));
   await page.addInitScript(() => localStorage.setItem('conditionals:settings', JSON.stringify({ quality: 'low', lessMotion: true })));
+  if (run.again) await page.addInitScript(() => { window.requestAnimationFrame = (f) => setTimeout(() => f(performance.now()), 250); }); // without a graphics card each frame is slow: fewer of them
   const open = () => page.goto(`${base}scripts/conditionals-deduction-lab.html${run.view === '2d' ? '?view=2d' : ''}`);
   const time = Date.now();
   try {
@@ -150,7 +151,7 @@ for (const name of names) {
     await page.waitForFunction(() => !document.querySelector('.ded, canvas'), null, { timeout: 15_000 });
     await page.waitForTimeout(200);
     assert.deepEqual([...new Set(errors)], [], 'no errors in the console');
-    console.log(`✓ ${name}: 6 cases, ${((Date.now() - time) / 1000).toFixed(0)} s`);
+    console.log(`✓ ${name}: ${run.again ? "a case twice and the next" : "6 cases"}, ${((Date.now() - time) / 1000).toFixed(0)} s`);
   } catch (e) {
     failed++;
     console.error(`✗ ${name}: ${String(e.message).slice(0, 900)}\n${[...new Set(errors)].join('\n')}`);
