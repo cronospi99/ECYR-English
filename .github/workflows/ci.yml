@@ -20,6 +20,31 @@ jobs:
       - name: Pruebas de lógica (juegos, docente, estudiantes, exámenes)
         run: npm test
 
+  portada:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/test-soundtrack-live.mjs cover
+      - if: always()
+        run: node scripts/test-soundtrack-live.mjs show
+      - if: always()
+        run: node scripts/test-soundtrack-live.mjs doodle
+      - if: always()
+        run: node scripts/test-soundtrack-live.mjs phone
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portada
+          path: test-results/
+          retention-days: 3
+
   # Security test of the database: loads supabase/setup.sql into a throwaway
   # Postgres and checks students, teachers and visitors cannot read or change
   # data that is not theirs (supabase/tests/run.sh). Takes ~10 s.
