@@ -42,6 +42,9 @@ juego ni contenido.
   • The Pressure Lift: el hotel tiene paredes a los lados y ya no se ve un
     vacío en pantallas anchas. En pantallas bajas se leen completos los datos
     de cada persona en «Who crosses?» y «Who goes up?».
+  • Tutorial: los clips de subir a la balsa y de cruzar muestran el ritmo real
+    del juego. Los rótulos del ascensor, del río y de Deduction ya no se tapan,
+    y en pantallas bajas se leen completas las primeras frases del ascensor.
   • Notas técnicas: docs/RELEVO-CONDICIONALES.md.
   • Sin comprobar todavía: fluidez y sonido en celulares y computadores
     reales, Safari y Firefox.
