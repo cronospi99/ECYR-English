@@ -37,6 +37,11 @@ juego ni contenido.
     con un toque, Espacio o Enter.
   • El mapa se puede acercar, alejar y mover (río y ascensor): rueda y
     arrastrar, dos dedos en el celular, botones + y −, flechas y 0 para volver.
+  • El mapa también se acerca, aleja y mueve en Deduction, Sequence, Balance y
+    Testimony, con los mismos gestos, botones y teclas.
+  • The Pressure Lift: el hotel tiene paredes a los lados y ya no se ve un
+    vacío en pantallas anchas. En pantallas bajas se leen completos los datos
+    de cada persona en «Who crosses?» y «Who goes up?».
   • Notas técnicas: docs/RELEVO-CONDICIONALES.md.
   • Sin comprobar todavía: fluidez y sonido en celulares y computadores
     reales, Safari y Firefox.

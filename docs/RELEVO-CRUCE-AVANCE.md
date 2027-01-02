@@ -47,6 +47,9 @@ Base: commit `a7c6670`. Carpeta: `src/features/conditionals/`. Orden: 1) río, 2
 
 ## Batería sin navegador (hoy, todo en verde)
 tsc 0; conditionals 14.008 + flow 113.646; physics 13.283; lift 48.811; lift-flow 446.190; deduction 159.394; motion ok.
-## Tutorial (no regrabado)
-`film-recipes.ts`: si se regraba, `cross` quedaría cortado (pide la vuelta a los 2-3 s y el cruce completo tarda ~17 s) y `board` también
-(la gente sube a paso normal, ~11 s). `win` llama a `celebrate` directo y no depende del viaje. Hay que ampliar `steps`/`speed` antes de filmar.
+## Tutorial: punto 4, plan (sin empezar; los clips actuales siguen siendo los de antes)
+- La frase de `cross` dura 5,15 s y el clip 5 s: no caben ida (6,4 s) y vuelta. `cross` = la vuelta entera («Someone must row it»): remero ya a bordo antes
+  de 0 (pasos con `at` negativo), `speed` ~1.3. `board` = suben a paso normal (pasos desde antes de 0) y al final, hacia 4.9 s, la balsa sale.
+- Mirar antes con `--still <carpeta> --every 0.5`; grabar con `NODE_PATH=/opt/node22/lib/node_modules node scripts/film-conditionals-tutorial.mjs board cross --master <film2>`
+  y pasar a final con `--from <film2> board cross`. Pesos máximos: board webm 1.140.381 y mp4 915.724; cross webm 984.315 y mp4 787.686.
+- Prueba: `node scripts/test-conditionals-tutorial.mjs`.
