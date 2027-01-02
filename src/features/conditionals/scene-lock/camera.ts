@@ -10,6 +10,9 @@ export function freeArea(f: Frame) {
   const s = shapeOf(f.width, f.height);
   return f.safe ?? (s === 'tall' ? { x: 0, y: 40, width: f.width, height: f.height - 60 } : { x: 0, y: 0, width: f.width, height: f.height * (s === 'wide' ? 0.58 : 0.6) });
 }
+/** The whole section, for the view in the player's hands: on a phone the automatic look leaves half of the sea out. `HALL` = where it has to stop. */
+export const section = (f: Frame): Look => { const l = look('all', { width: Math.max(f.width, f.height + 1), height: f.height }, () => null)!; return { ...l, points: [[-11.6, -0.1, 1], [11.6, -0.1, 1], ...l.points.slice(2)] }; };
+export const HALL: V[] = [[-15.5, -0.2, 3.4], [15.5, -0.2, 3.4], [-15.5, 10.8, -2], [15.5, 10.8, -2]];
 export function look(name: string, f: Frame, at: (name: string) => THREE.Vector3 | null): Look | null {
   const shape = shapeOf(f.width, f.height), tall = shape === 'tall';
   if (name === 'all') return tall

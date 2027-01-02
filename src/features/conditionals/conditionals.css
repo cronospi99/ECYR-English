@@ -886,3 +886,5 @@
   .cnd-cross .cnd-token { column-gap: 6px; padding-inline: 2px; }
   .cnd-cross > .cnd-actions > .cnd-btn { padding-inline: 2px; line-height: 1.1; }
 }
+/* in the rooms with markers a drag can begin on one of them: the page does not take it */
+.ded-spot, .bal-tag { touch-action: none; }

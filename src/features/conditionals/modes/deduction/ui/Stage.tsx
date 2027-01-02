@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import { t, tx } from '@/lib/gameLang';
 import { feedback } from '../../../feedback';
 import { Lock } from '../../../ui/Deco';
+import MapButtons from '../../../ui/MapButtons';
+import { attachMapView, mapKey } from '../../../ui/mapView';
 import type { Level } from '../../../ui/settings';
 import type { DeductionScene } from '../scene';
 import { picture } from './picture';
@@ -39,7 +41,7 @@ const withFps = new URLSearchParams(location.search).has('fps');
 
 export default function Stage(props: Props) {
   const [kind, setKind] = useState(first);
-  const [ready, setReady] = useState(false);
+  const [ready, setReady] = useState(false), [moved, setMoved] = useState(false);
   const host = useRef<HTMLDivElement>(null), layer = useRef<HTMLDivElement>(null), lines = useRef<SVGSVGElement>(null), fps = useRef<HTMLPreElement>(null);
   const scene = useRef<DeductionScene | null>(null);
   const latest = useRef(props);
@@ -76,18 +78,21 @@ export default function Stage(props: Props) {
     const observer = new ResizeObserver(() => scene.current?.resize(frameOf(el)));
     const stop = feedback.on((cue) => scene.current?.react(cue));
     // the thing itself can be touched too, not only its marker
-    const nearest = (e: MouseEvent) => {
+    const nearest = (e: { clientX: number; clientY: number }) => {
       const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
       let best: string | null = null, far = 64;
       for (const s of latest.current.spots) { const at = scene.current?.project(s.id), d = at?.visible ? Math.hypot(at.x - x, at.y - y) : Infinity; if (d < far) { far = d; best = s.id; } }
       return best;
     };
-    canvas.addEventListener('click', (e) => { const id = nearest(e); if (id) { feedback.emit('select'); latest.current.onPick(id); } });
-    canvas.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') canvas.style.cursor = nearest(e) ? 'pointer' : 'default'; });
+    // the whole stage holds the gestures: a drag can begin on a marker too
+    const touch = attachMapView(el.parentElement!, () => scene.current?.hands, (x, y) => !!nearest({ clientX: x + canvas.getBoundingClientRect().left, clientY: y + canvas.getBoundingClientRect().top }));
+    canvas.addEventListener('click', (e) => { const id = touch.dragged() ? null : nearest(e); if (id) { feedback.emit('select'); latest.current.onPick(id); } });
+    canvas.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !e.buttons) canvas.style.cursor = nearest(e) ? 'pointer' : ''; });
     void import('../scene').then((m) => m.createDeductionScene(canvas, () => fail('the context was lost'))).then((c) => {
       if (gone) { c.dispose(); return; }
       clearTimeout(late);
       scene.current = c;
+      if (import.meta.env.DEV) Object.assign(window, { __cndRoom: c }); // for the browser tests
       c.setQuality(latest.current.quality);
       apply();
       observer.observe(el);
@@ -99,6 +104,7 @@ export default function Stage(props: Props) {
         if (p && frozen) return; // paused: one more still frame, then nothing
         frozen = p;
         c.frame(p ? 0 : dt);
+        setMoved(c.hands.moved);
         if (layer.current && lines.current) hang(layer.current, lines.current, (id) => c.project(id));
         if (!withFps) return;
         frames++;
@@ -117,6 +123,8 @@ export default function Stage(props: Props) {
       cancelAnimationFrame(raf);
       observer.disconnect();
       stop();
+      touch.detach();
+      setMoved(false);
       scene.current?.dispose();
       scene.current = null;
       canvas.remove();
@@ -144,7 +152,8 @@ export default function Stage(props: Props) {
     <div className="cnd-stage ded-stage" data-kind={kind} data-ready={kind === 'pictures' || ready}>
       {kind === '3d' ? (
         <>
-          <div ref={host} className="cnd-canvas" role="img" aria-label={t('The river dock at night', 'El muelle del río de noche')} />
+          <div ref={host} className="cnd-canvas" role="application" tabIndex={0} data-testid="scene" aria-label={`${t('The river dock at night', 'El muelle del río de noche')}. ${t('Arrow keys move the view, + and - zoom, 0 goes back.', 'Las flechas mueven la vista, + y - acercan y alejan, 0 la devuelve.')}`}
+            onKeyDown={(e) => { if (mapKey(e, scene.current?.hands)) e.preventDefault(); }} />
           <div className={`ded-curtain${ready ? ' up' : ''}`} aria-hidden={ready}>
             {!ready && <div className="cnd-loading" role="status"><span>{t('Lighting the dock…', 'Encendiendo el muelle…')}</span><i aria-hidden /></div>}
           </div>
@@ -165,6 +174,7 @@ export default function Stage(props: Props) {
           </button>
         ))}
       </div>
+      {kind === '3d' && ready && !props.ended && <MapButtons hands={() => scene.current?.hands} moved={moved} />}
       {withFps && <pre ref={fps} className="cnd-fps" aria-hidden>… fps</pre>}
       <p className="cnd-sr">{tx(['Touch a place on the dock, or choose it from the list.', 'Toca un lugar del muelle o elígelo en la lista.'])}</p>
     </div>
@@ -179,7 +189,7 @@ function hang(layer: HTMLDivElement, lines: SVGSVGElement, project: (id: string)
   const W = layer.clientWidth, H = layer.clientHeight, els = [...layer.children] as HTMLElement[];
   if (!els.length) { if (lines.childElementCount) lines.replaceChildren(); return; }
   const origin = layer.getBoundingClientRect();
-  const taken = [...document.querySelectorAll('.ded-hud > *')].map((e) => { const r = e.getBoundingClientRect(); return { x: r.left - origin.left, y: r.top - origin.top, w: r.width, h: r.height }; }).filter((r) => r.w > 0);
+  const taken = [...document.querySelectorAll('.ded-hud > *, .cnd-map-view')].map((e) => { const r = e.getBoundingClientRect(); return { x: r.left - origin.left, y: r.top - origin.top, w: r.width, h: r.height }; }).filter((r) => r.w > 0);
   const list = els.map((el) => {
     const at = project(el.dataset.anchor!), w = el.offsetWidth, h = el.offsetHeight;
     let k = kept.get(el);
@@ -211,7 +221,7 @@ function hang(layer: HTMLDivElement, lines: SVGSVGElement, project: (id: string)
       }
       for (const r of taken) {
         const x = a.at!.x + a.k.dx, y = a.at!.y + a.k.dy;
-        if (x + a.w / 2 > r.x - 4 && x - a.w / 2 < r.x + r.w + 4 && y + a.h / 2 > r.y && y - a.h / 2 < r.y + r.h + 4) a.k.dy += (r.y + r.h + 4 - (y - a.h / 2)) * 0.4;
+        if (x + a.w / 2 > r.x - 4 && x - a.w / 2 < r.x + r.w + 4 && y + a.h / 2 > r.y && y - a.h / 2 < r.y + r.h + 4) { if (r.y > H / 2) a.k.dx += (r.x - 4 - (x + a.w / 2)) * 0.4; else a.k.dy += (r.y + r.h + 4 - (y - a.h / 2)) * 0.4; } // the keys of the view are at the bottom, on the right
       }
       a.k.dx += Math.max(0, 4 + a.w / 2 - (a.at!.x + a.k.dx)) - Math.max(0, a.at!.x + a.k.dx + a.w / 2 + 4 - W);
       a.k.dy += Math.max(0, 4 + a.h / 2 - (a.at!.y + a.k.dy)) - Math.max(0, a.at!.y + a.k.dy + a.h / 2 + 4 - H);

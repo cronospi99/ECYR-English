@@ -48,11 +48,11 @@ export default function TestimonyGame({ onExit }: { onExit: () => void }) {
   const [over, setOver] = useState<Over[]>(() => (asked() ? ['file'] : [])), [hint, setHint] = useState(false), [sealing, setSealing] = useState<S.Session | null>(null), [cheered, setCheered] = useState(false), [beat, setBeat] = useState<(Beat & { focus?: Focus }) | null>(null);
   const top = over[over.length - 1] ?? null, paused = over.some((o) => o !== 'file' && o !== 'notebook' && o !== 'guide');
   const open = (o: Over) => setOver((l) => [...l, o]), close = useCallback(() => setOver((l) => { if (l[l.length - 1] === 'guide') setGuided(); return l.slice(0, -1); }), []);
-  const end = session?.phase.k === 'end' ? session.phase : null, down = !!end, [behind] = useState(nextCase), count0 = useRef(0), { now: speaking, say, hush } = useVoice();
+  const end = session?.phase.k === 'end' ? session.phase : null, down = !!end, [behind] = useState(nextCase), count0 = useRef(0), [games, setGames] = useState(0), { now: speaking, say, hush } = useVoice();
   const play = (a: Act, focus?: Focus) => setBeat({ ...a, n: ++count0.current, focus } as Beat & { focus?: Focus });
   const forget = () => { hush(); setSealing(null); setHint(false); setCheered(false); setBeat(null); };
 
-  const start = (id: string) => { forget(); setSession(S.newSession(id)); setOver(guided() ? ['file'] : ['file', 'guide']); }, toCases = () => { forget(); setSession(null); setOver([]); };
+  const start = (id: string) => { forget(); setGames((n) => n + 1); setSession(S.newSession(id)); setOver(guided() ? ['file'] : ['file', 'guide']); }, toCases = () => { forget(); setSession(null); setOver([]); };
   const listen = useCallback((line: string) => { if (!session) return; const l = S.rules(session).line(line); say({ line, by: l.by }, l.quote[0]); }, [session, say]);
 
   /** Every move goes through here, so every move is answered. */
@@ -105,7 +105,7 @@ export default function TestimonyGame({ onExit }: { onExit: () => void }) {
     <div className={`cnd tes q-${quality}${settings.textSize === 'large' ? ' large' : ''}${still ? ' still' : ''}${paused ? ' paused' : ''}`} style={vars}>
       <Defs />
       <main className={`cnd-screen cnd-play${down || !s ? ' won' : ''}`} inert={depth > 0 || down || !s} aria-hidden={!s || undefined}>
-        <div className="cnd-world"><Stage room={room} focus={focus} beat={beat} onBeat={ended} onPick={touch} place={down ? 'ending' : 'all'} quality={quality} paused={paused} still={still} /></div>
+        <div className="cnd-world"><Stage game={`${s?.caseId ?? behind}:${games}`} room={room} focus={focus} beat={beat} onBeat={ended} onPick={touch} place={down ? 'ending' : 'all'} quality={quality} paused={paused} still={still} /></div>
         {s && !down && (
           <>
             <header className="cnd-hud tes-hud">

@@ -4,13 +4,14 @@ import * as THREE from 'three';
 import { loadPeople, type Person } from '../../../people';
 import { Governor, type Quality, type SceneReaction, type Tier } from '../../../scene';
 import { Shot, applyShot, shapeOf, solveShot, type Frame } from '../../../scene/camera';
+import { MapView, handsOf, sameFrame } from '../../../scene/orbit';
 import { createMarks } from '../../../scene/marks';
 import { createEnvironment, glowMaterial, loadTextures } from '../../../scene/materials';
 import { Post } from '../../../scene/post';
 import { assemble } from '../../../scene/props';
 import { seaCalm, seaMaterial } from '../../../scene/sea';
 import { indexOf, kindOf, type Who } from '../people';
-import { freeArea, look, type Focus } from './camera';
+import { ROOM, freeArea, look, room, type Focus } from './camera';
 import { Cords, buildCapsule, buildCarriage, buildDesk, buildDrawer, buildKeys, buildLamp, buildPlate, buildPressWheel, buildRam, buildShutter } from './desk';
 import { buildHall } from './hall';
 import { BANK, BOOTH, CEILING, CELL, DESK, LAMP, LAMPS, LIT, PERSON_SIZE, PRESS, SIDE, WALL, drawerAt, isDrawer } from './layout';
@@ -113,10 +114,13 @@ export function createRecordsScene(canvas: HTMLCanvasElement, { quality = 'auto'
   // ---------------------------------------------------------------- lens
   const shot = new Shot(), from = new Shot(), to = new Shot(); let focus: string = 'all', travel = 1;
   const solve = () => solveShot({ ...frame, safe: freeArea(frame) }, look(focus, frame), to);
-  function aim(cut = false, dt = 0) { if (cut) solve(); travel = cut ? 1 : Math.min(1, travel + dt / 0.9); if (travel >= 1) shot.copy(to); else shot.mix(from, to, ease(travel)); applyShot(camera, shot, frame); }
-  function setFocus(name: Focus | string, now = false) { if (name === focus && !now) return; focus = name; from.copy(shot); solve(); travel = 0; dirty = true; if (now || calm || paused) aim(true); }
+  const view = new MapView(), widest = new Shot(), hands = handsOf(view, () => { dirty = true; });
+  view.close = 2.4; // small things to look at
+  function aim(cut = false, dt = 0) { if (cut) solve(); travel = cut ? 1 : Math.min(1, travel + dt / 0.9); if (travel >= 1) shot.copy(to); else shot.mix(from, to, ease(travel)); applyShot(camera, view.over(shot, cut ? 0 : dt), frame); }
+  function setFocus(name: Focus | string, now = false) { if (name === focus && !now) return; focus = name; view.release(); from.copy(shot); solve(); travel = 0; dirty = true; if (now || calm || paused) aim(true); }
   function resize(f: Frame) {
-    frame = f; const area = f.width * f.height, dpr = Math.min(window.devicePixelRatio || 1, T.dpr, Math.sqrt(T.pixels / area)) * (auto ? governor.scale : 1);
+    if (f !== frame && sameFrame(f, frame)) return;
+    frame = f; view.wide(f, solveShot({ width: f.width, height: f.height }, room(f), widest), ROOM); const area = f.width * f.height, dpr = Math.min(window.devicePixelRatio || 1, T.dpr, Math.sqrt(T.pixels / area)) * (auto ? governor.scale : 1);
     renderer.setPixelRatio(1); renderer.setSize(Math.max(2, Math.round(f.width * dpr)), Math.max(2, Math.round(f.height * dpr)), false); post.setSize(canvas.width, canvas.height); dust.uPx.value = canvas.height * 1.6; aim(true);
     const shape = shapeOf(f.width, f.height); post.look.vignette = shape === 'wide' ? 0.42 : 0.2; post.look.exposure = shape === 'short' ? 0.82 : 0.76; dirty = true;
   }
@@ -128,7 +132,7 @@ export function createRecordsScene(canvas: HTMLCanvasElement, { quality = 'auto'
   }
 
   // ---------------------------------------------------------------- what moves
-  function start(a: Act) { finish(); act = a; if ('entry' in a) { const end = Math.abs(drawerAt(a.entry)[0]), way = wayOf(a.side); let q = 0.5; while (q < 1 && Math.abs(way.getPointAt(q, V).x) < end) q += 0.004; a.end = Math.min(1, q); } if (calm) a.t = LENGTH[a.k] - 0.05; dirty = true; }
+  function start(a: Act) { finish(); view.release(); act = a; if ('entry' in a) { const end = Math.abs(drawerAt(a.entry)[0]), way = wayOf(a.side); let q = 0.5; while (q < 1 && Math.abs(way.getPointAt(q, V).x) < end) q += 0.004; a.end = Math.min(1, q); } if (calm) a.t = LENGTH[a.k] - 0.05; dirty = true; }
   /** When nothing is going on, now and then somebody else's post comes down from the far end to a station, and is gone. It says nothing of the case. */
   function courier(dt: number) {
     if (act || calm) { mail = 9; return; }
@@ -183,19 +187,19 @@ export function createRecordsScene(canvas: HTMLCanvasElement, { quality = 'auto'
     scene, camera, renderer, objects, loading,
     get tier() { return tier; }, get time() { return time; }, get focus() { return focus; }, get busy() { return !!act; },
     setQuality(q: Quality) { auto = q === 'auto'; governor.reset(); const next = auto ? tier : (q as Tier); if (next !== tier) applyTier(next); else resize(frame); },
-    setReducedMotion(on: boolean) { calm = on; dust.mesh.visible = !on; if (on && !act) { P.capsule.visible = false; pulse.value.w = 0; } seaCalm.value = +on; dirty = true; },
+    setReducedMotion(on: boolean) { calm = view.calm = on; dust.mesh.visible = !on; if (on && !act) { P.capsule.visible = false; pulse.value.w = 0; } seaCalm.value = +on; dirty = true; },
     setPaused(on: boolean) { paused = on; dirty = true; },
     /** What there is to see now. `now` = without travelling. */
-    set(next: Room, now = false) { const other = next.who.join() !== show.who.join(); show = next; if (other) { act = null; finish(); wave = -1; flash = -1; strokes = 0; people(); P.shutter.visible = next.who.length === 3; } P.cords.set(next.cords, now || other || calm); if (now || calm) rise = +next.plate; dirty = true; },
+    set(next: Room, now = false) { const other = next.who.join() !== show.who.join(); show = next; if (other || now) view.release(); if (other) { act = null; finish(); wave = -1; flash = -1; strokes = 0; people(); P.shutter.visible = next.who.length === 3; } P.cords.set(next.cords, now || other || calm); if (now || calm) rise = +next.plate; dirty = true; },
     /** A key of the typewriter goes down. */
     key() { const h = strokes++ % 2; struck[h] = 1; dirty = true; },
     /** A capsule takes a record to its drawer; `jam`: to the wrong one, which sticks. */
     file(entry: number, done?: () => void) { start({ k: 'file', entry, side: drawerAt(entry)[0] < 0 ? -1 : 1, end: 1, t: 0, done }); }, jam(entry: number, done?: () => void) { start({ k: 'jam', entry, side: drawerAt(entry)[0] < 0 ? -1 : 1, end: 1, t: 0, done }); },
     /** The cord between two booths lets go. */
-    drop(pair: readonly [number, number]) { P.cords.drop(pair); dirty = true; },
+    drop(pair: readonly [number, number]) { view.release(); P.cords.drop(pair); dirty = true; },
     /** The press comes down: with the seal, or stuck half way. */
     seal(good: boolean, done?: () => void) { start({ k: good ? 'seal' : 'dud', t: 0, done }); },
-    finish, resize, setFocus, highlight, react, render,
+    finish, resize, setFocus, hands, highlight, react, render,
     project(name: string | THREE.Vector3) { const p = typeof name === 'string' ? pointOf(name, V) : V.copy(name); if (!p) return null; p.project(camera); return { x: (p.x * 0.5 + 0.5) * frame.width, y: (0.5 - p.y * 0.5) * frame.height, visible: Math.abs(p.x) <= 1 && Math.abs(p.y) <= 1 && p.z < 1 }; },
     /** What is under a point of the canvas, in CSS pixels: a booth or the drawer of a record. */
     pick(x: number, y: number): string | null {

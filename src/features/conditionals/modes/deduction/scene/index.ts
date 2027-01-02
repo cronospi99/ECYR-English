@@ -3,10 +3,12 @@
 import * as THREE from 'three';
 import { applyShot, solveShot, shapeOf, Shot, type Frame } from '../../../scene/camera';
 import { createRiverScene } from '../../../scene';
+import { MapView, handsOf } from '../../../scene/orbit';
 import { Builder } from '../../../scene/builder';
 import { LAMPS } from '../../../scene/materials';
 import { loadPeople, type Person } from '../../../people';
 import type { Cue } from '../../../feedback';
+import type { MapHands } from '../../../ui/mapView';
 import type { Quality } from '../../../view';
 import type { CaseId } from '../sentences';
 import { assemble, createMats, fuelCan } from './kit';
@@ -23,6 +25,10 @@ export interface DeductionScene {
   /** Where the marker of a clue goes, in CSS pixels. */
   project(clue: string): SpotPoint | null;
   react(cue: Cue): void;
+  /** The view in the hands of the player. */
+  hands: MapHands;
+  /** For the tests. */
+  scene: THREE.Scene; camera: THREE.PerspectiveCamera;
   setReducedMotion(on: boolean): void;
   setQuality(q: Quality): void;
   /** `safe` = the part the interface leaves free. */
@@ -53,12 +59,15 @@ export async function createDeductionScene(canvas: HTMLCanvasElement, onLost: ()
 
   /* ---------- lens: the river solves its own; ours is put in its place each time it is used ---------- */
   const shot = new Shot(), from = new Shot(), to = new Shot();
+  const mapView = new MapView(), widest = new Shot(), hands = handsOf(mapView, () => { /* it draws every frame */ });
+  mapView.close = 2.4; // clues are small
+  let eyes: Shot = shot;
   let frame: Frame = { width: canvas.clientWidth || 960, height: canvas.clientHeight || 540 }, travel = 1, still = false, mine = false;
   const camera = view.camera, update = camera.updateMatrixWorld.bind(camera);
   camera.updateMatrixWorld = (force?: boolean) => {
     if (mine) return update(force);
     mine = true;
-    applyShot(camera, shot, frame);
+    applyShot(camera, eyes, frame);
     mine = false;
   };
 
@@ -227,6 +236,16 @@ export async function createDeductionScene(canvas: HTMLCanvasElement, onLost: ()
     const a = THREE.MathUtils.degToRad(l.yaw), c = Math.cos(a) * l.r, s = Math.sin(a) * l.r;
     return [[p.x - c, p.y - l.r * 0.62, p.z + s], [p.x + c, p.y - l.r * 0.62, p.z - s], [p.x - c, p.y + l.r * 0.62, p.z + s], [p.x + c, p.y + l.r * 0.62, p.z - s]];
   };
+  /** The whole dock in a part of the canvas: what this case has to show. */
+  function whole(f: Frame, out: Shot) {
+    const points: [number, number, number][] = [];
+    for (const a of anchors.values()) { a.getWorldPosition(at); points.push([at.x - 0.9, at.y - 0.5, at.z], [at.x + 0.9, at.y + 0.9, at.z]); }
+    for (const { actor } of people) points.push([actor.at[0] - 0.5, actor.at[1], actor.at[2]], [actor.at[0] + 0.5, actor.at[1] + 1.95, actor.at[2]]);
+    for (const p of def.also ?? []) points.push([...p]);
+    points.push([-9.6, 1.2, 4], [-1.2, 0.2, 1.8], [-4, 4.6, -16]);
+    const shape = shapeOf(f.width, f.height);
+    return solveShot(f, { points, pitch: shape === 'tall' ? 25 : 16, yaw: shape === 'tall' ? -3 : -7, fov: shape === 'tall' ? 34 : 27 }, out);
+  }
   function solve() {
     const l = ended ? def.end.look : looking ? def.spots[looking] : null;
     if (l) {
@@ -235,19 +254,15 @@ export async function createDeductionScene(canvas: HTMLCanvasElement, onLost: ()
       solveShot(frame, { points: around(l, at), pitch: l.pitch, yaw: l.yaw, fov: Math.max(5, THREE.MathUtils.radToDeg(2 * Math.atan((l.r * 0.72) / 9.5))) }, to);
       return;
     }
-    const points: [number, number, number][] = [];
-    for (const a of anchors.values()) { a.getWorldPosition(at); points.push([at.x - 0.9, at.y - 0.5, at.z], [at.x + 0.9, at.y + 0.9, at.z]); }
-    for (const { actor } of people) points.push([actor.at[0] - 0.5, actor.at[1], actor.at[2]], [actor.at[0] + 0.5, actor.at[1] + 1.95, actor.at[2]]);
-    for (const p of def.also ?? []) points.push([...p]);
-    points.push([-9.6, 1.2, 4], [-1.2, 0.2, 1.8], [-4, 4.6, -16]);
-    const shape = shapeOf(frame.width, frame.height);
-    solveShot(frame, { points, pitch: shape === 'tall' ? 25 : 16, yaw: shape === 'tall' ? -3 : -7, fov: shape === 'tall' ? 34 : 27 }, to);
+    whole(frame, to);
   }
   function aim(cut = false) {
     from.copy(shot);
     solve();
     travel = cut || still ? 1 : 0;
     if (travel === 1) shot.copy(to);
+    if (cut) mapView.wide(frame, whole({ width: frame.width, height: frame.height }, widest));
+    eyes = mapView.over(shot, 0);
     eyeTo = looking && !ended && !def.spots[looking].dark ? 1 : 0;
     if (looking && !ended) {
       const l = def.spots[looking], a = THREE.MathUtils.degToRad(l.yaw);
@@ -269,7 +284,7 @@ export async function createDeductionScene(canvas: HTMLCanvasElement, onLost: ()
       if (fresh || closing) { ended = end; if (!fresh) cast(end ? def.end.actors : def.actors); else if (end) cast(def.end.actors); }
       show();
       view.objects.raft.updateWorldMatrix(true, true);
-      if (fresh || closing) aim(fresh);
+      if (fresh || closing) { mapView.release(); aim(fresh); }
       if (fresh) unsettled = 2;
       if (end && closing) for (const { person } of people) person.play('cheer', { onEnd: () => person.play('idle') });
     },
@@ -277,6 +292,7 @@ export async function createDeductionScene(canvas: HTMLCanvasElement, onLost: ()
       const want = clue && anchors.has(clue) ? clue : null;
       if (want === looking) return;
       looking = want;
+      mapView.release();
       aim();
     },
     project(clue) {
@@ -289,7 +305,8 @@ export async function createDeductionScene(canvas: HTMLCanvasElement, onLost: ()
       else if (cue.name === 'jam') { view.react('error'); flash = 1; } else if (cue.name === 'predictFalse') view.react('error');
       else if (cue.name === 'win') view.react('win');
     },
-    setReducedMotion(on) { still = on; view.setReducedMotion(on); },
+    hands, scene: view.scene, camera,
+    setReducedMotion(on) { still = mapView.calm = on; view.setReducedMotion(on); },
     setQuality(q) {
       const before = view.tier;
       view.setQuality(q);
@@ -310,6 +327,7 @@ export async function createDeductionScene(canvas: HTMLCanvasElement, onLost: ()
         travel = Math.min(1, travel + dt / TRAVEL);
         shot.mix(from, to, travel * travel * (3 - 2 * travel));
       }
+      eyes = mapView.over(shot, dt);
       const sway = 0.94 + 0.06 * Math.sin(time * 9.3) * Math.sin(time * 5.1);
       post.intensity = lit && view.tier !== 'low' ? 15 * sway : 0;
       flame.scale.setScalar(sway * (view.tier === 'low' ? 2.1 : 1)); // without its light, a bigger flame

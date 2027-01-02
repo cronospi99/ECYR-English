@@ -7,6 +7,9 @@ type V = readonly [number, number, number];
 export type Focus = 'all' | 'bench' | 'trial' | 'load' | 'dive';
 export interface Look { points: V[]; pitch: number; yaw: number; fov: number }
 export function freeArea(f: Frame) { const s = shapeOf(f.width, f.height); return f.safe ?? (s === 'tall' ? { x: 0, y: 84, width: f.width, height: 300 } : { x: 0, y: 0, width: f.width, height: f.height * (s === 'wide' ? 0.765 : 0.7) }); }
+/** The whole room, for the view in the player's hands: on a tall screen the automatic look leaves the tank out. `ROOM` = where it has to stop. */
+export const room = (f: Frame): Look => look('all', { width: Math.max(f.width, f.height + 1), height: f.height }, { left: 0, right: 0, counter: 0, boom: false, roof: false }, () => null)!;
+export const ROOM: V[] = [[-15, 0.2, 3.2], [16.5, 0.2, 3.2], [-15, 10.9, -2], [16.5, 10.9, -2]];
 /** `wide` = half of the scale to the left and to the right of its column; `boom` = the long arm of the sub; `roof` = its shelves. */
 export function look(name: Focus | string, f: Frame, c: { left: number; right: number; counter: number; boom: boolean; roof: boolean }, at: (name: string) => THREE.Vector3 | null): Look | null {
   const tall = shapeOf(f.width, f.height) === 'tall', x = SCALE.x, box = (x0: number, x1: number, y0: number, y1: number, z = 1.2): V[] => [[x0, y0, z], [x1, y0, z], [x0, y1, 0], [x1, y1, 0]];

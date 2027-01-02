@@ -8,6 +8,7 @@ import { BELL, CHAMBER, CRAFT, GATE, GAUGE, SEA_Y, VENT_MOUTH, atGate, facing, t
 import { Governor, type Quality, type SceneReaction, type Tier } from '../scene';
 import { Builder, lathe } from '../scene/builder';
 import { Shot, applyShot, shapeOf, solveShot, type Frame } from '../scene/camera';
+import { MapView, handsOf } from '../scene/orbit';
 import { createMarks } from '../scene/marks';
 import { createEnvironment, glowMaterial, loadTextures } from '../scene/materials';
 import { Post } from '../scene/post';
@@ -17,7 +18,7 @@ import { WAVE_PERIOD } from '../scene/waves';
 import { glassMaterial } from '../scene-lift/water';
 import { plate, slice } from '../vault/solids';
 import { buildLockHall } from './building';
-import { freeArea, look } from './camera';
+import { HALL, freeArea, look, section } from './camera';
 import { buildCraft } from './craft';
 import { Divers, Operators } from './crew';
 import { buildBeams, buildGag, buildHole, buildLid, createPing } from './details';
@@ -184,6 +185,8 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
   // ---------------------------------------------------------------- lens
   const shot = new Shot(), from = new Shot(), to = new Shot(), seen = new THREE.Vector3(0, -99, 0);
   let focus = 'all', lens = 'all', travel = 1, haste = 0.55;
+  const view = new MapView(), widest = new Shot(), hands = handsOf(view, () => { dirty = true; });
+  view.close = 2.8;
   const where = (name: string) => pointOf(name === 'ride' ? 'load' : name, V);
   function solve() { solveShot({ ...frame, safe: freeArea(frame) }, look(lens, frame, () => (where(lens) ? V.copy(seen) : null)), to); }
   /** Solves where the lens should be now and moves it there; `cut` = without travelling. */
@@ -192,9 +195,9 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
     if (cut) { if (at) seen.copy(at); solve(); } else if (at && at.distanceTo(seen) > 0.01) { seen.lerp(at, 1 - Math.exp(-dt * 5)); solve(); }
     travel = cut ? 1 : Math.min(1, travel + dt / haste);
     if (travel >= 1) shot.copy(to); else shot.mix(from, to, travel * travel * (3 - 2 * travel));
-    applyShot(camera, shot, frame);
+    applyShot(camera, view.over(shot, cut ? 0 : dt), frame);
   }
-  function turnTo(next: string, seconds: number) { const at = where(next); if (at) seen.copy(at); lens = next; haste = seconds; from.copy(shot); solve(); travel = 0; }
+  function turnTo(next: string, seconds: number) { view.release(); const at = where(next); if (at) seen.copy(at); lens = next; haste = seconds; from.copy(shot); solve(); travel = 0; }
   /** While the load leaves, the wide view goes with it. A close view chosen by the interface stays where it is. */
   function ride(on: boolean) { const next = on && focus === 'all' ? 'ride' : focus; if (next !== lens && look(next, frame, where)) turnTo(next, on ? 2.2 : 1.1); }
   function setFocus(name: string, now = false) {
@@ -205,6 +208,7 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
   }
   function resize(f: Frame) {
     frame = f;
+    view.wide(f, solveShot({ width: f.width, height: f.height }, section(f), widest), HALL);
     const area = f.width * f.height, dpr = Math.min(window.devicePixelRatio || 1, T.dpr, Math.sqrt(T.pixels / area)) * (auto ? governor.scale : 1);
     renderer.setPixelRatio(1);
     renderer.setSize(Math.max(2, Math.round(f.width * dpr)), Math.max(2, Math.round(f.height * dpr)), false);
@@ -308,17 +312,18 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
     get tier() { return tier; },
     get time() { return time; },
     setQuality(q: Quality) { auto = q === 'auto'; governor.reset(); const next = auto ? tier : (q as Tier); if (next !== tier) applyTier(next); else resize(frame); },
-    setReducedMotion(on: boolean) { calm = on; seaCalm.value = +on; cast.fx.calm(on); dirty = true; },
+    setReducedMotion(on: boolean) { calm = view.calm = on; seaCalm.value = +on; cast.fx.calm(on); dirty = true; },
     setPaused(on: boolean) { paused = on; dirty = true; },
     /** How this case is fitted out: what the gauge and the lamp are for. */
     setPlant(p: Plant) {
+      view.release();
       load = p.load; show.setPlant(p); rings.visible = load === 'cargo';
       objects.load = load === 'cargo' ? crates.group : load === 'divers' ? cabin : craft;
       if (load === 'divers') board();
       const l = startOf(p); show.setMoment({ lock: l, water: l.water, air: l.air, running: [], hand: null, told: [], done: [] }); dirty = true;
     },
     /** One instant of the reel (momentAt): the whole machine goes there. */
-    setMoment(m: Moment) { show.setMoment(m); dirty = true; },
+    setMoment(m: Moment) { const went = !show.fault && !!m.fault; if (went) view.release(); /* an accident is there to be seen */ show.setMoment(m); dirty = true; },
     /** Seconds since the accident of this reel began, or since the load set off; -1 if neither. */
     get since() { return show.fault ? show.faultTime : Math.max(show.leaving, show.coming); },
     /** Names of what is under a point of the canvas (CSS pixels), from near to far. */
@@ -334,7 +339,7 @@ export function createLockScene(canvas: HTMLCanvasElement, { quality = 'auto', r
       }
       return hits.sort((p, q) => p.d - q.d).map((h) => h.n);
     },
-    resize, setFocus,
+    resize, setFocus, hands,
     get focus() { return focus; },
     /** Where the label of an object goes, in CSS pixels of the canvas. */
     project(name: string | THREE.Vector3) {

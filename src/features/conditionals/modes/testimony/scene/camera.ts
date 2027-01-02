@@ -7,6 +7,9 @@ export type Focus = 'all' | 'booths' | 'desk' | 'press' | `witness:${number}` | 
 export interface Look { points: V[]; pitch: number; yaw: number; fov: number }
 export function freeArea(f: Frame) { const s = shapeOf(f.width, f.height); return f.safe ?? (s === 'tall' ? { x: 0, y: 84, width: f.width, height: 300 } : { x: 0, y: 0, width: f.width, height: f.height * (s === 'wide' ? 0.765 : 0.7) }); }
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1 = z0): V[] => [[x0, y0, z0], [x1, y0, z0], [x0, y1, z1], [x1, y1, z1]];
+/** The whole room, for the view in the player's hands: on a phone the automatic look leaves the drawers out. `ROOM` = where it has to stop. */
+export const room = (f: Frame): Look => { const l = look('all', f), tall = shapeOf(f.width, f.height) === 'tall'; return { ...l, points: [...box(-9.4, 9.4, tall ? 0 : 0.9, tall ? 6.2 : 4.5, BOOTH.front), [0, 0.72, DESK.z + 0.7]] }; };
+export const ROOM: V[] = [[-12.6, 0.05, 2.4], [12.6, 0.05, 2.4], [-12.6, 10, -2], [12.6, 10, -2]];
 export function look(name: string, f: Frame): Look {
   const tall = shapeOf(f.width, f.height) === 'tall', z = BOOTH.front;
   if (name.startsWith('witness:')) { const x = BOOTH.xs[Number(name.slice(8))] ?? 0; return { points: box(x - (tall ? 1.35 : 2.2), x + (tall ? 1.35 : 2.2), 0.5, 4.2, z), pitch: 3, yaw: x * -2.2, fov: 22 }; }

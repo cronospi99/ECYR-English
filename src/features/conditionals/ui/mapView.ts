@@ -16,14 +16,15 @@ export interface MapHands {
 const SLOP = 8;
 export const STEP = 1.5, TWICE = 2.2;
 
-/** Hangs the gestures on a canvas. `busyAt` = there is something to touch there: a double tap is not for the view. */
+/** Hangs the gestures on a canvas, or on the stage around it: then a drag can begin on a marker too (what is under `[data-no-map]` is left
+ *  alone). `busyAt` = there is something to touch there: a double tap is not for the view. */
 export function attachMapView(el: HTMLElement, hands: () => MapHands | null | undefined, busyAt: (x: number, y: number) => boolean = () => false) {
   const down = new Map<number, { x: number; y: number }>();
   let start = { x: 0, y: 0 }, dragging = false, moved = false, trail: { t: number; x: number; y: number }[] = [], tapped = { t: -1e9, x: 0, y: 0 };
   const at = (e: { clientX: number; clientY: number }) => { const r = el.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
   const middle = () => { const p = [...down.values()]; return { x: p.reduce((s, q) => s + q.x, 0) / p.length, y: p.reduce((s, q) => s + q.y, 0) / p.length, size: p.length > 1 ? Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) : 0 }; };
   const press = (e: PointerEvent) => {
-    if (e.pointerType === 'mouse' && e.button > 0) return;
+    if ((e.pointerType === 'mouse' && e.button > 0) || (e.target as Element).closest?.('[data-no-map]')) return;
     if (!down.size) { moved = false; dragging = false; start = at(e); }
     down.set(e.pointerId, at(e));
     if (down.size > 1) { moved = dragging = true; }
@@ -67,12 +68,15 @@ export function attachMapView(el: HTMLElement, hands: () => MapHands | null | un
   };
   // two quick touches in the same place, with a finger or the mouse
   const tap = (e: MouseEvent) => {
-    if (moved) return;
+    if (moved || (e.target !== el && (e.target as Element).closest?.('button'))) return;
     const p = at(e), again = e.timeStamp - tapped.t < 350 && Math.hypot(p.x - tapped.x, p.y - tapped.y) < 24, h = hands();
     tapped = { t: again ? -1e9 : e.timeStamp, ...p };
     if (!again || !h || busyAt(p.x, p.y)) return;
     if (h.moved && h.zoom > 1.9) h.release(); else h.zoomAt(TWICE, p.x, p.y);
   };
+  /** A drag that began on a marker does not press it. */
+  const still = (e: MouseEvent) => { if (moved && e.detail > 0 && e.target !== el && (e.target as Element).closest?.('button') && !(e.target as Element).closest('[data-no-map]')) { e.preventDefault(); e.stopPropagation(); } };
+  el.addEventListener('click', still, true);
   el.addEventListener('pointerdown', press); el.addEventListener('pointermove', move); el.addEventListener('pointerup', lift); el.addEventListener('pointercancel', lift);
   el.addEventListener('wheel', wheel, { passive: false }); el.addEventListener('click', tap);
   return {
@@ -80,7 +84,7 @@ export function attachMapView(el: HTMLElement, hands: () => MapHands | null | un
     dragged: () => moved,
     detach() {
       el.removeEventListener('pointerdown', press); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', lift); el.removeEventListener('pointercancel', lift);
-      el.removeEventListener('wheel', wheel); el.removeEventListener('click', tap);
+      el.removeEventListener('wheel', wheel); el.removeEventListener('click', tap); el.removeEventListener('click', still, true);
     },
   };
 }

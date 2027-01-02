@@ -5,6 +5,7 @@ import { loadPeople, type Person } from '../../../people';
 import { Governor, type Quality, type SceneReaction, type Tier } from '../../../scene';
 import { Builder } from '../../../scene/builder';
 import { Shot, applyShot, shapeOf, solveShot, type Frame } from '../../../scene/camera';
+import { MapView, handsOf, sameFrame } from '../../../scene/orbit';
 import { createMarks } from '../../../scene/marks';
 import { createEnvironment, glowMaterial, lightPerson, loadTextures, type Uniforms } from '../../../scene/materials';
 import { Post } from '../../../scene/post';
@@ -18,7 +19,7 @@ import { along, turned } from '../../../vault/solids';
 import { caseOf, type Case } from '../cases';
 import { Beam, DIVE, Dive, LASTS, type Fate } from '../physics/motion';
 import type { Loading, PieceId, PlaceId } from '../room';
-import { freeArea, look, type Focus } from './camera';
+import { ROOM, freeArea, look, room, type Focus } from './camera';
 import { buildHall, buildScale } from './hall';
 import { CEILING, COUNTER, CREW, CREW_SIZE, LAMPS, LIT, SCALE, SIDE, SUB, TANK, TRIAL, WALL, berthSpot, berths, counterSpot, panSpot, reachOf, sizeOfPiece, spots, type Berth } from './layout';
 import { createRoomMats, createRoomUniforms } from './materials';
@@ -155,10 +156,13 @@ export function createBallastScene(canvas: HTMLCanvasElement, { quality = 'auto'
   const shot = new Shot(), from = new Shot(), to = new Shot(); let focus: string = 'all', travel = 1;
   const fit = () => { const reach = c ? reachOf(c) : SCALE.reach, long = !!c?.room.longArm, n = c ? Math.abs(counterSpot(c, c.room.pieces[0])[0]) + 0.5 : 3.6; return { left: reach + 1.25, right: (long ? reach * 2 + 0.7 : reach + 1.25), counter: n, boom: !!c?.room.boom, roof: !!c?.room.places.some((p) => p.part === 'shelf') }; };
   const solve = () => solveShot({ ...frame, safe: freeArea(frame) }, look(focus, frame, fit(), (n) => pointOf(n, V)), to);
-  function aim(cut = false, dt = 0) { if (cut) solve(); travel = cut ? 1 : Math.min(1, travel + dt / 0.8); if (travel >= 1) shot.copy(to); else shot.mix(from, to, travel * travel * (3 - 2 * travel)); applyShot(camera, shot, frame); }
-  function setFocus(name: Focus | string, now = false) { if (name === focus && !now) return; focus = name; from.copy(shot); solve(); travel = 0; dirty = true; if (now || calm || paused) aim(true); }
+  const view = new MapView(), widest = new Shot(), hands = handsOf(view, () => { dirty = true; });
+  view.close = 2.4; // small things to look at
+  function aim(cut = false, dt = 0) { if (cut) solve(); travel = cut ? 1 : Math.min(1, travel + dt / 0.8); if (travel >= 1) shot.copy(to); else shot.mix(from, to, travel * travel * (3 - 2 * travel)); applyShot(camera, view.over(shot, cut ? 0 : dt), frame); }
+  function setFocus(name: Focus | string, now = false) { if (name === focus && !now) return; focus = name; view.release(); from.copy(shot); solve(); travel = 0; dirty = true; if (now || calm || paused) aim(true); }
   function resize(f: Frame) {
-    frame = f; const area = f.width * f.height, dpr = Math.min(window.devicePixelRatio || 1, T.dpr, Math.sqrt(T.pixels / area)) * (auto ? governor.scale : 1);
+    if (f !== frame && sameFrame(f, frame)) return;
+    frame = f; view.wide(f, solveShot({ width: f.width, height: f.height }, room(f), widest), ROOM); const area = f.width * f.height, dpr = Math.min(window.devicePixelRatio || 1, T.dpr, Math.sqrt(T.pixels / area)) * (auto ? governor.scale : 1);
     renderer.setPixelRatio(1); renderer.setSize(Math.max(2, Math.round(f.width * dpr)), Math.max(2, Math.round(f.height * dpr)), false); post.setSize(canvas.width, canvas.height); w.uScreen.value.set(canvas.width, canvas.height); aim(true); life.uPx.value = canvas.height * 0.5 * camera.projectionMatrix.elements[5];
     const shape = shapeOf(f.width, f.height); post.look.vignette = shape === 'wide' ? 0.45 : 0.2; post.look.exposure = shape === 'short' ? 0.8 : 0.74; dirty = true;
   }
@@ -243,20 +247,20 @@ export function createBallastScene(canvas: HTMLCanvasElement, { quality = 'auto'
     scene, camera, renderer, objects, loading,
     get tier() { return tier; }, get time() { return time; }, get focus() { return focus; }, get diving() { return dive.running; },
     setQuality(q: Quality) { auto = q === 'auto'; governor.reset(); const next = auto ? tier : (q as Tier); if (next !== tier) applyTier(next); else resize(frame); },
-    setReducedMotion(on: boolean) { calm = on; seaCalm.value = +on; life.still(on); dirty = true; },
+    setReducedMotion(on: boolean) { calm = view.calm = on; seaCalm.value = +on; life.still(on); dirty = true; },
     setPaused(on: boolean) { paused = on; dirty = true; },
     /** Another case: its pieces, its scale and its trays. */
-    setCase(id: string) { c = caseOf(id); show = IDLE; items.forEach((i) => clear(i.o)); items = []; for (const k of Object.keys(objects)) if (!['sub', 'lever', 'needle'].includes(k)) delete objects[k]; dive.reset(); beam0.lean(0); beam0.rest(); cartX = SCALE.x; sunk = null; onEnd = null; build(); aim(true); flat = true; dirty = true; },
+    setCase(id: string) { view.release(); c = caseOf(id); show = IDLE; items.forEach((i) => clear(i.o)); items = []; for (const k of Object.keys(objects)) if (!['sub', 'lever', 'needle'].includes(k)) delete objects[k]; dive.reset(); beam0.lean(0); beam0.rest(); cartX = SCALE.x; sunk = null; onEnd = null; build(); aim(true); flat = true; dirty = true; },
     /** What there is to see now. `now` = without travelling. */
     set(next: Scene0, now = false) {
       show = next; beam0.lean(next.trial ? 0 : next.lean ?? 0); if (now || calm) { beam0.rest(); flat = true; }
       if (next.mode === 'bench' && dive.t >= 0) { dive.reset(); splash = false; sunk = null; } dirty = true;
     },
     /** Lets the sub go. `side`: -1 left, 1 right. */
-    dive(fate: Fate, { side = 1, place = null, onDone }: { side?: number; place?: PlaceId | null; onDone?: () => void } = {}) { splash = false; sunk = fate === 'gives-way' ? place : null; dive.go(fate, side); onEnd = onDone ?? null; if (calm) dive.t = Math.max(0, LASTS[fate] - 1.9); dirty = true; },
+    dive(fate: Fate, { side = 1, place = null, onDone }: { side?: number; place?: PlaceId | null; onDone?: () => void } = {}) { view.release(); splash = false; sunk = fate === 'gives-way' ? place : null; dive.go(fate, side); onEnd = onDone ?? null; if (calm) dive.t = Math.max(0, LASTS[fate] - 1.9); dirty = true; },
     /** The sub back in its chains. */
     hoist() { dive.reset(); sunk = null; splash = false; onEnd = null; dirty = true; },
-    resize, setFocus,
+    resize, setFocus, hands,
     project(name: string | THREE.Vector3) { const p = typeof name === 'string' ? pointOf(name, V) : V.copy(name); if (!p) return null; p.project(camera); return { x: (p.x * 0.5 + 0.5) * frame.width, y: (0.5 - p.y * 0.5) * frame.height, visible: Math.abs(p.x) <= 1 && Math.abs(p.y) <= 1 && p.z < 1 }; },
     /** The piece under a point of the canvas, in CSS pixels, with some room for a finger. */
     pick(x: number, y: number, room = 10): PieceId | null {

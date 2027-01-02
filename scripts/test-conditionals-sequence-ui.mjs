@@ -1,22 +1,24 @@
 #!/usr/bin/env node
 /** Plays the six cases of the Sequence mode in a browser, from the case file to the stars, with a shortest plan:
  *
- *    node scripts/test-conditionals-sequence-ui.mjs [desktop phone side tablet keyboard accident scene lost]
+ *    node scripts/test-conditionals-sequence-ui.mjs [desktop phone side tablet keyboard accident scene lost again]
  *
  *  desktop, phone, side and tablet use the drawing (no WebGL) and real clicks; keyboard never touches the mouse; accident
  *  goes through everything that can be done with a plan that fails; scene plays over the 3D lock; lost takes the
- *  graphics context away in the middle of a case. Without names, all of them, at the same time. */
+ *  graphics context away in the middle of a case; again plays one, the same one again and the next one, and looks at what there is
+ *  in the scene each time. Without names, all of them, at the same time. */
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 import { createServer } from 'vite';
+import { AGAIN, checkAgain, sceneNow } from './conditionals-again.mjs';
 
 const FILE = fileURLToPath(import.meta.url), ROOT = path.resolve(path.dirname(FILE), '..');
 const RUNS = {
   desktop: { w: 1366, h: 768 }, phone: { w: 390, h: 844, touch: true }, side: { w: 844, h: 390, touch: true }, tablet: { w: 820, h: 1180, touch: true },
-  keyboard: { w: 1366, h: 768, keys: true }, accident: { w: 1366, h: 768 }, scene: { w: 800, h: 520, view: '3d' }, lost: { w: 800, h: 520, view: '3d' },
+  keyboard: { w: 1366, h: 768, keys: true }, accident: { w: 1366, h: 768 }, scene: { w: 800, h: 520, view: '3d' }, lost: { w: 800, h: 520, view: '3d' }, again: { w: 800, h: 520, view: '3d' },
 };
 const name = process.argv[2];
 if (!name || process.argv.length > 3) {
@@ -31,7 +33,7 @@ const run = RUNS[name], errors = [], time = Date.now();
 const server = await createServer({ root: ROOT, logLevel: 'error', cacheDir: `node_modules/.vite-sequence-${name}`, server: { port: 0, hmr: false, watch: null } });
 await server.listen();
 const base = server.resolvedUrls.local[0];
-const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const browser = await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : {}), args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const ctx = await browser.newContext({ viewport: { width: run.w, height: run.h }, hasTouch: !!run.touch, isMobile: !!run.touch });
 const page = await ctx.newPage();
 page.setDefaultTimeout(20_000);
@@ -94,8 +96,8 @@ async function say(id, plan) {
 }
 const pull = async () => { await touch('[data-testid="lever"]'); };
 const skip = async () => { const b = page.locator('[data-testid="skip"]'); if (await b.count()) await touch('[data-testid="skip"]').catch(() => {}); };
-const open = async (id) => {
-  await touch(`[data-case="${id}"]`);
+const open = async (id, chosen = false) => {
+  if (!chosen) await touch(`[data-case="${id}"]`);
   await page.waitForSelector('[data-testid="start"]');
   await fits(`${id}, file`, ['[data-testid="start"]']);
   await touch('[data-testid="start"]', 'Enter');
@@ -169,9 +171,11 @@ try {
     await page.keyboard.press('Escape'); await page.waitForSelector('[data-testid="resume"]'); await touch('[data-testid="to-cases"]'); await page.waitForSelector('[data-case]');
     assert.deepEqual([...new Set(errors)], [], 'no errors in the console');
   } else {
-    for (const id of run.view === '3d' ? ['maiden', 'crates', 'one-breath'] : ids) {
-      await fits('cases');
-      await open(id);
+    const seen = { starts: [], ends: [] };
+    for (const [id, chosen, then] of name === 'again' ? AGAIN(ids) : (run.view === '3d' ? ['maiden', 'crates', 'one-breath'] : ids).map((id) => [id, false, 'cases'])) {
+      if (!chosen) await fits('cases');
+      await open(id, chosen);
+      if (name === 'again') seen.starts.push(await sceneNow(page));
       await fits(`${id}, jobs`, ['[data-testid="lever"]']);
       const plan = [], best = await page.evaluate((c) => window.R.caseRules(c).optimum, id);
       for (let line; plan.length < 12 && (line = await say(id, plan));) { plan.push(line); assert.equal(await turns(), plan.length); }
@@ -179,16 +183,18 @@ try {
       await pull();
       await phase('end');
       // the first case is watched to the end; of the others, only how they end
-      if (id !== ids[0]) await skip();
+      if (id !== ids[0] || name === 'again') await skip();
       await page.waitForSelector('.seq-ending', { timeout: 40_000 });
       await page.waitForTimeout(300);
       await fits(`${id}, ending`, run.h > 500 ? ['.cnd-stars'] : []);
       assert.match(await page.locator('.cnd-stars').getAttribute('aria-label'), /^3/, `${id}: three stars`);
-      await touch('[data-testid="cases"]');
-      await page.waitForSelector('[data-case]');
+      if (name === 'again') seen.ends.push(await sceneNow(page));
+      await touch(`[data-testid="${then}"]`);
+      if (then === 'cases') await page.waitForSelector('[data-case]');
     }
+    if (name === 'again') console.log(`  ${checkAgain(seen)}`);
     const stars = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('conditionals:sequence:stars')).map((k) => localStorage[k]));
-    assert.deepEqual(stars, Array(run.view === '3d' ? 3 : 6).fill('3'), 'stars are kept');
+    assert.deepEqual(stars, Array(name === 'again' ? 2 : run.view === '3d' ? 3 : 6).fill('3'), 'stars are kept');
     // leaving takes everything away
     await touch('[data-testid="exit"]');
     await page.waitForFunction(() => !document.querySelector('.seq, canvas'));

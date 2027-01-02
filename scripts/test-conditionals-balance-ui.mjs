@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /** Plays the six cases of the Balance mode in a browser, from the case file to three stars, by the best route:
  *
- *    node scripts/test-conditionals-balance-ui.mjs [desktop phone side keyboard slips scene lost]
+ *    node scripts/test-conditionals-balance-ui.mjs [desktop phone side keyboard slips scene lost again]
  *
  *  desktop 1366×768, phone 390×844 and side 844×390 use the flat drawing (no WebGL) and real clicks; keyboard never touches
  *  the mouse; slips goes wrong on purpose (jam, refusal, sunk load, undo, crossing out, hint, panels); scene plays a case over
  *  the 3D room; lost takes the graphics context away in the middle; menu comes in from
- *  the title of the game and goes back to it; sink writes something false, loads by it and sees it fail. Without names, all of them. Names can run side by side, and
+ *  the title of the game and goes back to it; sink writes something false, loads by it and sees it fail. `again` plays a case, the same
+ *  one again and the next one, and looks at what there is in the scene each time. Without names, all of them. Names can run side by side, and
  *  `phone:lead,straight` plays only those cases.
  *  SHOTS=<dir> keeps pictures of the two scene runs, at the size and quality of SIZE=1366x768 and QUALITY=medium. */
 import assert from 'node:assert/strict';
@@ -15,11 +16,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 import { createServer } from 'vite';
+import { AGAIN, checkAgain, sceneNow } from './conditionals-again.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RUNS = {
   desktop: { w: 1366, h: 768, view: '2d' }, phone: { w: 390, h: 844, view: '2d', touch: true }, side: { w: 844, h: 390, view: '2d', touch: true }, keyboard: { w: 1366, h: 768, view: '2d', keys: true },
-  slips: { w: 1366, h: 768, view: '2d' }, scene: { w: 960, h: 540, view: '3d', only: ['straight', 'shelves'] }, scenephone: { w: 390, h: 844, view: '3d', only: ['lead'] }, lost: { w: 960, h: 540, view: '3d' }, menu: { w: 1366, h: 768, view: '2d' }, sink: { w: 960, h: 540, view: '3d' },
+  slips: { w: 1366, h: 768, view: '2d' }, scene: { w: 960, h: 540, view: '3d', only: ['straight', 'shelves'] }, scenephone: { w: 390, h: 844, view: '3d', only: ['lead'] }, lost: { w: 960, h: 540, view: '3d' }, again: { w: 960, h: 540, view: '3d' }, menu: { w: 1366, h: 768, view: '2d' }, sink: { w: 960, h: 540, view: '3d' },
 };
 const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(RUNS);
 const server = await createServer({ root: ROOT, logLevel: 'error', cacheDir: `node_modules/.vite-balance-${names[0].replace(/\W/g, '-')}`, server: { port: 0, hmr: false, watch: null } });
@@ -87,15 +89,18 @@ for (const asked of names) {
     for (const [piece, place] of Object.entries(l)) { if (!(await page.locator(`.bal-place[data-place="${place}"]`).count())) continue; if (!only) await touch(`.bal-place[data-place="${place}"]`); await touch(`[data-piece="${piece}"]`); }
     await fits('loaded'); await shot('loaded'); await touch('[data-testid="pull"]');
   };
-  const play = async (id) => {
-    await touch(`[data-case="${id}"]`); await page.waitForSelector('[data-testid="start"]'); await fits(`${id}, file`); await touch('[data-testid="start"]', 'Enter'); await phase('bench'); await begin(id); await fits(`${id}, bench`);
+  const seen = { starts: [], ends: [] };
+  const play = async (id, chosen = false, then = 'cases') => {
+    if (!chosen) await touch(`[data-case="${id}"]`); await page.waitForSelector('[data-testid="start"]'); await fits(`${id}, file`); await touch('[data-testid="start"]', 'Enter'); await phase('bench'); await begin(id); await fits(`${id}, bench`);
+    if (name === 'again') seen.starts.push(await sceneNow(page));
     for (let guard = 0; guard < 9; guard++) {
       const n = await next(); if (n.load) { await load(n.load); break; }
       await fill(n.m); if (!guard) await shot('bench'); await weigh(n.m, true); await fits(`${id}, cards`); if (guard === 1) await shot('cards'); await write();
     }
     await page.waitForSelector('.bal-ending', { timeout: 40_000 }); await page.waitForTimeout(300); await fits(`${id}, ending`); await shot('ending');
     assert.match(await page.locator('.cnd-stars').getAttribute('aria-label'), /^3/, `${id}: three stars`);
-    await touch('[data-testid="cases"]'); await page.waitForSelector('[data-case]');
+    if (name === 'again') seen.ends.push(await sceneNow(page));
+    await touch(`[data-testid="${then}"]`); if (then === 'cases') await page.waitForSelector('[data-case]');
   };
   try {
     if (name === 'menu') {
@@ -108,6 +113,11 @@ for (const asked of names) {
     await page.waitForSelector('.bal-stage[data-ready="true"]', { timeout: 60_000 }); await page.waitForSelector('[data-case]');
     const ids = await page.evaluate(async () => { window.S = await import('/src/features/conditionals/modes/balance/session.ts'); window.inside = (await import('/src/features/conditionals/modes/balance/solver.ts')).inside; return (await import('/src/features/conditionals/modes/balance/cases.ts')).CASES.map((c) => c.id); });
     assert.equal(ids.length, 6); await fits('cases');
+    if (name === 'again') {
+      for (const game of AGAIN(ids)) await play(...game);
+      assert.deepEqual([...new Set(errors)], [], 'no errors in the console');
+      console.log(`✓ ${name}: ${checkAgain(seen)}, ${((Date.now() - time) / 1000).toFixed(0)} s`); await ctx.close(); continue;
+    }
     if (name === 'lost') {
       await touch('[data-case="law"]'); await touch('[data-testid="start"]'); await phase('bench'); await begin('law'); await weigh((await next()).m);
       await page.evaluate(() => { const c = document.querySelector('.cnd-canvas canvas'); (c.getContext('webgl2') ?? c.getContext('webgl')).getExtension('WEBGL_lose_context').loseContext(); });

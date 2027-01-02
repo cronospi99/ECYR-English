@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import { t } from '@/lib/gameLang';
 import { feedback } from '../../../feedback';
 import type { Level } from '../../../ui/settings';
+import MapButtons from '../../../ui/MapButtons';
+import { attachMapView, mapKey } from '../../../ui/mapView';
 import type { LockImpact, LockScene } from '../../../scene-lock';
 import type { Plant, StepId } from '../machine';
 import type { Moment } from '../reel';
@@ -46,10 +48,10 @@ const withFps = new URLSearchParams(location.search).has('fps');
 
 export default function Stage(props: Props) {
   const [kind, setKind] = useState(first);
-  const [ready, setReady] = useState(false);
+  const [ready, setReady] = useState(false), [moved, setMoved] = useState(false);
   const host = useRef<HTMLDivElement>(null), layer = useRef<HTMLDivElement>(null), lines = useRef<SVGSVGElement>(null), fps = useRef<HTMLPreElement>(null);
   const scene = useRef<LockScene | null>(null), drawing = useRef<Drawing>(null);
-  const latest = useRef(props), shown = useRef<{ plant: Plant | null; lit: StepId | null; still: boolean | null }>({ plant: null, lit: null, still: null });
+  const latest = useRef(props), shown = useRef<{ plant: Plant | null; lit: StepId | null; still: boolean | null; works: boolean }>({ plant: null, lit: null, still: null, works: true });
 
   const frameOf = (el: HTMLElement) => {
     const w = el.clientWidth, h = el.clientHeight, tall = h > w, low = h < 420;
@@ -62,6 +64,10 @@ export default function Stage(props: Props) {
     if (was.still !== p.still) { c.setReducedMotion(p.still); was.still = p.still; }
     if (was.plant !== p.plant) { c.setPlant(p.plant); c.setMoment(p.moment()); was.plant = p.plant; }
     if (was.lit !== p.lit) { c.highlight(p.lit ? PIECE[p.lit] : null); was.lit = p.lit; }
+    // the plan is over: a job is talked about, or the machine starts, and it has to be seen
+    const works = !p.spots.length;
+    if (works && !was.works) c.hands.release();
+    was.works = works;
     c.setPaused(p.paused);
     c.setFocus(p.close && p.lit ? PIECE[p.lit] : 'all');
   };
@@ -77,7 +83,7 @@ export default function Stage(props: Props) {
     el.appendChild(canvas);
     let gone = false, raf = 0;
     setReady(false);
-    shown.current = { plant: null, lit: null, still: null };
+    shown.current = { plant: null, lit: null, still: null, works: true };
     const fail = (why?: unknown) => {
       if (gone) return;
       console.info('Sequence: the 3D scene is not available.', why ?? '');
@@ -91,7 +97,7 @@ export default function Stage(props: Props) {
     });
     canvas.addEventListener('webglcontextlost', () => fail('the context was lost'));
     // the piece itself can be touched too, not only its marker
-    const nearest = (e: MouseEvent) => {
+    const nearest = (e: { clientX: number; clientY: number }) => {
       const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
       const spots = latest.current.spots, hit = scene.current?.pick(x, y).map((name) => spots.find((s) => PIECE[s.step] === name)).find(Boolean);
       if (hit) return hit.step;
@@ -99,13 +105,16 @@ export default function Stage(props: Props) {
       for (const s of spots) { const at = scene.current?.project(PIECE[s.step]), d = at?.visible ? Math.hypot(at.x - x, at.y - y) : Infinity; if (d < far) { far = d; best = s.step; } }
       return best;
     };
-    canvas.addEventListener('click', (e) => { const step = nearest(e); if (step) { feedback.emit('select'); latest.current.onPick(step); } });
-    canvas.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !e.buttons) canvas.style.cursor = nearest(e) ? 'pointer' : 'default'; });
+    // the whole stage holds the gestures: a drag can begin on a marker too
+    const touch = attachMapView(el.parentElement!, () => scene.current?.hands, (x, y) => !!nearest({ clientX: x + canvas.getBoundingClientRect().left, clientY: y + canvas.getBoundingClientRect().top }));
+    canvas.addEventListener('click', (e) => { const step = touch.dragged() ? null : nearest(e); if (step) { feedback.emit('select'); latest.current.onPick(step); } });
+    canvas.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !e.buttons) canvas.style.cursor = nearest(e) ? 'pointer' : ''; });
     void import('../../../scene-lock').then(async (m) => {
       const c = m.createLockScene(canvas, { quality: latest.current.quality, reducedMotion: latest.current.still, onImpact: (hit) => latest.current.onImpact(hit) });
       if (!gone) { scene.current = c; c.resize(frameOf(el)); apply(); }
       await c.loading;
       if (gone) { c.dispose(); return; }
+      if (import.meta.env.DEV) Object.assign(window, { __cndRoom: c }); // for the browser tests
       clearTimeout(late);
       observer.observe(el);
       let last = performance.now(), frames = 0, since = last;
@@ -115,6 +124,7 @@ export default function Stage(props: Props) {
         last = now;
         if (!p.paused) c.setMoment(p.moment());
         c.render(dt);
+        setMoved(c.hands.moved);
         if (layer.current && lines.current) callouts(layer.current, lines.current, (id) => c.project(PIECE[id as StepId]));
         if (!withFps) return;
         frames++;
@@ -133,6 +143,8 @@ export default function Stage(props: Props) {
       cancelAnimationFrame(raf);
       observer.disconnect();
       stop();
+      touch.detach();
+      setMoved(false);
       scene.current?.dispose();
       scene.current = null;
       canvas.remove();
@@ -158,7 +170,8 @@ export default function Stage(props: Props) {
     <div className={`cnd-stage ded-stage seq-stage ${props.room}`} data-kind={kind} data-ready={kind === 'drawing' || ready}>
       {kind === '3d' ? (
         <>
-          <div ref={host} className="cnd-canvas" role="img" aria-label={t('The lock between the city and the sea', 'La esclusa entre la ciudad y el mar')} />
+          <div ref={host} className="cnd-canvas" role="application" tabIndex={0} data-testid="scene" aria-label={`${t('The lock between the city and the sea', 'La esclusa entre la ciudad y el mar')}. ${t('Arrow keys move the view, + and - zoom, 0 goes back.', 'Las flechas mueven la vista, + y - acercan y alejan, 0 la devuelve.')}`}
+            onKeyDown={(e) => { if (mapKey(e, scene.current?.hands)) e.preventDefault(); }} />
           <div className={`ded-curtain${ready ? ' up' : ''}`} aria-hidden={ready}>
             {!ready && <div className="cnd-loading" role="status"><span>{t('Opening the lock…', 'Abriendo la esclusa…')}</span><i aria-hidden /></div>}
           </div>
@@ -174,6 +187,7 @@ export default function Stage(props: Props) {
           </button>
         ))}
       </div>
+      {kind === '3d' && ready && props.room === 'all' && <MapButtons hands={() => scene.current?.hands} moved={moved} />}
       {withFps && <pre ref={fps} className="cnd-fps" aria-hidden>… fps</pre>}
     </div>
   );

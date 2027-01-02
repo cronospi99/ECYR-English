@@ -14,6 +14,7 @@ export function callouts(layer: HTMLDivElement, lines: SVGSVGElement, project: (
   for (const m of rest) (left.length <= right.length ? left : right).push(m);
   // the clock of the turns and the keys at the top take their corners
   const origin = layer.getBoundingClientRect();
+  const keys = document.querySelector('.cnd-map-view')?.getBoundingClientRect();
   const taken = [...document.querySelectorAll('.ded-hud > *')].map((e) => { const r = e.getBoundingClientRect(); return { x0: r.left - origin.left, x1: r.right - origin.left, y: r.bottom - origin.top }; }).filter((r) => r.x1 > r.x0);
   const place = (side: typeof list, dir: -1 | 1) => {
     if (!side.length) return [];
@@ -24,7 +25,8 @@ export function callouts(layer: HTMLDivElement, lines: SVGSVGElement, project: (
     const ys: number[] = [];
     side.forEach((m, i) => ys.push(Math.max(i ? ys[i - 1] + side[i - 1].h + GAP : top, m.at.y - m.h / 2)));
     // too low: push the column back up
-    for (let i = side.length - 1, floor = H - 6; i >= 0; i--) { ys[i] = Math.min(ys[i], floor - side[i].h); floor = ys[i] - GAP; }
+    const over = keys && keys.right - origin.left > x0 && keys.left - origin.left < x0 + wide ? keys.top - origin.top - 6 : H - 6; // the keys of the view have the corner below
+    for (let i = side.length - 1, floor = over; i >= 0; i--) { ys[i] = Math.min(ys[i], floor - side[i].h); floor = ys[i] - GAP; }
     return side.map((m, i) => ({ ...m, x: dir < 0 ? inner - m.w : inner, y: ys[i], from: inner }));
   };
   const put = [...place(left, -1), ...place(right, 1)];

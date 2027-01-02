@@ -1,26 +1,28 @@
 #!/usr/bin/env node
 /** Plays the six cases of the Deduction mode in a browser, from the case file to the stars, always by the best route:
  *
- *    node scripts/test-conditionals-deduction-ui.mjs [desktop phone side keyboard scene lost]
+ *    node scripts/test-conditionals-deduction-ui.mjs [desktop phone side keyboard scene lost again]
  *
  *  desktop 1366×768, phone 390×844 and side 844×390 use the pictures (no WebGL) and real clicks; keyboard never touches
- *  the mouse; scene plays over the 3D dock; lost takes the graphics context away in the middle of a case. Without names, all of them. Names can run side by side. */
+ *  the mouse; scene plays over the 3D dock; lost takes the graphics context away in the middle of a case; again plays one, the same
+ *  one again and the next one, and looks at what there is in the scene each time. Without names, all of them. Names can run side by side. */
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 import { createServer } from 'vite';
+import { AGAIN, checkAgain, sceneNow } from './conditionals-again.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RUNS = {
   desktop: { w: 1366, h: 768, view: '2d' }, phone: { w: 390, h: 844, view: '2d', touch: true }, side: { w: 844, h: 390, view: '2d', touch: true },
-  keyboard: { w: 1366, h: 768, view: '2d', keys: true }, scene: { w: 960, h: 540, view: '3d' }, lost: { w: 960, h: 540, view: '3d', lost: true },
+  keyboard: { w: 1366, h: 768, view: '2d', keys: true }, scene: { w: 960, h: 540, view: '3d' }, lost: { w: 960, h: 540, view: '3d', lost: true }, again: { w: 960, h: 540, view: '3d', again: true },
 };
 const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(RUNS);
 const server = await createServer({ root: ROOT, logLevel: 'error', cacheDir: `node_modules/.vite-deduction-${names[0]}`, server: { port: 0, hmr: false, watch: null } });
 await server.listen();
 const base = server.resolvedUrls.local[0];
-const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const browser = await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : {}), args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 let failed = 0;
 
 for (const name of names) {
@@ -85,14 +87,15 @@ for (const name of names) {
       });
       assert.deepEqual(bad, [], `${where}: ${bad.join(' · ')}`);
     };
-    for (const id of ids) {
-      await fits('cases');
-      await touch(`[data-case="${id}"]`);
+    const seen = { starts: [], ends: [] };
+    for (const [id, chosen, then] of run.again ? AGAIN(ids) : ids.map((id) => [id, false, 'cases'])) {
+      if (!chosen) { await fits('cases'); await touch(`[data-case="${id}"]`); }
       await page.waitForSelector('[data-testid="start"]');
       await fits(`${id}, file`);
       await touch('[data-testid="start"]', 'Enter');
       await phase('look');
       // the shadow game: the same rules, without the screen
+      if (run.again) seen.starts.push(await sceneNow(page));
       let state = await page.evaluate(() => window.R.START);
       const looked = new Set();
       for (let guard = 0; guard < 30; guard++) {
@@ -135,11 +138,13 @@ for (const name of names) {
       await page.waitForTimeout(300);
       await fits(`${id}, ending`);
       assert.match(await page.locator('.cnd-stars').getAttribute('aria-label'), /^3/, `${id}: three stars`);
-      await touch('[data-testid="cases"]');
-      await page.waitForSelector('[data-case]');
+      if (run.again) seen.ends.push(await sceneNow(page));
+      await touch(`[data-testid="${then}"]`);
+      if (then === 'cases') await page.waitForSelector('[data-case]');
     }
+    if (run.again) console.log(`  ${checkAgain(seen)}`);
     const stars = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('conditionals:deduction:stars')).map((k) => localStorage[k]));
-    assert.deepEqual(stars, Array(6).fill('3'), 'stars are kept');
+    assert.deepEqual(stars, Array(run.again ? 2 : 6).fill('3'), 'stars are kept');
     // leaving takes everything away
     await touch('[data-testid="exit"]');
     await page.waitForFunction(() => !document.querySelector('.ded, canvas'), null, { timeout: 15_000 });

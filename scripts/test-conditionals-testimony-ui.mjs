@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /** Plays the six cases of the Testimony mode in a browser, from the case file to three stars, by the best route:
  *
- *    node scripts/test-conditionals-testimony-ui.mjs [desktop phone side tablet keyboard slips objection scene scenephone lost menu]
+ *    node scripts/test-conditionals-testimony-ui.mjs [desktop phone side tablet keyboard slips objection scene scenephone lost again menu]
  *
  *  desktop 1366×768, phone 390×844, side 844×390 and tablet 820×1180 use the flat drawing (no WebGL) and real clicks; keyboard
  *  never touches the mouse; slips goes wrong in every way there is (jam, loose cord, refusal, marks against the file,
  *  a seal that stops, undo, hint, panels); objection ties a record that nobody said; scene and scenephone play a case over the 3D room; lost takes the graphics context
- *  away in the middle; menu comes in from the title of the game and goes back to it. Without names, all of them. Names can run
+ *  away in the middle; menu comes in from the title of the game and goes back to it. `again` plays a case, the same
+ *  one again and the next one, and looks at what there is in the scene each time. Without names, all of them. Names can run
  *  side by side, and `phone:bell,key` plays only those cases.
  *  SHOTS=<dir> keeps pictures of the two scene runs, at the size and quality of SIZE=1366x768 and QUALITY=medium. */
 import assert from 'node:assert/strict';
@@ -15,11 +16,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 import { createServer } from 'vite';
+import { AGAIN, checkAgain, sceneNow } from './conditionals-again.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RUNS = {
   desktop: { w: 1366, h: 768, view: '2d' }, phone: { w: 390, h: 844, view: '2d', touch: true }, side: { w: 844, h: 390, view: '2d', touch: true }, tablet: { w: 820, h: 1180, view: '2d', touch: true, only: ['bell', 'watch'] }, keyboard: { w: 1366, h: 768, view: '2d', keys: true },
-  slips: { w: 1366, h: 768, view: '2d' }, objection: { w: 1366, h: 768, view: '3d' }, scene: { w: 960, h: 540, view: '3d', only: ['key'] }, scenephone: { w: 390, h: 844, view: '3d', only: ['bell'] }, lost: { w: 960, h: 540, view: '3d' }, menu: { w: 1366, h: 768, view: '2d' },
+  slips: { w: 1366, h: 768, view: '2d' }, objection: { w: 1366, h: 768, view: '3d' }, scene: { w: 960, h: 540, view: '3d', only: ['key'] }, scenephone: { w: 390, h: 844, view: '3d', only: ['bell'] }, lost: { w: 960, h: 540, view: '3d' }, again: { w: 960, h: 540, view: '3d' }, menu: { w: 1366, h: 768, view: '2d' },
 };
 const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(RUNS);
 const server = await createServer({ root: ROOT, logLevel: 'error', cacheDir: `node_modules/.vite-testimony-${names[0].replace(/\W/g, '-')}`, server: { port: 0, hmr: false, watch: null } });
@@ -81,9 +83,11 @@ for (const asked of names) {
   const tie = async ([a, b], then = 'clash') => { await touch(`[data-pick="${a}"]`); await touch(`[data-pick="${b}"]`); await fits('two records picked'); await touch('[data-testid="tie"]'); await phase(then); await fits(then); await page.evaluate((p) => { const { S, M } = window; window.M = S.back(S.tie(S.pick(S.pick(M, p[0]), p[1]))); }, [a, b]); };
   const marks = async (m) => { for (const [who, label] of Object.entries(m)) if (await page.locator(`[data-witness="${who}"] [data-mark="${label}"]`).getAttribute('aria-pressed') !== 'true') await touch(`[data-witness="${who}"] [data-mark="${label}"]`); };
   const tides = async () => Number(await page.locator('[data-testid="tides"]').textContent());
-  const start = async (id) => { await touch(`[data-case="${id}"]`); await page.waitForSelector('.tes-guide, [data-testid="start"]'); if (await page.locator('.tes-guide').count()) { await fits('guide'); while (await page.locator('[data-testid="guide-next"]').count()) { await shot('guide'); await touch('[data-testid="guide-next"]', 'Enter'); await fits('guide'); } await touch('[data-testid="guide-done"]'); } await fits(`${id}, file`); await touch('[data-testid="start"]', run.keys ? 'Enter' : undefined); await phase('desk'); await begin(id); };
-  const play = async (id) => {
-    await start(id); await fits(`${id}, desk`); await shot('desk');
+  const start = async (id, chosen = false) => { if (!chosen) await touch(`[data-case="${id}"]`); await page.waitForSelector('.tes-guide, [data-testid="start"]'); if (await page.locator('.tes-guide').count()) { await fits('guide'); while (await page.locator('[data-testid="guide-next"]').count()) { await shot('guide'); await touch('[data-testid="guide-next"]', 'Enter'); await fits('guide'); } await touch('[data-testid="guide-done"]'); } await fits(`${id}, file`); await touch('[data-testid="start"]', run.keys ? 'Enter' : undefined); await phase('desk'); await begin(id); };
+  const seen = { starts: [], ends: [] };
+  const play = async (id, chosen = false, then = 'cases') => {
+    await start(id, chosen); await fits(`${id}, desk`); await shot('desk');
+    if (name === 'again') seen.starts.push(await sceneNow(page));
     for (let guard = 0; guard < 16; guard++) {
       const n = await next();
       if (n.call) { await call(n.call); await fits(`${id}, cards`); if (guard < 2 || n.call[0] === 't') await shot('cards'); await write(); if (guard === 1) { await fits(`${id}, desk with records`); await shot('filed'); } continue; }
@@ -92,7 +96,8 @@ for (const asked of names) {
     }
     await page.waitForSelector('.tes-ending', { timeout: 40_000 }); await page.waitForTimeout(300); await fits(`${id}, ending`); await shot('ending');
     assert.match(await page.locator('.cnd-stars').getAttribute('aria-label'), /^3/, `${id}: three stars`);
-    await touch('[data-testid="cases"]'); await page.waitForSelector('[data-case]');
+    if (name === 'again') seen.ends.push(await sceneNow(page));
+    await touch(`[data-testid="${then}"]`); if (then === 'cases') await page.waitForSelector('[data-case]');
   };
   try {
     if (name === 'menu') {
@@ -105,6 +110,11 @@ for (const asked of names) {
     await page.waitForSelector('.tes-stage[data-ready="true"]', { timeout: 60_000 }); await page.waitForSelector('[data-case]');
     const ids = await page.evaluate(async () => { window.S = await import('/src/features/conditionals/modes/testimony/session.ts'); return (await import('/src/features/conditionals/modes/testimony/cases.ts')).CASES.map((c) => c.id); });
     assert.equal(ids.length, 6); await fits('cases'); await shot('cases');
+    if (name === 'again') {
+      for (const game of AGAIN(ids)) await play(...game);
+      assert.deepEqual([...new Set(errors)], [], 'no errors in the console');
+      console.log(`✓ ${name}: ${checkAgain(seen)}, ${((Date.now() - time) / 1000).toFixed(0)} s`); await ctx.close(); continue;
+    }
     if (name === 'lost') {
       await start('valve'); await call('t1');
       await page.evaluate(() => { const c = document.querySelector('.cnd-canvas canvas'); (c.getContext('webgl2') ?? c.getContext('webgl')).getExtension('WEBGL_lose_context').loseContext(); });

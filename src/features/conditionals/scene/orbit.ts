@@ -9,10 +9,9 @@
      camera <- hands.over(automaticShot, dt);  // every frame
      hands.release();                          // something has to be seen: back to the automatic camera, smoothly */
 import * as THREE from 'three';
+import type { MapHands } from '../ui/mapView';
 import { Shot, type Frame } from './camera';
 
-/** Metres of the scene from top to bottom at the closest: somebody fills half of it. */
-const CLOSE = 3.6;
 const TAKE = 0.35, GIVE = 1.1;
 const clamp = THREE.MathUtils.clamp;
 
@@ -25,6 +24,8 @@ export class MapView {
   private edge = [-9, 9, -9, 9]; private least = 1;
   private speed = { x: 0, y: 0 }; private held = false;
   private on = false; private weight = 0; private last = new Shot();
+  /** Metres of the scene from top to bottom at the closest: somebody fills half of it. */
+  close = 3.6;
   /** No inertia and no flights. */
   calm = false;
   /** The view is the player's. */
@@ -38,7 +39,7 @@ export class MapView {
     const was = [this.want, this.at].map((w) => { const m = new Shot().copy(this.all); m.perPx /= w.zoom; m.ox = w.x; m.oy = w.y + (f.width === this.width ? ((this.height - f.height) / 2) * m.perPx : 0); return m; });
     const moved = this.on || this.weight > 0;
     this.all.copy(shot); this.width = f.width; this.height = f.height;
-    this.most = Math.max(1.5, (shot.perPx * f.height * shot.dist) / CLOSE);
+    this.most = Math.max(1.5, (shot.perPx * f.height * shot.dist) / this.close);
     const { ox, oy, perPx } = shot, w = (f.width * perPx) / 2, h = (f.height * perPx) / 2, e = this.edge = [ox - w, ox + w, oy - h, oy + h];
     if (corners) {
       const back = shot.quat.clone().invert(), at = corners.map((c) => new THREE.Vector3(...c).sub(shot.pos).applyQuaternion(back)).map((p) => [p.x / -p.z, p.y / -p.z]);
@@ -76,7 +77,7 @@ export class MapView {
     this.seat(this.last, w, false);
     const k = this.all.perPx / Math.max(1, w.zoom) / 2, i = k * this.width, j = k * this.height;
     e[0] = Math.min(e[0], w.x - i); e[1] = Math.max(e[1], w.x + i); e[2] = Math.min(e[2], w.y - j); e[3] = Math.max(e[3], w.y + j);
-    this.fit(); this.keep(w); Object.assign(this.at, w);
+    this.fit(); this.most = Math.max(this.most, w.zoom); this.keep(w); Object.assign(this.at, w); // (a close look of the game may be nearer than the limit)
     this.speed.x = this.speed.y = 0;
     this.on = true;
     if (this.calm) this.weight = 1;
@@ -127,3 +128,15 @@ export class MapView {
     return this.last.copy(w >= 1 ? m : this.out.mix(auto, m, w));
   }
 }
+
+/** The view as the interface holds it. `touched` = something changed: the scene has to draw again. */
+export const handsOf = (view: MapView, touched: () => void): MapHands => ({
+  zoomAt(factor, x, y) { view.zoomAt(factor, x, y); touched(); },
+  drag(dx, dy) { view.drag(dx, dy); touched(); },
+  fling(vx, vy) { view.fling(vx, vy); touched(); },
+  release() { view.release(); touched(); },
+  get moved() { return view.moved; },
+  get zoom() { return view.zoom; },
+});
+/** Another frame that asks for the same picture: nothing to solve again. */
+export const sameFrame = (a: Frame, b: Frame) => a.width === b.width && a.height === b.height && JSON.stringify(a.safe) === JSON.stringify(b.safe);
