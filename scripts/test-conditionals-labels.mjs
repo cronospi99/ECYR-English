@@ -54,17 +54,17 @@ for (const size of SIZES) {
     }, { quality: 'low', ...settings });
     return { ctx, page, bad };
   };
-  for (const map of ['lift', 'river'].filter((m) => !only || only === m)) for (const level of map === 'lift' ? ['easy', 'medium', 'hard'] : ['easy', 'medium']) for (const textSize of level === 'medium' && map === 'lift' && w > 700 && h > 450 ? ['normal', 'large'] : ['normal']) {
+  for (const map of ['lift', 'river'].filter((m) => !only || only === m)) for (const level of ['easy', 'medium', 'hard']) for (const textSize of level === 'medium' && map === 'lift' && w > 700 && h > 450 ? ['normal', 'large'] : ['normal']) {
     const { ctx, page, bad } = await open({ textSize }), name = `${map} ${level} ${size}${textSize === 'large' ? ' large text' : ''}`;
     try {
       await page.goto(`${LAB}/games/conditionals`, { timeout: 90000 }); await page.locator('[data-testid="play"]').waitFor({ timeout: 90000 }); await page.addStyleTag({ content: HIDE });
       await tap(page, '[data-testid="levels-open"]'); await page.waitForTimeout(500);
       if (map === 'lift') { await tap(page, '[data-map="lift"]'); await page.waitForTimeout(300); }
-      await tap(page, `[data-level="${level}"]`);
+      await tap(page, `[data-level="${level}"]`); if (level === 'hard') { await page.waitForTimeout(400); await tap(page, '[data-case="0"]'); }
       for (let i = 0; i < 5; i++) { await page.waitForTimeout(400); await tap(page, '[data-testid="guide-skip"]') || await tap(page, '[data-testid="skip"]') || await tap(page, '[data-testid="start"]'); }
       await player(page, { map, level })((v) => v.phase === 'plan');
-      await page.waitForSelector('.cnd-stage[data-ready="true"]', { timeout: 90000 }); await calm(page, '.cnd-tag');
-      judge(name, await measure(page, '.cnd-tag', '.cnd-gauge, .cnd-tubes, .cnd-tool, .cnd-where span, .cnd-legend, .cnd-map-view button', '(n) => window.__cndScene.view.project(n)'));
+      await page.waitForFunction(() => window.__cndScene && document.querySelector('.cnd-canvas canvas')?.clientHeight > 60, null, { timeout: 90000 }); await calm(page, '.cnd-tag');
+      judge(name, await measure(page, '.cnd-tag', '.cnd-gauge, .cnd-tubes, .cnd-tool, .cnd-where span, .cnd-legend, .cnd-map-view button', '(n) => window.__cndScene.project(n)'));
       if (w > 700 && h > 450) {
         const c = await page.evaluate(() => {
           const r = (e) => e.getBoundingClientRect(), keys = [...document.querySelectorAll('.cnd-utils > *')].map(r), plates = [...document.querySelectorAll('.cnd-rack .cnd-plate')].map(r), s = r(document.querySelector('.cnd-scroll')), top = Math.min(...plates.map((p) => p.top));
