@@ -56,8 +56,8 @@ for (const map of ['river', 'lift'].filter((m) => !only || only === m)) for (con
     await page.waitForFunction(() => { const r = document.querySelector('.cnd-canvas canvas')?.getBoundingClientRect(); return r && r.height > 100 && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest('.cnd-canvas'); }, null, { timeout: 30000 }); await calm();
 
     /* ---------- moving it ---------- */
-    // the back wall of the hotel goes from -16.1 to 17.9 m: beyond it there is nothing. How far past its ends the picture goes, in pixels
-    const past = () => page.evaluate(() => { const v = window.__cndScene.view, c = document.querySelector('.cnd-canvas canvas'), x = (m) => v.project(v.camera.position.clone().set(m, 5, -3.2)).x; return Math.round(Math.max(0, x(-16.1), c.clientWidth - x(17.9))); });
+    // the side walls of the hotel stand 19 m from the middle and come 20 m forward: past their ends there is nothing. How far past them the picture goes, in pixels
+    const past = () => page.evaluate(() => { const v = window.__cndScene.view, c = document.querySelector('.cnd-canvas canvas'), x = (m) => v.project(v.camera.position.clone().set(m, 5, 20)).x; return Math.round(Math.max(0, x(-19), c.clientWidth - x(19))); });
     const b = await box(), mid = [b.x + b.w / 2, b.y + b.h / 2], home = await eye();
     ok(`${name}: it starts with the camera of the game`, !home.moved);
     const usual = map === 'lift' ? await past() : 0;
