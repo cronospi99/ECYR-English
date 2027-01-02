@@ -4,7 +4,7 @@ import { Builder, lathe, prism, raw, tube, type RGB } from '../scene/builder';
 import { KIND } from '../scene/materials';
 import { BRASS, BRONZE, COPPER, PALE, TIMBER, fan, gear, rivets, type P3 } from '../scene/kit';
 import { assemble, type Mats } from '../scene/props';
-import { CABIN, DOOR, GEAR, TANK, WHEEL } from '../physics/lift/layout';
+import { BRAKE, CABIN, DOOR, GEAR, TANK, WHEEL } from '../physics/lift/layout';
 import { LIT } from './layout';
 
 const FRONT: P3 = [Math.PI / 2, 0, 0], STEEL: RGB = [0.3, 0.27, 0.22];
@@ -113,6 +113,17 @@ export class Cable {
 }
 export type BrakeLook = 'rusted' | 'worn' | 'tight';
 const RUST: RGB = [0.2, 0.062, 0.02];
+/** The two lamps of the brake, lit while it has power. They never move: they go in the body of the hotel. */
+export function brakeLamps(b: Builder) {
+  const at = new THREE.Matrix4().compose(new THREE.Vector3(BRAKE.x, BRAKE.y, BRAKE.z), new THREE.Quaternion(), new THREE.Vector3().setScalar(BRAKE_SIZE));
+  for (const s of [-1, 1]) {
+    const matrix = at.clone().multiply(new THREE.Matrix4().makeRotationX(Math.PI / 2).setPosition(s * 0.86, 0.12, -0.08));
+    b.add('glow', lathe([[0.1, 0], [0.13, 0.05], [0.1, 0.13], [0, 0.17]], 10), { matrix, color: [2.6, 0.27, 0.035], kind: LIT.brake });
+    b.add('metal', lathe([[0.16, -0.16], [0.18, 0], [0.13, 0.03]], 10), { matrix, color: BRONZE });
+  }
+  return b;
+}
+export const BRAKE_SIZE = 1.2;
 /** Brake on the cabin's cable. Three dresses, so each state is told apart from afar; the shoes close with `grip`. */
 export function buildBrake(mats: Mats, fine: boolean) {
   const root = new THREE.Group(); root.name = 'brake'; root.userData.anchor = new THREE.Vector3(0, 0.6, 0.3);
@@ -131,10 +142,7 @@ export function buildBrake(mats: Mats, fine: boolean) {
     if (look === 'tight') { const b = new Builder(fine); for (const y of [-0.3, 0.3]) { b.add('metal', lathe([[0.045, -0.62], [0.045, 0.62]], 8), { at: [0, y, 0.08], rot: [0, 0, Math.PI / 2], color: BRASS, kind: -0.4 }); for (const s of [-1, 1]) b.add('metal', lathe([[0.1, 0], [0.1, 0.1], [0.05, 0.14], [0, 0.14]], 6), { at: [s * 0.52, y, 0.08], rot: [0, 0, -s * Math.PI / 2], color: BRASS, kind: -0.4 }); } group.add(assemble(b, mats)); }
     root.add(group);
   }
-  const lampAt = new Builder(fine); // lit while it has power
-  for (const s of [-1, 1]) { lampAt.add('glow', lathe([[0.1, 0], [0.13, 0.05], [0.1, 0.13], [0, 0.17]], 10), { at: [s * 0.86, 0.12, -0.08], rot: FRONT, color: [2.6, 0.27, 0.035], kind: LIT.brake }); lampAt.add('metal', lathe([[0.16, -0.16], [0.18, 0], [0.13, 0.03]], 10), { at: [s * 0.86, 0.12, -0.08], rot: FRONT, color: BRONZE }); }
-  const lamps = assemble(lampAt, mats); lamps.name = 'lamps'; root.add(lamps);
-  return Object.assign(root, { show(look: BrakeLook) { root.children.forEach((g) => { g.visible = g.name === look || g.name === 'lamps'; }); }, grip(g: number) { for (const s of shoes) s.position.x = s.userData.side * (0.03 + 0.13 * (1 - g)); } });
+  return Object.assign(root, { show(look: BrakeLook) { root.children.forEach((g) => { g.visible = g.name === look; }); }, grip(g: number) { for (const s of shoes) s.position.x = s.userData.side * (0.03 + 0.13 * (1 - g)); } });
 }
 /** What jams the lift: turns of cable thrown off the wheel and a fallen beam across the gear. */
 export function buildTangle(mats: Mats, fine: boolean) {

@@ -18,7 +18,7 @@ import { ALIAS, freeArea, HOUSE, look } from './camera';
 import { createLiftFx, type LiftFx } from './fx';
 import { CABIN_LAMP, DRAIN, EXIT, INLET, LAMPS, LIT, SLAB, WALL } from './layout';
 import { beamMaterial, beams, createLiftMats, createLiftUniforms, outsideMaterial } from './materials';
-import { Cable, buildBrake, buildCabin, buildCase, buildGear, buildLeaf, buildLever, buildTangle, buildTank, buildWheel } from './moving';
+import { BRAKE_SIZE, Cable, brakeLamps, buildBrake, buildCabin, buildCase, buildGear, buildLeaf, buildLever, buildTangle, buildTank, buildWheel } from './moving';
 import { PARTS, buildPart, type Part } from './plant';
 import { CABIN_BOX, TANK_BOX, createLiftWater, glassMaterial, liquidBox, liquidMaterial, lobbyGrid, lobbyHeight, lobbyMaterial, shaftPanes, swell, tankPanes } from './water';
 
@@ -49,13 +49,13 @@ export function createLiftScene(canvas: HTMLCanvasElement, { quality = 'auto', r
   const governor = new Governor();
 
   // ---------------------------------------------------------------- the place
-  const hotel = assemble(buildHotel(T.fine), mats); hotel.name = 'hotel';
+  const hotel = assemble(brakeLamps(buildHotel(T.fine)), mats); hotel.name = 'hotel';
   const outside = new THREE.Mesh(new THREE.PlaneGeometry(SLAB.side * 2 + 6, 14.5).translate(0, 6.2, WALL - 1.1), outsideMaterial(u, T.fine));
   const cabin = buildCabin(mats, T.fine), tank = buildTank(mats, T.fine), wheel = buildWheel(mats, T.fine), cog = buildGear(mats, T.fine), lever = buildLever(mats, T.fine);
   const leaves = [-1, 1, -1, 1].map((s) => buildLeaf(mats, T.fine, s));
   const doors = [0, 1].map((k) => { const g = new THREE.Group(); g.add(leaves[k * 2], leaves[k * 2 + 1]); return g; });
   const cable = new Cable(mats.rope), brake = buildBrake(mats, T.fine), tangle = buildTangle(mats, T.fine);
-  brake.position.set(BRAKE.x, BRAKE.y, BRAKE.z); brake.scale.setScalar(1.2);
+  brake.position.set(BRAKE.x, BRAKE.y, BRAKE.z); brake.scale.setScalar(BRAKE_SIZE);
   const cases = [buildCase(mats, T.fine, 0.95, [0.16, 0.085, 0.04]), buildCase(mats, T.fine, 0.72, [0.05, 0.115, 0.1]), buildCase(mats, T.fine, 0.8, [0.14, 0.1, 0.055])];
   // a pair of pilot lights over each door: green when it is open, a dim ember when it is shut
   const pilots = new THREE.InstancedMesh(new THREE.SphereGeometry(0.105, 12, 8), new THREE.MeshBasicMaterial(), 4), OPEN = new THREE.Color(0.06, 1.7, 0.6), SHUT = new THREE.Color(0.34, 0.09, 0.02), tint = new THREE.Color();
@@ -126,7 +126,7 @@ export function createLiftScene(canvas: HTMLCanvasElement, { quality = 'auto', r
     tier = next; T = TIERS[tier];
     if (built !== T.fine) { // same objects, other detail
       marks.clearAll(); dropProxies();
-      swap(hotel, assemble(buildHotel(T.fine), mats)); swap(cabin, buildCabin(mats, T.fine)); swap(tank, buildTank(mats, T.fine)); swap(wheel, buildWheel(mats, T.fine)); swap(cog, buildGear(mats, T.fine)); swap(lever, buildLever(mats, T.fine));
+      swap(hotel, assemble(brakeLamps(buildHotel(T.fine)), mats)); swap(cabin, buildCabin(mats, T.fine)); swap(tank, buildTank(mats, T.fine)); swap(wheel, buildWheel(mats, T.fine)); swap(cog, buildGear(mats, T.fine)); swap(lever, buildLever(mats, T.fine));
       leaves.forEach((l, i) => swap(l, buildLeaf(mats, T.fine, i % 2 ? 1 : -1))); swap(brake, buildBrake(mats, T.fine)); swap(tangle, buildTangle(mats, T.fine));
       (outside.material as THREE.Material).dispose(); outside.material = outsideMaterial(u, T.fine);
       (panes.material as THREE.Material).dispose(); panes.material = vat.material = glassMaterial(u, T.fine);
@@ -144,8 +144,8 @@ export function createLiftScene(canvas: HTMLCanvasElement, { quality = 'auto', r
     scene.add(fx.group);
     lamps.forEach((l, i) => { l.visible = i < T.lamps; });
     for (const o of [...leaves, ...cases, brake, tangle, lever, cog]) o.traverse((m) => { if ((m as THREE.Mesh).isMesh && !m.userData.skin && m.name !== 'glow') m.castShadow = T.fine; }); // small things
-    // the ropes are thin and the floor of the cabin lies inside its frame: their shadows are only worth it with the finer map
-    for (const m of [...cable.root.children, ...cabin.children.filter((c) => c.name === 'wood' || c.name === 'stone')]) m.castShadow = T.fine;
+    // thin ropes, the wheel under the roof, the floor inside the frame of the cabin: their shadows are only worth it with the finer map
+    for (const m of [...cable.root.children, ...wheel.children, ...[cabin, hotel].flatMap((g) => g.children.filter((c) => c.name === 'wood')), ...cabin.children.filter((c) => c.name === 'stone')]) if (m.name !== 'glow') m.castShadow = T.fine;
     key.shadow.mapSize.setScalar(T.shadow); key.shadow.normalBias = 110 / T.shadow;
     key.shadow.map?.dispose(); key.shadow.map = null;
     resize(frame);

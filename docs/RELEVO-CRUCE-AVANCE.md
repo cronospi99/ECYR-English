@@ -23,7 +23,11 @@ Base: commit `a7c6670`. Carpeta: `src/features/conditionals/`. Orden: 1) río, 2
 - [x] 6. Fase 3, punto 3 (cámara en Deduction, Sequence, Balance, Testimony): `handsOf`, `sameFrame`, `close` en scene/orbit.ts; `room`/`ROOM`
   (o `section`/`HALL`) en la cámara de cada sala; los cuatro `ui/Stage.tsx`. Probar: `LAB=... node scripts/test-conditionals-rooms-view.mjs [modo] [desk|phone|side]`.
   «Otra vez» y «Siguiente caso»: `CHROME=/opt/pw-browsers/chromium node scripts/test-conditionals-<modo>-ui.mjs again`.
-- [ ] 7. Fase 3, punto 4: clips `cross` y `board` del tutorial (ver abajo).
+- [x] 7. Fase 3, punto 4: clips `board` y `cross` a ritmo real (`speed` 1) en tutorial/film-recipes.ts; finales dentro de los pesos.
+- [x] 8. Calidad baja <= 75 dibujos en partidas enteras: en baja la sombra de la gente la da el abrigo (liftPeople.ts, deduction/scene/index.ts), cuerdas, polea,
+  manivela y piezas metidas en su marco sin sombra (scene-lift/index.ts, scene/index.ts); las luces del freno van en el hotel (`brakeLamps`); un solo cristal en el farol.
+- [x] 9. Rótulos: ui/tags.ts (río y ascensor) y `hang` en modes/deduction/ui/Stage.tsx buscan el hueco libre más cercano; «Gauges» en una fila (final de conditionals.css).
+  `LAB=... node scripts/test-conditionals-labels.mjs [lift|river|deduction] [ANCHOxALTO ...]` lo mide en las 6 medidas.
 
 ## Diseño decidido (río)
 - `physics/tuning.ts`: `cross` 1.2 -> ~5.8 s (balsa vacía: 1.2 como antes). `physics/river.ts` `raftRail`: posición = integral de una velocidad
@@ -47,9 +51,7 @@ Base: commit `a7c6670`. Carpeta: `src/features/conditionals/`. Orden: 1) río, 2
 
 ## Batería sin navegador (hoy, todo en verde)
 tsc 0; conditionals 14.008 + flow 113.646; physics 13.283; lift 48.811; lift-flow 446.190; deduction 159.394; motion ok.
-## Tutorial: punto 4, plan (sin empezar; los clips actuales siguen siendo los de antes)
-- La frase de `cross` dura 5,15 s y el clip 5 s: no caben ida (6,4 s) y vuelta. `cross` = la vuelta entera («Someone must row it»): remero ya a bordo antes
-  de 0 (pasos con `at` negativo), `speed` ~1.3. `board` = suben a paso normal (pasos desde antes de 0) y al final, hacia 4.9 s, la balsa sale.
-- Mirar antes con `--still <carpeta> --every 0.5`; grabar con `NODE_PATH=/opt/node22/lib/node_modules node scripts/film-conditionals-tutorial.mjs board cross --master <film2>`
-  y pasar a final con `--from <film2> board cross`. Pesos máximos: board webm 1.140.381 y mp4 915.724; cross webm 984.315 y mp4 787.686.
-- Prueba: `node scripts/test-conditionals-tutorial.mjs`.
+## Tutorial: cómo regrabar un clip
+- Receta en tutorial/film-recipes.ts (pasos con `at` negativo = antes del primer fotograma; `warm` los cubre). Mirar con `--still <carpeta> --every 0.5`; grabar con
+  `NODE_PATH=/opt/node22/lib/node_modules node scripts/film-conditionals-tutorial.mjs board cross --master <carpeta>` y pasar a final con `--from <carpeta> board cross`.
+- Topes: board webm 1.140.381, mp4 915.724, webp 28.494; cross webm 984.315, mp4 787.686, webp 40.710. Prueba: `node scripts/test-conditionals-tutorial.mjs`.

@@ -171,6 +171,8 @@ export function createRiverScene(canvas: HTMLCanvasElement, { quality = 'auto', 
     scene.add(fx.group);
     lamps.forEach((l, i) => { l.visible = i < T.lamps; });
     lamps[0].intensity = T.fine ? 62 : 72;
+    // ropes, the iron of the raft, the crank and the ribs of the gate: their shadows are only worth it with the finer map
+    for (const m of [rope.mesh, spare.mesh, line.mesh, ...[net, crank].flatMap((g) => g.children), ...[raft.children[0], gate].flatMap((g) => g.children.filter((c) => c.name === 'metal'))]) if (m.name === 'rope' || m.name === 'metal' || !m.name) m.castShadow = T.fine;
     sea.shadow.mapSize.setScalar(T.shadow);
     sea.shadow.normalBias = 110 / T.shadow;
     sea.shadow.map?.dispose(); sea.shadow.map = null;

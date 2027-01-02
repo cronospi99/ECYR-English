@@ -23,7 +23,6 @@ const look = (label, other, where) => {
     for (const b of [...at.slice(i + 1), ...others]) if (on(a, b)) out.touch.push(`${a.n} / ${b.n}`);
     if (a.l < stage.l - 1 || a.r > stage.r + 1 || a.t < stage.t - 1 || a.b > stage.b + 1) out.out.push(a.n);
   });
-  const w = Math.max(...at.map((a) => a.r - a.l), 1);
   for (const e of all) {
     const p = where(e.dataset.anchor), a = at[seen.indexOf(e)];
     if (p?.visible && !a) out.lost.push(e.dataset.anchor);
@@ -31,7 +30,7 @@ const look = (label, other, where) => {
     const x = p.x + stage.l, y = p.y + stage.t, d = Math.round(Math.hypot(Math.max(a.l - x, 0, x - a.r), Math.max(a.t - y, 0, y - a.b)));
     if (d > 90) out.far.push(`${a.n} ${d}`);
   }
-  return { ...out, widest: Math.round(w) };
+  return out;
 };
 const measure = (page, label, other, hook) => page.evaluate(`(${look})(${JSON.stringify(label)}, ${JSON.stringify(other)}, ${hook})`);
 /** Until nothing moves. */
@@ -64,7 +63,8 @@ for (const size of SIZES) {
       for (let i = 0; i < 5; i++) { await page.waitForTimeout(400); await tap(page, '[data-testid="guide-skip"]') || await tap(page, '[data-testid="skip"]') || await tap(page, '[data-testid="start"]'); }
       await player(page, { map, level })((v) => v.phase === 'plan');
       await page.waitForFunction(() => window.__cndScene && document.querySelector('.cnd-canvas canvas')?.clientHeight > 60, null, { timeout: 90000 }); await calm(page, '.cnd-tag');
-      judge(name, await measure(page, '.cnd-tag', '.cnd-gauge, .cnd-tubes, .cnd-tool, .cnd-where span, .cnd-legend, .cnd-map-view button', '(n) => window.__cndScene.project(n)'));
+      // on Easy the river has no planks yet: they have no label
+      judge(name, await measure(page, '.cnd-tag', '.cnd-gauge, .cnd-tubes, .cnd-tool, .cnd-where span, .cnd-legend, .cnd-map-view button', `(n) => (${map === 'river' && level === 'easy'} && n === 'planks' ? null : window.__cndScene.view.project(n))`));
       if (w > 700 && h > 450) {
         const c = await page.evaluate(() => {
           const r = (e) => e.getBoundingClientRect(), keys = [...document.querySelectorAll('.cnd-utils > *')].map(r), plates = [...document.querySelectorAll('.cnd-rack .cnd-plate')].map(r), s = r(document.querySelector('.cnd-scroll')), top = Math.min(...plates.map((p) => p.top));

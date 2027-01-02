@@ -30,7 +30,7 @@ function shots(c: Clock): Shot[] {
   add('crew', c.p('crew', 0, 0.045), c.t);
   add('fire', cut('crew', 1), SECONDS.fire * c.b('crew', 1, 0, 1.05));
   add('crew', cut('crew', 2), c.t);
-  add('board', c.p('cross', 0, 0.04), 3.4 * c.b('cross', 0, 0, 1.05) + 2.6 * c.b('cross', 1, 0, 1.08));
+  add('board', c.p('cross', 0, 0.04), 0.2 + 3.1 * c.b('cross', 0, 0, 1.05) + 2.6 * c.b('cross', 1, 0, 1.08)); // at its real pace
   add('cross', cut('cross', 2, -0.08, 0.04), SECONDS.cross * c.b('cross', 2, 0, 1.15));
   add('river', c.p('powers', 0, 0.035), c.t);
   add('imagine', cut('powers', 1, -0.06, 0.06), c.t);
